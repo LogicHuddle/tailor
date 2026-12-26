@@ -1,0 +1,16 @@
+{
+  "slug": "fernhill-cycle-works",
+  "note": "Fictional test fixture for engine/test/choices.test.mjs. Not a real business.",
+  "subject": { "name": "Fernhill Cycle Works", "kind": "business", "what": "A one-room bike repair workshop that fixes commuter bikes the same day." },
+  "brand": {
+    "colors": { "green": "#1F5C3A", "yellow": "#E8B23A" },
+    "fonts": ["Work Sans"]
+  },
+  "facts": [
+    { "id": "same-day", "status": "found", "text": "Fixes commuter bikes the same day.", "source": "https://fernhill.example/about" },
+    { "id": "one-room", "status": "found", "text": "A one-room workshop with the bench in view of the door.", "source": "https://fernhill.example/about" },
+    { "id": "bench-photos", "status": "found", "text": "Photos of bikes on the bench, taken by the owner.", "source": "https://fernhill.example/gallery" },
+    { "id": "drop-off", "status": "found", "text": "Drop a bike off in the morning and collect it after work.", "source": "https://fernhill.example/how-it-works" },
+    { "id": "no-prices", "status": "missing", "text": "Price list not published.", "note": "Not on the site." }
+  ]
+}

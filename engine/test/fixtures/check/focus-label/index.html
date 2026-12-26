@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label rings</title>
+<meta name="description" content="A fictional page whose hidden inputs draw their rings on the label.">
+<meta name="theme-color" content="#F3EFE6">
+<style>
+:root { --paper: #F3EFE6; --ink: #1F1B16; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 Georgia, serif; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.skip { position: absolute; left: 8px; top: -60px; padding: 12px 16px; background: var(--ink); color: var(--paper); }
+.skip:focus { top: 8px; }
+section { padding: 32px 20px; max-width: 960px; margin: 0 auto; }
+@media (prefers-reduced-motion: reduce) { * { transition: none; } }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; }
+.chip span, .box span { display: inline-block; padding: 12px 20px; border: 1px solid var(--ink); }
+.chip input:focus-visible + span, input:focus-visible + label span { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap { display: inline-block; padding: 12px 20px; border: 1px solid var(--ink); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<main id="main">
+  <section>
+    <h1>Rings on the label</h1>
+    <fieldset>
+      <legend>Pet</legend>
+      <label class="chip"><input type="radio" name="pet" class="visually-hidden"><span>Dog</span></label>
+      <label class="chip"><input type="radio" name="pet" class="visually-hidden"><span>Cat</span></label>
+      <label class="wrap"><input type="checkbox" class="visually-hidden" name="walk"> Daily walks</label>
+      <input type="checkbox" id="by-for" class="visually-hidden"><label for="by-for" class="chip"><span>Grooming</span></label>
+    </fieldset>
+  </section>
+</main>
+</body>
+</html>

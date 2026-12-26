@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiet joins</title>
+<meta name="description" content="A fictional page whose sections share one ground and only rise a little into place.">
+<meta name="theme-color" content="#E4E7EB">
+<style>
+:root { --ground: #E4E7EB; --ink: #2F353D; --block: #B9C2CC; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 18px/1.5 Georgia, serif; overflow-x: hidden; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.skip { position: absolute; left: 8px; top: -60px; padding: 12px 16px; background: var(--ink); color: var(--ground); }
+.skip:focus { top: 8px; }
+section { min-height: 1000px; padding: 64px 20px; }
+.text { max-width: 760px; margin: 0 auto 32px; }
+.panel { height: 560px; max-width: 1100px; margin: 0 auto; background: var(--block); transform-origin: center top; }
+/* The still join: once the visitor has scrolled a way down, each block tucks 18px under the last, so the page gets
+   shorter after the measure has read its height (a late font or image does the same on a real page). */
+.tucked section + section { margin-top: -18px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<main id="main">
+  <section data-section="intro"><div class="text"><h1>Five blocks on one ground</h1><p>Each block below rises a little into place as it comes up.</p></div><div class="panel" aria-hidden="true"></div></section>
+  <section data-section="one" data-move="rise"><div class="text"><h2>One</h2><p>The first block that rises.</p></div><div class="panel" aria-hidden="true"></div></section>
+  <section data-section="two" data-move="rise"><div class="text"><h2>Two</h2><p>The second block that rises.</p></div><div class="panel" aria-hidden="true"></div></section>
+  <section data-section="three" data-move="rise"><div class="text"><h2>Three</h2><p>The third block that rises.</p></div><div class="panel" aria-hidden="true"></div></section>
+  <section data-section="four" data-move="rise"><div class="text"><h2>Four</h2><p>The last block that rises.</p></div><div class="panel" aria-hidden="true"></div></section>
+</main>
+<script>
+// One loop, read from scroll (no smoothing): each block starts RISE of the screen low and reaches its place over
+// SPAN of the screen. GROW, when set, scales a block's panel from GROW to 1 over the same span.
+const RISE = 0.08, SPAN = 0.45, GROW = 0;
+addEventListener('scroll', () => { if (scrollY > 1500) document.documentElement.classList.add('tucked'); }, { passive: true });
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const flowTop = e => { let y = 0; for (let n = e; n; n = n.offsetParent) y += n.offsetTop; return y; };
+const blocks = [...document.querySelectorAll('[data-move]')].map(el => ({ el, panel: el.querySelector('.panel') }));
+function frame() {
+  const vh = innerHeight;
+  for (const b of blocks) {
+    const p = Math.max(0, Math.min(1, (vh - (flowTop(b.el) - scrollY)) / (SPAN * vh)));
+    const v = 1 - Math.pow(1 - p, 3);
+    b.el.style.translate = `0 ${(RISE * vh * (1 - v)).toFixed(1)}px`;
+    if (GROW) b.panel.style.scale = (GROW + (1 - GROW) * v).toFixed(4);
+  }
+  requestAnimationFrame(frame);
+}
+if (!still) requestAnimationFrame(frame);
+</script>
+</body>
+</html>

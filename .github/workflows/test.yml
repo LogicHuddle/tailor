@@ -1,0 +1,43 @@
+name: Tests
+
+# Run the engine tests before anything is merged into main,
+# and again after it lands.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: node --test engine/test/
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The tests drive headless Chrome, which the runner image already has.
+      # Ubuntu 24.04 blocks the user namespaces Chrome's sandbox needs; allow them.
+      - name: Let Chrome use its sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Show Node and Chrome versions
+        run: |
+          node --version
+          google-chrome --version
+
+      # No npm dependencies to install: the tools use Node built-ins only.
+      - name: Run the tests
+        run: npm test

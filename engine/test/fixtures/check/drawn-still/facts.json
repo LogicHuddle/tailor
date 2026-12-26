@@ -1,0 +1,12 @@
+{
+  "mode": "idea",
+  "slug": "drawn-still",
+  "subject": {
+    "name": "Fenmouth Bakehouse",
+    "kind": "business",
+    "location": "Fenmouth"
+  },
+  "note": "drawn-good with its still missing from disk: the img points at a file that is not there.",
+  "facts": [],
+  "contrast_pairs": []
+}

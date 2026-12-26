@@ -1,0 +1,33 @@
+{
+  "name": "tailor-designs",
+  "version": "0.1.0",
+  "description": "Builds animated websites for any business from a name, a link or an idea. Drafts one design in about 15 minutes, or runs the full studio process: designs, builds, checks and polishes a one-page website.",
+  "author": "Siddharth Deshpande",
+  "private": false,
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/LogicHuddle/tailor#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LogicHuddle/tailor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/LogicHuddle/tailor/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    ".claude-plugin",
+    "skills",
+    "agents",
+    "playbook",
+    "engine/kit",
+    "engine/tools"
+  ],
+  "scripts": {
+    "test": "node engine/test/run.mjs",
+    "test:quick": "node engine/test/run.mjs --quick",
+    "scrub": "node engine/tools/scrub.mjs",
+    "prepublishOnly": "node engine/tools/scrub.mjs"
+  }
+}

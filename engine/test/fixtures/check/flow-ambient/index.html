@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambient loop</title>
+<meta name="description" content="A fictional page whose only movement runs on its own, with nothing tied to the scroll.">
+<meta name="theme-color" content="#F3EFE6">
+<style>
+:root { --paper: #F3EFE6; --ink: #1F1B16; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 Georgia, serif; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.skip { position: absolute; left: 8px; top: -60px; padding: 12px 16px; background: var(--ink); color: var(--paper); }
+.skip:focus { top: 8px; }
+section { min-height: 760px; padding: 48px 0; }
+section > h1, section > h2, section > p { max-width: 760px; margin-left: auto; margin-right: auto; padding: 0 20px; }
+canvas { display: block; width: 100%; height: 400px; margin-top: 24px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<main id="main">
+  <section data-section="one">
+    <h1>A loop that runs on its own</h1>
+    <p>The bands below drift whether or not the page scrolls.</p>
+    <canvas aria-hidden="true" width="360" height="190"></canvas>
+  </section>
+  <section data-section="two">
+    <h2>More of the same</h2>
+    <p>Still nothing here follows the scroll.</p>
+    <canvas aria-hidden="true" width="360" height="190"></canvas>
+  </section>
+  <section data-section="three">
+    <h2>And again</h2>
+    <p>The page still reads as dead scroll.</p>
+    <canvas aria-hidden="true" width="360" height="190"></canvas>
+  </section>
+</main>
+<script>
+// One loop draws every canvas from the clock alone: ambient motion, never scroll-linked.
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pens = [...document.querySelectorAll('canvas')].map(c => c.getContext('2d'));
+function draw(t) {
+  for (const g of pens) {
+    const { width: w, height: h } = g.canvas;
+    g.fillStyle = '#1F1B16'; g.fillRect(0, 0, w, h);
+    for (let i = -1; i < 9; i++) {
+      g.fillStyle = i % 2 ? '#8A3B12' : '#E8C9A0';
+      g.fillRect(((i * 48 + t / 8) % (w + 96)) - 48, 0, 24, h);
+    }
+  }
+}
+function frame(t) { draw(t); requestAnimationFrame(frame); }
+if (still) draw(0); else requestAnimationFrame(frame);
+</script>
+</body>
+</html>

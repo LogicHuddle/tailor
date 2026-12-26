@@ -1,0 +1,13 @@
+{
+  "mode": "idea",
+  "slug": "harrow-lane-bindery",
+  "subject": { "name": "Harrow Lane Bindery", "kind": "business", "location": "Fenmouth" },
+  "note": "Fictional test fixture for engine/tools/check.mjs.",
+  "facts": [
+    { "id": "since", "text": "Mending books by hand since 1998", "status": "sample" },
+    { "id": "spine", "text": "A new spine costs from £40", "status": "sample" },
+    { "id": "time", "text": "Most repairs take 3 weeks", "status": "sample" },
+    { "id": "address", "text": "4 Harrow Lane, Fenmouth", "status": "sample" }
+  ],
+  "contrast_pairs": [["--ink", "--paper"], ["--rust", "--paper"], ["--on-night", "--night"]]
+}

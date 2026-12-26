@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus fails</title>
+<meta name="description" content="A fictional page that fails one check on purpose.">
+<meta name="theme-color" content="#F3EFE6">
+<style>
+:root { --paper: #F3EFE6; --ink: #1F1B16; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 Georgia, serif; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.skip { position: absolute; left: 8px; top: -60px; padding: 12px 16px; background: var(--ink); color: var(--paper); }
+.skip:focus { top: 8px; }
+section { padding: 32px 20px; max-width: 960px; margin: 0 auto; }
+@media (prefers-reduced-motion: reduce) { * { transition: none; } }
+.hidden-box { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.plain:focus { outline: none; }
+#visible-plain:focus { outline: none; }
+.tint:has(#visible-plain:focus) { color: #B00020; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<main id="main">
+  <section>
+    <h1>Focus that goes missing</h1>
+    <p>The link below stays inside a clipped box when it has focus.</p>
+    <div class="hidden-box"><a href="#main" id="lost-link">A link nobody can see</a></div>
+    <p>The button below shows no ring when it has focus.</p>
+    <button type="button" class="plain" id="ringless">Open the notes</button>
+    <p>The checkbox below is visually hidden and its label shows nothing when it has focus.</p>
+    <input type="checkbox" id="hidden-check" class="visually-hidden"><label for="hidden-check">Send me notes</label>
+    <p>The text field below is visible, has no ring, and only its label changes colour.</p>
+    <label class="tint" for="visible-plain">Your name</label> <input type="text" id="visible-plain" autocomplete="name">
+  </section>
+</main>
+</body>
+</html>

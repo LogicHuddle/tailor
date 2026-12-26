@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hard joins</title>
+<meta name="description" content="A fictional page whose sections meet at hard edges and never move.">
+<meta name="theme-color" content="#F3EFE6">
+<style>
+:root { --paper: #F3EFE6; --ink: #1F1B16; --night: #1D1A16; --on-night: #F3EFE6; --moss: #2F4A3A; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 Georgia, serif; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.skip { position: absolute; left: 8px; top: -60px; padding: 12px 16px; background: var(--ink); color: var(--paper); }
+.skip:focus { top: 8px; }
+section { min-height: 760px; padding: 64px 20px; }
+section > * { max-width: 760px; margin-left: auto; margin-right: auto; }
+#intro { background: var(--paper); }
+#work { background: var(--night); color: var(--on-night); }
+#visit { background: var(--moss); color: var(--on-night); }
+/* Decoys across the joins that are not overlaps: a full-page layer, an empty spacer, and a block hidden by its parent. */
+main { position: relative; }
+#intro, #work { position: relative; }
+.layer { position: absolute; inset: 0; background-image: linear-gradient(transparent, transparent); pointer-events: none; }
+.spacer { position: absolute; left: 0; right: 0; bottom: -100px; height: 200px; pointer-events: none; }
+.hidden-by-parent { opacity: 0; }
+.hidden-by-parent div { position: absolute; left: 20px; bottom: -80px; width: 200px; height: 160px; background: #8A3B12; }
+@media (prefers-reduced-motion: reduce) { * { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<main id="main">
+  <div class="layer" aria-hidden="true"></div>
+  <section id="intro" data-section="intro">
+    <h1>Three blocks stacked one on another</h1>
+    <p>Each section has its own flat ground. Nothing crosses from one to the next and nothing moves while the page scrolls.</p>
+    <div class="spacer" aria-hidden="true"></div>
+  </section>
+  <section id="work" data-section="work">
+    <h2>The work</h2>
+    <p>This block starts where the last one stopped, at a straight edge.</p>
+    <div class="hidden-by-parent" aria-hidden="true"><div></div></div>
+  </section>
+  <section id="visit" data-section="visit">
+    <h2>Visit</h2>
+    <p>And this one starts at another straight edge.</p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "slug": "broken-fixture",
+  "note": "Fictional test fixture. Not a real business.",
+  "subject": { "name": "Broken Fixture", "kind": "business", "what": "A page with known faults." },
+  "facts": [ { "id": "one", "status": "found", "text": "Fixes things.", "source": "https://broken.example/" } ]
+}

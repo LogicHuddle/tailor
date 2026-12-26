@@ -1,0 +1,10 @@
+{
+  "mode": "idea",
+  "slug": "first-screen",
+  "subject": { "name": "Harrow Lane Bindery", "kind": "business", "location": "Fenmouth" },
+  "note": "Fictional test fixture for the first screen check in engine/tools/check.mjs. The tests move or remove the main action.",
+  "facts": [
+    { "id": "address", "text": "4 Harrow Lane, Fenmouth", "status": "sample" }
+  ],
+  "contrast_pairs": [["--ink", "--paper"]]
+}

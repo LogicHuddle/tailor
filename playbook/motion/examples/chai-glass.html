@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living hero example: chai glass</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#17686a;color:#fff6e0;font:400 19px/1.45 "Trebuchet MS",Verdana,sans-serif}
+.track{height:320vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.copy{position:absolute;left:clamp(20px,6vw,110px);top:50%;transform:translateY(-62%);width:min(44vw,600px)}
+h1{margin:0 0 14px;font-size:clamp(44px,6vw,92px);line-height:1;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0 0 24px;max-width:30em}
+.cta{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;background:#f3bd4f;color:#3a1c05;font-weight:700;text-decoration:none}
+.cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.next{padding:16vh clamp(20px,6vw,110px);background:#d6942f;color:#3a1c05}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+  .copy{left:20px;right:20px;width:auto;top:67%;transform:none;color:#331703}
+  h1{font-size:clamp(34px,10vw,64px);margin-bottom:8px}p{margin-bottom:14px;font-size:17px}
+  .cta{background:#5a2408;color:#fff6e0}
+}
+@media(prefers-reduced-motion:reduce){.track{height:auto}.stage{position:relative}}
+</style>
+</head>
+<body>
+<section class="track" id="track">
+  <div class="stage">
+    <canvas id="hero" role="img" aria-label="Chai pouring into a ribbed glass until it is full and steaming"></canvas>
+    <div class="copy"><h1>Your 4&nbsp;pm, sorted.</h1><p>Ginger, cardamom and proper strong tea, poured fresh.</p><a class="cta" href="#next">Order chai</a></div>
+  </div>
+</section>
+<section class="next" id="next"><p>The rest of the page starts here.</p></section>
+<script>
+/* OBJECT: a chai glass that fills. t = where we are in the story (0 empty, 7.6 full and steaming, 10 empty again).
+   live = seconds on the wall clock; it only moves the stream's shimmer, froth and steam, never the story. */
+function ChaiGlass(cv, { x: CX, base: BASE, scale: S }) {
+const g0 = cv.getContext('2d'), W = cv.width, H = cv.height;
+const T = 10, ON = .35, OFF = 6.3, OUT = [9.5, 9.75], G = 4200, V0 = 700;
+const CH = 375, RIM = 138, FULL = .86, RY = .2, YT = -BASE / S - 60;          // cup height, rim radius; YT = above the frame
+const layer = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;
+const ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+const rnd = n => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
+const n1 = x => { const i = Math.floor(x), f = x - i; return mix(rnd(i), rnd(i + 1), f * f * (3 - 2 * f)) * 2 - 1; };
+const FLOOR = .065, out = h => mix(104, RIM, h) - 7 * Math.max(0, 1 - h / .025) ** 2, ins = h => out(h) - 9, Y = h => -h * CH;
+const inn = ins;          // inside curves in to a rounded floor
+const stops = (q, a) => (a.forEach(s => q.addColorStop(...s)), q);
+
+const bg = layer(W, H); {
+  const b = bg.getContext('2d'), ty = BASE - 96 * S, cx = CX;
+  b.fillStyle = '#17686a'; b.fillRect(0, 0, W, H);
+  for (let i = 0; i < 700; i++) { b.fillStyle = `rgba(${rnd(i) > .5 ? '255,255,255' : '0,30,30'},${.008 + rnd(i + 9) * .016})`; b.fillRect(rnd(i + 1e3) * W - 100, rnd(i + 2e3) * ty, 60 + rnd(i + 3e3) * 320, 2 + rnd(i + 4e3) * 9); }
+  b.fillStyle = stops(b.createRadialGradient(cx, ty - 230 * S, 30, cx, ty - 200 * S, Math.max(W, H) * .62), [[0, 'rgba(120,200,180,.5)'], [.35, 'rgba(70,160,150,.2)'], [.7, 'rgba(0,40,45,.25)'], [1, 'rgba(0,22,28,.6)']]); b.fillRect(0, 0, W, ty);
+  b.fillStyle = stops(b.createLinearGradient(0, ty, 0, H), [[0, '#c98a2b'], [.35, '#efb84a'], [1, '#d6942f']]); b.fillRect(0, ty, W, H);
+  for (let i = 0; i < 260; i++) { b.fillStyle = `rgba(${rnd(i) > .45 ? '255,245,210' : '120,60,10'},${.03 + rnd(i + 5) * .05})`; b.fillRect(rnd(i + 50) * W - 80, ty + rnd(i + 70) * (H - ty), 40 + rnd(i + 90) * 260, 1 + rnd(i + 20) * 2); }
+  b.fillStyle = 'rgba(255,238,190,.6)'; b.fillRect(0, ty, W, 3);
+  b.fillStyle = stops(b.createRadialGradient(cx, BASE, 100, cx, BASE, Math.max(W * .62, 700)), [[0, 'rgba(60,20,0,0)'], [1, 'rgba(60,20,0,.42)']]); b.fillRect(0, ty, W, H);
+  // the glass stands straight on the table
+  b.save(); b.translate(cx, BASE); b.scale(S, S);
+  const el = (x, y, rx, ry, f) => { b.beginPath(); b.ellipse(x, y, rx, ry, 0, 0, 7); b.fillStyle = f; b.fill(); };
+  // soft shadows are gradients, not ctx.filter, so they look the same in every browser
+  const soft = (x, y, rx, ry, a) => { b.save(); b.translate(x, y); b.scale(1, ry / rx); el(0, 0, rx, rx, stops(b.createRadialGradient(0, 0, 0, 0, 0, rx), [[0, `rgba(60,22,0,${a})`], [.55, `rgba(60,22,0,${a * .7})`], [1, 'rgba(60,22,0,0)']])); b.restore(); };
+  soft(48, 12, 205, 42, .55); soft(4, 5, 122, 28, .7); b.restore();
+}
+
+const FALL = y => (-V0 + Math.sqrt(V0 * V0 + 2 * G * (y - YT))) / G, LAND = FALL(Y(FLOOR));
+const levelAt = t => { const p = clamp((t - ON - LAND) / (OFF - ON)); return mix(FLOOR + .004, FULL, Math.pow(p, .86) * (1 - ss(8.3, 9.75, t))); };
+const path = (g, f, h0, h1, tilt = 0) => {                                    // outline of a round vessel between two heights
+  g.beginPath(); const N = 40, w = f(h1), a = f(h0);
+  for (let i = 0; i <= N; i++) { const h = mix(h1, h0, i / N); g.lineTo(-f(h), Y(h) - (i ? 0 : tilt * w)); }
+  if (a > 1) g.ellipse(0, Y(h0), a, a * RY, 0, Math.PI, 0, true);
+  for (let i = N; i >= 0; i--) { const h = mix(h1, h0, i / N); g.lineTo(f(h), Y(h) + (i ? 0 : tilt * w)); }
+};
+
+function stream(g, t, surf, live) {
+  const flow = te => ss(ON, ON + .22, te) * (1 - ss(OFF - .7, OFF, te)), end = FALL(surf + 4), L = [], R = [], M = [];
+  for (let i = 0; i <= 90; i++) {
+    const a = end * i / 90, te = t - a, f = flow(te); if (f <= .012) { if (L.length) break; continue; }
+    const y = YT + V0 * a + G * a * a / 2, v = V0 + G * a, w = 18 * Math.pow(V0 / v, .24) * Math.sqrt(f) * (1 + .12 * n1((te + live) * 13) + .05 * n1((te + live) * 37));
+    const x = (4 * n1((te + live) * 5) + 2.5 * Math.sin((te + live) * 23)) * i / 90; L.push([x - w, y]); R.push([x + w, y]); M.push([x, y, w, te + live]);
+  }
+  if (M.length < 2) return 0;
+  g.beginPath(); L.concat(R.reverse()).forEach(p => g.lineTo(...p)); g.closePath();
+  g.fillStyle = stops(g.createLinearGradient(-20, 0, 20, 0), [[0, '#9c5220'], [.3, '#cf8443'], [.6, '#b96b2f'], [1, '#7f3f14']]); g.fill();
+  const band = (o, s, wob, col) => { const c = p => p[0] + p[2] * (o + wob * n1(p[3] * 11 + o * 9)); g.beginPath(); M.forEach(p => g.lineTo(c(p) - p[2] * s, p[1])); [...M].reverse().forEach(p => g.lineTo(c(p) + p[2] * s * (1 + .5 * n1(p[3] * 19)), p[1])); g.fillStyle = col; g.fill(); };
+  band(.6, .2, .1, 'rgba(95,42,10,.45)'); band(-.3, .24, .16, 'rgba(238,178,112,.75)'); band(.18, .08, .22, 'rgba(240,186,126,.5)'); band(-.42, .08, .1, 'rgba(255,242,216,.95)');
+  const e = M[M.length - 1]; return e[1] > surf - 16 ? e[2] / 14 : 0;
+}
+
+const lc = layer(W, H), lg = lc.getContext('2d');
+function chai(t, live) {
+  const g = lg, q = t + live, age0 = (i, gap, n) => (((q - i * gap) % (n * gap)) + n * gap) % (n * gap), lv = levelAt(t), wet = t > ON + LAND, sw = inn(lv), sy = Y(lv), ry = sw * RY;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.setTransform(S, 0, 0, S, CX, BASE);
+  const pour = ss(ON + LAND, ON + LAND + .3, t) * (1 - ss(OFF + .1, OFF + .6, t)), after = Math.max(0, t - OFF - .2);
+  const tilt = (.012 * Math.sin(q * 7.3) * pour + .03 * Math.sin(after * 8) * Math.exp(-after * 1.5) * ss(0, .15, after));
+  if (wet) {
+    path(g, inn, FLOOR, lv, tilt); g.save(); g.clip();
+    g.fillStyle = stops(g.createLinearGradient(-RIM, 0, RIM, 0), [[0, '#6f330d'], [.14, '#a35521'], [.36, '#cd8444'], [.6, '#bf7236'], [.86, '#94501d'], [1, '#622c0a']]); g.fillRect(-RIM, -CH, RIM * 2, CH + 60);
+    g.fillStyle = stops(g.createLinearGradient(0, sy, 0, 10), [[0, 'rgba(255,205,140,.25)'], [.3, 'rgba(255,205,140,0)'], [1, 'rgba(60,20,0,.45)']]); g.fillRect(-RIM, -CH, RIM * 2, CH + 60);
+    // air carried under by the fall
+    for (let i = 0; i < 130; i++) { const a = age0(i, .046, 130), life = .5 + rnd(i) * .7; if (a > life || !pour) continue; const u = a / life, dep = Math.min(210, Y(FLOOR) - sy + 6) * (.35 + .65 * rnd(i + 3)); const yy = sy + 16 + dep * Math.sin(u * Math.PI * .94), xx = (rnd(i + 8) - .5) * (30 + 190 * u); g.beginPath(); g.arc(xx, yy, 2 + 5 * rnd(i + 14) ** 2, 0, 7); g.fillStyle = `rgba(250,212,156,${.42 * pour * Math.sin(u * Math.PI)})`; g.fill(); }
+    if (pour) { g.fillStyle = stops(g.createRadialGradient(0, sy + 20, 4, 0, sy + 50, 120), [[0, `rgba(248,200,140,${.5 * pour})`], [1, 'rgba(248,200,140,0)']]); g.fillRect(-150, sy, 300, 190); }
+    g.restore();
+    // surface
+    g.save(); g.translate(0, sy); g.transform(1, tilt, 0, 1, 0, 0); g.beginPath(); g.ellipse(0, 0, sw, ry, 0, 0, 7);
+    g.fillStyle = stops(g.createLinearGradient(-sw, 0, sw, 0), [[0, '#c07d40'], [.38, '#e2a968'], [1, '#ad6a31']]); g.fill(); g.save(); g.clip();
+    for (let i = 0; i < 5; i++) { const p = (q * 1.35 + i / 5) % 1; g.beginPath(); g.ellipse(0, 0, sw * p, ry * p, 0, 0, 7); g.strokeStyle = `rgba(255,230,188,${.55 * (1 - p) * pour})`; g.lineWidth = 4; g.stroke(); }
+    for (let i = 0; i < 330; i++) {
+      const born = ON + LAND + .08 + (OFF - ON) * i / 330, age = t - born; if (age < 0) continue;
+      const keep = i % 3 === 0, life = keep ? 60 : 1.6 + rnd(i) * 4, al = clamp(age * 7) * clamp((life - age) * 2); if (al <= 0) continue;
+      const far = mix(.08, keep ? .9 + .08 * rnd(i + 7) : .4 + .55 * rnd(i + 7), 1 - Math.exp(-age * 1.8)), an = rnd(i + 31) * 6.283 + .5 * (1 - Math.exp(-age * .5)), r = 2.4 + 7 * rnd(i + 77) ** 2.4, x = Math.cos(an) * far * sw, y = Math.sin(an) * far * ry;
+      g.globalAlpha = al; g.beginPath(); g.ellipse(x, y, r, r * .55, 0, 0, 7); g.fillStyle = 'rgba(244,208,154,.85)'; g.fill(); g.lineWidth = .8; g.strokeStyle = 'rgba(150,84,36,.5)'; g.stroke(); g.beginPath(); g.ellipse(x - r * .28, y - r * .18, r * .34, r * .18, 0, 0, 7); g.fillStyle = '#fff8e8'; g.fill();
+    }
+    g.globalAlpha = 1; g.restore(); g.beginPath(); g.ellipse(0, 0, sw - 1.5, ry - 1, 0, 0, 7); g.lineWidth = 3; g.strokeStyle = 'rgba(250,216,164,.75)'; g.stroke(); g.restore();
+  }
+  const hit = stream(g, t, sy, live);
+  if (hit) {
+    g.save(); g.translate(0, sy + 1);                                          // churned collar where it lands
+    for (let i = 0; i < 16; i++) { const an = i / 16 * 6.283 + q * 2, r = 20 + 9 * n1(q * 9 + i * 3.1); g.beginPath(); g.ellipse(Math.cos(an) * r * hit, Math.sin(an) * r * .3 * hit, 8, 5, 0, 0, 7); g.fillStyle = 'rgba(255,234,198,.7)'; g.fill(); }
+    g.restore();
+  }
+  for (let i = 0; i < 120; i++) { if (pour < .3) break; const a = age0(i, .05, 120), u = 170 + 260 * rnd(i) ** 1.6, vx = (rnd(i + 200) - .5) * 330; const h = u * a - 800 * a * a; if (h < 0) continue; g.beginPath(); g.ellipse(vx * a, sy - h, 2 + 3 * rnd(i + 5), 2.4 + 3.4 * rnd(i + 5), 0, 0, 7); g.fillStyle = '#cf8745'; g.fill(); }
+  return [lv, sy];
+}
+
+const st = layer(Math.ceil(W / 14), Math.ceil(H / 14)), sg = st.getContext('2d');
+function steam(t, sy, live) {
+  const amt = ss(2.2, 7, t) * (1 - ss(8, 9.5, t)); sg.setTransform(1, 0, 0, 1, 0, 0); sg.clearRect(0, 0, W, H); if (amt < .005) return;
+  sg.setTransform(S / 14, 0, 0, S / 14, CX / 14, BASE / 14); const q = t + live;   // drawn at 1/14 size: scaling it up is the blur
+  for (let j = 0; j < 5; j++) { const A = [], B = [], x0 = (j - 2) * 38, hi = 400 + 60 * rnd(j + 3);
+    for (let i = 0; i <= 30; i++) { const u = i / 30, w = (9 + 36 * u) * (.75 + .45 * n1(u * 3.4 - q * .8 + j * 9)), x = x0 * (1 - u * .35) + u * (90 * n1(u * 1.8 - q * .5 + j * 17) + 34 * n1(u * 4.6 - q * .85 + j * 5)), y = sy - 8 - u * hi; A.push([x - w, y]); B.unshift([x + w, y]); }
+    sg.beginPath(); A.concat(B).forEach(p => sg.lineTo(...p)); sg.fillStyle = stops(sg.createLinearGradient(0, sy, 0, sy - hi), [[0, 'rgba(255,250,240,0)'], [.2, `rgba(255,250,240,${.42 * amt})`], [1, 'rgba(255,250,240,0)']]); sg.fill(); }
+  g0.imageSmoothingQuality = 'high'; g0.drawImage(st, 0, 0, st.width * 14, st.height * 14);
+}
+
+function render(t, live = 0) {
+  t = ((t % T) + T) % T; const g = g0, k = 1 - ss(OUT[0], OUT[1], t); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(bg, 0, 0);
+  const [lv, sy] = chai(t, live), full = clamp((lv - FLOOR) / .3) * k; const set = () => g.setTransform(S, 0, 0, S, CX, BASE);
+  set();
+  if (full) { g.save(); g.translate(70, 18); g.scale(1, .2); g.globalCompositeOperation = 'multiply'; g.fillStyle = stops(g.createRadialGradient(0, 0, 20, 0, 0, 210), [[0, `rgba(225,140,60,${.75 * full})`], [1, 'rgba(255,220,170,0)']]); g.beginPath(); g.arc(0, 0, 215, 0, 7); g.fill(); g.restore(); }
+  // far wall of the glass
+  path(g, out, 0, 1); g.ellipse(0, Y(1), RIM, RIM * RY, 0, 0, Math.PI, true);
+  g.fillStyle = stops(g.createLinearGradient(-RIM, 0, RIM, 0), [[0, 'rgba(225,250,245,.4)'], [.16, 'rgba(225,250,245,.1)'], [.82, 'rgba(225,250,245,.08)'], [1, 'rgba(225,250,245,.36)']]); g.fill();
+  g.beginPath(); g.ellipse(0, Y(1), RIM - 8, (RIM - 8) * RY, 0, 0, 7); g.fillStyle = 'rgba(8,50,52,.18)'; g.fill();
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = k; g.drawImage(lc, 0, 0); g.globalAlpha = 1; set();
+  // near wall: solid base, reflections, rim
+  path(g, out, 0, FLOOR + .05); g.ellipse(0, Y(FLOOR + .05), out(FLOOR + .05), out(FLOOR + .05) * RY, 0, 0, Math.PI); g.fillStyle = stops(g.createLinearGradient(-130, 0, 130, 0), [[0, 'rgba(240,255,250,.7)'], [.25, 'rgba(120,165,155,.3)'], [.5, 'rgba(255,255,255,.5)'], [.78, 'rgba(90,130,120,.3)'], [1, 'rgba(240,255,250,.65)']]); g.fill();
+  if (full) { g.fillStyle = `rgba(190,98,30,${.5 * full})`; g.fill(); }
+  const F = 9, top = .46, X = (a, h) => out(h) * Math.sin(a), Yy = (a, h) => Y(h) + out(h) * RY * Math.cos(a);
+  for (let i = 0; i < F; i++) {
+    const a = (-.5 + i / F) * Math.PI, b = (-.5 + (i + 1) / F) * Math.PI, m = (a + b) / 2;
+    g.beginPath(); g.moveTo(X(a, .015), Yy(a, .015)); g.lineTo(X(a, top), Yy(a, top)); g.quadraticCurveTo(X(m, top + .075), Yy(m, top + .075), X(b, top), Yy(b, top)); g.lineTo(X(b, .015), Yy(b, .015)); g.closePath();
+    g.fillStyle = stops(g.createLinearGradient(X(a, top), 0, X(b, top) + .01, 0), [[0, 'rgba(255,255,255,.36)'], [.22, 'rgba(255,255,255,.09)'], [.7, 'rgba(50,20,0,.05)'], [1, 'rgba(50,20,0,.25)']]); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 1.3; g.stroke();
+  }
+  const shine = (a, b, h0, h1, al) => { g.beginPath(); for (let i = 0; i <= 24; i++) { const h = mix(h0, h1, i / 24); g.lineTo(out(h) * a, Y(h) + out(h) * RY * Math.sqrt(1 - a * a)); } for (let i = 24; i >= 0; i--) { const h = mix(h0, h1, i / 24); g.lineTo(out(h) * b, Y(h) + out(h) * RY * Math.sqrt(1 - b * b)); } g.closePath(); g.fillStyle = stops(g.createLinearGradient(0, Y(h1), 0, Y(h0)), [[0, `rgba(255,255,255,${al})`], [1, `rgba(255,255,255,${al * .15})`]]); g.fill(); };
+  shine(-.86, -.7, .16, .9, .62); shine(-.64, -.605, .3, .9, .45); shine(.8, .87, .22, .88, .34);
+  path(g, out, 0, 1); g.lineWidth = 2.4; g.strokeStyle = 'rgba(240,255,250,.65)'; g.stroke();
+  g.beginPath(); g.ellipse(0, Y(1), RIM - 3, (RIM - 3) * RY, 0, 0, 7); g.lineWidth = 8; g.strokeStyle = 'rgba(210,240,236,.5)'; g.stroke(); g.lineWidth = 2.4; g.strokeStyle = 'rgba(255,255,255,.95)'; g.stroke();
+  // the stream passes in front of the far rim but behind the near one, so redraw only its upper part
+  g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.beginPath(); g.rect(CX - 60 * S, 0, 120 * S, BASE + Y(1) * S); g.clip(); g.globalAlpha = k; g.drawImage(lc, 0, 0); g.restore();
+  steam(t, sy, live);
+}
+return render;
+}
+
+/* DRIVER: the same for every object. Only START, END and place() change. */
+{
+const START = .5, END = 7.6;                                   // the part of the story that scroll plays
+const cv = document.getElementById('hero'), track = document.getElementById('track');
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const place = (w, h) => w <= 760 || w <= h                     // where the object stands, per screen shape
+  ? { x: w * .5, base: h * .62, scale: Math.min(w * .0021, h * .00098) }
+  : { x: w * .72, base: h * .88, scale: h * .00128 };
+let render, shown = null, last = 0, live = 0, seen = true, size = '';
+
+function fit() {                                               // redraw at the screen's real pixel size
+  const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), key = [r.width, r.height, d].join();
+  if (key === size || !r.width) return; size = key;
+  cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+  render = ChaiGlass(cv, place(cv.width, cv.height));
+  if (still) render(END); else if (shown !== null) render(shown, live);
+}
+const progress = () => { const r = track.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / Math.max(1, (r.height - innerHeight) * .92))); };
+function tick(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (seen) {
+    const want = START + (END - START) * progress();
+    shown = shown === null ? want : shown + (want - shown) * (1 - Math.exp(-dt * 9));   // same smoothing at any frame rate
+    live += dt; render(shown, live);
+  }
+  requestAnimationFrame(tick);
+}
+new ResizeObserver(fit).observe(cv); fit();
+if (!still) { new IntersectionObserver(e => seen = e[0].isIntersecting).observe(cv); requestAnimationFrame(tick); }
+window.__hero = { draw: (t, l = 0) => { seen = false; render(t, l); }, resume: () => seen = true };   // for tests and video export
+}
+</script>
+</body>
+</html>

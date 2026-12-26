@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-copy="site.title">Quiet Room: calm tools, made by hand</title>
+<meta name="description" content="A small studio that makes calm tools for desk and home." data-copy-content="site.description">
+<meta name="theme-color" content="#101010">
+<style>
+:root{--ground:#101010;--ink:#f4f1ea;--display:Georgia,serif}
+*{box-sizing:border-box}
+html{background-color:var(--ground)}
+body{margin:0;background:url(assets/dot.png);color:var(--ink);font:18px/1.5 var(--display)}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skip{position:absolute;left:8px;top:-80px;padding:12px 16px;background:var(--ground);color:var(--ink)}
+.skip:focus{top:8px}
+header,main>section,footer{max-width:960px;margin:0 auto;padding:24px 20px}
+main:focus{outline:none}
+nav ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 12px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+<script>
+window.Tailor = (() => {
+  const jobs = [];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let running = false;
+  function frame(t) {
+    for (const job of jobs) job(t);
+    requestAnimationFrame(frame);
+  }
+  return {
+    still,
+    add(fn) {
+      jobs.push(fn);
+      if (!still && !running) { running = true; requestAnimationFrame(frame); }
+    },
+  };
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-copy="site.skip">Skip to the content</a>
+<!-- section:nav -->
+<header>
+  <nav aria-label="Main" data-copy-aria-label="nav.label">
+    <ul>
+      <li><a href="#know-how" data-copy="nav.links.work">Work</a></li>
+      <li><a href="#contact" data-copy="nav.links.contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<!-- /section:nav -->
+<main id="main" tabindex="-1">
+<!-- section:hero -->
+<section class="hero" data-section="hero" data-signature>
+  <h1 data-copy="hero.title">Calm tools, made by hand</h1>
+  <p data-copy="hero.lede">We make <strong>small, quiet things</strong> for desk &amp; home.</p>
+  <img src="assets/dot.png" alt="A dark cloth with a fine weave" data-copy-alt="hero.photo.alt" width="320" height="160">
+  <svg class="hero-mark" viewBox="0 0 120 12" width="120" height="12" aria-hidden="true" focusable="false"><path d="M0 6H120" stroke="#f4f1ea" stroke-width="2"/></svg>
+  <p><a class="buy" href="#know-how" data-copy="hero.buy" data-copy-href="hero.buy_url">See how we work</a></p>
+  <script type="application/json" data-copy-json="hero.words">["calm","<\/script>-safe"]</script>
+  <style>
+  .hero img{display:block;max-width:100%;height:auto;background:url(assets/dot.png)}
+  .hero-mark{display:block;transform-origin:left}
+  .hero .buy{display:inline-flex;align-items:center;min-height:48px}
+  @media (prefers-reduced-motion: reduce){.hero-mark{transform:none}}
+  </style>
+  <script>
+  (() => {
+    const hero = document.querySelector('[data-section="hero"]');
+    const words = JSON.parse(document.querySelector('script[data-copy-json="hero.words"]').textContent);
+    const mark = hero.querySelector('.hero-mark');
+    hero.classList.add('is-live');
+    Tailor.add((t) => {
+      const k = 0.6 + 0.4 * Math.abs(Math.sin(t / 1000 / words.length));
+      mark.style.transform = `scaleX(${k.toFixed(3)})`;
+    });
+  })();
+  </script>
+</section>
+<!-- /section:hero -->
+<!-- section:know-how -->
+<section id="know-how" data-section="know-how">
+  <h2 data-copy="know-how.title">How we work</h2>
+  <ul>
+    <li data-copy="know-how.quote.1">Start with the slow part.</li>
+  </ul>
+  <p data-copy="know-how.note">{braces} &lt; &amp; "quotes"</p>
+  <input type="email" name="email" placeholder="you@example.com" data-copy-placeholder="know-how.email_hint" aria-label="Your email" data-copy-aria-label="know-how.email_label" autocomplete="email">
+  <style>
+  #know-how input{min-height:48px;padding:0 12px;font:inherit;color:var(--ground);background:var(--ink);border:0}
+  </style>
+</section>
+<!-- /section:know-how -->
+</main>
+<!-- section:footer -->
+<footer id="contact" data-section="footer">
+  <p data-copy="footer.note">Write to us. We answer every letter.</p>
+</footer>
+<!-- /section:footer -->
+</body>
+</html>

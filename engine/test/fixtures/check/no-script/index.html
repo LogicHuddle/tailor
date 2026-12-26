@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No script</title>
+<meta name="description" content="A fictional page that fails one check on purpose.">
+<meta name="theme-color" content="#F3EFE6">
+<style>
+:root { --paper: #F3EFE6; --ink: #1F1B16; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 Georgia, serif; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.skip { position: absolute; left: 8px; top: -60px; padding: 12px 16px; background: var(--ink); color: var(--paper); }
+.skip:focus { top: 8px; }
+section { padding: 32px 20px; max-width: 960px; margin: 0 auto; }
+@media (prefers-reduced-motion: reduce) { * { transition: none; } }
+.reveal { opacity: 0; }
+.reveal.in { opacity: 1; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<main id="main">
+  <section>
+    <h1>Content that needs script</h1>
+    <p>This section is written in the page.</p>
+  </section>
+  <section id="built"></section>
+  <section id="faded" class="reveal">
+    <h2>Faded until script runs</h2>
+    <p>This section stays invisible without script.</p>
+  </section>
+</main>
+<script>
+document.getElementById('built').innerHTML = '<h2>Built by script</h2><p>These words only exist once script runs.</p>';
+document.getElementById('faded').classList.add('in');
+</script>
+</body>
+</html>

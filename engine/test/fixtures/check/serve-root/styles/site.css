@@ -1,0 +1,7 @@
+:root { color-scheme: light; }
+body { margin: 0; font: 18px/1.5 system-ui, sans-serif; color: #1f1b16; background: #fffdf8; }
+main { padding: 24px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus-visible { left: 8px; top: 8px; background: #fff; }
+a:focus-visible { outline: 3px solid #1a4fd6; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none; } }

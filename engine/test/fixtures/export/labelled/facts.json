@@ -1,0 +1,8 @@
+{
+  "mode": "idea",
+  "slug": "quiet-room",
+  "subject": { "name": "Quiet Room", "kind": "business", "location": "Fenmouth" },
+  "note": "Fictional test fixture for the export (engine/tools/lib/copy.mjs and the format writers).",
+  "facts": [],
+  "contrast_pairs": [["--ink", "--ground"]]
+}

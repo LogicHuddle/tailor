@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designed joins</title>
+<meta name="description" content="A fictional page whose sections share a ground, overlap, and widen into one another.">
+<meta name="theme-color" content="#F3EFE6">
+<style>
+:root { --paper: #F3EFE6; --ink: #1F1B16; --night: #1D1A16; --on-night: #F3EFE6; --rust: #8A3B12; --moss: #2F4A3A; --sand: #E8C9A0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 Georgia, serif; overflow-x: hidden; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.skip { position: absolute; left: 8px; top: -60px; padding: 12px 16px; background: var(--ink); color: var(--paper); }
+.skip:focus { top: 8px; }
+section { min-height: 1000px; padding: 64px 20px; overflow-x: clip; }
+.text { max-width: 760px; margin: 0 auto 32px; }
+#intro, #method { background: var(--paper); }
+#intro { display: flex; flex-direction: column; padding-bottom: 0; }
+#intro .slab { margin-top: auto; }
+#method { padding-bottom: 0; }
+#work { background: var(--night); color: var(--on-night); padding-top: 220px; }
+#visit { background: var(--moss); color: var(--on-night); padding: 0 0 64px; }
+.slab { height: 520px; width: 46%; background: var(--rust); }
+#work .slab, #visit .slab { background: var(--sand); }
+.card { position: relative; z-index: 1; max-width: 760px; margin: 0 auto -160px; padding: 40px; background: var(--sand); color: var(--ink); min-height: 320px; }
+.menu { position: fixed; inset: 0; background: var(--ink); visibility: hidden; }
+.widen { height: 560px; margin: 0 auto 48px; background: var(--sand); transform-origin: center top; }
+@media (prefers-reduced-motion: reduce) { * { transition: none; } [data-move] { transform: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="menu" aria-hidden="true"></div>
+<main id="main">
+  <section id="intro" data-section="intro">
+    <div class="text"><h1>Sections that hand over to each other</h1><p>The first two share one ground, and the slab at the foot of this one slides as their edge goes by.</p></div>
+    <div class="slab" data-move="slide" aria-hidden="true"></div>
+  </section>
+  <section id="method" data-section="method">
+    <div class="text"><h2>The method</h2><p>A card at the foot of this section reaches into the next one.</p></div>
+    <div class="slab" data-move="slide" aria-hidden="true"></div>
+    <div class="card"><h3>A card across the join</h3><p>It sits on both grounds at once.</p></div>
+  </section>
+  <section id="work" data-section="work">
+    <div class="text"><h2>The work</h2><p>Below, the next section's panel widens as it comes up.</p></div>
+    <div class="slab" data-move="slide" aria-hidden="true"></div>
+  </section>
+  <section id="visit" data-section="visit">
+    <div class="widen" data-move="widen" aria-hidden="true"></div>
+    <div class="text"><h2>Visit</h2><p>The panel above opened from the middle while the page scrolled.</p></div>
+    <div class="slab" data-move="slide" aria-hidden="true"></div>
+  </section>
+</main>
+<script>
+// One loop: smoothed scroll (fine pointer, motion allowed) and the scroll-linked moves. The slabs ease toward
+// their scroll position (lerp, k = 0.1, MOTION.md principle 3); the widen follows the scroll directly.
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const smooth = matchMedia('(hover: hover) and (pointer: fine)').matches && !still;
+let target = scrollY, set = scrollY;
+const room = () => document.documentElement.scrollHeight - innerHeight;
+if (smooth) addEventListener('wheel', e => {
+  if (e.ctrlKey || e.defaultPrevented) return;
+  e.preventDefault();
+  const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1;
+  const from = Math.abs(scrollY - set) > 1 ? scrollY : target;
+  target = Math.max(0, Math.min(room(), from + e.deltaY * unit));
+}, { passive: false });
+const moves = [...document.querySelectorAll('[data-move]')].map(el => ({ el, now: null }));
+function frame() {
+  if (smooth) {
+    if (Math.abs(scrollY - set) > 1) target = scrollY;
+    const d = target - scrollY;
+    if (Math.abs(d) >= 1) { set = scrollY + Math.sign(d) * Math.max(1, Math.abs(d) * 0.11); scrollTo(0, set); }
+    else set = scrollY;
+  }
+  for (const m of moves) {
+    const r = m.el.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
+    if (m.el.dataset.move === 'widen') { m.el.style.transform = `scaleX(${(0.4 + 0.6 * Math.min(1, p * 2)).toFixed(4)})`; continue; }
+    m.now = m.now === null ? p : m.now + (p - m.now) * 0.1;
+    m.el.style.transform = `translateX(${(m.now * 110).toFixed(2)}%)`;
+  }
+  requestAnimationFrame(frame);
+}
+if (!still) requestAnimationFrame(frame);
+</script>
+</body>
+</html>

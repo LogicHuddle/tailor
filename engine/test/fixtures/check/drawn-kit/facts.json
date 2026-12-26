@@ -1,0 +1,12 @@
+{
+  "mode": "idea",
+  "slug": "drawn-kit",
+  "subject": {
+    "name": "Fenmouth Bakehouse",
+    "kind": "business",
+    "location": "Fenmouth"
+  },
+  "note": "drawn-good without the kit: no stops marker, no window.__hero. The canvas stays blank.",
+  "facts": [],
+  "contrast_pairs": []
+}

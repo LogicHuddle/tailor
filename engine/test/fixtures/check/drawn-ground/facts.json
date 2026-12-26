@@ -1,0 +1,8 @@
+{
+  "mode": "idea",
+  "slug": "drawn-ground",
+  "subject": { "name": "Fenmouth Bakehouse", "kind": "business", "location": "Fenmouth" },
+  "note": "Fictional test fixture for the drawn object check in engine/tools/check.mjs: a signature canvas drawn with the kit, a still on disk, a hidden canvas, a pure draw that rests when nothing moves. The drawn-* fixtures each break one of these.",
+  "facts": [],
+  "contrast_pairs": []
+}
