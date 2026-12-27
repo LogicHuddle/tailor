@@ -148,6 +148,8 @@ test('compareSite on the html export of the fixture passes', { skip: noChrome, t
 // ---- a drawn object through the export ----
 // A labelled site whose signature is a drawn object built with the kit, copied into the section's script as a
 // builder does (motion/drawn-object.md, "Build it with the kit"). `script` replaces that script, for the next test.
+// On the phone the words stand at the top, clear of the steam: over it their contrast changed from frame to frame
+// around the 3:1 limit, so the source could pass and the export fail.
 const KIT = fileURLToPath(new URL('../kit/', import.meta.url));
 const drawnPage = (script) => `<!DOCTYPE html>
 <html lang="en">
@@ -193,7 +195,7 @@ window.Tailor = (() => {
   .is-live .stage>.still{display:none}
   .stop{position:absolute;left:24px;top:40%;width:min(38vw,600px)}
   .stop h1,.stop h2{margin:0;font-size:48px}
-  @media(max-width:760px){.still.wide{display:none}.still.phone{display:block}.stop{top:62%;left:16px;right:16px;width:auto}}
+  @media(max-width:760px){.still.wide{display:none}.still.phone{display:block}.stop{top:8%;left:16px;right:16px;width:auto}}
   .is-calm,.track:not(.is-live){height:auto}
   .is-calm .stage,.track:not(.is-live) .stage{position:relative;height:auto}
   .is-calm .stage>canvas,.track:not(.is-live) .stage>.still{position:relative;height:62vh}
