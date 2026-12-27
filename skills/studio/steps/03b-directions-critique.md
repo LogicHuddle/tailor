@@ -22,8 +22,9 @@ On a resume, if `$S/choices/critique.md` already exists and has a verdict, read 
    - the paths of every style and motion file the cards name, under `$P/`;
    - the path of `$P/studies/INDEX.md` and of every study the cards name (`$P/studies/<file>.md`);
    - the path of `$P/MOTION.md`, for its "Block moves" part and principle 16;
+   - the paths under "Recent first screens" from `node "$T/choices.mjs" styles "$S"` (up to 10 recent sites' `check/desktop.png`; none on a first site), for item 13;
    - the answer file: `$S/choices/critique.md`. The critic writes its full answer there itself, and returns only its verdict, the shortlist and one line per numbered finding (id, severity, a few words);
-   - the task: answer `DIRECTIONS.md` §3b, items 0–12, in the fresh-reviewer format of `SCORECARD.md` (verdict first, numbered findings with severities). That includes, for every card, the slot check (for a free card, its bet), the name swap and whether the motion follows from its `motion_from` fact. A card line that states a date, age, hour, count or place with no facts id is a finding. Each card's section ends with the two fixed lines `Name swap: pass | fail — <one line>` and `Verdict: keep | replace` (§3b), which `validate` reads. Then it chooses the three cards the owner sees and writes them on one line, `Shortlist: a, <id>, <id>`, with one line per benched card on why (§3b, "The shortlist").
+   - the task: answer `DIRECTIONS.md` §3b, items 0–13, in the fresh-reviewer format of `SCORECARD.md` (verdict first, numbered findings with severities). That includes, for every card, the slot check (for a free card, its bet), the name swap and whether the motion follows from its `motion_from` fact. A card line that states a date, age, hour, count or place with no facts id is a finding. Each card's section ends with the two fixed lines `Name swap: pass | fail — <one line>` and `Verdict: keep | replace` (§3b), which `validate` reads. Then it chooses the three cards the owner sees and writes them on one line, `Shortlist: a, <id>, <id>`, with one line per benched card on why (§3b, "The shortlist").
 
    Never give it your reasoning, your notes, or which card you prefer beyond what `choices.json` already says.
 
@@ -41,12 +42,14 @@ On a resume, if `$S/choices/critique.md` already exists and has a verdict, read 
    It runs once. A card that fails again (`Name swap: fail` or `Verdict: replace`) is replaced by the best remaining candidate in `directions.md`, with `"unchecked": true` on it in `choices.json`, and no further critic. Do steps 4b and 4c for it yourself: its motion against the brief's "Motion from the images", its block moves and its thread. Add it under "Replaced" with "(unchecked)". The board shows the mark.
 4b. **Fix a motion miss** (item 7): change the motion-led card so it moves the subject's images as the audit allows, and update `directions.md` and `choices.json`.
 4c. **Fix the block moves and the thread** (item 9): a set without the house joins `rise` and `cover` on a page that isn't quiet, a set with no seen move, a `cover` past the hold budget (three a page with the pinned scenes, at most one pinned scene with two covers), or two cards with the same own moves (the set without `rise` and `cover`). Give the card a set that follows from its idea (`03-concept.md` step 9c), and update its **Block moves** line in `directions.md` and `block_moves` in `choices.json`. Where a card has a `thread`, check it follows a real route, starts at the signature's last lit point and ends at the one action; fix it, or take the line out where it carries nothing real.
+4d. **Fix the house style** (item 13). With logo, words and colours removed, would these look like one house style? If yes, change layout, shapes and imagery, not the motion. Give the card another allowed lead style, or show the one it has in the layout, shapes and imagery. Keep its idea, signature and motion level.
+4e. **Fix the colour** (item 14). Is the page louder than this subject needs? If yes, quieten the grounds and keep one strong colour, not the motion. Change `colors` and `colour_strategy` in `choices.json` and the card's colour line in `directions.md`. Keep its idea, style and motion level.
 5. **Answer items 5 and 6 in writing**, under "Answers" at the end of `critique.md`: the missed candidate (take it, or say why not) and the recommendation. If the critic disagrees with the recommendation and you keep it, say so in one sentence in `why_these`, so the owner sees the disagreement (`DIRECTIONS.md` §3b). The recommended card must be shown: if the critic benched it, recommend the shown card it names as strongest. If a replacement or the shortlist changed which card is best, update `recommended` and `recommend_reason`. When a free card is shown, say in `why_these` that it is the Tailor's own idea and what it bets.
 6. **Log the offered cards** (`DIRECTIONS.md` §5): `node "$T/choices.mjs" log "$S"`. It writes one row per card to the directions log beside the site folder, the recommended card as `recommended` and the two left off the shortlist as `benched`. Run it in every mode, after the cards are final. Running it again replaces this site's rows.
 
-   In a batch, another site may log a card while you work, so `log` can report a repeat you could not see before. If it says the recommended card repeats another site's recommended or picked card, do one of these, then run `log` again:
+   In a batch, another site may log a card while you work, so `log` can report a repeat you could not see before. If it says the recommended card repeats another site's recommended or picked card, or that its look is blocked, do one of these, then run `log` again:
    - make another card the recommendation: update `recommended`, rewrite `recommend_reason`, and give the new recommended card the motion `DIRECTIONS.md` asks of a recommended card ("The three dials");
-   - or give the card another lead study, then re-check that card once with a fresh `tailor:critic` in `recheck` mode, as in step 4.
+   - or give the card another lead study (for a blocked lead style or full-bleed photo first screen, another allowed style or another use of the photo; for blocked bold colour, a calm `colour_strategy` and palette; always with the same motion), then re-check that card once with a fresh `tailor:critic` in `recheck` mode, as in step 4.
 
 ## Writes
 
@@ -63,7 +66,7 @@ On a resume, if `$S/choices/critique.md` already exists and has a verdict, read 
 - Every replaced card was re-checked once by a fresh critic, and the re-check is in `critique.md`; a card that failed it again is replaced and marked `unchecked: true`.
 - Every shown card's last section in `critique.md` ends `Name swap: pass` and `Verdict: keep`, or the card is marked `unchecked: true`.
 - Items 5 and 6 are answered in writing.
-- No P1 from item 9 is left, and no two shown cards share a block-move set.
+- No P1 from item 9 or 13 is left, and no two shown cards share a block-move set.
 - `node "$T/choices.mjs" validate "$S"` reports no problems except the missing previews.
 - `node "$T/choices.mjs" log "$S"` has run.
 - Then: `node "$T/state.mjs" done "$S" directions-critique`.

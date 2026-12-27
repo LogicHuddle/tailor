@@ -277,7 +277,7 @@ test('log writes three rows, the recommended one marked, and a re-run replaces t
   assert.equal(rows.length, 3);
   let own = ownRows(dir);
   assert.equal(own.length, 3);
-  assert.match(own[0], /\| a \| familiar \| offered \| rail-stage \| none \| pinned-scenes-and-scroll-stories \| .* \| \d+\/\d+\/\d+ \|$/);
+  assert.match(own[0], /\| a \| familiar \| offered \| rail-stage \| none \| pinned-scenes-and-scroll-stories \| .* \| \d+\/\d+\/\d+ \| skeuomorphism-tactile \| framed \| restrained \|$/);
   assert.match(own[2], /\| c \| pick \| recommended \| canvas \|/);
   logOffered(dir);
   own = ownRows(dir);
@@ -381,7 +381,7 @@ test('CLI: log prints what it wrote', t => {
 });
 
 const draftOf = (skeleton = 'ledger', motion_idea = 'scroll-scrubbed') =>
-  ({ kind: 'business', type: { display: 'Work Sans' }, dials: { variance: 4, motion: 8, density: 5 }, axes: { skeleton, motion_idea } });
+  ({ kind: 'business', type: { display: 'Work Sans' }, dials: { variance: 4, motion: 8, density: 5 }, axes: { skeleton, motion_idea }, styles: ['styles/bauhaus.md'], photo_use: 'none', colour_strategy: 'restrained', colors: { ground: '#F4F2EC', ink: '#14171A', accent: '#1F5C3A' } });
 const writeDraft = (dir, d = draftOf()) => writeFileSync(join(dir, 'design.json'), JSON.stringify(d));
 
 test('log-draft writes one draft row from design.json, and a re-run replaces it', t => {
@@ -488,7 +488,7 @@ test('pick writes design.json equal to the chosen entry, sets picked, and logs o
   let log = readFileSync(logPath, 'utf8');
   assert.match(log, /^# Directions log\n/);
   assert.match(log, /\| date \| slug \| kind \| card \| slot \| status \| skeleton \| lead study \| motion_idea \| display face \| dials V\/M\/D \|/);
-  assert.match(log, /\| fernhill-cycle-works \| business \| b \| different \| picked \| scene \| none \| scroll-scrubbed \| Work Sans \(brand\) \| 7\/9\/3 \|\n$/);
+  assert.match(log, /\| fernhill-cycle-works \| business \| b \| different \| picked \| scene \| none \| scroll-scrubbed \| Work Sans \(brand\) \| 7\/9\/3 \| kinetic-type-poster \| none \| restrained \|\n$/);
 
   pick(dir, 'a', { say: quiet });                 // a re-pick replaces the row
   log = readFileSync(logPath, 'utf8');

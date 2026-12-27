@@ -7,7 +7,7 @@ Tailor is a Claude Code plugin that turns a name, a link or an idea into a one-p
 - `skills/`: the commands `design` (a quick draft), `studio` (the full process), `choices`, `batch` and `export`. The steps of a studio run are in `skills/studio/steps/`.
 - `agents/`: `builder` writes, `reviewer` checks the page and the facts, `critic` judges the designs, the plan and the page.
 - `playbook/`: the design system. Start at `playbook/README.md`. In `styles/`, `sections/`, `motion/`, `studies/` and `industries/`, read `INDEX.md` first and open only what you need.
-- `engine/tools/`: the Node tools. Each file starts with a comment on how to use it. The main ones are `check.mjs` (quality gate), `look.mjs` (screenshots), `choices.mjs` (design choices), `state.mjs` (run state) and `export.mjs`.
+- `engine/tools/`: the Node tools. Each file starts with a comment on how to use it. The main ones are `check.mjs` (quality gate), `look.mjs` (screenshots), `choices.mjs` (design choices and style limits), `restyle.mjs` (a copy in another style), `state.mjs` (run state) and `export.mjs`.
 - `engine/kit/`: drawing code that gets copied into a page.
 - `engine/test/`: the tests and their fixtures.
 - `docs/`: the public guides, their pictures and two demo sites.

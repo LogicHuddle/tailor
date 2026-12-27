@@ -40,6 +40,19 @@ node engine/tools/blocks.mjs split sites/<name>
 # Design choices (also: render, pick <id>)
 node engine/tools/choices.mjs validate sites/<name>
 
+# Styles: which are allowed for a site, and which recent sites used too often
+node engine/tools/choices.mjs styles sites/<name>
+
+# Measure how much of a finished page sits on coloured grounds
+node engine/tools/check.mjs sites/<name> --only colour
+
+# Fill the lead style, photo use and colour strategy of older rows in sites/DIRECTIONS-LOG.md (safe to run again)
+node engine/tools/choices.mjs backfill-styles sites
+
+# Restyle: make the copy, then compare its motion with the original
+node engine/tools/restyle.mjs start sites/<name> --style bauhaus
+node engine/tools/restyle.mjs compare sites/<name> sites/<name>-bauhaus
+
 # Time spent on each step
 node engine/tools/state.mjs times sites/<name>
 
@@ -50,5 +63,9 @@ node engine/tools/brand.mjs https://example.com/
 # Which browser Tailor will use
 node engine/tools/browser.mjs
 ```
+
+The style limits are in `STYLE_LIMITS` in `choices.mjs`: a style rests for 3 sites and leads at most 4 of the last 30, and at most 10 of the last 30 open on a full-bleed photo.
+
+The colour and photo limits are in `LOOK_LIMITS` in `choices.mjs` and `CALM` in `lib/colour.mjs`. A design is calm (a quiet ground, one strong colour, up to 25% of the page on coloured grounds) unless it gives a reason to be bold, and the four sites after a bold one are calm. When 3 of the last 5 sites open with no photo, the next one shows a photo or says why it can't.
 
 Tailor looks for Chrome, then Chromium, Edge and Brave. To use another one, set `CHROME_PATH` to its location.

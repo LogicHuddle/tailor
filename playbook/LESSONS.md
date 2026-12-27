@@ -252,6 +252,24 @@ The numbers are fixed: other files cite them (`LESSONS.md` #8). New lessons sit 
   - Difference is counted on those axes; repeats across sites are matched by skeleton and lead study.
   - What a tool can't judge (the rut, the name swap) the critic records in fixed lines a tool can read.
 
+### 38. A style chosen after the idea is a label, and every site gets the same one
+
+- **The mistake:** in a trial of 50 fast drafts, 34 led with the same photo-led style. The idea came first, was built round a big photo, and the style was written down afterwards to match. The log had no style column, the check compared other things, and the drafts were only told to check. The word "cinematic", asked for as a motion level, was read as a look.
+- **Rule** (`DIRECTIONS.md` §2, "Style before idea", and §5):
+  - The order is the subject's world, the style, the hero idea, the motion. The style is chosen from those `choices.mjs styles` allows.
+  - The lead style shows in the type, layout, shapes, imagery and depth, not only in colour and font.
+  - The log records each site's lead style and photo use, counted by site. A tool refuses a repeat before the build; an instruction to check is not a check.
+  - A refused design changes its look, never its motion. Any style can carry cinematic motion.
+
+### 39. Different styles, all of them loud
+
+- **The mistake:** once a tool made each draft take another style, the next 14 differed and nearly all shouted. Most sat on a strong or mid-tone ground, with a new colour for every section, and 13 of 14 opened with no photo, so flat colour filled the space. The colour guide already asked for a quiet ground and one accent. Nothing measured it, and the critic was told to compare the pages with their colours removed.
+- **Rule** (`COLOR.md`, "Calm by default"):
+  - Colour is calm unless the subject's own thing is colour. The design names its strategy before the build, and a bold one gives its reason.
+  - A tool reads the palette before the build and the page after it. The critic judges the colour as well as the shapes.
+  - A limit on one habit pushes work into the next one. When a rule blocks a look, check what the designs do instead.
+  - A photograph that is framed, cut out or treated comes before flat colour, wherever there is something real to show.
+
 ## Building and checking
 
 ### 11. The builder never reviews its own work

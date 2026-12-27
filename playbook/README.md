@@ -50,7 +50,7 @@ Before the hero, decide what the page must answer, in the order a visitor asks: 
 
 ### 2. Propose three design choices, let the person pick, and find the hero idea inside each
 
-Follow `DIRECTIONS.md`: name the rut, list seven candidates from the subject's world, add candidates from other families and references from outside the category (§2b), turn three into choices (familiar, very different, Tailor's pick) from at least two families (thesis, world, family, dials, first viewport, signature element), have a separate critic review them before any preview (§3b), recommend one and say why these and not others, preview each, and write them to `choices.json`. For candidates' looks and each choice's motion, read `styles/INDEX.md`, `motion/INDEX.md` and `studies/INDEX.md`, then open only the files that fit. `engine/tools/choices.mjs` validates them, renders the picking page and records the pick as `design.json`; everything after is built in the picked design. The hero idea is chosen inside a choice, with the patterns below (motion is one option, not a requirement).
+Follow `DIRECTIONS.md`: name the rut, list seven candidates from the subject's world, choose allowed styles before the hero idea (§2, "Style before idea"), add candidates from other families and references from outside the category (§2b), turn three into choices (familiar, very different, Tailor's pick) from at least two families (thesis, world, family, dials, first viewport, signature element), have a separate critic review them before any preview (§3b), recommend one and say why these and not others, preview each, and write them to `choices.json`. For candidates' looks and each choice's motion, read `styles/INDEX.md`, `motion/INDEX.md` and `studies/INDEX.md`, then open only the files that fit. `engine/tools/choices.mjs` validates them, renders the picking page and records the pick as `design.json`; everything after is built in the picked design. The hero idea is chosen inside a choice, with the patterns below (motion is one option, not a requirement).
 
 Ask: *what does the product do to something?* Then make the hero perform that transformation.
 
@@ -199,7 +199,7 @@ The four looks that model-made pages fall into, whatever the subject, are listed
 - [ ] The brief names the subject, the audience, the one action and the real proof.
 - [ ] The page plan maps every section to a visitor question, with proof from `facts.json` (`STRUCTURE.md`).
 - [ ] The one action works for real: no faked form submission.
-- [ ] Three design choices were proposed and one picked (`DIRECTIONS.md`, `choices.mjs`); the build follows `design.json`; the pick is logged in `sites/DIRECTIONS-LOG.md`, and the recommended card doesn't repeat the skeleton and lead study of a recent recommended or picked card (`DIRECTIONS.md` §5).
+- [ ] Three design choices were proposed and one picked (`DIRECTIONS.md`, `choices.mjs`); the build follows `design.json`; the pick is logged in `sites/DIRECTIONS-LOG.md`, and the recommended card doesn't repeat the skeleton and lead study of a recent recommended or picked card, or lead with a blocked style (`DIRECTIONS.md` §5).
 - [ ] The hero mechanic couldn't be used, unchanged, by a competitor.
 - [ ] Palette roles are defined, colours came from the subject, contrast is proved.
 - [ ] Type is chosen deliberately, with a clear scale and line length under 80ch.

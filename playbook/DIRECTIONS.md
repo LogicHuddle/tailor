@@ -59,6 +59,18 @@ Rules:
 - A candidate that would need invented facts to work (fake stats, fake clients) is dropped now.
 - To widen or test the list, read `styles/INDEX.md`: a style that suits this kind of client can suggest a candidate's look, never replace its world.
 
+### Style before idea
+
+Work in this order: **the subject's world, then the style, then the hero idea, then the motion.** A style named after the idea is only a label: an idea already built round a big photo gets the photo style, site after site.
+
+1. Run `node engine/tools/choices.mjs styles sites/<slug>`. It lists every style with its recent count, and whether it is allowed or blocked and why (§5).
+2. Shortlist **three allowed styles** that suit the subject and its world, and read their files, not only the index.
+3. Pick one, and design the hero idea inside its ranges. In a full run each card picks its own, so the shortlist grows with the cards.
+
+The first entry in `styles` is the **lead style**. It must be visible in the type, layout, shapes, imagery and depth, not only in the colour and the font. Any other entry only lends something.
+
+**Cinematic motion is not the cinematic style.** `"motion": "cinematic"` is a motion level: a continuous scene at motion 8 or more. `cinematic-photo-video-led` is one look among many. Any style can carry cinematic motion, and a page never needs that look, or a full-bleed photo, to reach it.
+
 For a **person** (a profile or portfolio), the world is their medium and their outputs: a photographer's contact sheet, an engineer's diff and commit log, a teacher's marked-up page, an architect's section drawing, a chef's ticket rail.
 
 ## 2b. Look outside the subject's world too
@@ -67,7 +79,7 @@ Seven candidates from the subject's world give seven *ideas*, but often one *kin
 
 **Families.** Every candidate belongs to one family. Write it beside the candidate.
 
-| Family | What leads the page | Example | Style files to open (`styles/`) | Motion files (`motion/`) |
+| Family | What leads the page | Example | Styles to start from (`styles/`) | Motion files (`motion/`) |
 |---|---|---|---|---|
 | `artifact` | An object from the subject's work, staged | Decision records, a contact sheet, a ticket rail | `skeuomorphism-tactile`, `warm-minimal-paper`, `cyberpunk-terminal`, `bento` | `pinned-scenes-and-scroll-stories`, `transitions-between-states` |
 | `visual-language` | A graphic tradition used for its own sake: magazine, poster, broadsheet, catalogue | A career set as a magazine feature, with pull quotes and a cover | `swiss-editorial`, `bauhaus`, `vintage-print-heritage`, `neo-brutalism`, `anti-design-acid` | `text-reveals`, `page-load-and-intro` |
@@ -75,7 +87,9 @@ Seven candidates from the subject's world give seven *ideas*, but often one *kin
 | `spatial` | A place to move through: a 3D room, a map, a depth stack | Walking a corridor of the systems they built, one room each | `immersive-3d-scene`, `glassmorphism-liquid-glass`, `claymorphism-soft-3d` | `3d-and-webgl`, `pointer-reactive` |
 | `illustrated` | A drawn world: hand drawing, collage, characters | Each problem drawn as a small scene that resolves as you read | `storybook-illustrated`, `collage-cutout`, `pastel-playful`, `retro-futurism-y2k` | `drawn-object`, `ambient-and-loops`, `transitions-between-states` |
 
-**Open the files, don't just read the index.** For each family on offer, open at least one style file from its row, read its "Suits / Avoid when" against the brief, and take its ranges (colour, type, layout, imagery, depth, motion) as the range the card designs within. Its slop tells go on the card's "Honest risk" line. Each card names the style files it used (`styles` in `choices.json`); the files must exist. Choosing from the index alone tends to produce three choices from one family (`LESSONS.md` #19).
+**The style lists are starting points: any family may use any style.** A motion-led card can be Swiss, bento or neo-brutalist. Take a style because it suits the subject and is allowed (§5), not because it is in the row.
+
+**Open the files, don't just read the index.** For each family on offer, open at least one style file, from its row or not, read its "Suits / Avoid when" against the brief, and take its ranges (colour, type, layout, imagery, depth, motion) as the range the card designs within. Its slop tells go on the card's "Honest risk" line. Each card names the style files it used (`styles` in `choices.json`); the files must exist. Choosing from the index alone tends to produce three choices from one family (`LESSONS.md` #19).
 
 Add at least **two candidates from families other than `artifact`**, so the seven are not all one move. They still have to say something true about the subject; a family is a way of saying it, not a theme.
 
@@ -175,7 +189,8 @@ Every card has these fields. **If any field reads like a mood** ("clean, modern,
 - **Story:** what the visitor understands, believes and does, in that order.
 - **Techniques:** the 3–5 techniques this choice relies on, by their names in `MOTION.md` (recipes and "The technique vocabulary"); engineering only, never another site's look.
 - **Family:** artifact, visual-language, motion-led, spatial or illustrated (§2b).
-- **Styles and motion read:** the `styles/` and `motion/` files this card was designed from, and what was taken from each.
+- **Styles and motion read:** the `styles/` and `motion/` files this card was designed from, the lead style first, and what was taken from each. For the lead style, say where it shows: type, layout, shapes, imagery and depth.
+- **Photo use:** how the first screen uses photographs: full-bleed, framed, cut-out, treated or none.
 - **studies:** the lead study first, marked `(lead)`, then any other study the card uses (plus any study picked by layout whose condition the card meets), or `none fits`.
 - **Honest risk:** where this direction could go wrong for this client.
 ```
@@ -199,6 +214,8 @@ The builder never judges their own directions (`LESSONS.md` #11, #18). Before an
 10. **Slots** (§3). Is the familiar card in the rut, or does it drop the Keep line or the Familiar motion? Is the very different card really far from the familiar one, and still about the person? Is the pick the strongest card about the person? Is each free card's bet a real idea about this subject, or a role card in other clothes?
 11. **Name swap.** For each card: could a competitor use it with only the name changed? If yes, it fails.
 12. **Is `motion_from` real?** Does the card's motion follow from that fact, or is the fact a label on a move any site could use?
+13. **House style** (§5). Is each card's lead style visible in its type, layout, shapes, imagery and depth, or only a label? Does `photo_use` say what the first viewport describes? Compare the shown cards' first viewports with up to 10 recent sites' `check/desktop.png`. With logo, words and colours removed, would these look like one house style? If yes, change layout, shapes and imagery, not the motion. A yes is a P1 finding.
+14. **Colour** (`COLOR.md`, "Calm by default"). Is the page louder than this subject needs? If yes, quieten the grounds and keep one strong colour, not the motion. A bold card's `colour_reason` must name something in the subject; a mood or the style is not a reason. A yes is a P1 finding.
 
 Each card's section in `critique.md` is headed `### <id>: <name>` and ends with two fixed lines, so a tool can read them:
 
@@ -250,6 +267,8 @@ Each choice locks the decisions in `DECISIONS.md` §1. Writing them as data mean
       "world": "Version history: diffs, commit messages, tags for releases.",
       "family": "artifact",
       "styles": ["styles/swiss-editorial.md"],
+      "photo_use": "none",
+      "colour_strategy": "restrained",
       "motion_files": ["motion/scroll-scrubbed.md"],
       "hero": { "pattern": "release document", "signature": "Each role is a tagged release; scrolling applies its diff line by line.", "explains": "What changed because this person was there." },
       "theme": "light",
@@ -308,7 +327,10 @@ Each choice locks the decisions in `DECISIONS.md` §1. Writing them as data mean
 - `colors` needs at least `ground`, `ink` and `accent` as hex, and names which one carries the page. With a brand, these are the brand's colours.
 - `interaction` is `crisp`, `soft` or `playful` (`MOTION.md`, "The interaction layer").
 - `family` is one of `artifact`, `visual-language`, `motion-led`, `spatial`, `illustrated`; the shown three span at least two (§2b).
-- `styles` and `motion_files` list the library files each card was designed from (at least one of each); every path must exist.
+- `styles` and `motion_files` list the library files each card was designed from (at least one of each); every path must exist. The first entry in `styles` is the lead style (§2, "Style before idea"); `bauhaus` and `styles/bauhaus.md` are the same style.
+- `photo_use` describes the first screen: `full-bleed` (a photo fills it), `framed` (a photo in a box or a part of the layout), `cut-out` (the subject without its background), `treated` (duotone, halftone, torn, drawn over) or `none`. Say what the visitor will see, not what the limit allows. When the subject has something real to show, prefer `framed`, `cut-out` or `treated` to `none`: a photograph brings quiet, true colour that a flat ground can't. `no_photo_reason` says in one sentence why there is nothing real to show; it is needed when 3 of the last 5 sites had no photo (§5).
+- `colour_strategy` is `restrained`, `committed`, `full` or `drenched` (`COLOR.md` step 2). The first two are calm, and the default. `full` and `drenched` are bold and need `colour_reason`, one sentence on what in this subject needs it, or the owner's words in double quotes (`COLOR.md`, "Calm by default").
+- `style_reason` is only for a style the owner asked for by name. It quotes their words in double quotes, for example `The owner said: "make it Bauhaus"`. Never write a reason of your own (§5).
 - `shape` is the brief's shape: `one-product-variants`, `range`, `service`, `person` or `place`. `no_stage_reason` is needed only when the shape is `one-product-variants` and no choice is a stage (§3); `no_steps_reason` only when it is `one-product-variants` and no choice's `hero.pattern` contains "step by step" (§3).
 - `block_moves` is the card's **Block moves** line (`MOTION.md`, "Block moves"): `moves`, three to five ids from that list: the house joins `rise` and `cover`, plus one to three of the card's own (so at least one seen move, `widen`, `grow`, `cover` or `swap`); `easing`, one curve from `MOTION.md` principle 8; `direction`, `up`, `down`, `left` or `right`. With `quiet_reason`, one to five moves, or `["still"]`, and the house joins may be left out. `choices.mjs validate` fails a set that breaks these ("block_moves: the house joins need rise and cover…") and warns when two choices share the same set with the house moves removed; `pick` carries it into `design.json`.
 - `thread` is optional, only on a card that has a line (**Thread**, `MOTION.md` "Block moves", s16 "The thread"): `{ "carries": "<what the line follows>", "ends_at": "<the one action>" }`, each a non-empty string. Leave it out for no line. `validate` fails a malformed one; `pick` copies it into `design.json`.
@@ -317,6 +339,7 @@ Each choice locks the decisions in `DECISIONS.md` §1. Writing them as data mean
 ## 4c. Validate, render, pick
 
 ```bash
+node engine/tools/choices.mjs styles   sites/<slug>   # before the cards: every style, its recent count, allowed or blocked
 node engine/tools/choices.mjs validate sites/<slug>   # fields, contrast, slots and axes, the critic's lines, repeats in the directions log
 node engine/tools/choices.mjs render   sites/<slug>   # screenshots every preview at 1440 and 390, writes choices/preview-check.json and choices/index.html
 node engine/tools/choices.mjs log      sites/<slug>   # adds one row per offered card to sites/DIRECTIONS-LOG.md
@@ -334,18 +357,28 @@ The picking page shows each choice's preview and screenshots, thesis, dials, col
 An engine that makes many sites drifts towards one house style. Every offered card is recorded in the directions log, `DIRECTIONS-LOG.md` beside the site folder (`sites/DIRECTIONS-LOG.md`), one row per card:
 
 ```markdown
-| date | slug | kind | card | slot | status | skeleton | lead study | motion_idea | display face | dials V/M/D |
+| date | slug | kind | card | slot | status | skeleton | lead study | motion_idea | display face | dials V/M/D | lead style | photo use |
 ```
 
 - `status` is `offered`, `recommended`, `benched` (written, not shortlisted) or `picked`. A free card's row says `free` in `slot`.
 - At the end of the directions critique (§3b), in every mode, `node engine/tools/choices.mjs log sites/<slug>` writes one row per card; the recommended card's row says `recommended`, the two not shortlisted `benched`. A re-run replaces the site's earlier offered, recommended and benched rows.
 - `pick` replaces the site's rows with one `picked` row, the card it builds.
-- Old rows in the eight-column format still parse. They have no skeleton or lead study, so they never match a repeat.
+- Old rows with eight or eleven columns still parse. What they lack is unknown, and unknown never counts as a repeat. `choices.mjs backfill-styles <sites folder>` fills their lead style and photo use from each site's `design.json`.
 
 Before proposing, read the log. Repeats are checked by structure, not by wording. `choices.mjs validate` reads the last 30 rows from other sites:
 - **Problem:** the recommended card has the same `skeleton` **and** lead study as a `recommended` or `picked` row.
 - **Warning:** any card has the same `skeleton` and lead study as any row.
 - **Warning:** one study leads more than a third of the rows.
+
+**Styles are limited by site.** One design counts for each site (picked, else recommended, else draft), over the last 30 other sites:
+- a lead style is blocked when any of the last 3 sites used it, or when 4 of the last 30 did;
+- a full-bleed photo first screen is blocked when 10 of the last 30 have one;
+- a first screen with no photo is blocked when 3 of the last 5 have none, unless `no_photo_reason` says why;
+- bold colour (`full` or `drenched`) is blocked when any of the last 4 was bold, unless `colour_reason` quotes the owner asking for colour.
+
+A block is a problem for the recommended card (`validate`, `log`) and for a fast draft (`log-draft`, which writes nothing and exits 1), and a warning for the other cards. A blocked card changes its style, layout, colour or use of photos. **It never lowers its motion.** A blocked style or full-bleed photo has one exception, `style_reason`: the owner's own words asking for that style. A site that has logged its look keeps its place, so a later site never blocks it. `log-draft` also refuses another site's skeleton and lead study.
+
+**Then look.** Compare the first screen with up to 10 recent sites' `check/desktop.png` (`choices.mjs styles` lists them). With logo, words and colours removed, would these look like one house style? If yes, change layout, shapes and imagery, not the motion. Then look at the colour. Is the page louder than this subject needs? If yes, quieten the grounds and keep one strong colour, not the motion. In a full run the critic does this, on the cards and on the built page; in a fast draft the builder does it once. An approved draft and a restyle are left out: the owner chose that look.
 
 Parallel runs in a batch reach this step within minutes of each other, so a batch sees only part of itself. The board's tally shows the whole batch.
 

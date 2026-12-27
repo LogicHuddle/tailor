@@ -7,6 +7,8 @@
 //   node engine/tools/choices.mjs log      sites/<slug>
 //   node engine/tools/choices.mjs log-draft sites/<slug>
 //   node engine/tools/choices.mjs keep-draft sites/<slug>
+//   node engine/tools/choices.mjs styles   sites/<slug>
+//   node engine/tools/choices.mjs backfill-styles <sites folder>
 //
 // Reads sites/<slug>/choices.json (format: playbook/DIRECTIONS.md section 4b).
 //   validate  three choices, ids a, b, c with slots familiar, different, pick; or five, adding the free cards d and e
@@ -48,12 +50,29 @@
 //             to the same log; a re-run
 //             replaces this site's earlier offered rows
 //   log-draft a fast run has no choices.json: logs the one design.json as a "draft" row (card fast, slot draft)
-//             and replaces this site's earlier draft row; pick later replaces it with the picked row. When a fast run
+//             and replaces this site's earlier draft row. Refuses, exits 1 and writes nothing when the design has no
+//             lead style or photo_use, when its lead style or full-bleed first screen is blocked (below), or when it
+//             repeats another site's skeleton and lead study (not for a restyle, which keeps its original's idea); pick later replaces it with the picked row. When a fast run
 //             is carried on to a full run its files move to <site>/fast/, and validate then refuses a shown card
 //             with the same axes.skeleton and axes.motion_idea as <site>/fast/design.json (problem; only one of the two
 //             is a warning). In other sites' runs a "draft" row counts like "picked" for the recommended-card problem.
 //   keep-draft a full run that keeps its quick draft has no pick: writes design.json as the site's one "picked" row
 //             (card fast, slot draft) and removes this site's other rows. Safe to run again
+//   styles    lists every style in playbook/styles/ with its recent count, and whether it is allowed or blocked and
+//             why; then the full-bleed count and up to ten recent sites' first screens (check/desktop.png). The site
+//             folder need not exist yet
+//   backfill-styles  fills missing lead style and photo use cells in <sites folder>/DIRECTIONS-LOG.md from each site's
+//             design.json (picked and draft rows only), and the colour strategy where it is given. With no photo_use there, colour_use photo-led reads as full-bleed,
+//             anything else stays unknown. Safe to run again
+// Style limits (STYLE_LIMITS; DIRECTIONS.md section 5): the lead style is the first entry in "styles". Repeats count
+// sites, not rows: one design per site (picked, else recommended, else draft), the last 30 other sites. Blocked: a lead
+// style any of the last 3 sites used, or 4 of the 30; a full-bleed photo first screen when 10 of the 30 have one. Unknown
+// never counts. A problem for the recommended card and for log-draft, a warning for other cards. Only "style_reason" on
+// the card, quoting the owner's words that name the style, lifts it. "restyle_of" leaves the original site out.
+// Look limits (LOOK_LIMITS; COLOR.md "Calm by default"): every design names its colour_strategy. A calm one (restrained,
+// committed) needs a quiet palette (lib/colour.mjs); a bold one (full, drenched) needs a colour_reason, and is blocked when
+// any of the last 4 sites was bold, unless that reason quotes the owner asking for colour. A first screen with no photo is
+// blocked when 3 of the last 5 had none, unless no_photo_reason says why.
 // The browser: $CHROME_PATH, else Chrome, Chromium, Edge or Brave.
 import { existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -62,6 +81,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isMain } from './lib/cli.mjs';
 import { contrast } from './palette.mjs';
+import { COLOUR_STRATEGIES, isBold, paletteProblems } from './lib/colour.mjs';
 import { chromeFlags, findChrome, launch, NO_BROWSER, sleep } from './lib/chrome.mjs';
 import { loadFacts, numbersAllowed } from './lib/facts.mjs';
 import { factCoverage } from './check.mjs';
@@ -121,16 +141,34 @@ export function axisDiff(a, b) {
   const x = isObj(a?.axes) ? a.axes : {}, y = isObj(b?.axes) ? b.axes : {};
   return AXIS_NAMES.filter(k => x[k] !== y[k]);
 }
+// How the first screen uses photographs.
+export const PHOTO_USES = ['full-bleed', 'framed', 'cut-out', 'treated', 'none'];
+// window: other sites looked back over; gap: a style rests for this many sites; uses, fullBleed: the most in the window.
+export const STYLE_LIMITS = { window: 30, gap: 3, uses: 4, fullBleed: 10 };
+// boldGap: after a site in bold colour, this many are calm; noPhoto: the most of the last noPhotoOf sites with no photo.
+export const LOOK_LIMITS = { boldGap: 4, noPhoto: 3, noPhotoOf: 5 };
+export function styleNames() {
+  return readdirSync(join(PLAYBOOK, 'styles')).filter(f => f.endsWith('.md') && f !== 'INDEX.md').map(f => f.slice(0, -3)).sort();
+}
+// "styles/bauhaus.md", "playbook/styles/bauhaus.md" and "bauhaus" are one style; nothing is "unknown".
+export function styleName(s) {
+  return (typeof s === 'string' ? s : '').trim().toLowerCase().replace(/^.*\//, '').replace(/\.md$/, '').replace(/\|/g, '') || 'unknown';
+}
+const leadStyleOf = c => styleName(Array.isArray(c?.styles) ? c.styles[0] : c?.styles);
+// A design's photo_use; an older design has none, and a photo-led one is read as full-bleed.
+const photoUseOf = c => PHOTO_USES.includes(c?.photo_use) ? c.photo_use
+  : isEmpty(c?.photo_use) && c?.axes?.colour_use === 'photo-led' ? 'full-bleed' : 'unknown';
+const colourOf = c => COLOUR_STRATEGIES.includes(c?.colour_strategy) ? c.colour_strategy : 'unknown';
 const densityBand = n => (n <= 3 ? 'gallery' : n <= 7 ? 'normal' : 'packed');
 const MOODS = /\b(clean|modern|premium|sleek|minimal|bold|elegant|stunning)\b/i;
 const HEX = /^#[0-9a-fA-F]{6}$/;
 const NOT_LOCKED = ['motion map', 'micro-interactions in full', 'phone and touch version', 'copy polish', 'page details'];
 const LOG_HEAD = `# Directions log
 
-One row per card offered, newest last (a card the critic left off the shortlist is \`benched\`); a picked site keeps one row, the card it built, and a fast draft keeps one \`draft\` row until a full run picks, or keeps it (\`keep-draft\` makes it the picked row). \`choices.mjs log\` writes the offered cards, \`log-draft\` writes a fast run's one \`draft\` card and \`pick\` writes the picked one. \`choices.mjs validate\` reads the last 30 rows from other sites. A recommended card may not repeat the skeleton and lead study of a recommended or picked row. Any other repeat of skeleton and lead study is a warning, and so is one study leading more than a third of the rows (\`playbook/DIRECTIONS.md\` §5).
+One row per card offered, newest last (a card the critic left off the shortlist is \`benched\`); a picked site keeps one row, the card it built, and a fast draft keeps one \`draft\` row until a full run picks, or keeps it (\`keep-draft\` makes it the picked row). \`choices.mjs log\` writes the offered cards, \`log-draft\` writes a fast run's one \`draft\` card and \`pick\` writes the picked one. The last three columns, the lead style, how the first screen uses photos and the colour strategy, are \`unknown\` or missing in older rows; \`choices.mjs backfill-styles\` fills them. \`choices.mjs validate\` reads the last 30 rows from other sites. A recommended card may not repeat the skeleton and lead study of a recommended or picked row. Any other repeat of skeleton and lead study is a warning, and so is one study leading more than a third of the rows. Styles are limited by site: \`choices.mjs styles\` shows which are blocked (\`playbook/DIRECTIONS.md\` §5).
 
-| date | slug | kind | card | slot | status | skeleton | lead study | motion_idea | display face | dials V/M/D |
-|---|---|---|---|---|---|---|---|---|---|---|
+| date | slug | kind | card | slot | status | skeleton | lead study | motion_idea | display face | dials V/M/D | lead style | photo use | colour strategy |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 `;
 
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -148,7 +186,11 @@ function readJson(p) { return JSON.parse(readFileSync(p, 'utf8')); }
 
 const cellsOf = line => line.trim().replace(/^\|+|\|+$/g, '').split('|').map(c => c.trim());
 const isRow = c => c.length >= 8 && c[0] !== 'date' && !/^[-: ]*$/.test(c[0]);
-const NEW_ROW = 11;
+const NEW_ROW = 11, FULL_ROW = 14;     // 11 columns, then lead style, photo use and colour strategy at the end
+const OLD_ROW = 8;
+// The two last cells. An old 8-column row gets them after its own eight, so none of its cells move.
+const styleAt = c => (c.length >= NEW_ROW ? NEW_ROW : OLD_ROW);
+const known = v => (v && v !== 'unknown' ? v : null);
 
 // A card's lead study: studies[0] as an sNN id (or its name), else "none".
 export function leadOf(c) {
@@ -159,40 +201,166 @@ export function leadOf(c) {
   return (text.match(/(?:^|\/)(s\d+)/) ?? [])[1] ?? text.replace(/^.*\//, '').replace(/\.md$/, '');
 }
 
-// The last n rows of the directions log from slugs other than skipSlug. Old 8-column rows count as picked sites
-// with no skeleton or lead study, so they never match a repeat.
-function recentLog(path, n = 30, skipSlug) {
+// Every row of the directions log, oldest first. Old 8-column rows count as picked sites with no skeleton or lead
+// study, so they never match a repeat. style and photo are null when unknown.
+export function readLog(path) {
   if (!existsSync(path)) return [];
-  const rows = [];
-  for (const line of readFileSync(path, 'utf8').split('\n')) {
-    const c = cellsOf(line);
-    if (!isRow(c) || c[1] === skipSlug) continue;
-    rows.push(c.length >= NEW_ROW
-      ? { slug: c[1], status: c[5], skeleton: c[6], lead: c[7], motion_idea: c[8] }
-      : { slug: c[1], status: 'picked', skeleton: null, lead: null, motion_idea: null });
-  }
-  return rows.slice(-n);
+  return readFileSync(path, 'utf8').split('\n').map(cellsOf).filter(isRow).map(c => {
+    const at = styleAt(c), look = { style: known(c[at] && styleName(c[at])), photo: known(c[at + 1]),
+      colour: c.length >= NEW_ROW ? known(c[at + 2]) : null };     // an 8-column row never gets the third cell: at 11 it would read as a newer row
+    return c.length >= NEW_ROW
+      ? { slug: c[1], status: c[5], skeleton: c[6], lead: c[7], motion_idea: c[8], ...look }
+      : { slug: c[1], status: 'picked', skeleton: null, lead: null, motion_idea: null, ...look };
+  });
+}
+// The last n rows from slugs other than those in skip.
+const recentLog = (path, n, skip) => readLog(path).filter(r => !skip.includes(r.slug)).slice(-n);
+
+// One design per site, in log order: its picked row, else its recommended one, else its draft (the latest of a kind).
+const COUNTS = ['draft', 'recommended', 'picked'];
+export function countedSites(rows) {
+  const best = new Map();
+  rows.forEach((r, i) => {
+    const rank = COUNTS.indexOf(r.status);
+    if (rank >= 0 && rank >= (best.get(r.slug)?.rank ?? 0)) best.set(r.slug, { ...r, rank, i });
+  });
+  return [...best.values()].sort((a, b) => a.i - b.i);
 }
 
-// Rewrites the log: keep the lines `drop` does not claim (cells of a row), then add rows. An old 8-column header
-// block (title, prose, table header and separator) is replaced by LOG_HEAD; its rows stay.
-function rewriteLog(logPath, drop, rows) {
+// What the limits say for one site: { sites, count(style), style(name) -> why blocked or '', photo(use) and
+// bold(strategy) -> the same }.
+// A site that already logged this look keeps its place: only the sites logged before it count, so a later site in
+// a parallel run never blocks an earlier one.
+function lookLimits(logPath, slug, restyleOf) {
+  const L = STYLE_LIMITS, rows = readLog(logPath), own = countedSites(rows).find(r => r.slug === slug);
+  const others = held => countedSites((held ? rows.slice(0, own.i) : rows).filter(r => r.slug !== slug && r.slug !== restyleOf)).slice(-L.window);
+  const sites = others(false);
+  return {
+    sites,
+    count: name => sites.filter(r => r.style === name).length,
+    style(name) {
+      const list = others(own?.style === name), near = list.slice(-L.gap).filter(r => r.style === name), used = list.filter(r => r.style === name).length;
+      return [near.length && `one of the last ${L.gap} sites used it (${near.map(r => r.slug).join(', ')})`,
+        used >= L.uses && `${used} of the last ${L.window} sites used it (the limit is ${L.uses})`].filter(Boolean).join('; ');
+    },
+    bold(strategy) {
+      const near = isBold(strategy) ? others(isBold(own?.colour)).slice(-LOOK_LIMITS.boldGap).filter(r => isBold(r.colour)) : [];
+      return near.length ? `one of the last ${LOOK_LIMITS.boldGap} sites was bold (${near.map(r => r.slug).join(', ')})` : '';
+    },
+    noPhoto(use) {
+      const used = use === 'none' ? others(own?.photo === use).slice(-LOOK_LIMITS.noPhotoOf).filter(r => r.photo === use).length : 0;
+      return used >= LOOK_LIMITS.noPhoto ? `${used} of the last ${LOOK_LIMITS.noPhotoOf} sites have none` : '';
+    },
+    photo(use) {
+      const used = use === 'full-bleed' ? others(own?.photo === use).filter(r => r.photo === use).length : 0;
+      return used >= L.fullBleed ? `${used} of the last ${L.window} sites open on one (the limit is ${L.fullBleed})` : '';
+    },
+  };
+}
+
+// style_reason counts only when it quotes the owner, in double quotes, and the quoted words name the style.
+export function reasonNames(reason, style) {
+  if (typeof reason !== 'string') return false;
+  const stems = style.split('-').filter(w => w.length > 2 && !['led', 'neo', 'and'].includes(w)).map(w => w.slice(0, 5));
+  return [...reason.matchAll(/["“”]([^"“”]+)["“”]/g)].some(([, q]) => stems.some(w => q.toLowerCase().includes(w)));
+}
+
+// colour_reason lifts the bold limit only when it quotes the owner asking for colour.
+const asksForColour = reason => [...String(reason ?? '').matchAll(/["“”]([^"“”]+)["“”]/g)]
+  .some(([, q]) => /colou?r|bright|bold|vivid|vibrant|loud|neon/i.test(q));
+
+// The blocks on one design, as messages; `lifted` names the field that allows one anyway.
+function lookBlocks(limits, c) {
+  const style = leadStyleOf(c), use = photoUseOf(c), a = limits.style(style), b = limits.photo(use), d = limits.bold(colourOf(c)), e = limits.noPhoto(use);
+  const byStyle = reasonNames(c.style_reason, style) && 'style_reason quotes the owner';
+  return [
+    a && { lifted: byStyle, text: `lead style ${style} is blocked: ${a}; take a style \`choices.mjs styles\` allows (DIRECTIONS.md 5)` },
+    b && { lifted: byStyle, text: `a full-bleed photo first screen is blocked: ${b}; frame, cut out or treat the photo, or lead with something else (DIRECTIONS.md 5)` },
+    d && { lifted: asksForColour(c.colour_reason) && 'colour_reason quotes the owner', text: `bold colour is blocked: ${d}; make this one calm, restrained or committed (COLOR.md "Calm by default")` },
+    e && { lifted: words(c.no_photo_reason) >= 6 && 'no_photo_reason says why', text: `a first screen with no photo is blocked: ${e}; frame, cut out or treat one, or say in no_photo_reason why there is nothing real to show (DIRECTIONS.md 5)` },
+  ].filter(Boolean);
+}
+// What is wrong with a design's colours: no strategy, a bold one with no reason, a calm one with a loud palette.
+function colourProblems(c, brand) {
+  if (!COLOUR_STRATEGIES.includes(c.colour_strategy))
+    return [`colour_strategy must be one of ${COLOUR_STRATEGIES.join(', ')} (COLOR.md step 2), got ${JSON.stringify(c.colour_strategy)}`];
+  if (isBold(c.colour_strategy)) return words(c.colour_reason) >= 6 ? []
+    : [`colour_reason missing: "${c.colour_strategy}" is bold colour, so say in one sentence what in this subject needs it, or make it calm`];
+  return paletteProblems(c.colors, { brand }).map(p => `colour_strategy is "${c.colour_strategy}" but ${p}. Change the colours, not the motion (COLOR.md "Calm by default")`);
+}
+const badPhotoUse = c => PHOTO_USES.includes(c.photo_use) ? ''
+  : `photo_use must be one of ${PHOTO_USES.join(', ')}: how the first screen uses photographs, got ${JSON.stringify(c.photo_use)}`;
+// The first row whose skeleton and lead study a design repeats.
+const repeats = (r, c) => r.skeleton !== null && r.lead !== null && r.skeleton === c.axes.skeleton && r.lead === leadOf(c);
+
+// The styles command: every style with its count and, when blocked, why; and recent sites' first screens.
+export function styleReport(siteDir, { log } = {}) {
+  const site = resolve(siteDir), logPath = logPathFor(site, log);
+  let design = {};
+  try { design = readJson(join(site, 'design.json')); } catch { /* not designed yet */ }
+  const limits = lookLimits(logPath, design.slug ?? basename(site), design.restyle_of);
+  return {
+    sites: limits.sites.length,
+    styles: styleNames().map(name => ({ name, count: limits.count(name), why: limits.style(name) })),
+    bold: { count: limits.sites.slice(-LOOK_LIMITS.boldGap).filter(r => isBold(r.colour)).length, why: limits.bold('full') },
+    noPhoto: { count: limits.sites.slice(-LOOK_LIMITS.noPhotoOf).filter(r => r.photo === 'none').length, why: limits.noPhoto('none') },
+    fullBleed: { count: limits.sites.filter(r => r.photo === 'full-bleed').length, why: limits.photo('full-bleed') },
+    screens: limits.sites.map(r => join(dirname(logPath), r.slug, 'check', 'desktop.png')).filter(isFile).slice(-10).reverse(),
+  };
+}
+
+// Fills the missing lead style, photo use and colour strategy of picked and draft rows from each site's design.json.
+export function backfillStyles(sitesDir, { log } = {}) {
+  const dir = resolve(sitesDir), logPath = log ?? join(dir, 'DIRECTIONS-LOG.md');
+  if (!existsSync(logPath)) throw new Error(`no ${logPath}`);
+  const before = readFileSync(logPath, 'utf8');
+  let filled = 0;
+  const fill = line => {
+    const c = cellsOf(line);
+    if (!isRow(c) || (c.length >= NEW_ROW && !['picked', 'draft'].includes(c[5]))) return line;
+    const at = styleAt(c), style = known(c[at]), photo = known(c[at + 1]);
+    const wantsColour = c.length >= NEW_ROW && !known(c[at + 2]);
+    if (style && photo && !wantsColour) return line;
+    let d;
+    try { d = readJson(join(dir, c[1], 'design.json')); } catch { return line; }
+    if (!isObj(d)) return line;
+    const cells = [...c.slice(0, at), style ?? leadStyleOf(d), photo ?? photoUseOf(d)];
+    if (c.length >= NEW_ROW && (c.length > at + 2 || colourOf(d) !== 'unknown')) cells.push(known(c[at + 2]) ?? colourOf(d));
+    if (cells.join('|') === c.join('|')) return line;
+    filled++;
+    return `| ${cells.join(' | ')} |`;
+  };
+  rewriteLog(logPath, () => false, [], { edit: fill });
+  return { filled, changed: readFileSync(logPath, 'utf8') !== before, logPath };
+}
+
+// Rewrites the log: keep the lines `drop` does not claim (cells of a row), then add rows. An old 8-, 11-
+// or 13-column header block (title, prose, table header and separator) is replaced by LOG_HEAD; its rows stay.
+// `inPlace` puts the new rows where the first dropped one stood; `edit` maps every kept line.
+function rewriteLog(logPath, drop, rows, { inPlace = false, edit = l => l } = {}) {
   const head = LOG_HEAD.trimEnd().split('\n');
   let lines = existsSync(logPath) ? readFileSync(logPath, 'utf8').replace(/\n+$/, '').split('\n') : head;
-  const h = lines.findIndex(l => { const c = cellsOf(l); return c[0] === 'date' && c.length < NEW_ROW; });
+  const h = lines.findIndex(l => { const c = cellsOf(l); return c[0] === 'date' && c.length < FULL_ROW; });
   if (h >= 0) {
     const end = h + 1 + (/^[-|: ]+$/.test(lines[h + 1] ?? '') ? 1 : 0);
     lines = [...head, ...lines.slice(0, end).filter(l => isRow(cellsOf(l))), ...lines.slice(end)];
   }
-  const kept = lines.filter(l => { const c = cellsOf(l); return !(isRow(c) && drop(c)); });
-  writeFileSync(logPath, [...kept, ...rows].join('\n') + '\n');
+  const dropped = l => { const c = cellsOf(l); return isRow(c) && drop(c); };
+  const first = lines.findIndex(dropped), at = inPlace && first >= 0 ? first : lines.length;
+  const keep = part => part.filter(l => !dropped(l)).map(edit);
+  writeFileSync(logPath, [...keep(lines.slice(0, at)), ...rows, ...keep(lines.slice(at))].join('\n') + '\n');
 }
+// A site that logs the same lead style, photo use and colour strategy again keeps its place in the log; a new look goes to the end.
+const samePlace = (logPath, slug, c) => {
+  const own = countedSites(readLog(logPath)).find(r => r.slug === slug);
+  return { inPlace: Boolean(own) && own.style === known(leadStyleOf(c)) && own.photo === known(photoUseOf(c)) && (own.colour ?? known(colourOf(c))) === known(colourOf(c)) };
+};
 
 function logRow(data, slug, c, status) {
   const d = dialsOf(c), ax = isObj(c.axes) ? c.axes : {};
   const face = ((isObj(c.type) && c.type.display) || '') + (data.brand ? ' (brand)' : '');   // never 'undefined'
   return `| ${today()} | ${slug} | ${data.kind ?? ''} | ${c.id} | ${c.slot ?? ''} | ${status} | ${ax.skeleton ?? ''} | ` +
-    `${leadOf(c)} | ${ax.motion_idea ?? ''} | ${face} | ${d[0]}/${d[1]}/${d[2]} |`;
+    `${leadOf(c)} | ${ax.motion_idea ?? ''} | ${face} | ${d[0]}/${d[1]}/${d[2]} | ${leadStyleOf(c)} | ${photoUseOf(c)} | ${colourOf(c)} |`;
 }
 
 // The frame (step 3): what the site is for and who asks what. Problems come back as messages; callers treat them as warnings.
@@ -263,6 +431,9 @@ function check(site, data, logPath, mode = 'full') {
     if (!isObj(c.type) || !c.type.display) problems.push(`${cid}: type.display missing`);
     if (!isObj(c.hero) || !c.hero.pattern || !c.hero.signature) problems.push(`${cid}: hero needs pattern and signature`);
     if (c.preview && !isBenched(c) && mode !== 'think-paper' && !existsSync(join(site, String(c.preview)))) problems.push(`${cid}: preview ${c.preview} not found`);
+    const bad = badPhotoUse(c);
+    if (bad) problems.push(`${cid}: ${bad}`);
+    problems.push(...colourProblems(c, Boolean(data.brand)).map(p => `${cid}: ${p}`));
     for (const f of ['thesis', 'world'])
       if (MOODS.test(String(c[f] ?? '')) && words(c[f]) < 12)
         warnings.push(`${cid}: ${f} reads like a mood (${JSON.stringify(c[f])}); name things (DIRECTIONS.md section 3)`);
@@ -282,7 +453,7 @@ function check(site, data, logPath, mode = 'full') {
     for (const [key, folder] of [['styles', 'styles'], ['motion_files', 'motion']]) {
       const paths = Array.isArray(c[key]) ? c[key] : [];
       if (!paths.length) problems.push(`${c.id}: ${key} missing: name the playbook/${folder}/ files this card was designed from (DIRECTIONS.md 2b)`);
-      for (const rel of paths) if (!isFile(join(PLAYBOOK, String(rel)))) problems.push(`${c.id}: ${key}: playbook/${rel} not found`);
+      for (const rel of paths) if (!isFile(join(PLAYBOOK, String(rel))) && !(key === 'styles' && styleNames().includes(styleName(rel)))) problems.push(`${c.id}: ${key}: playbook/${rel} not found`);
     }
   }
   if (shortlist && data.critique && isFile(join(site, String(data.critique)))) {
@@ -408,12 +579,19 @@ function check(site, data, logPath, mode = 'full') {
   }
 
   // repeats across runs (DIRECTIONS.md section 5): the last 30 rows from other sites, by skeleton and lead study
-  const recent = recentLog(logPath, 30, slugOf(data, site));
+  const recent = recentLog(logPath, 30, [slugOf(data, site)]);
+  // and by look: the lead style, the first screen's photo and bold colour, over the last other sites
+  const limits = lookLimits(logPath, slugOf(data, site));
+  for (const c of all) {
+    for (const { text, lifted } of lookBlocks(limits, c)) {
+      if (lifted) warnings.push(`${c.id}: ${text}. Allowed: ${lifted}`);
+      else (c.id === data.recommended ? problems : warnings).push(`${c.id}: ${text}`);
+    }
+  }
   for (const c of all) {
     if (!isObj(c.axes)) continue;
-    const lead = leadOf(c);
     for (const r of recent) {
-      if (r.skeleton === null || r.lead === null || r.skeleton !== c.axes.skeleton || r.lead !== lead) continue;
+      if (!repeats(r, c)) continue;
       const msg = `${c.id}: repeats ${r.slug}'s ${r.status} card (skeleton ${r.skeleton} and lead study ${r.lead})`;
       if (c.id === data.recommended && ['recommended', 'picked', 'draft'].includes(r.status)) problems.push(msg);
       else warnings.push(msg);
@@ -556,7 +734,7 @@ export function pick(siteDir, id, { log, say = console.log } = {}) {
   writeFileSync(join(site, 'design.json'), JSON.stringify(design, null, 2) + '\n');
 
   const logPath = logPathFor(site, log);
-  rewriteLog(logPath, c => c[1] === slug, [logRow(data, slug, chosen, 'picked')]);   // one row per site: a re-pick replaces it
+  rewriteLog(logPath, c => c[1] === slug, [logRow(data, slug, chosen, 'picked')], samePlace(logPath, slug, chosen));   // one row per site: a re-pick replaces it
   say(`picked ${id}: wrote ${join(site, 'design.json')} and logged it in ${logPath}`);
   return design;
 }
@@ -571,7 +749,8 @@ export function logOffered(siteDir, { log, say = () => {} } = {}) {
   const rows = data.choices.map(c => logRow(data, slug, c,
     !shown.includes(c) ? 'benched' : c.id === data.recommended ? 'recommended' : 'offered'));
   const logPath = logPathFor(site, log);
-  rewriteLog(logPath, c => c[1] === slug && ['offered', 'recommended', 'benched'].includes(c[5]), rows);
+  rewriteLog(logPath, c => c[1] === slug && ['offered', 'recommended', 'benched'].includes(c[5]), rows,
+    samePlace(logPath, slug, data.choices.find(c => c.id === data.recommended)));
   say(`logged ${rows.length} cards in ${logPath}`);
   return rows;
 }
@@ -581,10 +760,23 @@ export function logDraft(siteDir, { log, say = () => {} } = {}) {
   const design = readJson(join(site, 'design.json'));
   const ax = isObj(design.axes) ? design.axes : {};
   if (!ax.skeleton || !ax.motion_idea) throw new Error('design.json has no axes.skeleton and axes.motion_idea; fill them before log-draft');
-  const slug = design.slug ?? basename(site);
+  const slug = design.slug ?? basename(site), logPath = logPathFor(site, log), style = leadStyleOf(design);
+  const problems = [];
+  if (!styleNames().includes(style)) problems.push(`the lead style, the first entry in styles, must be a file in playbook/styles/, got ${JSON.stringify(style)}`);
+  if (badPhotoUse(design)) problems.push(badPhotoUse(design));
+  problems.push(...colourProblems(design, Boolean(design.brand)));
+  if (!problems.length) {
+    for (const { text, lifted } of lookBlocks(lookLimits(logPath, slug, design.restyle_of), design)) {
+      if (lifted) say(`note: ${text}. Allowed: ${lifted}`);
+      else problems.push(text);
+    }
+    // a restyle keeps its original's idea and motion, so its layout is judged against that site, not the log
+    const twin = !design.restyle_of && recentLog(logPath, 30, [slug]).find(r => COUNTS.includes(r.status) && repeats(r, design));
+    if (twin) problems.push(`repeats ${twin.slug}'s ${twin.status} card (skeleton ${twin.skeleton} and lead study ${twin.lead}); change the layout or the lead study, not the motion level`);
+  }
+  if (problems.length) throw new Error(`log-draft refused; nothing was logged:\n${problems.map(p => `  x ${p}`).join('\n')}`);
   const rowText = logRow(design, slug, { ...design, id: 'fast', slot: 'draft' }, 'draft');
-  const logPath = logPathFor(site, log);
-  rewriteLog(logPath, c => c[1] === slug && c[5] === 'draft', [rowText]);
+  rewriteLog(logPath, c => c[1] === slug && c[5] === 'draft', [rowText], samePlace(logPath, slug, design));
   say(`logged the fast draft in ${logPath}`);
   return rowText;
 }
@@ -599,7 +791,7 @@ export function logKept(siteDir, { log, say = () => {} } = {}) {
   const slug = design.slug ?? basename(site);
   const rowText = logRow(design, slug, { ...design, id: 'fast', slot: 'draft' }, 'picked');
   const logPath = logPathFor(site, log);
-  rewriteLog(logPath, c => c[1] === slug, [rowText]);
+  rewriteLog(logPath, c => c[1] === slug, [rowText], samePlace(logPath, slug, design));
   say(`logged the kept draft as picked in ${logPath}`);
   return rowText;
 }
@@ -862,8 +1054,8 @@ export async function checkPreviews(siteDir, { chrome } = {}) {
 }
 
 async function cli([cmd, site, id]) {
-  if (!['validate', 'render', 'pick', 'log', 'log-draft', 'keep-draft'].includes(cmd) || !site) {
-    console.error('usage: node engine/tools/choices.mjs validate|render|pick|log|log-draft|keep-draft sites/<slug> [id]');
+  if (!['validate', 'render', 'pick', 'log', 'log-draft', 'keep-draft', 'styles', 'backfill-styles'].includes(cmd) || !site) {
+    console.error('usage: node engine/tools/choices.mjs validate|render|pick|log|log-draft|keep-draft|styles sites/<slug> [id]\n       node engine/tools/choices.mjs backfill-styles <sites folder>');
     process.exit(2);
   }
   if (cmd === 'validate') {
@@ -885,6 +1077,24 @@ async function cli([cmd, site, id]) {
   if (cmd === 'log') { for (const r of logOffered(site, { say: console.log })) console.log(r); return; }
   if (cmd === 'keep-draft') { console.log(logKept(site, { say: console.log })); return; }
   if (cmd === 'log-draft') { console.log(logDraft(site, { say: console.log })); return; }
+  if (cmd === 'styles') {
+    const r = styleReport(site), line = (why, n, text) => `  ${why ? 'blocked' : 'allowed'}  ${String(n).padStart(2)}  ${text}${why ? `: ${why}` : ''}`;
+    console.log(`Lead styles over the last ${r.sites} other sites (limits: none of the last ${STYLE_LIMITS.gap}, at most ${STYLE_LIMITS.uses} in ${STYLE_LIMITS.window}):`);
+    for (const s of r.styles) console.log(line(s.why, s.count, s.name));
+    console.log(`Full-bleed photo first screens (at most ${STYLE_LIMITS.fullBleed} in ${STYLE_LIMITS.window}):`);
+    console.log(line(r.fullBleed.why, r.fullBleed.count, 'full-bleed'));
+    console.log(`First screens with no photo (blocked at ${LOOK_LIMITS.noPhoto} of the last ${LOOK_LIMITS.noPhotoOf}, unless no_photo_reason says why):`);
+    console.log(line(r.noPhoto.why, r.noPhoto.count, 'no photo'));
+    console.log(`Bold colour, full or drenched (none of the last ${LOOK_LIMITS.boldGap}):`);
+    console.log(line(r.bold.why, r.bold.count, 'bold colour'));
+    if (r.screens.length) console.log(`Recent first screens, newest first:\n${r.screens.map(p => `  ${p}`).join('\n')}`);
+    return;
+  }
+  if (cmd === 'backfill-styles') {
+    const r = backfillStyles(site);
+    console.log(`filled ${r.filled} row${r.filled === 1 ? '' : 's'} in ${r.logPath}${r.changed ? '' : ' (nothing to change)'}`);
+    return;
+  }
   if (!id) throw new Error('pick needs a choice id');
   pick(site, id);
 }

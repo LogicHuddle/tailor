@@ -42,7 +42,8 @@ List them in severity order, P0 first. Each says where, what is wrong, the evide
 - the paths of every style and motion file the cards name;
 - the path of `$P/studies/INDEX.md` and of every study the cards name;
 - the path of `$P/MOTION.md`;
-- the task: `$P/DIRECTIONS.md` §3b, items 0–12.
+- the paths of up to 10 recent sites' `check/desktop.png`, if there are any;
+- the task: `$P/DIRECTIONS.md` §3b, items 0–13.
 
 Read `DIRECTIONS.md` §1 (the rut, the generated looks and the four lines), §3 (the slots, "Philosophy and six axes" and "The idea from the person") and §3b, and `MOTION.md` "Block moves" and principle 16, before you judge. Items 2b, 4b and 4c below are §3b items 11, 10 and 12, answered for each card. A card line that states a date, age, hour, count or place with no facts id is a finding.
 
@@ -87,6 +88,12 @@ Verdict: <keep | replace>
 
 ## 9. Block moves
 <each card's set, easing and direction from `block_moves`; any set that isn't quiet without the house joins `rise` and `cover` (P2, `MOTION.md` "Block moves", "House joins"); any two cards with the same own moves, the set with `rise` and `cover` taken out, in any order (P2); any set with no seen move, `widen`, `grow`, `cover` or `swap` (P1, `LESSONS.md` #33); whether each card's own moves follow from its idea and subject, or are habit; any `cover` that, with the card's pinned scenes, passes the hold budget: three a page, and at most one pinned scene with two covers (`MOTION.md` principle 16, P2); each card's `thread`: where it starts and ends; a thread that doesn't start at the signature's last lit point or doesn't end at the one action, or a `none` whose reason isn't about the subject or a quiet page (P2)>
+
+## 9b. House style
+<`DIRECTIONS.md` §3b item 13. For each shown card: whether its lead style (the first in `styles`) is visible in type, layout, shapes, imagery and depth, or is only a label; whether `photo_use` matches the first viewport it describes. Then look at the recent sites' screenshots beside the cards' first viewports. With logo, words and colours removed, would these look like one house style? If yes, change layout, shapes and imagery, not the motion. A yes is a P1 finding: name the sites it matches and what they share. "No recent sites" when none were given>
+
+## 9c. Colour
+<`DIRECTIONS.md` §3b item 14. For each shown card: its `colour_strategy`, and its colours as they fall in the first viewport. Is the page louder than this subject needs? If yes, quieten the grounds and keep one strong colour, not the motion. A yes is a P1 finding. A bold card whose `colour_reason` is a mood, or only the style, is a P1 too. A first screen with no photo, when the subject has something real to show, is a P2>
 
 ## 10. The shortlist
 <the three cards the owner sees: always `a`, plus the two strongest of the rest by this brief. Judge a free card exactly as a role card: it earns a place by being the better idea, not by being new, and is never benched for having no slot. The three must hold the rules between cards (`DIRECTIONS.md` §3, "Five cards, three shown"): at least two families, one `motion-led` card unless the page is quiet, each pair apart on 3 axes, `b` apart from `a` on 4 when both are shown, and the recommended card among them (if you would bench it, say which shown card is strongest). A card with `Verdict: replace` is not shown. One line per benched card on why.>
@@ -210,6 +217,7 @@ Open every study the Study column names (`$P/studies/README.md` says how to read
 - the paths of `index.html`, the round's `result.json`, screenshots and `flow.svg`, `design.json`, `plan.md`, `brief.md`, `facts.json` and the picked preview (`choices/<id>.html`), or, when the run finishes a draft the client approved, that draft (`fast/index.html`, its `check/` screenshots) and the client's `feedback.md`;
 - the paths of every library file named in `design.json` and `plan.md`, including every study in the page plan's Study column;
 - the path of `holds.json` and every `CARD TRADE` line from the build notes, copied out word for word (the only part of the notes you get);
+- the paths of up to 10 recent sites' `check/desktop.png`, if there are any (never with an approved draft);
 - from round 2, the previous round's `critique.md`.
 
 With an approved draft, compare the page with it at 1440 and 390: it must be recognisably the same design, and better. A drift the feedback or the plan's "Changes from the draft" doesn't explain is a P1, and so is an unanswered feedback point.
@@ -226,6 +234,8 @@ The build had no reviewers and keeps no review files. Judge the whole page yours
    - one check again, on its own: `node "$T/check.mjs" "$S" --only "<names>" --out "$O/only"`, with `--section <id>` for one block's slow-phone frame rate (`--only "fps,script errors"`).
 
    The keyboard walk and the page with scripts off are results in `result.json` (`focus`, `no script`): read them, don't rebuild them. Say which captures you made.
+1b. **House style.** Put the page's `desktop.png` beside the recent sites' screenshots you were given. With logo, words and colours removed, would these look like one house style? If yes, change layout, shapes and imagery, not the motion. A yes is a P1 finding: name the sites it matches and what they share. A first screen that isn't what `photo_use` in `design.json` says is a P2. Skip this with an approved draft: the owner chose that look.
+1c. **Colour.** Look at `desktop-full.png`, whole. Is the page louder than this subject needs? If yes, quieten the grounds and keep one strong colour, not the motion. A yes is a P1 finding: name the sections to quieten. Read the `colour` line in `result.json` later as evidence, not as the verdict: a page can pass it and still be loud. Skip this with an approved draft, unless `result.json` has a `colour:` problem.
 2. Open every library file and study named. Then `$P/SCORECARD.md`, all of it, including the slop list and the persona walks.
 3. Only then read `result.json` (its `flow` note, warnings and problems with it) and `flow.svg`. Then the brief and the plan.
 3b. Read the `card:` warnings in `result.json` (headline size, signature, moving share without the thread against `holds.json`) and every `CARD TRADE` line you were given. Each `card:` warning with no `CARD TRADE` line for that value is a numbered P1 finding, as a rejected trade is: the card was shrunk without a word. Score card line 15 ("holds the direction") from them: a `card:` warning or an unexplained trade is a reason to score it below 2, and say which.

@@ -12,7 +12,7 @@ import { FLOW } from '../tools/lib/flow.mjs';
 
 const FIXTURES = fileURLToPath(new URL('./fixtures/check/', import.meta.url));
 const BROWSER_CHECKS = ['script errors', 'horizontal overflow', 'screenshots', 'tap targets', 'interface audit',
-  'focus', 'contrast over imagery', 'slow phone', 'no script', 'flow', 'first screen', 'nav', 'drawn object'];
+  'focus', 'contrast over imagery', 'slow phone', 'no script', 'flow', 'first screen', 'nav', 'drawn object', 'colour'];
 const noChrome = !findChrome() && 'Chrome not installed';
 const slow = { skip: noChrome, timeout: 300000 };
 
