@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smoothed scroll</title>
+<meta name="description" content="A fictional long page with smoothed scroll on a fine pointer, and native scroll everywhere else.">
+<meta name="theme-color" content="#F3EFE6">
+<style>
+:root { --paper: #F3EFE6; --ink: #1F1B16; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 Georgia, serif; }
+a { color: var(--ink); }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.skip { position: absolute; left: 8px; top: -60px; padding: 12px 16px; background: var(--ink); color: var(--paper); }
+.skip:focus { top: 8px; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }
+section { min-height: 480px; padding: 48px 20px; border-top: 2px solid var(--ink); }
+section > * { max-width: 760px; margin-left: auto; margin-right: auto; }
+footer { padding: 48px 20px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav aria-label="Main"><a id="to-target" href="#target">Jump to the target</a></nav>
+<main id="main">
+  <section data-section="one"><h1>A long page that glides</h1><p>On a desktop with a mouse or trackpad, the wheel sets a target and one loop moves the window's own scroll toward it.</p></section>
+  <section data-section="two"><h2>Two</h2><p>Keys, anchors, focus and the scrollbar move the native scroll; the loop follows.</p></section>
+  <section data-section="three"><h2>Three</h2><p>On touch and under reduced motion the browser scrolls on its own.</p></section>
+  <section data-section="four"><h2>Four</h2><p>Nothing here is a transformed wrapper, so sticky still works.</p></section>
+  <section id="target" data-section="target"><h2>The target</h2><p>The anchor link in the nav lands here.</p></section>
+  <section data-section="six"><h2>Six</h2><p><a id="far" href="#main">Back to the top</a></p></section>
+</main>
+<footer id="end"><p>The end of the page.</p></footer>
+<script>
+// Recipe A (the single loop) and recipe J (smoothed page scroll) from playbook/MOTION.md, as the recipes write them.
+// The fixture's design has no quiet_reason; scrollsItself is the walk recipe J describes.
+const QUIET = false;
+const state = { scroll: 0, scrollT: 0, t: 0 };
+addEventListener('scroll', () => { state.scrollT = scrollY; }, { passive: true });
+let last = performance.now();
+
+const fine = matchMedia('(hover: hover) and (pointer: fine)');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const glide = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+const follow = () => { glide.cur = glide.target = glide.wrote = scrollY; glide.moving = false; };
+const setGlide = () => { glide.on = fine.matches && !reduce.matches && !QUIET; follow(); };
+fine.addEventListener('change', setGlide); reduce.addEventListener('change', setGlide); setGlide();
+
+const scrollsItself = e => {
+  for (let a = e.target; a && a.nodeType === 1 && a !== document.documentElement && a !== document.body; a = a.parentElement) {
+    const s = getComputedStyle(a);
+    if (/^(auto|scroll)$/.test(s.overflowY) && (e.deltaY > 0 ? a.scrollTop + a.clientHeight < a.scrollHeight - 1 : a.scrollTop > 0)) return true;
+  }
+  return false;
+};
+
+addEventListener('wheel', e => {
+  if (!glide.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || scrollsItself(e)) return;   // also: a dialog open, a wheel-stepped scene
+  e.preventDefault();
+  if (!glide.moving) follow();                          // start from where the page really is
+  const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+  glide.target += e.deltaY * unit; glide.moving = true;
+}, { passive: false });
+
+// scrollbar, keys, anchors, find-in-page, focus: native scroll moved; follow it
+addEventListener('scroll', () => { if (Math.abs(scrollY - glide.wrote) > 1) follow(); }, { passive: true });
+
+function frame(now) {
+  const gapMs = now - last;
+  const dt = Math.min(0.05, gapMs / 1000); last = now; state.t += dt;
+  if (gapMs > 250) follow();                            // tab was hidden: resync, don't finish the old glide
+  if (glide.moving) {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    glide.target = Math.max(0, Math.min(max, glide.target));
+    glide.cur += (glide.target - glide.cur) * (1 - Math.exp(-7 * dt));   // about k 0.11 at 60 fps
+    if (Math.abs(glide.target - glide.cur) < 0.5) { glide.cur = glide.target; glide.moving = false; }
+    scrollTo(0, glide.cur); glide.wrote = glide.cur;
+  }
+  if (glide.on) state.scroll = state.scrollT = scrollY;    // the glide already smooths it; skip A's lerp
+  else state.scroll += (state.scrollT - state.scroll) * (1 - Math.exp(-10 * dt));
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

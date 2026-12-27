@@ -1,0 +1,12 @@
+{
+  "mode": "idea",
+  "slug": "drawn-label",
+  "subject": {
+    "name": "Fenmouth Bakehouse",
+    "kind": "business",
+    "location": "Fenmouth"
+  },
+  "note": "drawn-good with a canvas that is neither aria-hidden nor a labelled image.",
+  "facts": [],
+  "contrast_pairs": []
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kit scenes harness</title>
+</head>
+<body>
+<canvas id="c" width="600" height="400"></canvas>
+<script src="../../../../kit/draw.js"></script>
+<script>
+// Test only: the gallery's scenes use the helper names, g, t and live as free variables. Spread a kit onto window,
+// and copy t, live and g onto window after each K.frame, so playbook/motion/examples/scenes-*.js run unedited.
+window.K = TailorDraw(document.getElementById('c').getContext('2d'));
+Object.assign(window, K);
+window.g = K.g;
+window.SCENES = [];
+window.runScenes = () => {
+  const cv = document.getElementById('c'), out = [];
+  for (const [w, h, phone] of [[600, 400, false], [300, 500, true]]) {
+    cv.width = w; cv.height = h;
+    for (const c of SCENES) for (const tt of [0, .5, 1]) {
+      try { K.frame(tt, 2); window.t = K.t; window.live = K.live; K.stage({ w, h, phone, side: .72, flat: c.flat, sky: c.sky, ground: c.ground, dark: c.dark, bg: c.bg }, c.draw); }
+      catch (e) { out.push(`${c.id} at t=${tt} (${w}x${h}): ${e.message}`); }
+    }
+  }
+  return { count: SCENES.length, errors: out };
+};
+</script>
+<script src="../../../../../playbook/motion/examples/scenes-a.js"></script>
+<script src="../../../../../playbook/motion/examples/scenes-b.js"></script>
+</body>
+</html>

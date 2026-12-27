@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Root paths</title>
+<meta name="description" content="A page whose CSS and script load by root path.">
+<link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<main id="main">
+  <section>
+    <h1>Root paths</h1>
+    <p>This page loads its styles and script from the site root.</p>
+    <p><a href="#main">Back to the top</a></p>
+  </section>
+</main>
+<script src="/scripts/site.js"></script>
+<script>
+// site.js loads by root path, so it only runs over http. If it did not, this is an uncaught error.
+window.addEventListener("load", () => { if (document.documentElement.dataset.ready !== "yes") throw new Error("site.js did not load"); });
+</script>
+</body>
+</html>

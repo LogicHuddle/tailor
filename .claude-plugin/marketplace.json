@@ -1,0 +1,15 @@
+{
+  "name": "logichuddle",
+  "description": "Claude Code plugins from LogicHuddle.",
+  "owner": {
+    "name": "LogicHuddle",
+    "url": "https://github.com/LogicHuddle"
+  },
+  "plugins": [
+    {
+      "name": "tailor",
+      "source": "./",
+      "description": "Builds animated websites for any business from a name, a link or an idea. Drafts one design in about 15 minutes, or runs the full studio process: designs, builds, checks and polishes a one-page website."
+    }
+  ]
+}

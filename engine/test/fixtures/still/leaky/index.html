@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Still fixture: leaky</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.4 Arial,sans-serif;background:#fff;color:#111}
+.pad{height:60vh}
+.track{height:480vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#f2e6c8}
+.stage>canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
+.stage>.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.still.phone{display:none}
+.is-live .stage>canvas{display:block}
+.is-live .stage>.still{display:none}
+.stop{position:absolute;left:24px;top:47%;transform:translateY(-50%);width:min(38vw,600px)}
+.stop h2{margin:0;font-size:48px}
+.steps{position:absolute;left:24px;bottom:14px;display:flex;gap:6px}
+.steps button{width:48px;height:44px;border:0;background:none;cursor:pointer}
+.steps button::before{content:"";display:block;height:5px;background:currentColor;opacity:.35}
+.steps button[aria-current]::before{opacity:1}
+@media(max-width:760px){.still.wide{display:none}.still.phone{display:block}.stage>canvas,.stage>.still{height:58%}.stop{top:58%;left:16px;right:16px;width:auto;transform:none}}
+.is-calm,.track:not(.is-live){height:auto}
+.is-calm .stage,.track:not(.is-live) .stage{position:relative;height:auto}
+.is-calm .stage>canvas,.track:not(.is-live) .stage>.still{position:relative;height:62vh}
+.is-calm .stop,.track:not(.is-live) .stop{position:static;transform:none;width:auto;padding:24px 24px 0}
+.is-calm .steps,.track:not(.is-live) .steps{display:none}
+</style>
+</head>
+<body>
+<div class="pad"></div>
+<section class="track" id="hero" data-section="hero">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <img class="still wide" alt="" width="1440" height="900" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Crect width='16' height='10' fill='%23c9782f'/%3E%3C/svg%3E">
+    <img class="still phone" alt="" width="390" height="452" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='12'%3E%3Crect width='10' height='12' fill='%23c9782f'/%3E%3C/svg%3E">
+    <div class="stop"><h2>One</h2><p>The first stop.</p></div>
+    <div class="stop"><h2>Two</h2><p>The second stop.</p></div>
+    <div class="stop"><h2>Three</h2><p>The third stop.</p></div>
+    <div class="stop"><h2>Four</h2><p>The last stop.</p></div>
+    <div class="steps" role="group" aria-label="Stops">
+      <button type="button" aria-label="Go to stop 1 of 4"></button><button type="button" aria-label="Go to stop 2 of 4"></button><button type="button" aria-label="Go to stop 3 of 4"></button><button type="button" aria-label="Go to stop 4 of 4"></button>
+    </div>
+  </div>
+</section>
+<div class="pad"></div>
+<script>
+// A minimal shell hook: one loop, every read then every write, once a frame. Its reduced-motion flag is named
+// differently on purpose: the driver must read matchMedia itself.
+window.Tailor = (() => {
+  const jobs = [];
+  const loop = () => { for (const j of jobs) j.read && j.read(); for (const j of jobs) j.write && j.write(); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  return { state: {}, calm: false, quiet: matchMedia('(prefers-reduced-motion: reduce)').matches, add: j => jobs.push(j) };
+})();
+</script>
+<script src="../../../../kit/draw.js"></script>
+<script src="../../../../kit/stops.js"></script>
+<script>
+{
+  const el = document.getElementById('hero');
+  // A leaky scene: draw keeps an array between frames and paints every loaf it has ever seen, so the same t
+  // does not give the same pixels twice.
+  const seen = [];
+  const scene = { sky: ['#f7c94f', '#f2b33a'], ground: ['#8a4520', '#6b3215'],
+    draw(_, K) {
+    seen.push(K.t);
+      seen.forEach((tt, i) => { const H = K.mix(20, 180, tt); K.El(i * 30 - 60, -H / 2, 200, H / 2, '#c9782f'); });
+  } };
+  TailorStops({ section: el, canvas: el.querySelector('canvas'), stops: el.querySelectorAll('.stop'), buttons: el.querySelectorAll('.steps button'),
+    t: [0, .35, .7, 1], scene, stills: { wide: el.querySelector('.still.wide'), phone: el.querySelector('.still.phone') } });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+{
+  "note": "Fixture for the preview check. It does not validate; it only names a preview to load.",
+  "choices": [ { "id": "a", "name": "Broken", "preview": "choices/a.html" } ]
+}

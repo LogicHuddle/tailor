@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thin line</title>
+<meta name="description" content="A fictional dark page whose only scroll-linked motion is a 2px accent line drawn down the page.">
+<meta name="theme-color" content="#0E0E10">
+<style>
+:root { --ground: #0E0E10; --ink: #ECE8E1; --accent: #E8B04A; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 18px/1.5 Georgia, serif; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.skip { position: absolute; left: 8px; top: -60px; padding: 12px 16px; background: var(--ink); color: var(--ground); }
+.skip:focus { top: 8px; }
+main { position: relative; }
+section { min-height: 900px; padding: 48px 0; }
+section > h1, section > h2, section > p { max-width: 760px; margin-left: auto; margin-right: auto; padding: 0 20px; }
+/* The accent line: 2px wide, drawn down the page as it scrolls, its tip a third of the scroll ahead. */
+.line { position: absolute; left: 120px; top: 0; width: 2px; height: 100%; background: var(--accent);
+  transform-origin: top; transform: scaleY(0); }
+/* The same line as an SVG path (pathLength 1) drawn by its stroke dash: off unless SVG is set below. */
+.tsvg { position: absolute; left: 119px; top: 0; display: none; }
+@media (prefers-reduced-motion: reduce) { .line { transform: none; } .tpath { stroke-dashoffset: 0; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<main id="main">
+  <div class="line" data-thread aria-hidden="true"></div>
+  <svg class="tsvg" width="4" height="10" aria-hidden="true"><path class="tpath" pathLength="1" d="M2 0 V10" fill="none" stroke="#E8B04A" stroke-width="2" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+  <section data-section="one">
+    <h1>A line drawn by the scroll</h1>
+    <p>A thin accent line runs down the page as you read.</p>
+  </section>
+  <section data-section="two">
+    <h2>It keeps going</h2>
+    <p>Only the line moves, and only with the scroll.</p>
+  </section>
+  <section data-section="three">
+    <h2>Down the page</h2>
+    <p>Its tip runs ahead of the scroll, so it is drawn, not carried.</p>
+  </section>
+  <section data-section="four">
+    <h2>To the end</h2>
+    <p>At the foot of the page the line is complete.</p>
+  </section>
+</main>
+<script>
+// One loop draws the line from the scroll. TIP null: its length is the share of the page scrolled (scaleY), so its
+// tip runs a third of the scroll ahead. TIP a number: its tip is held at that share of the screen as it grows down the
+// page (a clip-path inset), the way s16 draws the thread. SVG true: the line is the SVG path, drawn by its dashoffset.
+const TIP = null, SVG = false;
+const svg = document.querySelector('.tsvg'), path = document.querySelector('.tpath');
+if (SVG) {
+  document.querySelector('.line').style.display = 'none';
+  const h = document.querySelector('main').offsetHeight;
+  svg.style.display = 'block'; svg.setAttribute('height', h); path.setAttribute('d', `M2 0 V${h}`);
+}
+const line = document.querySelector('.line');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last = -1;
+function frame() {
+  const room = document.documentElement.scrollHeight - innerHeight;
+  if (SVG) {
+    const k = room > 0 ? Math.min(1, scrollY / room) : 1;
+    if (Math.abs(k - last) > 0.0005) { path.style.strokeDashoffset = (1 - k).toFixed(4); last = k; }
+  } else if (TIP === null) {
+    const k = room > 0 ? Math.min(1, scrollY / room) : 1;
+    if (Math.abs(k - last) > 0.0005) { line.style.transform = `scaleY(${k.toFixed(4)})`; last = k; }
+  } else {
+    const top = line.getBoundingClientRect().top + scrollY, h = line.offsetHeight;
+    const k = Math.max(0, Math.min(1, (scrollY + TIP * innerHeight - top) / h));
+    if (Math.abs(k - last) > 0.0005) { line.style.transform = 'none'; line.style.clipPath = `inset(0 0 ${((1 - k) * 100).toFixed(3)}% 0)`; last = k; }
+  }
+  requestAnimationFrame(frame);
+}
+if (!still) requestAnimationFrame(frame);
+</script>
+</body>
+</html>

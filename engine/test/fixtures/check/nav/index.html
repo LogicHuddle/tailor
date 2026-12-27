@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harrow Lane Bindery: book repair in Fenmouth</title>
+<meta name="description" content="A bindery in Fenmouth that repairs books by hand.">
+<meta name="theme-color" content="#F3EFE6">
+<style>
+:root { --paper: #F3EFE6; --ink: #1F1B16; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 Georgia, serif; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; height: 64px; padding: 0 20px; background: var(--paper); }
+.bar nav { display: flex; gap: 8px; margin-left: auto; }
+.bar a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: var(--ink); }
+.menu { display: none; min-height: 44px; min-width: 44px; margin-left: auto; font: inherit; background: none; border: 1px solid var(--ink); color: var(--ink); }
+.hero { position: relative; min-height: 700px; padding: 96px 20px 32px; }
+section { min-height: 1600px; padding: 32px 20px; scroll-margin-top: 64px; }
+@media (max-width: 700px) {
+  .bar nav { display: none; }
+  .bar nav.open { display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; padding: 12px 20px; background: var(--paper); }
+  .menu { display: inline-flex; align-items: center; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="#main">Harrow Lane</a>
+  <nav id="menu" aria-label="Main">
+    <a href="#repairs">Repairs</a>
+    <a href="#prices">Prices</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<main id="main">
+  <div class="hero">
+    <h1>Book repair in Fenmouth</h1>
+  </div>
+  <section id="repairs"><h2>Repairs</h2><p>Torn spines and loose pages, mended by hand.</p></section>
+  <section id="prices"><h2>Prices</h2><p>A price before any work starts.</p></section>
+  <section id="visit"><h2>Visit the bindery</h2><p>4 Harrow Lane, Fenmouth.</p></section>
+</main>
+<script>
+const button = document.querySelector('.menu'), menu = document.getElementById('menu');
+const set = open => { menu.classList.toggle('open', open); button.setAttribute('aria-expanded', String(open)); };
+button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
+menu.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { set(false); button.focus(); } });
+</script>
+</body>
+</html>

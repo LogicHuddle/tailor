@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A cover that never lets go</title>
+<meta name="description" content="A fictional page whose held block stays pinned over every block after the one that covers it.">
+<meta name="theme-color" content="#F3EFE6">
+<style>
+:root { --paper: #F3EFE6; --ink: #1F1B16; --deep: #22352C; --on-deep: #F3EFE6; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 Georgia, serif; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.skip { position: absolute; left: 8px; top: -60px; padding: 12px 16px; background: var(--ink); color: var(--paper); }
+.skip:focus { top: 8px; }
+.bar { position: sticky; top: 0; z-index: 5; height: 56px; padding: 14px 20px; background: var(--deep); color: var(--on-deep); }
+section { padding: 64px 20px; }
+section > h1, section > h2, section > p { max-width: 760px; margin-left: auto; margin-right: auto; }
+/* The held block is sticky with nothing to end it but main: it stays on screen over every block after its cover. */
+#intro { position: sticky; top: 0; height: 100vh; background: var(--paper); }
+#cover { position: relative; z-index: 1; min-height: 1400px; background: var(--deep); color: var(--on-deep); }
+#after { position: relative; z-index: 1; min-height: 1400px; background: var(--paper); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar" data-section="nav" data-nav><nav aria-label="Main"><a href="#after">After</a></nav></header>
+<main id="main">
+  <!-- pair -->
+  <section id="intro" data-section="intro">
+    <h1>A block that holds</h1>
+    <p>This block stays where it is while the next one slides up over it.</p>
+  </section>
+  <section id="cover" data-section="cover">
+    <h2>The cover</h2>
+    <p>This block slides up over the one it covers.</p>
+  </section>
+  <!-- /pair -->
+  <section id="after" data-section="after">
+    <h2>After the cover</h2>
+    <p>By here the held block should have let go.</p>
+    <p><a href="#main">Back to the top</a></p>
+  </section>
+</main>
+</body>
+</html>

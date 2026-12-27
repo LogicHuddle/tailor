@@ -1,0 +1,10 @@
+{
+  "mode": "idea",
+  "slug": "nav",
+  "subject": { "name": "Harrow Lane Bindery", "kind": "business", "location": "Fenmouth" },
+  "note": "Fictional test fixture for the nav check in engine/tools/check.mjs. One sticky bar; on phones the links hide behind a menu button. The tests move the bar into the hero or take the button away.",
+  "facts": [
+    { "id": "address", "text": "4 Harrow Lane, Fenmouth", "status": "sample" }
+  ],
+  "contrast_pairs": [["--ink", "--paper"]]
+}

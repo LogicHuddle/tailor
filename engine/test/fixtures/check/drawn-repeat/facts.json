@@ -1,0 +1,12 @@
+{
+  "mode": "idea",
+  "slug": "drawn-repeat",
+  "subject": {
+    "name": "Fenmouth Bakehouse",
+    "kind": "business",
+    "location": "Fenmouth"
+  },
+  "note": "drawn-good with a draw that keeps state between frames (a ghost of the last t).",
+  "facts": [],
+  "contrast_pairs": []
+}

@@ -1,0 +1,11 @@
+{
+  "name": "tailor",
+  "description": "Builds animated websites for any business from a name, a link or an idea. Drafts one design in about 15 minutes, or runs the full studio process: designs, builds, checks and polishes a one-page website.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Siddharth Deshpande"
+  },
+  "homepage": "https://github.com/LogicHuddle/tailor",
+  "repository": "https://github.com/LogicHuddle/tailor",
+  "license": "Apache-2.0"
+}
