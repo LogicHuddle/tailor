@@ -12,6 +12,18 @@ A subject can be a **name** (`Asha Rao`), a **link** (`https://example.com`) or 
 
 Makes one design and builds it with its motion in about 15 minutes. It asks nothing. The page is marked as a draft.
 
+### Try a finished site in another style
+
+```
+/tailor:design --restyle acme --style bauhaus
+```
+
+Makes a copy of `sites/acme` in `sites/acme-bauhaus` with a new look: type, layout, shapes, texture and colour. The idea, the words, the facts and every animation stay the same, and your original is never changed. Add `--slug <name>` to choose the folder name. It stops if that folder already exists.
+
+At the end it compares the two pages. If an animation is missing or the copy moves less than the original, the report says the restyle failed and why.
+
+The style is a file name from [`playbook/styles/`](../playbook/styles/INDEX.md), such as `bento`, `neo-brutalism` or `swiss-editorial`.
+
 ## `/tailor:studio`: the finished site
 
 What it does depends on what is already there:
@@ -74,5 +86,7 @@ Makes design choices for every subject in the list and shows them on one board.
 
 - **A run stopped?** Send the same command again and it carries on.
 - **Choose the folder name** with `--slug`. Use the same one each time: `/tailor:design --slug acme https://acme.com`, then `/tailor:studio --slug acme https://acme.com`
+- **Sites too alike?** Tailor keeps a log of the styles it used in `sites/DIRECTIONS-LOG.md` and won't lead with the same one too often. If you want a certain style, ask for it by name and it is used anyway.
+- **Too loud, or too quiet?** Tailor keeps colour calm unless the business is about colour. To get more, say so in your own words, such as "make it colourful".
 - **No browser found?** Studio, choices and batch ask before they carry on. Design tells you and continues. The page is still built, but nobody has checked how it looks or moves.
 - **Tested on macOS.** Windows is not tested yet.

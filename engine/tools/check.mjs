@@ -37,6 +37,8 @@
 //   - contrast of facts.json "contrast_pairs" (["--fg","--bg"] pairs of :root tokens): >= 4.5, or >= 3 when "large"
 //   - fact coverage: every number in the visible text is one numbersAllowed() lists (lib/facts.mjs; facts.json v2); mark dynamic text (clocks,
 //     counters) with data-check-skip to leave it out
+//   - colour: when design.json has a calm colour_strategy (restrained, committed), over 25% of the full page at 1440 sits
+//     on flat coloured grounds (lib/colour.mjs; COLOR.md "Calm by default"). A photo or a drawing doesn't count
 // Warnings (fix or explain each in report.md)
 //   - slow phone: at 390x844 with 4x CPU throttle and real wheel input through the signature scene ([data-signature],
 //     else the first section), frames per second with motion and under reduced motion (LESSONS.md #15)
@@ -113,6 +115,7 @@ import { isMain } from './lib/cli.mjs';
 import { contrast } from './palette.mjs';
 import { findChrome, NO_BROWSER, launch, sleep } from './lib/chrome.mjs';
 import { decodePng } from './lib/png.mjs';
+import { CALM, colouredShare, COLOUR_STRATEGIES, isBold } from './lib/colour.mjs';
 import { copyTells, visualTells, repeatedSentences } from './lib/tells.mjs';
 import { FLOW, joinSeen, atJoin, deadStretches, findBoundaries, flowSvg, insetBottom, joinKind, joinLabel, residual, settleFrames, movingShare, tipTravel } from './lib/flow.mjs';
 import { loadFacts, numbersAllowed } from './lib/facts.mjs';
@@ -125,7 +128,7 @@ export const PHONES = [[360, 780], [390, 844], [430, 932], [844, 390]];
 // so a frame rate below this is a warning with the numbers, never a failure.
 export const SLOW_PHONE_MIN_FPS = 24;
 export const BROWSER_CHECKS = ['script errors', 'horizontal overflow', 'screenshots', 'tap targets', 'interface audit',
-  'focus', 'contrast over imagery', 'slow phone', 'no script', 'flow', 'first screen', 'nav', 'drawn object'];
+  'focus', 'contrast over imagery', 'slow phone', 'no script', 'flow', 'first screen', 'nav', 'drawn object', 'colour'];
 // The phone sizes `first screen` reads: the main action must be on the first screen of both. `nav` reads the phone
 // menu at the same two sizes.
 export const FIRST_SCREEN = [[390, 844], [360, 780]];
@@ -1512,6 +1515,20 @@ function cardCheck(site, h1px, sigIn, share, r) {
   }
 }
 
+// The site's colour strategy when it is a calm one; '' for a bold one and for a design that names none.
+function calmStrategy(site) {
+  try {
+    const s = JSON.parse(readFileSync(join(site, 'design.json'), 'utf8')).colour_strategy;
+    return COLOUR_STRATEGIES.includes(s) && !isBold(s) ? s : '';
+  } catch { return ''; }
+}
+function colourCheck(strategy, file, r) {
+  const share = colouredShare(decodePng(readFileSync(file)));
+  if (share > CALM.share) r.problems.push(`colour: ${share}% of the page sits on coloured grounds; a "${strategy}" page keeps to ${CALM.share}%, about one ` +
+    'full section. Quieten the other sections, not the motion (COLOR.md "Calm by default")');
+  else r.notes.push(`colour: ${share}% of the page sits on coloured grounds (the limit is ${CALM.share}%)`);
+}
+
 // One page's results, kept apart so pages can run at the same time and still land in `r` in a fixed order.
 const part = () => ({ problems: [], warnings: [], notes: [], screenshots: [], errors: new Map() });
 function applyPart(p, r, errors) {
@@ -1536,7 +1553,7 @@ async function browserChecks(browser, site, r, holder, url = pathToFileURL(join(
   const tasks = [];
   // 1440: the page read, interface audit, screenshots, focus
   const glides = {};
-  const hasDesk = ['script errors', 'horizontal overflow', 'interface audit', 'screenshots', 'focus', 'flow', 'nav'].some(on);
+  const hasDesk = ['script errors', 'horizontal overflow', 'interface audit', 'screenshots', 'focus', 'flow', 'nav', 'colour'].some(on);
   if (hasDesk) tasks.push(async q => {
     const page = await open({ width: DESKTOP[0], height: DESKTOP[1], label: size(DESKTOP) }, q.errors);
     const probe = await page.evaluate(call(pageProbe, false));
@@ -1544,8 +1561,10 @@ async function browserChecks(browser, site, r, holder, url = pathToFileURL(join(
     if (on('interface audit')) auditWarnings(probe.audit, q.warnings);
     if (on('screenshots')) {
       await shot(page, 'desktop.png', out, q);
-      await shot(page, 'desktop-full.png', out, q, true);
     }
+    const colour = on('colour') && calmStrategy(site);
+    if (on('screenshots') || colour) await shot(page, 'desktop-full.png', out, q, true);
+    if (colour) colourCheck(colour, join(out, 'desktop-full.png'), q);
     if (on('focus')) await focusCheck(page, q);
     if (on('interface audit'))
       for (const { text, count } of repeatedSentences(await page.evaluate(call(visibleSentences))))

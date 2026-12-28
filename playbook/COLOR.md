@@ -69,6 +69,21 @@ Roughly 60% ground, 30% ink and surface, under 10% accent. When the accent cover
 | Full | Several brand colours each own a section | Playful, retail, food, children |
 | Drenched | The page *is* the colour; ground and accent are shades of one hue | A single-product page, an event, a bold launch |
 
+### Calm by default
+
+**Restrained and Committed are calm. Full and Drenched are bold.** Every design names one of the four in `colour_strategy`, before the build.
+
+- **Calm is the default.** The ground is quiet: light (L 0.85 or more, C up to 0.05) or dark (L 0.35 or less, C up to 0.08). One strong colour (C over 0.12), in one hue. It may fill about one full section, usually the final ask; coloured grounds cover at most 25% of the page. The other sections change by layout, scale, surface, light to dark, and pictures, not by a new colour each.
+- **Quiet is not empty or beige.** Tint the ground and the ink from the subject's world, let its photographs and drawings bring the other colours, and pick an accent worth waiting for. The clichés in step 5 still count.
+- **Bold is for a subject whose own thing is colour**: food sold by flavour, children, play, an event, a product in many colours. Say in `colour_reason` what in the subject needs it. After a bold site, the next four are calm.
+- **Law, health, money, property, care and places to stay are calm** unless the owner asks for colour in their own words.
+- A style is not a reason. Bauhaus, neo-brutalism, pop collage and the rest all work on a neutral ground with one signal colour: the shapes, type and layout carry the style. Where a style file offers a saturated field or a colour per section, a calm design takes its neutral version.
+- **A brand keeps its colours** (step 0). Its strong colours are not counted, but the ground still follows the strategy.
+- Colour is separate from motion. Calm colour never lowers the motion.
+- **Look at it:** Is the page louder than this subject needs? If yes, quieten the grounds and keep one strong colour, not the motion.
+
+`choices.mjs validate` and `log-draft` read the palette, and `check.mjs` measures the page (`colour`).
+
 All four keep the roles above; a drenched page still needs a ground, an ink and an action colour that pass. A useful rhythm for restrained pages: the accent as a few small hits, then once as a full surface for the final ask (checked with text on it).
 
 ## Step 3: Design in OKLCH, not HEX or HSL

@@ -44,6 +44,9 @@ Other commands:
   /tailor:choices <subject>        only the design choices, nothing built
                                    (--paper: text cards; --live: live, measured)
   /tailor:design <subject>           a first impression: one design in about 15 minutes
+  /tailor:design --restyle <slug> --style <style>
+                                   a copy of a finished site in another style,
+                                   with the same motion
   /tailor:export <slug> <format>   export a finished site (html, astro, next)
   /tailor:batch <list.md>          choices for many subjects, on one board
 ```
