@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-copy="site.title">Taco Farol, taco bar in Tucson, Arizona</title>
+<meta data-copy-content="site.description" name="description" content="A walk-up taco bar in Tucson with six tacos, four salsas and corn tortillas pressed to order.">
+<meta name="theme-color" content="#1F1613">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F1613'/%3E%3Cpath d='M4 23a12 12 0 0 1 24 0z' fill='%23F0A32E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Calistoga&family=Hanken+Grotesk:wght@400;600;700&display=swap">
+<link rel="preload" as="image" href="assets/tray.webp" media="(min-width:768px)"><link rel="preload" as="image" href="assets/tray-s.webp" media="(max-width:767px)">
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+<style>
+:root{color-scheme:dark;
+  --ground:#1F1613;--surface:#2C201B;--surface-2:#3B2B24;--ink:#F6EBDC;--ink-2:#C9B8A6;--rule:#4A382F;--accent:#F0A32E;--on-accent:#1F1613;
+  --light-2:#5C4A3F;--light-rule:#D3C3B0;
+  --display:"Calistoga",Georgia,serif;--body:"Hanken Grotesk",system-ui,sans-serif;
+  --bar:72px;--pad:clamp(20px,4.6vw,80px);--gap:clamp(88px,11vw,168px);
+  --out:cubic-bezier(.16,1,.3,1);--ui:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+section{overflow-x:clip}
+html{background:var(--ground);scroll-padding-top:var(--bar)}
+body{font:400 18px/1.55 var(--body);color:var(--ink);background:var(--ground);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.num,.name{font-family:var(--display);font-weight:400;line-height:1;letter-spacing:-.018em;text-wrap:balance}
+h2{font-size:clamp(42px,6.1vw,96px)}
+h3{font-size:clamp(30px,3.4vw,52px)}
+p{max-width:46ch;text-wrap:pretty}
+.wrap{padding:var(--gap) var(--pad);max-width:1640px;margin:auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+.skip{background:var(--ink);color:var(--ground);border-radius:6px;font-weight:700}
+.quiet{color:var(--ink-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;cursor:pointer;transition:transform .16s var(--ui),background-color .16s}
+.link{display:inline-flex;align-items:center;min-height:48px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--rule);transition:text-decoration-color .16s}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);background:#F7B44C}.link:hover{text-decoration-color:currentColor}}
+.btn:active{transform:scale(.97)}
+blockquote p{font:400 clamp(26px,2.7vw,42px)/1.14 var(--display);max-width:19ch;letter-spacing:-.01em}
+blockquote footer{margin-top:14px;color:var(--ink-2)}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:40;height:var(--bar);display:flex;align-items:center;gap:20px;padding:0 var(--pad);background:var(--ground)}
+.brand{font:400 27px/1 var(--display);text-decoration:none;display:flex;align-items:center;min-height:48px;min-width:0;margin-right:auto}
+#menu ul{display:flex;gap:6px}
+#menu li a{display:flex;align-items:center;min-height:48px;padding:0 14px;text-decoration:none;font-weight:600;color:var(--ink-2);transition:color .16s}
+#menu li a:hover,#menu a[aria-current]{color:var(--ink)}
+#menu a[aria-current]{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:8px}
+.bar .btn{min-height:46px;padding:6px 20px}
+[data-menu-btn]{width:48px;height:48px;flex:none;border:0;border-radius:10px;background:var(--surface-2);cursor:pointer;align-items:center;justify-content:center}
+[data-menu-btn] svg path{transition:transform .2s var(--ui);transform-origin:12px 12px}
+.menu-open [data-menu-btn] path:first-child{transform:translateY(4px) rotate(45deg)}.menu-open [data-menu-btn] path:last-child{transform:translateY(-4px) rotate(-45deg)}
+
+/* hero */
+.hero{height:270vh}
+.stage{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));min-height:560px;overflow:clip}
+.words{position:absolute;z-index:3;left:max(var(--pad),calc((100vw - 1640px)/2 + var(--pad)));top:50%;transform:translateY(-54%);width:min(44vw,740px)}
+h1{font-size:min(8.9vw,18vh,164px);line-height:.95;letter-spacing:-.028em}
+h1 span{display:block;white-space:nowrap;transition:color .35s}
+h1 .on{color:var(--accent)}
+.words>p{margin:min(3vh,28px) 0 min(3.2vh,30px);font-size:20px;max-width:36ch;text-wrap:balance}
+.acts{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.when{margin-top:min(3.6vh,34px);color:var(--ink-2);font-size:17px;line-height:1.5}
+.pool{position:absolute;width:62vw;aspect-ratio:1;border-radius:50%;background:var(--surface-2);left:47vw;top:50%;margin-top:-31vw}
+.obj{position:absolute;left:51vw;width:min(56vw,1050px);aspect-ratio:1600/1140;top:46%;translate:0 -50%;rotate:-7deg}
+.obj img,.fork{position:absolute;max-width:none;height:auto}
+.tray{inset:0;width:100%;height:100%}
+.taco{left:42.4%;top:18.55%;width:36.05%}
+.shade{position:absolute;left:44%;top:26%;width:34%;height:58%;border-radius:50%;background:radial-gradient(closest-side,#0d0806cc,#0d080600);opacity:0}
+.fork{left:57vw;top:81%;width:min(33vw,560px);rotate:-4deg}
+.tag{position:absolute;z-index:4;right:var(--pad);bottom:7vh;background:var(--ink);color:var(--ground);padding:14px 20px 15px;border-radius:3px;rotate:-2.5deg;text-decoration:none;display:flex;gap:18px;align-items:baseline;font-weight:600;min-height:48px}
+.tag b{font:400 28px/1 var(--display)}
+.js:not(.calm) .hero .obj{animation:slide 1.15s var(--out) .05s backwards}
+.js:not(.calm):not(.native) .hero .fork{animation:slide 1s var(--out) .28s backwards}
+.js:not(.calm) .hero .pool{animation:lamp .5s ease-out backwards}
+@keyframes slide{from{transform:translate3d(64vw,0,0)}}
+@keyframes lamp{from{opacity:0}}
+
+/* tacos */
+.menu{display:grid;grid-template-columns:minmax(0,4.4fr) minmax(0,7.6fr);gap:clamp(40px,6vw,110px);align-items:start}
+.side{position:sticky;top:calc(var(--bar) + 40px)}
+.side h2{font-size:clamp(42px,5vw,80px)}
+.side>p{margin-top:22px}
+.side blockquote{margin-top:clamp(36px,5vw,72px)}
+.row{display:grid;grid-template-columns:clamp(92px,11.5vw,176px) minmax(0,1fr) auto;gap:clamp(16px,2.6vw,44px);align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+.row:first-child{padding-top:0}
+.plate{position:relative;aspect-ratio:1}.plate img{position:absolute;inset:0;width:100%;height:100%}
+.row .name{font-size:clamp(27px,3.3vw,52px)}
+.row .with{color:var(--ink-2);font-size:clamp(17px,1.4vw,20px);margin-top:8px;display:block}
+.num{font-size:clamp(24px,2.3vw,36px);font-variant-numeric:tabular-nums}
+.extras{margin-top:clamp(64px,8vw,120px);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(40px,7vw,120px);align-items:center}
+.chips{position:relative;padding:0 13% 7% 0}.chips .big{width:100%;height:auto;aspect-ratio:1000/710;object-fit:cover;border-radius:6px;rotate:-2deg}
+.chips .cup{height:auto;position:absolute;right:0;bottom:0;width:36%}
+.extras h3{margin-bottom:18px}
+.extras li{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--rule);font-size:20px}
+
+/* salsas */
+.salsas{background:var(--surface)}
+.salsas .top{display:flex;justify-content:space-between;align-items:end;gap:40px}
+.line{display:grid;grid-template-columns:3fr 3.9fr 5fr 7.4fr;gap:clamp(18px,2.6vw,46px);align-items:end;margin-top:clamp(40px,5vw,76px)}
+.line img{width:100%;height:auto}
+.line .name{display:block;margin-top:18px}
+.line li:nth-child(1) .name{font-size:clamp(24px,2vw,30px)}.line li:nth-child(2) .name{font-size:clamp(28px,2.6vw,40px)}.line li:nth-child(3) .name{font-size:clamp(32px,3.2vw,50px)}.line li:nth-child(4) .name{font-size:clamp(46px,6vw,96px)}
+.line li>span:last-child{color:var(--ink-2);display:block;margin-top:6px}
+.under{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);margin-top:clamp(48px,6vw,96px);align-items:start}
+.qa h3{font:700 20px/1.35 var(--body);letter-spacing:0;margin-bottom:6px}
+.qa p{color:var(--ink-2)}
+
+/* the press, on the light side of the same brown */
+.press{background:var(--ink);color:var(--ground)}
+.press .wrap{display:grid;grid-template-columns:minmax(0,6.4fr) minmax(0,5.6fr);gap:clamp(36px,6vw,110px);align-items:center}
+.press h2{grid-column:1/-1}
+.machine{position:relative;aspect-ratio:640/400}
+.machine svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible}
+.lid{transform-origin:81.25% 78.5%}.lever{transform-origin:15% 80%}.masa{transform-origin:46.9% 81%}
+.steps li{display:grid;grid-template-columns:52px 1fr;align-items:baseline;padding:20px 0;border-top:1px solid var(--light-rule);font-size:clamp(20px,1.7vw,25px);font-weight:600;line-height:1.3}
+.steps li>span:first-child{font:400 1.25em/1 var(--display)}
+.steps li:last-child{font:400 clamp(30px,3vw,48px)/1.06 var(--display);letter-spacing:-.015em}
+.steps li:last-child>span:first-child{font-size:1em}
+
+/* catering */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);margin-top:clamp(44px,5vw,80px)}
+.first{display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.ask{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-top:clamp(44px,5vw,72px)}
+.count{display:grid;gap:clamp(4px,.5vw,8px);overflow:clip}
+.count i{display:block;aspect-ratio:600/46;background:url(assets/drawn/taco-mini.webp) 0 0/10% 100% repeat-x}
+.deal{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:baseline;margin-top:24px;padding-top:20px;border-top:1px solid var(--rule)}
+.deal p{color:var(--ink-2);font-size:20px}.deal .num{font-size:clamp(30px,3.4vw,52px)}
+
+/* know */
+.know{background:var(--surface)}
+.know h2{max-width:13ch;transform-origin:0 100%}.know h2+p{font-size:22px;margin-top:24px}
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(48px,6vw,92px)}
+.crew li{border-top:1px solid var(--rule);padding-top:20px}.crew span{display:block;color:var(--ink-2);margin-top:8px}
+.counter{margin-top:clamp(56px,7vw,110px);overflow:clip}
+.counter b{display:block;position:relative;z-index:2;height:26px;border-radius:5px;background:var(--ink-2);box-shadow:inset 0 -8px 0 #A58D76}
+.seats{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(8px,1.6vw,28px);padding:22px 0 6px}
+.seats i{aspect-ratio:1;background:url(assets/drawn/stool.webp) center/100% no-repeat}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:36px}
+
+/* find */
+.find{background:var(--accent);color:var(--on-accent);overflow:clip}
+.find .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,6vw,110px);align-items:start;padding-block:clamp(72px,8vw,128px)}
+.find :focus-visible{outline-color:var(--on-accent)}.card :focus-visible{outline-color:var(--accent)}
+.find h2{font-size:clamp(44px,6.4vw,104px)}
+.hours{margin:clamp(28px,3vw,44px) 0;font-size:20px;max-width:440px}
+.hours div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-top:1px solid #1f161355}
+.hours dd{font-weight:700}
+.reach{display:flex;flex-wrap:wrap;gap:4px 28px}.find .link{text-decoration-color:#1f161366}
+.find .btn{background:var(--ground);color:var(--ink);margin-top:22px}.card .btn{background:var(--accent)!important;color:var(--on-accent)!important}
+.landed{width:min(100%,520px);margin-top:clamp(36px,5vw,72px);rotate:-5deg}
+.card{background:var(--ground);color:var(--ink);border-radius:14px;padding:clamp(22px,2.8vw,42px)}
+.card h3{margin-bottom:20px;font-size:clamp(28px,2.6vw,40px)}
+.card label{display:block;font-weight:600;margin:16px 0 6px}
+.card input,.card select,.card textarea{display:block;width:100%;min-height:52px;padding:12px 14px;border:1px solid #8C7566;border-radius:8px;background:var(--surface);font-size:17px}
+.card textarea{min-height:120px;resize:vertical}
+.err{color:var(--accent);font-weight:600;font-size:16px}
+.card .btn{width:100%;margin-top:18px}
+.card .note,.card [role=status]{margin-top:12px;font-size:16px;color:var(--ink-2)}.card [role=status]:empty{display:none}
+
+.foot{padding:44px var(--pad) 52px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;color:var(--ink-2);font-size:16px}
+.foot .brand{color:var(--ink);margin:0}.foot p{max-width:64ch}.foot p a{display:inline-block;padding:4px 0}
+
+@media(max-width:999px){#menu{background:var(--ground);padding:20px var(--pad);z-index:39}#menu ul{display:block}#menu li a{min-height:64px;font:400 34px/1 var(--display);padding:0;border-bottom:1px solid var(--rule);color:var(--ink)}
+  .menu,.press .wrap,.find .wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}.notes,.crew{grid-template-columns:1fr 1fr}}
+@media(max-width:767px){
+  :root{--bar:64px;--gap:84px}
+  body{font-size:17px}.brand{font-size:23px;line-height:1.05}.bar{gap:10px}.bar .btn{padding:6px 14px;font-size:16px;white-space:nowrap}
+  .hero{height:225svh}
+  .stage{height:calc(100svh - var(--bar));min-height:0}
+  .words{top:clamp(6px,2.2svh,22px);left:var(--pad);right:var(--pad);width:auto;transform:none}
+  h1{font-size:min(17.6vw,9.6svh)}
+  .words>p{font-size:17px;line-height:1.4;margin:clamp(8px,1.6svh,16px) 0}
+  .words .acts{gap:6px 22px}.words .btn{min-height:50px}
+  .when{font-size:16px;line-height:1.4;margin-top:clamp(4px,1.2svh,12px)}
+  .pool{width:120vw;left:6vw;top:auto;margin:0;bottom:-66vw}
+  .obj{width:min(104vw,58svh);left:auto;right:-6vw;top:auto;bottom:3svh;translate:none;rotate:-6deg}
+  .fork{width:62vw;left:4vw;top:auto;bottom:2.4svh}
+  .tag{right:auto;left:var(--pad);bottom:2.5svh;padding:10px 14px;gap:12px}.tag b{font-size:23px}
+  .extras,.under,.two,.crew,.notes{grid-template-columns:minmax(0,1fr)}
+  .row{gap:14px;padding:12px 0}
+  .side blockquote{margin-top:32px}
+  .line{grid-template-columns:minmax(0,1fr);gap:20px}
+  .line li{display:grid;grid-template-columns:var(--w) minmax(0,1fr);column-gap:18px;align-items:center}
+  .line li:nth-child(1){--w:26%}.line li:nth-child(2){--w:32%}.line li:nth-child(3){--w:40%}.line li:nth-child(4){--w:100%}
+  .line img{grid-row:1/3}.line li:nth-child(4) img{grid-row:1}.line .name{align-self:end;margin:0}.line li>span:last-child{align-self:start}
+  .line li:nth-child(4) .name{margin-top:14px}
+  .two{gap:64px}
+  .seats{grid-template-columns:repeat(6,1fr)}
+  .card{margin-inline:-6px}
+}
+@media(max-width:767px) and (max-height:720px){h1{font-size:min(15.5vw,8.6svh)}.obj{width:62svh;right:-22vw;bottom:-19svh}.taco{transform-origin:40% 12%}.words .btn{min-height:46px}.tag{bottom:1svh}}
+@media(max-width:767px) and (min-height:661px) and (max-height:720px){.obj{bottom:-11svh}}
+@media(max-width:374px){.brand{font-size:20px}.bar .btn{padding:6px 11px;font-size:15px}}
+@media(max-height:560px) and (orientation:landscape){.hero{height:auto}.stage{position:relative;height:auto;min-height:0;padding:24px 0 32px}.words{position:relative;top:0;transform:none;width:46vw;left:var(--pad)}h1{font-size:8vw}}
+
+/* Phones: the same moments on the browser's own scroll timelines, transform and opacity only. */
+.native .hero{view-timeline:--hero block}
+.native .hero :is(.tray,.taco,.shade,.fork,.tag){animation:linear both;animation-timeline:--hero;animation-range:contain 0% contain 100%}
+.native .hero .tray{animation-name:p-tray}.native .hero .taco{animation-name:p-taco;will-change:transform}.native .hero .shade{animation-name:p-shade}.native .hero .fork{animation-name:p-fork}.native .hero .tag{animation-name:p-tag}
+@keyframes p-tray{0%,8%{transform:none;opacity:1}70%,100%{transform:translate3d(5%,8%,0);opacity:.5}}
+@keyframes p-taco{0%,8%{transform:none}70%,100%{transform:translate3d(-22%,-14%,0) scale(1.62) rotate(12deg)}}
+@keyframes p-shade{0%,8%{opacity:0;transform:none}40%,100%{opacity:1;transform:translate3d(-8%,14%,0) scale(1.3)}}
+@keyframes p-fork{0%,6%{transform:none}52%,100%{transform:translate3d(-20vw,46vh,0) rotate(-38deg)}}
+@keyframes p-tag{0%,62%{opacity:0;transform:translate3d(0,40px,0)}78%,100%{opacity:1;transform:none}}
+.native .row{view-timeline:--row block}
+.native .row .plate{animation:open linear both;animation-timeline:--row;animation-range:entry 0% cover 34%}
+@keyframes open{from{transform:scale(.3)}}
+.native .chips .cup{animation:cup linear both;animation-timeline:view();animation-range:entry 0% cover 45%}@keyframes cup{from{transform:translate3d(60%,0,0) rotate(50deg)}}
+.native .line img{animation:roll linear both;animation-timeline:view();animation-range:entry 0% cover 34%}@keyframes roll{from{transform:translate3d(-105%,0,0) rotate(-70deg)}}
+.native .machine{view-timeline:--mac block}.native .machine svg{animation:linear both;animation-timeline:--mac;animation-range:entry 60% cover 74%}
+.native .machine svg.base{animation:none}.native .machine .lid{animation-name:lid}.native .machine .lever{animation-name:lever}.native .machine .masa{animation-name:masa}
+@keyframes lid{0%{transform:rotate(58deg)}50%,60%{transform:none}100%{transform:rotate(58deg)}}
+@keyframes lever{0%,20%{transform:rotate(-74deg)}50%,60%{transform:none}100%{transform:rotate(-74deg)}}
+@keyframes masa{0%,34%{transform:none}50%,100%{transform:scale(3.9,.17)}}
+.native .count i{animation:fill linear both;animation-timeline:view();animation-range:entry 0% cover 26%}@keyframes fill{from{transform:translate3d(-60%,0,0);opacity:0}}
+.native .counter{view-timeline:--seat block}.native .seats i{animation:seat linear both;animation-timeline:--seat;animation-range:entry 40% cover 48%}@keyframes seat{from{transform:translate3d(0,-150%,0)}}
+.native .landed{animation:landed linear both;animation-timeline:view();animation-range:entry 0% cover 40%}@keyframes landed{from{transform:translate3d(-60vw,-40px,0) rotate(-40deg)}}
+</style>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a data-copy="site.link_2" class="brand" href="#top">Taco Farol</a>
+  <nav data-copy-aria-label="site.nav_aria_label" id="menu" data-nav aria-label="Main"><ul>
+    <li><a data-copy="site.link_3" href="#tacos">Tacos</a></li><li><a data-copy="site.link_4" href="#salsas">Salsas</a></li><li><a data-copy="site.link_5" href="#catering">Catering</a></li><li><a data-copy="site.link_6" href="#find">Find us</a></li>
+  </ul></nav>
+  <a data-copy="site.button" class="btn" data-action="primary" href="https://tacofarol.example/order">Order for pickup</a>
+  <button data-copy-aria-label="site.button_aria_label" type="button" data-menu-btn aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8H20"/><path d="M4 16H20"/></svg></button>
+</header>
+<main id="main">
+<!-- section:hero -->
+<section class="hero" id="top" data-section="hero" data-signature>
+  <div class="stage">
+    <div class="pool"></div>
+    <div class="words">
+      <h1><span data-copy="hero.span" class="on">Six tacos.</span> <span data-copy="hero.span_2">Two hands.</span> <span data-copy="hero.span_3">No forks.</span></h1>
+      <p data-copy="hero.text">A walk-up taco bar in Tucson with six tacos, four salsas and corn tortillas pressed to order.</p>
+      <div class="acts"><a data-copy="hero.button" class="btn" data-action="primary" href="https://tacofarol.example/order">Order for pickup</a><a data-copy="hero.link" class="link" href="#tacos">See the menu</a></div>
+      <ul class="when"><li data-copy="hero.item">Every day, 11am to 10pm. Friday and Saturday until 1am.</li><li data-copy="hero.item_2">230 Saguaro Alley, Tucson, AZ</li></ul>
+    </div>
+    <div class="obj">
+      <img data-copy-alt="hero.img_alt" class="tray" src="assets/tray.webp" srcset="assets/tray-s.webp 900w, assets/tray.webp 1600w" sizes="(max-width:767px) 104vw, 56vw" width="1600" height="1140" alt="A steel tray of corn tortilla tacos on brown paper" fetchpriority="high">
+      <i class="shade"></i>
+      <img data-copy-alt="hero.img_alt_2" class="taco" src="assets/taco.webp" srcset="assets/taco-s.webp 460w, assets/taco.webp 840w" sizes="(max-width:767px) 60vw, 36vw" width="840" height="1050" alt="A taco of dark slow-cooked pork with pink pickled onion and cilantro">
+    </div>
+    <img class="fork" src="assets/drawn/fork.webp" width="640" height="96" alt="">
+    <a class="tag" href="#tacos"><span data-copy="hero.span_4">Slow pork, pickled onion</span><b data-copy="hero.b">$4.25</b></a>
+  </div>
+</section>
+<!-- /section:hero -->
+<!-- section:tacos -->
+<section id="tacos" data-section="tacos"><div class="wrap">
+  <div class="menu">
+    <div class="side">
+      <h2 data-copy="tacos.title">Six tacos. That's the menu.</h2>
+      <p data-copy="tacos.text">We got good at six.</p>
+      <p data-copy="tacos.text_2" class="quiet">The mushroom and potato tacos are vegetarian, and vegan without crema.</p>
+      <blockquote><p data-copy="tacos.text_3">“I said I'd have two. I had five.”</p><footer data-copy="tacos.footer">Marcus D.</footer></blockquote>
+    </div>
+    <ul>
+      <li class="row"><span class="plate" aria-hidden="true"><img class="tort" src="assets/drawn/tortilla.webp" alt="" loading="lazy" decoding="async" width="240" height="240"><img class="fill" src="assets/drawn/pastor.webp" alt="" loading="lazy" decoding="async" width="240" height="240"></span><div><h3 data-copy="tacos.heading" class="name">Al pastor</h3><span data-copy="tacos.span" class="with">pineapple, onion</span></div><span data-copy="tacos.span_2" class="num">$4.25</span></li>
+      <li class="row"><span class="plate" aria-hidden="true"><img class="tort" src="assets/drawn/tortilla.webp" alt="" loading="lazy" decoding="async" width="240" height="240"><img class="fill" src="assets/drawn/asada.webp" alt="" loading="lazy" decoding="async" width="240" height="240"></span><div><h3 data-copy="tacos.heading_2" class="name">Carne asada</h3><span data-copy="tacos.span_3" class="with">charred scallion</span></div><span data-copy="tacos.span_4" class="num">$4.75</span></li>
+      <li class="row"><span class="plate" aria-hidden="true"><img class="tort" src="assets/drawn/tortilla.webp" alt="" loading="lazy" decoding="async" width="240" height="240"><img class="fill" src="assets/drawn/fish.webp" alt="" loading="lazy" decoding="async" width="240" height="240"></span><div><h3 data-copy="tacos.heading_3" class="name">Crispy fish</h3><span data-copy="tacos.span_5" class="with">cabbage, lime crema</span></div><span data-copy="tacos.span_6" class="num">$4.75</span></li>
+      <li class="row"><span class="plate" aria-hidden="true"><img class="tort" src="assets/drawn/tortilla.webp" alt="" loading="lazy" decoding="async" width="240" height="240"><img class="fill" src="assets/drawn/pork.webp" alt="" loading="lazy" decoding="async" width="240" height="240"></span><div><h3 data-copy="tacos.heading_4" class="name">Slow pork</h3><span data-copy="tacos.span_7" class="with">pickled onion</span></div><span data-copy="tacos.span_8" class="num">$4.25</span></li>
+      <li class="row"><span class="plate" aria-hidden="true"><img class="tort" src="assets/drawn/tortilla.webp" alt="" loading="lazy" decoding="async" width="240" height="240"><img class="fill" src="assets/drawn/mushroom.webp" alt="" loading="lazy" decoding="async" width="240" height="240"></span><div><h3 data-copy="tacos.heading_5" class="name">Mushroom and poblano</h3></div><span data-copy="tacos.span_9" class="num">$4</span></li>
+      <li class="row"><span class="plate" aria-hidden="true"><img class="tort" src="assets/drawn/tortilla.webp" alt="" loading="lazy" decoding="async" width="240" height="240"><img class="fill" src="assets/drawn/potato.webp" alt="" loading="lazy" decoding="async" width="240" height="240"></span><div><h3 data-copy="tacos.heading_6" class="name">Potato and green chile</h3></div><span data-copy="tacos.span_10" class="num">$3.50</span></li>
+    </ul>
+  </div>
+  <div class="extras">
+    <div class="chips"><img data-copy-alt="tacos.img_alt" class="big" src="assets/chips.jpg" width="1000" height="710" loading="lazy" decoding="async" alt="A pile of corn tortilla chips"><img data-copy-alt="tacos.img_alt_2" class="cup" src="assets/guacamole.webp" width="380" height="380" loading="lazy" decoding="async" alt="Guacamole with tomato, seen from above"></div>
+    <div><h3 data-copy="tacos.heading_7">Sides and drinks</h3><ul>
+      <li><span data-copy="tacos.span_11">Street corn</span><span data-copy="tacos.span_12" class="num">$5</span></li>
+      <li><span data-copy="tacos.span_13">Chips and guacamole</span><span data-copy="tacos.span_14" class="num">$7</span></li>
+      <li><span data-copy="tacos.span_15">Hibiscus agua fresca</span><span data-copy="tacos.span_16" class="num">$4</span></li>
+      <li><span data-copy="tacos.span_17">Horchata</span><span data-copy="tacos.span_18" class="num">$4</span></li>
+    </ul></div>
+  </div>
+</div></section>
+<!-- /section:tacos -->
+<div class="pair">
+<!-- section:salsas -->
+<section class="salsas hold" id="salsas" data-section="salsas"><div class="wrap">
+  <h2 data-copy="salsas.title">Four salsas, mild to very hot</h2>
+  <ul class="line">
+    <li><img src="assets/drawn/verde.webp" alt="" loading="lazy" decoding="async" width="240" height="240"><h3 data-copy="salsas.heading" class="name">Verde</h3><span data-copy="salsas.span">mild</span></li>
+    <li><img src="assets/drawn/roja.webp" alt="" loading="lazy" decoding="async" width="240" height="240"><h3 data-copy="salsas.heading_2" class="name">Roja</h3><span data-copy="salsas.span_2">medium</span></li>
+    <li><img src="assets/drawn/pineapple.webp" alt="" loading="lazy" decoding="async" width="240" height="240"><h3 data-copy="salsas.heading_3" class="name">Smoked pineapple</h3><span data-copy="salsas.span_3">hot</span></li>
+    <li><img src="assets/drawn/four.webp" alt="" loading="lazy" decoding="async" width="240" height="240"><h3 data-copy="salsas.heading_4" class="name">Number Four</h3><span data-copy="salsas.span_4">very hot. Ask first.</span></li>
+  </ul>
+  <div class="under">
+    <blockquote><p data-copy="salsas.text">“Number Four made me call my mother.”</p><footer data-copy="salsas.footer">Elena V.</footer></blockquote>
+    <div class="qa"><h3 data-copy="salsas.heading_5">Can I buy the salsa?</h3><p data-copy="salsas.text_2">Yes, $8 a jar. Number Four comes with a warning label.</p></div>
+  </div>
+</div><i class="dim" aria-hidden="true"></i></section>
+<!-- /section:salsas -->
+<!-- section:press -->
+<section class="press over" data-section="press"><div class="wrap">
+  <h2 data-copy="press.title">Ready in about ten minutes</h2>
+  <div data-copy-aria-label="press.div_aria_label" class="machine" role="img" aria-label="A tortilla press closing on a ball of corn dough">
+    <svg class="base" viewBox="0 0 640 400"><ellipse cx="310" cy="372" rx="280" ry="14" fill="#D3C3B0"/><path d="M120 352h40v18h-46zM470 352h40l6 18h-46z" fill="#1F1613"/><rect x="84" y="332" width="466" height="24" rx="8" fill="#3B2B24"/><rect x="128" y="320" width="344" height="14" rx="5" fill="#6B5A4F"/><rect x="128" y="320" width="344" height="4" rx="2" fill="#A39080"/><path d="M500 336V300q0-14 20-14t20 14v36z" fill="#3B2B24"/></svg>
+    <svg class="masa" viewBox="0 0 640 400"><circle cx="300" cy="290" r="33" fill="#CFAE6C"/><circle cx="296" cy="286" r="29" fill="#E8D09A"/><path d="M280 274q8-10 20-9" stroke="#F8EBCB" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+    <svg class="lid" viewBox="0 0 640 400"><path d="M520 304L470 292H140q-10 0-10 9t10 9H470L520 324z" fill="#3B2B24"/><rect x="128" y="306" width="344" height="12" rx="5" fill="#6B5A4F"/><path d="M190 292q110-26 220 0z" fill="#2C201B"/><path d="M146 296h320" stroke="#8A7768" stroke-width="3" stroke-linecap="round"/><circle cx="520" cy="314" r="13" fill="#A39080"/><circle cx="520" cy="314" r="5" fill="#1F1613"/></svg>
+    <svg class="lever" viewBox="0 0 640 400"><path d="M96 320Q104 276 150 270L420 262" stroke="#1F1613" stroke-width="17" stroke-linecap="round" fill="none"/><path d="M330 265L420 262" stroke="#F0A32E" stroke-width="23" stroke-linecap="round"/><path d="M300 276l-14 18h28z" fill="#1F1613"/><circle cx="96" cy="320" r="13" fill="#A39080"/><circle cx="96" cy="320" r="5" fill="#1F1613"/></svg>
+  </div>
+  <ol class="steps"><li><span data-copy="press.span">1</span><span data-copy="press.span_2">Pick your tacos.</span></li><li><span data-copy="press.span_3">2</span><span data-copy="press.span_4">Pick your heat.</span></li><li><span data-copy="press.span_5">3</span><span data-copy="press.span_6">We press the tortilla when you order.</span></li></ol>
+</div></section>
+<!-- /section:press -->
+</div>
+<!-- section:catering -->
+<section id="catering" data-section="catering"><div class="wrap">
+  <h2 data-copy="catering.title">30 tacos, or 100</h2>
+  <div class="two">
+    <div class="first"><blockquote><p data-copy="catering.text">“They fed eighty people at our wedding and nobody sat down.”</p><footer data-copy="catering.footer">Rae and Jordan</footer></blockquote><div><div class="count" aria-hidden="true"><i></i><i></i><i></i></div><div class="deal"><h3 data-copy="catering.heading">The Tray</h3><span data-copy="catering.span" class="num">$125</span><p data-copy="catering.text_2">30 tacos, 3 salsas</p></div></div></div>
+    <div><div class="count" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="deal"><h3 data-copy="catering.heading_2">The Block Party</h3><span data-copy="catering.span_2" class="num">$520</span><p data-copy="catering.text_3">100 tacos, 4 salsas, a cook and a grill</p></div></div>
+  </div>
+  <div class="ask">
+    <div class="qa"><h3 data-copy="catering.heading_3">How far ahead should I book catering?</h3><p data-copy="catering.text_4">A week for The Tray, a month for The Block Party.</p></div><a data-copy="catering.link" class="link" href="#find">Ask about catering</a>
+  </div>
+</div></section>
+<!-- /section:catering -->
+<div class="pair">
+<!-- section:know -->
+<section class="know hold" data-section="know"><div class="wrap">
+  <h2 data-copy="know.title">If you need a fork, you've overfilled it.</h2>
+  <p data-copy="know.text">That's our fault. Come back for another.</p>
+  <ul class="crew"><li><h3 data-copy="know.heading">Inés Robledo</h3><span data-copy="know.span">Owner. Started with one griddle and a folding table.</span></li><li><h3 data-copy="know.heading_2">Beto Robledo</h3><span data-copy="know.span_2">On the grill.</span></li><li><h3 data-copy="know.heading_3">Cass Lindqvist</h3><span data-copy="know.span_3">Makes all four salsas.</span></li></ul>
+  <div class="counter" aria-hidden="true"><b></b><div class="seats"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="notes"><p data-copy="know.text_2">Standing counter plus twelve outdoor seats.</p><div class="qa"><h3 data-copy="know.heading_4">Do you take reservations?</h3><p data-copy="know.text_3">No. The line moves fast.</p></div><p data-copy="know.text_4">All the corn tortillas are made without wheat, but we fry fish in a flour batter in the same kitchen.</p></div>
+</div><i class="dim" aria-hidden="true"></i></section>
+<!-- /section:know -->
+<!-- section:find -->
+<section class="find over" id="find" data-section="find"><div class="wrap">
+  <div>
+    <h2 data-copy="find.title">230 Saguaro Alley, Tucson</h2>
+    <dl class="hours"><div><dt data-copy="find.term">Every day</dt><dd data-copy="find.detail">11am to 10pm</dd></div><div><dt data-copy="find.term_2">Friday and Saturday</dt><dd data-copy="find.detail_2">until 1am</dd></div></dl>
+    <div class="reach"><a data-copy="find.link" class="link" href="tel:5205550142">(520) 555-0142</a><a data-copy="find.link_2" class="link" href="mailto:hola@tacofarol.example">hola@tacofarol.example</a></div>
+    <a data-copy="find.button" class="btn" data-action="primary" href="https://tacofarol.example/order">Order for pickup</a>
+    <img class="landed" src="assets/drawn/fork.webp" width="640" height="96" alt="" loading="lazy" decoding="async">
+  </div>
+  <form class="card" data-mail action="mailto:hola@tacofarol.example">
+    <h3 data-copy="find.heading">Catering, salsa, anything else</h3>
+    <label data-copy="find.label" for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-error"><p class="err" id="f-name-error"></p>
+    <label data-copy="find.label_2" for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-error"><p class="err" id="f-email-error"></p>
+    <label data-copy="find.label_3" for="f-topic">What is it about?</label><select id="f-topic" name="topic"><option data-copy="find.option">The Tray</option><option data-copy="find.option_2">The Block Party</option><option data-copy="find.option_3">Salsa by the jar</option><option data-copy="find.option_4">Something else</option></select>
+    <label data-copy="find.label_4" for="f-message">Message</label><textarea id="f-message" name="message" required aria-describedby="f-message-error"></textarea><p class="err" id="f-message-error"></p>
+    <button data-copy="find.button_2" class="btn" type="submit">Write the email</button>
+    <p data-copy="find.text" class="note">Opens your mail app.</p><p role="status"></p>
+  </form>
+</div>
+<script type="application/json" data-copy-json="find.form">{"name":"Please add your name.","email":"Please add an email address we can answer.","message":"Please write a short message.","fix":"Please check the fields marked above.","ready":"Your mail app should open with the message ready to send.","subject":"Question for Taco Farol"}</script>
+<script>(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim()).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();</script>
+</section>
+<!-- /section:find -->
+</div>
+</main>
+<footer class="foot"><a data-copy="site.link_7" class="brand" href="#top">Taco Farol</a><p data-copy="site.text">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></footer>
+<script>
+(() => { const T = Tailor, $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)], { set, part, ease } = T, io = t => t * t * (3 - 2 * t);
+  // hero: a taco is picked up, the fork goes over the edge
+  const hero = $('.hero'), tray = $('.tray'), taco = $('.taco'), shade = $('.shade'), fork = $('.hero .fork'), tag = $('.tag'), says = $$('h1 span');
+  T.add(hero, s => { const p = s.pin, up = io(part(p, .05, .62)), off = part(p, .5, .86), f = off * off, l = io(part(p, .62, .82)), ph = s.phone;
+    set(tray, 'transform', `translate3d(${(up * 6).toFixed(2)}%,${(up * 9).toFixed(2)}%,0)`); set(tray, 'opacity', (1 - up * .5).toFixed(3));
+    set(taco, 'transform', `translate3d(${(up * (ph ? -22 : -34)).toFixed(2)}%,${(up * (ph ? -14 : -4)).toFixed(2)}%,0) scale(${(1 + up * (ph ? .62 : .86)).toFixed(4)}) rotate(${(up * 13).toFixed(2)}deg)`);
+    set(shade, 'opacity', Math.min(1, up * 2).toFixed(3)); set(shade, 'transform', `translate3d(${(up * -14).toFixed(2)}%,${(up * 20).toFixed(2)}%,0) scale(${(1 + up * .5).toFixed(3)})`);
+    set(fork, 'transform', `translate3d(${(off * -9).toFixed(2)}vw,${(f * 62).toFixed(2)}vh,0) rotate(${(f * -44).toFixed(2)}deg)`);
+    set(tag, 'opacity', l.toFixed(3)); set(tag, 'transform', `translate3d(0,${((1 - l) * 60).toFixed(1)}px,0)`); set(tag, 'visibility', l < .02 ? 'hidden' : '');
+    const n = s.calm ? 0 : p > .56 ? 2 : p > .1 ? 1 : 0; says.forEach((e, i) => e.classList.toggle('on', i === n)); });
+  // tacos: masa to tortilla, then the filling
+  $$('.row').forEach(r => { const a = r.querySelector('.tort'), b = r.querySelector('.fill');
+    T.add(r, s => { const p = s.map(1, .6), o = ease(part(p, 0, .75)), l = ease(part(p, .5, 1)); set(a, 'transform', `scale(${(.3 + .7 * o).toFixed(4)})`); set(b, 'opacity', l.toFixed(3)); set(b, 'transform', `scale(${(.6 + .4 * l).toFixed(4)})`); }); });
+  const cup = $('.cup'); T.add($('.chips'), s => { const p = ease(s.map(.95, .3)); set(cup, 'transform', `translate3d(${((1 - p) * 90).toFixed(1)}%,0,0) rotate(${((1 - p) * 60).toFixed(1)}deg)`); });
+  // salsas: into line, the hottest last
+  const bowls = $$('.line img'); T.add($('.line'), s => { const p = s.map(.95, .28); bowls.forEach((b, i) => { const q = 1 - ease(part(p, i * .16, .52 + i * .16)); set(b, 'transform', `translate3d(${(q * (28 + i * 10)).toFixed(2)}vw,0,0) rotate(${(q * 80).toFixed(1)}deg)`); }); });
+  // press: shut on the masa, open on a tortilla
+  const lid = $('.lid'), lever = $('.lever'), masa = $('.masa');
+  T.add($('.machine'), s => { const p = s.calm ? 1 : s.map(.8, -.05), shut = io(part(p, 0, .46)), open = io(part(p, .6, .95)), c = shut - open, arm = io(part(p, .2, .46)) - open, m = io(part(p, .34, .46));
+    set(lid, 'transform', `rotate(${((1 - c) * 58).toFixed(2)}deg)`); set(lever, 'transform', `rotate(${((1 - arm) * -74).toFixed(2)}deg)`); set(masa, 'transform', `scale(${(1 + m * 2.9).toFixed(3)},${(1 - m * .83).toFixed(3)})`); });
+  // catering: rows fill to the real count
+  $$('.count').forEach(c => { const r = [...c.children]; T.add(c, s => { const p = s.map(.95, .3); r.forEach((e, i) => { const q = ease(part(p, i / r.length * .7, i / r.length * .7 + .3)); set(e, 'opacity', q.toFixed(3)); set(e, 'transform', `translate3d(${((1 - q) * -60).toFixed(2)}%,0,0)`); }); }); });
+  // know: seats leave the counter
+  const seats = $$('.seats i'); T.add($('.counter'), s => { const p = s.map(.95, .45); seats.forEach((e, i) => set(e, 'transform', `translate3d(0,${((1 - ease(part(p, i * .045, .5 + i * .045))) * -150).toFixed(1)}%,0)`)); });
+  // find: the fork from the first screen ends up here
+  const landed = $('.landed'); T.add($('.find'), s => { const q = 1 - ease(s.map(.8, .05)); set(landed, 'transform', `translate3d(${(q * -40).toFixed(2)}vw,${(q * -160).toFixed(1)}px,0) rotate(${(q * -50).toFixed(1)}deg)`); });
+  // quieter arrivals: the crew step up to the counter, the booking line comes in from the side
+  const crew = $$('.crew li'); T.add($('.crew'), s => { const p = s.phone ? 1 : s.map(1.05, .5); crew.forEach((e, i) => set(e, 'transform', `translate3d(0,${((1 - ease(part(p, i * .15, .7 + i * .15))) * 110).toFixed(1)}px,0)`)); });
+  const ask = $('.ask .qa'); T.add($('.ask'), s => { const p = s.phone ? 1 : s.map(1, .45); set(ask, 'transform', `translate3d(${((1 - ease(p)) * 16).toFixed(2)}vw,0,0)`); });
+  const fault = $('.know h2'); T.add(fault, s => { const p = s.phone ? 1 : s.map(1, .3); set(fault, 'transform', `scale(${(.82 + .18 * p).toFixed(4)})`); });
+  T.rise($('#tacos')); T.rise($('#salsas')); T.rise($('#catering')); T.rise($('.know'));
+  T.cover($('.salsas'), $('.press'), .4); T.cover($('.know'), $('.find'), .4);
+})();
+</script>
+</body>
+</html>

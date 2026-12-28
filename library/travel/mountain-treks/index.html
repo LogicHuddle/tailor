@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-copy="site.title">Cairnfollow Treks | Small guided treks in the Cairngorms</title>
+<meta data-copy-content="site.description" name="description" content="Small guided treks in the Cairngorms, each one described by its hardest hour so you can choose honestly.">
+<meta name="theme-color" content="#ECEFF0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23222B31'%3E%3Crect x='3' y='22' width='26' height='7' rx='3.5'/%3E%3Crect x='7' y='13' width='18' height='7' rx='3.5'/%3E%3C/g%3E%3Crect x='11' y='4' width='10' height='7' rx='3.5' fill='%237A3B74'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Science+Gothic:wdth,wght@50..200,300..800&family=Source+Serif+4:opsz,wght@8..60,400..650&display=swap">
+<link rel="preload" as="image" href="assets/pass.webp" media="(min-width: 768px)">
+<style>
+:root{
+  --ground:#ECEFF0; --surface:#FAFBFB; --ink:#222B31; --ink-2:#4A565D; --rule:#BFC8CC; --strip:#D9DFE2; --mist:#C2CBCF;
+  --accent:#7A3B74; --on-accent:#FFFFFF;
+  --display:"Science Gothic","Arial Narrow",sans-serif; --body:"Source Serif 4",Georgia,serif;
+  --bar:68px; --g:clamp(20px,3.4vw,56px); --gap:clamp(5px,.55vw,9px); --max:1500px;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:var(--bar);background:var(--ground)}
+body{font:400 18px/1.55 var(--body);color:var(--ink);background:var(--ground);font-optical-sizing:auto}
+h1,h2,h3,.d{font-family:var(--display);font-stretch:62%;font-weight:600;line-height:1;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,76px)}
+h3{font-size:clamp(27px,2.5vw,38px);line-height:1.05}
+p{text-wrap:pretty}
+.w{max-width:var(--max);margin-inline:auto;padding-inline:var(--g)}
+.lede{font-size:clamp(19px,1.55vw,23px);line-height:1.45}
+.sub{color:var(--ink-2)}
+.note{font-size:15px;line-height:1.4;color:var(--ink-2)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+::selection{background:var(--accent);color:var(--on-accent)}
+.skip{background:var(--ink);color:var(--ground)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;background:var(--accent);color:var(--on-accent);border:0;border-radius:3px;font:600 17px/1.15 var(--display);font-stretch:82%;text-decoration:none;cursor:pointer;transition:background-color .18s,transform .16s}
+.btn:active{transform:scale(.97)}
+.link{display:inline-flex;align-items:center;min-height:44px;font:500 17px/1.2 var(--display);font-stretch:82%;text-underline-offset:5px;text-decoration-thickness:1px}
+@media(hover:hover){.btn:hover{background:#65305F}.link:hover{text-decoration-thickness:3px}}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:1px solid var(--rule)}
+.bar .w{max-width:none;min-height:var(--bar);display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;min-height:44px;margin-right:auto;font:700 21px/1.05 var(--display);font-stretch:72%;text-decoration:none;min-width:0}
+#menu{display:flex;gap:28px}
+#menu a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font:500 16px/1.2 var(--display);font-stretch:80%;text-decoration:none;box-shadow:inset 0 0 0 transparent}
+#menu a[aria-current]{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:8px}
+.bar .btn{min-height:44px;padding:8px 18px;font-size:16px}
+[data-menu-btn]{width:48px;height:48px;flex:none;align-items:center;justify-content:center;background:none;border:0;cursor:pointer}
+[data-menu-btn] svg{width:26px;height:26px;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.menu-open [data-menu-btn] .m1{transform:translateY(5px) rotate(45deg)}.menu-open [data-menu-btn] .m2{transform:translateY(-5px) rotate(-45deg)}
+[data-menu-btn] line{transform-origin:13px 13px;transform-box:view-box;transition:transform .2s}
+@media(max-width:999px){#menu{background:var(--ground);flex-direction:column;gap:0;padding:16px var(--g) 40px;z-index:29}
+  #menu a{justify-content:flex-start;min-height:64px;font-size:30px;font-stretch:62%;font-weight:600;border-bottom:1px solid var(--rule)}}
+
+/* hero: eleven hours, the fifth one open */
+.view{position:relative;overflow:hidden;height:calc(100svh - var(--bar));min-height:600px;--l:52.5%;--r:23.5%}
+.pic{position:absolute;inset:0}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 78%;transform-origin:0 100%}
+.fog{position:absolute;inset-block:0;z-index:2}
+.fog.a{left:0;width:var(--l)}.fog.b{right:0;width:var(--r)}
+.cols{position:absolute;inset:0;display:grid}
+.a .cols{grid-template-columns:repeat(4,1fr)}.b .cols{grid-template-columns:repeat(6,1fr)}
+.cols span{background:rgba(236,239,240,.8);background-clip:padding-box;border-right:var(--gap) solid var(--ground);padding:16px 0 0 14px;font:500 clamp(17px,1.5vw,24px)/1 var(--display);font-stretch:70%;color:var(--ink)}
+.a .cols span:first-child{padding-left:var(--g)}
+.b .cols span{padding-left:10px;border-right:0;border-left:var(--gap) solid var(--ground)}
+.five{position:absolute;left:100%;top:0;padding:14px 18px 14px 16px;background:var(--accent);color:var(--on-accent);font:600 clamp(20px,1.9vw,30px)/1 var(--display);font-stretch:70%;white-space:nowrap}
+.say{position:absolute;inset:0;padding:clamp(76px,11vh,120px) 3vw clamp(28px,5vh,56px) var(--g);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+h1{font-size:min(6.85vw,15.2vh);line-height:.95;font-weight:650;font-stretch:56%;letter-spacing:-.015em}
+h1 span{display:block;white-space:nowrap}
+h1 .wide{font-stretch:112%;font-size:.86em;line-height:1.08;letter-spacing:-.03em}
+.say p{max-width:31em}
+.acts{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;margin-top:18px}
+.stand{position:absolute;right:0;bottom:0;z-index:3;background:var(--ground);padding:9px 14px 8px;font-size:14px;line-height:1.3;color:var(--ink)}
+.shut,.pic .hr{display:none}
+.cap{padding-block:clamp(40px,6vw,80px)}
+.cap .in{display:grid;gap:28px 6vw;grid-template-columns:7fr 5fr;align-items:end}
+.cap h2{margin-bottom:.28em}
+.cap blockquote{border-left:4px solid var(--accent);padding-left:20px}
+blockquote p{font-size:clamp(20px,1.7vw,25px);line-height:1.38}
+blockquote footer{margin-top:10px;font:500 16px/1.3 var(--display);font-stretch:82%}
+@media(min-width:768px){
+  .js:not(.calm) .hero{height:300vh}
+  .js:not(.calm) .stage{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));min-height:600px;overflow:hidden}
+  .js:not(.calm) .cap{position:absolute;inset:auto 0 0;padding:22vh 0 clamp(52px,7vh,76px);color:var(--surface);background:linear-gradient(to top,rgba(20,26,30,.84),rgba(20,26,30,.64) 50%,rgba(20,26,30,0));opacity:0;pointer-events:none}
+  .js:not(.calm) .cap blockquote{border-color:var(--mist);opacity:0}
+  .js:not(.calm) .fog,.js:not(.calm) .pic img{will-change:transform}
+  .js:not(.calm) .fog.a{animation:pa 1.5s cubic-bezier(.3,.7,.2,1) .15s backwards}
+  .js:not(.calm) .fog.b{animation:pb 1.5s cubic-bezier(.3,.7,.2,1) .15s backwards}
+}
+@keyframes pa{from{translate:12.5vw 0}}@keyframes pb{from{translate:-9vw 0}}
+.fog.a::before{content:"";position:absolute;inset-block:0;right:100%;width:13vw;background:var(--ground)}
+
+/* the three hard hours */
+.hours{padding-block:clamp(72px,9vw,140px) clamp(48px,6vw,90px)}
+.hours .top{display:grid;grid-template-columns:8fr 4fr;gap:20px 5vw;align-items:end;margin-bottom:clamp(36px,5vw,72px)}
+.trk{display:grid;grid-template-columns:4fr 8fr;gap:18px 4vw;padding-block:clamp(24px,2.6vw,38px);border-top:1px solid var(--rule);align-items:center}
+.trk h3{margin-bottom:12px}
+.tape{position:relative;display:flex;gap:var(--gap);height:clamp(190px,19vw,290px)}
+.seg{position:relative;background:var(--strip);flex:1;min-width:0;display:flex;align-items:flex-end;padding:10px;font:500 16px/1.1 var(--display);font-stretch:72%;color:var(--ink)}
+.hot{flex:none;width:44%;padding:0;overflow:hidden}
+.hot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hot b{position:absolute;left:0;bottom:0;z-index:2;background:var(--accent);color:var(--on-accent);padding:9px 13px;font-weight:600;font-size:18px}
+.hot i{position:absolute;inset-block:0;width:50%;background:var(--strip);transform:translateX(-101%)}.hot i+i{right:0;transform:translateX(101%)}
+.hrs .seg{justify-content:center;padding:10px 0}
+
+/* treks to one scale */
+.treks{background:var(--surface);padding-block:clamp(72px,8vw,130px)}
+.treks h2{max-width:14em;margin-bottom:clamp(32px,4vw,60px)}
+.tr{display:grid;grid-template-columns:1fr auto;gap:6px 40px;padding-block:clamp(26px,3vw,44px);border-top:1px solid var(--rule)}
+.tr h3{font-size:clamp(32px,3.7vw,56px)}
+.price{font:600 clamp(32px,3.7vw,56px)/1 var(--display);font-stretch:62%;font-variant-numeric:tabular-nums}
+.tr .sub{max-width:44em}
+.walk{grid-column:1/-1;margin-top:18px;display:flex;gap:6px;height:56px}
+.leg{position:relative;overflow:hidden}
+.leg i{position:absolute;left:0;right:0;bottom:0;height:20px;border-top:3px solid var(--ink);background:repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px calc(100%/var(--km)))}
+.leg span{position:absolute;left:0;bottom:26px;font:500 17px/1 var(--display);font-stretch:80%;white-space:nowrap}
+.tr .foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 32px;align-items:center;justify-content:space-between}
+
+/* kit */
+.kit{padding-block:clamp(72px,8vw,130px)}
+.kitg{display:grid;grid-template-columns:7fr 5fr;gap:40px 6vw;align-items:center}
+.boot{max-width:620px;width:100%;height:auto;overflow:visible}
+#bt{transform-origin:470px 384px;transform-box:view-box}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:32px 6vw;margin-top:clamp(40px,5vw,72px)}
+.lists li{padding:13px 0;border-top:1px solid var(--rule)}
+.lists h3{margin-bottom:16px}
+
+/* how */
+.how{background:var(--ink);color:var(--ground);padding-block:clamp(80px,10vw,150px)}
+.how :focus-visible{outline-color:var(--ground)}
+.how h2{max-width:15em}
+.howg{display:grid;grid-template-columns:6fr 6fr;gap:6vw;margin-top:clamp(30px,4vw,60px)}
+.pile{position:relative;height:calc(100svh - var(--bar) - 40px);max-height:720px;min-height:480px}
+.pile div{position:absolute;left:50%;bottom:0;height:100%;aspect-ratio:760/880;max-width:100%;translate:-50% 0}
+.pile img{position:absolute;height:auto}
+.s1{width:92%;left:4%;bottom:0}.s2{width:73%;left:11%;bottom:20.6%}.s3{width:61%;left:20%;bottom:38.6%}.s4{width:42%;left:27%;bottom:55.4%}.s5{width:25%;left:37%;bottom:69.4%}
+.steps li{display:flex;flex-direction:column;justify-content:center;padding-block:28px;border-top:1px solid #52606A}
+.steps b{font:600 clamp(48px,5vw,80px)/1 var(--display);font-stretch:62%;color:var(--mist);margin-bottom:12px}
+.steps p{font-size:clamp(20px,1.8vw,27px);line-height:1.4;max-width:24em}
+.steps .d{font-size:clamp(30px,3.2vw,50px);max-width:14em;line-height:1.05}
+@media(min-width:768px){.js:not(.calm) .pile{position:sticky;top:calc(var(--bar) + 20px)}.js:not(.calm) .steps li{min-height:62vh}.js:not(.calm) .steps li:first-child{min-height:44vh}.js:not(.calm) .steps li.end{min-height:52vh}}
+
+/* guides */
+.guides{padding-block:clamp(72px,9vw,140px)}
+.guides h2{max-width:17em}
+.who{font:500 clamp(18px,1.4vw,21px)/1.3 var(--display);font-stretch:82%;margin-bottom:18px}
+.tally{overflow:hidden;margin-block:clamp(30px,4vw,56px)}
+.tally svg{width:100%;height:auto;overflow:visible}
+.tally svg.n{display:none}
+.tally path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}.tally .x{stroke:var(--accent)}
+.others{display:grid;grid-template-columns:3fr 3fr 5fr;gap:32px 5vw;align-items:start}
+.others h3{margin-bottom:8px}
+
+/* weather */
+.weather{background:var(--surface);padding-block:clamp(72px,8vw,130px)}
+.weather .top{display:grid;grid-template-columns:7fr 5fr;gap:20px 6vw;align-items:end}
+.route{overflow:clip;overflow-clip-margin:12px;position:relative;aspect-ratio:1300/250;margin-block:clamp(28px,4vw,56px)}
+.route>div{position:absolute;inset:0;overflow:hidden}
+.route svg{position:absolute;inset:0;width:100%;height:100%}
+.route path{fill:none;stroke-width:6;stroke-linecap:round}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 4vw;margin-top:clamp(36px,5vw,70px)}
+.qa h3{font-size:clamp(22px,1.7vw,26px);font-stretch:74%;line-height:1.12;margin-bottom:8px}
+
+/* dates */
+.dates{padding-top:clamp(72px,9vw,140px)}
+.dates h2{max-width:14em;margin-bottom:.35em}
+.dates .top{margin-bottom:clamp(28px,3.4vw,50px);display:grid;grid-template-columns:8fr 4fr;gap:16px 5vw;align-items:end}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;font:600 19px/1.2 var(--display);font-stretch:80%;margin-bottom:12px}
+.months{position:relative}
+.months legend{margin-inline:var(--g)}
+.season{position:relative;height:clamp(420px,66vh,640px);overflow:hidden;display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr .62fr;gap:var(--gap)}
+.season img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 60%}
+.season .bg{position:absolute;inset:0}
+.mo{position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.mo+.mo::before,.edge{content:"";position:absolute}
+.mo>i{position:absolute;inset:0;background:rgba(236,239,240,.9);transform:translateY(-101%)}
+.mo input,.pick input{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2;border-radius:0}
+.mo input:focus-visible,.pick input:focus-visible{outline:4px solid var(--accent);outline-offset:-4px;box-shadow:inset 0 0 0 7px var(--surface)}
+.mo span{position:relative;width:100%;min-height:84px;display:flex;align-items:center;padding:12px 18px;background:var(--surface);font:600 clamp(20px,1.9vw,29px)/1.02 var(--display);font-stretch:62%}
+.mo input:checked+span,.pick input:checked+span{background:var(--accent);color:var(--on-accent)}
+.bars{position:absolute;inset:0;display:grid;grid-template-columns:inherit;gap:0;pointer-events:none}
+.fm{display:grid;grid-template-columns:5fr 7fr;gap:34px 6vw;padding-block:clamp(36px,4vw,60px)}
+.picks{display:grid;gap:var(--gap)}
+.pick{position:relative;display:block}
+.pick span{display:flex;align-items:center;min-height:64px;padding:12px 18px;background:var(--surface);font:600 22px/1.1 var(--display);font-stretch:66%}
+@media(hover:hover){.mo input:not(:checked):hover+span,.pick input:not(:checked):hover+span{background:var(--strip)}}
+.flds{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.flds .f2{grid-column:1/-1}
+.flds label{display:block;font:600 17px/1.2 var(--display);font-stretch:80%;margin-bottom:8px}
+.flds input,.flds textarea{width:100%;min-height:54px;padding:13px 14px;background:var(--surface);border:1px solid #78868E;border-radius:2px;font:400 18px/1.4 var(--body);caret-color:var(--accent)}
+.flds textarea{min-height:128px;resize:vertical;display:block}
+.flds [aria-invalid]{border:2px solid var(--accent)}
+.err{color:var(--accent);font-size:16px;line-height:1.35}.err:not(:empty){margin-top:6px}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.reach{border-top:1px solid var(--rule);padding-block:clamp(28px,3vw,44px);display:grid;grid-template-columns:5fr 3fr 4fr;gap:20px 4vw}
+.reach a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;overflow-wrap:anywhere}
+.reach .d{font-size:clamp(24px,2.2vw,34px);line-height:1.1}
+.ft{border-top:1px solid var(--rule);padding-block:24px 34px;font-size:15px;color:var(--ink-2)}
+.ft .w{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}
+.ft a{text-underline-offset:3px}
+
+@media(max-width:767px){
+  :root{--bar:62px}
+  body{font-size:18px}
+  .bar .w{gap:8px;padding-right:8px}.brand{font-size:19px}.bar .btn{padding:8px 12px;font-size:15px;font-stretch:70%}
+  .view{height:auto;min-height:0;display:flex;flex-direction:column}
+  .fog.b,.fog.a .cols,.five,.fog.a::before{display:none}
+  .fog.a{position:static;width:auto;z-index:auto}
+  .say{position:static;padding:26px var(--g) 22px;gap:18px;justify-content:flex-start}
+  h1{font-size:min(17.4vw,78px)}h1 .wide{font-size:.7em;font-stretch:100%;line-height:1.16}
+  .say p{font-size:18px;line-height:1.42}.acts{margin-top:14px;gap:4px 22px}
+  .pic{position:relative;inset:auto;height:104vw;max-height:560px;overflow:hidden}
+  .pic img{object-position:50% 100%}
+  .shut{position:absolute;inset-inline:0;height:33%;display:grid;grid-template-rows:1fr 1fr;z-index:1}
+  .shut span{background:rgba(236,239,240,.9);display:flex;align-items:center;padding-left:var(--g);font:500 19px/1 var(--display);font-stretch:70%}
+  .shut span+span{border-top:6px solid var(--ground)}.shut.t{top:0;transform:translateY(-101%);border-bottom:6px solid var(--ground)}.shut.u{bottom:0;transform:translateY(101%);border-top:6px solid var(--ground)}
+  .pic .hr{display:block;position:absolute;left:0;top:50%;translate:0 -50%;z-index:1;background:var(--accent);color:var(--on-accent);padding:11px 16px 11px var(--g);font:600 22px/1 var(--display);font-stretch:70%}
+  .stand{position:static;padding:10px var(--g) 0;background:none;font-size:14px;color:var(--ink-2)}
+  .cap{padding-block:28px 12px}.cap .in,.hours .top,.trk,.kitg,.lists,.howg,.others,.weather .top,.qa,.dates .top,.fm,.reach{grid-template-columns:minmax(0,1fr)}
+  .tape{height:190px}.hot{width:50%}.hrs .hot{width:46%}.hrs .seg:not(.hot){font-size:13px;padding:8px 0}
+  .tr{grid-template-columns:1fr;gap:8px}.price{order:3}.tr .sub{order:2}.walk{order:4}.tr .foot{order:5}
+  .leg span{font-size:16px}.leg i{height:16px}
+  .boot{max-width:330px;margin-inline:auto}
+  .pile{order:2;height:auto;min-height:0;max-height:none;aspect-ratio:760/800;overflow:hidden}
+  .steps li{padding-block:22px}.steps b{font-size:44px;margin-bottom:6px}
+  .tally svg.wd{display:none}.tally svg.n{display:block}
+  .route{aspect-ratio:1300/330}.route path{stroke-width:11}
+  .season{height:480px;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
+  .season img{object-position:50% 50%}
+  .mo span{min-height:62px;padding:8px 12px;font-size:20px}
+  .flds{grid-template-columns:minmax(0,1fr)}
+  .send .btn{width:100%}
+  .reach{gap:12px}
+}
+/* phones: the browser runs these from the scroll, no script */
+@keyframes shT{from{transform:none}}@keyframes shU{from{transform:none}}
+@keyframes wl{from{transform:translateX(-26%)}}@keyframes wr{from{transform:translateX(26%)}}
+@keyframes inL{from{transform:translateX(-100%)}}@keyframes inR{from{transform:translateX(100%)}}
+@keyframes drop{from{transform:translateY(-150%) rotate(-7deg);opacity:0}30%{opacity:1}}
+@keyframes up{from{transform:translateY(0)}}
+@keyframes heel{0%{transform:none}45%{transform:rotate(17deg)}100%{transform:none}}
+@keyframes worn{from{opacity:0}}
+.native .pic{view-timeline:--pic;view-timeline-inset:0}
+.native .shut.t{animation:shT linear both;animation-timeline:--pic;animation-range:cover 42% cover 66%}
+.native .shut.u{animation:shU linear both;animation-timeline:--pic;animation-range:cover 42% cover 66%}
+.native .hot{view-timeline:--hot}
+.native .hot i{animation:wl linear both;animation-timeline:--hot;animation-range:entry 60% cover 52%}
+.native .hot i+i{animation-name:wr}
+.native .walk{view-timeline:--walk}
+.native .leg i{animation:inL linear both;animation-timeline:--walk;animation-range:entry 100% cover 48%}
+.native .boot{view-timeline:--boot}
+.native #bt{animation:heel linear both;animation-timeline:--boot;animation-range:entry 90% cover 70%}
+.native .crease{animation:worn linear both;animation-timeline:--boot;animation-range:cover 40% cover 62%}
+.native .pile{view-timeline:--pile}
+.native .pile img{animation:drop linear both;animation-timeline:--pile;animation-range:entry 20% entry 60%}
+.native .pile .s2{animation-range:entry 38% entry 76%}.native .pile .s3{animation-range:entry 56% entry 92%}.native .pile .s4{animation-range:entry 74% cover 52%}.native .pile .s5{animation-range:entry 90% cover 58%}
+.native .tally{view-timeline:--tally}
+.native .tally .o{animation:inL linear both;animation-timeline:--tally;animation-range:entry 80% cover 55%}
+.native .tally .n{animation:inR linear both;animation-timeline:--tally;animation-range:entry 80% cover 55%}
+.tally .o{overflow:hidden}
+.native .route{view-timeline:--rt}
+.native .r1{animation:inL linear both;animation-timeline:--rt;animation-range:entry 90% cover 42%}
+.native .r1 svg{animation:inR linear both;animation-timeline:--rt;animation-range:entry 90% cover 42%}
+.native .r2{animation:inR linear both;animation-timeline:--rt;animation-range:cover 42% cover 64%}
+.native .r2 svg{animation:inL linear both;animation-timeline:--rt;animation-range:cover 42% cover 64%}
+.native .season{view-timeline:--sea}
+.native .mo>i{animation:up linear both;animation-timeline:--sea;animation-range:entry 55% entry 85%}
+.native .mo:nth-of-type(2)>i{animation-range:entry 65% entry 95%}.native .mo:nth-of-type(3)>i{animation-range:entry 75% cover 48%}
+.native .mo:nth-of-type(4)>i{animation-range:entry 85% cover 52%}.native .mo:nth-of-type(5)>i{animation-range:entry 95% cover 56%}.native .mo:nth-of-type(6)>i{animation-range:cover 48% cover 60%}
+</style>
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the treks</a>
+<header class="bar"><div class="w">
+  <a data-copy="site.link_2" class="brand" href="#top" translate="no">Cairnfollow Treks</a>
+  <nav data-copy-aria-label="site.nav_aria_label" id="menu" data-nav aria-label="Main"><a data-copy="site.link_3" href="#hardest-hour">Hardest hour</a><a data-copy="site.link_4" href="#treks">Treks</a><a data-copy="site.link_5" href="#kit">Kit</a><a data-copy="site.link_6" href="#guides">Guides</a><a data-copy="site.link_7" href="#dates">Dates</a></nav>
+  <a data-copy="site.button" class="btn" href="#dates">Check trek dates</a>
+  <button data-copy-aria-label="site.button_aria_label" type="button" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 26 26" aria-hidden="true"><line class="m1" x1="3" y1="8" x2="23" y2="8"/><line class="m2" x1="3" y1="18" x2="23" y2="18"/></svg></button>
+</div></header>
+<main id="main">
+
+<!-- section:hero -->
+<section class="hero" id="top" data-section="hero" data-signature>
+  <div class="stage">
+    <div class="view">
+      <div class="fog a">
+        <div class="cols" aria-hidden="true"><span data-copy="hero.span">1</span><span data-copy="hero.span_2">2</span><span data-copy="hero.span_3">3</span><span data-copy="hero.span_4">4</span></div>
+        <div class="say">
+          <h1><span data-copy="hero.span_5">We tell you</span> <span data-copy="hero.span_6">about the</span> <span data-copy="hero.span_7" class="wide">hardest hour</span> <span data-copy="hero.span_8">first.</span></h1>
+          <div><p data-copy="hero.lede" class="lede">Small guided treks in the Cairngorms, each one described by its hardest hour so you can choose honestly.</p>
+          <div class="acts"><a data-copy="hero.button" class="btn" href="#dates" data-action="primary">Check trek dates</a><a data-copy="hero.link" class="link" href="#hardest-hour">Compare the hardest hours</a></div></div>
+        </div>
+        <span data-copy="hero.span_9" class="five" aria-hidden="true">Hour five</span>
+      </div>
+      <div class="fog b" aria-hidden="true"><div class="cols"><span data-copy="hero.span_10">6</span><span data-copy="hero.span_11">7</span><span data-copy="hero.span_12">8</span><span data-copy="hero.span_13">9</span><span data-copy="hero.span_14">10</span><span data-copy="hero.span_15">11</span></div></div>
+      <div class="pic"><picture><source media="(max-width: 767px)" srcset="assets/pass-phone.webp" width="840" height="912"><img data-copy-alt="hero.img_alt" src="assets/pass.webp" width="2000" height="1091" alt="A field of boulders below a mountain pass under low grey cloud" fetchpriority="high"></picture>
+        <span class="shut t" aria-hidden="true"><span data-copy="hero.span_16">3</span><span data-copy="hero.span_17">4</span></span><span data-copy="hero.span_18" class="hr" aria-hidden="true">Hour five</span><span class="shut u" aria-hidden="true"><span data-copy="hero.span_19">6</span><span data-copy="hero.span_20">7</span></span></div>
+      <p data-copy="hero.text" class="stand">The hills in these photos are stand-ins for the Cairngorms.</p>
+    </div>
+    <div class="cap"><div class="w in">
+      <div><h2 data-copy="hero.title">The boulder field near the top of the pass, around hour five.</h2><p data-copy="hero.lede_2" class="lede">The Lairig Ghru. Slow, uneven and tiring on the ankles.</p></div>
+      <blockquote><p data-copy="hero.text_2">“They told me the boulders would be horrible at hour five. They were, at hour five.”</p><footer data-copy="hero.footer">Gregor N., Perth</footer></blockquote>
+    </div></div>
+  </div>
+</section>
+<!-- /section:hero -->
+
+<!-- section:hardest-hour -->
+<section class="hours" id="hardest-hour" data-section="hardest-hour"><div class="w">
+  <div class="top"><h2 data-copy="hardest-hour.title">Every trek has an hour when you wonder why you came.</h2><p data-copy="hardest-hour.lede" class="lede">We’d rather you met it here, on this page, than halfway up.</p></div>
+  <article class="trk"><div><h3 data-copy="hardest-hour.heading">Forest and Loch</h3><p data-copy="hardest-hour.text">A steady climb on a good track on day two. You can still talk.</p></div>
+    <div class="tape"><div class="seg"><span data-copy="hardest-hour.span">Day one</span></div><div class="seg" style="flex:.35"><span data-copy="hardest-hour.span_15">Day two</span></div><div class="seg hot"><picture><source media="(max-width: 767px)" srcset="assets/forest-phone.webp" width="640" height="480"><img data-copy-alt="hardest-hour.img_alt" src="assets/forest.webp" width="1000" height="750" loading="lazy" alt="A broad, smooth track crossed by long tree shadows"></picture><i></i><i></i><b data-copy="hardest-hour.b">The climb</b></div></div></article>
+  <article class="trk"><div><h3 data-copy="hardest-hour.heading_2">The Lairig Ghru</h3><p data-copy="hardest-hour.text_2">The boulder field, at around hour five of 10 to 11 hours.</p></div>
+    <div class="tape hrs"><div class="seg" aria-hidden="true"><span data-copy="hardest-hour.span_2">1</span></div><div class="seg" aria-hidden="true"><span data-copy="hardest-hour.span_3">2</span></div><div class="seg" aria-hidden="true"><span data-copy="hardest-hour.span_4">3</span></div><div class="seg" aria-hidden="true"><span data-copy="hardest-hour.span_5">4</span></div><div class="seg hot"><picture><source media="(max-width: 767px)" srcset="assets/rocks-phone.webp" width="640" height="480"><img data-copy-alt="hardest-hour.img_alt_2" src="assets/rocks.webp" width="1000" height="750" loading="lazy" alt="Loose, broken rocks lying on top of each other"></picture><i></i><i></i><b data-copy="hardest-hour.b_2">Hour five</b></div><div class="seg" aria-hidden="true"><span data-copy="hardest-hour.span_6">6</span></div><div class="seg" aria-hidden="true"><span data-copy="hardest-hour.span_7">7</span></div><div class="seg" aria-hidden="true"><span data-copy="hardest-hour.span_8">8</span></div><div class="seg" aria-hidden="true"><span data-copy="hardest-hour.span_9">9</span></div><div class="seg" aria-hidden="true"><span data-copy="hardest-hour.span_10">10</span></div><div class="seg" aria-hidden="true"><span data-copy="hardest-hour.span_11">11</span></div></div></article>
+  <article class="trk"><div><h3 data-copy="hardest-hour.heading_3">The High Plateau</h3><p data-copy="hardest-hour.text_3">The first climb, around hour two, with a 12&nbsp;kg pack on your back.</p></div>
+    <div class="tape"><div class="seg" style="flex:.22"></div><div class="seg hot"><picture><source media="(max-width: 767px)" srcset="assets/pack-phone.webp" width="700" height="525"><img data-copy-alt="hardest-hour.img_alt_3" src="assets/pack.webp" width="1200" height="900" loading="lazy" alt="A walker from behind, in silhouette, carrying a large pack"></picture><i></i><i></i><b data-copy="hardest-hour.b_3">Hour two</b></div><div class="seg" style="flex:.55"><span data-copy="hardest-hour.span_12">Day one</span></div><div class="seg"><span data-copy="hardest-hour.span_13">Day two</span></div><div class="seg"><span data-copy="hardest-hour.span_14">Day three</span></div></div></article>
+</div></section>
+<!-- /section:hardest-hour -->
+
+<!-- section:treks -->
+<section class="treks" id="treks" data-section="treks"><div class="w">
+  <h2 data-copy="treks.title">Three treks, drawn to one scale.</h2>
+  <article class="tr"><h3 data-copy="treks.heading">Forest and Loch</h3><p data-copy="treks.text" class="price">£150</p><p data-copy="treks.text_2" class="sub">Two days, no camping. Minimum age is 12.</p>
+    <div class="walk"><div class="leg" style="width:34.2%;--km:13"><i></i><span data-copy="treks.span">13&nbsp;km</span></div><div class="leg" style="width:42.1%;--km:16"><i></i><span data-copy="treks.span_2">16&nbsp;km</span></div></div>
+    <div class="foot"><p data-copy="treks.text_3" class="note">Lunches are not included.</p><a data-copy="treks.link" class="link" href="#dates" data-trek="t1">Check trek dates<span class="sr"> for Forest and Loch</span></a></div></article>
+  <article class="tr"><h3 data-copy="treks.heading_2">The Lairig Ghru</h3><p data-copy="treks.text_4" class="price">£140</p><p data-copy="treks.text_5" class="sub">One long day through the pass, 10 to 11 hours. Minimum age is 16.</p>
+    <div class="walk"><div class="leg" style="width:78.9%;--km:30"><i></i><span data-copy="treks.span_3">About 30&nbsp;km</span></div></div>
+    <div class="foot"><p data-copy="treks.text_6" class="note">Lunch is not included.</p><a data-copy="treks.link_2" class="link" href="#dates" data-trek="t2">Check trek dates<span class="sr"> for the Lairig Ghru</span></a></div></article>
+  <article class="tr"><h3 data-copy="treks.heading_3">The High Plateau</h3><p data-copy="treks.text_7" class="price">£420</p><p data-copy="treks.text_8" class="sub">Three days, two nights in tents. Minimum age is 16.</p>
+    <div class="walk"><div class="leg" style="width:100%;--km:38"><i></i><span data-copy="treks.span_4">38&nbsp;km in all</span></div></div>
+    <div class="foot"><p data-copy="treks.text_9" class="note">Tents, stoves and all meals are included.</p><a data-copy="treks.link_3" class="link" href="#dates" data-trek="t3">Check trek dates<span class="sr"> for the High Plateau</span></a></div></article>
+  <p data-copy="treks.text_10" class="note">Under-18s come with a parent or guardian.</p>
+</div></section>
+<!-- /section:treks -->
+
+<div class="pair">
+<!-- section:kit -->
+<section class="kit hold" id="kit" data-section="kit"><div class="w">
+  <div class="kitg">
+  <svg data-copy-aria-label="kit.svg_aria_label" class="boot" viewBox="60 20 480 390" role="img" aria-label="A drawing of a worn leather walking boot"><g id="bt">
+    <path d="M280 66C296 34 330 30 338 54C342 100 350 148 372 196L318 190Z" fill="#8B7B6E"/>
+    <path d="M118 66C122 126 108 186 104 250C101 292 97 322 98 348H498C508 316 500 296 480 280C450 258 412 246 376 224C336 200 312 156 304 104L296 60C246 40 172 42 118 66Z" fill="#75665A"/>
+    <path d="M98 348C97 316 103 286 107 240C152 246 184 292 188 348Z" fill="#5B4E45"/>
+    <path d="M396 348C392 312 410 276 440 260C466 268 486 282 494 296C503 312 503 330 498 348Z" fill="#5B4E45"/>
+    <path d="M114 70C168 40 248 38 298 60L303 98C246 76 172 80 116 108Z" fill="#A39385"/>
+    <g fill="none" stroke="#C9BDB1" stroke-width="2" stroke-dasharray="6 5"><path d="M114 232C160 240 194 290 198 344"/><path d="M386 344C382 308 400 270 430 252"/><path d="M118 116C172 90 244 86 296 106"/><path d="M252 104C256 168 290 226 352 258"/></g>
+    <g fill="none" stroke="#E4E0DA" stroke-width="6" stroke-linecap="round"><path d="M262 104L303 93"/><path d="M262 104L307 123"/><path d="M266 137L309 123"/><path d="M266 137L318 152"/><path d="M276 170L320 152"/><path d="M276 170L334 178"/><path d="M293 201L336 178"/><path d="M293 201L355 200"/><path d="M316 228L357 200"/><path d="M303 92C330 74 352 84 342 98S312 104 303 92C286 110 292 138 304 142"/></g>
+    <g fill="#C2CBCF"><circle cx="262" cy="104" r="5.5"/><circle cx="266" cy="137" r="5.5"/><circle cx="276" cy="170" r="5.5"/><circle cx="293" cy="201" r="5.5"/><circle cx="316" cy="228" r="5.5"/></g>
+    <g class="crease" fill="none" stroke-linecap="round"><g stroke="#3C322C" stroke-width="4"><path d="M330 262C352 276 366 300 368 330"/><path d="M348 254C374 270 388 292 390 316"/><path d="M314 276C330 290 342 310 344 334"/><path d="M122 196C152 208 188 206 220 190"/><path d="M118 214C150 228 190 226 232 206"/><path d="M126 176C150 186 176 186 200 176"/></g>
+      <g stroke="#B9A999" stroke-width="3"><path d="M336 258C357 272 372 296 374 324"/><path d="M124 201C154 213 190 211 220 196"/><path d="M436 292L462 306M446 284L476 302M430 306L448 316"/><path d="M122 312L140 324M118 326L132 334"/></g></g>
+    <path d="M90 346H502C518 348 520 368 510 382H92C78 372 78 352 90 346Z" fill="#2E373D"/><path d="M90 356H514" stroke="#5D6A72" stroke-width="3"/><g fill="#2E373D"><rect x="96" y="380" width="24" height="17" rx="3"/><rect x="133.5" y="380" width="24" height="17" rx="3"/><rect x="171" y="380" width="24" height="17" rx="3"/><rect x="208.5" y="380" width="24" height="17" rx="3"/><rect x="246" y="380" width="24" height="17" rx="3"/><rect x="283.5" y="380" width="24" height="17" rx="3"/><rect x="321" y="380" width="24" height="17" rx="3"/><rect x="358.5" y="380" width="24" height="17" rx="3"/><rect x="396" y="380" width="24" height="17" rx="3"/><rect x="433.5" y="380" width="24" height="17" rx="3"/><rect x="471" y="380" width="24" height="17" rx="3"/></g></g></svg>
+  <div><h2 data-copy="kit.title">Boots. They need to be yours, and already worn in.</h2></div></div>
+  <div class="lists"><div><h3 data-copy="kit.heading">Included</h3><ul><li data-copy="kit.item">A guide for every group of up to six</li><li data-copy="kit.item_2">Minibus to the start and back from the finish</li><li data-copy="kit.item_3">Tents, stoves and all meals on the High Plateau</li><li data-copy="kit.item_4">Loan of poles, waterproofs and a 60-litre pack</li></ul></div>
+  <div><h3 data-copy="kit.heading_2">Not included</h3><ul><li data-copy="kit.item_5">Travel to Aviemore</li><li data-copy="kit.item_6">Your bed before and after the trek</li><li data-copy="kit.item_7">Lunches on Forest and Loch and the Lairig Ghru</li><li data-copy="kit.item_8">Your boots</li></ul></div></div>
+</div><i class="dim" aria-hidden="true"></i></section>
+<!-- /section:kit -->
+
+<!-- section:how -->
+<section class="how over" id="how" data-section="how"><div class="w">
+  <h2 data-copy="how.title">A cairn is a pile of stones left by someone who wanted you to get home.</h2>
+  <div class="howg">
+    <div><div class="pile" aria-hidden="true"><div><img class="s1" src="assets/stone-1.webp" width="760" height="250" alt="" loading="lazy"><img class="s2" src="assets/stone-2.webp" width="600" height="215" alt="" loading="lazy"><img class="s3" src="assets/stone-3.webp" width="500" height="205" alt="" loading="lazy"><img class="s4" src="assets/stone-4.webp" width="350" height="170" alt="" loading="lazy"><img class="s5" src="assets/stone-5.webp" width="210" height="140" alt="" loading="lazy"></div></div></div>
+    <ol class="steps"><li><b data-copy="how.b">1</b><p data-copy="how.text">Read the hardest hour for each trek and pick the one you could do on a tired day.</p></li><li><b data-copy="how.b_2">2</b><p data-copy="how.text_2">Book a date, then talk to your guide by phone about fitness, kit and anything that worries you.</p></li><li><b data-copy="how.b_3">3</b><p data-copy="how.text_3">Two days before, we send the forecast and the route we expect to walk.</p></li><li><b data-copy="how.b_4">4</b><p data-copy="how.text_4">Meet at the yard at 8am. The guide checks every pack before we leave.</p></li><li class="end"><p data-copy="how.text_5" class="d">That is more or less the job.</p></li></ol>
+  </div>
+</div></section>
+<!-- /section:how -->
+</div>
+
+<!-- section:guides -->
+<section class="guides" id="guides" data-section="guides"><div class="w">
+  <p data-copy="guides.text" class="who">Morag Tulloch, founder and guide</p>
+  <h2 data-copy="guides.title">She has walked the Lairig Ghru more than eighty times and still dislikes the boulders.</h2>
+  <div class="tally" aria-hidden="true"><div class="o"><svg class="wd" viewBox="0 0 1262 74"><path d="M4.4 5.9L3.4 70.1M19.0 9.0L17.1 65.4M35.5 4.5L32.8 68.7M48.2 8.6L47.8 70.3M85.2 7.8L86.7 69.4M100.4 7.6L98.7 70.6M114.3 8.3L111.9 66.6M128.0 4.7L125.8 70.0M164.8 6.1L164.9 65.0M179.3 7.0L181.1 65.7M192.4 8.0L194.0 68.4M209.2 5.2L208.5 68.5M246.1 8.7L245.9 70.5M259.2 7.1L256.2 66.1M273.1 4.8L271.9 68.3M289.4 8.5L290.2 65.8M325.6 3.8L327.9 65.8M339.2 7.4L337.8 70.3M355.2 7.1L353.2 71.0M367.8 7.2L370.3 65.7M406.3 5.0L406.8 69.0M419.5 5.8L418.9 69.9M433.2 5.0L435.0 66.0M447.5 8.5L446.3 68.8M486.0 8.7L483.8 68.9M500.7 7.4L499.0 67.4M512.8 8.7L514.1 67.7M528.1 3.6L529.7 66.9M565.7 6.1L562.8 65.4M578.5 8.9L580.7 66.3M595.4 3.7L595.7 68.1M608.1 5.3L608.6 67.1M644.6 7.4L644.3 70.8M659.0 8.8L660.7 67.6M674.6 5.2L675.1 69.9M687.7 4.5L689.5 70.4M727.6 4.4L729.5 68.1M741.4 4.8L741.0 65.9M754.7 4.6L753.1 65.5M768.0 5.0L769.5 69.4M805.9 6.4L808.8 67.3M821.5 6.3L823.7 66.0M833.4 6.8L835.8 68.4M847.6 4.8L845.5 68.4M887.1 8.9L889.2 67.2M900.9 8.5L900.9 68.5M913.6 7.2L915.1 67.6M926.5 5.2L926.0 66.0M965.7 6.1L965.3 65.5M979.6 5.7L979.8 67.9M994.7 6.4L996.4 68.3M1009.4 3.3L1006.7 70.2M1045.4 7.6L1043.7 65.7M1059.4 7.4L1057.5 67.4M1073.0 3.6L1075.7 66.6M1087.4 6.6L1089.2 65.8M1127.3 8.4L1128.0 66.6M1139.3 3.8L1140.4 65.5M1154.7 4.5L1153.0 68.1M1167.5 7.5L1166.3 65.0M1205.2 3.2L1203.0 70.7M1220.9 8.3L1218.4 70.2M1233.9 6.6L1235.4 65.2M1246.5 4.4L1247.9 65.2"/><path class="x" d="M-1 50.5L56 22.7M79 53.4L136 19.1M159 56.3L216 20.5M239 49.6L296 24.5M319 52.5L376 21.6M399 57.0L456 19.7M479 52.3L536 22.4M559 54.8L616 17.8M639 52.8L696 22.4M719 53.7L776 17.3M799 53.9L856 19.6M879 56.9L936 22.8M959 51.7L1016 24.8M1039 51.3L1096 24.4M1119 52.9L1176 17.9M1199 55.7L1256 17.3"/></svg><svg class="n" viewBox="0 0 622 170"><path d="M4.4 5.9L3.4 70.1M19.0 9.0L17.1 65.4M35.5 4.5L32.8 68.7M48.2 8.6L47.8 70.3M85.2 7.8L86.7 69.4M100.4 7.6L98.7 70.6M114.3 8.3L111.9 66.6M128.0 4.7L125.8 70.0M164.8 6.1L164.9 65.0M179.3 7.0L181.1 65.7M192.4 8.0L194.0 68.4M209.2 5.2L208.5 68.5M246.1 8.7L245.9 70.5M259.2 7.1L256.2 66.1M273.1 4.8L271.9 68.3M289.4 8.5L290.2 65.8M325.6 3.8L327.9 65.8M339.2 7.4L337.8 70.3M355.2 7.1L353.2 71.0M367.8 7.2L370.3 65.7M406.3 5.0L406.8 69.0M419.5 5.8L418.9 69.9M433.2 5.0L435.0 66.0M447.5 8.5L446.3 68.8M486.0 8.7L483.8 68.9M500.7 7.4L499.0 67.4M512.8 8.7L514.1 67.7M528.1 3.6L529.7 66.9M565.7 6.1L562.8 65.4M578.5 8.9L580.7 66.3M595.4 3.7L595.7 68.1M608.1 5.3L608.6 67.1M4.6 103.4L4.3 166.8M19.0 104.8L20.7 163.6M34.6 101.2L35.1 165.9M47.7 100.5L49.5 166.4M87.6 100.4L89.5 164.1M101.4 100.8L101.0 161.9M114.7 100.6L113.1 161.5M128.0 101.0L129.5 165.4M165.9 102.4L168.8 163.3M181.5 102.3L183.7 162.0M193.4 102.8L195.8 164.4M207.6 100.8L205.5 164.4M247.1 104.9L249.2 163.2M260.9 104.5L260.9 164.5M273.6 103.2L275.1 163.6M286.5 101.2L286.0 162.0M325.7 102.1L325.3 161.5M339.6 101.7L339.8 163.9M354.7 102.4L356.4 164.3M369.4 99.3L366.7 166.2M405.4 103.6L403.7 161.7M419.4 103.4L417.5 163.4M433.0 99.6L435.7 162.6M447.4 102.6L449.2 161.8M487.3 104.4L488.0 162.6M499.3 99.8L500.4 161.5M514.7 100.5L513.0 164.1M527.5 103.5L526.3 161.0M565.2 99.2L563.0 166.7M580.9 104.3L578.4 166.2M593.9 102.6L595.4 161.2M606.5 100.4L607.9 161.2"/><path class="x" d="M-1 50.5L56 22.7M79 53.4L136 19.1M159 56.3L216 20.5M239 49.6L296 24.5M319 52.5L376 21.6M399 57.0L456 19.7M479 52.3L536 22.4M559 54.8L616 17.8M-1 148.8L56 118.4M79 149.7L136 113.3M159 149.9L216 115.6M239 152.9L296 118.8M319 147.7L376 120.8M399 147.3L456 120.4M479 148.9L536 113.9M559 151.7L616 113.3"/></svg></div></div>
+  <div class="others"><div><h3 data-copy="guides.heading">Ewan Strachey</h3><p data-copy="guides.text_2">Guide. Leads most of the High Plateau treks.</p></div><div><h3 data-copy="guides.heading_2">Safiya Dunmore</h3><p data-copy="guides.text_3">Guide and kit store. She will find you a pack that fits.</p></div>
+  <blockquote><p data-copy="guides.text_4">“I was the slowest and nobody made it a topic.”</p><footer data-copy="guides.footer">Annika S., Leeds</footer></blockquote></div>
+</div></section>
+<!-- /section:guides -->
+
+<!-- section:weather -->
+<section class="weather" id="weather" data-section="weather"><div class="w">
+  <div class="top"><h2 data-copy="weather.title">The guide can change the route or turn back for weather.</h2><p data-copy="weather.lede" class="lede">That decision is final and it isn’t a failure.</p></div>
+  <div class="route" aria-hidden="true">
+    <svg viewBox="0 0 1300 250" preserveAspectRatio="none"><path d="M905 92C960 60 1010 96 1060 74S1180 40 1290 52" stroke="#9AA7AE" stroke-dasharray="2 18"/></svg>
+    <div class="r2"><svg viewBox="0 0 1300 250" preserveAspectRatio="none"><path d="M905 92C960 110 930 172 860 172C770 172 720 214 620 206S440 176 340 206S130 232 14 214" stroke="#7A3B74"/></svg></div>
+    <div class="r1"><svg viewBox="0 0 1300 250" preserveAspectRatio="none"><path d="M14 176C110 190 170 140 270 150S430 120 520 128S650 70 740 96S860 112 905 92" stroke="#222B31"/></svg></div>
+  </div>
+  <blockquote><p data-copy="weather.text">“We turned back on day two. It was the right call and it was explained properly.”</p><footer data-copy="weather.footer">Tom and Bethan R., Cardiff</footer></blockquote>
+  <div class="qa">
+    <div><h3 data-copy="weather.heading">How fit do I need to be?</h3><p data-copy="weather.text_2">For Forest and Loch, able to walk 16&nbsp;km on tracks. For the other two, used to full days on hills, several times in the last few months.</p></div>
+    <div><h3 data-copy="weather.heading_2">Can I come alone?</h3><p data-copy="weather.text_3">Yes. About half our walkers do.</p></div>
+    <div><h3 data-copy="weather.heading_3">Do you run winter treks?</h3><p data-copy="weather.text_4">No. Snow and ice need different skills and different kit, and we stop in early October.</p></div>
+    <div><h3 data-copy="weather.heading_4">What if we cancel, or you do?</h3><p data-copy="weather.text_5">If we cancel, choose a full refund or another date. If you cancel 21 days before, we refund everything except a £30 booking fee.</p></div>
+    <div><h3 data-copy="weather.heading_5">Will we see eagles or reindeer?</h3><p data-copy="weather.text_6">Perhaps. They live here, but they don’t keep our timetable.</p></div>
+    <div><h3 data-copy="weather.heading_6">What about midges?</h3><p data-copy="weather.text_7">Midges are bad on still days from June to August. We carry head nets.</p></div>
+  </div>
+</div></section>
+<!-- /section:weather -->
+
+<!-- section:dates -->
+<section class="dates" id="dates" data-section="dates">
+  <div class="w top"><h2 data-copy="dates.title">Treks run from May to early October.</h2><p data-copy="dates.lede" class="lede">Choose a month and a trek, and we’ll write back with the dates.</p></div>
+  <form data-mail action="mailto:walk@cairnfollow.example" method="post" enctype="text/plain">
+    <fieldset class="months"><legend data-copy="dates.legend">Month</legend>
+      <div class="season"><picture class="bg"><source media="(max-width: 767px)" srcset="assets/cairn-phone.webp" width="640" height="889"><img data-copy-alt="dates.img_alt" src="assets/cairn.webp" width="1800" height="1189" loading="lazy" alt="A stone cairn on open moorland, its shadow lying across the grass"></picture><label class="mo"><i aria-hidden="true"></i><input type="radio" name="month" id="m1" value="May"><span data-copy="dates.span">May</span></label><label class="mo"><i aria-hidden="true"></i><input type="radio" name="month" id="m2" value="June"><span data-copy="dates.span_2">June</span></label><label class="mo"><i aria-hidden="true"></i><input type="radio" name="month" id="m3" value="July"><span data-copy="dates.span_3">July</span></label><label class="mo"><i aria-hidden="true"></i><input type="radio" name="month" id="m4" value="August"><span data-copy="dates.span_4">August</span></label><label class="mo"><i aria-hidden="true"></i><input type="radio" name="month" id="m5" value="September"><span data-copy="dates.span_5">September</span></label><label class="mo"><i aria-hidden="true"></i><input type="radio" name="month" id="m6" value="Early October"><span data-copy="dates.span_6">Early October</span></label></div></fieldset>
+    <div class="w fm">
+      <fieldset><legend data-copy="dates.legend_2">Trek</legend><div class="picks">
+        <label class="pick"><input type="radio" name="trek" id="t1" value="Forest and Loch"><span data-copy="dates.span_7">Forest and Loch</span></label>
+        <label class="pick"><input type="radio" name="trek" id="t2" value="The Lairig Ghru"><span data-copy="dates.span_8">The Lairig Ghru</span></label>
+        <label class="pick"><input type="radio" name="trek" id="t3" value="The High Plateau"><span data-copy="dates.span_9">The High Plateau</span></label></div></fieldset>
+      <div class="flds">
+        <div><label data-copy="dates.label" for="name">Your name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error"></p></div>
+        <div><label data-copy="dates.label_2" for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="err" id="email-error"></p></div>
+        <div class="f2"><label data-copy="dates.label_3" for="message">Anything that worries you</label><textarea id="message" name="message" rows="4" required aria-describedby="message-error"></textarea><p class="err" id="message-error"></p></div>
+        <div class="f2 send"><button data-copy="dates.button" class="btn" type="submit">Check trek dates</button><p data-copy="dates.text" class="note">Opens your mail app with the message ready to send.</p><p role="status" class="note"></p></div>
+      </div>
+    </div>
+  </form>
+  <div class="w"><address class="reach" style="font-style:normal"><p data-copy="dates.text_2" class="d">The Old Sawmill Yard, 5&nbsp;Birkenfold Road, Aviemore</p><p><a data-copy="dates.link" href="tel:01632960318">01632 960318</a><br><a data-copy="dates.link_2" href="mailto:walk@cairnfollow.example">walk@cairnfollow.example</a></p><p data-copy="dates.text_3">The office answers Monday to Friday, 9am to 5pm.<br><a href="https://cairnfollow.example/dates">See the dates page</a></p></address></div>
+<script type="application/json" data-copy-json="dates.form">{"name":"Please add your name.","email":"Please add an email address we can answer, like name@example.com.","message":"Please write a line, even if nothing worries you.","fix":"Please check the marked boxes.","ready":"Your mail app should open now. Press send there.","subject":"Trek dates"}</script>
+<script>
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim() && (f.checked || !/^(radio|checkbox)$/.test(f.type))).map(f => `${(f.type === 'radio' ? f.closest('fieldset').querySelector('legend') : form.querySelector(`label[for="${f.id}"]`)).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+</script>
+</section>
+<!-- /section:dates -->
+</main>
+<footer class="ft"><div class="w"><p data-copy="site.text">Cairnfollow Treks, Aviemore, Scotland, UK</p><p data-copy="site.text_2">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></div></footer>
+<script>
+(() => {
+  const T = Tailor, $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+  const put = (el, t) => T.set(el, 'transform', t), px = (x, y = 0) => `translate3d(${x}%,${y}%,0)`;
+  const off = s => s.calm;
+  // hour five opens until the boulder field fills the screen, then the words arrive
+  const A = $('.fog.a'), B = $('.fog.b'), P = $('.pic img'), C = $('.cap'), Q = $('.cap blockquote');
+  T.add($('.hero'), s => {
+    if (off(s) || s.phone) { [A, B, P].forEach(e => put(e, '')); [C, Q].forEach(e => T.set(e, 'opacity', '')); return shut(s); }
+    const p = s.pin, a = T.part(p, .04, .5), e = a * a * (3 - 2 * a);
+    put(A, px(-e * 100)); put(B, px(e * 103)); put(P, `scale(${(1.2 - .15 * e - .05 * p).toFixed(4)})`);
+    T.set(C, 'opacity', T.part(p, .44, .58).toFixed(3)); T.set(Q, 'opacity', T.part(p, .62, .74).toFixed(3));
+  });
+  // phones without scroll-linked CSS
+  const st = $('.shut.t'), su = $('.shut.u'), pic = $('.pic');
+  function shut(s) { if (off(s)) { put(st, ''); put(su, ''); return; } const p = T.part(1 - (pic.getBoundingClientRect().top) / s.vh, .55, 1); put(st, px(0, -p * 101)); put(su, px(0, p * 101)); }
+  $$('.tape').forEach(t => { const [a, b] = $$('.hot i', t); T.add(t, s => { if (off(s)) { put(a, ''); put(b, ''); return; } const p = s.map(.92, .38); put(a, px(-(22 + 79 * p))); put(b, px(22 + 79 * p)); }); });
+  $$('.walk').forEach(w => { const L = $$('.leg', w); T.add(w, s => { const p = s.map(.95, .28); L.forEach((l, i) => put(l.firstElementChild, off(s) ? '' : px(-100 * (1 - T.part(p, i / L.length, (i + 1) / L.length))))); }); });
+  const bt = $('#bt'), cr = $('.crease');
+  T.add($('.boot'), s => { if (off(s)) { T.set(bt, 'transform', ''); T.set(cr, 'opacity', ''); return; } const p = s.map(.85, -.05); T.set(bt, 'transform', `rotate(${(17 * Math.sin(Math.PI * p)).toFixed(2)}deg)`); T.set(cr, 'opacity', T.part(p, .2, .6).toFixed(3)); });
+  // one stone per step; the small one goes on last
+  const stones = $$('.pile img'), li = $$('.steps li');
+  const lay = (img, p) => { const e = T.ease(p); put(img, `translate3d(0,${(-(1 - e) * 190).toFixed(1)}%,0) rotate(${((1 - e) * -8).toFixed(2)}deg)`); T.set(img, 'opacity', T.part(p, 0, .3).toFixed(3)); };
+  li.forEach((l, i) => T.add(l, s => { if (off(s)) { stones.forEach(x => { put(x, ''); T.set(x, 'opacity', ''); }); return; }
+    lay(stones[i], i ? s.map(.86, .42) : s.map(1.05, .7));  }, { pad: .6 }));
+  const wipe = (box, sel, inner, a, b, dir = 1) => T.add(box, s => { const o = $(sel, box), p = s.map(a, b); const v = -100 * (1 - p) * dir; put(o, off(s) ? '' : px(v)); $$(inner, o).forEach(n => put(n, off(s) ? '' : px(-v))); });
+  wipe($('.tally'), '.o', 'svg', .95, .4);
+  wipe($('.route'), '.r1', 'svg', .85, .5); wipe($('.route'), '.r2', 'svg', .5, .16, -1);
+  const mo = $$('.mo > i'); T.add($('.season'), s => { const p = s.map(.85, .15); mo.forEach((m, i) => put(m, off(s) ? '' : px(0, -101 * T.ease(T.part(p, i * .13, i * .13 + .35))))); });
+  ['.treks', '.kit', '.guides', '.weather', '.dates'].forEach(q => T.rise($(q))); T.cover($('.kit'), $('.how'));
+  $$('[data-trek]').forEach(a => a.addEventListener('click', () => { document.getElementById(a.dataset.trek).checked = true; }));
+})();
+</script>
+</body>
+</html>

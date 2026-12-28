@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title data-copy="site.title">Hedgerow &amp; Gate: country homes in Ludlow, mud included</title>
+<meta data-copy-content="site.description" name="description" content="A country homes agent in Ludlow that lists the awkward thing about every property right beside the lovely thing.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#EFEFE9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23EFEFE9'/%3E%3Cpath d='M4 5v23M28 5v23M4 8h24M4 13h24M4 18h24M4 23h24M4 23L28 8' stroke='%238A4B1F' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap">
+<link rel="preload" as="image" href="assets/lane-phone.webp" media="(max-width:767px)"><link rel="preload" as="image" href="assets/lane.webp" media="(min-width:768px)">
+<link rel="preload" as="font" type="font/woff2" href="assets/inknut-antiqua-700.woff2" crossorigin>
+<style>
+/* Inknut Antiqua, SIL Open Font License. Its own line box is very tall, so the ascent and descent are set here. */
+@font-face{font-family:"Inknut Antiqua";font-weight:700;font-display:swap;src:url(assets/inknut-antiqua-700.woff2) format("woff2");ascent-override:104%;descent-override:38%;line-gap-override:0%}
+:root{
+  --ground:#EFEFE9;--surface:#FBFBF7;--ink:#26261F;--ink-2:#55544A;--accent:#8A4B1F;--on-accent:#FFFFFF;
+  --rule:#C9C8BC;--wood:#D2CDBF;--wood-dark:#9C9584;--rust:#633212;--night:#22221C;--on-night:#EFEFE9;--on-night-2:#BDBCB0;--mud:#54381F;
+  --display:"Inknut Antiqua",Georgia,serif;--body:"Alegreya Sans","Gill Sans",sans-serif;
+  --bar:68px;--pad:clamp(18px,2.8vw,44px);--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{background:var(--ground);scroll-padding-top:var(--bar)}
+body{background:var(--ground);color:var(--ink);font:400 19px/1.5 var(--body);font-variant-numeric:lining-nums tabular-nums}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,72px);line-height:1.16}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{background:var(--ink);color:var(--ground)}
+.wrap{padding-inline:var(--pad);max-width:1560px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:19px;line-height:1.15;text-decoration:none;border:0;border-radius:3px;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22);transition:transform .16s var(--out),background .16s}
+.btn:active{transform:translateY(2px)}
+.link{font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--accent);display:inline-flex;align-items:center;min-height:44px}
+@media(hover:hover){.btn:hover{background:var(--rust)}.link:hover{color:var(--accent)}}
+/* bar */
+.bar{position:sticky;top:0;z-index:40;height:var(--bar);background:var(--ground);border-bottom:1px solid var(--rule)}
+.bar .wrap{height:100%;display:flex;align-items:center;gap:clamp(12px,2vw,30px)}
+.logo{font:700 clamp(17px,1.55vw,22px)/1.15 var(--display);letter-spacing:-.02em;text-decoration:none;min-height:44px;display:flex;align-items:center;margin-right:auto}
+#menu ul{display:flex;gap:clamp(14px,1.9vw,30px)}
+#menu a{display:flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none;border-bottom:3px solid transparent;border-top:3px solid transparent}
+#menu a[aria-current]{border-bottom-color:var(--accent)}
+.bar .btn{min-height:44px;padding:6px 18px;font-size:18px}
+[data-menu-btn]{width:44px;height:44px;border:0;background:none;padding:0;align-items:center;justify-content:center}
+[data-menu-btn] i{display:block;width:24px;height:14px;border-block:3px solid var(--ink);position:relative}
+[data-menu-btn] i::after{content:"";position:absolute;inset:3px 0 auto;height:2.5px;background:var(--ink)}
+[aria-expanded=true] i{border-color:transparent}[aria-expanded=true] i::before,[aria-expanded=true] i::after{content:"";position:absolute;inset:3px 0 auto;height:3px;background:var(--ink);transform:rotate(45deg)}[aria-expanded=true] i::before{transform:rotate(-45deg)}
+@media(max-width:999px){#menu{background:var(--ground);padding:10px var(--pad) 30px}#menu ul{flex-direction:column;gap:0}#menu a{min-height:64px;font:700 26px/1.2 var(--display);border-bottom:1px solid var(--rule)!important}}
+/* timber */
+.rail{background:var(--wood) url(assets/rail.webp) 0 0/1700px 124px;border-radius:3px 5px 4px 3px;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(60,52,36,.38),0 7px 10px -4px rgba(24,24,16,.45)}
+.post{position:absolute;background:var(--wood-dark);background-image:linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,0) 30%,rgba(30,26,16,.4));border-radius:4px 5px 0 0;box-shadow:6px 0 14px -4px rgba(24,24,16,.5)}
+/* 1 home */
+#home{background:var(--ground)}
+.js:not(.calm) #home{height:225vh;height:225svh}
+.stage{position:sticky;top:0;margin-top:calc(var(--bar)*-1);padding-top:var(--bar);height:100vh;height:100svh;min-height:600px;display:grid;grid-template:auto 1fr/minmax(0,1fr);overflow:clip}
+.calm .stage,html:not(.js) .stage{position:relative}
+.top{padding-block:clamp(6px,1.4svh,16px) clamp(12px,2svh,20px);display:grid;grid-template-columns:1fr auto;column-gap:40px;align-items:end;width:100%}
+h1{grid-column:1/-1;font-size:min(7.5vw,15.5svh,128px);line-height:1.2;letter-spacing:-.04em;white-space:nowrap}
+.top p{font-size:clamp(18px,1.5vw,22px);line-height:1.35;max-width:52ch}
+.act{display:flex;gap:26px;align-items:center}
+.scene{position:relative;margin:0 var(--pad) var(--pad);overflow:hidden;border-radius:4px;background:#C4CBD0}
+.scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.run{position:absolute;inset:auto 0 0;height:min(76%,470px);display:grid;grid-template-columns:44% 1fr;perspective:1700px;perspective-origin:62% 30%}
+.fence,.bars{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:clamp(8px,1.6svh,16px)}
+.fence{padding:12px 0 34px;position:relative;z-index:2}
+.fence li{margin-right:-6px}
+.fence a{height:100%;display:grid;grid-template-columns:1fr auto;align-content:center;gap:0 14px;padding:4px 34px 4px 22px;text-decoration:none;line-height:1.22}
+.fence li:nth-child(2) a,.bars li:nth-child(3){background-position:-310px -20px}.fence li:nth-child(3) a,.bars li:nth-child(1){background-position:-820px -50px}.fence li:nth-child(4) a,.bars li:nth-child(5){background-position:-150px -80px}.fence li:nth-child(5) a,.bars li:nth-child(2){background-position:-620px -35px}
+.nm{font:700 clamp(16px,1.5vw,21px)/1.25 var(--display);letter-spacing:-.02em}
+.pr{font-weight:800;font-size:clamp(18px,1.55vw,22px)}
+.ln{grid-column:1/-1;font-size:clamp(17px,1.4vw,20px)}.ln i{font-style:normal;font-weight:800}
+.tight .nm{font-size:13.5px;line-height:1.05;letter-spacing:-.035em}.tight .ln{line-height:1.05}
+.p1{left:calc(44% - 4px);top:-14px;bottom:0;width:26px;z-index:3}
+.p2{right:0;top:-24px;bottom:0;width:32px;z-index:3}
+.gate{position:relative;margin:0 32px 0 24px;transform-origin:100% 50%;transform-style:preserve-3d}
+.lean{height:100%;padding:12px 0 34px;position:relative;transform-origin:100% 50%}
+.js:not(.calm) .gate{transform:rotateY(-73deg)}
+.js:not(.calm) .lean{animation:creak 2.6s .25s cubic-bezier(.3,.1,.3,1) backwards}
+@keyframes creak-s{0%{transform:rotateY(24deg)}50%{transform:rotateY(-3deg)}72%{transform:rotateY(2deg)}100%{transform:none}}
+@keyframes creak{0%{transform:rotateY(46deg)}45%{transform:rotateY(-7deg)}68%{transform:rotateY(4deg)}85%{transform:rotateY(-1.5deg)}100%{transform:none}}
+.bars{height:100%;position:relative}
+.bars li{display:flex;align-items:center;padding:4px 26px}
+.bars .ln{font-size:clamp(18px,1.85vw,27px);line-height:1.15}.bars .ln i{color:var(--rust)}
+.brace{position:absolute;inset:12px 0 34px;width:100%;height:calc(100% - 46px)}
+.stile{position:absolute;top:4px;bottom:26px;width:18px;background:var(--wood-dark);border-radius:3px;box-shadow:inset -3px 0 0 rgba(40,34,20,.3)}
+.stile.a{left:0}.stile.b{right:0}
+.strap{position:absolute;right:-14px;width:clamp(70px,9vw,130px);height:11px;background:var(--rust);border-radius:8px 2px 2px 8px;box-shadow:0 2px 2px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.2)}
+.strap::before{content:"";position:absolute;inset:3px auto auto 12px;width:5px;height:5px;border-radius:50%;background:#2d1808;box-shadow:26px 0 0 #2d1808}
+.strap.u{top:17%}.strap.d{bottom:22%}
+.latch{position:absolute;left:-16px;top:38%;width:38px;height:13px;border-radius:3px;background:var(--rust);box-shadow:0 2px 2px rgba(0,0,0,.4)}
+/* 2 homes */
+#homes{padding-block:clamp(70px,9vw,140px) clamp(60px,8vw,120px)}
+.note{color:var(--ink-2);margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(24px,3.4vw,56px);row-gap:clamp(56px,7vw,110px);margin-top:clamp(30px,4vw,60px)}
+.home{scroll-margin-top:calc(var(--bar) + 24px)}
+.h1{grid-column:1/8}.h2{grid-column:8/13;margin-top:clamp(0px,11vw,180px)}
+.h3{grid-column:1/6}.h4{grid-column:6/13;margin-top:clamp(0px,7vw,110px)}
+.pic{overflow:hidden;border-radius:3px;aspect-ratio:3/2;background:var(--rule)}.h2 .pic{aspect-ratio:1/1}.h3 .pic{aspect-ratio:9/8}.h4 .pic{aspect-ratio:4/3}
+.pic img{width:100%;height:100%;object-fit:cover}
+.h1 .pic img{transform-origin:54% 34%}.h2 .pic img{transform-origin:70% 42%}.h3 .pic img{transform-origin:22% 40%}.h4 .pic img{transform-origin:52% 45%}
+.cap{padding-top:20px}
+h3{font-size:clamp(24px,2.3vw,33px);line-height:1.2}
+.meta{display:flex;flex-wrap:wrap;gap:2px 20px;justify-content:space-between;align-items:baseline;margin-top:4px;font-size:20px}.meta span{color:var(--ink-2)}.meta b{font-weight:800;font-size:24px}
+.both{display:grid;grid-template-columns:1fr 1fr;margin-top:14px;border-top:2px solid var(--ink)}
+.both>div{padding:12px 18px 4px 0}.both>.awk{border-left:2px solid var(--ink);padding:12px 0 4px 18px}
+.both dt{font-weight:800}.awk dt{color:var(--accent)}
+.both dd{font-size:clamp(19px,1.55vw,23px);line-height:1.3;margin-top:2px;text-wrap:pretty}
+.paddock{grid-column:1/-1;display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,3.4vw,56px);align-items:end}
+.land{overflow:hidden;border-bottom:3px solid var(--ink)}
+.land svg{width:100%;height:auto;transform-origin:50% 100%}
+.said{margin-top:clamp(64px,8vw,130px)}
+.said p{font:700 clamp(28px,4vw,58px)/1.3 var(--display);letter-spacing:-.03em;text-wrap:balance;max-width:22ch}
+.said footer,.by{margin-top:16px;color:var(--ink-2);font-size:19px}
+/* 3 list */
+#list{background:var(--ground);padding-block:clamp(30px,4vw,60px) clamp(70px,9vw,140px)}
+.tuck{display:block;font:700 clamp(26px,3vw,42px)/1.2 var(--display);letter-spacing:-.025em}
+.hide{display:block;overflow:hidden;font-family:var(--display);font-size:min(10.8vw,170px);line-height:1.4;letter-spacing:-.045em;white-space:nowrap;padding:0 0 3.4vw .02em}
+.hide b{display:block}
+.hedge{position:relative;z-index:2;overflow:hidden;margin-top:-3.4vw}.hedge img{width:100%;height:auto}
+.means{font-size:clamp(23px,2.5vw,36px);line-height:1.32;max-width:34ch;margin-top:clamp(28px,3.4vw,52px);font-weight:500}
+.cover{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,4vw,70px);margin-top:clamp(50px,6vw,96px);align-items:start}
+.six li{font:700 clamp(25px,3vw,44px)/1.25 var(--display);letter-spacing:-.03em;border-top:2px solid var(--ink);padding:10px 0 12px}
+.cover p+p{margin-top:16px}.cover .by{font-size:18px}
+.cover .q{margin-top:44px;font-size:23px;line-height:1.36;font-weight:500}
+/* 4 viewing */
+#viewing{background:var(--night);color:var(--on-night);padding-block:clamp(64px,8vw,120px)}
+.dark{display:grid;grid-template-columns:6fr 6fr;gap:clamp(28px,5vw,90px)}
+.steps li{padding:26px 0;border-top:1px solid #55544A;font-size:clamp(21px,1.8vw,26px);line-height:1.38}
+.steps{margin-top:clamp(28px,4vw,60px)}
+.steps li:nth-child(3){font:700 clamp(25px,2.9vw,42px)/1.32 var(--display);letter-spacing:-.025em;padding-block:34px}
+.steps li{min-height:21svh;display:flex;align-items:center}
+.lane{position:sticky;top:calc(var(--bar) + 24px);height:calc(100svh - var(--bar) - 48px);max-height:820px;overflow:hidden;border-radius:4px}
+.lane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.lane .day{opacity:0}
+.stand{color:var(--on-night-2);font-size:17px;margin-top:22px}
+#viewing .btn{margin-top:20px}
+/* 5 selling */
+#selling{background:var(--surface);padding-block:clamp(70px,9vw,140px)}
+.fee{display:grid;grid-template-columns:auto 1fr;gap:0 clamp(20px,3.4vw,56px);align-items:end}
+.fee h2{display:contents}
+.big{font:800 clamp(120px,23vw,360px)/.86 var(--body);letter-spacing:-.045em}
+.rest{font:700 clamp(23px,2.7vw,42px)/1.28 var(--display);letter-spacing:-.025em;max-width:17ch;padding-bottom:.5em}
+.price{position:relative;height:clamp(54px,6vw,86px);margin:clamp(18px,2.4vw,36px) 0 clamp(60px,7vw,110px);display:flex}
+.price i{display:block;height:100%;background:var(--ink)}.price .all{flex:1}.price .us{width:1.8%;background:var(--accent);transform:translateY(62%)}
+.sell{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(30px,4vw,60px) clamp(24px,3.4vw,56px)}
+.sell .get{grid-column:1/7}.sell .get li{border-top:2px solid var(--ink);padding:14px 0 18px;font-size:clamp(21px,1.8vw,26px);line-height:1.35}
+.sell .q{grid-column:8/13;font-size:clamp(24px,2.3vw,33px);line-height:1.34;font-weight:500}
+.faq{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(24px,3.4vw,56px);margin-top:clamp(10px,2vw,30px)}
+.faq h3,.know h3{font:800 21px/1.3 var(--body);letter-spacing:0}
+/* 6 boots */
+#boots{background:var(--ground);padding-block:clamp(70px,9vw,130px) clamp(50px,6vw,90px)}
+.row{position:relative;overflow:hidden;margin-top:clamp(20px,3vw,40px);border-bottom:3px solid var(--mud)}
+.pairs{display:flex;align-items:flex-end;justify-content:space-between;gap:.6vw}
+.pairs li{flex:0 1 calc(var(--h)*11.2%)}.pairs svg{width:100%;height:auto;overflow:visible}
+.mud{position:absolute;inset:auto 0 0;height:clamp(24px,3.7vw,58px)}.mud svg{width:100%;height:100%}
+.ends{display:flex;justify-content:space-between;font-weight:800;margin-top:8px}
+.know{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(30px,4vw,64px);margin-top:clamp(44px,5vw,80px)}
+.know li{border-top:1px solid var(--rule);padding:14px 0}.know h3+p{margin-top:2px}
+/* 7 contact */
+#contact{background:var(--ground);padding-block:clamp(50px,6vw,90px) clamp(60px,7vw,110px)}
+.love{display:grid;grid-template-columns:7fr 5fr;gap:14px clamp(24px,3.4vw,56px);align-items:end}
+.love p{font-size:clamp(20px,1.7vw,24px);line-height:1.4;max-width:40ch}
+.closing{position:relative;margin-top:clamp(40px,5vw,76px);padding-inline:clamp(20px,3.4vw,50px);perspective:2200px;perspective-origin:50% 20%}
+.closing .post{width:clamp(16px,2.4vw,34px);top:-20px;bottom:-26px}.closing .post.l{left:0}.closing .post.r{right:0}
+.swing{position:relative;transform-origin:100% 50%}
+.swing form{position:relative;display:grid;gap:clamp(10px,1.2vw,16px)}
+.f{display:grid;grid-template-columns:minmax(150px,24%) 1fr;gap:0 20px;align-items:center;padding:12px clamp(18px,3vw,44px) 14px}
+.f:nth-of-type(2){background-position:-300px -30px}.f:nth-of-type(3){background-position:-180px -70px}.f:nth-of-type(4){background-position:-90px -95px}.f:nth-of-type(5){background-position:-240px -10px}
+.f label{font-weight:800;font-size:20px}
+.f input,.f textarea,.f select{width:100%;min-height:48px;background:var(--surface);border:1px solid #7d7768;border-radius:3px;padding:9px 14px;font-size:19px}
+.f textarea{min-height:104px;display:block;resize:vertical}
+.err{grid-column:2;color:#7A1F12;font-weight:700}.err:empty{display:none}
+.f.send{grid-template-columns:auto 1fr}
+.reach{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:16px 40px;margin-top:clamp(60px,6vw,96px)}
+.reach dt{font-weight:800}.reach a{font-weight:500;display:inline-flex;min-height:44px;align-items:center;overflow-wrap:anywhere;text-underline-offset:4px}
+.reach .plain{padding-top:8px;max-width:30ch}
+.foot{border-top:1px solid var(--rule);padding-block:24px 34px;color:var(--ink-2);font-size:17px}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+/* tablets and phones */
+@media(max-width:999px) and (min-width:768px){.top{grid-template-columns:1fr}.act{margin-top:12px}.pr{grid-column:1/-1}.ln{line-height:1.15}.fence a{padding-inline:14px 30px}.reach{grid-template-columns:1fr 1fr}}
+@media(max-width:767px){
+  :root{--bar:60px}
+  body{font-size:18px}
+  .bar .wrap{gap:8px}.logo{font-size:17px;flex:1 1 0;min-width:0}.bar .btn{padding:6px 13px;font-size:17px}
+  .js:not(.calm) #home{height:205vh;height:205svh}
+  .stage{min-height:540px}
+  h1{white-space:normal;font-size:clamp(36px,min(11.6vw,6.6svh),54px);line-height:1.14}
+  .top{grid-template-columns:1fr;padding-block:8px 12px}.top p{font-size:18px;line-height:1.3;margin-top:6px}.act{display:none}
+  .scene{margin:0 0 0;border-radius:0}.scene>img{object-position:58% 50%}
+  .run{display:block;height:min(94%,500px);perspective:900px;perspective-origin:104% 40%}
+  .fence,.gate{position:absolute;inset:0 0 0 0;margin:0}.js:not(.calm) .gate{transform:rotateY(-86deg)}.js:not(.calm) .lean{animation-name:creak-s}
+  .fence,.bars{grid-template-rows:repeat(5,minmax(0,1.42fr) minmax(0,1fr));gap:clamp(3px,.7svh,6px)}
+  .fence{padding:10px 26px 16px 0;z-index:1;pointer-events:none}.fence a{pointer-events:auto}
+  .fence li{grid-row:calc(var(--i)*2 - 1);margin:0}.bars li{grid-row:calc(var(--i)*2)}
+  .fence a{padding:2px 14px 2px 18px;gap:0 10px}
+  .nm{font-size:16px;line-height:1.2}.pr{font-size:18px}.ln{font-size:17px;line-height:1.15}
+  .gate{z-index:2;pointer-events:none;inset:0 14px 0 12px}.lean{padding:10px 0 16px}
+  .bars li{padding:2px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(60,52,36,.38),0 3px 4px -2px rgba(24,24,16,.5)}.bars .ln{font-size:17px}
+  .brace,.stile.a,.latch{display:none}.stile.b{width:10px;top:0;bottom:6px}.strap{height:7px;width:44px;right:-8px}.strap::before{inset:2px auto auto 7px;width:3px;height:3px;box-shadow:14px 0 0 #2d1808}.strap.u{top:14.5%}.strap.d{bottom:4.6%}
+  .p1{display:none}.p2{width:16px;top:-6px;z-index:3}
+  .grid,.paddock,.cover,.dark,.know,.love,.faq{grid-template-columns:minmax(0,1fr)}
+  .home,.paddock{grid-column:1!important;margin-top:0!important}
+  .pic,.h2 .pic,.h3 .pic,.h4 .pic{aspect-ratio:4/3}
+  .both dd{font-size:19px}
+  .hide{font-size:10.2vw}
+  .hedge img{width:190%;max-width:none}
+  .lane{position:relative;top:0;height:auto;aspect-ratio:1/1;order:-1}
+  .steps li{min-height:0;padding:20px 0}
+  .fee{grid-template-columns:1fr}.rest{padding-bottom:1em}
+  .price{height:44px}
+  .sell{grid-template-columns:minmax(0,1fr)}.sell>*{grid-column:1!important}
+  .pairs{gap:4px}.pairs .alt{display:none}.pairs li{flex-basis:calc(var(--h)*21%)}.mud{height:22px}
+  .f{grid-template-columns:1fr;gap:4px;padding:10px 16px 14px}.err{grid-column:1}.f.send{grid-template-columns:1fr}.f.send .btn{width:100%}
+  .reach{grid-template-columns:1fr;gap:12px}
+}
+.js:not(.calm) .bars .ln{opacity:0}
+@keyframes ink{0%,42%{opacity:0}70%,to{opacity:1}}
+@media(max-width:767px) and (max-height:720px){h1{font-size:7.7vw;white-space:nowrap}.top{padding-block:4px 8px}.top p{font-size:17px;line-height:1.22;margin-top:2px}.run{height:97%}.fence{padding-block:6px 8px}.lean{padding-block:6px 8px}}
+/* phone moments: the browser's own scroll timelines, transform and opacity only */
+@keyframes shut{from{transform:rotateY(-86deg)}86%{transform:rotateY(0)}92%{transform:rotateY(-2.5deg)}to{transform:none}}
+@keyframes pull{from{transform:scale(1.75)}to{transform:none}}
+@keyframes grow{from{transform:scaleY(.12)}to{transform:none}}
+@keyframes untuck{from{transform:translateY(88%)}to{transform:none}}
+@keyframes dusk{from{opacity:1}to{opacity:0}}
+@keyframes slice{from{transform:none}to{transform:translateY(62%)}}
+@keyframes tide{from{transform:translateY(96%)}to{transform:none}}
+@keyframes gateto{from{transform:rotateY(-24deg)}to{transform:none}}
+.native #home{view-timeline:--home block;view-timeline-inset:0}
+.native .gate{animation:shut linear both;animation-timeline:--home;animation-range:contain 6% contain 78%}
+.native .bars .ln{animation:ink linear both;animation-timeline:--home;animation-range:contain 6% contain 78%}
+.native :where(.pic img){animation:pull linear both;animation-timeline:view();animation-range:entry 30% cover 58%}
+.native .pic{view-timeline:--pic block}.native .pic img{animation-timeline:--pic}
+.native .land{view-timeline:--land block}.native .land svg{animation:grow linear both;animation-timeline:--land;animation-range:entry 20% cover 50%}
+.native .hide{view-timeline:--hide block}.native .hide b{animation:untuck linear both;animation-timeline:--hide;animation-range:entry 60% cover 52%}
+.native .lane{view-timeline:--lane block}.native .lane .day{animation:dusk linear both;animation-timeline:--lane;animation-range:cover 42% cover 68%}
+.native .price{view-timeline:--price block}.native .price .us{animation:slice linear both;animation-timeline:--price;animation-range:entry 100% cover 55%}
+.native .row{view-timeline:--row block}.native .mud svg{animation:tide linear both;animation-timeline:--row;animation-range:entry 90% cover 62%}
+.native .closing{view-timeline:--closing block}.native .swing{animation:gateto linear both;animation-timeline:--closing;animation-range:entry 0% entry 55%}
+</style>
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the homes</a>
+<header class="bar"><div class="wrap">
+  <a data-copy="site.link_2" class="logo" href="#home" translate="no">Hedgerow &amp; Gate</a>
+  <nav data-copy-aria-label="site.nav_aria_label" id="menu" data-nav aria-label="Main"><ul>
+    <li><a data-copy="site.link_3" href="#homes">Homes</a></li><li><a data-copy="site.link_4" href="#list">The awkward list</a></li><li><a data-copy="site.link_5" href="#selling">Selling</a></li><li><a data-copy="site.link_6" href="#boots">Boots</a></li><li><a data-copy="site.link_7" href="#contact">Get in touch</a></li>
+  </ul></nav>
+  <a data-copy="site.button" class="btn" data-action="primary" href="https://hedgerowandgate.example/viewing">Book a viewing</a>
+  <button data-copy-aria-label="site.button_aria_label" data-menu-btn type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i></button>
+</div></header>
+<main id="main">
+
+<!-- section:home -->
+<section id="home" data-section="home" data-signature>
+<div class="stage">
+  <div class="top wrap">
+    <h1 data-copy="home.title">We mention the mud.</h1>
+    <p data-copy="home.text">A country homes agent in Ludlow that lists the awkward thing about every property right beside the lovely thing.</p>
+    <div class="act"><a data-copy="home.button" class="btn" href="https://hedgerowandgate.example/viewing">Book a viewing</a><a data-copy="home.link" class="link" href="https://hedgerowandgate.example/valuation">Ask for a valuation</a></div>
+  </div>
+  <div class="scene">
+    <img data-copy-alt="home.img_alt" src="assets/lane.webp" srcset="assets/lane-phone.webp 1100w, assets/lane.webp 1930w" sizes="(max-width:767px) 160vw, 96vw" width="1930" height="900" alt="A narrow lane bending away between a tree and an open field under a grey sky" fetchpriority="high">
+    <div class="run">
+      <ul class="fence">
+<li class="rail" style="--i:1"><a href="#h1"><b data-copy="home.b" class="nm">Quarrel Cottage</b> <span data-copy="home.span" class="pr">£385,000</span> <span class="ln"><i data-copy="home.i">Lovely:</i> <span data-copy="home.span_2">a stream</span></span></a></li>
+<li class="rail" style="--i:2"><a href="#h2"><b data-copy="home.b_2" class="nm">Tumblestone Farmhouse</b> <span data-copy="home.span_3" class="pr">£1,150,000</span> <span class="ln"><i data-copy="home.i_2">Lovely:</i> <span data-copy="home.span_4">room for a tractor</span></span></a></li>
+<li class="rail" style="--i:3"><a href="#h3"><b data-copy="home.b_3" class="nm">The Old Pump House</b> <span data-copy="home.span_5" class="pr">£560,000</span> <span class="ln"><i data-copy="home.i_3">Lovely:</i> <span data-copy="home.span_6">arched windows</span></span></a></li>
+<li class="rail" style="--i:4"><a href="#h4"><b data-copy="home.b_4" class="nm">Teasel Barn</b> <span data-copy="home.span_7" class="pr">£725,000</span> <span class="ln"><i data-copy="home.i_4">Lovely:</i> <span data-copy="home.span_8">beams you can’t reach</span></span></a></li>
+<li class="rail" style="--i:5"><a href="#h5"><b data-copy="home.b_5" class="nm">Damson Paddock</b> <span data-copy="home.span_9" class="pr">£48,000</span> <span class="ln"><i data-copy="home.i_5">Lovely:</i> <span data-copy="home.span_10">eleven damson trees</span></span></a></li>
+      </ul>
+      <div class="gate"><div class="lean">
+        <svg class="brace" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100L0 91L97 0L100 0L100 7L4 100Z" fill="#8F8877"/></svg>
+        <i class="stile a"></i><i class="stile b"></i>
+        <ul class="bars">
+<li class="rail" style="--i:1"><span class="ln"><i data-copy="home.i_6">Awkward:</i> <span data-copy="home.span_11">it visits the lane</span></span></li>
+<li class="rail" style="--i:2"><span class="ln"><i data-copy="home.i_7">Awkward:</i> <span data-copy="home.span_12">milk is four miles away</span></span></li>
+<li class="rail" style="--i:3"><span class="ln"><i data-copy="home.i_8">Awkward:</i> <span data-copy="home.span_13">one bar of phone signal</span></span></li>
+<li class="rail" style="--i:4"><span class="ln"><i data-copy="home.i_9">Awkward:</i> <span data-copy="home.span_14">200 sheep on the drive</span></span></li>
+<li class="rail" style="--i:5"><span class="ln"><i data-copy="home.i_10">Awkward:</i> <span data-copy="home.span_15">no planning permission</span></span></li>
+        </ul>
+        <i class="strap u"></i><i class="strap d"></i><i class="latch"></i>
+      </div></div>
+      <i class="post p1"></i><i class="post p2"></i>
+    </div>
+  </div>
+</div>
+</section>
+<!-- /section:home -->
+
+<!-- section:homes -->
+<section id="homes" data-section="homes"><div class="wrap">
+  <h2 data-copy="homes.title">Homes for sale</h2>
+  <p data-copy="homes.text" class="note">Example listings. The homes in these photos are not for sale.</p>
+  <div class="grid">
+<article class="home h1" id="h1"><div class="pic" data-pull><img data-copy-alt="homes.img_alt" src="assets/quarrel.webp" srcset="assets/quarrel-phone.webp 800w, assets/quarrel.webp 1500w" sizes="(max-width:767px) 92vw, 56vw" width="1500" height="1000" loading="lazy" decoding="async" alt="A wide brick house seen across a lawn that ends at a timbered ditch"></div>
+<div class="cap"><h3 data-copy="homes.heading">Quarrel Cottage</h3><p class="meta"><span data-copy="homes.span">2 bedrooms</span><b data-copy="homes.b">£385,000</b></p>
+<dl class="both"><div><dt data-copy="homes.term">Lovely</dt><dd data-copy="homes.detail">A stream at the end of the garden.</dd></div><div class="awk"><dt data-copy="homes.term_2">Awkward</dt><dd data-copy="homes.detail_2">Most winters the stream visits the lane.</dd></div></dl></div></article>
+<article class="home h2" id="h2"><div class="pic" data-pull><img data-copy-alt="homes.img_alt_2" src="assets/tumblestone.webp" srcset="assets/tumblestone-phone.webp 800w, assets/tumblestone.webp 1500w" sizes="(max-width:767px) 92vw, 56vw" width="1500" height="1000" loading="lazy" decoding="async" alt="A long brick farmhouse behind a clipped hedge and a gravel drive"></div>
+<div class="cap"><h3 data-copy="homes.heading_2">Tumblestone Farmhouse</h3><p class="meta"><span data-copy="homes.span_2">5 bedrooms, 6 acres</span><b data-copy="homes.b_2">£1,150,000</b></p>
+<dl class="both"><div><dt data-copy="homes.term_3">Lovely</dt><dd data-copy="homes.detail_3">A kitchen with room for a tractor.</dd></div><div class="awk"><dt data-copy="homes.term_4">Awkward</dt><dd data-copy="homes.detail_4">A pint of milk is four miles away.</dd></div></dl></div></article>
+<article class="home h3" id="h3"><div class="pic" data-pull><img data-copy-alt="homes.img_alt_3" src="assets/pump.webp" srcset="assets/pump-phone.webp 800w, assets/pump.webp 1180w" sizes="(max-width:767px) 92vw, 56vw" width="1180" height="1050" loading="lazy" decoding="async" alt="A tall brick gable with a group of three arched windows"></div>
+<div class="cap"><h3 data-copy="homes.heading_3">The Old Pump House</h3><p class="meta"><span data-copy="homes.span_3">3 bedrooms</span><b data-copy="homes.b_3">£560,000</b></p>
+<dl class="both"><div><dt data-copy="homes.term_5">Lovely</dt><dd data-copy="homes.detail_5">Arched windows on three sides.</dd></div><div class="awk"><dt data-copy="homes.term_6">Awkward</dt><dd data-copy="homes.detail_6">One bar of phone signal, on the landing.</dd></div></dl></div></article>
+<article class="home h4" id="h4"><div class="pic" data-pull><img data-copy-alt="homes.img_alt_4" src="assets/teasel.webp" srcset="assets/teasel-phone.webp 800w, assets/teasel.webp 1500w" sizes="(max-width:767px) 92vw, 56vw" width="1500" height="1124" loading="lazy" decoding="async" alt="A thatched brick house with a gravel drive, an open iron gate and a paddock"></div>
+<div class="cap"><h3 data-copy="homes.heading_4">Teasel Barn</h3><p class="meta"><span data-copy="homes.span_4">4 bedrooms</span><b data-copy="homes.b_4">£725,000</b></p>
+<dl class="both"><div><dt data-copy="homes.term_7">Lovely</dt><dd data-copy="homes.detail_7">Beams you can’t reach.</dd></div><div class="awk"><dt data-copy="homes.term_8">Awkward</dt><dd data-copy="homes.detail_8">The drive is shared with 200 sheep, twice a day.</dd></div></dl></div></article>
+  <article class="paddock home" id="h5"><div class="land"><svg data-copy-aria-label="homes.svg_aria_label" viewBox="0 100 1010 224" role="img" aria-label="A drawing of eleven bare damson trees, a few with fruit"><g fill="none" stroke="#26261F" stroke-linecap="round"><path d="M60 324L58 268" stroke-width="8"/><path d="M58 268L34 232M58 268L79 232" stroke-width="4.6"/><path d="M34 232L5 219M34 232L25 203M79 232L87 204M79 232L105 209" stroke-width="3"/><path d="M5 219L-21 223M5 219L-9 202M25 203L7 187M25 203L30 180M87 204L79 183M87 204L98 188M105 209L118 184M105 209L126 199" stroke-width="2"/><path d="M-21 223L-37 231M-21 223L-38 218M-9 202L-22 196M-9 202L-15 185M7 187L-11 185M7 187L-2 171M30 180L27 162M30 180L41 164M79 183L66 173M79 183L84 166M98 188L101 173M98 188L110 181M118 184L119 165M118 184L133 173M126 199L136 184M126 199L144 202" stroke-width="1.4"/><path d="M-37 231L-44 241M-37 231L-49 231M-38 218L-50 222M-38 218L-48 208M-22 196L-32 197M-22 196L-30 187M-15 185L-23 175M-15 185L-11 172M-11 185L-22 187M-11 185L-22 179M-2 171L-11 161M-2 171L-2 158M27 162L17 152M27 162L27 151M41 164L41 150M41 164L51 156M66 173L54 169M66 173L62 163M84 166L80 154M84 166L94 156M101 173L99 161M101 173L109 165M110 181L116 174M110 181L120 179M119 165L113 151M119 165L127 153M133 173L138 160M133 173L147 167M136 184L137 171M136 184L146 177M144 202L159 198M144 202L157 210" stroke-width="1.1"/><g fill="#4B3F5C" stroke="none"><ellipse cx="146" cy="181" rx="3.4" ry="4.4"/><ellipse cx="159" cy="202" rx="3.4" ry="4.4"/><ellipse cx="51" cy="160" rx="3.4" ry="4.4"/><ellipse cx="116" cy="178" rx="3.4" ry="4.4"/><ellipse cx="120" cy="183" rx="3.4" ry="4.4"/><ellipse cx="-11" cy="165" rx="3.4" ry="4.4"/><ellipse cx="157" cy="214" rx="3.4" ry="4.4"/></g><path d="M150 324L150 273" stroke-width="8"/><path d="M150 273L129 240M150 273L163 234" stroke-width="4.6"/><path d="M129 240L101 222M129 240L122 210M163 234L163 203M163 234L184 213" stroke-width="3"/><path d="M101 222L78 222M101 222L87 205M122 210L109 192M122 210L126 185M163 203L155 182M163 203L173 184M184 213L191 194M184 213L207 209" stroke-width="2"/><path d="M78 222L61 230M78 222L63 215M87 205L70 199M87 205L84 187M109 192L93 185M109 192L106 176M126 185L121 167M126 185L134 167M155 182L142 171M155 182L159 167M173 184L175 169M173 184L187 175M191 194L191 179M191 194L201 182M207 209L220 198M207 209L224 212" stroke-width="1.4"/><path d="M61 230L52 239M61 230L48 229M63 215L51 214M63 215L55 205M70 199L55 200M70 199L59 191M84 187L78 176M84 187L87 174M93 185L80 185M93 185L85 175M106 176L101 167M106 176L110 166M121 167L112 155M121 167L125 154M134 167L135 152M134 167L145 159M142 171L130 167M142 171L137 157M159 167L156 156M159 167L166 157M175 169L173 157M175 169L184 160M187 175L193 165M187 175L198 176M191 179L185 169M191 179L195 169M201 182L203 172M201 182L209 177M220 198L223 187M220 198L233 195M224 212L237 210M224 212L233 222" stroke-width="1.1"/><g fill="#4B3F5C" stroke="none"><ellipse cx="185" cy="173" rx="3.4" ry="4.4"/><ellipse cx="112" cy="159" rx="3.4" ry="4.4"/><ellipse cx="209" cy="181" rx="3.4" ry="4.4"/><ellipse cx="59" cy="195" rx="3.4" ry="4.4"/><ellipse cx="166" cy="161" rx="3.4" ry="4.4"/><ellipse cx="233" cy="199" rx="3.4" ry="4.4"/><ellipse cx="80" cy="189" rx="3.4" ry="4.4"/></g><path d="M235 324L237 266" stroke-width="8"/><path d="M237 266L222 222M237 266L251 225" stroke-width="4.6"/><path d="M222 222L202 198M222 222L230 192M251 225L248 195M251 225L274 198" stroke-width="3"/><path d="M202 198L180 183M202 198L197 176M230 192L227 168M230 192L246 175M248 195L234 174M248 195L257 175M274 198L284 174M274 198L297 185" stroke-width="2"/><path d="M180 183L163 180M180 183L168 169M197 176L187 162M197 176L203 161M227 168L218 151M227 168L229 150M246 175L250 158M246 175L264 170M234 174L218 165M234 174L230 158M257 175L258 160M257 175L270 162M284 174L282 156M284 174L297 164M297 185L305 168M297 185L316 181" stroke-width="1.4"/><path d="M163 180L150 182M163 180L153 172M168 169L155 160M168 169L164 154M187 162L174 157M187 162L186 151M203 161L203 150M203 161L212 154M218 151L207 143M218 151L217 139M229 150L224 137M229 150L238 138M250 158L245 144M250 158L258 148M264 170L276 161M264 170L278 170M218 165L205 163M218 165L211 155M230 158L222 150M230 158L233 147M258 160L253 151M258 160L264 150M270 162L273 150M270 162L282 158M282 156L275 145M282 156L285 142M297 164L305 153M297 164L310 162M305 168L305 155M305 168L318 160M316 181L328 174M316 181L332 183" stroke-width="1.1"/><g fill="#4B3F5C" stroke="none"><ellipse cx="222" cy="154" rx="3.4" ry="4.4"/><ellipse cx="205" cy="167" rx="3.4" ry="4.4"/><ellipse cx="174" cy="161" rx="3.4" ry="4.4"/><ellipse cx="285" cy="146" rx="3.4" ry="4.4"/><ellipse cx="212" cy="158" rx="3.4" ry="4.4"/><ellipse cx="238" cy="142" rx="3.4" ry="4.4"/><ellipse cx="276" cy="165" rx="3.4" ry="4.4"/></g><path d="M330 324L333 267" stroke-width="8"/><path d="M333 267L317 232M333 267L355 232" stroke-width="4.6"/><path d="M317 232L295 216M317 232L312 201M355 232L361 204M355 232L377 215" stroke-width="3"/><path d="M295 216L274 213M295 216L284 199M312 201L300 182M312 201L321 181M361 204L356 182M361 204L370 187M377 215L386 195M377 215L396 213" stroke-width="2"/><path d="M274 213L258 217M274 213L260 204M284 199L270 193M284 199L280 185M300 182L285 173M300 182L299 167M321 181L319 164M321 181L334 170M356 182L345 168M356 182L362 166M370 187L373 174M370 187L381 178M386 195L386 181M386 195L400 187M396 213L408 204M396 213L408 218" stroke-width="1.4"/><path d="M258 217L249 223M258 217L247 215M260 204L248 203M260 204L251 193M270 193L259 192M270 193L262 184M280 185L273 176M280 185L281 174M285 173L273 171M285 173L277 164M299 167L291 158M299 167L302 158M319 164L313 155M319 164L321 153M334 170L339 161M334 170L345 169M345 168L333 161M345 168L343 156M362 166L362 152M362 166L371 158M373 174L371 165M373 174L380 168M381 178L386 168M381 178L391 176M386 181L383 171M386 181L391 173M400 187L404 176M400 187L411 185M408 204L415 196M408 204L419 201M408 218L417 218M408 218L414 224" stroke-width="1.1"/><g fill="#4B3F5C" stroke="none"><ellipse cx="248" cy="207" rx="3.4" ry="4.4"/><ellipse cx="417" cy="222" rx="3.4" ry="4.4"/><ellipse cx="273" cy="180" rx="3.4" ry="4.4"/><ellipse cx="262" cy="188" rx="3.4" ry="4.4"/><ellipse cx="386" cy="172" rx="3.4" ry="4.4"/><ellipse cx="333" cy="165" rx="3.4" ry="4.4"/><ellipse cx="371" cy="169" rx="3.4" ry="4.4"/></g><path d="M415 324L415 271" stroke-width="8"/><path d="M415 271L404 238M415 271L428 239" stroke-width="4.6"/><path d="M404 238L385 218M404 238L411 211M428 239L424 216M428 239L449 220" stroke-width="3"/><path d="M385 218L368 214M385 218L377 201M411 211L410 192M411 211L423 194M424 216L417 200M424 216L427 198M449 220L457 200M449 220L468 217" stroke-width="2"/><path d="M368 214L355 216M368 214L358 206M377 201L367 189M377 201L379 188M410 192L404 179M410 192L414 177M423 194L423 178M423 194L436 188M417 200L406 194M417 200L419 189M427 198L425 186M427 198L436 188M457 200L458 184M457 200L469 190M468 217L481 208M468 217L483 221" stroke-width="1.4"/><path d="M355 216L346 222M355 216L344 214M358 206L350 203M358 206L355 198M367 189L358 185M367 189L363 180M379 188L376 179M379 188L384 181M404 179L397 172M404 179L405 168M414 177L412 167M414 177L422 169M423 178L419 167M423 178L429 168M436 188L443 180M436 188L446 187M406 194L397 192M406 194L401 186M419 189L416 181M419 189L423 184M425 186L419 179M425 186L428 177M436 188L439 178M436 188L446 183M458 184L456 174M458 184L465 175M469 190L473 180M469 190L480 187M481 208L487 199M481 208L493 205M483 221L494 217M483 221L491 228" stroke-width="1.1"/><g fill="#4B3F5C" stroke="none"><ellipse cx="446" cy="191" rx="3.4" ry="4.4"/><ellipse cx="491" cy="232" rx="3.4" ry="4.4"/><ellipse cx="419" cy="171" rx="3.4" ry="4.4"/><ellipse cx="344" cy="218" rx="3.4" ry="4.4"/><ellipse cx="355" cy="202" rx="3.4" ry="4.4"/><ellipse cx="363" cy="184" rx="3.4" ry="4.4"/><ellipse cx="493" cy="209" rx="3.4" ry="4.4"/></g><path d="M505 324L503 276" stroke-width="8"/><path d="M503 276L482 245M503 276L515 239" stroke-width="4.6"/><path d="M482 245L456 229M482 245L479 220M515 239L507 213M515 239L533 220" stroke-width="3"/><path d="M456 229L435 226M456 229L446 206M479 220L469 202M479 220L486 201M507 213L496 195M507 213L512 194M533 220L543 203M533 220L552 211" stroke-width="2"/><path d="M435 226L419 229M435 226L422 218M446 206L430 196M446 206L448 188M469 202L456 194M469 202L467 187M486 201L484 187M486 201L495 190M496 195L481 187M496 195L493 179M512 194L508 180M512 194L522 184M543 203L543 189M543 203L553 194M552 211L561 199M552 211L567 212" stroke-width="1.4"/><path d="M419 229L409 235M419 229L408 227M422 218L410 217M422 218L415 209M430 196L415 195M430 196L423 184M448 188L443 176M448 188L455 177M456 194L445 192M456 194L450 183M467 187L460 178M467 187L473 176M484 187L477 177M484 187L487 176M495 190L499 181M495 190L505 185M481 187L470 186M481 187L473 178M493 179L487 167M493 179L496 168M508 180L501 172M508 180L510 169M522 184L527 173M522 184L533 179M543 189L539 180M543 189L548 180M553 194L557 184M553 194L562 192M561 199L562 188M561 199L570 195M567 212L577 210M567 212L577 217" stroke-width="1.1"/><g fill="#4B3F5C" stroke="none"><ellipse cx="443" cy="180" rx="3.4" ry="4.4"/><ellipse cx="487" cy="171" rx="3.4" ry="4.4"/><ellipse cx="539" cy="184" rx="3.4" ry="4.4"/><ellipse cx="499" cy="185" rx="3.4" ry="4.4"/><ellipse cx="533" cy="183" rx="3.4" ry="4.4"/><ellipse cx="460" cy="182" rx="3.4" ry="4.4"/><ellipse cx="570" cy="199" rx="3.4" ry="4.4"/></g><path d="M600 324L598 265" stroke-width="8"/><path d="M598 265L572 229M598 265L620 229" stroke-width="4.6"/><path d="M572 229L544 218M572 229L562 198M620 229L623 200M620 229L645 207" stroke-width="3"/><path d="M544 218L522 217M544 218L526 202M562 198L545 180M562 198L569 171M623 200L613 181M623 200L634 181M645 207L656 183M645 207L671 204" stroke-width="2"/><path d="M522 217L507 223M522 217L510 209M526 202L507 200M526 202L516 187M545 180L526 173M545 180L537 163M569 171L564 150M569 171L581 154M613 181L600 169M613 181L611 164M634 181L638 164M634 181L646 170M656 183L658 164M656 183L670 170M671 204L690 194M671 204L692 207" stroke-width="1.4"/><path d="M507 223L497 230M507 223L494 222M510 209L499 208M510 209L504 200M507 200L494 204M507 200L494 193M516 187L505 181M516 187L517 175M526 173L512 174M526 173L516 164M537 163L528 153M537 163L536 149M564 150L555 135M564 150L566 136M581 154L585 140M581 154L593 145M600 169L589 166M600 169L596 157M611 164L604 153M611 164L615 152M638 164L636 150M638 164L648 154M646 170L649 157M646 170L656 167M658 164L653 150M658 164L663 152M670 170L675 158M670 170L684 164M690 194L697 182M690 194L704 194M692 207L706 201M692 207L706 214" stroke-width="1.1"/><g fill="#4B3F5C" stroke="none"><ellipse cx="596" cy="161" rx="3.4" ry="4.4"/><ellipse cx="494" cy="208" rx="3.4" ry="4.4"/><ellipse cx="653" cy="154" rx="3.4" ry="4.4"/><ellipse cx="636" cy="154" rx="3.4" ry="4.4"/><ellipse cx="536" cy="153" rx="3.4" ry="4.4"/><ellipse cx="528" cy="157" rx="3.4" ry="4.4"/><ellipse cx="704" cy="198" rx="3.4" ry="4.4"/></g><path d="M690 324L692 274" stroke-width="8"/><path d="M692 274L673 242M692 274L712 245" stroke-width="4.6"/><path d="M673 242L652 225M673 242L667 213M712 245L714 221M712 245L736 231" stroke-width="3"/><path d="M652 225L633 220M652 225L646 208M667 213L653 195M667 213L670 190M714 221L709 205M714 221L720 206M736 231L746 213M736 231L755 231" stroke-width="2"/><path d="M633 220L616 222M633 220L623 209M646 208L636 199M646 208L646 193M653 195L638 189M653 195L649 181M670 190L666 173M670 190L679 176M709 205L702 195M709 205L710 193M720 206L720 193M720 206L730 199M746 213L750 199M746 213L760 205M755 231L767 223M755 231L768 236" stroke-width="1.4"/><path d="M616 222L607 226M616 222L605 220M623 209L615 206M623 209L619 200M636 199L626 197M636 199L631 189M646 193L642 184M646 193L651 184M638 189L625 190M638 189L630 179M649 181L643 172M649 181L651 170M666 173L659 162M666 173L667 160M679 176L679 164M679 176L688 169M702 195L693 191M702 195L701 185M710 193L706 183M710 193L715 185M720 193L716 186M720 193L725 185M730 199L734 191M730 199L739 197M750 199L747 188M750 199L757 190M760 205L767 197M760 205L771 204M767 223L773 213M767 223L779 220M768 236L777 235M768 236L776 244" stroke-width="1.1"/><g fill="#4B3F5C" stroke="none"><ellipse cx="771" cy="208" rx="3.4" ry="4.4"/><ellipse cx="679" cy="168" rx="3.4" ry="4.4"/><ellipse cx="715" cy="189" rx="3.4" ry="4.4"/><ellipse cx="693" cy="195" rx="3.4" ry="4.4"/><ellipse cx="716" cy="190" rx="3.4" ry="4.4"/><ellipse cx="659" cy="166" rx="3.4" ry="4.4"/><ellipse cx="631" cy="193" rx="3.4" ry="4.4"/></g><path d="M775 324L771 275" stroke-width="8"/><path d="M771 275L755 238M771 275L784 242" stroke-width="4.6"/><path d="M755 238L735 218M755 238L752 210M784 242L781 216M784 242L800 222" stroke-width="3"/><path d="M735 218L712 210M735 218L727 196M752 210L738 192M752 210L756 189M781 216L771 201M781 216L786 199M800 222L808 203M800 222L818 214" stroke-width="2"/><path d="M712 210L696 211M712 210L699 200M727 196L716 183M727 196L730 179M738 192L723 186M738 192L734 177M756 189L752 175M756 189L763 176M771 201L759 194M771 201L768 188M786 199L785 186M786 199L795 191M808 203L804 189M808 203L818 195M818 214L826 202M818 214L832 215" stroke-width="1.4"/><path d="M696 211L686 216M696 211L684 207M699 200L687 197M699 200L695 189M716 183L704 175M716 183L712 171M730 179L728 166M730 179L738 170M723 186L712 186M723 186L717 177M734 177L728 167M734 177L735 164M752 175L744 167M752 175L755 163M763 176L764 166M763 176L770 169M759 194L748 190M759 194L755 185M768 188L763 178M768 188L770 177M785 186L780 176M785 186L789 176M795 191L800 183M795 191L804 189M804 189L798 180M804 189L806 178M818 195L823 185M818 195L828 193M826 202L827 192M826 202L834 197M832 215L843 211M832 215L841 221" stroke-width="1.1"/><g fill="#4B3F5C" stroke="none"><ellipse cx="763" cy="182" rx="3.4" ry="4.4"/><ellipse cx="770" cy="181" rx="3.4" ry="4.4"/><ellipse cx="728" cy="171" rx="3.4" ry="4.4"/><ellipse cx="684" cy="211" rx="3.4" ry="4.4"/><ellipse cx="717" cy="181" rx="3.4" ry="4.4"/><ellipse cx="704" cy="179" rx="3.4" ry="4.4"/><ellipse cx="748" cy="194" rx="3.4" ry="4.4"/></g><path d="M870 324L871 271" stroke-width="8"/><path d="M871 271L849 237M871 271L884 235" stroke-width="4.6"/><path d="M849 237L825 225M849 237L847 207M884 235L880 204M884 235L900 211" stroke-width="3"/><path d="M825 225L804 228M825 225L814 212M847 207L837 187M847 207L856 186M880 204L866 185M880 204L888 185M900 211L905 191M900 211L918 198" stroke-width="2"/><path d="M804 228L790 237M804 228L788 223M814 212L800 208M814 212L811 200M837 187L825 176M837 187L834 172M856 186L855 170M856 186L868 173M866 185L849 176M866 185L864 168M888 185L888 170M888 185L898 172M905 191L900 175M905 191L916 179M918 198L925 184M918 198L933 193" stroke-width="1.4"/><path d="M790 237L784 249M790 237L778 240M788 223L777 225M788 223L780 214M800 208L790 207M800 208L793 201M811 200L805 194M811 200L815 191M825 176L813 173M825 176L821 165M834 172L827 164M834 172L837 161M855 170L849 162M855 170L858 160M868 173L873 161M868 173L881 167M849 176L833 176M849 176L837 165M864 168L859 158M864 168L867 156M888 170L884 160M888 170L893 161M898 172L899 160M898 172L909 167M900 175L890 166M900 175L903 162M916 179L919 167M916 179L928 174M925 184L927 172M925 184L934 178M933 193L941 184M933 193L946 194" stroke-width="1.1"/><g fill="#4B3F5C" stroke="none"><ellipse cx="909" cy="171" rx="3.4" ry="4.4"/><ellipse cx="919" cy="171" rx="3.4" ry="4.4"/><ellipse cx="790" cy="211" rx="3.4" ry="4.4"/><ellipse cx="884" cy="164" rx="3.4" ry="4.4"/><ellipse cx="821" cy="169" rx="3.4" ry="4.4"/><ellipse cx="793" cy="205" rx="3.4" ry="4.4"/><ellipse cx="784" cy="253" rx="3.4" ry="4.4"/></g><path d="M955 324L953 269" stroke-width="8"/><path d="M953 269L929 235M953 269L971 234" stroke-width="4.6"/><path d="M929 235L899 218M929 235L926 206M971 234L968 206M971 234L999 218" stroke-width="3"/><path d="M899 218L874 218M899 218L887 196M926 206L918 189M926 206L936 187M968 206L959 185M968 206L973 187M999 218L1014 201M999 218L1023 212" stroke-width="2"/><path d="M874 218L856 225M874 218L858 206M887 196L871 187M887 196L884 179M918 189L905 180M918 189L918 176M936 187L935 170M936 187L947 178M959 185L945 173M959 185L957 169M973 187L971 173M973 187L983 179M1014 201L1020 186M1014 201L1028 195M1023 212L1038 200M1023 212L1040 218" stroke-width="1.4"/><path d="M856 225L846 235M856 225L842 223M858 206L843 203M858 206L852 193M871 187L856 184M871 187L863 176M884 179L876 170M884 179L886 167M905 180L892 179M905 180L900 169M918 176L915 167M918 176L924 168M935 170L929 158M935 170L942 159M947 178L952 170M947 178L957 176M945 173L931 170M945 173L941 159M957 169L950 159M957 169L962 158M971 173L965 164M971 173L974 164M983 179L987 169M983 179L991 174M1020 186L1017 172M1020 186L1027 176M1028 195L1036 187M1028 195L1039 195M1038 200L1044 188M1038 200L1050 196M1040 218L1052 215M1040 218L1048 228" stroke-width="1.1"/><g fill="#4B3F5C" stroke="none"><ellipse cx="941" cy="163" rx="3.4" ry="4.4"/><ellipse cx="924" cy="172" rx="3.4" ry="4.4"/><ellipse cx="1050" cy="200" rx="3.4" ry="4.4"/><ellipse cx="1027" cy="180" rx="3.4" ry="4.4"/><ellipse cx="915" cy="171" rx="3.4" ry="4.4"/><ellipse cx="965" cy="168" rx="3.4" ry="4.4"/><ellipse cx="852" cy="197" rx="3.4" ry="4.4"/></g></g></svg></div>
+<div class="cap"><h3 data-copy="homes.heading_5">Damson Paddock</h3><p class="meta"><span data-copy="homes.span_5">2 acres, no house</span><b data-copy="homes.b_5">£48,000</b></p>
+<dl class="both"><div><dt data-copy="homes.term_9">Lovely</dt><dd data-copy="homes.detail_9">Eleven damson trees.</dd></div><div class="awk"><dt data-copy="homes.term_10">Awkward</dt><dd data-copy="homes.detail_10">There is no planning permission and we wouldn’t count on it.</dd></div></dl></div></article>
+  </div>
+  <blockquote class="said"><p data-copy="homes.text_2">“They told us about the cockerel. We bought it anyway. The house, and later the cockerel.”</p><footer data-copy="homes.footer">Nell and Hugh P.</footer></blockquote>
+</div></section>
+<!-- /section:homes -->
+
+<div class="pair">
+<!-- section:list -->
+<section id="list" class="hold" data-section="list"><div>
+  <div class="wrap"><p data-copy="list.text" class="tuck">The brochure says</p><p class="hide"><b data-copy="list.b">“tucked away”.</b></p></div>
+  <div class="hedge" aria-hidden="true"><img src="assets/hedge.webp" srcset="assets/hedge-phone.webp 1300w, assets/hedge.webp 2200w" sizes="(max-width:767px) 190vw, 100vw" width="2200" height="542" loading="lazy" decoding="async" alt=""></div>
+  <div class="wrap">
+    <p data-copy="list.text_2" class="means">What it means is that the delivery driver will ring you from the wrong farm. We’d rather you knew.</p>
+    <div class="cover">
+      <div><h2 data-copy="list.title">The awkward list</h2><p data-copy="list.text_3" style="margin-top:18px">We check rights of way, water, drains and broadband speed before we list a home, and tell you what we couldn’t find out.</p>
+      <blockquote><p data-copy="list.text_4" class="q">“It took one phone call to find out the drains were ours to look after. Other agents had to get back to me.”</p><footer data-copy="list.footer" class="by">Rohan D.</footer></blockquote></div>
+      <ul class="six"><li data-copy="list.item">Heating</li><li data-copy="list.item_2">Water</li><li data-copy="list.item_3">Drains</li><li data-copy="list.item_4">Signal</li><li data-copy="list.item_5">Access</li><li data-copy="list.item_6">Neighbours with hooves</li></ul>
+    </div>
+  </div></div><i class="dim" aria-hidden="true"></i>
+</section>
+<!-- /section:list -->
+
+<!-- section:viewing -->
+<section id="viewing" class="over" data-section="viewing"><div class="wrap dark">
+  <div>
+    <h2 data-copy="viewing.title">A viewing is 90 minutes.</h2>
+    <ol class="steps">
+      <li data-copy="viewing.item">Choose a home and read its awkward list.</li>
+      <li data-copy="viewing.item_2">We meet you there, because you’ll want to walk the boundary.</li>
+      <li data-copy="viewing.item_3">Drive the lane again after dark, on your own. We really do recommend it.</li>
+      <li data-copy="viewing.item_4">Make an offer by phone or email. We pass on every one, in writing, the same working day.</li>
+    </ol>
+    <a data-copy="viewing.button" class="btn" href="https://hedgerowandgate.example/viewing">Book a viewing</a>
+    <p data-copy="viewing.text" class="stand">The lane in these photos is a stand-in, not one of ours.</p>
+  </div>
+  <div class="lane"><img data-copy-alt="viewing.img_alt" src="assets/lane-night.webp" width="1100" height="1261" loading="lazy" decoding="async" alt="The same lane at night, lit only by headlights"><img class="day" src="assets/lane-day.webp" width="1100" height="1261" loading="lazy" decoding="async" alt=""></div>
+</div></section>
+<!-- /section:viewing -->
+</div>
+
+<!-- section:selling -->
+<section id="selling" data-section="selling"><div class="wrap">
+  <div class="fee"><h2><span data-copy="selling.span" class="big">1.8%</span> <span data-copy="selling.span_2" class="rest">of the sale price, VAT included, paid only when you sell</span></h2></div>
+  <div class="price" aria-hidden="true"><i class="all"></i><i class="us"></i></div>
+  <div class="sell">
+    <div class="get"><ul><li data-copy="selling.item">Photographs, floor plan and the awkward list, written with you</li><li data-copy="selling.item_2">No tie-in after the first 8 weeks</li></ul><a data-copy="selling.button" class="btn" href="https://hedgerowandgate.example/valuation">Ask for a valuation</a></div>
+    <blockquote class="q"><p data-copy="selling.text">“I was nervous about telling buyers the truth. Mine sold to the second people who came.”</p><footer data-copy="selling.footer" class="by">Avril S., seller</footer></blockquote>
+    <div class="faq"><div><h3 data-copy="selling.heading">Do sellers mind the awkward list?</h3><p data-copy="selling.text_2">Some do at first. They approve every word before it goes up.</p></div><div><h3 data-copy="selling.heading_2">What does a valuation cost?</h3><p data-copy="selling.text_3">Nothing, and there is no obligation. It takes about an hour.</p></div></div>
+  </div>
+</div></section>
+<!-- /section:selling -->
+
+<!-- section:boots -->
+<section id="boots" data-section="boots"><div class="wrap">
+  <h2 data-copy="boots.title">Boots to borrow at the office, sizes 3 to 13.</h2>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="boot" viewBox="0 0 120 150">
+    <g transform="translate(20 -5)"><path d="M14 8Q30 4 47 8L49 92Q52 104 72 110Q92 116 93 134L93 142L12 142L13 96Z" fill="#6A6957"/><path d="M12 137h82v12H60l-5-4H40v4H12z" fill="#33332A"/></g>
+    <path d="M10 8Q27 3 45 8L47 92Q50 104 70 110Q91 116 92 134L92 142L8 142L9 96Z" fill="#4A4A3C"/><path d="M16 12L17 96L15 132" fill="none" stroke="#77765F" stroke-width="4" stroke-linecap="round"/><path d="M10 8Q27 3 45 8L45.300 20Q27 15 10 20Z" fill="#35352B"/><path d="M36 26h10v18H36z" fill="#35352B"/><path d="M38 32h12v6H38z" fill="#B9B6A6"/><path d="M7 137h86v12H57l-5-4H37v4H7z" fill="#26261F"/></symbol></svg>
+  <div class="row"><ul class="pairs" aria-hidden="true"><li style="--h:0.386"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#boot"/></svg></li><li style="--h:0.447" class=alt><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#boot"/></svg></li><li style="--h:0.509"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#boot"/></svg></li><li style="--h:0.570" class=alt><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#boot"/></svg></li><li style="--h:0.631"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#boot"/></svg></li><li style="--h:0.692" class=alt><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#boot"/></svg></li><li style="--h:0.754"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#boot"/></svg></li><li style="--h:0.815" class=alt><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#boot"/></svg></li><li style="--h:0.876"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#boot"/></svg></li><li style="--h:0.937" class=alt><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#boot"/></svg></li><li style="--h:0.999"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#boot"/></svg></li></ul>
+    <div class="mud" aria-hidden="true"><svg viewBox="0 0 1000 50" preserveAspectRatio="none"><path d="M0 24C60 10 110 14 170 22S300 34 370 20S500 6 570 18S720 34 800 20S930 8 1000 20V60H0Z" fill="#54381F"/><path d="M0 24C60 10 110 14 170 22S300 34 370 20S500 6 570 18S720 34 800 20S930 8 1000 20" fill="none" stroke="#8A6A48" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div></div>
+  <div class="know">
+    <ul><li data-copy="boots.item">Viewings are open to any buyer. You don’t need to have sold first.</li><li data-copy="boots.item_2">Please leave dogs in the car until you’ve met the livestock.</li></ul>
+    <ul><li><h3 data-copy="boots.heading">Will I need a four-wheel drive?</h3><p data-copy="boots.text">For Tumblestone in January, yes. For the others, just patience.</p></li><li><h3 data-copy="boots.heading_2">Can I get a mortgage on a place with a private water supply?</h3><p data-copy="boots.text_2">Often, but lenders differ. Ask yours early, and we’ll give you the paperwork they want.</p></li></ul>
+    <ul><li><h3 data-copy="boots.heading_3">Bridie Garth, founder</h3><p data-copy="boots.text_3">Raised on a hill farm. Owns one good coat.</p></li><li><h3 data-copy="boots.heading_4">Lewis Penhallow, viewings</h3><p data-copy="boots.text_4">Will know the name of the dog.</p></li><li><h3 data-copy="boots.heading_5">Constance Obi, sales and paperwork</h3><p data-copy="boots.text_5">Reads every deed twice.</p></li></ul>
+  </div>
+</div></section>
+<!-- /section:boots -->
+
+<!-- section:contact -->
+<section id="contact" data-section="contact"><div class="wrap">
+  <div class="love"><h2 data-copy="contact.title">We like these houses very much.</h2><p data-copy="contact.text">We also like it when people are still happy in them after their first February.</p></div>
+  <div class="closing"><i class="post l"></i><i class="post r"></i><div class="swing">
+    <form data-copy-aria-label="contact.form_aria_label" data-mail action="mailto:office@hedgerowandgate.example" method="post" enctype="text/plain" aria-label="Get in touch">
+      <div class="f rail"><label data-copy="contact.label" for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-error"><p class="err" id="f-name-error"></p></div>
+      <div class="f rail"><label data-copy="contact.label_2" for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-error"><p class="err" id="f-email-error"></p></div>
+      <div class="f rail"><label data-copy="contact.label_3" for="f-about">What it’s about</label><select id="f-about" name="about"><option data-copy="contact.option">A viewing</option><option data-copy="contact.option_2">A valuation</option><option data-copy="contact.option_3">Something else</option></select></div>
+      <div class="f rail"><label data-copy="contact.label_4" for="f-message">Your message</label><textarea id="f-message" name="message" required aria-describedby="f-message-error"></textarea><p class="err" id="f-message-error"></p></div>
+      <div class="f rail send"><button data-copy="contact.button" class="btn" type="submit">Write the email</button><p data-copy="contact.text_2" role="status">Opens your mail app.</p></div>
+    </form></div></div>
+  <dl class="reach">
+    <div><dt data-copy="contact.term">Phone</dt><dd><a data-copy="contact.link" href="tel:01632960271">01632 960271</a></dd></div>
+    <div><dt data-copy="contact.term_2">Email</dt><dd><a data-copy="contact.link_2" href="mailto:office@hedgerowandgate.example">office@hedgerowandgate.example</a></dd></div>
+    <div><dt data-copy="contact.term_3">Office</dt><dd data-copy="contact.detail" class="plain">3 Fleece Row, Ludlow</dd></div>
+    <div><dt data-copy="contact.term_4">Hours</dt><dd data-copy="contact.detail_2" class="plain">Monday to Friday, 9am to 5.30pm. Saturday, 9am to 3pm. Closed Sunday.</dd></div>
+  </dl>
+</div>
+<script type="application/json" data-copy-json="contact.form">{"name":"Please add your name.","email":"Please add an email address we can answer.","message":"Please write a line or two.","fix":"One or two things need another look.","ready":"Your mail app should open with the message ready to send.","subject":"Hello from the website"}</script>
+<script>
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim()).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+</script>
+</section>
+<!-- /section:contact -->
+</main>
+<footer class="foot"><div data-copy="site.div" class="wrap">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</div></footer>
+<script>
+(() => {
+  const $ = q => document.querySelector(q), T = Tailor, io = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  // the gate: open while the lane is on show, shut by 72% of the scene, one small bounce on the latch
+  const gate = $('.gate'), ink = [...gate.querySelectorAll('.ln')]; let lean = 0, want = 0, last = 0;
+  const draw = () => T.set(gate, 'transform', Math.abs(last + lean) < .02 ? 'none' : `rotateY(${(last + lean).toFixed(2)}deg)`);
+  T.add($('#home'), s => { const p = s.pin, a = io(T.part(p, .05, .7)), b = T.part(p, .7, .84); last = -73 * (1 - a) - Math.sin(b * Math.PI) * 2.6; if (a > .02) want = lean = 0; draw(); const o = s.calm ? 1 : T.part(a, .3, .75).toFixed(3); ink.forEach(e => T.set(e, 'opacity', o)); });
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !T.calm) {
+    $('.scene').addEventListener('pointermove', e => { want = last < -70 ? (e.clientX / innerWidth - .5) * 13 : 0; });
+    $('.scene').addEventListener('pointerleave', () => want = 0);
+    T.tick($('#home'), dt => { if (Math.abs(want - lean) < .02) return; lean += (want - lean) * (1 - Math.exp(-5 * dt)); draw(); });
+  }
+  // a long name on a narrow rail is set smaller, so it stays on the timber
+  const rails = [...document.querySelectorAll('.fence a')];
+  T.measured(() => { rails.forEach(a => a.classList.remove('tight')); const long = rails.map(a => a.scrollHeight > a.clientHeight + 1); rails.forEach((a, i) => a.classList.toggle('tight', long[i])); });
+  // the brochure's crop, then the whole picture
+  document.querySelectorAll('[data-pull]').forEach(el => T.add(el, s => T.set(el.firstElementChild, 'transform', (k => k === 1 ? 'none' : `scale(${(1.75 - .75 * k).toFixed(4)})`)(io(s.map(.82, .16))))));
+  T.add($('.land'), s => T.set($('.land svg'), 'transform', `scaleY(${(.12 + .88 * T.ease(s.map(.95, .45))).toFixed(4)})`));
+  T.add($('.hide'), s => T.set($('.hide b'), 'transform', `translate3d(0,${(88 * (1 - io(s.map(.86, .3)))).toFixed(2)}%,0)`));
+  const three = $('.steps li:nth-child(3)');
+  T.add(three, s => T.set($('.lane .day'), 'opacity', (1 - s.map(.8, .42)).toFixed(3)), { pad: 1 });
+  T.add($('.price'), s => T.set($('.price .us'), 'transform', `translate3d(0,${(62 * T.ease(s.map(.8, .42))).toFixed(1)}%,0)`));
+  T.add($('.row'), s => T.set($('.mud svg'), 'transform', `translate3d(0,${(96 * (1 - s.map(.72, .22))).toFixed(1)}%,0)`));
+  T.add($('.closing'), s => { const a = -30 * (1 - T.ease(s.map(1, .42))); T.set($('.swing'), 'transform', Math.abs(a) < .05 ? 'none' : `rotateY(${a.toFixed(2)}deg)`); });
+  T.cover($('#list'), $('#viewing'));
+  ['#boots', '#selling', '#list'].forEach(q => T.rise($(q)));
+})();
+</script>
+</body>
+</html>

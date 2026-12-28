@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-copy="site.title">Tresswell Row, hair salon in Manchester</title>
+<meta data-copy-content="site.description" name="description" content="A six-chair Manchester hair salon with one price list, based on minutes in the chair, for every person and every hair texture.">
+<meta name="theme-color" content="#F4F1EF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F4F1EF'/%3E%3Cpath d='M7 4v15M12 4v15M17 4v15M22 4v15' stroke='%23241D1C' stroke-width='3'/%3E%3Cpath d='M4 23h24' stroke='%239C3F1D' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--ground:#F4F1EF;--surface:#FFFFFF;--ink:#241D1C;--ink-2:#665955;--rule:#D9D1CC;--accent:#9C3F1D;--on-accent:#FFFFFF;--deep:#241D1C;--on-deep:#F4F1EF;--on-deep-2:#C9BDB6;
+--display:"Jost","Century Gothic",Futura,sans-serif;--body:"Jost","Century Gothic",Futura,sans-serif;--bar:72px;--pad:clamp(20px,4vw,64px);--ease:cubic-bezier(.2,.7,.2,1);--lh:43vh}
+html{scroll-padding-top:var(--bar);background:var(--ground)}
+body{background:var(--ground);color:var(--ink);font:400 18px/1.5 var(--body);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,76px)}
+p{text-wrap:pretty}
+.wrap{max-width:1560px;margin:0 auto;padding-inline:var(--pad)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:3px}
+#before :focus-visible{outline-color:var(--on-deep)}
+.skip{background:var(--ink);color:var(--ground)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:500;border:0;border-radius:4px;cursor:pointer;white-space:nowrap;transition:background-color .2s,transform .2s var(--ease)}
+.btn.big{min-height:56px;padding:0 30px;font-size:19px}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{background:#82330f}.lnk:hover,.bar nav a:hover{color:var(--accent)}}
+.lnk{display:inline-flex;align-items:center;min-height:46px;text-underline-offset:6px;text-decoration-thickness:1.5px;text-decoration-color:var(--accent);font-weight:500}
+/* bar */
+.bar{position:sticky;top:0;z-index:40;height:var(--bar);display:flex;align-items:center;gap:28px;padding-inline:var(--pad);background:var(--ground);border-bottom:1px solid var(--rule)}
+.name{display:flex;align-items:center;min-height:44px;font-size:24px;font-weight:600;letter-spacing:-.02em;text-decoration:none;margin-right:auto;line-height:1.05}
+.bar nav{display:flex;gap:4px}.bar nav a{display:flex;align-items:center;min-height:44px;padding:0 13px;text-decoration:none;font-size:17px}
+.bar nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:8px}
+.mbtn{width:46px;height:46px;background:none;border:0;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin-right:-10px;flex:none}
+.mbtn i{width:24px;height:2px;background:var(--ink);transition:transform .2s var(--ease)}
+.menu-open .mbtn i:first-child{transform:translateY(5px) rotate(45deg)}.menu-open .mbtn i:last-child{transform:translateY(-5px) rotate(-45deg)}
+@media(max-width:999px){#menu{background:var(--ground);flex-direction:column;padding:20px var(--pad);z-index:39}.js #menu a{min-height:64px;font-size:30px;font-weight:500;padding:0;border-bottom:1px solid var(--rule)}html:not(.js) #menu{display:none}}
+/* hero */
+#prices{position:absolute;left:0;top:0;width:1px;height:1px}
+.stage{position:relative;overflow:clip}
+.hair{position:relative;height:var(--lh);z-index:1}
+.clip,.offs{position:absolute;left:var(--pad);right:max(136px,var(--pad));}
+.clip{top:0;height:var(--lh);overflow:clip;overflow-clip-margin:0;margin-inline:-30px;padding-inline:30px}
+.inner,.offs{display:grid;grid-template-columns:repeat(6,1fr)}.inner{height:100%}
+.tress{position:relative;transform-origin:50% 0}
+.tress img{position:absolute;left:50%;top:0;height:auto;max-width:none;width:max(102%,calc(var(--max,43vh)*.312));transform:translateX(-50%)}
+.offs{top:var(--lh)}
+.off{position:relative;height:calc(var(--o)*var(--ok,.5));overflow:clip;opacity:0}
+.off>div{position:absolute;inset:0;top:calc(-1*var(--lh))}
+.off img{position:absolute;left:50%;top:0;height:auto;max-width:none;width:max(102%,calc(var(--max,43vh)*.312));transform:translateX(-50%)}
+.cutline{position:absolute;left:0;right:0;top:var(--lh);height:0;z-index:3}
+.cutline>i{position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--accent);transform-origin:0 0}
+.sc{position:absolute;right:max(14px,calc(var(--pad) - 44px));top:-31px}
+.sc svg{overflow:visible}.ba,.bb{transform-origin:68px 38.5px}
+.names{display:grid;grid-template-columns:repeat(6,1fr);margin:10px max(136px,var(--pad)) 0 var(--pad);color:var(--ink-2);font-size:17px;text-align:center}
+.lead{padding:clamp(14px,3.2vh,34px) var(--pad) clamp(28px,4vh,48px);position:relative;z-index:4}
+h1{font-size:clamp(50px,min(8.1vw,13.4vh),148px);line-height:1.03;letter-spacing:-.04em;margin-left:-.04em}
+h1 span{display:block}
+.sub{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:clamp(16px,2.6vh,30px)}
+.sub p{max-width:33em;font-size:20px;line-height:1.42}
+.acts{display:flex;align-items:center;gap:28px;flex:none}
+.now{display:none}
+.voice{padding:40px var(--pad) 0;font-size:clamp(28px,3.4vw,50px);line-height:1.12;font-weight:500;letter-spacing:-.02em;max-width:19em}
+.list{padding:56px var(--pad) 90px}
+.list h2{margin-bottom:34px}
+.times{display:grid;grid-template-columns:repeat(6,1fr);gap:0 26px;border-top:2px solid var(--ink);container-type:inline-size}
+.times a{display:block;text-decoration:none;min-height:44px}
+.strip{display:block;overflow:clip;height:calc((100cqw - 130px)/6*.86*var(--m)/300);margin-bottom:12px}
+.strip img{width:100%;height:auto}
+.t,.p{display:block}.p{font-size:34px;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+@media(prefers-reduced-motion:no-preference){
+ .js .tress{animation:drop .75s var(--ease) backwards;animation-delay:calc(var(--i)*50ms)}
+ .js .off{animation:offcut 1.5s linear backwards;animation-delay:calc(.5s + var(--i)*.17s)}
+ .js .cutline>i{animation:draw 1.15s linear .72s backwards}
+ .js .sc{animation:travel 1.15s linear .72s backwards}
+ .js .sc .ba{animation:sa .23s ease-in-out .72s 5 alternate backwards}.js .sc .bb{animation:sb .23s ease-in-out .72s 5 alternate backwards}
+}
+@keyframes drop{from{transform:translateY(-104%)}}
+@keyframes offcut{0%{opacity:0;transform:none}1%{opacity:1}26%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.5,0,.9,.6)}85%{opacity:1}100%{opacity:0;transform:translateY(var(--fall,34px)) rotate(var(--r))}}
+@keyframes draw{from{transform:scaleX(0)}}
+@keyframes travel{from{transform:translateX(-102vw)}}
+@keyframes sa{to{transform:rotate(-15deg)}}@keyframes sb{to{transform:rotate(15deg)}}
+/* pinned on wide screens */
+@media(min-width:768px) and (min-height:560px){
+ .js:not(.calm) #hero{height:480vh}
+ .js:not(.calm) .stage{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));--h:calc(100vh - var(--bar));--lh:calc(var(--h)*.43);--max:calc(var(--h)*.655)}
+ .js:not(.calm) .hair{position:absolute;inset:0;height:auto}
+ .js:not(.calm) .clip{height:var(--max);transform:translateY(calc(var(--lh) - var(--max)))}
+ .js:not(.calm) .inner{transform:translateY(calc(var(--max) - var(--lh)))}
+ .js:not(.calm) .cutline{top:0;transform:translateY(var(--lh))}
+ .js:not(.calm) .names{position:absolute;left:0;right:0;top:var(--lh)}
+ .js:not(.calm) .lead{position:absolute;left:0;right:0;top:calc(var(--lh) + 34px)}
+ .js:not(.calm) .now{display:flex;justify-content:space-between;position:absolute;left:var(--pad);right:max(136px,var(--pad));top:0;opacity:0;z-index:2;font-size:clamp(64px,min(9.4vw,15vh),170px);font-weight:500;letter-spacing:-.045em;line-height:1;padding-top:.1em}
+ .roll{height:1.12em;overflow:clip;margin-block:0}.roll b{display:block;height:1.12em;line-height:1.12em;font-weight:500;white-space:nowrap}.rp{text-align:right;color:var(--accent)}
+ .js:not(.calm) .voice{position:absolute;left:0;bottom:23%;opacity:0;padding-top:0}
+ .js:not(.calm) .list{position:absolute;left:0;right:0;bottom:0;padding:0 var(--pad) 26px;opacity:0;visibility:hidden;display:flex;align-items:flex-end;gap:36px}
+ .js:not(.calm) .list h2{font-size:20px;letter-spacing:-.01em;margin:0 0 12px;line-height:1.15;flex:none;width:5em}
+ .js:not(.calm) .times{display:flex;gap:6px;border:0;container-type:normal}
+ .js:not(.calm) .times a{padding:9px 16px 9px 12px;min-height:60px;border-top:2px solid var(--rule);transition:border-color .2s;line-height:1.25}
+ .js:not(.calm) .times a[aria-current]{border-color:var(--accent)}
+ .js:not(.calm) .strip{display:none}
+ .js:not(.calm) .t{font-size:16px;color:var(--ink-2);white-space:nowrap}.js:not(.calm) .p{font-size:23px}
+}
+/* fits */
+#fits{background:var(--surface);padding-block:clamp(72px,10vw,140px)}
+.fhead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:clamp(30px,4vw,56px)}
+.fhead p{font-size:20px;max-width:20em}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,27vw,420px);gap:clamp(36px,6vw,110px);align-items:start}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.need{display:grid;grid-template-columns:minmax(120px,.26fr) 1fr;align-items:center;column-gap:20px;padding-top:12px}
+.need h3{font-size:25px;letter-spacing:-.015em}
+.opts{display:flex;flex-wrap:wrap;gap:0 26px}
+.opts label{display:flex;align-items:center;gap:11px;min-height:48px;cursor:pointer;font-size:19px;line-height:1.25}
+.strand{grid-column:1/-1;height:14px;margin-top:8px;overflow:clip;width:calc(var(--m)/300*100%)}
+.strand i{display:block;height:100%}.strand svg{width:100%;height:14px}
+/* the whole row is the target: the input fills it, the mark is drawn beside the words */
+.opts label,.cols label{position:relative}
+.opts input,.cols input{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.opts label{min-width:44px}
+.opts span,.cols span{display:flex;align-items:center;gap:11px}
+.opts span::before,.cols span::before{content:"";box-sizing:border-box;width:22px;height:22px;border:1.5px solid var(--ink-2);border-radius:50%;flex:none;background:var(--surface)}
+.cols span::before{border-radius:4px}
+.opts :checked+span::before{border:7px solid var(--accent)}
+.cols :checked+span::before{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.500l4 4 8-9' fill='none' stroke='%23fff' stroke-width='2.500'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--accent)}
+.slip{position:sticky;top:calc(var(--bar) + 28px);background:var(--ground);padding:26px 28px 28px;border-radius:6px}
+.slip p.big{display:flex;justify-content:space-between;font-size:28px;font-weight:500;letter-spacing:-.02em}
+.cols{margin-top:20px}.cols legend{color:var(--ink-2);font-size:17px;margin-bottom:4px}
+.cols label{display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer}.cols b{margin-left:auto;font-weight:400}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);margin:14px 0 20px;padding-top:12px}
+.total strong{font-size:64px;font-weight:500;letter-spacing:-.04em;line-height:1}
+.slip .btn{width:100%}
+/* proof */
+#proof{padding-block:clamp(84px,12vw,180px) clamp(70px,9vw,130px)}
+.say{font-size:clamp(40px,7.1vw,122px);letter-spacing:-.035em;line-height:1.04;text-wrap:wrap}
+@media(min-width:768px){.say{font-size:clamp(34px,5.35vw,92px)}.say .l{display:block;white-space:nowrap}}
+.slot{display:inline-block;white-space:nowrap;background:linear-gradient(var(--accent),var(--accent)) 0 92%/100% 3px no-repeat}
+.lc{display:inline-block;color:var(--accent);transform-origin:50% 60%}
+.land{height:clamp(20px,7vw,110px);margin-left:56%;width:30%}
+.quotes{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,6vw,100px);border-top:1px solid var(--rule);padding-top:30px}
+figure{margin:0}.quotes blockquote{font-size:clamp(24px,2.5vw,38px);line-height:1.2;letter-spacing:-.015em}
+figcaption{color:var(--ink-2);margin-top:14px}
+/* steps */
+#steps{background:var(--surface);padding-block:clamp(72px,9vw,130px)}
+.shead{display:grid;grid-template-columns:4fr 8fr;gap:32px clamp(28px,5vw,80px);align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3vw,44px)}
+.three b,.four b{display:block;font-weight:500;color:var(--accent);font-size:26px;line-height:1.2}
+.three p{font-size:19px;line-height:1.42;margin-top:6px}
+.lock{position:relative;height:clamp(96px,11vw,176px);margin:clamp(70px,7.500vw,110px) 0 0}
+.lock img{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none}
+.kept{position:absolute;left:0;top:0;bottom:0;width:62%;overflow:clip}
+.tail{position:absolute;left:62%;top:0;bottom:0;width:31%;transform-origin:0 0}
+.tclip{position:absolute;inset:0;overflow:clip}.tclip img{left:-200%}
+.lock .tclip img{left:calc(-62vw)}
+.mk{position:absolute;bottom:100%;white-space:nowrap;font-size:19px;line-height:1.2;padding:0 0 12px}
+.m60{left:62%;transform:translateX(-100%);padding-right:12px;text-align:right;border-right:2px solid var(--accent);bottom:0;height:calc(100% + 58px)}
+.m60 b{font-size:30px;font-weight:500;color:var(--accent);margin-left:8px}
+.m90{right:0;color:var(--ink-2)}.m90 s{margin-left:8px;font-size:22px}
+.sfoot{display:grid;grid-template-columns:6.600fr 5.400fr;gap:32px;padding-top:clamp(36px,4vw,64px)}
+.four p{font-size:clamp(32px,4.300vw,68px);line-height:1.04;letter-spacing:-.03em;font-weight:500;max-width:10.500em;margin-top:6px;text-wrap:balance}
+.sfoot figure{align-self:end;padding-top:clamp(0px,11vw,170px);font-size:21px;line-height:1.4;max-width:23em;justify-self:end}
+/* stylists */
+#stylists{padding-block:clamp(72px,9vw,130px) clamp(60px,7vw,110px);overflow:clip}
+.mirrors{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,5vw,90px);margin-top:clamp(36px,5vw,76px)}
+.mirrors li:nth-child(2){margin-top:70px}.mirrors li:nth-child(3){margin-top:24px}
+.mir{position:relative;aspect-ratio:3/3.700;border-radius:999px;overflow:clip;background:#1F1411;box-shadow:0 0 0 8px #E7E1DD,0 0 0 9.500px #B9AFA9}
+.mir img{position:absolute;left:-8%;top:-14%;width:116%;height:auto;max-width:none}
+.mir i{position:absolute;inset:-10% 0;background:linear-gradient(112deg,transparent 40%,rgba(255,255,255,.34) 40.500%,rgba(255,255,255,.1) 52%,transparent 52.500%,transparent 56%,rgba(255,255,255,.2) 56.500%,transparent 62%)}
+.mirrors h3{font-size:clamp(26px,2.300vw,34px);margin-top:34px}.mirrors p{margin-top:8px;font-size:19px;max-width:19em}
+.across{margin-top:clamp(56px,6vw,96px);height:clamp(110px,15.500vw,240px);position:relative}
+.across img{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none;transform:translateX(-14vw)}
+.every{font-size:clamp(26px,3.300vw,50px);line-height:1.12;letter-spacing:-.02em;font-weight:500;padding-top:32px;text-wrap:balance}
+/* before */
+#before{background:var(--deep);color:var(--on-deep);display:grid;grid-template-columns:minmax(300px,36%) 1fr;overflow:clip}
+.comb{position:relative;overflow:clip;--y:62%}
+.tg,.cd,.cm{position:absolute;inset:0}
+.tg,.cd{overflow:clip}.tg>div,.cd>div{position:absolute;inset:0}
+.comb img{position:absolute;left:50%;top:0;width:min(82%,470px);height:100%;object-fit:cover;object-position:50% 0;transform:translateX(-50%);max-width:none}
+.tg{transform:translateY(var(--y))}.tg>div{transform:translateY(calc(-1*var(--y)))}
+.cd{transform:translateY(calc(var(--y) - 100%))}.cd>div{transform:translateY(calc(100% - var(--y)))}
+.cm{transform:translateY(var(--y))}.cm svg{position:absolute;left:50%;top:-52px;width:min(98%,560px);height:auto;transform:translateX(-50%) rotate(-2deg)}
+.btext{padding:clamp(72px,9vw,130px) var(--pad) clamp(72px,9vw,130px) clamp(10px,3vw,50px);max-width:940px}
+.det{font-size:23px;margin-top:20px;color:var(--on-deep-2)}
+.pol{margin-top:44px;display:grid;gap:0}.pol li{border-top:1px solid #55494650;border-color:#554946;padding:16px 0;font-size:21px;line-height:1.35}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:34px 44px;margin-top:44px;border-top:1px solid #554946;padding-top:34px}
+dt{font-weight:500;font-size:21px;line-height:1.25}dd{color:var(--on-deep-2);margin-top:8px}
+/* book */
+#book{padding-top:clamp(72px,9vw,130px)}
+#book h2{font-size:clamp(50px,8.100vw,140px);letter-spacing:-.04em;line-height:.96}
+form[data-mail]{display:grid;grid-template-columns:repeat(3,1fr);gap:26px clamp(22px,3vw,48px);margin-top:clamp(30px,4vw,60px)}
+.f label{display:block;color:var(--ink-2);font-size:17px}
+.f input,.f select,.f textarea{width:100%;background:none;border:0;border-bottom:2px solid var(--ink);border-radius:0;padding:8px 0;min-height:54px;font-size:24px;line-height:1.3}
+.f select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23241D1C' stroke-width='1.800'/%3E%3C/svg%3E") right center/18px no-repeat;padding-right:26px}
+.f textarea{resize:vertical;display:block}
+.f [aria-invalid]{border-color:var(--accent)}
+.err{color:var(--accent);font-size:16px;min-height:24px;padding-top:4px}
+.wide{grid-column:span 2}.send{align-self:end;padding-bottom:26px}.send .btn{width:100%}.send p{color:var(--ink-2);font-size:16px;margin-top:10px;line-height:1.35}.send .st{color:var(--ink)}.st:empty{display:none}
+.where{font-style:normal;display:grid;grid-template-columns:repeat(3,1fr);gap:22px clamp(22px,3vw,48px);margin-top:44px;padding-top:24px;border-top:1px solid var(--rule)}
+.where a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px;text-decoration-color:var(--accent)}
+.where p:first-child{padding-top:9px}.where ul{padding-top:9px}
+.floor{height:330px;margin-top:20px;position:relative;overflow:clip;border-bottom:2px solid var(--ink)}
+.sweep{position:absolute;inset:0}
+.broom{position:absolute;left:calc(46% - 298px);bottom:-3px;width:330px;height:330px;overflow:visible}
+.pile{position:absolute;left:46%;bottom:0;width:min(620px,46%);height:0}
+.sn{position:absolute;left:var(--gx);bottom:var(--gy);width:var(--w);height:auto;max-width:none;transform:rotate(var(--rot))}
+.foot{padding:26px 0 34px}.foot .wrap{display:flex;justify-content:space-between;gap:16px 40px;flex-wrap:wrap;color:var(--ink-2);font-size:16px}.foot p:first-child{color:var(--ink);font-weight:500}
+@media(max-width:1180px){.acts{flex-direction:column;align-items:flex-start;gap:8px}.faq{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 310px;gap:36px}.need{grid-template-columns:1fr}}
+/* phone */
+@media(max-width:767px){
+ :root{--bar:62px;--lh:clamp(150px,29vh,250px)}
+ body{font-size:17px}
+ .bar{gap:10px}.bar .btn{padding:0 14px;min-height:44px;font-size:16px}.name{font-size:20px;min-width:0}.bar .btn{flex:none}
+ .clip,.offs{left:0;right:0}.clip{margin:0;padding:0}
+ .tress{grid-column:1/-1}.tress~.tress{display:none}.tress img{left:0;width:100%;transform:none}.off img{left:0;width:600%;transform:translateX(calc(var(--i)*-16.66667%))}
+ .sc{right:-104px;top:-25px}.sc svg{width:94px;height:50px}.off{--fall:8px;--ok:.26}
+ .names{margin:8px 0 0;font-size:14px}
+ .lead{padding-top:22px}h1{font-size:clamp(41px,12.400vw,56px)}
+ .sub{display:block}.sub p{font-size:18px}.acts{margin-top:20px;gap:4px;align-items:stretch}.acts .btn{width:100%}.lnk{justify-content:center}
+ .voice{padding-top:44px;font-size:31px}
+ .list{padding:52px 0 40px}.list h2{padding-inline:var(--pad);margin-bottom:20px}
+ .times{display:block;border:0}.times li{border-top:2px solid var(--ink);padding-bottom:30px}
+ .times a{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding-inline:var(--pad)}
+ .strip{grid-column:1/-1;height:calc(var(--m)/300*min(300px,84vw));margin:0 calc(-1*var(--pad)) 10px;border-bottom:2px solid var(--accent)}
+ .t{font-size:24px;font-weight:500;letter-spacing:-.02em}.p{font-size:42px}
+ .fhead{display:block}.fhead p{margin-top:12px;font-size:18px}.fgrid{grid-template-columns:1fr;gap:34px}.need h3{font-size:24px}.opts{display:block}.opts label{font-size:18px}
+ .slip{position:static;padding:22px 20px}
+ .land{height:44px}.quotes{grid-template-columns:1fr;gap:34px}
+ .shead,.three{grid-template-columns:1fr}.three{gap:22px}.three li{display:grid;grid-template-columns:34px 1fr}.three p{margin:0;font-size:18px}
+ .lock{margin-top:84px}.lock .tclip img{left:-62vw}.mk{font-size:16px}.m60 b{font-size:25px;margin-left:4px}.m90 s{margin-left:4px;font-size:18px}
+ .sfoot{grid-template-columns:1fr;gap:28px;padding-top:122px}.sfoot figure{padding:0;justify-self:start;font-size:19px}.four p{font-size:36px}
+ .mirrors{grid-template-columns:1fr;gap:44px}.mirrors li,.mirrors li:nth-child(n){margin:0;display:grid;grid-template-columns:40% 1fr;column-gap:26px;align-content:center;padding-inline:9px}.mir{grid-row:1/3}.mirrors h3{align-self:end;margin:0;font-size:25px}.mirrors p{font-size:17px}
+ #before{display:block}.comb{height:400px}.comb img{width:200px;height:600px}.cm svg{width:270px;top:-36px}
+ .btext{padding:44px var(--pad) 72px}.det{font-size:20px}.pol{margin-top:30px}.pol li{font-size:19px}.faq{gap:26px;margin-top:20px}
+ form[data-mail],.where{grid-template-columns:1fr;gap:10px}.wide{grid-column:auto}.send{padding:0}.where{margin-top:36px}
+ .floor{height:230px}.broom{width:215px;height:215px;left:-14px}.pile{left:176px;width:205px}.sn{width:calc(var(--w)*.6)}
+}
+/* phones: the browser runs these with the scroll, no script */
+@keyframes k-down{from{transform:translateY(-101%)}to{transform:none}}
+@keyframes k-l{from{transform:translateX(-101%)}to{transform:none}}@keyframes k-r{from{transform:translateX(101%)}to{transform:none}}
+@keyframes k-tip{to{transform:translateY(.1em) rotate(3deg)}}
+@keyframes k-tail{to{transform:translateY(74px) rotate(7deg)}}
+@keyframes k-run{from{transform:translateX(0)}to{transform:translateX(calc(100vw - 100%))}}
+@keyframes k-y1{from{transform:translateY(8%)}to{transform:translateY(88%)}}@keyframes k-y2{from{transform:translateY(-8%)}to{transform:translateY(-88%)}}
+@keyframes k-y3{from{transform:translateY(-92%)}to{transform:translateY(-12%)}}@keyframes k-y4{from{transform:translateY(92%)}to{transform:translateY(12%)}}
+@keyframes k-sweep{from{transform:translateX(-62%)}to{transform:none}}
+@keyframes k-drift{from{transform:translateY(-5%)}to{transform:translateY(5%)}}
+.native .strip.live{view-timeline:--st block;view-timeline-inset:0}.native .strip.live img{animation:k-down linear both;animation-timeline:--st;animation-range:entry 10% cover 30%}
+.native .strand.live{view-timeline:--sd block}.native .strand.live i{animation:k-l linear both;animation-timeline:--sd;animation-range:entry 0% cover 40%}
+.native .say.live{view-timeline:--sy block}.native .live .lc{animation:k-tip linear both;animation-timeline:--sy;animation-range:cover 45% cover 65%}
+.native .lock.live{view-timeline:--lk block}.native .live .tail{animation:k-tail linear both;animation-timeline:--lk;animation-range:cover 38% cover 62%}
+.native .across.live{view-timeline:--ac block}.native .across.live img{animation:k-run linear both;animation-timeline:--ac;animation-range:cover 5% cover 95%}
+.native .mir.live{view-timeline:--mi block}.native .mir.live img{animation:k-drift linear both;animation-timeline:--mi}
+.native .comb.live{view-timeline:--cb block}.native .live .tg,.native .live .cm{animation:k-y1 linear both}.native .live .tg>div{animation:k-y2 linear both}.native .live .cd{animation:k-y3 linear both}.native .live .cd>div{animation:k-y4 linear both}
+.native .live .tg,.native .live .cm,.native .live .cd,.native .live .tg>div,.native .live .cd>div{animation-timeline:--cb;animation-range:cover 22% cover 82%}
+.native .floor.live{view-timeline:--fl block}.native .live .sweep{animation:k-sweep linear both;animation-timeline:--fl;animation-range:entry 20% entry 100%}
+
+</style>
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the page</a>
+<header class="bar">
+  <a data-copy="site.link_2" class="name" href="#hero">Tresswell Row</a>
+  <nav data-copy-aria-label="site.nav_aria_label" data-nav id="menu" aria-label="Main">
+    <a data-copy="site.link_3" href="#prices">Prices</a><a data-copy="site.link_4" href="#fits">What fits</a><a data-copy="site.link_5" href="#stylists">Stylists</a><a data-copy="site.link_6" href="#before">Before you come</a><a data-copy="site.link_7" href="#book">Book</a>
+  </nav>
+  <a data-copy="site.button" class="btn" href="#book" data-action="primary">Book your time</a>
+  <button data-copy-aria-label="site.button_aria_label" class="mbtn" type="button" data-menu-btn aria-controls="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+</header>
+<main id="main">
+
+<!-- section:hero -->
+<section id="hero" data-section="hero" data-signature>
+  <div id="prices"></div>
+  <div class="stage">
+    <div class="hair" aria-hidden="true">
+      <div class="clip"><div class="inner"><div class="tress" style="--i:0"><picture><source media="(max-width:767px)" srcset="assets/row.webp"><img src="assets/straight.webp" alt="" width="400" height="1300" decoding="async"></picture></div><div class="tress" style="--i:1"><picture><source media="(max-width:767px)" srcset="assets/row.webp"><img src="assets/wavy.webp" alt="" width="400" height="1300" decoding="async"></picture></div><div class="tress" style="--i:2"><picture><source media="(max-width:767px)" srcset="assets/row.webp"><img src="assets/curly.webp" alt="" width="400" height="1300" decoding="async"></picture></div><div class="tress" style="--i:3"><picture><source media="(max-width:767px)" srcset="assets/row.webp"><img src="assets/coily.webp" alt="" width="400" height="1300" decoding="async"></picture></div><div class="tress" style="--i:4"><picture><source media="(max-width:767px)" srcset="assets/row.webp"><img src="assets/braids.webp" alt="" width="400" height="1300" decoding="async"></picture></div><div class="tress" style="--i:5"><picture><source media="(max-width:767px)" srcset="assets/row.webp"><img src="assets/locs.webp" alt="" width="400" height="1300" decoding="async"></picture></div></div></div>
+      <div class="offs"><div class="off" style="--i:0;--o:74px;--r:7deg"><div><picture><source media="(max-width:767px)" srcset="assets/row.webp"><img src="assets/straight.webp" alt="" width="400" height="1300" decoding="async"></picture></div></div><div class="off" style="--i:1;--o:28px;--r:-9deg"><div><picture><source media="(max-width:767px)" srcset="assets/row.webp"><img src="assets/wavy.webp" alt="" width="400" height="1300" decoding="async"></picture></div></div><div class="off" style="--i:2;--o:96px;--r:5deg"><div><picture><source media="(max-width:767px)" srcset="assets/row.webp"><img src="assets/curly.webp" alt="" width="400" height="1300" decoding="async"></picture></div></div><div class="off" style="--i:3;--o:48px;--r:-6deg"><div><picture><source media="(max-width:767px)" srcset="assets/row.webp"><img src="assets/coily.webp" alt="" width="400" height="1300" decoding="async"></picture></div></div><div class="off" style="--i:4;--o:84px;--r:10deg"><div><picture><source media="(max-width:767px)" srcset="assets/row.webp"><img src="assets/braids.webp" alt="" width="400" height="1300" decoding="async"></picture></div></div><div class="off" style="--i:5;--o:38px;--r:-8deg"><div><picture><source media="(max-width:767px)" srcset="assets/row.webp"><img src="assets/locs.webp" alt="" width="400" height="1300" decoding="async"></picture></div></div></div>
+    </div>
+    <div class="cutline" aria-hidden="true"><i></i>
+      <div class="sc"><svg viewBox="0 0 150 80" width="118" height="63">
+        <g class="ba"><path d="M62 42 146 37.500 62 34z" fill="#8E8683"/><path d="M62 42 146 37.500 62 37.500z" fill="#6E6563"/><path d="M66 38C48 46 40 52 33 57" stroke="#241D1C" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse cx="20" cy="62" rx="14" ry="10.500" transform="rotate(-24 20 62)" fill="none" stroke="#241D1C" stroke-width="6.500"/></g>
+        <g class="bb"><path d="M62 34 146 39.500 62 43z" fill="#BDB5B1"/><path d="M62 34 146 39.500 62 38.500z" fill="#DDD7D3"/><path d="M66 39C48 31 40 25 33 20" stroke="#241D1C" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse cx="20" cy="15" rx="14" ry="10.500" transform="rotate(24 20 15)" fill="none" stroke="#241D1C" stroke-width="6.500"/></g>
+        <circle cx="68" cy="38.500" r="4" fill="#241D1C"/><circle cx="68" cy="38.500" r="1.500" fill="#BDB5B1"/></svg></div>
+    </div>
+    <ul class="names"><li data-copy="hero.item">Straight</li><li data-copy="hero.item_2">Wavy</li><li data-copy="hero.item_3">Curly</li><li data-copy="hero.item_4">Coily</li><li data-copy="hero.item_5">Braids</li><li data-copy="hero.item_6">Locs</li></ul>
+    <div class="lead">
+      <h1><span data-copy="hero.span">You pay for time.</span> <span data-copy="hero.span_2">Any hair, any head.</span></h1>
+      <div class="sub">
+        <p data-copy="hero.text">A six-chair Manchester hair salon with one price list, based on minutes in the chair, for every person and every hair texture.</p>
+        <div class="acts"><a data-copy="hero.button" class="btn big" href="#book" data-action="primary">Book your time</a><a data-copy="hero.link" class="lnk" href="#fits">Work out how long you need</a></div>
+      </div>
+    </div>
+    <div class="now" aria-hidden="true"><div class="roll rt"><div><b data-copy="hero.b">30 minutes</b><b data-copy="hero.b_2">60 minutes</b><b data-copy="hero.b_3">90 minutes</b><b data-copy="hero.b_4">Two hours</b><b data-copy="hero.b_5">Three hours</b><b data-copy="hero.b_6">Five hours</b></div></div><div class="roll rp"><div><b data-copy="hero.b_7">£32</b><b data-copy="hero.b_8">£58</b><b data-copy="hero.b_9">£84</b><b data-copy="hero.b_10">£110</b><b data-copy="hero.b_11">£160</b><b data-copy="hero.b_12">£260</b></div></div></div>
+    <blockquote class="voice"><p data-copy="hero.text_2">Your hair takes the time it takes. That's the only thing we count.</p></blockquote>
+    <div class="list">
+      <h2 data-copy="hero.title">Time in the chair</h2>
+      <ol class="times">
+        <li style="--m:30"><a href="#fits" data-stop="0"><span class="strip" aria-hidden="true"><img src="assets/row.webp" alt="" width="780" height="683" loading="lazy" decoding="async"></span><span data-copy="hero.span_3" class="t">30 minutes</span> <span data-copy="hero.span_4" class="p">£32</span></a></li>
+        <li style="--m:60"><a href="#fits" data-stop="1"><span class="strip" aria-hidden="true"><img src="assets/row.webp" alt="" width="780" height="683" loading="lazy" decoding="async"></span><span data-copy="hero.span_5" class="t">60 minutes</span> <span data-copy="hero.span_6" class="p">£58</span></a></li>
+        <li style="--m:90"><a href="#fits" data-stop="2"><span class="strip" aria-hidden="true"><img src="assets/row.webp" alt="" width="780" height="683" loading="lazy" decoding="async"></span><span data-copy="hero.span_7" class="t">90 minutes</span> <span data-copy="hero.span_8" class="p">£84</span></a></li>
+        <li style="--m:120"><a href="#fits" data-stop="3"><span class="strip" aria-hidden="true"><img src="assets/row.webp" alt="" width="780" height="683" loading="lazy" decoding="async"></span><span data-copy="hero.span_9" class="t">Two hours</span> <span data-copy="hero.span_10" class="p">£110</span></a></li>
+        <li style="--m:180"><a href="#fits" data-stop="4"><span class="strip" aria-hidden="true"><img src="assets/row.webp" alt="" width="780" height="683" loading="lazy" decoding="async"></span><span data-copy="hero.span_11" class="t">Three hours</span> <span data-copy="hero.span_12" class="p">£160</span></a></li>
+        <li style="--m:300"><a href="#fits" data-stop="5"><span class="strip" aria-hidden="true"><img src="assets/row.webp" alt="" width="780" height="683" loading="lazy" decoding="async"></span><span data-copy="hero.span_13" class="t">Five hours</span> <span data-copy="hero.span_14" class="p">£260</span></a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+<!-- /section:hero -->
+
+<!-- section:fits -->
+<section id="fits" data-section="fits">
+  <div class="wrap">
+    <div class="fhead"><h2 data-copy="fits.title">What usually fits</h2></div>
+    <form class="fgrid" id="planner">
+      <fieldset class="needs"><legend data-copy="fits.legend" class="sr">What you want done</legend>
+          <div class="need" style="--m:30">
+            <h3 data-copy="fits.heading">30 minutes</h3>
+            <div class="opts"><label><input type="radio" name="need" value="0"><span data-copy="fits.span">A clipper cut</span></label><label><input type="radio" name="need" value="0"><span data-copy="fits.span_2">A fringe</span></label><label><input type="radio" name="need" value="0"><span data-copy="fits.span_3">A tidy round the edges</span></label></div>
+            <div class="strand" aria-hidden="true"><i><svg viewBox="0 0 900 14" preserveAspectRatio="none"><path d="M0 7C60 1 110 2 170 7S290 13 360 8 500 1 570 6 700 13 760 8 850 3 900 7M0 9C80 13 130 10 210 6S330 3 410 8 560 12 640 7 800 3 900 8" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg></i></div>
+          </div>
+          <div class="need" style="--m:60">
+            <h3 data-copy="fits.heading_2">60 minutes</h3>
+            <div class="opts"><label><input type="radio" name="need" value="1" checked><span data-copy="fits.span_4">A wash, cut and dry on short or straight hair</span></label></div>
+            <div class="strand" aria-hidden="true"><i><svg viewBox="0 0 900 14" preserveAspectRatio="none"><path d="M0 7C60 1 110 2 170 7S290 13 360 8 500 1 570 6 700 13 760 8 850 3 900 7M0 9C80 13 130 10 210 6S330 3 410 8 560 12 640 7 800 3 900 8" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg></i></div>
+          </div>
+          <div class="need" style="--m:90">
+            <h3 data-copy="fits.heading_3">90 minutes</h3>
+            <div class="opts"><label><input type="radio" name="need" value="2"><span data-copy="fits.span_5">A curl-by-curl cut and diffuse</span></label><label><input type="radio" name="need" value="2"><span data-copy="fits.span_6">Six to eight cornrows</span></label></div>
+            <div class="strand" aria-hidden="true"><i><svg viewBox="0 0 900 14" preserveAspectRatio="none"><path d="M0 7C60 1 110 2 170 7S290 13 360 8 500 1 570 6 700 13 760 8 850 3 900 7M0 9C80 13 130 10 210 6S330 3 410 8 560 12 640 7 800 3 900 8" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg></i></div>
+          </div>
+          <div class="need" style="--m:120">
+            <h3 data-copy="fits.heading_4">Two hours</h3>
+            <div class="opts"><label><input type="radio" name="need" value="3"><span data-copy="fits.span_7">A wash, treatment and silk press</span></label><label><input type="radio" name="need" value="3"><span data-copy="fits.span_8">A restyle on very long hair</span></label></div>
+            <div class="strand" aria-hidden="true"><i><svg viewBox="0 0 900 14" preserveAspectRatio="none"><path d="M0 7C60 1 110 2 170 7S290 13 360 8 500 1 570 6 700 13 760 8 850 3 900 7M0 9C80 13 130 10 210 6S330 3 410 8 560 12 640 7 800 3 900 8" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg></i></div>
+          </div>
+          <div class="need" style="--m:180">
+            <h3 data-copy="fits.heading_5">Three hours</h3>
+            <div class="opts"><label><input type="radio" name="need" value="4" data-colour="2"><span data-copy="fits.span_9">Balayage</span></label><label><input type="radio" name="need" value="4"><span data-copy="fits.span_10">A twist-out with a trim</span></label></div>
+            <div class="strand" aria-hidden="true"><i><svg viewBox="0 0 900 14" preserveAspectRatio="none"><path d="M0 7C60 1 110 2 170 7S290 13 360 8 500 1 570 6 700 13 760 8 850 3 900 7M0 9C80 13 130 10 210 6S330 3 410 8 560 12 640 7 800 3 900 8" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg></i></div>
+          </div>
+          <div class="need" style="--m:300">
+            <h3 data-copy="fits.heading_6">Five hours</h3>
+            <div class="opts"><label><input type="radio" name="need" value="5"><span data-copy="fits.span_11">Mid-back knotless braids</span></label></div>
+            <div class="strand" aria-hidden="true"><i><svg viewBox="0 0 900 14" preserveAspectRatio="none"><path d="M0 7C60 1 110 2 170 7S290 13 360 8 500 1 570 6 700 13 760 8 850 3 900 7M0 9C80 13 130 10 210 6S330 3 410 8 560 12 640 7 800 3 900 8" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg></i></div>
+          </div>
+      </fieldset>
+      <div class="slip">
+        <div class="stop">
+          <p class="big"><span id="o-time" data-check-skip>60 minutes</span><span id="o-price" data-check-skip>£58</span></p>
+          <fieldset class="cols"><legend data-copy="fits.legend_2">Colour, added to your time</legend>
+            <label><input type="checkbox" value="15"><span data-copy="fits.span_12">Gloss</span><b data-copy="fits.b">£15</b></label>
+            <label><input type="checkbox" value="20"><span data-copy="fits.span_13">Root colour</span><b data-copy="fits.b_2">£20</b></label>
+            <label><input type="checkbox" value="35"><span data-copy="fits.span_14">Balayage</span><b data-copy="fits.b_3">£35</b></label>
+          </fieldset>
+        </div>
+        <p class="total" role="status"><span data-copy="fits.span_15">You pay</span> <strong id="o-total" data-check-skip>£58</strong></p>
+        <a data-copy="fits.button" class="btn big" href="#book" id="take">Book your time</a>
+      </div>
+    </form>
+  </div>
+</section>
+<!-- /section:fits -->
+
+<!-- section:proof -->
+<section id="proof" data-section="proof">
+  <div class="wrap">
+    <h2 class="say"><span data-copy="proof.span" class="l">We never worked out what a <span class="slot"><span class="lc">“ladies' cut”</span></span></span> <span data-copy="proof.span_2" class="l">was, so we took</span> <span data-copy="proof.span_3" class="l">it off the list.</span></h2>
+    <div class="land" aria-hidden="true"></div>
+    <div class="quotes">
+      <figure><blockquote><p data-copy="proof.text">“Same cut as my husband. For once, same bill.”</p></blockquote><figcaption data-copy="proof.caption">Rachel D.</figcaption></figure>
+      <figure><blockquote><p data-copy="proof.text_2">“I didn't have to ask if they do my hair. It was on the price list.”</p></blockquote><figcaption data-copy="proof.caption_2">Temi A.</figcaption></figure>
+    </div>
+  </div>
+</section>
+<!-- /section:proof -->
+
+<!-- section:steps -->
+<section id="steps" data-section="steps">
+  <div class="wrap shead">
+    <h2 data-copy="steps.title">How it works</h2>
+    <ol class="three">
+      <li><b data-copy="steps.b">1</b><p data-copy="steps.text">Choose what you want done and we suggest a time. Not sure? Send a photo of your hair as it is today.</p></li>
+      <li><b data-copy="steps.b_2">2</b><p data-copy="steps.text_2">If it's colour, come in for a skin test at least 48 hours before.</p></li>
+      <li><b data-copy="steps.b_3">3</b><p data-copy="steps.text_3">We talk for the first ten minutes with your hair dry. That's inside your time.</p></li>
+    </ol>
+  </div>
+  <div class="lock">
+    <div class="kept" aria-hidden="true"><picture><source media="(max-width:767px)" srcset="assets/long-phone.webp"><img src="assets/long.webp" alt="" width="2600" height="260" loading="lazy" decoding="async"></picture></div>
+    <div class="tail"><div class="tclip" aria-hidden="true"><picture><source media="(max-width:767px)" srcset="assets/long-phone.webp"><img src="assets/long.webp" alt="" width="2600" height="260" loading="lazy" decoding="async"></picture></div><p class="mk m90"><span data-copy="steps.span">90 minutes</span> <s data-copy="steps.s">£84</s></p></div>
+    <p class="mk m60"><span data-copy="steps.span_2">60 minutes</span> <b data-copy="steps.b_4">£58</b></p>
+  </div>
+  <div class="wrap sfoot">
+    <div class="four"><b data-copy="steps.b_5">4</b><p data-copy="steps.text_4">If we finish early, you pay for the shorter time.</p></div>
+    <figure><blockquote><p data-copy="steps.text_5">“I booked 90, was done in 60 and was charged for 60. I checked twice.”</p></blockquote><figcaption data-copy="steps.caption">Callum R.</figcaption></figure>
+  </div>
+</section>
+<!-- /section:steps -->
+
+<!-- section:stylists -->
+<section id="stylists" data-section="stylists">
+  <div class="wrap">
+    <h2 data-copy="stylists.title">Six stylists in all.</h2>
+    <ul class="mirrors">
+      <li><div class="mir" aria-hidden="true"><picture><source media="(max-width:767px)" srcset="assets/mirror-curly-phone.webp"><img src="assets/mirror-curly.webp" alt="" width="900" height="1300" loading="lazy" decoding="async"></picture><i></i></div><h3 data-copy="stylists.heading">Odette Tresswell</h3><p data-copy="stylists.text">Owner and stylist. Curls, coils and big restyles.</p></li>
+      <li><div class="mir" aria-hidden="true"><picture><source media="(max-width:767px)" srcset="assets/mirror-braids-phone.webp"><img src="assets/mirror-braids.webp" alt="" width="900" height="1300" loading="lazy" decoding="async"></picture><i></i></div><h3 data-copy="stylists.heading_2">Jamal Whitcombe</h3><p data-copy="stylists.text_2">Stylist. Braids, locs and precise short cuts.</p></li>
+      <li><div class="mir" aria-hidden="true"><picture><source media="(max-width:767px)" srcset="assets/mirror-wavy-phone.webp"><img src="assets/mirror-wavy.webp" alt="" width="900" height="1300" loading="lazy" decoding="async"></picture><i></i></div><h3 data-copy="stylists.heading_3">Siân Pryce</h3><p data-copy="stylists.text_3">Colour.</p></li>
+    </ul>
+  </div>
+  <div class="across" aria-hidden="true"><picture><source media="(max-width:767px)" srcset="assets/morph-phone.webp"><img src="assets/morph.webp" alt="" width="2600" height="350" loading="lazy" decoding="async"></picture></div>
+  <p data-copy="stylists.text_4" class="wrap every">Every one of them is trained to cut straight, wavy, curly and coily hair.</p>
+</section>
+<!-- /section:stylists -->
+
+<!-- section:before -->
+<section id="before" data-section="before">
+  <div class="comb" aria-hidden="true">
+    <div class="tg"><div><picture><source media="(max-width:767px)" srcset="assets/tangle-phone.webp"><img src="assets/tangle.webp" alt="" width="620" height="1860" loading="lazy" decoding="async"></picture></div></div>
+    <div class="cd"><div><picture><source media="(max-width:767px)" srcset="assets/combed-phone.webp"><img src="assets/combed.webp" alt="" width="620" height="1860" loading="lazy" decoding="async"></picture></div></div>
+    <div class="cm"><svg viewBox="0 0 410 118"><path d="M10 36V20Q10 4 34 4H376Q400 4 400 20V36z" fill="#E6DCD5"/><path d="M10 36V30H400V36z" fill="#C9BDB6"/><g fill="#D8CCC4"><path d="M22 34h11l-3.5 78a2 2 0 0 1-4 0z"/><path d="M44 34h11l-3.5 78a2 2 0 0 1-4 0z"/><path d="M66 34h11l-3.5 78a2 2 0 0 1-4 0z"/><path d="M88 34h11l-3.5 78a2 2 0 0 1-4 0z"/><path d="M110 34h11l-3.5 78a2 2 0 0 1-4 0z"/><path d="M132 34h11l-3.5 78a2 2 0 0 1-4 0z"/><path d="M154 34h11l-3.5 78a2 2 0 0 1-4 0z"/><path d="M176 34h11l-3.5 78a2 2 0 0 1-4 0z"/><path d="M198 34h11l-3.5 78a2 2 0 0 1-4 0z"/><path d="M220 34h11l-3.5 78a2 2 0 0 1-4 0z"/><path d="M242 34h11l-3.5 78a2 2 0 0 1-4 0z"/><path d="M264 34h11l-3.5 78a2 2 0 0 1-4 0z"/><path d="M286 34h11l-3.5 78a2 2 0 0 1-4 0z"/><path d="M308 34h11l-3.5 78a2 2 0 0 1-4 0z"/><path d="M330 34h11l-3.5 78a2 2 0 0 1-4 0z"/><path d="M352 34h11l-3.5 78a2 2 0 0 1-4 0z"/><path d="M374 34h11l-3.5 78a2 2 0 0 1-4 0z"/></g><path d="M30 11H380" stroke="#fff" stroke-opacity=".7" stroke-width="2.500" stroke-linecap="round"/></svg></div>
+  </div>
+  <div class="btext">
+    <h2 data-copy="before.title">Arrive with your hair however it is.</h2>
+    <p data-copy="before.text" class="det">Detangling happens in your booked time.</p>
+    <ul class="pol">
+      <li data-copy="before.item">Ask for the quiet chair and we'll skip the chat.</li>
+      <li data-copy="before.item_2">Move or cancel up to 24 hours before for free. After that we charge half.</li>
+      <li data-copy="before.item_3">Step-free entrance, and one basin that tilts for wheelchair users.</li>
+    </ul>
+    <dl class="faq">
+      <div><dt data-copy="before.term">What if you run over?</dt><dd data-copy="before.detail">If we misjudged it, you pay for the time you booked. If you change your mind halfway, we agree the extra first.</dd></div>
+      <div><dt data-copy="before.term_2">Do I need to bring braiding hair?</dt><dd data-copy="before.detail_2">No. We keep twelve shades, £18 for a full head. Bring your own if you prefer.</dd></div>
+      <div><dt data-copy="before.term_3">Can you cover my hair from view while you work?</dt><dd data-copy="before.detail_3">Yes. There is a private room with a door, at no extra cost.</dd></div>
+      <div><dt data-copy="before.term_4">Do you cut children's hair?</dt><dd data-copy="before.detail_4">Yes, from age five, at the same price for the same time.</dd></div>
+    </dl>
+  </div>
+</section>
+<!-- /section:before -->
+
+<!-- section:book -->
+<section id="book" data-section="book">
+  <div class="wrap">
+    <h2 data-copy="book.title">Book your time</h2>
+    <form data-mail action="mailto:book@tresswellrow.example" method="post" enctype="text/plain">
+      <div class="f"><label data-copy="book.label" for="b-name">Name</label><input id="b-name" name="name" type="text" autocomplete="name" required aria-describedby="b-name-error"><p class="err" id="b-name-error"></p></div>
+      <div class="f"><label data-copy="book.label_2" for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required aria-describedby="b-email-error"><p class="err" id="b-email-error"></p></div>
+      <div class="f"><label data-copy="book.label_3" for="b-time">Time in the chair</label><select id="b-time" name="time" autocomplete="off"><option data-copy="book.option" value="30 minutes, £32">30 minutes, £32</option><option data-copy="book.option_2" value="60 minutes, £58" selected>60 minutes, £58</option><option data-copy="book.option_3" value="90 minutes, £84">90 minutes, £84</option><option data-copy="book.option_4" value="Two hours, £110">Two hours, £110</option><option data-copy="book.option_5" value="Three hours, £160">Three hours, £160</option><option data-copy="book.option_6" value="Five hours, £260">Five hours, £260</option></select><p class="err" id="b-time-error"></p></div>
+      <div class="f wide"><label data-copy="book.label_4" for="b-msg">What you want done, and a day that suits</label><textarea id="b-msg" name="message" rows="2" autocomplete="off" required aria-describedby="b-msg-error"></textarea><p class="err" id="b-msg-error"></p></div>
+      <div class="send"><button data-copy="book.button" class="btn big" type="submit">Book your time</button><p data-copy="book.text">Opens your mail app. You can attach a photo there.</p><p role="status" class="st"></p></div>
+    </form>
+    <address class="where">
+      <p data-copy="book.text_2">5 Bobbin Row, Manchester</p>
+      <p><a data-copy="book.link" href="tel:01614960391">0161 496 0391</a><br><a data-copy="book.link_2" href="mailto:book@tresswellrow.example">book@tresswellrow.example</a><br><a data-copy="book.link_3" href="https://tresswellrow.example/book">tresswellrow.example/book</a></p>
+      <ul><li data-copy="book.item">Tuesday, Wednesday and Friday, 10am to 6pm</li><li data-copy="book.item_2">Thursday, 10am to 8pm</li><li data-copy="book.item_3">Saturday, 9am to 5pm</li></ul>
+    </address>
+  </div>
+  <div class="floor" aria-hidden="true"><div class="sweep">
+    <div class="pile"><img class="sn" src="assets/snip-straight.webp" alt="" width="260" height="180" loading="lazy" style="--gx:0.0%;--gy:-25px;--rot:-9deg;--sx:0.056;--w:138px"><img class="sn" src="assets/snip-brown.webp" alt="" width="260" height="180" loading="lazy" style="--gx:19.4%;--gy:-17px;--rot:11deg;--sx:0.344;--w:129px"><img class="sn" src="assets/snip-silver.webp" alt="" width="260" height="180" loading="lazy" style="--gx:37.7%;--gy:14px;--rot:14deg;--sx:0.600;--w:121px"><img class="sn" src="assets/snip-coily.webp" alt="" width="260" height="180" loading="lazy" style="--gx:55.6%;--gy:-27px;--rot:-20deg;--sx:0.884;--w:126px"><img class="sn" src="assets/snip-curly.webp" alt="" width="260" height="180" loading="lazy" style="--gx:74.1%;--gy:-23px;--rot:-17deg;--sx:0.220;--w:146px"><img class="sn" src="assets/snip-wavy.webp" alt="" width="260" height="180" loading="lazy" style="--gx:5.6%;--gy:-19px;--rot:3deg;--sx:0.504;--w:146px"><img class="sn" src="assets/snip-wavy.webp" alt="" width="260" height="180" loading="lazy" style="--gx:22.5%;--gy:-28px;--rot:15deg;--sx:0.757;--w:111px"><img class="sn" src="assets/snip-straight.webp" alt="" width="260" height="180" loading="lazy" style="--gx:40.1%;--gy:-8px;--rot:-9deg;--sx:0.117;--w:130px"><img class="sn" src="assets/snip-brown.webp" alt="" width="260" height="180" loading="lazy" style="--gx:59.2%;--gy:-4px;--rot:-19deg;--sx:0.368;--w:130px"><img class="sn" src="assets/snip-silver.webp" alt="" width="260" height="180" loading="lazy" style="--gx:76.4%;--gy:-28px;--rot:-14deg;--sx:0.659;--w:107px"><img class="sn" src="assets/snip-coily.webp" alt="" width="260" height="180" loading="lazy" style="--gx:8.2%;--gy:-23px;--rot:7deg;--sx:0.930;--w:128px"><img class="sn" src="assets/snip-curly.webp" alt="" width="260" height="180" loading="lazy" style="--gx:25.5%;--gy:2px;--rot:-10deg;--sx:0.255;--w:124px"><img class="sn" src="assets/snip-curly.webp" alt="" width="260" height="180" loading="lazy" style="--gx:43.8%;--gy:-27px;--rot:5deg;--sx:0.522;--w:146px"><img class="sn" src="assets/snip-wavy.webp" alt="" width="260" height="180" loading="lazy" style="--gx:62.0%;--gy:-17px;--rot:6deg;--sx:0.805;--w:128px"><img class="sn" src="assets/snip-straight.webp" alt="" width="260" height="180" loading="lazy" style="--gx:79.9%;--gy:-27px;--rot:19deg;--sx:0.139;--w:137px"><img class="sn" src="assets/snip-brown.webp" alt="" width="260" height="180" loading="lazy" style="--gx:11.4%;--gy:-27px;--rot:-7deg;--sx:0.409;--w:122px"><img class="sn" src="assets/snip-silver.webp" alt="" width="260" height="180" loading="lazy" style="--gx:30.9%;--gy:-9px;--rot:-17deg;--sx:0.695;--w:108px"><img class="sn" src="assets/snip-coily.webp" alt="" width="260" height="180" loading="lazy" style="--gx:47.6%;--gy:3px;--rot:-19deg;--sx:0.971;--w:114px"><img class="sn" src="assets/snip-coily.webp" alt="" width="260" height="180" loading="lazy" style="--gx:66.1%;--gy:-29px;--rot:-2deg;--sx:0.300;--w:110px"><img class="sn" src="assets/snip-curly.webp" alt="" width="260" height="180" loading="lazy" style="--gx:84.8%;--gy:-26px;--rot:17deg;--sx:0.580;--w:146px"><img class="sn" src="assets/snip-wavy.webp" alt="" width="260" height="180" loading="lazy" style="--gx:16.5%;--gy:-10px;--rot:-22deg;--sx:0.832;--w:107px"><img class="sn" src="assets/snip-straight.webp" alt="" width="260" height="180" loading="lazy" style="--gx:32.1%;--gy:-27px;--rot:-12deg;--sx:0.188;--w:127px"><img class="sn" src="assets/snip-brown.webp" alt="" width="260" height="180" loading="lazy" style="--gx:52.0%;--gy:-14px;--rot:17deg;--sx:0.445;--w:121px"><img class="sn" src="assets/snip-silver.webp" alt="" width="260" height="180" loading="lazy" style="--gx:70.4%;--gy:-19px;--rot:-0deg;--sx:0.709;--w:146px"></div>
+    <svg class="broom" viewBox="0 0 330 330"><path d="M36 16 188 262" stroke="#C7B7AA" stroke-width="13" stroke-linecap="round"/><path d="M33 18 184 264" stroke="#E3D8CF" stroke-width="3.500" stroke-linecap="round"/><path d="M166 236l34 -4 14 34h-46z" fill="#6E6563"/><rect x="92" y="258" width="206" height="28" rx="5" fill="#A8917F"/><rect x="92" y="258" width="206" height="8" rx="4" fill="#C3AF9F"/><path d="M97 286H293L306 328Q200 334 100 328z" fill="#3B302D"/><path d="M110 288l-1 38M126 288l0 39M142 288l1 40M158 288l2 40M174 288l3 40M190 288l4 40M206 288l5 40M222 288l6 40M238 288l7 40M254 288l8 40M270 288l10 39M284 288l12 38" stroke="#6E6563" stroke-width="2"/></svg>
+  </div></div>
+  <script type="application/json" data-copy-json="book.form">{"name":"Tell us your name.","email":"We need an email address that works, like name@example.com.","message":"Tell us what you want done.","fix":"Two or three things need another look.","ready":"Your mail app should now be open with your request. Press send there to finish.","subject":"Booking request"}</script>
+  <script>
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim()).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+  </script>
+</section>
+<!-- /section:book -->
+</main>
+<footer class="foot"><div class="wrap"><p data-copy="site.text">Tresswell Row</p><p data-copy="site.text_2">A fictional business, made for a Tailor demo.</p></div></footer>
+<script>
+(() => {
+  const T = Tailor, $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+  const smooth = t => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t, y = v => `translate3d(0,${v.toFixed(1)}px,0)`, part = T.part;
+  const WIDE = matchMedia('(min-width:768px) and (min-height:560px)');
+
+  // The hero: hair as long as the time, one price beside it.
+  const hero = $('#hero'), clip = $('.clip'), inner = $('.inner'), line = $('.cutline'), lead = $('.lead'), names = $('.names'), now = $('.now'), voice = $('.voice'), list = $('.list'),
+    rolls = $$('.roll>div'), stops = $$('[data-stop]'), ba = $('.ba'), bb = $('.bb'), mark = $('#prices');
+  const MIN = [30, 60, 90, 120, 180, 300], IN = .13, STEP = .16;
+  let H = 0, heroH = 0, inTop = 0;
+  const pinned = () => WIDE.matches && !T.calm, at = k => (heroH - T.vh) * (IN + STEP * k + .02);
+  T.measured(() => { H = $('.stage').offsetHeight; heroH = hero.offsetHeight; inTop = pinned() ? at(0) : list.offsetTop;
+    mark.style.top = inTop + 'px'; mark.style.height = (pinned() ? heroH - inTop : list.offsetHeight) + 'px'; });
+  const bare = [clip, inner, line, lead, names, now, voice, list, ba, bb, ...rolls]; let was = false;
+  T.add(hero, s => {
+    if (!pinned()) { if (was) for (const e of bare) for (const p of ['transform', 'opacity', 'visibility']) T.set(e, p, ''); was = false; return; }
+    was = true;
+    const p = s.pin, i = part(p, 0, IN), q = T.clamp((p - IN) / STEP, 0, 5), k = Math.min(4, Math.floor(q)), e = smooth(part(q - k, .42, 1)), v = k + e, max = H * .655;
+    const L = i < 1 ? lerp(H * .43, max * .1, smooth(i)) : lerp(MIN[k], MIN[k + 1], e) / 300 * max;
+    T.set(clip, 'transform', y(L - max)); T.set(inner, 'transform', y(max - L)); T.set(line, 'transform', y(L)); T.set(now, 'transform', y(L));
+    const go = part(i, .05, .5), come = part(i, .55, 1);
+    T.set(lead, 'opacity', (1 - go).toFixed(3)); T.set(lead, 'transform', y(-go * 60)); T.set(lead, 'visibility', go === 1 ? 'hidden' : 'visible');
+    T.set(names, 'opacity', (1 - part(i, 0, .25)).toFixed(3));
+    T.set(now, 'opacity', come.toFixed(3));
+    T.set(list, 'opacity', come.toFixed(3)); T.set(list, 'visibility', come > 0 ? 'visible' : 'hidden');
+    T.set(voice, 'opacity', (come * (1 - part(q, 1.9, 2.5))).toFixed(3));
+    for (const r of rolls) T.set(r, 'transform', `translate3d(0,${(-(k + smooth(part(e, .32, .68))) * 100 / 6).toFixed(2)}%,0)`);
+    const open = i < 1 ? Math.sin(i * Math.PI) * 13 : Math.sin(e * Math.PI) * 15;
+    T.set(ba, 'transform', `rotate(${(-open).toFixed(1)}deg)`); T.set(bb, 'transform', `rotate(${open.toFixed(1)}deg)`);
+    const c = Math.round(v); stops.forEach((a, n) => { const on = n === c; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+  });
+  stops.forEach((a, n) => a.addEventListener('click', ev => { if (!pinned()) return; ev.preventDefault(); scrollTo({ top: at(n), behavior: 'smooth' }); }));
+
+  // Hair sways a little as the pointer brushes past it.
+  const tress = $$('.inner .tress').map(el => ({ el, a: 0, v: 0 })); let px = null, vx = 0;
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !T.calm && !T.phone) {
+    $('.stage').addEventListener('pointermove', e => { if (px !== null) vx = T.clamp((e.clientX - px) * .5, -9, 9); px = e.clientX;
+      const r = clip.getBoundingClientRect(), n = Math.floor((e.clientX - r.left) / r.width * 6); if (e.clientY < r.bottom && tress[n]) tress[n].v += -vx * .9; });
+    T.tick(hero, dt => { for (const t of tress) { if (!t.v && !t.a) continue; t.v += (-60 * t.a - 5 * t.v) * dt; t.a = T.clamp(t.a + t.v * dt, -5, 5); if (Math.abs(t.v) < .02 && Math.abs(t.a) < .02) t.v = t.a = 0; T.set(t.el, 'transform', t.a ? `skewX(${t.a.toFixed(2)}deg)` : ''); } });
+  }
+
+  // What usually fits: each strand grows to its time.
+  $$('.strand').forEach(el => { const i = el.firstElementChild; T.add(el, s => T.set(i, 'transform', `translate3d(${(-101 * (1 - smooth(s.map(1, .62)))).toFixed(2)}%,0,0)`)); });
+  const plan = $('#planner'), cols = $$('.cols input'), sel = $('#b-time');
+  const sum = ev => { const r = $('input[name=need]:checked', plan), n = +r.value;
+    if (ev && ev.target.name === 'need') cols.forEach((c, j) => { if (r.dataset.colour ? +r.dataset.colour === j : c.dataset.auto) { c.checked = !!r.dataset.colour; r.dataset.colour ? c.dataset.auto = 1 : delete c.dataset.auto; } });
+    const li = stops[n], price = +$('.p', li).textContent.slice(1), extra = cols.reduce((t, c) => t + (c.checked ? +c.value : 0), 0);
+    $('#o-time').textContent = $('.t', li).textContent; $('#o-price').textContent = '£' + price; $('#o-total').textContent = '£' + (price + extra); sel.selectedIndex = n; };
+  plan.addEventListener('change', sum); plan.addEventListener('submit', e => e.preventDefault()); sum();
+  $('#take').addEventListener('click', () => { const m = $('#b-msg'); if (m.value && !m.dataset.auto) return; m.dataset.auto = 1;
+    m.value = [$('input[name=need]:checked', plan).nextElementSibling.textContent, ...cols.filter(c => c.checked).map(c => c.nextElementSibling.textContent)].join(', ') + '. '; });
+  $('#b-msg').addEventListener('input', e => delete e.target.dataset.auto);
+
+  // "ladies' cut" comes off the list.
+  const lc = $('.lc'), land = $('.land'), say = $('.say'); let dx = 0, dy = 0;
+  T.measured(() => { let a = 0, b = 0; for (let e = lc; e && e !== document.body; e = e.offsetParent) { a += e.offsetLeft; b += e.offsetTop; }
+    let c = 0, d = 0; for (let e = land; e && e !== document.body; e = e.offsetParent) { c += e.offsetLeft; d += e.offsetTop; } dx = c - a; dy = d - b + land.offsetHeight * .5 - lc.offsetHeight * .5; });
+  T.add(say, s => { if (s.phone || s.calm) { T.set(lc, 'transform', ''); return; } const p = part(s.map(.62, .1), 0, 1), a = smooth(part(p, 0, .5)), f = part(p, .28, 1);
+    T.set(lc, 'transform', p ? `translate3d(${(dx * a).toFixed(1)}px,${(dy * f * f).toFixed(1)}px,0) rotate(${(Math.sin(p * Math.PI) * 9 + p * 5).toFixed(2)}deg)` : ''); });
+
+  // The time you didn't use is cut off.
+  const tail = $('.tail'), lock = $('.lock');
+  T.add(lock, s => { const p = s.map(.66, .3), g = p * p; T.set(tail, 'transform', `translate3d(${(g * 14).toFixed(1)}px,${(g * (s.phone ? 74 : s.h * .72)).toFixed(1)}px,0) rotate(${(g * 6).toFixed(2)}deg)`); });
+
+  // Mirrors, and one lock from straight to coily.
+  $$('.mir').forEach((m, n) => { const im = $('img', m), gl = $('i', m); T.add(m, s => { const p = s.calm ? .5 : s.map(1, -.5); T.set(im, 'transform', `translate3d(0,${((p - .5) * 9).toFixed(2)}%,0)`); T.set(gl, 'transform', `translate3d(${((p - .5) * -56).toFixed(1)}%,0,0)`); }); });
+  const run = $('.across'), ri = $('img', run); let rw = 0; T.measured(() => { rw = Math.max(0, ri.offsetWidth - T.vw); });
+  T.add(run, s => T.set(ri, 'transform', `translate3d(${(-(s.calm ? .5 : s.map(1, -.1)) * rw).toFixed(1)}px,0,0)`));
+
+  // The comb goes down, and the hair behind it is detangled.
+  const cb = $('.comb'), tg = $('.tg'), cd = $('.cd'), cm = $('.cm');
+  T.add(cb, s => { const p = s.calm ? .62 : .05 + .87 * T.clamp((s.y + s.vh * .62 - s.top) / s.h), h = s.h, v = p * h;
+    T.set(tg, 'transform', y(v)); T.set(tg.firstElementChild, 'transform', y(-v)); T.set(cd, 'transform', y(v - h)); T.set(cd.firstElementChild, 'transform', y(h - v)); T.set(cm, 'transform', y(v)); });
+
+  // Closing time: one broom, every kind of hair.
+  const floor = $('.floor'), broom = $('.broom'), sn = $$('.sn').map(el => ({ el, sx: +el.style.getPropertyValue('--sx'), rot: parseFloat(el.style.getPropertyValue('--rot')) })); let fw = 0, px0 = 0;
+  T.measured(() => { fw = floor.offsetWidth; px0 = $('.pile').offsetLeft; for (const o of sn) { o.gx = px0 + o.el.offsetLeft; o.gy = parseFloat(getComputedStyle(o.el).bottom); } });
+  T.add(floor, s => { if (s.phone || s.calm) { for (const o of sn) T.set(o.el, 'transform', ''); T.set(broom, 'transform', ''); return; }
+    const p = smooth(s.map(.98, .66)), front = lerp(-60, px0, p); T.set(broom, 'transform', `translate3d(${(front - px0).toFixed(1)}px,0,0) rotate(${(Math.sin(p * 9.4) * 2.2).toFixed(2)}deg)`);
+    for (const o of sn) { const x0 = o.sx * fw, off = o.gx - px0, meet = front + off, x = Math.max(x0, meet), g = x0 > o.gx ? 0 : T.clamp((meet - x0) / 160), end = lerp(x, o.gx, smooth(part(p, .8, 1))), up = Math.max(g, part(p, .8, 1));
+      T.set(o.el, 'transform', `translate3d(${(end - o.gx).toFixed(1)}px,${((o.gy + 30) * (1 - up)).toFixed(1)}px,0) rotate(${(o.rot * (.25 + .75 * up) + (end - x0) * .12 * (1 - part(p, .8, 1))).toFixed(1)}deg)`); } });
+  // Phones: a scroll-linked move only exists while its own block is near the screen.
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)), { rootMargin: '12% 0px' });
+  $$('.strip,.strand,.say,.lock,.across,.mir,.comb,.floor').forEach(e => io.observe(e));
+  T.rise($('#fits')); T.rise($('#steps')); T.rise($('#stylists'));
+})();
+
+</script>
+</body>
+</html>

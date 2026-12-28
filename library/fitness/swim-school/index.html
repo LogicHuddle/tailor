@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-copy="site.title">Puddle to Pool, swim school in Toronto</title>
+<meta data-copy-content="site.description" name="description" content="A swim school in Toronto with one warm pool, five levels, and never more than four children to a teacher once they swim without a grown-up.">
+<meta name="theme-color" content="#EEF5F6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2300718F'/%3E%3Crect x='5' y='21' width='6' height='6' fill='%23EEF5F6'/%3E%3Crect x='14' y='8' width='13' height='19' fill='%23EEF5F6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@400..700&family=Reddit+Sans:wght@400..700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--ground:#EEF5F6;--surface:#FFFFFF;--ink:#17303A;--ink-2:#48616B;--rule:#C9D8DC;--accent:#00718F;--on-accent:#FFFFFF;--deep-text:#EEF5F6;--deep-2:#B5C9CF;--deep-rule:#3B545E;
+--duck:#E9BC45;--duck-2:#D3A02E;--beak:#C9733A;--big:#F5F0E2;--big-2:#D9D2BF;
+--display:"Parkinsans",system-ui,sans-serif;--body:"Reddit Sans",system-ui,sans-serif;--bar:72px;--gut:clamp(20px,3.4vw,56px);--r:4px;--ease:cubic-bezier(.22,.7,.2,1);
+--grout:linear-gradient(to right,rgba(238,245,246,.42) 1px,transparent 1px),linear-gradient(rgba(238,245,246,.42) 1px,transparent 1px)}
+body{background:var(--ground);color:var(--ink);font:400 18px/1.55 var(--body);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(36px,4.6vw,68px)}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--gut)}
+.sec{padding-block:clamp(72px,9vw,136px)}
+[id]{scroll-margin-top:var(--bar)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.skip{background:var(--ink);color:var(--surface)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border:0;border-radius:var(--r);background:var(--accent);color:var(--on-accent);font:600 17px/1.2 var(--body);text-decoration:none;cursor:pointer;transition:transform .14s var(--ease),background-color .14s}
+.btn:active{transform:scale(.97)}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--accent)}
+@media(hover:hover){.btn:hover{background:#005F79}.link:hover{color:var(--accent)}}
+.duck{display:block;overflow:visible}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:40;height:var(--bar);background:var(--ground);border-bottom:1px solid var(--rule)}
+.bar .wrap{height:100%;display:flex;align-items:center;gap:28px}
+.name{font:600 21px/1.1 var(--display);letter-spacing:-.02em;text-decoration:none;min-height:44px;display:flex;align-items:center;margin-right:auto;min-width:0;overflow-wrap:anywhere}
+#menu{display:flex;gap:26px}
+#menu a{min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:500;font-size:16px;border-block:2px solid transparent;white-space:nowrap}
+#menu a[aria-current]{border-bottom-color:var(--accent)}
+.bar .btn{min-height:44px;padding:8px 18px;font-size:16px;white-space:nowrap}
+.mb{width:48px;height:48px;flex:none;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface);align-items:center;justify-content:center;cursor:pointer}
+.mb i{width:20px;height:12px;border-block:2px solid var(--ink)}
+@media(hover:hover){#menu a:hover{color:var(--accent)}}
+@media(max-width:999px){:root{--bar:64px}
+ #menu{background:var(--ground);flex-direction:column;gap:0;padding:12px var(--gut) 32px}
+ #menu a{min-height:64px;font:600 28px/1.1 var(--display);border:0;border-bottom:1px solid var(--rule)}}
+@media(max-width:560px){.bar .wrap{gap:10px}.name{font-size:18px}.bar .btn{padding:8px 12px;font-size:15px}}
+@media(max-width:480px){.bar .btn{display:none}}
+
+/* 1 hero: five windows, each bigger than the last */
+.hero{height:calc(100svh - var(--bar));min-height:620px;max-height:980px}
+.hero .wrap{height:100%;position:relative}
+.say{position:relative;z-index:2;padding-top:clamp(28px,5.2vh,56px);width:calc(51.2% + 40px)}
+.say h1{font-size:min(7vw,12.4vh,108px);letter-spacing:-.045em;line-height:.96}
+.say p{margin-top:22px;max-width:35em;color:var(--ink-2);text-wrap:pretty}
+.acts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:22px;align-items:center}
+.wins{position:absolute;inset:0 var(--gut) 26px;display:flex;gap:18px;align-items:flex-end;pointer-events:none}
+.wins li{flex:none;pointer-events:auto}
+.wins a{display:block;text-decoration:none;font-weight:600;font-size:16px;line-height:1.2}
+.wins a span{display:flex;align-items:center;min-height:44px}
+.win{display:block;position:relative;overflow:hidden;border-radius:var(--r);background:var(--rule);width:100%;height:var(--h)}
+.win img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;max-width:none}
+.win::after{content:"";position:absolute;inset:0;background-image:var(--grout);background-size:var(--t,40px) var(--t,40px)}
+.w1{width:6.4%;--h:9.5vh}.w2{width:10.2%;--h:14vh}.w3{width:14.6%;--h:19vh}.w4{width:20%;--h:24vh}.w5{flex:1 1 0!important}.w5 .win{--h:calc(min(100svh,980px + var(--bar)) - var(--bar) - 104px);--t:72px;min-height:516px}
+.w5 .win img{object-position:38% 60%}
+.w1 .duck{position:absolute;z-index:2;width:44px;left:50%;top:50%;margin:-20px 0 0 -22px}
+.js:not(.calm) .win{animation:open 1s var(--ease) backwards;transform-origin:50% 100%}
+.w2 .win{animation-delay:.12s!important}.w3 .win{animation-delay:.24s!important}.w4 .win{animation-delay:.36s!important}.w5 .win{animation-delay:.48s!important}
+@keyframes open{from{transform:translateY(40px) scaleY(.05);opacity:0}}
+.js:not(.calm) .w1 .duck{animation:paddle 1.6s 1s var(--ease) backwards}
+@keyframes paddle{from{transform:translateX(-46px) rotate(-26deg)}60%{transform:translateX(4px) rotate(14deg)}}
+@media(hover:hover){.wins a:hover span{color:var(--accent)}}
+
+/* 2 levels: the pool, seen from above */
+.stage{display:flex;flex-direction:column;gap:20px;padding-block:28px 24px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.top div p{max-width:34em;color:var(--ink-2);margin-top:12px}
+.count{font:600 clamp(48px,6vw,92px)/.9 var(--display);letter-spacing:-.045em;white-space:nowrap;text-align:right}
+.plan{position:relative;flex:1 1 auto;min-height:150px;max-height:420px;border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.water{position:absolute;inset:0 0 0 76px;background:url(assets/pool-water.webp) center/cover}
+.water::after{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px);background-size:32px 32px}
+.plan svg.art{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.rope{stroke:#fff;stroke-width:5;stroke-dasharray:14 6}
+.wake{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.wash{fill:none;stroke:#fff;stroke-opacity:.5;stroke-linecap:butt}
+.ring{fill:none;stroke:var(--accent);stroke-width:2}
+.mk{position:absolute;top:0;bottom:0;border-left:2px solid var(--ink)}
+.mk span{position:absolute;left:-1px;top:0;background:var(--ink);color:var(--surface);font-weight:600;font-size:15px;line-height:1;padding:7px 9px;white-space:nowrap}
+.mk.end span{left:auto;right:-1px}
+.lv{display:grid;grid-template-columns:repeat(5,1fr);gap:0 24px}
+.lv li{border-top:4px solid var(--rule);padding-top:14px;position:relative}
+.lv li::before{content:"";position:absolute;left:0;top:-4px;height:4px;width:100%;background:var(--accent);transform:scaleX(var(--on,1));transform-origin:0 50%}
+.lv h3{font-size:clamp(24px,2.1vw,31px)}
+.lv p{font-size:16.5px;line-height:1.42;margin-top:8px}
+.lv .fee{color:var(--ink-2);font-size:16px}
+.count{color:var(--accent)}
+.strip{display:none}
+@media(min-width:768px){.js:not(.calm) .levels{height:380vh}.js:not(.calm) .stage{position:sticky;top:var(--bar);height:calc(100vh - var(--bar))}.stage{min-height:580px}.plan{height:340px}}
+@media(min-width:768px) and (max-width:1099px){.lv{gap:0 14px}.lv p,.lv .fee{font-size:15px}}
+
+/* 3 start: the steps of the pool */
+.start{background:var(--ground)}
+.start .wrap{position:relative}
+.first{max-width:15em}
+.lede{font:500 clamp(22px,2vw,29px)/1.36 var(--display);letter-spacing:-.015em;margin-top:22px;max-width:23em;color:var(--ink-2)}
+.stairs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:-36px;align-items:stretch}
+.stairs li{background:var(--surface);margin-top:calc(var(--i)*74px + 130px);padding:26px 26px 40px;border-top:10px solid var(--rule);font-size:19px;line-height:1.45;min-height:calc(480px - var(--i)*74px)}
+.stairs li+li{border-left:1px solid var(--rule)}
+.stairs b{display:block;font:600 26px/1.12 var(--display);letter-spacing:-.02em;margin-bottom:10px}
+.pour{position:absolute;right:var(--gut);top:0;width:25%;height:488px;pointer-events:none}
+.pour svg{width:100%;height:100%;overflow:visible}
+@media(min-width:768px){.start .sec{padding-bottom:0}}
+
+/* 4 adults */
+.adults{background:var(--ink);color:var(--deep-text)}
+.adults h2{font-size:clamp(28px,2.6vw,38px)}
+.float{font:600 clamp(42px,7.9vw,122px)/1.02 var(--display);letter-spacing:-.045em;margin:clamp(40px,6vw,84px) 0 0;padding-bottom:.22em;border-bottom:4px solid var(--deep-2)}
+.float span{display:inline-block;white-space:pre}
+.after{display:grid;grid-template-columns:5fr 7fr;gap:28px 48px;margin-top:30px}
+.after blockquote,.after .q{font:500 clamp(22px,2vw,28px)/1.36 var(--display);letter-spacing:-.015em}
+.after cite,.say2 cite{display:block;font:500 17px/1.4 var(--body);letter-spacing:0;margin-top:12px;color:var(--deep-2)}
+.adl{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.adl dt{color:var(--deep-2);font-size:16px}.adl dd{font-size:18px;line-height:1.45;margin-top:4px}
+
+/* 5 term */
+.weeks{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-top:44px}
+.weeks li{aspect-ratio:1;overflow:hidden;border-radius:var(--r);background:var(--surface);box-shadow:inset 0 0 0 1px var(--rule)}
+.weeks i{display:block;width:100%;height:100%;background:url(assets/pool-water-deep.webp) calc(var(--i)*11%) 40%/1000% auto;transform-origin:50% 100%}
+.thead{display:grid;grid-template-columns:7fr 5fr;gap:20px 48px;align-items:end}
+.thead p{color:var(--ink-2)}
+.fees{margin-top:56px}
+.fees li{display:grid;grid-template-columns:5fr 2.2fr 3fr auto;gap:4px 24px;align-items:baseline;border-top:1px solid var(--rule);padding:20px 0}
+.fees li:last-child{border-bottom:1px solid var(--rule)}
+.fees h3{font-size:clamp(24px,2.3vw,33px);line-height:1.12}
+.fees span{color:var(--ink-2)}
+.fees b{font:600 clamp(28px,2.7vw,40px)/1 var(--display);letter-spacing:-.03em;text-align:right}
+.catch{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;margin-top:28px}
+.catch p{max-width:34em}
+
+/* 6 the pool, seen from the side */
+.deep{background:var(--surface)}
+.side{position:relative;margin-top:52px;height:clamp(150px,17vw,250px);clip-path:polygon(0 0,100% 0,100% 100%,0 69%)}
+.side div{position:absolute;inset:0;background:url(assets/pool-water.webp) center/cover}
+.side div::after{content:"";position:absolute;inset:0;border-top:4px solid var(--accent)}
+.side::before{content:"";position:absolute;inset:0;background:var(--ground)}
+.sizes{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;font-weight:600;margin-top:14px;font-size:17px}
+.sizes span:last-child{text-align:right}
+.facts{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;margin-top:52px}
+.facts li{background:var(--ground);border-radius:var(--r);padding:26px;grid-column:span 4;font-size:18px}
+.facts .eyes{grid-column:span 8;grid-row:span 2;background:var(--ink);color:var(--deep-text);display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:34px}
+.facts .eyes b{font:600 clamp(32px,3.7vw,54px)/1.06 var(--display);letter-spacing:-.035em;max-width:14em}
+.facts .eyes p{font-size:20px;max-width:34em;color:var(--deep-2)}
+.facts .half{grid-column:span 6}
+.facts h3{font-size:22px;margin-bottom:8px;line-height:1.15}
+
+/* 7 people */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:0}
+.say2 blockquote{font:500 clamp(23px,2.2vw,32px)/1.3 var(--display);letter-spacing:-.02em}
+.say2 cite{color:var(--ink-2);font-style:normal}
+.adults cite{font-style:normal}
+.lanes{position:relative;height:132px;margin:56px 0 28px;border-radius:var(--r);background:url(assets/pool-water.webp) center/cover;overflow:hidden}
+.lanes::after{content:"";position:absolute;left:0;right:0;top:50%;height:5px;margin-top:-2px;background:repeating-linear-gradient(to right,#fff 0 14px,transparent 14px 20px)}
+.lanes div{position:absolute;left:0;width:100%;height:50%}
+.lanes div+div{top:50%}
+.lanes .duck{position:absolute;right:20px;top:50%;width:54px;margin-top:-24px;z-index:1}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:52px}
+.team li{border-top:4px solid var(--ink);padding-top:16px}
+.team h3{font-size:clamp(24px,2vw,29px);line-height:1.1}
+.team p{margin-top:8px;color:var(--ink-2)}
+
+/* 8 questions */
+.ask{padding-top:0}
+.qs{margin-top:40px}
+.qs li{display:grid;grid-template-columns:5fr 7fr;gap:8px 48px;padding:26px 0 30px;position:relative;overflow:hidden}
+.qs h3{font-size:clamp(22px,2vw,28px);line-height:1.15}
+.qs p{max-width:36em}
+.qs i{position:absolute;left:-160px;right:-160px;top:0;height:8px;background:repeating-linear-gradient(to right,var(--accent) 0 18px,transparent 18px 24px,var(--rule) 24px 42px,transparent 42px 48px,var(--rule) 48px 66px,transparent 66px 72px)}
+
+/* 9 book */
+.book{background:var(--surface)}
+.bhead{display:grid;grid-template-columns:7fr 5fr;gap:24px 48px;align-items:end}
+.bhead div{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.f{display:grid;grid-template-columns:1fr 1fr 2fr;gap:28px 32px;margin-top:52px;align-items:start}
+.f label{display:block;font-weight:600;margin-bottom:8px}
+.f input,.f textarea{width:100%;min-height:56px;padding:14px 16px;border:1px solid var(--ink-2);border-radius:var(--r);background:var(--ground);font-size:18px;line-height:1.4;resize:vertical}
+.f .err{color:#9B2C1C;font-size:16px;min-height:1.5em;margin-top:4px}
+.send{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:-16px}
+.send p{color:var(--ink-2)}
+.reach{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px 40px;margin-top:64px;border-top:1px solid var(--rule);padding-top:26px}
+.reach dt{color:var(--ink-2);font-size:16px}.reach dd{font-weight:500;max-width:19em}
+.last{background:var(--surface);padding-bottom:0}
+.last p{font:600 clamp(30px,4.4vw,66px)/1.08 var(--display);letter-spacing:-.035em;text-wrap:balance;max-width:19em}
+.finish{position:relative;height:clamp(150px,17vw,240px);margin-top:52px;background:url(assets/pool-water.webp) center/cover;overflow:hidden}
+.finish::before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px);background-size:32px 32px}
+.fw{position:absolute;left:0;top:50%;width:calc(100% - 270px);height:5px;margin-top:-2px;overflow:hidden}
+.fw i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.fd{position:absolute;left:0;top:50%;width:calc(100% - 270px);height:0}
+.fd .duck{position:absolute;right:-62px;top:-29px;width:66px}
+.finish>.duck{position:absolute;right:70px;top:50%;width:108px;margin-top:-48px}
+footer{background:var(--ink);color:var(--deep-2);font-size:16px;padding-block:28px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
+footer a{color:var(--deep-text);text-underline-offset:4px}
+footer strong{color:var(--deep-text);font-weight:600}
+
+@media(max-width:999px){.thead,.bhead,.after{grid-template-columns:1fr}.team{grid-template-columns:1fr 1fr}.reach{grid-template-columns:1fr 1fr}.f{grid-template-columns:1fr 1fr}.f>div:nth-of-type(3){grid-column:1/-1}
+ .facts li,.facts .half{grid-column:span 6}.facts .eyes{grid-column:1/-1}}
+@media(max-width:767px){
+ body{font-size:17px}
+ .hero{height:auto;min-height:0;max-height:none}
+ .hero .wrap{display:flex;flex-direction:column;gap:26px;min-height:calc(100svh - var(--bar));padding-bottom:10px}
+ .say{width:auto;padding-top:26px}.say h1{font-size:clamp(44px,14.2vw,72px)}.say p{margin-top:16px}.acts{margin-top:18px;gap:4px 22px}
+ .wins{position:static;margin-top:auto;gap:8px}
+ .wins a{font-size:14px}.wins a span{min-height:44px}
+ .win{--t:22px!important}
+ .w1{width:46px;--h:46px}.w2{width:46px;--h:72px}.w3{width:48px;--h:104px}.w4{width:50px;--h:140px}.w5 .win{--h:clamp(170px,31svh,290px);min-height:0;--t:34px!important}
+ .w1 .duck{width:32px;margin:-15px 0 0 -16px}
+ .stage{padding-block:72px 40px;gap:28px}
+ .top{display:block}.count,.plan{display:none}
+ .lv{grid-template-columns:1fr;gap:44px}.lv li{border:0;padding:0}.lv li::before{display:none}
+ .lv h3{font-size:34px;margin-top:16px}.lv p,.lv .fee{font-size:17px}
+ .strip{display:block;position:relative;height:104px;overflow:hidden;background:url(assets/pool-water-phone.webp) center/cover;container-type:inline-size;contain:paint}
+ .strip .duck{position:absolute;left:16px;top:50%;width:46px;margin-top:-21px}
+ .strip .ln{position:absolute;left:16px;right:50px;top:50%;height:4px;margin-top:-2px;background:var(--accent);transform-origin:0 50%}
+ .strip .rg{position:absolute;left:39px;top:50%;width:78px;height:78px;margin:-39px;border:2px solid var(--accent);border-radius:50%}
+ .strip .grown{left:92px;width:66px;margin-top:-30px}
+ .s3 .ln{right:auto;width:calc(40cqw - 16px)}.s3 .duck{transform:translateX(calc(40cqw - 26px))}
+ .s4 .duck{transform:translateX(calc(100cqw - 78px))}
+ .s5{height:176px}.s5 .ln{top:calc(22px + var(--k)*44px)}.s5 .bk{transform-origin:100% 50%}.s5 .duck{top:154px;transform:scaleX(-1)}
+ .stairs{grid-template-columns:1fr;margin-top:270px}
+ .stairs li{margin:0 0 0 calc(var(--i)*14px);min-height:0;padding:20px 20px 26px;border-top-width:8px}.stairs li+li{border-left:0}
+ .pour{position:absolute;right:auto;left:var(--gut);top:auto;width:calc(100% - 2*var(--gut));height:272px;margin-top:4px}
+ .start .sec{padding-bottom:40px}
+ .adl{grid-template-columns:1fr;gap:18px}
+ .weeks{gap:5px;margin-top:32px}
+ .fees{margin-top:36px}.fees li{grid-template-columns:1fr auto;padding:18px 0}.fees h3{grid-column:1}.fees b{grid-column:2;grid-row:1}.fees span{grid-column:1/-1}
+ .facts li,.facts .half{grid-column:1/-1;padding:22px}.facts .eyes{padding:26px 22px}
+ .sizes{font-size:15px;gap:8px}
+ .two{grid-template-columns:1fr;gap:36px}.team{grid-template-columns:1fr;gap:28px;margin-top:44px}
+ .qs li{grid-template-columns:1fr}
+ .f{grid-template-columns:1fr;gap:10px;margin-top:36px}.send{margin-top:0}.reach{grid-template-columns:1fr;margin-top:44px;gap:18px}
+ .fw,.fd{width:calc(100% - 180px)}.fd .duck{width:48px;top:-22px;right:-44px}.finish>.duck{width:78px;right:34px;margin-top:-35px}
+}
+/* phones: the browser runs each moment from the scroll, with no script */
+.native .rg{animation:rg linear both;animation-timeline:view();animation-range:entry 60% cover 62%}
+@keyframes rg{from{transform:scale(.1);opacity:0}30%{opacity:1}}
+.native .s2 .duck{animation:spin linear both;animation-timeline:view();animation-range:entry 60% cover 70%}
+@keyframes spin{from{transform:rotate(-200deg)}}
+.native .strip .ln{animation:grow linear both;animation-timeline:view();animation-range:cover 22% cover 58%}
+@keyframes grow{from{transform:scaleX(0)}}
+.native .s3 .duck,.native .s4 .duck{animation:go linear both;animation-timeline:view();animation-range:cover 22% cover 58%}
+@keyframes go{from{transform:none}}
+.native .s5{view-timeline:--four block}
+.native .s5 .ln{animation-timeline:--four;animation-range:cover calc(16% + var(--k)*13%) cover calc(29% + var(--k)*13%)}
+.native .s5 .duck{animation:four linear both;animation-timeline:--four;animation-range:cover 16% cover 68%}
+@keyframes four{0%{transform:translate(0,-132px)}24%{transform:translate(calc(100cqw - 78px),-132px)}26%{transform:translate(calc(100cqw - 78px),-88px) scaleX(-1)}49%{transform:translate(0,-88px) scaleX(-1)}51%{transform:translate(0,-44px)}74%{transform:translate(calc(100cqw - 78px),-44px)}76%{transform:translate(calc(100cqw - 78px),0) scaleX(-1)}100%{transform:scaleX(-1)}}
+.native .pour{view-timeline:--pour block}
+.cup{transform:rotate(-104deg)}
+.native .cup{animation:tip linear both;animation-timeline:--pour;animation-range:cover 26% cover 48%}
+@keyframes tip{from{transform:rotate(0deg)}}
+.native .fall{animation:fall linear both;animation-timeline:--pour;animation-range:cover 42% cover 50%}
+@keyframes fall{from{transform:scaleY(0)}}
+.native .pud{animation:pud linear both;animation-timeline:--pour;animation-range:cover 48% cover 74%}
+@keyframes pud{from{transform:scale(0)}}
+.native .float span{animation:up linear both;animation-timeline:view();animation-range:entry 20% cover 38%}
+@keyframes up{from{transform:translateY(calc(26px + var(--d)*14px)) rotate(calc(var(--d)*2deg - 3deg))}}
+.native .weeks{view-timeline:--wk block}
+.native .weeks i{animation:fill linear both;animation-timeline:--wk;animation-range:cover calc(14% + var(--i)*4%) cover calc(24% + var(--i)*4%)}
+@keyframes fill{from{transform:scaleY(0)}}
+.native .side{view-timeline:--sd block}
+.native .side div{animation:rise linear both;animation-timeline:--sd;animation-range:cover 14% cover 55%}
+@keyframes rise{from{transform:translateY(88%)}}
+.native .lanes{view-timeline:--ln block}
+.native .lanes div{animation:swim linear both;animation-timeline:--ln;animation-range:cover 12% cover 56%}
+@keyframes swim{from{transform:translateX(-82%)}}
+.native .qs i{animation:rope linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+@keyframes rope{from{transform:translateX(-72px)}to{transform:translateX(72px)}}
+.native .finish{view-timeline:--fn block}
+.native .fw i{animation:wk linear both;animation-timeline:--fn;animation-range:cover 10% cover 48%}
+@keyframes wk{from{transform:translateX(-100%)}}
+.native .fd{animation:wk linear both;animation-timeline:--fn;animation-range:cover 10% cover 48%}
+</style>
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="duck" viewBox="0 0 100 90" overflow="visible">
+<path d="M3 45c10-9 14-24 34-27 20-3 36 10 36 27S57 75 37 72C17 69 13 54 3 45z" fill="var(--b,var(--duck))"/>
+<path d="M14 44c12-14 24-19 40-15-6 11-24 16-40 15zM14 46c12 14 24 19 40 15-6-11-24-16-40-15z" fill="var(--c,var(--duck-2))"/>
+<path d="M83 36c9 1 15 4 16 9-1 5-7 8-16 9z" fill="var(--beak)"/><circle cx="71" cy="45" r="18" fill="var(--b,var(--duck))"/>
+<path d="M58 34a18 18 0 0 1 13-7 18 18 0 0 1 16 9 22 22 0 0 0-29-2z" fill="#fff" opacity=".35"/>
+<circle cx="79" cy="35" r="2.8" fill="#17303A"/><circle cx="79" cy="55" r="2.8" fill="#17303A"/>
+</symbol></svg>
+
+<header class="bar"><div class="wrap">
+<a data-copy="site.link_2" class="name" href="#main">Puddle to Pool</a>
+<nav data-copy-aria-label="site.nav_aria_label" data-nav aria-label="Main"><div id="menu"><a data-copy="site.link_3" href="#levels">Levels</a><a data-copy="site.link_4" href="#adults">Adults</a><a data-copy="site.link_5" href="#term">Term and prices</a><a data-copy="site.link_6" href="#pool">The pool</a><a data-copy="site.link_7" href="#book">Book</a></div></nav>
+<a data-copy="site.button" class="btn" href="https://puddletopool.example/find-a-level">Find the right level</a>
+<button data-copy-aria-label="site.button_aria_label" class="mb" data-menu-btn aria-controls="menu" aria-expanded="false" aria-label="Menu"><i aria-hidden="true"></i></button>
+</div></header>
+
+<main id="main">
+<!-- section:hero -->
+<section class="hero" data-section="hero"><div class="wrap">
+<div class="say"><h1 data-copy="hero.title">From first splash to four lengths.</h1>
+<p data-copy="hero.text">A swim school in Toronto with one warm pool, five levels, and never more than four children to a teacher once they swim without a grown-up.</p>
+<div class="acts"><a data-copy="hero.button" class="btn" data-action="primary" href="https://puddletopool.example/find-a-level">Find the right level</a><a data-copy="hero.link" class="link" href="#term">See term dates and prices</a></div></div>
+<ul data-copy-aria-label="hero.ul_aria_label" class="wins" aria-label="The levels">
+<li class="w1"><a href="#puddle"><div class="win"><img src="assets/pool-water-deep.webp" alt="" width="900" height="545"><svg class="duck" viewBox="0 0 100 90" aria-hidden="true"><use href="#duck"/></svg></div><span data-copy="hero.span">Puddle</span></a></li>
+<li class="w2"><a href="#pond"><div class="win"><img src="assets/pool-water-deep.webp" alt="" width="900" height="545" style="object-position:70% 0"></div><span data-copy="hero.span_2">Pond</span></a></li>
+<li class="w3"><a href="#stream"><div class="win"><img src="assets/pool-water-deep.webp" alt="" width="900" height="545" style="object-position:30% 0"></div><span data-copy="hero.span_3">Stream</span></a></li>
+<li class="w4"><a href="#lake"><div class="win"><img src="assets/pool-water-deep.webp" alt="" width="900" height="545"></div><span data-copy="hero.span_4">Lake</span></a></li>
+<li class="w5"><a href="#pool-level"><div class="win"><picture><source media="(max-width:767px)" srcset="assets/mask-by-the-pool-phone.webp"><img data-copy-alt="hero.img_alt" src="assets/mask-by-the-pool.webp" alt="A blue and clear swimming mask resting on the stone edge of a bright pool" width="1240" height="1333" fetchpriority="high"></picture></div><span data-copy="hero.span_5">Pool</span></a></li>
+</ul>
+</div></section>
+<!-- /section:hero -->
+
+<!-- section:levels -->
+<section class="levels" id="levels" data-section="levels" data-signature><div class="stage wrap">
+<div class="top"><div><h2 data-copy="levels.title">The five levels</h2><p data-copy="levels.text">One length of our pool is 12.5 metres. Here is how far each level goes.</p></div>
+<p class="count" aria-hidden="true" data-check-skip>50 m</p></div>
+<div class="plan" aria-hidden="true"><div class="water"></div>
+<svg class="art" viewBox="0 0 1344 340" preserveAspectRatio="none"><g id="ropes"></g><path class="wash" id="wash" d=""/><path class="wake" id="wake" d=""/><g id="rings"><circle class="ring" r="40"/><circle class="ring" r="76"/><circle class="ring" r="124"/></g><g id="big" style="--b:var(--big);--c:var(--big-2)"><use href="#duck" x="-50" y="-45" width="100" height="90"/></g><g id="kid"><use href="#duck" x="-31" y="-28" width="62" height="56"/></g></svg>
+<div class="mk" id="m5"><span data-copy="levels.span">5 metres</span></div><div class="mk end" id="m12"><span data-copy="levels.span_2">12.5 metres</span></div></div>
+<ol class="lv">
+<li id="puddle"><div class="strip s1" aria-hidden="true"><i class="rg"></i><svg class="duck" viewBox="0 0 100 90"><use href="#duck"/></svg><svg class="duck grown" viewBox="0 0 100 90" style="--b:var(--big);--c:var(--big-2)"><use href="#duck"/></svg></div><h3 data-copy="levels.heading">Puddle</h3><p data-copy="levels.text_2">6 months to 3 years, with a grown-up in the water: songs, splashing and getting a wet face.</p><p data-copy="levels.text_3" class="fee">30 minutes, up to eight pairs</p></li>
+<li id="pond"><div class="strip s2" aria-hidden="true"><i class="rg"></i><svg class="duck" viewBox="0 0 100 90"><use href="#duck"/></svg></div><h3 data-copy="levels.heading_2">Pond</h3><p data-copy="levels.text_4">From age 3: blowing bubbles, floating on your back with help.</p><p data-copy="levels.text_5" class="fee">30 minutes, up to four children</p></li>
+<li id="stream"><div class="strip s3" aria-hidden="true"><i class="ln"></i><svg class="duck" viewBox="0 0 100 90"><use href="#duck"/></svg></div><h3 data-copy="levels.heading_3">Stream</h3><p data-copy="levels.text_6">Floating alone, kicking 5 metres.</p><p data-copy="levels.text_7" class="fee">30 minutes, up to four children</p></li>
+<li id="lake"><div class="strip s4" aria-hidden="true"><i class="ln"></i><svg class="duck" viewBox="0 0 100 90"><use href="#duck"/></svg></div><h3 data-copy="levels.heading_4">Lake</h3><p data-copy="levels.text_8">Front and back crawl, one length of 12.5 metres.</p><p data-copy="levels.text_9" class="fee">30 minutes, up to four children</p></li>
+<li id="pool-level"><div class="strip s5" aria-hidden="true"><i class="ln" style="--k:0"></i><i class="ln bk" style="--k:1"></i><i class="ln" style="--k:2"></i><i class="ln bk" style="--k:3"></i><svg class="duck" viewBox="0 0 100 90"><use href="#duck"/></svg></div><h3 data-copy="levels.heading_5">Pool</h3><p data-copy="levels.text_10">Four lengths without stopping, 50 metres, and treading water for a minute.</p><p data-copy="levels.text_11" class="fee">30 minutes, up to four children</p></li>
+</ol>
+</div>
+<script>
+(() => { const T = Tailor, $ = s => document.querySelector(s), sec = $('.levels'), plan = $('.plan'), art = $('.art'), wake = $('#wake'), wash = $('#wash'), water = $('.water'), kid = $('#kid'), big = $('#big'), rings = [...$('#rings').children], count = $('.count'), li = [...document.querySelectorAll('.lv li')];
+  let W = 1344, H = 340, L = 1, R = 1, P = 1, x0 = 0, x1 = 1, lane = i => H * (i + .5) / 4, spans = [], was = '';
+  // the duck's route: four lengths, joined by three turns at the walls
+  T.measured(() => { W = plan.offsetWidth; H = plan.offsetHeight; if (!W) return; art.setAttribute('viewBox', `0 0 ${W} ${H}`); x0 = 118; x1 = W - 74; L = x1 - x0; const r = H / 8;
+    wake.setAttribute('d', `M${x0} ${lane(0)}H${x1}A${r} ${r} 0 0 1 ${x1} ${lane(1)}H${x0}A${r} ${r} 0 0 0 ${x0} ${lane(2)}H${x1}A${r} ${r} 0 0 1 ${x1} ${lane(3)}H${x0}`);
+    wash.setAttribute('d', wake.getAttribute('d').replace('M' + x0, 'M76').replace(/H[\d.]+$/, 'H76')); wash.style.strokeWidth = H / 4 - 5; P = wake.getTotalLength(); wash.style.strokeDasharray = (P + 84) + ' ' + (P + 120); R = (P - 4 * L) / 3; wake.style.strokeDasharray = P + ' ' + (P + 40);
+    $('#ropes').innerHTML = [1, 2, 3].map(i => `<path class="rope" d="M76 ${H * i / 4}H${W}"/>`).join('');
+    $('#m5').style.left = x0 + L * .4 + 'px'; $('#m12').style.left = x1 + 'px'; });
+  const { part, ease } = T, len = m => { const n = Math.min(3, Math.floor(m / 12.5)); return n * (L + R) + (m / 12.5 - n) * L; };
+  T.add(sec, s => { if (!plan.offsetWidth) return; const p = s.pin;
+    const pud = part(p, 0, .1), pond = part(p, .1, .2), a = part(p, .21, .37), b = part(p, .39, .55), c = part(p, .57, .96);
+    T.set(water, 'transform', `translateY(${((1 - ease(s.map(.75, -.05))) * 100).toFixed(1)}%)`);
+    const at = c > 0 ? len(12.5) + c * (P - len(12.5)) : a * len(5) + b * (len(12.5) - len(5));
+    const n = Math.floor(at / (L + R) + 1e-6), m = Math.min(50, n * 12.5 + Math.min(1, (at - n * (L + R)) / L) * 12.5);
+    const q = wake.getPointAtLength(at), u = wake.getPointAtLength(Math.max(0, at - 3)), v = wake.getPointAtLength(Math.min(P, at + 3));
+    let ang = Math.atan2(v.y - u.y, v.x - u.x) * 180 / Math.PI; if (pond < 1) ang = pond * 360 + Math.sin(pud * 9) * 10 * (1 - pond);
+    wake.style.strokeDashoffset = P - at; wash.style.strokeDashoffset = P + 42 - at - part(p, .96, 1) * 42; wake.style.opacity = wash.style.opacity = at > 1 ? 1 : 0;
+    kid.setAttribute('transform', `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+    const g = ease(part(p, .1, .2)); big.setAttribute('transform', `translate(${(x0 + 96 - g * (x0 + 58)).toFixed(1)} ${(lane(0) + 12 + g * (H / 2 - lane(0) - 12)).toFixed(1)}) rotate(${(180 - g * 180).toFixed(1)}) scale(${(1 - g * .24).toFixed(3)})`);
+    const end = part(p, .96, 1), k = c >= 1 ? .3 + end * .7 : pond > 0 ? 1 - part(p, .2, .27) : .25 + pud * .75;
+    rings.forEach((e, i) => { e.setAttribute('cx', q.x); e.setAttribute('cy', q.y); const w = c > 0 && c < 1 || k <= 0 ? 0 : part(k, i * .2, i * .2 + .5); e.setAttribute('opacity', (w * (.8 - i * .22)).toFixed(2)); });
+    const t = (Math.round(m * 2) / 2) + ' m'; if (t !== was) count.textContent = was = t;
+    [ease(pud), pond, a, b, c].forEach((w, i) => { const v = w.toFixed(3); if (li[i].on !== v) { li[i].on = v; li[i].style.setProperty('--on', v); } }); });
+})();
+</script></section>
+<!-- /section:levels -->
+
+<div class="pair">
+<!-- section:start -->
+<section class="start hold" id="start" data-section="start"><div class="sec"><div class="wrap">
+<h2 data-copy="start.title" class="first">Nobody starts with swimming.</h2>
+<p data-copy="start.lede" class="lede">They start with sitting on the step and pouring water out of a cup, and that is lesson one.</p>
+<div class="pour" aria-hidden="true"><svg viewBox="0 0 320 420" preserveAspectRatio="xMidYMax meet">
+<g transform="translate(150 410)"><g class="pud"><ellipse rx="122" ry="14" fill="#B9DBE2"/><ellipse cx="-8" cy="-3" rx="78" ry="8" fill="#fff" opacity=".55"/></g></g>
+<g transform="translate(140 150)"><path class="fall" d="M-5 0C-9 60-7 180-10 262H10C8 180 8 60 6-2z" fill="#A5D0D9"/></g>
+<g transform="translate(140 150)"><g class="cup"><path d="M0 0L17 142Q19 156 34 156H98Q113 156 115 142L132 0z" fill="#fff" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M96 8L86 148H98Q109 147 110 138L125 8z" fill="var(--rule)"/><ellipse cx="66" cy="0" rx="66" ry="13" fill="#D8ECEF" stroke="var(--accent)" stroke-width="7"/></g></g>
+</svg></div>
+<ol class="stairs">
+<li style="--i:0"><p data-copy="start.text">Answer four questions about your swimmer. We suggest a level.</p></li>
+<li style="--i:1"><p data-copy="start.text_2">Come to a free 15-minute try-out. A teacher gets in with them and checks the level is right.</p></li>
+<li style="--i:2"><p data-copy="start.text_3">Pick a weekly time. Same day, same teacher, all term.</p></li>
+<li style="--i:3"><p data-copy="start.text_4">When they are ready, they move up. It can happen in week three or next year, and there is no test day.</p></li>
+</ol>
+</div></div><i class="dim" aria-hidden="true"></i>
+<script>
+(() => { const T = Tailor, el = document.querySelector('.pour'), cup = el.querySelector('.cup'), fall = el.querySelector('.fall'), pud = el.querySelector('.pud');
+  T.add(el, s => { const p = s.map(.8, -.1), t = T.ease(T.part(p, 0, .45)); T.set(cup, 'transform', `rotate(${(-t * 104).toFixed(1)}deg)`); T.set(fall, 'transform', `scaleY(${T.part(p, .32, .48).toFixed(3)})`); T.set(pud, 'transform', `scale(${T.ease(T.part(p, .45, 1)).toFixed(3)})`); }); })();
+</script></section>
+<!-- /section:start -->
+
+<!-- section:adults -->
+<section class="adults over" id="adults" data-section="adults"><div class="sec"><div class="wrap">
+<h2 data-copy="adults.title">Adults</h2>
+<blockquote><p class="float"><span data-copy="adults.span" style="--d:3">I learned </span><span data-copy="adults.span_2" style="--d:1">to float </span><span data-copy="adults.span_3" style="--d:4">at 44.</span></p>
+<div class="after"><div><p data-copy="adults.text" class="q">I cried a bit. The teacher pretended it was pool water.</p><cite data-copy="adults.cite">Greg H.</cite></div>
+<dl class="adl"><div><dt data-copy="adults.term">When</dt><dd data-copy="adults.detail">Wednesday and Thursday, 6.15pm to 7pm, and Friday, 11am to 11.45am</dd></div><div><dt data-copy="adults.term_2">Price for the term</dt><dd data-copy="adults.detail_2">45 minutes, $340, up to four people</dd></div><div><dt data-copy="adults.term_3">Teacher</dt><dd data-copy="adults.detail_3">Anton Reyes</dd></div></dl></div></blockquote>
+</div></div>
+<script>
+(() => { const T = Tailor, f = document.querySelector('.float'); [...f.children].forEach((e, i) => T.add(f, s => { const p = T.ease(T.part(s.map(1.05, .38), i * .12, .7 + i * .15)), d = [3, 1, 4][i]; T.set(e, 'transform', p >= 1 ? '' : `translateY(${((1 - p) * (70 + d * 34)).toFixed(1)}px) rotate(${((1 - p) * (d * 3 - 7)).toFixed(2)}deg)`); }));
+  T.cover(document.querySelector('.start'), document.querySelector('.adults'), .3); })();
+</script></section>
+<!-- /section:adults -->
+</div>
+
+<!-- section:term -->
+<section class="term sec" id="term" data-section="term"><div class="wrap">
+<div class="thead"><h2 data-copy="term.title">Winter term is ten weekly lessons.</h2><p data-copy="term.text">It runs for ten weeks, from the second week of January.</p></div>
+<ul class="weeks" aria-hidden="true"><li><i style="--i:0"></i></li><li><i style="--i:1"></i></li><li><i style="--i:2"></i></li><li><i style="--i:3"></i></li><li><i style="--i:4"></i></li><li><i style="--i:5"></i></li><li><i style="--i:6"></i></li><li><i style="--i:7"></i></li><li><i style="--i:8"></i></li><li><i style="--i:9"></i></li></ul>
+<ul class="fees">
+<li><h3 data-copy="term.heading">Puddle</h3><span data-copy="term.span">30 minutes</span><span data-copy="term.span_2">Up to eight pairs</span><b data-copy="term.b">$220</b></li>
+<li><h3 data-copy="term.heading_2">Pond, Stream, Lake and Pool</h3><span data-copy="term.span_3">30 minutes</span><span data-copy="term.span_4">Up to four children</span><b data-copy="term.b_2">$260</b></li>
+<li><h3 data-copy="term.heading_3">Adults</h3><span data-copy="term.span_5">45 minutes</span><span data-copy="term.span_6">Up to four people</span><b data-copy="term.b_3">$340</b></li>
+<li><h3 data-copy="term.heading_4">One-to-one</h3><span data-copy="term.span_7">30 minutes</span><span data-copy="term.span_8">Price for a lesson</span><b data-copy="term.b_4">$62</b></li>
+</ul>
+<div class="catch"><p data-copy="term.text_2">Miss a lesson and you can catch up, twice a term, if you tell us by 8am that day.</p><a data-copy="term.link" class="link" href="https://puddletopool.example/book">Book a weekly time</a></div>
+</div>
+<script>
+(() => { const T = Tailor, w = document.querySelector('.weeks'), t = [...w.querySelectorAll('i')]; T.add(w, s => { const p = s.map(.92, .22); t.forEach((e, i) => T.set(e, 'transform', `scaleY(${T.part(p, i * .085, i * .085 + .2).toFixed(3)})`)); }); })();
+</script></section>
+<!-- /section:term -->
+
+<!-- section:pool -->
+<section class="deep sec" id="pool" data-section="pool"><div class="wrap">
+<h2 data-copy="pool.title">The water is kept at 32°C.</h2>
+<div class="side" aria-hidden="true"><div></div></div>
+<p class="sizes"><span data-copy="pool.span">0.9 metres deep</span> <span data-copy="pool.span_2">12.5 metres long</span> <span data-copy="pool.span_3">1.3 metres deep</span></p>
+<ul class="facts">
+<li class="eyes"><b data-copy="pool.b">Lessons don't replace watching.</b><p data-copy="pool.text">Children need an adult's eyes on them near any water, whatever their level.</p></li>
+<li><h3 data-copy="pool.heading">Lifeguard</h3><p data-copy="pool.text_2">A lifeguard is on deck for every lesson, as well as the teachers in the water.</p></li>
+<li><h3 data-copy="pool.heading_2">Getting in</h3><p data-copy="pool.text_3">There is a ramp into the water, a pool wheelchair and two family changing rooms with a bench.</p></li>
+<li class="half"><h3 data-copy="pool.heading_3">Swim diapers</h3><p data-copy="pool.text_4">For anyone not yet toilet trained. We sell them at cost, $2.</p></li>
+<li class="half"><h3 data-copy="pool.heading_4">Hours</h3><p data-copy="pool.text_5">Tuesday to Friday, 9.30am to noon and 3.30pm to 7pm. Saturday and Sunday, 8.30am to 1pm. Closed Monday.</p></li>
+</ul></div>
+<script>
+(() => { const T = Tailor, w = document.querySelector('.side'); T.add(w, s => T.set(w.firstElementChild, 'transform', `translateY(${((1 - T.ease(s.map(.95, .25))) * 90).toFixed(2)}%)`)); })();
+</script></section>
+<!-- /section:pool -->
+
+<!-- section:people -->
+<section class="people sec" id="people" data-section="people"><div class="wrap">
+<h2 data-copy="people.title">Who gets in with them</h2>
+<ul class="team">
+<li><h3 data-copy="people.heading">Coral Beaumont</h3><p data-copy="people.text">Founder. Taught her own mother to swim, then opened the school.</p></li>
+<li><h3 data-copy="people.heading_2">Nate Osei</h3><p data-copy="people.text_2">Teaches Puddle and Pond. Knows 26 songs about ducks.</p></li>
+<li><h3 data-copy="people.heading_3">Yuki Hammond</h3><p data-copy="people.text_3">Teaches Stream, Lake and Pool.</p></li>
+<li><h3 data-copy="people.heading_4">Anton Reyes</h3><p data-copy="people.text_4">Teaches adults, and Lake and Pool at weekends.</p></li>
+</ul>
+<div class="lanes" aria-hidden="true"><div><svg class="duck" viewBox="0 0 100 90"><use href="#duck"/></svg></div><div><svg class="duck" viewBox="0 0 100 90"><use href="#duck"/></svg></div></div>
+<div class="two say2">
+<div><blockquote data-copy="people.quote">My twins are on different levels at the same time on the same day. That is all I have ever wanted.</blockquote><cite data-copy="people.cite">Shanice W.</cite></div>
+<div><blockquote data-copy="people.quote_2">It took him five weeks to put his face in. Nobody rushed him. Now we can't get it out.</blockquote><cite data-copy="people.cite_2">Marisol E.</cite></div>
+</div></div>
+<script>
+(() => { const T = Tailor, l = document.querySelector('.lanes'); T.add(l, s => { const p = s.map(.95, .3); T.set(l.children[0], 'transform', `translateX(${(-90 * (1 - p)).toFixed(2)}%)`); T.set(l.children[1], 'transform', `translateX(${(-90 * (1 - Math.pow(p, 1.7))).toFixed(2)}%)`); }); })();
+</script></section>
+<!-- /section:people -->
+
+<!-- section:questions -->
+<section class="ask sec" id="questions" data-section="questions"><div class="wrap">
+<h2 data-copy="questions.title">Questions</h2>
+<ul class="qs">
+<li><i aria-hidden="true"></i><h3 data-copy="questions.heading">What if my child cries?</h3><p data-copy="questions.text">That's common in the first weeks. The teacher slows down, and you can sit at the edge.</p></li>
+<li><i aria-hidden="true"></i><h3 data-copy="questions.heading_2">Can I watch?</h3><p data-copy="questions.text_2">Yes. There is a bench along one side and a window from the warm room.</p></li>
+<li><i aria-hidden="true"></i><h3 data-copy="questions.heading_3">How long until they can swim?</h3><p data-copy="questions.text_3">Every child is different and we won't guess. Ask the teacher any week and they'll tell you what comes next.</p></li>
+<li><i aria-hidden="true"></i><h3 data-copy="questions.heading_4">Do they need goggles?</h3><p data-copy="questions.text_4">Not in Puddle or Pond. After that, if they like them.</p></li>
+</ul></div>
+<script>
+(() => { const T = Tailor; document.querySelectorAll('.qs i').forEach((e, i) => T.add(e.parentElement, s => T.set(e, 'transform', s.calm ? '' : `translateX(${((s.map(1, 0) - .5) * (i % 2 ? -300 : 300)).toFixed(1)}px)`))); })();
+</script></section>
+<!-- /section:questions -->
+
+<!-- section:book -->
+<section class="book" id="book" data-section="book"><div class="sec"><div class="wrap">
+<div class="bhead"><h2 data-copy="book.title">Book a free <span style="white-space:nowrap">15-minute</span> try-out.</h2><div><p data-copy="book.text">Start with four questions about your swimmer, or write to us and we'll answer by email.</p><a data-copy="book.button" class="btn" href="https://puddletopool.example/find-a-level">Find the right level</a></div></div>
+<form class="f" data-mail action="mailto:splash@puddletopool.example" method="post" enctype="text/plain">
+<div><label data-copy="book.label" for="n">Your name</label><input id="n" name="name" autocomplete="name" required aria-describedby="n-error"><p class="err" id="n-error"></p></div>
+<div><label data-copy="book.label_2" for="e">Your email</label><input id="e" name="email" type="email" autocomplete="email" required aria-describedby="e-error"><p class="err" id="e-error"></p></div>
+<div><label data-copy="book.label_3" for="m">About your swimmer: age, and what they can do so far</label><textarea id="m" name="message" rows="3" required aria-describedby="m-error"></textarea><p class="err" id="m-error"></p></div>
+<div class="send"><button data-copy="book.button_2" class="btn" type="submit">Write the email</button><p data-copy="book.text_2">Opens your mail app.</p><p role="status"></p></div>
+</form>
+<dl class="reach"><div><dt data-copy="book.term">Address</dt><dd data-copy="book.detail">9 Bullrush Court, Toronto, ON</dd></div><div><dt data-copy="book.term_2">Phone</dt><dd><a data-copy="book.link" class="link" href="tel:4165550129">(416) 555-0129</a></dd></div><div><dt data-copy="book.term_3">Email</dt><dd><a data-copy="book.link_2" class="link" href="mailto:splash@puddletopool.example">splash@puddletopool.example</a></dd></div><div><dt data-copy="book.term_4">Booking page</dt><dd><a data-copy="book.link_3" class="link" href="https://puddletopool.example/book">Pick a weekly time</a></dd></div></dl>
+</div></div>
+<div class="last"><div class="wrap"><p data-copy="book.text_3">The pool is warm, the classes are small and the ducks have names. Ask for Gerald.</p></div>
+<div class="finish" aria-hidden="true"><div class="fw"><i></i></div><div class="fd"><svg class="duck" viewBox="0 0 100 90"><use href="#duck"/></svg></div><svg class="duck" viewBox="0 0 100 90" style="--b:var(--big);--c:var(--big-2)"><g transform="rotate(180 50 45)"><use href="#duck"/></g></svg></div></div>
+<script type="application/json" data-copy-json="book.form">{"name":"Please add your name.","email":"Please add an email address we can answer.","message":"Tell us a little about your swimmer.","fix":"One or more answers are missing.","ready":"Your mail app should open with the message ready to send.","subject":"Finding the right level"}</script>
+<script>
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim()).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+(() => { const T = Tailor, f = document.querySelector('.finish'), w = f.querySelector('.fw i'), d = f.querySelector('.fd'); T.add(f, s => { const x = `translateX(${(-100 * (1 - s.map(1, .52))).toFixed(2)}%)`; T.set(w, 'transform', x); T.set(d, 'transform', x); });
+  document.querySelectorAll('.facts li').forEach((e, i) => T.add(e.parentElement, s => { const p = s.phone ? 1 : T.ease(T.part(s.map(1.05, .35), i * .09, i * .09 + .6)); T.set(e, 'transform', p >= 1 ? '' : `translateY(${((1 - p) * 130).toFixed(1)}px)`); }));
+  document.querySelectorAll('.team li').forEach((e, i) => T.add(e.parentElement, s => { const p = s.phone ? 1 : T.ease(T.part(s.map(1.05, .45), i * .1, i * .1 + .6)); T.set(e, 'transform', p >= 1 ? '' : `translateY(${((1 - p) * 110).toFixed(1)}px)`); }));
+  for (const q of ['.start', '.term', '.deep', '.people', '.ask', '.book']) T.rise(document.querySelector(q), .2);
+  document.querySelectorAll('.wins .win>img,.wins picture img').forEach((e, i) => T.add(document.querySelector('.hero'), s => T.set(e, 'transform', s.phone || s.calm ? '' : `translate3d(0,${(T.clamp(s.y / s.vh) * (3 + i * 1.6)).toFixed(2)}%,0)`))); })();
+</script></section>
+<!-- /section:book -->
+</main>
+<footer><div class="wrap"><strong data-copy="site.strong">Puddle to Pool</strong><p data-copy="site.text">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></div></footer>
+</body></html>

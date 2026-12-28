@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-copy="site.title">Voltaway Rentals: electric car rental in Portland, Oregon</title>
+<meta data-copy-content="site.description" name="description" content="An electric car rental in Portland that starts with your trip, then matches you to a car and marks the charging stops.">
+<meta name="theme-color" content="#F1F3F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230C6B4C'/%3E%3Cpath d='M14 5h4v5h-4zM14 13.500h4v5h-4zM14 22h4v5h-4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();</script>
+<style>
+:root{--ground:#F1F3F1;--surface:#FFFFFF;--ink:#1C2422;--ink-2:#4C5855;--rule:#C9D1CD;--accent:#0C6B4C;--on-accent:#FFFFFF;
+--road:#2A3330;--night:#161D1B;--on-road:#F1F3F1;--on-road-2:#BAC4C0;--dash-mild:#87948F;--dash-out:#404B47;
+--car-small:#E3E8E5;--car-long:#A9BAB3;--car-tall:#6F827B;
+--display:"Barlow",sans-serif;--body:"Barlow",sans-serif;--bar:68px;--pad:clamp(20px,4vw,60px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:calc(var(--bar) + 20px);background:var(--ground)}
+body{background:var(--ground);color:var(--ink);font:400 18px/1.5 var(--body);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.03;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(42px,4.8vw,78px)}h2{font-size:clamp(34px,4.2vw,64px)}h3{font-size:clamp(26px,2.3vw,34px);line-height:1.1;letter-spacing:-.012em}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.dark :focus-visible,.sign :focus-visible{outline-color:#fff}
+.skip{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:18px;line-height:1.2;text-decoration:none;border:0;cursor:pointer;transition:background .16s,transform .16s cubic-bezier(.23,1,.32,1)}
+.btn:active{transform:scale(.97)}
+.link{display:inline-flex;align-items:center;min-height:48px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--rule)}
+@media(hover:hover){.btn:hover{background:#095840}.link:hover{text-decoration-color:var(--accent)}}
+.quote{font-size:clamp(22px,1.9vw,28px);line-height:1.3;font-weight:500;letter-spacing:-.008em}
+.quote+figcaption{margin-top:10px;color:var(--ink-2)}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:40;height:var(--bar);display:flex;align-items:center;gap:20px;padding:0 var(--pad);background:var(--ground);border-bottom:1px solid var(--rule)}
+.name{font-weight:700;font-size:21px;letter-spacing:-.015em;text-decoration:none;min-height:44px;display:flex;align-items:center;margin-right:auto;line-height:1.05}
+#menu ul{display:flex;gap:clamp(16px,2vw,30px)}
+#menu a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500;font-size:17px;box-shadow:inset 0 0 0 transparent}
+#menu a[aria-current]{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:8px}
+.bar .btn{min-height:44px;padding:8px 18px;font-size:17px}
+[data-menu-btn]{width:48px;height:48px;flex:none;align-items:center;justify-content:center;background:none;border:0;cursor:pointer}
+[data-menu-btn] i,[data-menu-btn] i::before{display:block;width:24px;height:3px;background:currentColor;transition:transform .2s}
+[data-menu-btn] i{transform:translateY(-4px)}[data-menu-btn] i::before{content:"";transform:translateY(8px)}
+.menu-open [data-menu-btn] i{transform:rotate(45deg)}.menu-open [data-menu-btn] i::before{transform:rotate(-90deg)}
+
+/* 1 trips */
+.trips{height:240vh}
+.stage{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));min-height:660px;display:flex;flex-direction:column;overflow:clip}
+.top{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,430px);gap:40px;padding:0 var(--pad);position:relative;z-index:3;min-height:0}
+.say{align-self:center;padding:14px 0 20px}
+.say p{max-width:34em;margin-top:18px;font-size:clamp(18px,1.4vw,21px);line-height:1.45}
+.go{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:22px}
+.post{position:relative;align-self:start;margin-top:26px;z-index:3}
+.post::before,.post::after{content:"";position:absolute;top:30px;bottom:-26vh;width:12px;background:linear-gradient(90deg,#8E9A95,#C6CECA 40%,#7C8984);z-index:-1}
+.post::before{left:17%}.post::after{right:17%}
+.sign{background:var(--accent);color:var(--on-accent);border:0;border-radius:14px;padding:15px 16px 14px;box-shadow:inset 0 0 0 5px var(--accent),inset 0 0 0 7.500px #fff;min-width:0;margin:0}
+.sign .leg{display:flex;justify-content:space-between;gap:10px;padding:5px 14px 5px;font-weight:500;font-size:16px;width:100%}
+.sign label{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:48px;padding:3px 14px;border-radius:7px;font-weight:600;font-size:clamp(20px,1.75vw,25px);line-height:1.1;letter-spacing:-.008em;cursor:pointer;position:relative}
+.sign input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sign label:has(:checked){background:#fff;color:var(--accent)}
+.sign label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+@media(hover:hover){.sign label:not(:has(:checked)):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}}
+.plate{display:grid;background:#fff;color:var(--ink);border-radius:9px;margin:9px 7% 0;padding:13px 18px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--ink);font-weight:600;font-size:17px;line-height:1.32}
+.plate p{grid-area:1/1;visibility:hidden;align-self:center}
+.trips:has(#t1:checked) .for1,.trips:has(#t2:checked) .for2,.trips:has(#t3:checked) .for3{visibility:visible;opacity:1}
+.view{position:relative;flex:none;height:clamp(116px,18vh,200px);overflow:clip;background:#8FA09A}
+.view picture{position:absolute;inset:0;opacity:0;transition:opacity .45s cubic-bezier(.65,0,.35,1)}
+.view img{width:112%;max-width:none;height:100%;object-fit:cover}
+.pan{position:absolute;inset:0}
+.road{--carw:138px;--half:80;--full:160;z-index:4;flex:none;background:var(--road);color:var(--on-road);padding:0 var(--pad) 18px;position:relative}
+.trips:has(#t1:checked) .road{--half:62.5;--full:125}.trips:has(#t3:checked) .road{--half:160;--full:320}
+.lane{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:end;position:relative}
+.lab{padding-bottom:12px;line-height:1.2;font-size:16px;color:var(--on-road-2);transition:opacity .3s}
+.lab b{display:block;font-size:20px;font-weight:600;color:var(--on-road)}
+.track{height:clamp(60px,7.300vh,76px);position:relative;overflow:clip;overflow-clip-margin:0}
+.scale{container-type:inline-size;position:absolute;left:var(--carw);right:30px;bottom:0;height:22px}
+.in{--k:calc(100cqw/330);--m:0;position:absolute;inset:0}
+.in>*{position:absolute}
+.d{bottom:5px;height:8px;left:0;transform:skewX(-28deg);background:repeating-linear-gradient(90deg,var(--c) 0 calc(var(--k)*6),transparent 0 calc(var(--k)*10))}
+.sure{--c:#fff;width:calc(var(--r)*var(--k)*.667)}
+.mild{--c:var(--dash-mild);width:calc(var(--r)*var(--k))}
+.again{left:calc(var(--at)*var(--k));opacity:0}
+.again.mild{width:calc(var(--r)*var(--k))}
+.wipe{bottom:0;height:20px;width:100cqw;right:100%;background:var(--road);transform:translateX(calc(var(--m)*var(--k)))}
+.out{--c:rgba(255,255,255,.13);width:calc(330*var(--k))}
+.auto{bottom:9px;left:calc(var(--carw)*-1);width:var(--carw);transform:translateX(calc(var(--m)*var(--k)))}
+.auto svg,.bay svg.car{width:100%;height:auto;overflow:visible}
+.plugpost{bottom:9px;left:calc(var(--at)*var(--k) + 5px);width:22px;opacity:0}
+.plugpost svg{width:22px;height:46px}
+.lane{--at:999;--chg:0}
+.trips:has(#t2:checked) .l1{--at:80;--chg:1}
+.trips:has(#t3:checked) :is(.l2,.l3){--at:160;--chg:1}
+.trips:has(#t3:checked) .l1{--stay:0}
+.trips:has(#t3:checked) .l1 .auto{opacity:.42}
+.marks{position:relative;height:34px;margin-left:200px}
+.marks .scale{height:auto;top:0}
+.marks .in{--m:0}
+.mark{top:0;left:0;height:34px;display:flex;align-items:center;font-size:16px;font-weight:600;white-space:nowrap;transform:translateX(calc(var(--x)*var(--k) - 50%));transition:transform .5s cubic-bezier(.65,0,.35,1)}
+.mark.a{transform:none;font-weight:500;color:var(--on-road-2)}.mark.b{--x:var(--half)}.mark.c{--x:var(--full);font-weight:500;color:var(--on-road-2)}
+.mark.b span{grid-area:1/1;visibility:hidden}.mark.b{display:grid;align-content:center;justify-items:center}
+.mark.b::after,.mark.c::after{content:"";position:absolute;top:33px;left:50%;height:var(--drop,0px);width:2px;background:rgba(255,255,255,.3)}
+.key{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.300fr) minmax(0,.7fr);gap:8px 34px;margin-top:14px;font-size:16px;line-height:1.35;color:var(--on-road-2)}
+.key p{display:grid;grid-template-columns:44px 1fr;gap:12px}
+.key i{height:8px;margin-top:7px;transform:skewX(-28deg);background:linear-gradient(90deg,#fff 0 42%,transparent 0 58%,#fff 0)}
+.key .k2 i{background:linear-gradient(90deg,var(--dash-mild) 0 42%,transparent 0 58%,var(--dash-mild) 0)}
+.key .k3{display:block}
+@media(prefers-reduced-motion:no-preference){.js .auto svg{animation:arrive .9s cubic-bezier(.16,1,.3,1) backwards}.js .l2 .auto svg{animation-delay:.12s}.js .l3 .auto svg{animation-delay:.24s}
+  .js .scale .dark-in{animation:light 1.3s cubic-bezier(.4,0,.2,1) .35s backwards}
+  .js .say h1{animation:up .7s cubic-bezier(.16,1,.3,1) backwards}}
+.dark-in{bottom:0;height:20px;left:0;width:100cqw;background:var(--road);transform:translateX(101%)}
+@keyframes arrive{from{transform:translateX(-140%)}}
+@keyframes light{from{transform:none}}
+@keyframes up{from{transform:translateY(26px)}}
+
+/* 2 worry */
+.worry{background:var(--night)}.worry .inner{background:var(--night);color:var(--on-road);min-height:104vh;position:relative;overflow:clip;padding:clamp(80px,12vh,130px) var(--pad) 60px}
+.worry .words{position:relative;z-index:2;max-width:min(620px,46%)}
+.worry .words p{font-size:clamp(28px,2.900vw,44px);line-height:1.14;font-weight:500;letter-spacing:-.015em;margin-top:.8em}
+.night{position:absolute;inset:0;width:100%;height:100%}
+
+/* 3 cars */
+.cars{background:var(--ground);padding:clamp(80px,11vh,130px) 0 clamp(70px,9vh,110px)}
+.head{padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1.500fr) minmax(0,1fr);gap:20px 60px;align-items:end}
+.head p{max-width:32em}
+.lot{display:grid;grid-template-columns:400fr 480fr 490fr;margin:clamp(40px,7vh,76px) var(--pad) 0}
+.bay{padding:0 clamp(14px,1.800vw,28px) 6px;border-left:5px solid #fff;overflow:clip;min-width:0}
+.bay:last-child{border-right:5px solid #fff}
+.bay .drive{display:block}
+.bay h3{margin-top:22px;font-size:clamp(28px,2.700vw,40px)}
+.bay .day{font-size:clamp(28px,2.700vw,40px);font-weight:500;letter-spacing:-.02em;line-height:1.1;margin-top:2px;color:var(--accent)}
+.bay .what{margin-top:12px;max-width:22em}
+.fleet{display:flex;flex-wrap:wrap;gap:8px 9px;margin-top:20px;align-items:flex-end}
+.fleet svg{width:calc((100% - 82px)/10);max-width:32px;height:auto;aspect-ratio:400/184}
+.hd{transform-box:fill-box}
+
+/* 4 charging */
+.charging{background:var(--ground);padding:0 0 clamp(90px,12vh,150px)}
+.charging .inner{--pw:46vw;--cb:calc(var(--pw)*.033);position:relative;display:grid;grid-template-columns:var(--pw) minmax(0,1fr);column-gap:clamp(36px,5vw,84px)}
+.plugpic{height:calc(var(--pw)*.972);position:relative;overflow:clip}
+.plugpic img{width:100%;height:100%;object-fit:cover}
+.answers{padding-right:var(--pad);align-self:center}
+.answers dl{margin-top:26px;display:grid;gap:20px}
+.answers dt{font-weight:600;font-size:21px;line-height:1.25}.answers dd{color:var(--ink-2);max-width:35em;margin-top:3px}
+.cable{position:absolute;top:calc(var(--pw)*.972 - 1px);left:calc(var(--pw)*.655);width:calc(var(--pw)*.345 + clamp(36px,5vw,84px) - 10px);height:118px;border:solid #2B3130;border-width:0 0 var(--cb) var(--cb);border-bottom-left-radius:92px}
+.gauge{grid-column:2;margin-top:calc(118px - 48px);padding-right:var(--pad);display:grid;grid-template-columns:repeat(10,1fr);gap:0 clamp(6px,.8vw,12px);position:relative}
+.gauge i{height:46px;border-radius:3px;background:#DCE2DF;position:relative;overflow:clip}
+.gauge i::before{content:"";position:absolute;inset:0;background:var(--accent);transform:translateX(var(--e,0%))}
+.gauge i.no::before{display:none}
+.gauge span{grid-row:2;margin-top:8px;font-weight:600;font-size:20px;white-space:nowrap}
+.gauge .g1{grid-column:1/3}.gauge .g2{grid-column:8/11}
+.backup{margin:clamp(54px,8vh,90px) var(--pad) 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 60px;border-top:2px solid var(--ink);padding-top:26px}
+.backup>p{font-size:20px;line-height:1.42}
+
+/* 5 costs */
+.costs{background:var(--surface);padding:clamp(80px,11vh,130px) var(--pad)}
+.costs .inner{max-width:1400px;margin:auto}
+.costs h2{max-width:13em}
+.week{margin-top:44px;border-top:2px solid var(--ink)}
+.week li{display:grid;grid-template-columns:minmax(150px,1fr) minmax(130px,.8fr) minmax(0,3fr) minmax(110px,.6fr);gap:10px 24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--rule)}
+.week b{font-weight:600;font-size:clamp(22px,1.900vw,28px);line-height:1.1}.week .sum{text-align:right;font-size:clamp(28px,2.700vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;overflow:clip}
+.days i{height:34px;border-radius:3px;background:var(--ink)}.days i:last-child{background:var(--accent)}
+.terms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.350fr);gap:50px clamp(40px,7vw,110px);margin-top:clamp(50px,8vh,84px)}
+.terms li{padding:13px 0;border-bottom:1px solid var(--rule);line-height:1.4}
+.terms ul{margin-top:12px}.inprice li{font-size:21px;font-weight:500}
+
+/* 6 pickup */
+.pickup .inner{background:var(--ground);padding:clamp(80px,11vh,130px) var(--pad) clamp(70px,9vh,110px)}
+.pickup h2{max-width:15em}
+.glass{margin:40px calc(var(--pad)*-.35) 0;border:14px solid #20292600;border-color:#202926;border-bottom-width:30px;border-radius:21% 21% 2.500% 2.500%/34% 34% 5% 5%;aspect-ratio:1600/600;position:relative;overflow:clip;background:#202926;max-height:66vh;width:calc(100% + var(--pad)*.7)}
+.glass picture{position:absolute;inset:0}.glass img{width:100%;height:100%;object-fit:cover}
+.clear{--a:146deg;-webkit-mask:conic-gradient(from -76deg at 47% 106%,#000 var(--a),transparent 0),radial-gradient(circle at 47% 106%,transparent 13cqw,#000 13.100cqw 45cqw,transparent 45.100cqw);-webkit-mask-composite:source-in;mask:conic-gradient(from -76deg at 47% 106%,#000 var(--a),transparent 0),radial-gradient(circle at 47% 106%,transparent 13cqw,#000 13.100cqw 45cqw,transparent 45.100cqw);mask-composite:intersect}
+.wiperbox{container-type:inline-size}
+.arm{position:absolute;left:47%;top:106%;width:0;height:0;transform:rotate(calc(var(--a,146deg) - 76deg))}
+.arm::before{content:"";position:absolute;left:-5px;bottom:0;width:10px;height:30cqw;background:#101614;border-radius:5px 5px 0 0}
+.arm::after{content:"";position:absolute;left:4px;bottom:13cqw;width:7px;height:32cqw;background:#101614;border-radius:4px}
+.after{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px 30px;margin-top:44px}
+.after .q{grid-column:1/8}.after .back{grid-column:8/13}
+.after .people{grid-column:1/13;border-top:2px solid var(--ink);padding-top:22px;font-size:21px;line-height:1.4}.people p{max-width:34em}
+.after .q .quote{font-size:clamp(26px,2.700vw,40px);line-height:1.15;font-weight:600;letter-spacing:-.018em}
+.back p+p{margin-top:12px}.back p:first-child{font-size:21px;font-weight:600;line-height:1.35}
+
+/* 7 plan */
+.plan{background:var(--road);padding:clamp(40px,7vh,80px) var(--pad) 0;color:var(--on-road)}
+.sheet{background:var(--surface);color:var(--ink);display:grid;grid-template-columns:minmax(230px,.62fr) minmax(0,2fr);border-radius:4px}
+.sheet h2{font-size:clamp(32px,3.700vw,56px);max-width:15em}
+.route{position:relative;padding:clamp(28px,4vw,56px) 20px 40px clamp(24px,3vw,48px);border-right:2px dashed var(--rule);display:flex;flex-direction:column;justify-content:space-between;gap:46px;font-size:17px;line-height:1.35}
+.route li{position:relative;padding-left:40px;z-index:1}
+.route li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--ink)}
+.route li.stop::before{border-color:var(--accent);border-radius:4px}
+.route li.spare::before{border-style:dashed;border-width:3px;border-color:var(--accent);border-radius:4px}
+.route b{display:block;font-weight:600;font-size:20px}
+.line{position:absolute;left:calc(clamp(24px,3vw,48px) + 7px);top:calc(clamp(28px,4vw,56px) + 12px);bottom:72px;width:6px;overflow:clip}
+.line i{position:absolute;inset:0;background:repeating-linear-gradient(180deg,var(--ink) 0 16px,transparent 0 27px)}
+.ask{padding:clamp(28px,4vw,56px)}
+.ask form{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:22px 34px}
+.ask .w{grid-column:1/3}
+.ask label{display:block;font-weight:600;font-size:20px;line-height:1.25}
+.ask input,.ask textarea{width:100%;min-height:52px;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:8px 0;font-size:20px;border-radius:0;display:block}
+.ask textarea{min-height:88px;resize:vertical;line-height:1.4}
+.ask :is(input,textarea):focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.ask [aria-invalid]{border-bottom-color:#9B2C1F}
+.err{color:#9B2C1F;font-weight:500;font-size:16px}.err:empty{display:none}
+.send{grid-column:1/3;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}.send p{color:var(--ink-2);font-size:17px}
+.sheet .joelle{grid-column:1/3;border-top:2px dashed var(--rule);padding:26px clamp(24px,3vw,48px) 28px}
+.end{padding:clamp(60px,10vh,110px) 0 26px}
+.end .big{font-size:clamp(34px,5.100vw,80px);font-weight:600;line-height:1.03;letter-spacing:-.022em;max-width:14em;text-wrap:balance}
+.home{position:relative;margin:clamp(30px,6vh,60px) calc(var(--pad)*-1) 0;height:clamp(66px,9.500vw,128px);overflow:clip}
+.home .strip{position:absolute;left:-2%;right:-2%;bottom:6px;height:clamp(7px,.8vw,12px);transform:skewX(-28deg);background:repeating-linear-gradient(90deg,#fff 0 clamp(26px,4vw,58px),transparent 0 clamp(43px,6.600vw,96px))}
+.home .trio{position:absolute;bottom:clamp(9px,1.100vw,16px);right:var(--pad);display:flex;gap:clamp(8px,1.500vw,22px);align-items:flex-end;width:min(78%,900px)}
+.home svg{height:auto;display:block}.home svg:nth-child(1){width:29%}.home svg:nth-child(2){width:35%}.home svg:nth-child(3){width:35.700%}
+.foot{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:20px 40px;padding-top:34px;font-size:17px;line-height:1.45}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;margin:-9px 0}
+.foot b{display:block;font-weight:600}.foot p{max-width:22em}
+.demo{margin-top:26px;font-size:15px;color:var(--on-road-2)}.demo a{text-underline-offset:3px}
+
+/* small laptops and short windows: no pin */
+@media(min-width:768px) and (max-height:700px){.trips{height:auto}.stage{position:relative;top:0;height:auto}.top{padding-bottom:20px}}
+@media(max-width:1180px) and (min-width:768px){.key{font-size:15px}.lane{grid-template-columns:170px minmax(0,1fr)}.marks{margin-left:170px}.road{--carw:112px}}
+.calm .trips{height:auto}
+html:not(.js) .trips{height:auto}
+@media(prefers-reduced-motion:reduce){.trips{height:auto}}
+
+@media(max-width:999px){
+  #menu{background:var(--ground);padding:18px var(--pad) 40px}#menu ul{display:block}
+  #menu a{font-size:30px;font-weight:600;min-height:62px;border-bottom:1px solid var(--rule);letter-spacing:-.015em}
+  html:not(.js) #menu{display:none}
+  .bar{gap:10px}
+}
+@media(max-width:767px){
+  :root{--bar:62px}body{font-size:17px}
+  .name{font-size:19px;min-width:0;overflow-wrap:anywhere}.bar .btn{padding:8px 13px;font-size:16px;white-space:nowrap}
+  .trips{height:auto}.stage{position:relative;top:0;height:auto;min-height:0}
+  .top{display:block}.say{padding:26px 0 0}.say p{margin-top:12px;font-size:18px}.go{margin-top:16px;gap:2px 22px}
+  .post{margin:18px 0 0}.post::before,.post::after{bottom:-60px}
+  .sign label{font-size:21px;min-height:46px}
+  .plate{margin:8px 4% 0;font-size:16.500px}
+  .view{height:122px;margin-top:-34px}
+  .road{padding:0 var(--pad) 26px}
+  .lane{display:block;padding-top:12px}.lab{padding:0;font-size:16px;display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+  .lab b{font-size:18px}
+    .road{--carw:70px}.track{height:52px;margin:0 -6px}.scale{right:12px;height:16px}.d{height:6px;bottom:4px}
+  .marks{margin:0 -6px;height:32px}.marks .scale{right:12px}.mark{height:32px}.mark.a{left:-64px}.mark.b::after,.mark.c::after{display:none}
+  .mark.c{display:none}
+  .plugpost{width:16px}.plugpost svg{width:16px;height:33px}
+  .key{grid-template-columns:1fr;font-size:16px;gap:12px;margin-top:24px}.key p{grid-template-columns:36px 1fr}
+  .worry .inner{min-height:0;padding:76px var(--pad) 0;display:flex;flex-direction:column}.worry .words{order:-1}.worry .words{max-width:none}.worry .words p{font-size:27px}
+  .night{position:relative;inset:auto;display:block;height:300px;width:calc(100% + 2*var(--pad));max-width:none;margin:0 calc(var(--pad)*-1) 0}
+  .head{grid-template-columns:1fr}.lot{grid-template-columns:1fr;gap:46px}
+  .bay,.bay:last-child{border:0;border-bottom:5px solid #fff;padding:0 0 26px}
+  .charging .inner{--pw:100vw;display:block}.answers{padding:40px var(--pad) 0}
+  .plugpic{height:92vw}.plugpic img{object-position:50% 100%}
+  .cable{top:calc(92vw - 1px);left:65.500vw;width:0;height:44px;border-width:0 0 0 var(--cb);border-radius:0}
+  .gauge{margin-top:42px;padding:0 var(--pad);gap:0 5px}.gauge i{height:38px;border-radius:2px}
+  .backup{grid-template-columns:1fr;gap:24px}
+  .week li{grid-template-columns:1fr auto;gap:8px 16px}.week li>span:nth-child(2){grid-column:2;grid-row:1;text-align:right}.days{grid-column:1/3;gap:5px}.days i{height:26px}.week .sum{grid-column:1/3;text-align:left}
+  .terms{grid-template-columns:1fr}
+  .glass{aspect-ratio:8/5;border-width:9px;border-bottom-width:18px;border-radius:16% 16% 3% 3%/24% 24% 5% 5%}
+  .after{display:block}.after>*+*{margin-top:34px}
+  .plan{padding:0}.sheet{grid-template-columns:1fr;border-radius:0}.route{border-right:0;border-bottom:2px dashed var(--rule);gap:26px;padding-bottom:34px}.line{bottom:78px}
+  .ask form{grid-template-columns:1fr}.ask .w,.send,.sheet .joelle{grid-column:auto}
+  .end{padding:60px var(--pad) 26px}.foot{grid-template-columns:1fr;gap:16px}
+  .home .trio{width:88%}
+}
+/* phones: the browser runs these from the scroll itself */
+@media(prefers-reduced-motion:no-preference){
+.native .road{view-timeline:--road block;view-timeline-inset:0px}
+.native .road .auto,.native .road .wipe{animation:trip linear both;animation-timeline:--road;animation-range:entry 60% exit 10%}
+.native .trips:has(#t3:checked) .l1 :is(.auto,.wipe){animation:none}
+.native .road .again,.native .road .plugpost{animation:charge linear both;animation-timeline:--road;animation-range:entry 60% exit 10%}
+.native .pan{animation:pan linear both;animation-timeline:view()}
+.native .night .dn{animation:dn linear both;animation-timeline:--night;animation-range:entry calc(18% + var(--n)*4%) entry calc(78% + var(--n)*4%)}
+.native .night{view-timeline:--night block}
+.native .bay .drive{animation:drivein linear both;animation-timeline:view();animation-range:entry 0% cover 34%}
+.native .bay{view-timeline:--bay block}
+.native .bay .hd{animation:sit linear both;animation-timeline:--bay;animation-range:entry calc(46% + var(--n)*5%) entry calc(70% + var(--n)*5%)}
+.native .gauge{view-timeline:--gauge block}
+.native .gauge i::before{animation:fill linear both;animation-timeline:--gauge;animation-range:cover calc(12% + var(--n)*3.500%) cover calc(20% + var(--n)*3.500%)}
+.native .week li{view-timeline:--wk block}
+.native .days i{animation:day linear both;animation-timeline:--wk;animation-range:entry calc(20% + var(--n)*9%) entry calc(80% + var(--n)*9%)}
+.native .glass{view-timeline:--gl block}
+.native .arm{animation:arm linear both;animation-timeline:--gl;animation-range:contain 0% cover 62%}
+.native .wetover{animation:dry linear both;animation-timeline:--gl;animation-range:contain 0% cover 62%}
+.native .line i{animation:down linear both;animation-timeline:view();animation-range:cover 12% cover 60%}
+.native .line{animation:downbox linear both;animation-timeline:view();animation-range:cover 12% cover 60%}
+.native .home .trio{animation:homein linear both;animation-timeline:view();animation-range:entry 0% cover 34%}
+}
+.native :is(.auto,.wipe,.pan,.drive,.trio){will-change:transform}
+.native .view picture{transition:none}
+.native .bar{will-change:transform}
+.native .clear{-webkit-mask:none;mask:none}
+.wetover{display:none}.native .wetover{display:block;opacity:0}
+@keyframes trip{0%{transform:none}42%,58%{transform:translateX(calc(var(--half)*var(--k)))}100%{transform:translateX(calc(var(--full)*var(--k)))}}
+@keyframes charge{0%,42%{opacity:0}56%,100%{opacity:var(--chg)}}
+@keyframes pan{from{transform:none}to{transform:translateX(-9%)}}
+@keyframes dn{0%{opacity:1}34%,60%{opacity:.12}100%{opacity:1}}
+@keyframes drivein{from{transform:translateX(-104%)}}
+@keyframes sit{from{transform:translateY(46px)}}
+@keyframes fill{from{transform:translateX(-101%)}}
+@keyframes day{from{transform:translateX(-700%)}}
+@keyframes arm{from{transform:rotate(-76deg)}to{transform:rotate(70deg)}}
+@keyframes dry{from{opacity:1}to{opacity:0}}
+@keyframes downbox{from{transform:translateY(-100%)}}
+@keyframes down{from{transform:translateY(100%)}}
+@keyframes homein{from{transform:translateX(-120%)}}
+</style>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the main content</a>
+<!-- the three cars, drawn to one scale; colours come from --paint -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".42" stop-color="#fff" stop-opacity=".08"/><stop offset=".55" stop-color="#1C2422" stop-opacity=".06"/><stop offset="1" stop-color="#1C2422" stop-opacity=".4"/></linearGradient>
+<linearGradient id="glassy" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#5E706A"/><stop offset=".45" stop-color="#34423E"/><stop offset="1" stop-color="#26312E"/></linearGradient>
+<symbol id="wheel" viewBox="-36 -36 72 72"><circle r="34" fill="#171D1B"/><circle r="23" fill="#C3CCC8"/><circle r="23" fill="none" stroke="#8C9893" stroke-width="2"/><g stroke="#4A5551" stroke-width="5.500"><path d="M0-21V21M-21 0H21M-14.800-14.800 14.800 14.800M14.800-14.800-14.800 14.800"/></g><circle r="6.500" fill="#E5EAE7" stroke="#7E8A85"/></symbol>
+<g id="w"><circle r="34" fill="#171D1B"/><circle r="23" fill="#C3CCC8"/><path d="M0-21V21M-18.200-10.500 18.200 10.500M18.200-10.500-18.200 10.500" stroke="#55615D" stroke-width="6"/><circle r="23" fill="none" stroke="#8C9893" stroke-width="2.500"/><circle r="6.500" fill="#E5EAE7"/></g>
+<path id="b1" d="M14 128C10 112 12 94 20 85L45 50C56 34 78 28 110 28L196 28C228 28 252 40 288 74L352 87C380 93 393 104 395 122L395 138C395 148 389 152 380 152L28 152C18 152 14 142 14 128Z"/>
+<path id="b2" d="M12 126C10 108 12 91 22 83L40 47C46 36 58 32 76 31L262 30C302 30 328 44 364 74L432 87C461 93 475 106 477 122L477 138C477 148 471 152 462 152L26 152C16 152 12 140 12 126Z"/>
+<path id="b3" d="M12 122C10 100 12 80 18 67L34 23C40 10 52 6 72 5L282 4C314 4 334 14 366 54L446 67C473 73 485 88 487 106L487 134C487 144 481 149 470 149L26 149C16 149 12 138 12 122Z"/>
+<clipPath id="g1a"><path d="M58 78 75 50C81 42 93 38 110 38L150 38 150 78Z"/></clipPath><clipPath id="g1b"><path d="M160 38 196 38C221 38 242 50 268 78L160 78Z"/></clipPath>
+<clipPath id="g2a"><path d="M46 78 60 49C64 42 70 41 78 41L118 40.500 118 78Z"/></clipPath><clipPath id="g2b"><path d="M127 40.500 207 40 207 78 127 78Z"/></clipPath><clipPath id="g2c"><path d="M216 40 261 40C292 40 314 53 342 78L216 78Z"/></clipPath>
+<clipPath id="g3a"><path d="M42 60 56 27C60 18 66 16 76 16L122 16 122 60Z"/></clipPath><clipPath id="g3b"><path d="M131 16 213 15 213 60 131 60Z"/></clipPath><clipPath id="g3c"><path d="M222 15 280 14.500C306 14.500 322 28 347 60L222 60Z"/></clipPath>
+<symbol id="car1" viewBox="0 0 400 184"><use href="#b1" fill="var(--paint)" stroke="#5E6C67" stroke-width="2"/><use href="#b1" fill="url(#shade)"/><path d="M58 78 75 50C81 42 93 38 110 38L150 38 150 78ZM160 38 196 38C221 38 242 50 268 78L160 78Z" fill="url(#glassy)"/><path d="M155 30V140M262 84C268 110 262 128 252 140" fill="none" stroke="#1C2422" stroke-opacity=".34" stroke-width="2.500"/><path d="M24 92C120 84 250 84 388 104" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.500"/><path d="M118 96H142M214 96H238" stroke="#1C2422" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/><path d="M116 152A40 40 0 0 0 40 142L40 152ZM358 152A40 40 0 0 0 280 142L280 152Z" fill="#1A211F"/><path d="M118 142H282V152H118Z" fill="#1A211F" fill-opacity=".75"/><path d="M350 90C372 94 385 101 391 111L362 108Z" fill="#F6F8F2" stroke="#6C7974" stroke-width="1.500"/><path d="M17 92 32 88 30 108 13 110Z" fill="#9B3A31"/><path d="M264 70C278 68 284 74 282 82L266 82Z" fill="var(--paint)" stroke="#1C2422" stroke-opacity=".45" stroke-width="2"/><use href="#w" x="78" y="148"/><use href="#w" x="318" y="148"/></symbol>
+<symbol id="car2" viewBox="0 0 490 184"><use href="#b2" fill="var(--paint)" stroke="#5E6C67" stroke-width="2"/><use href="#b2" fill="url(#shade)"/><path d="M46 78 60 49C64 42 70 41 78 41L118 40.500 118 78ZM127 40.500 207 40 207 78 127 78ZM216 40 261 40C292 40 314 53 342 78L216 78Z" fill="url(#glassy)"/><path d="M70 28C74 22 80 22 86 22H246C254 22 258 24 264 30" fill="none" stroke="#1A211F" stroke-width="4.500"/><path d="M122 32V126M211 32V141M334 84C340 110 334 128 324 141" fill="none" stroke="#1C2422" stroke-opacity=".34" stroke-width="2.500"/><path d="M22 92C150 84 310 84 468 104" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.500"/><path d="M174 96H198M284 96H308" stroke="#1C2422" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/><path d="M130 152A40 40 0 0 0 52 142L52 152ZM428 152A40 40 0 0 0 350 142L350 152Z" fill="#1A211F"/><path d="M130 142H352V152H130Z" fill="#1A211F" fill-opacity=".75"/><path d="M430 90C453 94 466 101 473 111L442 108Z" fill="#F6F8F2" stroke="#6C7974" stroke-width="1.500"/><path d="M16 90 32 86 30 110 12 112Z" fill="#9B3A31"/><path d="M338 70C352 68 358 74 356 82L340 82Z" fill="var(--paint)" stroke="#1C2422" stroke-opacity=".45" stroke-width="2"/><use href="#w" x="91" y="148"/><use href="#w" x="389" y="148"/></symbol>
+<symbol id="car3" viewBox="0 0 500 184"><use href="#b3" fill="var(--paint)"/><use href="#b3" fill="url(#shade)"/><path d="M42 60 56 27C60 18 66 16 76 16L122 16 122 60ZM131 16 213 15 213 60 131 60ZM222 15 280 14.500C306 14.500 322 28 347 60L222 60Z" fill="url(#glassy)"/><path d="M126 8V120M217 6V138M340 66C348 98 342 122 330 138" fill="none" stroke="#1C2422" stroke-opacity=".34" stroke-width="2.500"/><path d="M20 76C150 68 320 66 480 88" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.500"/><path d="M178 80H204M292 80H318" stroke="#1C2422" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/><path d="M139 149A43 43 0 0 0 53 138L53 149ZM436 149A43 43 0 0 0 350 138L350 149Z" fill="#1A211F"/><path d="M12 130 53 130 53 149 24 149C15 149 12 138 12 130ZM137 130H352V149H137ZM434 130H487V136C487 145 480 149 470 149H434Z" fill="#1A211F" fill-opacity=".72"/><path d="M446 70C468 75 479 82 484 94L456 90Z" fill="#F6F8F2" stroke="#6C7974" stroke-width="1.500"/><path d="M19 68 34 64 30 98 13 100Z" fill="#9B3A31"/><path d="M344 50C359 48 365 55 363 64L346 64Z" fill="var(--paint)" stroke="#1C2422" stroke-opacity=".45" stroke-width="2"/><use href="#w" x="96" y="146" transform="translate(96 146) scale(1.080) translate(-96 -146)"/><use href="#w" x="393" y="146" transform="translate(393 146) scale(1.080) translate(-393 -146)"/></symbol>
+<g id="person"><circle cy="-22" r="10.500"/><path d="M-17 24C-17 0-13-9 0-9S17 0 17 24Z"/></g>
+<g id="dog"><path d="M-16 22C-18 4-12-6-6-12L-9-26C-3-27 2-23 4-19 14-18 19-13 24-10 25-4 20-1 12-1 10 6 12 14 12 22Z"/><path d="M-9-26C-15-22-16-12-12-6-6-7-4-14-4-20Z" fill-opacity=".55" fill="#1C2422"/></g>
+<symbol id="pump" viewBox="0 0 22 46"><rect x="3" y="2" width="13" height="42" rx="3" fill="#E6EBE8"/><rect x="5.500" y="6" width="8" height="9" rx="1" fill="#0C6B4C"/><path d="M16 14C22 16 20 26 20 30S14 34 13 28" fill="none" stroke="#C3CCC8" stroke-width="2.200"/><rect x="0" y="43" width="19" height="3" fill="#C3CCC8"/></symbol>
+</defs></svg>
+
+<header class="bar">
+  <a data-copy="site.link_2" class="name" href="#trips">Voltaway Rentals</a>
+  <nav data-copy-aria-label="site.nav_aria_label" id="menu" data-nav aria-label="Main"><ul>
+    <li><a data-copy="site.link_3" href="#trips">Trips</a></li><li><a data-copy="site.link_4" href="#cars">Cars</a></li><li><a data-copy="site.link_5" href="#charging">Charging</a></li><li><a data-copy="site.link_6" href="#costs">What it costs</a></li><li><a data-copy="site.link_7" href="#pickup">Pick up</a></li>
+  </ul></nav>
+  <a data-copy="site.button" class="btn" href="#plan" data-action="primary">Plan my trip</a>
+  <button data-copy-aria-label="site.button_aria_label" data-menu-btn type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i aria-hidden="true"></i></button>
+</header>
+<main id="main">
+
+<!-- section:trips -->
+<section class="trips" id="trips" data-section="trips" data-signature>
+<div class="stage">
+  <div class="top">
+    <div class="say">
+      <h1 data-copy="trips.title">Tell us where. We'll tell you which car.</h1>
+      <p data-copy="trips.text">An electric car rental in Portland that starts with your trip, then matches you to a car and marks the charging stops.</p>
+      <div class="go"><a data-copy="trips.button" class="btn" href="#plan" data-action="primary">Plan my trip</a><a data-copy="trips.link" class="link" href="#cars">See the cars</a></div>
+    </div>
+    <div class="post">
+      <div class="sign" role="radiogroup" aria-labelledby="tripsleg">
+        <div class="leg"><span data-copy="trips.span" id="tripsleg">Trips people take</span><span data-copy="trips.span_2">about, in miles</span></div>
+        <label><input type="radio" name="trip" id="t1" value="1"><span data-copy="trips.span_3">Hood River and back</span><span data-copy="trips.span_4">125</span></label>
+        <label><input type="radio" name="trip" id="t2" value="2" checked><span data-copy="trips.span_5">Cannon Beach and back</span><span data-copy="trips.span_6">160</span></label>
+        <label><input type="radio" name="trip" id="t3" value="3"><span data-copy="trips.span_7">Bend, each way</span><span data-copy="trips.span_8">160</span></label>
+      </div>
+      <div class="plate" aria-live="polite">
+        <p data-copy="trips.text_2" class="for1">Any car, usually no charging stop.</p>
+        <p data-copy="trips.text_3" class="for2">The Small One should top up at the coast. The others usually needn't.</p>
+        <p data-copy="trips.text_4" class="for3">Over the mountains. Take the Long or Tall One, and charge in Bend before you return.</p>
+      </div>
+    </div>
+  </div>
+  <div class="view"><div class="pan">
+    <picture class="for1"><source media="(max-width:767px)" srcset="assets/gorge-phone.webp"><img data-copy-alt="trips.img_alt" src="assets/gorge.webp" width="1920" height="400" alt="A river bending below rocky, wooded cliffs"></picture>
+    <picture class="for2"><source media="(max-width:767px)" srcset="assets/coast-phone.webp"><img data-copy-alt="trips.img_alt_2" src="assets/coast.webp" width="1920" height="400" alt="A tall rock standing in front of a calm sea"></picture>
+    <picture class="for3"><source media="(max-width:767px)" srcset="assets/mountains-phone.webp"><img data-copy-alt="trips.img_alt_3" src="assets/mountains.webp" width="1920" height="400" alt="Snowy mountains behind a dry, golden plain"></picture>
+  </div></div>
+  <div class="road dark">
+    <div class="marks" aria-hidden="true"><div class="scale"><div class="in"><span data-copy="trips.span_9" class="mark a">Portland</span><span class="mark b"><span data-copy="trips.span_10" class="for1">Hood River</span><span data-copy="trips.span_11" class="for2">Cannon Beach</span><span data-copy="trips.span_12" class="for3">Bend</span></span><span data-copy="trips.span_13" class="mark c">Portland</span></div></div></div>
+    <div class="lane l1" style="--r:180;--paint:var(--car-small)"><p class="lab"><b data-copy="trips.b">The Small One</b> <span data-copy="trips.span_14">typically 180 miles</span></p>
+      <div class="track" aria-hidden="true"><div class="scale"><div class="in"><i class="d mild"></i><i class="d sure"></i><i class="d again mild"></i><i class="d again sure"></i><i class="dark-in"></i><i class="wipe"></i><i class="d out"></i><span class="plugpost"><svg><use href="#pump"/></svg></span><span class="auto"><svg viewBox="0 0 400 184"><use href="#car1"/></svg></span></div></div></div></div>
+    <div class="lane l2" style="--r:270;--paint:var(--car-long)"><p class="lab"><b data-copy="trips.b_2">The Long One</b> <span data-copy="trips.span_15">typically 270 miles</span></p>
+      <div class="track" aria-hidden="true"><div class="scale"><div class="in"><i class="d mild"></i><i class="d sure"></i><i class="d again mild"></i><i class="d again sure"></i><i class="dark-in"></i><i class="wipe"></i><i class="d out"></i><span class="plugpost"><svg><use href="#pump"/></svg></span><span class="auto"><svg viewBox="0 0 490 184"><use href="#car2"/></svg></span></div></div></div></div>
+    <div class="lane l3" style="--r:240;--paint:var(--car-tall)"><p class="lab"><b data-copy="trips.b_3">The Tall One</b> <span data-copy="trips.span_16">typically 240 miles</span></p>
+      <div class="track" aria-hidden="true"><div class="scale"><div class="in"><i class="d mild"></i><i class="d sure"></i><i class="d again mild"></i><i class="d again sure"></i><i class="dark-in"></i><i class="wipe"></i><i class="d out"></i><span class="plugpost"><svg><use href="#pump"/></svg></span><span class="auto"><svg viewBox="0 0 500 184"><use href="#car3"/></svg></span></div></div></div></div>
+    <div class="key">
+      <p class="k1"><i aria-hidden="true"></i><span data-copy="trips.span_17">Each dash is ten miles of battery. Range figures are typical for mild, dry weather and mixed driving, from full down to 10%.</span></p>
+      <p class="k2"><i aria-hidden="true"></i><span data-copy="trips.span_18">Cold, rain, hills, a loaded roof or steady highway speed can cut them by a fifth to a third.</span></p>
+      <p data-copy="trips.text_5" class="k3">The views are stand-ins, not the places named.</p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- /section:trips -->
+
+<div class="pair">
+<!-- section:worry -->
+<section class="worry hold dark" id="worry" data-section="worry">
+<div class="inner">
+  <svg class="night" viewBox="0 0 1440 940" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs><radialGradient id="beam" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#E9EEDF" stop-opacity=".42"/><stop offset=".5" stop-color="#C9D3C6" stop-opacity=".13"/><stop offset="1" stop-color="#C9D3C6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#161D1B"/><stop offset="1" stop-color="#26312D"/></linearGradient>
+    <linearGradient id="tar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2320"/><stop offset="1" stop-color="#39443F"/></linearGradient></defs>
+    <rect width="1440" height="400" fill="url(#sky)"/>
+    <path d="M0 402C160 380 260 392 420 366 560 344 640 372 760 352 880 330 960 372 1060 366 1180 358 1290 326 1440 344V402Z" fill="#101614"/>
+    <rect y="400" width="1440" height="540" fill="#121917"/>
+    <path d="M1076 400H1084L1500 940H560Z" fill="url(#tar)"/>
+    <path d="M1076 400 560 940H580L1077 400ZM1084 400 1500 940H1482L1083.500 400Z" fill="#8E9A95" fill-opacity=".55"/>
+    <ellipse cx="1040" cy="950" rx="560" ry="520" fill="url(#beam)"/>
+    <g fill="#fff"></g>
+  </svg>
+  <div class="words">
+    <h2 data-copy="worry.title">You aren't worried about electric cars.</h2>
+    <p data-copy="worry.text">You're worried about a dark road and a small number on the dashboard.</p>
+    <p data-copy="worry.text_2">Fair enough. Let's plan the road.</p>
+  </div>
+</div><i class="dim" aria-hidden="true"></i>
+</section>
+<!-- /section:worry -->
+
+<!-- section:cars -->
+<section class="cars over" id="cars" data-section="cars">
+  <div class="head"><h2 data-copy="cars.title">Ten Small, eight Long and six Tall.</h2><p data-copy="cars.text">Mack Delacroix, keeps all 24 cars clean, charged and rolling.</p></div>
+  <div class="lot">
+    <article class="bay" style="--paint:var(--car-small)">
+      <span class="drive"><svg data-copy-aria-label="cars.svg_aria_label" class="car" viewBox="0 0 400 184" role="img" aria-label="A small hatchback with four people in it"><use href="#car1"/><g clip-path="url(#g1a)" fill="#B4C3BD"><g class="hd" style="--n:0"><use href="#person" x="96" y="82" fill="#8FA19A"/></g><g class="hd" style="--n:1"><use href="#person" x="120" y="84"/></g></g><g clip-path="url(#g1b)" fill="#B4C3BD"><g class="hd" style="--n:2"><use href="#person" x="200" y="83" fill="#8FA19A"/></g><g class="hd" style="--n:3"><use href="#person" x="182" y="84"/></g></g></svg></span>
+      <h3 data-copy="cars.heading">The Small One</h3><p data-copy="cars.text_2" class="day">$62 a day</p>
+      <p data-copy="cars.text_3" class="what">Hatchback, 4 seats, typically 180 miles in mild, dry weather.</p>
+      <div data-copy-aria-label="cars.div_aria_label" class="fleet" data-n="10" data-car="1" role="img" aria-label="Ten small cars"></div>
+    </article>
+    <article class="bay" style="--paint:var(--car-long)">
+      <span class="drive"><svg data-copy-aria-label="cars.svg_aria_label_2" class="car" viewBox="0 0 490 184" role="img" aria-label="A wagon with five people and a dog in it"><use href="#car2"/><g clip-path="url(#g2a)" fill="#C9B79C"><g class="hd" style="--n:5"><use href="#dog" x="86" y="70"/></g></g><g clip-path="url(#g2b)" fill="#B4C3BD"><g class="hd" style="--n:0"><use href="#person" x="188" y="84" fill="#81938C"/></g><g class="hd" style="--n:1"><use href="#person" x="168" y="85" fill="#A0B0AA"/></g><g class="hd" style="--n:2"><use href="#person" x="147" y="86"/></g></g><g clip-path="url(#g2c)" fill="#B4C3BD"><g class="hd" style="--n:3"><use href="#person" x="264" y="85" fill="#8FA19A"/></g><g class="hd" style="--n:4"><use href="#person" x="244" y="86"/></g></g></svg></span>
+      <h3 data-copy="cars.heading_2">The Long One</h3><p data-copy="cars.text_4" class="day">$89 a day</p>
+      <p data-copy="cars.text_5" class="what">Wagon, 5 seats and room for a dog, typically 270 miles in mild, dry weather.</p>
+      <div data-copy-aria-label="cars.div_aria_label_2" class="fleet" data-n="8" data-car="2" role="img" aria-label="Eight wagons"></div>
+    </article>
+    <article class="bay" style="--paint:var(--car-tall)">
+      <span class="drive"><svg data-copy-aria-label="cars.svg_aria_label_3" class="car" viewBox="0 0 500 184" role="img" aria-label="A tall SUV with seven people in it"><use href="#car3"/><g clip-path="url(#g3a)" fill="#B4C3BD"><g class="hd" style="--n:0"><use href="#person" x="102" y="62" fill="#8FA19A"/></g><g class="hd" style="--n:1"><use href="#person" x="82" y="64"/></g></g><g clip-path="url(#g3b)" fill="#B4C3BD"><g class="hd" style="--n:2"><use href="#person" x="194" y="62" fill="#81938C"/></g><g class="hd" style="--n:3"><use href="#person" x="173" y="63" fill="#A0B0AA"/></g><g class="hd" style="--n:4"><use href="#person" x="152" y="64"/></g></g><g clip-path="url(#g3c)" fill="#B4C3BD"><g class="hd" style="--n:5"><use href="#person" x="272" y="62" fill="#8FA19A"/></g><g class="hd" style="--n:6"><use href="#person" x="251" y="64"/></g></g></svg></span>
+      <h3 data-copy="cars.heading_3">The Tall One</h3><p data-copy="cars.text_6" class="day">$118 a day</p>
+      <p data-copy="cars.text_7" class="what">SUV, 7 seats, typically 240 miles in mild, dry weather.</p>
+      <div data-copy-aria-label="cars.div_aria_label_3" class="fleet" data-n="6" data-car="3" role="img" aria-label="Six SUVs"></div>
+    </article>
+  </div>
+</section>
+<!-- /section:cars -->
+</div>
+
+<!-- section:charging -->
+<section class="charging" id="charging" data-section="charging">
+<div class="wrap"><div class="inner">
+  <picture class="plugpic"><source media="(max-width:767px)" srcset="assets/plug-phone.webp"><img data-copy-alt="charging.img_alt" src="assets/plug.webp" width="1240" height="1205" loading="lazy" alt="A white charging plug pushed into the side of a white car, its black cable hanging down"></picture>
+  <div class="answers">
+    <h2 data-copy="charging.title">Typically 30 to 40 minutes at a fast charger.</h2>
+    <dl>
+      <div><dt data-copy="charging.term">From 10% to 80%</dt><dd data-copy="charging.detail">Slower in the cold.</dd></div>
+      <div><dt data-copy="charging.term_2">What if a charger is out of order?</dt><dd data-copy="charging.detail_2">Call us and we'll find you another.</dd></div>
+      <div><dt data-copy="charging.term_3">What if I run out?</dt><dd data-copy="charging.detail_3">Call us. We arrange a tow to the nearest charger. The first 25 miles of towing are on us, then you pay the tow company's rate.</dd></div>
+      <div><dt data-copy="charging.term_4">Can I take the car to the snow?</dt><dd data-copy="charging.detail_4">Yes. Ask us for chains in winter, and expect much less range.</dd></div>
+    </dl>
+  </div>
+  <div class="cable" aria-hidden="true"></div>
+  <div class="gauge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="no"></i><i class="no"></i><span data-copy="charging.span" class="g1">10%</span><span data-copy="charging.span_2" class="g2">80%</span></div>
+</div>
+<div class="backup"><h3 data-copy="charging.heading">A printed trip sheet with your stops and a backup for each</h3><p data-copy="charging.text">Bronwyn Sato, trip planner. Writes the sheets.</p>
+  <figure><blockquote data-copy="charging.quote" class="quote">"The backup charger on the sheet saved us an hour. The first one was dead."</blockquote><figcaption data-copy="charging.caption">Emeka N., Seattle</figcaption></figure></div>
+</div>
+</section>
+<!-- /section:charging -->
+
+<!-- section:costs -->
+<section class="costs" id="costs" data-section="costs">
+<div class="inner">
+  <h2 data-copy="costs.title">Any car for seven days costs the same as six.</h2>
+  <ul class="week">
+    <li><b data-copy="costs.b">The Small One</b><span data-copy="costs.span">$62 a day</span><div class="days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span data-copy="costs.span_2" class="sum">$372</span></li>
+    <li><b data-copy="costs.b_2">The Long One</b><span data-copy="costs.span_3">$89 a day</span><div class="days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span data-copy="costs.span_4" class="sum">$534</span></li>
+    <li><b data-copy="costs.b_3">The Tall One</b><span data-copy="costs.span_5">$118 a day</span><div class="days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span data-copy="costs.span_6" class="sum">$708</span></li>
+  </ul>
+  <div class="terms">
+    <div class="inprice"><h3 data-copy="costs.heading">In the price</h3><ul><li data-copy="costs.item">Unlimited miles</li><li data-copy="costs.item_2">A full battery at pickup</li><li data-copy="costs.item_3">A charging card and a cable that live in the car</li><li data-copy="costs.item_4">Your trip sheet, printed</li></ul></div>
+    <div><h3 data-copy="costs.heading_2">Good to know</h3><ul><li data-copy="costs.item_5">Public charging is billed at cost after your trip, with no markup.</li><li data-copy="costs.item_6">Return below 20% and we add a flat $15.</li><li data-copy="costs.item_7">Drivers must be 23 or over with a valid license.</li><li data-copy="costs.item_8">We hold $250 on a credit card and release it after the return.</li><li data-copy="costs.item_9">Cancel free until 24 hours before pickup.</li></ul></div>
+  </div>
+</div>
+</section>
+<!-- /section:costs -->
+
+<div class="pair">
+<!-- section:pickup -->
+<section class="pickup hold" id="pickup" data-section="pickup">
+<div class="inner">
+  <h2 data-copy="pickup.title">We spend ten minutes on the pedal, the plug and the wipers.</h2>
+  <div class="wiperbox"><div class="glass">
+    <picture class="wet"><source media="(max-width:767px)" srcset="assets/view-wet-phone.webp"><img src="assets/view-wet.webp" width="1600" height="750" loading="lazy" alt=""></picture>
+    <picture class="clear"><source media="(max-width:767px)" srcset="assets/view-dry-phone.webp"><img data-copy-alt="pickup.img_alt" src="assets/view-dry.webp" width="1600" height="750" loading="lazy" alt="A river between green, rocky banks, seen through a windshield the wiper has just cleared"></picture>
+    <picture class="wetover" aria-hidden="true"><source media="(max-width:767px)" srcset="assets/view-wet-phone.webp"><img src="assets/view-wet.webp" width="1600" height="750" loading="lazy" alt=""></picture>
+    <i class="arm" aria-hidden="true"></i>
+  </div></div>
+  <div class="after">
+    <figure class="q"><blockquote data-copy="pickup.quote" class="quote">"Ten minutes in the parking lot and my dad was a convert. He's 81."</blockquote><figcaption data-copy="pickup.caption">Stacy H., Boise</figcaption></figure>
+    <div class="back"><p data-copy="pickup.text">Bring it back with at least 20% in the battery.</p><p data-copy="pickup.text_2">Every day, 7am to 7pm. After-hours returns any time, using the key drop.</p></div>
+    <div class="people"><p data-copy="pickup.text_3">Lorenzo Quade, owner. He once ran out of charge four blocks from home and built a company around it.</p></div>
+  </div>
+</div><i class="dim" aria-hidden="true"></i>
+</section>
+<!-- /section:pickup -->
+
+<!-- section:plan -->
+<section class="plan over" id="plan" data-section="plan">
+  <div class="sheet">
+    <div class="route"><div class="line" aria-hidden="true"><i></i></div>
+      <ul style="display:contents"><li><b data-copy="plan.b">Portland</b><span data-copy="plan.span">1450 Dynamo Street</span></li><li class="stop"><b data-copy="plan.b_2">Your stops</b><span data-copy="plan.span_2">We suggest a car and send your trip sheet, with charging stops marked.</span></li><li class="spare"><b data-copy="plan.b_3">A backup for each</b></li><li><b data-copy="plan.b_4">Back in Portland</b></li></ul></div>
+    <div class="ask">
+      <h2 data-copy="plan.title">Tell us where you're going, who's coming and what you're carrying.</h2>
+      <form data-mail action="mailto:go@voltaway.example" method="post" enctype="text/plain">
+        <div class="w"><label data-copy="plan.label" for="where">Where are you going?</label><input id="where" name="where" type="text" autocomplete="off" required aria-describedby="where-error"><p class="err" id="where-error"></p></div>
+        <div><label data-copy="plan.label_2" for="who">Who's coming?</label><input id="who" name="who" type="text" autocomplete="off"><p class="err" id="who-error"></p></div>
+        <div><label data-copy="plan.label_3" for="car">Which car, if you know?</label><input id="car" name="car" type="text" autocomplete="off"><p class="err" id="car-error"></p></div>
+        <div class="w"><label data-copy="plan.label_4" for="message">What are you carrying, and when?</label><textarea id="message" name="message" rows="2" required aria-describedby="message-error"></textarea><p class="err" id="message-error"></p></div>
+        <div><label data-copy="plan.label_5" for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error"></p></div>
+        <div><label data-copy="plan.label_6" for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="err" id="email-error"></p></div>
+        <div class="send"><button data-copy="plan.button" class="btn" type="submit">Plan my trip</button><p data-copy="plan.text">Opens your mail app, with your answers filled in.</p><p role="status"></p></div>
+      </form>
+      <script type="application/json" data-copy-json="plan.form">{"where":"Tell us where you're going.","name":"Add your name.","email":"Add an email address we can reply to.","message":"Tell us what you're carrying and when.","fix":"One or more answers are missing.","ready":"Your mail app should open now. Press send there to reach us.","subject":"Plan my trip"}</script>
+      <script>(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim() && (f.checked || !/^(radio|checkbox)$/.test(f.type))).map(f => `${(f.type === 'radio' && f.closest('fieldset')?.querySelector('legend') || form.querySelector(`label[for="${f.id}"]`)).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();</script>
+    </div>
+    <figure class="joelle"><blockquote data-copy="plan.quote" class="quote">"I spent the week before panicking and the trip not thinking about it once."</blockquote><figcaption data-copy="plan.caption">Joelle R., Chicago</figcaption></figure>
+  </div>
+  <footer class="end dark">
+    <p data-copy="plan.text_2" class="big">It's a car. It goes, it stops, it has cup holders. The rest takes ten minutes.</p>
+    <div class="home" aria-hidden="true"><i class="strip"></i><div class="trio"><svg viewBox="0 0 400 184" style="--paint:var(--car-small)"><use href="#car1"/></svg><svg viewBox="0 0 490 184" style="--paint:var(--car-long)"><use href="#car2"/></svg><svg viewBox="0 0 500 184" style="--paint:var(--car-tall)"><use href="#car3"/></svg></div></div>
+    <div class="foot"><p><b data-copy="plan.b_5">Voltaway Rentals</b><span data-copy="plan.span_3">1450 Dynamo Street, Portland, OR</span></p><p><b data-copy="plan.b_6">Call</b><a data-copy="plan.link" href="tel:5035550181">(503) 555-0181</a></p><p><b data-copy="plan.b_7">Write</b><a data-copy="plan.link_2" href="mailto:go@voltaway.example">go@voltaway.example</a></p><p><b data-copy="plan.b_8">Open</b><span data-copy="plan.span_4">Every day, 7am to 7pm</span></p></div>
+    <p data-copy="plan.text_3" class="demo">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p>
+  </footer>
+</section>
+<!-- /section:plan -->
+</div>
+</main>
+<script>
+(() => { const T = Tailor, $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], NS = 'http://www.w3.org/2000/svg';
+  // the lot: one small drawing per car
+  $$('.fleet').forEach(f => { const c = f.dataset.car, vb = { 1: '0 0 400 184', 2: '0 0 490 184', 3: '0 0 500 184' }[c];
+    f.innerHTML = Array.from({ length: +f.dataset.n }, () => `<svg viewBox="${vb}" aria-hidden="true"><use href="#car${c}"/></svg>`).join(''); });
+  // night road: nine dashes in perspective, nearest first
+  const g = $('.night g'), H = 400, VX = 1080; let far = 1;
+  for (let i = 0; i < 9; i++) { const y = d => H + 540 / d, x = (d, o) => VX + (-32 + o) / d * 1.550, a = 1 + i * .62, b = a + .3, p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', `M${x(a, -15)} ${y(a)}L${x(b, -15)} ${y(b)}L${x(b, 15)} ${y(b)}L${x(a, 15)} ${y(a)}Z`); p.setAttribute('class', 'dn'); p.style.setProperty('--n', 8 - i); g.append(p); }
+  const dn = $$('.dn');
+  T.add($('.worry'), s => { const p = s.phone ? 1 : s.map(.72, -.12); dn.forEach((d, i) => { const out = T.part(p, .04 + (8 - i) * .035, .12 + (8 - i) * .035), on = T.part(p, .56 + i * .035, .64 + i * .035); T.set(d, 'opacity', s.calm || s.phone ? '' : (1 - .88 * out + .88 * on).toFixed(2)); }); });
+
+  // 1. the road. m = miles driven; the dashes behind the bumper go out, and come back where the car charges.
+  const trips = $('.trips'), road = $('.road'), lanes = $$('.lane').map((l, i) => ({ l, i, move: [$('.auto', l), $('.wipe', l)], again: $$('.again', l), post: $('.plugpost', l) }));
+  const DATA = { 1: { half: 62.5, at: [] }, 2: { half: 80, at: [0] }, 3: { half: 160, at: [1, 2], stay: [0] } };
+  let pick = () => +$('input[name=trip]:checked').value, k = 1, run = 1, own = false, pinned = 0, seenY = 0;
+  T.measured(() => { k = $('.lane .scale').clientWidth / 330; road.style.setProperty('--drop', road.offsetHeight - $('.key').offsetHeight - 62 + 'px'); });
+  const miles = (p, half) => p < .42 ? half * smooth(p / .42) : p < .58 ? half : half + half * smooth((p - .58) / .42), smooth = t => t * t * (3 - 2 * t);
+  function draw(p) { const d = DATA[pick()]; lanes.forEach(({ i, move, again, post }) => { const m = d.stay?.includes(i) ? 0 : miles(p, d.half), c = d.at.includes(i) ? T.part(p, .43, .56) : 0;
+      move.forEach(e => T.set(e, 'transform', `translate3d(${(m * k).toFixed(1)}px,0,0)`)); T.set(post, 'opacity', d.at.includes(i) ? T.part(p, .2, .36).toFixed(2) : '0');
+      again.forEach(e => { T.set(e, 'opacity', c > 0 ? '1' : '0'); T.set(e, 'clipPath', `inset(0 ${((1 - c) * 100).toFixed(1)}% 0 0)`); }); }); }
+  const clear = () => lanes.forEach(({ move, again, post }) => [...move, ...again, post].forEach(e => { T.set(e, 'transform', ''); T.set(e, 'opacity', ''); T.set(e, 'clipPath', ''); }));
+  const state = () => own ? T.part(run, 0, 1) : pinned;
+  T.add(trips, s => { if (T.native) return; const flat = s.h < s.vh * 1.4; pinned = s.calm ? 1 : flat ? s.map(.25, -.55) : T.part(s.pin, .03, .9); if (own && Math.abs(s.y - seenY) > 40) own = false;
+    draw(state()); T.set($('.pan'), 'transform', s.calm ? '' : `translate3d(${(-state() * 9).toFixed(2)}%,0,0)`); });
+  // a pick on the sign drives that trip at once; the next scroll takes the wheel back
+  T.tick($('.stage'), dt => { if (own && run < 1 && !T.native) { run = Math.min(1, run + dt / 4.2); draw(run); T.set($('.pan'), 'transform', `translate3d(${(-run * 9).toFixed(2)}%,0,0)`); } });
+  $$('input[name=trip]').forEach(r => r.addEventListener('change', () => { if (T.native) return clear(); own = !T.calm; run = 0; seenY = scrollY; draw(state()); T.remeasure(); }));
+  matchMedia('(max-width: 767px)').addEventListener('change', () => { clear(); T.remeasure(); });
+
+  // 3. cars drive into their bays, then the seats fill
+  $$('.bay').forEach((b, i) => { const d = $('.drive', b), h = $$('.hd', b); T.add(b, s => { const p = s.map(1.02, s.phone ? .4 : .2), q = T.ease(T.part(p, i * .07, .5 + i * .07));
+    T.set(d, 'transform', s.calm || T.native || q === 1 ? '' : `translate3d(${((q - 1) * 108).toFixed(1)}%,0,0)`); h.forEach(e => { const n = +e.style.getPropertyValue('--n'), t = T.ease(T.part(p, .5 + i * .04 + n * .045, .68 + i * .04 + n * .045)); T.set(e, 'transform', s.calm || T.native || t === 1 ? '' : `translateY(${((1 - t) * 46).toFixed(1)}px)`); }); }); });
+
+  // 4. the cable leaves the photo and fills the gauge
+  const cable = $('.cable'), cells = $$('.gauge i:not(.no)'); $$('.gauge i').forEach((c, i) => c.style.setProperty('--n', i));
+  T.add($('.gauge'), s => { const p = s.map(1, .42), c = T.part(p, 0, .38); T.set(cable, 'clipPath', s.calm || T.native || c === 1 ? '' : `inset(0 ${((1 - T.part(c, .3, 1)) * 100 * .9).toFixed(1)}% ${((1 - T.part(c, 0, .35)) * 100).toFixed(1)}% 0)`);
+    cells.forEach((e, i) => T.set(e, 'cssText', '')); cells.forEach((e, i) => { const t = i ? T.part(p, .38 + i * .07, .46 + i * .07) : 1; e.style.setProperty('--e', s.calm || T.native ? '0%' : ((t - 1) * 101).toFixed(1) + '%'); }); });
+
+  // 5. six days, then the seventh
+  $$('.week li').forEach(l => { const d = $$('.days i', l); d.forEach((e, i) => e.style.setProperty('--n', i)); T.add(l, s => { const p = s.map(.96, .5); d.forEach((e, i) => { const t = T.ease(T.part(p, i * .1, .3 + i * .1)); T.set(e, 'transform', s.calm || T.native || t === 1 ? '' : `translate3d(${((t - 1) * 760).toFixed(0)}%,0,0)`); }); }); });
+
+  // 6. the wiper
+  const glass = $('.glass'); T.add(glass, s => { const a = s.calm || T.native ? 146 : 146 * s.map(.72, .12); T.set(glass, 'opacity', ''); if (glass._a !== a) { glass._a = a; $('.clear').style.setProperty('--a', a.toFixed(1) + 'deg'); $('.arm').style.setProperty('--a', a.toFixed(1) + 'deg'); } });
+
+  // 7. the route runs down the sheet; the cars come home
+  const line = $('.line'); T.add($('.sheet'), s => { const p = s.map(.8, -.05); T.set(line, 'transform', s.calm || T.native ? '' : `translate3d(0,${((p - 1) * 100).toFixed(1)}%,0)`); T.set(line.firstElementChild, 'transform', s.calm || T.native ? '' : `translate3d(0,${((1 - p) * 100).toFixed(1)}%,0)`); });
+  T.add($('.home'), s => { const p = T.ease(s.map(1.05, .5)); T.set($('.trio'), 'transform', s.calm || T.native || p === 1 ? '' : `translate3d(${((p - 1) * 130).toFixed(1)}%,0,0)`); });
+
+  T.rise($('.worry')); T.rise($('.pickup')); T.cover($('.worry'), $('.cars')); T.rise($('.charging')); T.rise($('.costs'), .1); T.cover($('.pickup'), $('.plan'));
+})();
+</script>
+</body>
+</html>

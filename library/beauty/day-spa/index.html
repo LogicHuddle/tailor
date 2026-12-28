@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-copy="site.title">Stillfern Spa, Nelson, New Zealand: three quiet hours, no phones</title>
+<meta data-copy-content="site.description" name="description" content="A small day spa in Nelson that admits eight guests at a time for three quiet hours, with every phone left in a cedar box at the door.">
+<meta name="theme-color" content="#1D1C19">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D1C19'/%3E%3Cpath d='M9 11l4-5h6l4 5v15H9z' fill='%23C99A6B'/%3E%3Ccircle cx='16' cy='11' r='2' fill='%231D1C19'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Mulish:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#1D1C19;--surface:#292723;--deep:#151412;--ink:#ECE8DF;--ink-2:#B9B2A5;--rule:#45413A;--accent:#C99A6B;--on-accent:#1D1C19;--slot:#0F0E0C;
+  --display:"Faculty Glyphic","Gill Sans",sans-serif;--body:"Mulish","Avenir Next",sans-serif;
+  --boards:url(assets/boards.webp);
+  --bar:68px;--gut:clamp(20px,4vw,64px);--ease:cubic-bezier(.2,.7,.2,1);
+}
+@media(max-width:767px){:root{--boards:url(assets/boards-phone.webp);--bar:60px}}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{background:var(--ground);scroll-padding-top:var(--bar)}
+body{background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--body)}
+h1,h2,h3,.big{font-family:var(--display);font-weight:400;letter-spacing:-.015em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(38px,4.6vw,66px)}
+h3{font-size:clamp(24px,2.1vw,30px);line-height:1.2}
+p{text-wrap:pretty}
+.soft{color:var(--ink-2)}
+.wrap{padding-inline:var(--gut);max-width:1560px;margin-inline:auto}
+.skip{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+section[id]{scroll-margin-top:var(--bar)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none;border:0;border-radius:8px;cursor:pointer;transition:background-color .2s,transform .16s var(--ease)}
+.btn:active{transform:scale(.97)}
+.link{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--accent)}
+@media(hover:hover){.btn:hover{background:#D9AE82}.link:hover,.bar nav a:hover{color:var(--accent)}}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:30;height:var(--bar);background:var(--ground);display:flex;align-items:center;justify-content:space-between;gap:20px;padding-inline:var(--gut)}
+.name{font:400 22px/1.1 var(--display);text-decoration:none;min-height:44px;display:flex;align-items:center;min-width:0}
+.bar ul{display:flex;align-items:center;gap:30px}
+.bar nav a{text-decoration:none;font-size:16px;min-height:44px;display:flex;align-items:center}
+.bar nav a[aria-current]{color:var(--accent)}
+.bar nav .btn{min-height:44px;padding:6px 18px;color:var(--on-accent)!important}
+[data-menu-btn]{align-items:center;gap:10px;min-height:44px;min-width:44px;padding:0 4px;background:none;border:0;font-size:16px;font-weight:600;cursor:pointer;flex:none}
+[data-menu-btn] i{width:20px;height:9px;border-block:2px solid var(--accent)}
+@media(max-width:999px){#menu{background:var(--ground);flex-direction:column;align-items:stretch!important;gap:0!important;padding:18px var(--gut) 40px}
+  #menu a:not(.btn){font:400 28px/1.2 var(--display);min-height:64px}#menu .btn{margin-top:22px;min-height:54px}
+  html:not(.js) .bar{height:auto;flex-wrap:wrap}}
+
+/* 1 the box at the door */
+.hero{background:var(--ground)}
+.stage{position:relative}
+.say{display:grid;gap:22px 5vw;padding-top:22px;padding-bottom:30px}
+h1{font-size:clamp(46px,14.6vw,70px);line-height:1.02}
+h1 span{display:block}
+.lede{font-size:18px;max-width:34em}
+.acts{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center}
+.when{font-size:16px;color:var(--ink-2)}
+.rack{position:relative;height:clamp(84px,24vw,170px);padding-inline:max(var(--gut),calc((100% - 1560px)/2 + var(--gut)))}
+.row{display:grid;grid-template-columns:repeat(8,1fr)}
+.rack::before{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(var(--slot),#080706);border-top:3px solid #33291f}
+.rack .row{position:relative;height:100%}
+.slot{display:flex;justify-content:center;align-items:flex-start;height:100%}
+.ph{position:relative;display:block;width:84%;max-width:136px}
+.ph svg{width:100%;height:auto}
+.slot:nth-child(3n+2) .ph{top:7%}.slot:nth-child(4n+3) .ph{top:12%}.slot:nth-child(5n) .ph{top:3%}
+.off{position:absolute;inset:0;background:#100f0d;opacity:0;border-radius:13%/6.5%}
+.wall{position:relative;z-index:2;border-top:5px solid #8d6a4b;background:#33271d var(--boards) center top/cover;display:flex;flex-direction:column;}
+.hooks{width:100%;padding-top:20px}
+.hook{display:flex;justify-content:center}
+.tag{position:relative;display:flex;align-items:flex-end;justify-content:center;width:clamp(32px,4.6vw,66px);aspect-ratio:.76;padding-bottom:9%;--tag:var(--accent);background:linear-gradient(130deg,transparent 15%,var(--tag) 15.6%) left/60% 100% no-repeat,linear-gradient(230deg,transparent 15%,var(--tag) 15.6%) right/60% 100% no-repeat;color:var(--on-accent);font:400 clamp(18px,2.5vw,36px)/1 var(--display);transform-origin:50% 12%}
+.tag::before{content:"";position:absolute;top:9%;left:50%;width:17%;aspect-ratio:1;margin-left:-8.5%;border-radius:50%;background:#1a130d}
+.wall blockquote{width:100%;margin-block:auto;padding-block:40px 64px}
+.wall .big{font-size:clamp(34px,5vw,76px);line-height:1.14;max-width:16.5em}
+.wall p+p{margin-top:26px}
+@media(max-width:767px){.rack,.hooks{padding-inline:12px}.ph{width:92%}}
+.nb{white-space:nowrap}
+@keyframes buzz{0%,100%{transform:none}12%,36%,60%,84%{transform:translateX(-2.5%) rotate(-1.1deg)}24%,48%,72%{transform:translateX(2.5%) rotate(1.1deg)}}
+@media(prefers-reduced-motion:no-preference){.ph svg{animation:buzz .42s linear calc(.5s + var(--i)*.31s) 2 backwards}}
+@media(min-width:768px){
+  .say{grid-template-columns:1.25fr 1fr;align-items:end;padding-top:min(3.5vh,34px);padding-bottom:min(5vh,48px)}
+  h1{font-size:min(7.5vw,12.2vh,122px)}
+  .rack{height:26vh}
+  .ph{width:72%;max-width:16vh}
+  .hooks{padding-top:26px}
+  .js:not(.calm) .hero{height:270vh}
+  .js:not(.calm) .stage{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));overflow:clip}
+  .js:not(.calm) .wall{height:calc(100vh - var(--bar));min-height:0}
+}
+.native .ph{animation:sink linear both;animation-timeline:scroll(root);animation-range:calc(20px + var(--i)*24px) calc(150px + var(--i)*24px)}
+@keyframes sink{to{transform:translateY(118%)}}
+
+/* 2 how it works */
+.visit{padding-block:clamp(72px,11vw,170px) clamp(56px,8vw,120px)}
+.visit .wrap{display:grid;gap:36px}
+.shot{overflow:hidden;border-radius:6px;background:var(--surface)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.visit .shot{aspect-ratio:4/5}
+.note{font-size:16px;color:var(--ink-2);margin-top:14px}
+.steps li{display:grid;grid-template-columns:44px 1fr;padding-block:26px}
+.steps b{font:400 26px/1.3 var(--display);color:var(--accent)}
+.steps p{font:400 clamp(25px,2.7vw,40px)/1.28 var(--display);letter-spacing:-.008em;max-width:17em}
+.bell{width:58px;height:84px;margin-top:26px;transform-origin:50% 0}
+@media(min-width:768px){.visit .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:8vw}.visit h2{grid-column:1/-1}
+  .hold2{position:sticky;top:calc(var(--bar) + 32px);align-self:start}.visit .shot{aspect-ratio:auto;height:min(68vh,640px)}
+  .steps li{min-height:46vh;align-content:start;padding-block:0 6vh}.steps li:last-child{min-height:0;padding-bottom:0}}
+.native .bell{animation:ring linear both;animation-timeline:view();animation-range:cover 12% cover 80%}
+@keyframes ring{15%{transform:rotate(17deg)}32%{transform:rotate(-14deg)}50%{transform:rotate(10deg)}67%{transform:rotate(-6deg)}84%{transform:rotate(3deg)}}
+
+/* 3 rooms */
+.rooms{overflow:clip;padding-block:clamp(56px,7vw,110px) clamp(64px,9vw,140px)}
+.num{font:400 clamp(150px,27vw,430px)/.8 var(--display);letter-spacing:-.05em;display:block}
+.deg{font-size:19px;color:var(--ink-2);max-width:22em;margin-top:10px}
+.hot{position:relative;margin-top:26px}
+.fern{display:block;width:165%;height:auto;max-width:none;margin-left:-26%;transform-origin:100% 30%}
+.cold{margin-top:64px}
+.cut{overflow:hidden;border-bottom:2px solid var(--accent);padding-top:clamp(26px,3vw,48px)}
+.hot .num{margin-bottom:.14em}
+.more{display:grid;gap:34px;margin-top:80px}
+.more .shot{aspect-ratio:1/1.02}
+.more li{padding-block:24px;border-top:1px solid var(--rule)}.more li:last-child{border-bottom:1px solid var(--rule)}
+.more li p{font-size:18px;color:var(--ink-2);margin-top:6px}
+@media(min-width:768px){
+  .hot{margin-top:0;min-height:50vw;display:flex;align-items:flex-end}
+  .hot picture{position:absolute;right:-14vw;top:-9vw;width:74vw}.fern{width:100%;margin:0}
+  .hot .words{position:relative;z-index:1;background:radial-gradient(closest-side,var(--ground) 55%,transparent);padding:60px 90px 40px 0;margin-left:0}
+  .cold{display:grid;grid-template-columns:1fr 1fr;align-items:end;margin-top:5vw}.cold .words{padding:0 0 0 5vw;order:2}
+  .more{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:7vw;align-items:center;margin-top:120px}
+}
+.native .fern{animation:lean linear both;animation-timeline:view()}
+@keyframes lean{from{transform:rotate(-7deg)}to{transform:rotate(3deg)}}
+.native .cold .num{animation:dunk linear both;animation-timeline:view();animation-range:cover 18% cover 58%}
+@keyframes dunk{0%,18%{transform:none}48%{transform:translateY(96%)}76%,100%{transform:none}}
+
+/* 4 quiet */
+.quiet{background:var(--deep);padding-block:clamp(80px,12vw,190px)}
+.quiet .big{font-size:clamp(34px,5vw,74px);line-height:1.14;max-width:15em}
+.who{color:var(--ink-2);margin-top:22px;font-size:17px}
+.marks{display:flex;gap:clamp(8px,1.7vw,26px);margin-bottom:clamp(36px,5vw,76px)}
+.marks i{width:clamp(18px,2.5vw,36px);aspect-ratio:.49;border-radius:16%/8%;border:1.5px solid #6d675c;position:relative;overflow:hidden}
+.marks i::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:var(--on,0)}
+.calm .marks i::after{opacity:.8}
+.others{display:grid;gap:44px;margin-top:clamp(64px,9vw,140px)}
+.others p:first-child{font:400 clamp(22px,1.9vw,28px)/1.4 var(--display);max-width:21em}
+.others .who{margin-top:14px}
+@media(min-width:768px){.others{grid-template-columns:1fr 1fr;gap:6vw;margin-left:16vw}}
+.native .marks{view-timeline:--reach block}
+.native .marks i::after{animation:blink linear both;animation-timeline:--reach;animation-range:cover calc(14% + var(--i)*3.6%) cover calc(26% + var(--i)*3.6%)}
+@keyframes blink{0%,100%{opacity:0}40%,60%{opacity:1}}
+
+/* 5 sessions */
+.sessions{background:var(--surface);padding-block:clamp(72px,9vw,140px)}
+.grid{display:grid;gap:44px}
+.times{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(26px,4vw,60px)}
+.times li{font:400 clamp(44px,10.5vw,168px)/1 var(--display);letter-spacing:-.03em}
+.price{display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding-block:24px;border-top:1px solid #57524a}
+.price span:first-child{font:400 clamp(22px,2.1vw,30px)/1.25 var(--display);max-width:15em}
+.price span:last-child{font:400 clamp(38px,4.4vw,64px)/1 var(--display);color:var(--accent)}
+.inc h3{margin-bottom:14px}.inc li{padding-block:9px;padding-left:24px;position:relative}
+.inc li::before{content:"";position:absolute;left:0;top:19px;width:9px;height:12px;background:var(--accent);clip-path:polygon(24% 0,76% 0,100% 20%,100% 100%,0 100%,0 20%)}
+@media(min-width:768px){.sessions .grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:8vw;row-gap:72px}.sessions .head{grid-column:1/-1}}
+.native .times li{animation:lift linear both;animation-timeline:view();animation-range:entry 0% cover calc(24% + var(--i)*5%)}
+@keyframes lift{from{transform:translateY(calc(26px + var(--i)*22px))}}
+
+/* 6 treatments */
+.treat{padding-block:clamp(80px,10vw,160px);overflow:clip}
+.two{margin-top:44px;border-top:1px solid var(--rule)}
+.two li{padding-block:34px;border-bottom:1px solid var(--rule)}
+.two .in{display:grid;gap:12px}
+.two h3{font-size:clamp(28px,3.5vw,52px);line-height:1.12;max-width:15em}
+.two .cost{font:400 clamp(38px,4.4vw,64px)/1 var(--display);color:var(--accent)}
+.ahead{margin-top:34px;font-size:19px;max-width:38em}
+@media(min-width:768px){.two .in{grid-template-columns:7fr 3fr 2fr;align-items:baseline;column-gap:4vw}.two .cost{text-align:right}.two li{padding-block:46px}}
+.native .two .in{animation:part linear both;animation-timeline:view();animation-range:entry 0% cover 34%}
+.native .two li:last-child .in{animation-name:part2}
+@keyframes part{from{transform:translateX(-34px)}}@keyframes part2{from{transform:translateX(34px)}}
+
+/* 7 before you come */
+.before{padding-block:clamp(48px,6vw,90px) clamp(80px,11vw,170px)}
+.health{position:relative;padding-left:26px;font:400 clamp(24px,2.3vw,33px)/1.34 var(--display);max-width:24em}
+.health i{position:absolute;left:0;top:6px;bottom:6px;width:4px;background:var(--accent);transform-origin:0 0}
+.rules{margin-top:40px}.rules li{padding-block:18px;border-top:1px solid var(--rule);font-size:18px}
+.faq{display:grid;gap:30px 5vw;margin-top:52px}.faq h3{font-size:23px}.faq dt{font:400 23px/1.25 var(--display)}.faq dd{color:var(--ink-2);margin-top:6px}
+.owner{margin-top:22px;max-width:20em;color:var(--ink-2)}
+@media(min-width:768px){.before .grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:7vw}.faq{grid-template-columns:1fr 1fr}}
+.native .health i{animation:grow linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+@keyframes grow{from{transform:scaleY(0)}}
+
+/* 8 the box again */
+.book{background:linear-gradient(rgba(18,13,9,.5),rgba(18,13,9,.5)),#33271d var(--boards) center/cover;border-top:5px solid #8d6a4b;padding-block:clamp(56px,6vw,96px) clamp(64px,7vw,110px)}
+.book h2{max-width:12em}
+fieldset{border:0;padding:0;min-width:0}
+legend,.f label{font-weight:600;padding:0;margin-bottom:8px;display:block}
+.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px;margin-top:8px}
+.pick{position:relative;display:flex;justify-content:center;padding:10px 4px;cursor:pointer;min-height:44px}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.pick .tag{width:clamp(54px,6vw,84px);font-size:clamp(28px,3.2vw,46px);--tag:#5d4835;color:var(--ink);transition:transform .35s var(--ease),color .2s;pointer-events:none}
+.pick input:checked+.tag{--tag:var(--accent);color:var(--on-accent);transform:translateY(-8px)}
+.pick:has(:focus-visible){outline:2px solid var(--ink);outline-offset:0;border-radius:6px}
+.pick:active .tag{transform:scale(.96)}
+.book form{display:grid;gap:26px;margin-top:38px}
+.f input,.f select,.f textarea{width:100%;min-height:54px;padding:13px 16px;font-size:17px;background:var(--ground);border:1px solid #8b7a68;border-radius:6px;color:var(--ink)}
+.f textarea{min-height:120px;resize:vertical;display:block}
+.f select{appearance:none;background:var(--ground) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23C99A6B' stroke-width='2'/%3E%3C/svg%3E") right 18px center/14px 9px no-repeat}
+.err{color:#F0C39B;font-size:16px;min-height:0}.err:not(:empty){margin-top:6px}
+[aria-invalid]{border-color:var(--accent)!important}
+.send{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+.fine{max-width:36em}.fine p+p{margin-top:8px}
+@media(min-width:768px){.picks{grid-template-columns:repeat(8,1fr)}.book form{grid-template-columns:repeat(4,1fr);gap:30px 24px}.wide{grid-column:1/-1}.half{grid-column:span 2}}
+.native .picks .tag{animation:hang linear backwards;animation-timeline:view();animation-range:entry 0% cover 26%}
+@keyframes hang{from{rotate:-9deg}}
+.dusk{position:relative;overflow:hidden;background:var(--slot)}
+.dusk img{width:100%;height:min(150vw,82svh);object-fit:cover;transform-origin:50% 60%}
+.dusk .wrap{padding-block:34px 60px}
+.dusk .big{font-size:clamp(27px,3vw,44px);line-height:1.25;max-width:17em}
+@media(min-width:768px){.dusk img{height:92vh}}
+.native .dusk img{animation:settle linear both;animation-timeline:view()}
+@keyframes settle{from{transform:scale(1.12)}to{transform:none}}
+footer{background:var(--slot);padding-block:10px 56px;font-size:16px;color:var(--ink-2)}
+footer .wrap{display:grid;gap:22px}
+@media(min-width:768px){footer .wrap{grid-template-columns:auto auto 1fr;gap:6vw;align-items:start}footer .demo{justify-self:end;max-width:27em}}
+</style>
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+addEventListener('DOMContentLoaded',()=>{ const T=Tailor,$=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)],f=(v,n=1)=>v.toFixed(n);
+  // the box: phones go in one by one, then the cedar rises over the screen
+  const hero=$('.hero'),stage=$('.stage'),wall=$('.wall'),rack=$('.rack'),say=$('.say'),ph=$$('.rack .ph'),off=$$('.rack .off'),tags=$$('.hooks .tag'); let up=0,dip=1;
+  T.measured(()=>{up=wall.offsetTop;dip=rack.offsetHeight*1.18;});
+  T.add(hero,s=>{ const p=s.calm?.2:s.phone?T.clamp(s.y/(s.vh*.45)):s.pin;
+    const span=s.phone?.86:.56,step=span/11;
+    ph.forEach((e,i)=>{ const t=T.part(p,.02+i*step,.02+(i+3.6)*step),k=t*t*(3-2*t);
+      T.set(e,'transform',k?`translate3d(0,${f(k*dip)}px,0)`:''); T.set(off[i],'opacity',f(T.clamp(t*1.7),2));
+      const w=T.part(p,.02+(i+2.6)*step,.02+(i+6.5)*step); T.set(tags[i],'transform',w>0&&w<1?`rotate(${f(Math.sin(w*13)*15*(1-w))}deg)`:''); });
+    if(s.calm||s.phone){T.set(wall,'transform','');T.set(say,'opacity','');return;}
+    const r=T.part(p,.56,.88),e=r*r*(3-2*r); T.set(wall,'transform',e?`translate3d(0,${f(-e*up)}px,0)`:''); T.set(say,'opacity',f(1-T.part(p,.6,.74),2)); T.set(say,'visibility',p>.745?'hidden':'');
+  });
+  // how it works: a step gives up its light once it is read; the small bell answers the last one
+  $$('.steps li').forEach((li,i,all)=>T.add(li,s=>{ if(s.phone||i===all.length-1)return; T.set(li,'opacity',s.calm?'1':f(1-.42*s.map(.3,.06),2)); }));
+  const bell=$('.bell'); T.add(bell,s=>{ const p=s.calm?0:s.map(.92,.2); T.set(bell,'transform',p>0&&p<1?`rotate(${f(Math.sin(p*20)*20*(1-p))}deg)`:''); });
+  const cabin=$('.visit .shot img'); T.add($('.visit'),s=>{ if(s.phone)return; T.set(cabin,'transform',s.calm?'':`scale(${f(1.14-.14*T.clamp((s.y+s.vh-s.top)/(s.h+s.vh)),4)})`); });
+  // rooms: the heat rises, the cold plunge goes under and comes straight back
+  const fern=$('.fern'),hot=$('.hot .words'),cold=$('.cold .num');
+  T.add($('.hot'),s=>{ const p=s.map(1,-.7); T.set(fern,'transform',s.calm?'':`rotate(${f(-9+11*p,2)}deg)`); T.set(hot,'transform',s.calm||s.phone?'':`translate3d(0,${f((1-s.map(1,.1))*s.vh*.16)}px,0)`); });
+  T.add($('.cold'),s=>{ const p=s.map(.72,.16),d=p<.42?T.part(p,.05,.42):1-T.part(p,.52,.82),k=d*d*(3-2*d); T.set(cold,'transform',s.calm||!k?'':`translate3d(0,${f(k*104)}%,0)`); });
+  const win=$('.more .shot img'); T.add($('.more'),s=>{ if(!s.phone)T.set(win,'transform',s.calm?'':`scale(${f(1.12-.12*s.map(1,0),4)})`); });
+  // eleven reaches, then none
+  const m=$('.marks'),ms=$$('i',m); T.add(m,s=>{ if(s.calm)return; const p=s.map(.9,.3)*13.4; ms.forEach((e,i)=>{ const d=p-i; e.style.setProperty('--on',f(d<=0?0:d<.8?d/.8:d<1.6?1:T.clamp(1-(d-1.6)/.8),2)); }); });
+  // three times of day come level
+  const tm=$$('.times li'); T.add($('.times'),s=>{ if(s.phone&&T.native)return; const p=T.ease(s.map(1,.5)); tm.forEach((e,i)=>T.set(e,'transform',p<1?`translate3d(0,${f((1-p)*(30+i*46))}px,0)`:'')); });
+  T.rise($('.sessions'),.06); T.rise($('.treat'),.12); T.rise($('.before'),.13); T.rise($('#book .book'),.13);
+  // the last two quotes settle, one after the other; the rules fall into line
+  $$('.others figure').forEach((e,i)=>T.add(e.parentElement,s=>{ if(s.phone)return; const p=T.ease(T.clamp(s.map(1,.3)*1.4-i*.4)); T.set(e,'transform',p<1?`translate3d(0,${f((1-p)*(70+i*50))}px,0)`:''); }));
+  $$('.rules li').forEach((e,i)=>T.add(e.parentElement,s=>{ if(s.phone)return; const p=T.ease(T.clamp(s.map(1,.5)*1.5-i*.25)); T.set(e,'transform',p<1?`translate3d(${f((1-p)*(30+i*22))}px,0,0)`:''); }));
+  $$('.faq>div').forEach((e,i)=>T.add(e.parentElement,s=>{ if(s.phone)return; const p=T.ease(T.clamp(s.map(1.05,.35)*1.6-i*.2)); T.set(e,'transform',p<1?`translate3d(0,${f((1-p)*(36+i*12))}px,0)`:''); }));
+  $$('.two .in').forEach((e,i)=>T.add(e.parentElement,s=>{ const p=T.ease(s.map(1,.55)); T.set(e,'transform',p<1?`translate3d(${f((1-p)*(i?1:-1)*(s.phone?34:48))}px,0,0)`:''); }));
+  const bar=$('.health i'); T.add(bar.parentElement,s=>T.set(bar,'transform',`scaleY(${f(s.map(.95,.5),3)})`));
+  const pk=$$('.picks .tag'); T.add($('.picks'),s=>{ const p=s.map(1,.55); pk.forEach((e,i)=>T.set(e,'rotate',p<1?f(Math.sin(p*9+i*.5)*10*(1-p))+'deg':'')); });
+  const dusk=$('.dusk img'); T.add($('.dusk'),s=>T.set(dusk,'transform',s.calm?'':`scale(${f(1.12-.12*s.map(1,0),4)})`));
+});
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="case"><rect x="1.5" y="1.5" width="97" height="203" rx="13" fill="#0B0A09" stroke="#6A645A" stroke-width="2"/></g>
+<g id="ph1"><use href="#case"/><rect x="6" y="6" width="88" height="194" rx="9" fill="#CFC9BC"/><rect x="38" y="10" width="24" height="6" rx="3" fill="#0B0A09"/><g fill="#F3F0E8"><rect x="11" y="26" width="78" height="30" rx="7"/><rect x="11" y="61" width="78" height="30" rx="7"/><rect x="11" y="96" width="78" height="30" rx="7"/></g><g fill="#8D8678"><rect x="17" y="33" width="15" height="15" rx="4"/><rect x="38" y="34" width="34" height="4" rx="2"/><rect x="38" y="43" width="44" height="4" rx="2" opacity=".55"/><rect x="17" y="68" width="15" height="15" rx="4"/><rect x="38" y="69" width="26" height="4" rx="2"/><rect x="38" y="78" width="40" height="4" rx="2" opacity=".55"/><rect x="17" y="103" width="15" height="15" rx="4"/><rect x="38" y="104" width="38" height="4" rx="2"/><rect x="38" y="113" width="30" height="4" rx="2" opacity=".55"/></g></g>
+<g id="ph2"><use href="#case"/><rect x="6" y="6" width="88" height="194" rx="9" fill="#E9E5DB"/><rect x="38" y="10" width="24" height="6" rx="3" fill="#0B0A09"/><g fill="#BDB6A8"><rect x="12" y="28" width="50" height="15" rx="7"/><rect x="12" y="47" width="38" height="15" rx="7"/><rect x="12" y="92" width="56" height="15" rx="7"/></g><rect x="40" y="68" width="48" height="18" rx="8" fill="#6B6559"/><g fill="#BDB6A8"><circle cx="18" cy="118" r="4"/><circle cx="30" cy="118" r="4"/><circle cx="42" cy="118" r="4"/></g></g>
+<g id="ph3"><use href="#case"/><rect x="6" y="6" width="88" height="194" rx="9" fill="#4A463E"/><rect x="38" y="10" width="24" height="6" rx="3" fill="#0B0A09"/><circle cx="50" cy="56" r="20" fill="#B9B2A5"/><circle cx="50" cy="50" r="7" fill="#4A463E"/><path d="M36 68a14 12 0 0 1 28 0" fill="#4A463E"/><circle cx="50" cy="56" r="27" fill="none" stroke="#B9B2A5" stroke-width="1.5" opacity=".5"/><rect x="27" y="92" width="46" height="5" rx="2.5" fill="#ECE8DF"/><rect x="35" y="102" width="30" height="4" rx="2" fill="#B9B2A5"/><circle cx="28" cy="130" r="10" fill="#7A7467"/><circle cx="72" cy="130" r="10" fill="#ECE8DF"/></g>
+<g id="ph4"><use href="#case"/><rect x="6" y="6" width="88" height="194" rx="9" fill="#A69F91"/><rect x="38" y="10" width="24" height="6" rx="3" fill="#0B0A09"/><g fill="#ECE8DF"><rect x="13" y="28" width="16" height="16" rx="4.5"/><rect x="33" y="28" width="16" height="16" rx="4.5"/><rect x="53" y="28" width="16" height="16" rx="4.5"/><rect x="13" y="50" width="16" height="16" rx="4.5"/><rect x="53" y="50" width="16" height="16" rx="4.5"/><rect x="73" y="50" width="16" height="16" rx="4.5"/><rect x="33" y="72" width="16" height="16" rx="4.5"/><rect x="73" y="72" width="16" height="16" rx="4.5"/></g><g fill="#5A554B"><rect x="73" y="28" width="16" height="16" rx="4.5"/><rect x="33" y="50" width="16" height="16" rx="4.5"/><rect x="13" y="72" width="16" height="16" rx="4.5"/><rect x="53" y="72" width="16" height="16" rx="4.5"/></g><g fill="#C99A6B" stroke="#A69F91" stroke-width="1"><circle cx="29" cy="28" r="4.5"/><circle cx="69" cy="50" r="4.5"/><circle cx="49" cy="72" r="4.5"/></g></g>
+</defs></svg>
+<a data-copy="site.link" class="skip" href="#main">Skip to content</a>
+<header class="bar"><a data-copy="site.link_2" class="name" href="#top">Stillfern Spa</a>
+<nav data-copy-aria-label="site.nav_aria_label" data-nav aria-label="Main"><button data-menu-btn aria-expanded="false" aria-controls="menu"><span data-copy="site.span">Menu</span><i aria-hidden="true"></i></button>
+<ul id="menu"><li><a data-copy="site.link_3" href="#rooms">The rooms</a></li><li><a data-copy="site.link_4" href="#sessions">Sessions</a></li><li><a data-copy="site.link_5" href="#treatments">Treatments</a></li><li><a data-copy="site.link_6" href="#before">Before you come</a></li><li><a data-copy="site.button" class="btn" href="#book">Book</a></li></ul></nav></header>
+<main id="main">
+<!-- section:hero -->
+<section class="hero" id="top" data-section="hero" data-signature>
+<div class="stage">
+<div class="say wrap">
+<h1><span data-copy="hero.span">Three hours. </span><span data-copy="hero.span_2">Eight people. </span><span data-copy="hero.span_3">No phones.</span></h1>
+<div class="grid" style="gap:18px"><p data-copy="hero.lede" class="lede">A small day spa in Nelson that admits eight guests at a time for three quiet hours, with every phone left in a cedar box at the door.</p>
+<div class="acts"><a data-copy="hero.button" class="btn" data-action="primary" href="#book">Choose a session</a><a data-copy="hero.link" class="link" href="#rooms">See what’s inside</a></div>
+<p data-copy="hero.text" class="when">Thursday to Monday, at 10am, 2pm and 6pm</p></div>
+</div>
+<div class="rack" aria-hidden="true"><div class="row"><span class="slot" style="--i:0"><span class="ph"><svg viewBox="0 0 100 206" aria-hidden="true"><use href="#ph1"/></svg><i class="off"></i></span></span><span class="slot" style="--i:1"><span class="ph"><svg viewBox="0 0 100 206" aria-hidden="true"><use href="#ph2"/></svg><i class="off"></i></span></span><span class="slot" style="--i:2"><span class="ph"><svg viewBox="0 0 100 206" aria-hidden="true"><use href="#ph3"/></svg><i class="off"></i></span></span><span class="slot" style="--i:3"><span class="ph"><svg viewBox="0 0 100 206" aria-hidden="true"><use href="#ph1"/></svg><i class="off"></i></span></span><span class="slot" style="--i:4"><span class="ph"><svg viewBox="0 0 100 206" aria-hidden="true"><use href="#ph4"/></svg><i class="off"></i></span></span><span class="slot" style="--i:5"><span class="ph"><svg viewBox="0 0 100 206" aria-hidden="true"><use href="#ph2"/></svg><i class="off"></i></span></span><span class="slot" style="--i:6"><span class="ph"><svg viewBox="0 0 100 206" aria-hidden="true"><use href="#ph1"/></svg><i class="off"></i></span></span><span class="slot" style="--i:7"><span class="ph"><svg viewBox="0 0 100 206" aria-hidden="true"><use href="#ph3"/></svg><i class="off"></i></span></span></div></div>
+<div class="wall"><div class="wrap hooks" aria-hidden="true"><div class="row"><span class="hook" style="--i:0"><span data-copy="hero.span_4" class="tag">1</span></span><span class="hook" style="--i:1"><span data-copy="hero.span_5" class="tag">2</span></span><span class="hook" style="--i:2"><span data-copy="hero.span_6" class="tag">3</span></span><span class="hook" style="--i:3"><span data-copy="hero.span_7" class="tag">4</span></span><span class="hook" style="--i:4"><span data-copy="hero.span_8" class="tag">5</span></span><span class="hook" style="--i:5"><span data-copy="hero.span_9" class="tag">6</span></span><span class="hook" style="--i:6"><span data-copy="hero.span_10" class="tag">7</span></span><span class="hook" style="--i:7"><span data-copy="hero.span_11" class="tag">8</span></span></div></div>
+<blockquote class="wrap"><p data-copy="hero.text_2" class="big">There is no programme. The water is hot, the tea is on, and someone else is watching the time.</p></blockquote></div>
+</div>
+</section>
+<!-- /section:hero -->
+<!-- section:visit -->
+<section class="visit" id="visit" data-section="visit">
+<div class="wrap"><h2 data-copy="visit.title">How it works</h2>
+<div class="hold2"><div class="shot"><picture><source media="(max-width:767px)" srcset="assets/arrival-phone.webp"><img data-copy-alt="visit.img_alt" src="assets/arrival.webp" width="900" height="1125" loading="lazy" alt="A small timber cabin in heavy rain, water running off its roof"></picture></div>
+<p data-copy="visit.text" class="note">The places in these photos are stand-ins.</p></div>
+<ol class="steps">
+<li><b data-copy="visit.b">1</b><p data-copy="visit.text_2">Arrive up to 15 minutes early. Your phone goes in the box and you get a numbered wooden tag.</p></li>
+<li><b data-copy="visit.b_2">2</b><p data-copy="visit.text_3">Someone shows you round once, in a low voice. After that nobody tells you where to be.</p></li>
+<li><b data-copy="visit.b_3">3</b><p data-copy="visit.text_4">If you booked a treatment, your therapist comes to find you.</p></li>
+<li><b data-copy="visit.b_4">4</b><div><p data-copy="visit.text_5">A bell rings 20 minutes before the end. It is a small bell.</p>
+<svg class="bell" viewBox="0 0 58 84" aria-hidden="true"><path d="M29 0v26" stroke="#B9B2A5" stroke-width="2"/><circle cx="29" cy="70" r="5" fill="#B9B2A5"/><path d="M29 25c-11 0-14 9-15 20-1 10-4 14-8 19h46c-4-5-7-9-8-19-1-11-4-20-15-20z" fill="#C99A6B"/><path d="M22 34c-3 5-3 14-5 22" stroke="#ECE8DF" stroke-width="2" stroke-linecap="round" fill="none" opacity=".55"/></svg></div></li>
+</ol></div>
+</section>
+<!-- /section:visit -->
+<!-- section:rooms -->
+<section class="rooms" id="rooms" data-section="rooms">
+<div class="wrap"><h2 data-copy="rooms.title">The rooms</h2>
+<div class="hot"><picture><source media="(max-width:767px)" srcset="assets/fern-phone.webp"><img data-copy-alt="rooms.img_alt" class="fern" src="assets/fern.webp" width="1300" height="730" loading="lazy" alt="A fern frond arching out of the dark"></picture>
+<div class="words"><span data-copy="rooms.span" class="num">38</span><h3 data-copy="rooms.heading">Hot pool</h3><p data-copy="rooms.text" class="deg">38 degrees, under the tree ferns</p></div></div>
+<div class="cold"><div class="words"><h3 data-copy="rooms.heading_2">Cold plunge</h3><p data-copy="rooms.text_2" class="deg">12 degrees, for as long as you like, which won’t be long</p></div><div class="cut"><span data-copy="rooms.span_2" class="num">12</span></div></div>
+<div class="more"><div class="shot"><picture><source media="(max-width:767px)" srcset="assets/steam-window-phone.webp"><img data-copy-alt="rooms.img_alt_2" src="assets/steam-window.webp" width="770" height="810" loading="lazy" alt="A timber-lined hot room with a bench and a small window onto greenery"></picture></div>
+<ul><li><h3 data-copy="rooms.heading_3">Steam room</h3><p data-copy="rooms.text_3">With a window</p></li><li><h3 data-copy="rooms.heading_4">Rest room</h3><p data-copy="rooms.text_4">Eight daybeds, wool blankets, a fire from May to September</p></li><li><h3 data-copy="rooms.heading_5">Tea bench</h3><p data-copy="rooms.text_5">Three teas, water, and pears when there are pears</p></li></ul></div>
+</div>
+</section>
+<!-- /section:rooms -->
+<!-- section:quiet -->
+<section class="quiet" id="quiet" data-section="quiet">
+<div class="wrap"><h2 data-copy="quiet.title" class="sr">What guests say</h2><div class="marks" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i></div>
+<figure><blockquote><p data-copy="quiet.text" class="big">“I reached for my phone eleven times in the first hour. Then I stopped.”</p></blockquote><figcaption data-copy="quiet.caption" class="who">Hemi R.</figcaption></figure>
+<div class="others"><figure><p data-copy="quiet.text_2">“I read four pages of a book and fell asleep. Best $95 of the year.”</p><figcaption data-copy="quiet.caption_2" class="who">Kirsty L.</figcaption></figure>
+<figure><p data-copy="quiet.text_3">“My sister and I sat side by side for three hours and said almost nothing. We are very close.”</p><figcaption data-copy="quiet.caption_3" class="who">Anjali P.</figcaption></figure></div></div>
+</section>
+<!-- /section:quiet -->
+<!-- section:sessions -->
+<section class="sessions" id="sessions" data-section="sessions">
+<div class="wrap grid">
+<div class="head"><h2 data-copy="sessions.title">Sessions, three hours</h2><ul class="times"><li data-copy="sessions.item" style="--i:0">10am</li><li data-copy="sessions.item_2" style="--i:1">2pm</li><li data-copy="sessions.item_3" style="--i:2">6pm</li></ul></div>
+<div><p class="price"><span data-copy="sessions.span">Bathing only</span><span data-copy="sessions.span_2">$95</span></p><p class="price"><span data-copy="sessions.span_3">The whole spa for up to eight people, bathing only</span><span data-copy="sessions.span_4">$980</span></p>
+<p data-copy="sessions.text" class="soft" style="margin-top:18px;max-width:34em">Thursday to Monday. Sessions at 10am, 2pm and 6pm, three hours each. Closed Tuesday and Wednesday.</p></div>
+<div class="inc"><h3 data-copy="sessions.heading">Included</h3><ul><li data-copy="sessions.item_4">Robe, towel and sandals, sizes from XS to 5XL</li><li data-copy="sessions.item_5">A locker, and a numbered slot in the phone box</li><li data-copy="sessions.item_6">Tea, water and something to eat halfway through</li></ul></div>
+</div>
+</section>
+<!-- /section:sessions -->
+<!-- section:treatments -->
+<section class="treat" id="treatments" data-section="treatments">
+<div class="wrap"><h2 data-copy="treatments.title">Treatments</h2>
+<ul class="two"><li><div class="in"><h3 data-copy="treatments.heading">Bathing and a <span class="nb">45-minute</span> salt and oil scrub</h3><p data-copy="treatments.text" class="soft">Celeste Oyen, massage therapist and scrubs</p><p data-copy="treatments.text_2" class="cost">$185</p></div></li>
+<li><div class="in"><h3 data-copy="treatments.heading_2">Bathing and a <span class="nb">60-minute</span> massage</h3><p data-copy="treatments.text_3" class="soft">Tama Rewi, massage therapist</p><p data-copy="treatments.text_4" class="cost">$215</p></div></li></ul>
+<p data-copy="treatments.text_5" class="ahead">Two treatments can run at once, so book those at least a week ahead. Bathing places often stay open until the day before.</p></div>
+</section>
+<!-- /section:treatments -->
+<!-- section:before -->
+<section class="before" id="before" data-section="before">
+<div class="wrap grid"><div class="hold2"><h2 data-copy="before.title">Before you come</h2><p data-copy="before.text" class="owner">Freya Lockhart, owner. A former air traffic controller who wanted a quieter room.</p></div>
+<div><p class="health"><i aria-hidden="true"></i><span data-copy="before.span">If you are pregnant or have a health condition, ask your doctor whether hot and cold bathing suits you before you book.</span></p>
+<ul class="rules"><li data-copy="before.item">Guests are 16 and over. Swimwear is worn in the pools.</li><li data-copy="before.item_2">Expecting an urgent call? Give us the caller’s name and we’ll fetch you.</li><li data-copy="before.item_3">Free to move up to 48 hours before. After that the session is charged.</li></ul>
+<dl class="faq"><div><dt data-copy="before.term">Can we talk?</dt><dd data-copy="before.detail">Quietly, on the tea bench. The other rooms are silent.</dd></div><div><dt data-copy="before.term_2">Is there anywhere to take a photo?</dt><dd data-copy="before.detail_2">The garden gate, on your way out.</dd></div><div><dt data-copy="before.term_3">Is it accessible?</dt><dd data-copy="before.detail_3">The path and rooms are step-free and the hot pool has a hoist. The cold plunge has four steps.</dd></div><div><dt data-copy="before.term_4">Can I give a session as a gift?</dt><dd data-copy="before.detail_4">Yes. We post a paper card, and it lasts for two years.</dd></div></dl></div></div>
+</section>
+<!-- /section:before -->
+<!-- section:book -->
+<section id="book" data-section="book">
+<div class="book"><div class="wrap"><h2 data-copy="book.title">Choose a session</h2>
+<form data-mail action="mailto:quiet@stillfern.example" method="post" enctype="text/plain">
+<fieldset class="wide"><legend data-copy="book.legend">How many of you?</legend><div class="picks"><label class="pick" for="people-1"><input type="radio" id="people-1" name="people" value="1" checked><span data-copy="book.span" class="tag">1</span></label><label class="pick" for="people-2"><input type="radio" id="people-2" name="people" value="2"><span data-copy="book.span_2" class="tag">2</span></label><label class="pick" for="people-3"><input type="radio" id="people-3" name="people" value="3"><span data-copy="book.span_3" class="tag">3</span></label><label class="pick" for="people-4"><input type="radio" id="people-4" name="people" value="4"><span data-copy="book.span_4" class="tag">4</span></label><label class="pick" for="people-5"><input type="radio" id="people-5" name="people" value="5"><span data-copy="book.span_5" class="tag">5</span></label><label class="pick" for="people-6"><input type="radio" id="people-6" name="people" value="6"><span data-copy="book.span_6" class="tag">6</span></label><label class="pick" for="people-7"><input type="radio" id="people-7" name="people" value="7"><span data-copy="book.span_7" class="tag">7</span></label><label class="pick" for="people-8"><input type="radio" id="people-8" name="people" value="8"><span data-copy="book.span_8" class="tag">8</span></label></div></fieldset>
+<div class="f half"><label data-copy="book.label" for="session">Time</label><select id="session" name="session"><option data-copy="book.option">10am</option><option data-copy="book.option_2">2pm</option><option data-copy="book.option_3">6pm</option></select></div>
+<div class="f half"><label data-copy="book.label_2" for="kind">Session</label><select id="kind" name="kind"><option data-copy="book.option_4">Bathing only, $95</option><option data-copy="book.option_5">Bathing and a 45-minute salt and oil scrub, $185</option><option data-copy="book.option_6">Bathing and a 60-minute massage, $215</option><option data-copy="book.option_7">The whole spa for up to eight people, bathing only, $980</option></select></div>
+<div class="f half"><label data-copy="book.label_3" for="name">Your name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error"></p></div>
+<div class="f half"><label data-copy="book.label_4" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="err" id="email-error"></p></div>
+<div class="f wide"><label data-copy="book.label_5" for="message">Which day, and anything we should know</label><textarea id="message" name="message" required aria-describedby="message-error message-hint"></textarea><p class="err" id="message-error"></p></div>
+<div class="send half"><button data-copy="book.button" class="btn" type="submit">Write the email</button><a data-copy="book.link" class="link" href="https://stillfern.example/sessions">Or book online</a></div>
+<div class="fine half"><p data-copy="book.text" id="message-hint">Opens your mail app. Please don’t send health details by email.</p><p><a data-copy="book.link_2" class="link" href="mailto:quiet@stillfern.example">quiet@stillfern.example</a></p></div>
+<p role="status" class="wide"></p>
+</form>
+<script type="application/json" data-copy-json="book.form">{"name":"Please add your name.","email":"Please add an email address we can reply to.","message":"Please tell us which day.","fix":"One or two things are missing above.","ready":"Your mail app should now be open with the message ready. Press send there.","subject":"Choose a session"}</script>
+<script>
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim() && (f.type !== 'radio' || f.checked)).map(f => `${(f.type === 'radio' ? f.closest('fieldset').querySelector('legend') : form.querySelector(`label[for="${f.id}"]`)).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+</script></div></div>
+<div class="dusk"><picture><source media="(max-width:767px)" srcset="assets/dusk-phone.webp"><img data-copy-alt="book.img_alt" src="assets/dusk.webp" width="1800" height="900" loading="lazy" alt="A wooden jetty on a dark, still lake at the end of the day"></picture>
+<div class="wrap"><p data-copy="book.text_2" class="big">You may be bored for the first twenty minutes. That’s how you know it has started.</p></div></div>
+</section>
+<!-- /section:book -->
+</main>
+<footer><div class="wrap"><p><span data-copy="site.span_2">Stillfern Spa</span></p><p data-copy="site.text">11 Ponga Hollow Lane, Nelson</p><p data-copy="site.text_2" class="demo">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></div></footer>
+</body>
+</html>

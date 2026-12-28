@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-copy="site.title">Eleven Stools, a ramen counter in Vancouver</title>
+<meta data-copy-content="site.description" name="description" content="An eleven-seat ramen counter in Vancouver serving three broths, each simmered for up to eighteen hours.">
+<meta name="theme-color" content="#15171A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315171A'/%3E%3Ccircle cx='16' cy='17' r='9' fill='none' stroke='%23EEECE6' stroke-width='3'/%3E%3Crect x='15' y='3' width='3' height='7' fill='%23E5532D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Antique+B1&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+/* ---- this page's moves ---- */
+document.documentElement.classList.toggle('mv', !Tailor.calm);
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => document.documentElement.classList.toggle('mv', !e.matches));
+addEventListener('DOMContentLoaded', () => { const T = Tailor, q = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)], part = T.part, io = t => t * t * (3 - 2 * t);
+  const hero = q('.hero'), dial = q('.dial'), pork = q('.pork'), pot = q('.pot'), late = q('.late'), hr = q('.half.r i'), hl = q('.half.l i'), sl = [q('.sl'), q('.tw')], L = all('.h-l'), R = all('.h-r');
+  const outs = [['.veg', .269], ['.chk', .353]].map(([c, at]) => ({ img: q(c + ' img'), cap: q(c + ' figcaption'), box: q(c), at, x: 0, y: 0, k: 1 })), caps = [q('.c1'), q('.c2'), q('.c3')];
+  const mid = el => { let x = el.offsetWidth / 2, y = el.offsetHeight / 2; for (let e = el; e && !e.classList.contains('stage'); e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return [x, y]; };
+  T.measured(() => { const [cx, cy] = mid(dial); for (const o of outs) { const [x, y] = mid(o.img); o.x = cx - x; o.y = cy - y; o.k = dial.offsetWidth / o.img.offsetWidth; } });
+  const window_ = (p, a, b, c, d) => Math.min(part(p, a, b), 1 - part(p, c, d));
+  T.add(hero, s => { const p = s.pin, set = T.set, still = s.calm; if (still) { for (const e of [pork, pot, late, hr, hl, ...sl, ...L, ...R, ...caps, ...outs.flatMap(o => [o.img, o.cap])]) for (const k of ['transform', 'opacity', 'visibility']) set(e, k, ''); return; }
+    const gone = part(p, .01, .07), show = Math.max(1 - part(p, .01, .08), part(p, .84, .9));
+    for (const [g, d] of [[L, -1], [R, 1]]) for (const e of g) { set(e, 'opacity', (1 - gone).toFixed(3)); set(e, 'transform', gone ? `translate3d(${(d * gone * (s.phone ? 0 : 70)).toFixed(1)}px,0,0)` : ''); set(e, 'visibility', gone === 1 ? 'hidden' : ''); }
+    set(pork, 'opacity', show.toFixed(3)); set(pork, 'transform', show === 1 ? '' : `scale(${(.95 + .05 * show).toFixed(4)})`);
+    set(pot, 'transform', `rotate(${(-20 + 90 * p).toFixed(2)}deg)`); set(late, 'transform', `rotate(${(-20 + 90 * p).toFixed(2)}deg)`); set(late, 'opacity', part(p, .36, .84).toFixed(3));
+    const fill = p < .09 ? 1 - part(p, 0, .08) : part(p, .1, .86);
+    set(hr, 'transform', `rotate(${(-180 + 180 * part(fill, 0, .5)).toFixed(2)}deg)`); set(hl, 'transform', `rotate(${(-180 + 180 * part(fill, .5, 1)).toFixed(2)}deg)`);
+    for (const e of sl) set(e, 'opacity', Math.max(1 - part(p, 0, .03), part(p, .87, .91)).toFixed(3));
+    for (const o of outs) { const t = io(part(p, o.at + .016, o.at + .072)); set(o.img, 'opacity', part(p, o.at, o.at + .016).toFixed(3)); set(o.img, 'transform', t === 1 ? '' : `translate3d(${(o.x * (1 - t)).toFixed(1)}px,${(o.y * (1 - t)).toFixed(1)}px,0) scale(${(1 + (o.k - 1) * (1 - t)).toFixed(4)})`); set(o.cap, 'opacity', part(p, o.at + .052, o.at + .077).toFixed(3)); }
+    set(caps[0], 'opacity', window_(p, .09, .12, .37, .40).toFixed(3)); set(caps[1], 'opacity', window_(p, .44, .47, .80, .83).toFixed(3)); set(caps[2], 'opacity', part(p, .87, .91).toFixed(3)); });
+  // three broths at one speed: the length of the wait is the length of the line
+  const lines = all('.track i'), len = [1, 1 / 3, 2 / 9];
+  T.add(q('.menu'), s => { const d = s.map(.8, .12); lines.forEach((e, i) => T.set(e, 'transform', d >= len[i] ? '' : `translate3d(${((d / len[i] - 1) * 100).toFixed(2)}%,0,0)`)); });
+  T.add(q('.turn'), s => T.set(q('.turn'), 'transform', s.calm ? '' : `rotate(${(-80 * (1 - T.ease(s.map(1, .1)))).toFixed(2)}deg)`));
+  const st = all('.stool'); T.add(q('.stools'), s => { const p = s.map(1, .35); st.forEach((e, i) => { const t = T.ease(part(p, i * .06, .4 + i * .06)); T.set(e, 'transform', t === 1 ? '' : `translate3d(0,${(-115 * (1 - t)).toFixed(1)}%,0)`); }); });
+  T.add(q('.crew .pic'), s => T.set(q('.crew .pic img'), 'transform', s.calm ? '' : `translate3d(0,${(-10 * s.map(1, 0)).toFixed(2)}%,0)`));
+  T.add(q('.slurp'), s => T.set(q('.pull svg'), 'transform', s.calm ? '' : `translate3d(0,${(-38 * T.clamp((s.y + s.vh - s.top) / (s.vh + s.h))).toFixed(2)}%,0)`));
+  all('.asks dd').forEach(e => T.add(e, s => { const p = T.ease(s.map(1, .62)); T.set(e, 'transform', p === 1 ? '' : `translate3d(${(120 * (1 - p)).toFixed(1)}px,0,0)`); T.set(e, 'opacity', (.25 + .75 * p).toFixed(3)); }));
+  T.add(q('.steps'), s => T.set(q('.thread i'), 'transform', `scaleY(${s.map(.85, .3).toFixed(4)})`));
+  T.measured(() => { const li = q('.steps li:nth-child(3)'); q('.steps').style.setProperty('--tail', Math.max(20, li.offsetHeight - 16) + 'px'); });
+  T.rise(q('.broths')); T.rise(q('.counter')); T.rise(q('.wait'), .1); T.cover(q('.broths'), q('.build')); T.cover(q('.counter'), q('.slurp'));
+});
+
+</script>
+<style>
+:root{--ground:#15171A;--surface:#202429;--ink:#EEECE6;--ink-2:#B9B8B2;--rule:#3A3F46;--accent:#E5532D;--on-accent:#15171A;--pale-ink-2:#4B4E53;--pale-rule:#C9C7C0;
+--display:"Shippori Antique B1","Hiragino Kaku Gothic ProN",sans-serif;--body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+--bar:72px;--gut:clamp(20px,4vw,64px);--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{color-scheme:dark;background:var(--ground);scroll-padding-top:var(--bar)}
+body{background:var(--ground);color:var(--ink);font:400 18px/1.55 var(--body)}
+h1,h2,h3,.big{font-family:var(--display);font-weight:400;line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,68px)}
+h3{font-size:clamp(22px,2vw,28px);line-height:1.2}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{background:var(--ink);color:var(--ground)}
+.wrap{max-width:1440px;margin:0 auto;padding:clamp(72px,10vw,140px) var(--gut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border-radius:26px;background:var(--accent);color:var(--on-accent);font:700 17px/1.2 var(--body);text-decoration:none;border:0;cursor:pointer;text-align:center;transition:transform .16s var(--out)}
+.btn:active{transform:scale(.97)}
+.link{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px;text-decoration-thickness:1px}
+@media(hover:hover){.btn:hover{transform:translateY(-2px)}.link:hover{text-decoration-thickness:2px}}
+
+.bar{position:sticky;top:0;z-index:30;background:var(--ground);height:var(--bar)}
+.bar>div{max-width:1440px;height:100%;margin:0 auto;padding:0 var(--gut);display:flex;align-items:center;gap:16px}
+.name{font:400 22px/1.1 var(--display);text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center;min-width:0;overflow-wrap:anywhere}
+.bar ul{display:flex;align-items:center;gap:6px}
+.bar li a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-size:16px}
+.bar li a::after{content:"";position:absolute}
+.bar li a[aria-current],.bar li a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:8px}
+.bar .btn{min-height:44px;padding:8px 18px;font-size:16px;flex:none}
+[data-menu-btn]{width:44px;height:44px;flex:none;border:1px solid var(--rule);border-radius:50%;background:none;align-items:center;justify-content:center;cursor:pointer}
+[data-menu-btn] i{display:block;width:18px;height:8px;border-block:2px solid currentColor;transition:transform .2s var(--out)}
+.menu-open [data-menu-btn] i{transform:rotate(90deg)}
+@media(max-width:999px){:root{--bar:64px}
+.bar #menu{background:var(--ground);padding:24px var(--gut)}
+.bar ul{display:block}.bar li a{font:400 34px/1.2 var(--display);padding:16px 0;border-bottom:1px solid var(--rule)}}
+@media(max-width:480px){.name{font-size:19px}.bar .btn{padding:8px 13px;font-size:15px}.bar>div{gap:10px}}
+@media(max-width:375px){.name{font-size:17px}.bar .btn{padding:8px 11px;font-size:14px}.nm{font-size:17px!important}}
+
+/* ---- the dial ---- */
+.hero{--d:min(58svh,35vw)}
+.stage{position:relative;display:grid;grid-template-columns:1fr calc(var(--d) + 110px) 1fr;grid-template-rows:1fr 1fr;grid-template-areas:"a d h" "l d b";column-gap:clamp(8px,1.5vw,28px);max-width:1440px;margin:0 auto;padding:0 var(--gut) 40px;min-height:calc(100svh - var(--bar))}
+.dial{grid-area:d;place-self:center;position:relative;width:var(--d);height:var(--d)}
+.dial img,.dial>i,.dial svg{position:absolute}
+.pot,.late,.pork{inset:0;width:100%;height:100%;border-radius:50%}
+.late{opacity:0}
+.dial svg{inset:-11%;width:122%;height:122%;max-width:none;overflow:visible}
+.ticks line{stroke:var(--ink-2);stroke-width:.7}
+
+.half{position:absolute;top:-7.4%;bottom:-7.4%;width:57.4%;overflow:hidden}.half.r{left:50%}.half.l{right:50%}
+.half i{position:absolute;inset:0;border:5px solid var(--ink)}
+.half.r i{border-left:0;border-radius:0 100% 100% 0/0 50% 50% 0;transform-origin:0 50%;clip-path:inset(0 0 0 1px)}
+.half.l i{border-right:0;border-radius:100% 0 0 100%/50% 0 0 50%;transform-origin:100% 50%;clip-path:inset(0 1px 0 0)}
+.tw{position:absolute;left:calc(50% + 6%);bottom:calc(100% + 10.5%);white-space:nowrap;font-size:15px;line-height:1.2;color:var(--ink)}
+h1{display:contents}h1 span{font-size:min(5.1vw,9.4svh,78px)}
+.a{grid-area:a;align-self:end}.b{grid-area:b;align-self:start;padding-top:.5em}
+.lede{grid-area:l;padding-top:24px;max-width:22em}.lede p{color:var(--ink-2);margin-bottom:22px}
+.lede div{display:flex;flex-wrap:wrap;gap:6px 22px}
+.hrs{grid-area:h;align-self:end;color:var(--ink-2);font-size:16px;max-width:17em}
+.ready{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:40px 0;text-align:center}
+.out img{width:min(240px,100%);height:auto;margin:0 auto 14px}
+.cap{max-width:34em;margin:auto;color:var(--ink-2);text-wrap:balance}.c1,.c2{grid-column:1/-1;order:2}
+.c1,.c2{font:400 23px/1.3 var(--display);color:var(--ink)}
+.nm{font:400 24px/1.2 var(--display);color:var(--ink);display:block}
+.out figcaption span+span{color:var(--ink-2);display:block}
+.mv .hero{height:460svh}
+.mv .stage{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));min-height:0;overflow:clip}
+.mv .ready{display:block;position:absolute;inset:0;padding:0;pointer-events:none}
+.mv .out{position:absolute;top:calc(50% - 20px);width:calc(var(--d)*.56);margin-top:calc(var(--d)*-.32)}
+.mv .out.veg{left:var(--gut)}.mv .out.chk{right:var(--gut)}
+.mv .out img{width:100%}
+.mv .out figcaption{position:absolute;top:calc(100% - 4px);left:-20%;right:-20%}
+.mv .cap{position:absolute;left:50%;bottom:26px;width:min(38em,90%);margin-left:max(-19em,-45%)}
+.mv .out img,.mv .out figcaption,.mv .cap{opacity:0}
+.mv .dial{animation:sit 1.1s var(--out) backwards}
+.mv .rim{animation:sweep 1.5s var(--out) backwards}
+.rim{position:absolute;inset:0;pointer-events:none}
+@keyframes sit{from{transform:scale(.93);opacity:0}}
+@keyframes sweep{from{transform:rotate(-140deg)}}
+@media(min-width:768px) and (max-height:520px){.lede p{margin-bottom:10px;font-size:15px;line-height:1.35}.lede{padding-top:10px}.lede .link{display:none}.mv .cap{bottom:6px;font-size:15px;line-height:1.3}.nm{font-size:18px}.tw{display:none}}
+@media(max-width:767px){
+.hero{--d:min(64vw,32svh)}
+.stage{display:block;padding:calc(var(--d)*.17 + 6px) var(--gut) 28px}
+.dial{margin:0 auto calc(var(--d)*.13 + 14px)}
+h1{display:block}h1 span{display:block;font-size:min(10.4vw,5.6svh)}h1 .b{padding-top:.12em}
+.lede{padding-top:14px;max-width:none}.lede p{margin-bottom:16px;font-size:17px;line-height:1.45}.lede .btn{flex:1 1 100%}
+.hrs{display:none}
+.tw{font-size:13px}
+.half i{border-width:4px}
+.ready{gap:12px;grid-template-columns:1fr 1fr}.cap{grid-column:1/-1}
+.mv .hero{height:430svh;view-timeline:--pot block}
+.mv .out{top:calc(var(--d)*1.36 + 14px);margin:0;width:min(36vw,20svh)}
+.mv .out.veg{left:calc(25% - min(18vw,10svh) + 6px)}.mv .out.chk{right:calc(25% - min(18vw,10svh) + 6px)}
+.mv .out figcaption{top:calc(100% + 8px);left:-12%;right:-12%;font-size:16px;line-height:1.35}
+.nm{font-size:19px}
+.mv .cap{bottom:auto;top:min(calc(var(--d)*1.36 + min(36vw,20svh) + 116px),calc(100svh - 64px - 84px));font-size:18px;line-height:1.45}.nm{letter-spacing:-.03em}.mv .c1{top:calc(var(--d)*1.36 + 26px);font-size:22px;color:var(--ink)}
+.native .hero :is(.pork,.pot,.late,.half i,.sl,.tw,.h-l,.h-r,.out img,.out figcaption,.cap){animation:linear both;animation-timeline:--pot;animation-range:contain 0% contain 100%}
+.native .pork{animation-name:pork!important}.native .pot{animation-name:swirl!important}.native .late{animation-name:late!important}
+.native .half.r i{animation-name:hr!important}.native .half.l i{animation-name:hl!important}
+.native .hero :is(.sl,.tw){animation-name:sl!important}
+.native .h-l,.native .h-r{animation-name:gone!important}
+.native .veg img{--x:calc(25vw - 6px);animation-name:veg!important}.native .chk img{--x:calc(-25vw + 6px);animation-name:chk!important}
+.native .veg figcaption{animation-name:vegl!important}.native .chk figcaption{animation-name:chkl!important}
+.native .c1{animation-name:c1!important}.native .c2{animation-name:c2!important}.native .c3{animation-name:c3!important}
+}
+@keyframes pork{0%,1%{opacity:1;transform:none}8%{opacity:0;transform:scale(.95)}84%{opacity:0;transform:scale(.95)}90%,100%{opacity:1;transform:none}}
+@keyframes swirl{from{transform:rotate(-20deg)}to{transform:rotate(70deg)}}
+@keyframes late{0%,36%{opacity:0;transform:rotate(12deg)}84%,100%{opacity:1;transform:rotate(56deg)}}
+@keyframes hr{0%,4%{transform:none}8%,10%{transform:rotate(-180deg)}48%,100%{transform:none}}
+@keyframes hl{0%{transform:none}4%,48%{transform:rotate(-180deg)}86%,100%{transform:none}}
+@keyframes sl{0%{opacity:1}3%,87%{opacity:0}91%,100%{opacity:1}}
+@keyframes gone{0%,1%{opacity:1;transform:none;visibility:visible}7%{opacity:0;transform:translateY(-16px);visibility:visible}7.1%,100%{opacity:0;transform:translateY(-16px);visibility:hidden}}
+@keyframes veg{0%,26.9%{opacity:0;transform:translate(var(--x),var(--y)) scale(var(--k))}28.5%{opacity:1;transform:translate(var(--x),var(--y)) scale(var(--k))}34%,100%{opacity:1;transform:none}}
+@keyframes chk{0%,35.3%{opacity:0;transform:translate(var(--x),var(--y)) scale(var(--k))}36.9%{opacity:1;transform:translate(var(--x),var(--y)) scale(var(--k))}42.5%,100%{opacity:1;transform:none}}
+@keyframes vegl{0%,32%{opacity:0}34.5%,100%{opacity:1}}
+@keyframes chkl{0%,40.5%{opacity:0}43%,100%{opacity:1}}
+@keyframes c1{0%,9%{opacity:0}12%,22%{opacity:1}25%,100%{opacity:0}}
+@keyframes c2{0%,44%{opacity:0}47%,80%{opacity:1}83%,100%{opacity:0}}
+@keyframes c3{0%,87%{opacity:0}91%,100%{opacity:1}}
+.native .out img{--y:calc(var(--d)*-.86 - min(18vw,10svh) - 14px);--k:1.55}
+
+/* ---- broths ---- */
+.broths h2{max-width:15em;margin-bottom:clamp(40px,5vw,72px)}
+.menu li{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;gap:4px 32px;align-items:baseline;padding:26px 0 30px}
+.menu .big{font-size:clamp(28px,3.4vw,50px)}
+.menu p{color:var(--ink-2)}.menu p b{color:var(--ink);font-weight:700}
+.price{font:400 clamp(24px,2.4vw,34px)/1 var(--display)}
+.track{position:absolute;left:0;right:0;bottom:0;height:5px;overflow:hidden}
+.track::before{content:"";position:absolute;inset:2px 0;background:var(--rule)}
+.track i{position:absolute;inset:0;width:var(--w);background:var(--ink);border-radius:3px}
+.beside{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;gap:0 32px;margin-top:64px}
+.beside ul{grid-column:2/-1}
+.beside li{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-bottom:1px solid var(--rule)}
+@media(max-width:767px){.menu li{grid-template-columns:1fr auto}.menu li p{grid-column:1/-1;grid-row:2}.beside{display:block;margin-top:48px}.beside h3{margin-bottom:8px}}
+
+/* ---- build ---- */
+.build{overflow-x:clip;background:var(--ink);color:var(--ground);color-scheme:light}
+.build .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.seat{position:relative;max-width:520px;width:100%;margin:0 auto}
+.seat .shade{position:absolute;inset:6% -3% -8%;border-radius:50%;background:radial-gradient(closest-side,rgba(21,23,26,.42) 78%,rgba(21,23,26,0))}
+.seat .turn{position:relative;aspect-ratio:1}
+.seat img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:rotate(-24deg);transition:opacity .3s,transform .6s var(--out)}
+.seat img.on{opacity:1;transform:none}
+.slip{position:relative;margin:clamp(28px,4vw,48px) auto 0;max-width:520px;display:flex;justify-content:space-between;gap:20px;align-items:end;border-top:2px solid var(--ground);padding-top:16px}
+.slip p{min-height:3.1em}.slip output{font:400 clamp(38px,4vw,56px)/1 var(--display);flex:none}
+.build h2{margin-bottom:36px}
+fieldset{border:0;padding:0;margin:0 0 30px;min-width:0}
+legend{font:400 22px/1.2 var(--display);padding:0;margin-bottom:8px}
+.opt{display:flex;align-items:center;gap:14px;min-height:52px;padding:8px 0;border-bottom:1px solid var(--pale-rule);cursor:pointer}
+.opt span:last-child{margin-left:auto;white-space:nowrap}
+.opt input{appearance:none;flex:none;display:grid;place-items:center;width:44px;height:44px;margin:0 -10px;background:none;border-radius:50%;cursor:pointer}
+.opt input::before{content:"";width:24px;height:24px;border:2px solid var(--ground);border-radius:50%}
+.opt input:checked::before{background:var(--ground);box-shadow:inset 0 0 0 4px var(--ink)}
+.opt input[type=checkbox]::before{border-radius:6px}
+.firm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.firm label{position:relative;display:flex;align-items:center;justify-content:center;min-height:50px;border:2px solid var(--ground);border-radius:26px;cursor:pointer;font-weight:700}
+.firm input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.firm label:has(:checked){background:var(--ground);color:var(--ink)}
+.firm label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:767px){.build .wrap{grid-template-columns:minmax(0,1fr)}.seat{max-width:300px}}
+
+/* ---- counter ---- */
+.counter h2{margin-bottom:clamp(36px,5vw,64px)}
+.top{position:relative;z-index:2;height:clamp(54px,7vw,96px);background:linear-gradient(#343A41,#262B30);border-radius:6px;box-shadow:inset 0 2px 0 #444A52,inset 0 -3px 0 #0E0F11}
+.top i{position:absolute;right:0;top:0;bottom:0;width:calc(200%/11);background:linear-gradient(#2A2F35,#1E2226);border-left:3px solid #0E0F11;border-radius:0 6px 6px 0;box-shadow:inset 0 2px 0 #353A41}
+.stools{display:grid;grid-template-columns:repeat(11,1fr);padding-top:clamp(14px,2vw,30px)}
+.stool{justify-self:center;width:72%;max-width:78px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#59606A,#3A4047 62%,#2B3036 64%,#4A515A 70%,#23272C);transition:background-color .2s}
+.stool.you{background:radial-gradient(circle at 40% 35%,#EC6A47,var(--accent) 62%,#A83A1D 64%,var(--accent) 70%,#8E3018)}
+.set{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:repeat(11,1fr);align-items:center;justify-items:center}.set img{width:62%;max-width:66px;height:auto;opacity:0;transition:opacity .2s}.set img.on{opacity:1}
+.low{text-align:right;margin:18px 0 0 auto;max-width:15em;color:var(--ink-2);padding-right:4px}
+.party{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-top:18px}
+.party div{display:flex;gap:8px}
+.party button{min-width:64px;min-height:48px;padding:0 16px;border-radius:24px;background:none;border:2px solid var(--ink-2);cursor:pointer}
+.party button[aria-pressed=true]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.row{display:flex;justify-content:space-between;gap:32px;align-items:start}
+.crew{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);gap:clamp(24px,4vw,64px);margin-top:clamp(64px,8vw,120px);align-items:end}
+.crew .pic{overflow:hidden;border-radius:6px;aspect-ratio:86/62}.crew .pic img{width:100%;height:112%;object-fit:cover}
+.crew h3{font-size:clamp(26px,2.6vw,38px)}.crew p{color:var(--ink-2);margin-top:10px}
+.shut{margin-top:clamp(56px,7vw,100px);font-size:clamp(34px,5.6vw,84px)}
+@media(max-width:767px){.row{flex-direction:column-reverse;gap:8px}.low{max-width:12em}.stool{width:84%}.crew{grid-template-columns:1fr;gap:28px}}
+
+/* ---- slurp ---- */
+.slurp{background:var(--surface);overflow:clip}
+.slurp .wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(130px,15vw,210px) minmax(0,1fr);gap:clamp(24px,4vw,64px);min-height:100svh;align-items:center}
+.pull{position:relative;align-self:stretch;margin:calc(clamp(72px,10vw,140px)*-1) 0;overflow:hidden}
+.pull svg{position:absolute;left:0;top:0;width:100%;min-width:130px;height:auto;max-width:none;fill:none}
+.slurp h2{font-size:clamp(72px,11vw,168px);line-height:.95;margin-bottom:20px}
+.slurp .say{font-size:clamp(20px,1.7vw,24px);max-width:17em}
+blockquote{margin:0;padding:30px 0}blockquote+blockquote{border-top:1px solid var(--rule)}
+blockquote p{font:400 clamp(23px,2.1vw,32px)/1.28 var(--display)}blockquote cite{display:block;margin-top:10px;font-style:normal;color:var(--ink-2)}
+@media(max-width:767px){.slurp .wrap{display:block;position:relative;padding-right:112px}.pull{position:absolute;right:0;top:0;bottom:0;width:88px;margin:0}.pull svg{min-width:0;width:170px}.slurp h2{font-size:19vw}.slurp .say{margin-bottom:40px}}
+
+/* ---- questions ---- */
+.asks{overflow-x:clip}.asks h2{margin-bottom:clamp(28px,4vw,56px)}
+.asks dl>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 32px;padding:30px 0;border-top:1px solid var(--rule);align-items:baseline}
+.asks dt{color:var(--ink-2);font-size:20px}.asks dd{font:400 clamp(25px,3vw,44px)/1.2 var(--display)}
+@media(max-width:767px){.asks dl>div{grid-template-columns:1fr}}
+
+/* ---- waitlist ---- */
+.wait{background:var(--surface)}
+.wait .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:start}
+.steps{position:relative;margin:clamp(32px,4vw,56px) 0}
+.steps li{position:relative;padding:0 0 34px 60px;font-size:20px;line-height:1.45;min-height:76px}
+.steps li:last-child{padding-bottom:0}
+.steps b{position:absolute;left:0;top:-5px;width:38px;height:38px;border-radius:50%;background:var(--surface);border:2px solid var(--ink);display:grid;place-items:center;font:400 18px/1 var(--display);z-index:1}
+.steps .thread{position:absolute;left:17px;top:8px;bottom:var(--tail,76px);width:4px;background:var(--rule)}.thread i{position:absolute;inset:0;background:var(--accent);transform-origin:50% 0}
+.where{color:var(--ink-2)}.where a{color:var(--ink)}.where p{margin-bottom:6px}
+.card{background:var(--ink);color:var(--ground);color-scheme:light;border-radius:10px;padding:clamp(22px,3vw,44px)}
+.card h3{margin-bottom:20px}
+.card label{display:block;font-weight:700;margin-bottom:6px}
+.card input,.card textarea{display:block;width:100%;min-height:52px;padding:12px 14px;border:1.5px solid #6B6E73;border-radius:6px;background:#FAF9F6;color:var(--ground);font-size:17px}
+.card textarea{min-height:96px;resize:vertical}
+.card [aria-invalid]{border-color:#A6300F;border-width:2px}
+.err{color:#96290B;font-size:16px;min-height:26px;padding-top:2px}
+.card .btn{width:100%}.card .note{color:var(--pale-ink-2);font-size:16px;margin-top:14px}.card [role=status]{font-weight:700;margin-top:10px}
+@media(max-width:767px){.wait .wrap{grid-template-columns:minmax(0,1fr)}}
+
+footer{border-top:1px solid var(--rule)}
+footer .wrap{padding-block:44px;display:flex;flex-wrap:wrap;gap:12px 48px;justify-content:space-between;color:var(--ink-2);font-size:16px}
+footer p{max-width:44em}footer a{color:var(--ink)}
+
+/* phones: the same small moments, run by the browser */
+@media(max-width:767px){
+.native :is(.track i,.turn,.stool,.pull svg,.asks dd,.thread i,.crew .pic img){animation:linear both;animation-timeline:view()}
+.native .menu{view-timeline:--menu block}
+.native .track i{animation-name:len;animation-timeline:--menu;animation-range:entry 30% contain 70%}
+.native .turn{animation-name:turn;animation-range:entry 0% contain 60%}
+.native .stools{view-timeline:--st block}.native .stool{animation-name:tuck;animation-timeline:--st;animation-range:entry calc(var(--i)*7%) contain calc(20% + var(--i)*4%)}
+.native .slurp{view-timeline:--sl block}.native .pull svg{animation-name:pull;animation-timeline:--sl;animation-range:cover 0% cover 100%}
+.native .asks dd{animation-name:step;animation-range:entry 0% cover 34%}
+.native .thread i{animation-name:grow;animation-range:entry 40% cover 60%}
+.native .crew .pic img{animation-name:pic;animation-range:cover 0% cover 100%}
+}
+@keyframes len{from{transform:translateX(-100%)}to{transform:translateX(var(--e,0))}}
+@keyframes turn{from{transform:rotate(-70deg)}to{transform:none}}
+@keyframes tuck{from{transform:translateY(-115%)}to{transform:none}}
+@keyframes pull{from{transform:translateY(0)}to{transform:translateY(-32%)}}
+@keyframes step{from{transform:translateX(14%);opacity:.2}to{transform:none;opacity:1}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:none}}
+@keyframes pic{from{transform:translateY(0)}to{transform:translateY(-10%)}}
+</style>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div>
+<a data-copy="site.link_2" class="name" href="#top">Eleven Stools</a>
+<nav data-copy-aria-label="site.nav_aria_label" id="menu" data-nav aria-label="Main"><ul><li><a data-copy="site.link_3" href="#broths">Broths</a></li><li><a data-copy="site.link_4" href="#build">Build a bowl</a></li><li><a data-copy="site.link_5" href="#counter">The counter</a></li><li><a data-copy="site.link_6" href="#waitlist">Waitlist</a></li></ul></nav>
+<a data-copy="site.button" class="btn" href="#waitlist">Join the waitlist</a>
+<button data-copy-aria-label="site.button_aria_label" type="button" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i></button>
+</div></header>
+<main id="main">
+
+<!-- section:hero -->
+<section class="hero" id="top" data-section="hero" data-signature>
+<div class="stage">
+<div class="dial">
+<img class="pot" src="assets/pot.webp" srcset="assets/pot-phone.webp 560w, assets/pot.webp 900w" sizes="(max-width:767px) 260px, 36vw" width="900" height="900" alt="">
+<img class="late" src="assets/pot-late.webp" srcset="assets/pot-late-phone.webp 560w, assets/pot-late.webp 900w" sizes="(max-width:767px) 260px, 36vw" width="900" height="900" alt="">
+<img data-copy-alt="hero.img_alt" class="pork" src="assets/bowl-pork.webp" srcset="assets/bowl-pork-phone.webp 640w, assets/bowl-pork.webp 1100w" sizes="(max-width:767px) 260px, 36vw" width="1100" height="1100" alt="A bowl of pale pork broth from above, with charred pork, half a soft egg, greens and spring onion" fetchpriority="high">
+<div class="rim" aria-hidden="true"><i class="half r"><i></i></i><i class="half l"><i></i></i>
+<svg viewBox="0 0 200 200"><g class="ticks"><line x1="100.00" y1="10.50" x2="100.00" y2="6.50"/><line x1="130.61" y1="15.90" x2="131.98" y2="12.14"/><line x1="157.53" y1="31.44" x2="160.10" y2="28.37"/><line x1="177.51" y1="55.25" x2="180.97" y2="53.25"/><line x1="188.14" y1="84.46" x2="192.08" y2="83.76"/><line x1="188.14" y1="115.54" x2="192.08" y2="116.24"/><line x1="177.51" y1="144.75" x2="180.97" y2="146.75"/><line x1="157.53" y1="168.56" x2="160.10" y2="171.63"/><line x1="130.61" y1="184.10" x2="131.98" y2="187.86"/><line x1="100.00" y1="189.50" x2="100.00" y2="193.50"/><line x1="69.39" y1="184.10" x2="68.02" y2="187.86"/><line x1="42.47" y1="168.56" x2="39.90" y2="171.63"/><line x1="22.49" y1="144.75" x2="19.03" y2="146.75"/><line x1="11.86" y1="115.54" x2="7.92" y2="116.24"/><line x1="11.86" y1="84.46" x2="7.92" y2="83.76"/><line x1="22.49" y1="55.25" x2="19.03" y2="53.25"/><line x1="42.47" y1="31.44" x2="39.90" y2="28.37"/><line x1="69.39" y1="15.90" x2="68.02" y2="12.14"/></g><path class="sl" d="M100.00 10.00L100.00 0.50A99.5 99.5 0 0 1 106.94 0.74L106.28 10.22Z" fill="#E5532D"/></svg></div>
+<p data-copy="hero.text" class="tw">Twelve minutes, to scale</p>
+</div>
+<h1><span data-copy="hero.span" class="a h-l">Eighteen hours in the pot.</span> <span data-copy="hero.span_2" class="b h-r">Twelve minutes at the counter.</span></h1>
+<div class="lede h-l"><p data-copy="hero.text_2">An eleven-seat ramen counter in Vancouver serving three broths.</p><div><a data-copy="hero.button" class="btn" data-action="primary" href="#waitlist">Join the waitlist</a><a data-copy="hero.link" class="link" href="#build">Choose your bowl</a></div></div>
+<p data-copy="hero.text_3" class="hrs h-r">Wednesday to Monday, 11.30am to 3pm and 5pm to 9.30pm. Closed Tuesday.</p>
+<div class="ready">
+<figure class="out veg"><img data-copy-alt="hero.img_alt_2" class="" src="assets/bowl-vegetable.webp" srcset="assets/bowl-vegetable-phone.webp 640w, assets/bowl-vegetable.webp 1100w" sizes="(max-width:767px) 260px, 40vw" width="1100" height="1100" alt="A bowl of creamy vegetable broth from above, with bean sprouts, greens, fried tofu and sesame" decoding="async"><figcaption><span data-copy="hero.span_3" class="nm">Roasted vegetable</span><span data-copy="hero.span_4">four hours, $18</span></figcaption></figure>
+<figure class="out chk"><img data-copy-alt="hero.img_alt_3" class="" src="assets/bowl-chicken.webp" srcset="assets/bowl-chicken-phone.webp 640w, assets/bowl-chicken.webp 1100w" sizes="(max-width:767px) 260px, 40vw" width="1100" height="1100" alt="A bowl of clear broth from above, with wavy noodles, a wedge of lemon and bamboo shoots" decoding="async"><figcaption><span data-copy="hero.span_5" class="nm">Clear chicken</span><span data-copy="hero.span_6">six hours, $18</span></figcaption></figure>
+<p data-copy="hero.text_4" class="cap c1">Mika starts the pork bone at 3pm for the next day.</p>
+<p data-copy="hero.text_5" class="cap c2">One pot takes longer than your working day.</p>
+<p class="cap c3"><span data-copy="hero.span_7" class="nm">Pork bone</span><span data-copy="hero.span_8">eighteen hours, $19. The red mark is your twelve minutes.</span></p>
+</div>
+</div>
+</section>
+<!-- /section:hero -->
+
+<div class="pair">
+<!-- section:broths -->
+<section class="broths hold" id="broths" data-section="broths">
+<div class="wrap">
+<h2 data-copy="broths.title">Three broths, each simmered for up to eighteen hours.</h2>
+<ul class="menu">
+<li style="--w:100%"><h3 data-copy="broths.heading" class="big">Pork bone</h3><p><b data-copy="broths.b">Eighteen hours.</b> <span data-copy="broths.span">Thin noodles, charred pork.</span></p><span data-copy="broths.span_2" class="price">$19</span><span class="track" aria-hidden="true"><i></i></span></li>
+<li style="--w:33.33%"><h3 data-copy="broths.heading_2" class="big">Clear chicken</h3><p><b data-copy="broths.b_2">Six hours.</b> <span data-copy="broths.span_3">Wavy noodles, lemon.</span></p><span data-copy="broths.span_4" class="price">$18</span><span class="track" aria-hidden="true"><i></i></span></li>
+<li style="--w:22.22%"><h3 data-copy="broths.heading_3" class="big">Roasted vegetable</h3><p><b data-copy="broths.b_3">Four hours.</b> <span data-copy="broths.span_5">Thick noodles, sesame, vegan.</span></p><span data-copy="broths.span_6" class="price">$18</span><span class="track" aria-hidden="true"><i></i></span></li>
+</ul>
+<div class="beside"><h3 data-copy="broths.heading_4">Beside</h3><ul><li><span data-copy="broths.span_7">Pork dumplings, five</span><span data-copy="broths.span_8">$9</span></li><li><span data-copy="broths.span_9">Smashed cucumber</span><span data-copy="broths.span_10">$6</span></li><li><span data-copy="broths.span_11">Cold barley tea</span><span data-copy="broths.span_12">free</span></li></ul></div>
+</div>
+<i class="dim" aria-hidden="true"></i>
+</section>
+<!-- /section:broths -->
+
+<!-- section:build -->
+<section class="build over" id="build" data-section="build">
+<div class="wrap">
+<div>
+<div class="seat"><i class="shade" aria-hidden="true"></i><div class="turn">
+<img data-copy-alt="build.img_alt" data-b="pork" class="on" src="assets/bowl-pork.webp" srcset="assets/bowl-pork-phone.webp 640w, assets/bowl-pork.webp 1100w" sizes="(max-width:767px) 300px, 520px" width="1100" height="1100" alt="A bowl of pale pork broth from above, with charred pork, half a soft egg, greens and spring onion" decoding="async">
+<img data-b="chicken" class="" src="assets/bowl-chicken.webp" srcset="assets/bowl-chicken-phone.webp 640w, assets/bowl-chicken.webp 1100w" sizes="(max-width:767px) 300px, 520px" width="1100" height="1100" alt="" decoding="async">
+<img data-b="vegetable" class="" src="assets/bowl-vegetable.webp" srcset="assets/bowl-vegetable-phone.webp 640w, assets/bowl-vegetable.webp 1100w" sizes="(max-width:767px) 300px, 520px" width="1100" height="1100" alt="" decoding="async">
+</div></div>
+<div class="slip"><p data-copy="build.text" id="slip-words">Pork bone, medium noodles</p><output data-copy="build.output" id="total" aria-live="polite">$19</output></div>
+</div>
+<form id="builder">
+<h2 data-copy="build.title">Build a bowl</h2>
+<fieldset><legend data-copy="build.legend">Broth</legend>
+<label class="opt"><input type="radio" name="broth" value="pork" data-p="19" checked><span data-copy="build.span">Pork bone</span><span data-copy="build.span_2">$19</span></label>
+<label class="opt"><input type="radio" name="broth" value="chicken" data-p="18"><span data-copy="build.span_3">Clear chicken</span><span data-copy="build.span_4">$18</span></label>
+<label class="opt"><input type="radio" name="broth" value="vegetable" data-p="18"><span data-copy="build.span_5">Roasted vegetable</span><span data-copy="build.span_6">$18</span></label></fieldset>
+<fieldset><legend data-copy="build.legend_2">Noodle firmness</legend><div class="firm">
+<label><input type="radio" name="firm" value="soft"><span data-copy="build.span_7">Soft</span></label><label><input type="radio" name="firm" value="medium" checked><span data-copy="build.span_8">Medium</span></label><label><input type="radio" name="firm" value="firm"><span data-copy="build.span_9">Firm</span></label></div></fieldset>
+<fieldset><legend data-copy="build.legend_3">Add</legend>
+<label class="opt"><input type="checkbox" name="add" data-p="2.5"><span data-copy="build.span_10">Soft egg</span><span data-copy="build.span_11">$2.50</span></label>
+<label class="opt"><input type="checkbox" name="add" data-p="3"><span data-copy="build.span_12">Extra noodles</span><span data-copy="build.span_13">$3</span></label>
+<label class="opt"><input type="checkbox" name="add" data-p="2"><span data-copy="build.span_14">Bamboo shoots</span><span data-copy="build.span_15">$2</span></label>
+<label class="opt"><input type="checkbox" name="add" data-p="0"><span data-copy="build.span_16">Chilli paste</span><span data-copy="build.span_17">free</span></label></fieldset>
+<a data-copy="build.button" class="btn" href="#waitlist">Join the waitlist</a>
+</form>
+</div>
+<script type="application/json" data-copy-json="build.slip">{"noodles":"noodles"}</script>
+<script>
+(() => { const f = document.getElementById('builder'), w = JSON.parse(document.querySelector('script[data-copy-json="build.slip"]').textContent), words = document.getElementById('slip-words'), total = document.getElementById('total');
+  const name = i => i.nextElementSibling.textContent.trim(), low = s => s.charAt(0).toLowerCase() + s.slice(1); let touched = false;
+  const draw = () => { const b = f.querySelector('[name=broth]:checked'), n = f.querySelector('[name=firm]:checked'), a = [...f.querySelectorAll('[name=add]:checked')];
+    const sum = [b, ...a].reduce((t, i) => t + +i.dataset.p, 0); total.textContent = '$' + (sum % 1 ? sum.toFixed(2) : sum);
+    words.textContent = [name(b), low(name(n)) + ' ' + w.noodles, ...a.map(i => low(name(i)))].join(', ');
+    document.querySelectorAll('.turn img').forEach(i => i.classList.toggle('on', i.dataset.b === b.value));
+    const m = document.getElementById('message'); if (touched && m) m.value = words.textContent; };
+  f.addEventListener('change', () => { touched = true; draw(); }); f.addEventListener('submit', e => e.preventDefault()); addEventListener('DOMContentLoaded', draw); })();
+</script>
+</section>
+<!-- /section:build -->
+</div>
+
+<div class="pair">
+<!-- section:counter -->
+<section class="counter hold" id="counter" data-section="counter">
+<div class="wrap">
+<h2 data-copy="counter.title">Eleven stools. Three broths.</h2>
+<div class="top" aria-hidden="true"><i></i><div class="set"><img src="assets/bowl-pork-phone.webp" width="640" height="640" loading="lazy" alt="" style="grid-column:5"><img src="assets/bowl-vegetable-phone.webp" width="640" height="640" loading="lazy" alt="" style="grid-column:6"><img src="assets/bowl-chicken-phone.webp" width="640" height="640" loading="lazy" alt="" style="grid-column:7"></div></div>
+<div class="stools" aria-hidden="true"><i class="stool" data-n="1"></i><i class="stool" data-n="2"></i><i class="stool" data-n="3"></i><i class="stool" data-n="4"></i><i class="stool" data-n="5"></i><i class="stool" data-n="6"></i><i class="stool" data-n="7"></i><i class="stool" data-n="8"></i><i class="stool" data-n="9"></i><i class="stool" data-n="10"></i><i class="stool" data-n="11"></i></div>
+<div class="row"><div><div data-copy-aria-label="counter.div_aria_label" class="party" role="group" aria-label="How many of you?"><span data-copy="counter.span">How many of you?</span><div><button data-copy="counter.button" type="button" aria-pressed="true">One</button><button data-copy="counter.button_2" type="button" aria-pressed="false">Two</button><button data-copy="counter.button_3" type="button" aria-pressed="false">Three</button></div></div>
+<p data-copy="counter.text" style="margin-top:14px">Groups of up to three. We can't seat four together.</p></div>
+<p data-copy="counter.text_2" class="low">Two lowered counter places for wheelchair users.</p></div>
+<p data-copy="counter.text_3" class="big shut">When the broth runs out, we close.</p>
+<div class="crew"><div class="pic"><img data-copy-alt="counter.img_alt" src="assets/noodles.webp" width="860" height="680" loading="lazy" alt="Thick noodles piled in a white bowl, close up"></div>
+<div><h3 data-copy="counter.heading">Mika Sorensen</h3><p data-copy="counter.text_4">Owner and broth cook.</p></div><div><h3 data-copy="counter.heading_2">Hal Ozawa</h3><p data-copy="counter.text_5">Noodles.</p></div></div>
+</div>
+<i class="dim" aria-hidden="true"></i>
+<script>
+(() => { const b = [...document.querySelectorAll('.party button')], s = [...document.querySelectorAll('.stool')]; s.forEach((e, i) => e.style.setProperty('--i', i));
+  const sit = n => { b.forEach((e, i) => e.setAttribute('aria-pressed', i === n)); s.forEach((e, i) => e.classList.toggle('you', i >= 4 && i <= 4 + n)); document.querySelectorAll('.set img').forEach((e, i) => e.classList.toggle('on', i <= n)); };
+  b.forEach((e, i) => e.addEventListener('click', () => sit(i))); sit(0); })();
+</script>
+</section>
+<!-- /section:counter -->
+
+<!-- section:slurp -->
+<section class="slurp over" id="slurp" data-section="slurp">
+<div class="wrap">
+<div><h2 data-copy="slurp.title">Slurp.</h2><p data-copy="slurp.text" class="say">It cools the noodles, and it tells us we got it right.</p></div>
+<div class="pull" aria-hidden="true"><svg viewBox="0 0 200 1800"><path d="M21 -20Q17 40 14 70Q11 100 11 130Q11 160 16 190Q21 220 25 250Q30 280 30 310Q30 340 29 370Q27 400 28 430Q28 460 28 490Q28 520 24 550Q20 580 15 610Q10 640 10 670Q10 700 14 730Q18 760 21 790Q23 820 23 850Q24 880 25 910Q27 940 30 970Q33 1000 33 1030Q33 1060 28 1090Q23 1120 18 1150Q14 1180 14 1210Q14 1240 15 1270Q17 1300 16 1330Q16 1360 16 1390Q17 1420 21 1450Q25 1480 29 1510Q34 1540 34 1570Q34 1600 30 1630Q26 1660 23 1690Q20 1720 20 1750Q20 1780 18 1810" stroke="#8F774A" stroke-width="15"/><path d="M21 -20Q17 40 14 70Q11 100 11 130Q11 160 16 190Q21 220 25 250Q30 280 30 310Q30 340 29 370Q27 400 28 430Q28 460 28 490Q28 520 24 550Q20 580 15 610Q10 640 10 670Q10 700 14 730Q18 760 21 790Q23 820 23 850Q24 880 25 910Q27 940 30 970Q33 1000 33 1030Q33 1060 28 1090Q23 1120 18 1150Q14 1180 14 1210Q14 1240 15 1270Q17 1300 16 1330Q16 1360 16 1390Q17 1420 21 1450Q25 1480 29 1510Q34 1540 34 1570Q34 1600 30 1630Q26 1660 23 1690Q20 1720 20 1750Q20 1780 18 1810" stroke="#E9D7AE" stroke-width="11"/><path d="M21 -20Q17 40 14 70Q11 100 11 130Q11 160 16 190Q21 220 25 250Q30 280 30 310Q30 340 29 370Q27 400 28 430Q28 460 28 490Q28 520 24 550Q20 580 15 610Q10 640 10 670Q10 700 14 730Q18 760 21 790Q23 820 23 850Q24 880 25 910Q27 940 30 970Q33 1000 33 1030Q33 1060 28 1090Q23 1120 18 1150Q14 1180 14 1210Q14 1240 15 1270Q17 1300 16 1330Q16 1360 16 1390Q17 1420 21 1450Q25 1480 29 1510Q34 1540 34 1570Q34 1600 30 1630Q26 1660 23 1690Q20 1720 20 1750Q20 1780 18 1810" stroke="#F6EBCF" stroke-width="2.5" transform="translate(-2.5 0)" opacity=".7"/><path d="M32 -20Q28 40 31 70Q34 100 40 130Q46 160 49 190Q52 220 50 250Q49 280 48 310Q47 340 47 370Q47 400 45 430Q43 460 38 490Q32 520 29 550Q26 580 29 610Q32 640 36 670Q41 700 42 730Q44 760 45 790Q45 820 48 850Q50 880 52 910Q54 940 51 970Q48 1000 42 1030Q36 1060 33 1090Q30 1120 31 1150Q33 1180 34 1210Q35 1240 35 1270Q35 1300 38 1330Q40 1360 45 1390Q50 1420 53 1450Q56 1480 53 1510Q50 1540 46 1570Q41 1600 39 1630Q37 1660 37 1690Q37 1720 34 1750Q32 1780 30 1810" stroke="#8F774A" stroke-width="15"/><path d="M32 -20Q28 40 31 70Q34 100 40 130Q46 160 49 190Q52 220 50 250Q49 280 48 310Q47 340 47 370Q47 400 45 430Q43 460 38 490Q32 520 29 550Q26 580 29 610Q32 640 36 670Q41 700 42 730Q44 760 45 790Q45 820 48 850Q50 880 52 910Q54 940 51 970Q48 1000 42 1030Q36 1060 33 1090Q30 1120 31 1150Q33 1180 34 1210Q35 1240 35 1270Q35 1300 38 1330Q40 1360 45 1390Q50 1420 53 1450Q56 1480 53 1510Q50 1540 46 1570Q41 1600 39 1630Q37 1660 37 1690Q37 1720 34 1750Q32 1780 30 1810" stroke="#D9C08C" stroke-width="11"/><path d="M32 -20Q28 40 31 70Q34 100 40 130Q46 160 49 190Q52 220 50 250Q49 280 48 310Q47 340 47 370Q47 400 45 430Q43 460 38 490Q32 520 29 550Q26 580 29 610Q32 640 36 670Q41 700 42 730Q44 760 45 790Q45 820 48 850Q50 880 52 910Q54 940 51 970Q48 1000 42 1030Q36 1060 33 1090Q30 1120 31 1150Q33 1180 34 1210Q35 1240 35 1270Q35 1300 38 1330Q40 1360 45 1390Q50 1420 53 1450Q56 1480 53 1510Q50 1540 46 1570Q41 1600 39 1630Q37 1660 37 1690Q37 1720 34 1750Q32 1780 30 1810" stroke="#F6EBCF" stroke-width="2.5" transform="translate(-2.5 0)" opacity=".7"/><path d="M54 -20Q48 40 48 70Q49 100 54 130Q59 160 64 190Q69 220 69 250Q69 280 68 310Q66 340 66 370Q67 400 66 430Q65 460 61 490Q57 520 52 550Q47 580 47 610Q47 640 51 670Q56 700 59 730Q62 760 62 790Q63 820 64 850Q66 880 69 910Q72 940 71 970Q71 1000 66 1030Q60 1060 56 1090Q51 1120 50 1150Q50 1180 52 1210Q54 1240 54 1270Q54 1300 55 1330Q55 1360 59 1390Q64 1420 68 1450Q73 1480 73 1510Q73 1540 68 1570Q64 1600 61 1630Q58 1660 57 1690Q57 1720 55 1750Q54 1780 51 1810" stroke="#8F774A" stroke-width="15"/><path d="M54 -20Q48 40 48 70Q49 100 54 130Q59 160 64 190Q69 220 69 250Q69 280 68 310Q66 340 66 370Q67 400 66 430Q65 460 61 490Q57 520 52 550Q47 580 47 610Q47 640 51 670Q56 700 59 730Q62 760 62 790Q63 820 64 850Q66 880 69 910Q72 940 71 970Q71 1000 66 1030Q60 1060 56 1090Q51 1120 50 1150Q50 1180 52 1210Q54 1240 54 1270Q54 1300 55 1330Q55 1360 59 1390Q64 1420 68 1450Q73 1480 73 1510Q73 1540 68 1570Q64 1600 61 1630Q58 1660 57 1690Q57 1720 55 1750Q54 1780 51 1810" stroke="#CDB27C" stroke-width="11"/><path d="M54 -20Q48 40 48 70Q49 100 54 130Q59 160 64 190Q69 220 69 250Q69 280 68 310Q66 340 66 370Q67 400 66 430Q65 460 61 490Q57 520 52 550Q47 580 47 610Q47 640 51 670Q56 700 59 730Q62 760 62 790Q63 820 64 850Q66 880 69 910Q72 940 71 970Q71 1000 66 1030Q60 1060 56 1090Q51 1120 50 1150Q50 1180 52 1210Q54 1240 54 1270Q54 1300 55 1330Q55 1360 59 1390Q64 1420 68 1450Q73 1480 73 1510Q73 1540 68 1570Q64 1600 61 1630Q58 1660 57 1690Q57 1720 55 1750Q54 1780 51 1810" stroke="#F6EBCF" stroke-width="2.5" transform="translate(-2.5 0)" opacity=".7"/><path d="M78 -20Q87 40 87 70Q88 100 85 130Q83 160 82 190Q82 220 82 250Q82 280 80 310Q77 340 73 370Q69 400 69 430Q68 460 72 490Q76 520 79 550Q83 580 83 610Q83 640 83 670Q82 700 84 730Q87 760 87 790Q88 820 84 850Q80 880 75 910Q70 940 70 970Q70 1000 73 1030Q75 1060 76 1090Q77 1120 77 1150Q76 1180 79 1210Q81 1240 85 1270Q89 1300 89 1330Q90 1360 86 1390Q82 1420 78 1450Q75 1480 75 1510Q75 1540 75 1570Q75 1600 74 1630Q72 1660 71 1690Q71 1720 75 1750Q79 1780 83 1810" stroke="#8F774A" stroke-width="15"/><path d="M78 -20Q87 40 87 70Q88 100 85 130Q83 160 82 190Q82 220 82 250Q82 280 80 310Q77 340 73 370Q69 400 69 430Q68 460 72 490Q76 520 79 550Q83 580 83 610Q83 640 83 670Q82 700 84 730Q87 760 87 790Q88 820 84 850Q80 880 75 910Q70 940 70 970Q70 1000 73 1030Q75 1060 76 1090Q77 1120 77 1150Q76 1180 79 1210Q81 1240 85 1270Q89 1300 89 1330Q90 1360 86 1390Q82 1420 78 1450Q75 1480 75 1510Q75 1540 75 1570Q75 1600 74 1630Q72 1660 71 1690Q71 1720 75 1750Q79 1780 83 1810" stroke="#E2CC9B" stroke-width="11"/><path d="M78 -20Q87 40 87 70Q88 100 85 130Q83 160 82 190Q82 220 82 250Q82 280 80 310Q77 340 73 370Q69 400 69 430Q68 460 72 490Q76 520 79 550Q83 580 83 610Q83 640 83 670Q82 700 84 730Q87 760 87 790Q88 820 84 850Q80 880 75 910Q70 940 70 970Q70 1000 73 1030Q75 1060 76 1090Q77 1120 77 1150Q76 1180 79 1210Q81 1240 85 1270Q89 1300 89 1330Q90 1360 86 1390Q82 1420 78 1450Q75 1480 75 1510Q75 1540 75 1570Q75 1600 74 1630Q72 1660 71 1690Q71 1720 75 1750Q79 1780 83 1810" stroke="#F6EBCF" stroke-width="2.5" transform="translate(-2.5 0)" opacity=".7"/><path d="M87 -20Q95 40 100 70Q105 100 107 130Q108 160 106 190Q104 220 103 250Q102 280 102 310Q102 340 100 370Q97 400 93 430Q88 460 87 490Q86 520 89 550Q93 580 97 610Q100 640 101 670Q101 700 102 730Q102 760 104 790Q106 820 107 850Q108 880 104 910Q101 940 95 970Q90 1000 89 1030Q88 1060 90 1090Q92 1120 93 1150Q95 1180 94 1210Q94 1240 97 1270Q99 1300 103 1330Q108 1360 109 1390Q110 1420 107 1450Q103 1480 99 1510Q95 1540 95 1570Q94 1600 94 1630Q94 1660 92 1690Q90 1720 89 1750Q88 1780 92 1810" stroke="#8F774A" stroke-width="15"/><path d="M87 -20Q95 40 100 70Q105 100 107 130Q108 160 106 190Q104 220 103 250Q102 280 102 310Q102 340 100 370Q97 400 93 430Q88 460 87 490Q86 520 89 550Q93 580 97 610Q100 640 101 670Q101 700 102 730Q102 760 104 790Q106 820 107 850Q108 880 104 910Q101 940 95 970Q90 1000 89 1030Q88 1060 90 1090Q92 1120 93 1150Q95 1180 94 1210Q94 1240 97 1270Q99 1300 103 1330Q108 1360 109 1390Q110 1420 107 1450Q103 1480 99 1510Q95 1540 95 1570Q94 1600 94 1630Q94 1660 92 1690Q90 1720 89 1750Q88 1780 92 1810" stroke="#E9D7AE" stroke-width="11"/><path d="M87 -20Q95 40 100 70Q105 100 107 130Q108 160 106 190Q104 220 103 250Q102 280 102 310Q102 340 100 370Q97 400 93 430Q88 460 87 490Q86 520 89 550Q93 580 97 610Q100 640 101 670Q101 700 102 730Q102 760 104 790Q106 820 107 850Q108 880 104 910Q101 940 95 970Q90 1000 89 1030Q88 1060 90 1090Q92 1120 93 1150Q95 1180 94 1210Q94 1240 97 1270Q99 1300 103 1330Q108 1360 109 1390Q110 1420 107 1450Q103 1480 99 1510Q95 1540 95 1570Q94 1600 94 1630Q94 1660 92 1690Q90 1720 89 1750Q88 1780 92 1810" stroke="#F6EBCF" stroke-width="2.5" transform="translate(-2.5 0)" opacity=".7"/><path d="M109 -20Q112 40 116 70Q121 100 122 130Q124 160 123 190Q121 220 120 250Q118 280 119 310Q120 340 120 370Q120 400 116 430Q113 460 110 490Q107 520 109 550Q111 580 115 610Q119 640 119 670Q120 700 119 730Q118 760 119 790Q120 820 123 850Q125 880 124 910Q122 940 118 970Q113 1000 111 1030Q109 1060 111 1090Q113 1120 114 1150Q116 1180 115 1210Q114 1240 114 1270Q114 1300 118 1330Q121 1360 124 1390Q127 1420 125 1450Q123 1480 119 1510Q115 1540 115 1570Q114 1600 115 1630Q116 1660 115 1690Q114 1720 112 1750Q109 1780 111 1810" stroke="#8F774A" stroke-width="15"/><path d="M109 -20Q112 40 116 70Q121 100 122 130Q124 160 123 190Q121 220 120 250Q118 280 119 310Q120 340 120 370Q120 400 116 430Q113 460 110 490Q107 520 109 550Q111 580 115 610Q119 640 119 670Q120 700 119 730Q118 760 119 790Q120 820 123 850Q125 880 124 910Q122 940 118 970Q113 1000 111 1030Q109 1060 111 1090Q113 1120 114 1150Q116 1180 115 1210Q114 1240 114 1270Q114 1300 118 1330Q121 1360 124 1390Q127 1420 125 1450Q123 1480 119 1510Q115 1540 115 1570Q114 1600 115 1630Q116 1660 115 1690Q114 1720 112 1750Q109 1780 111 1810" stroke="#D9C08C" stroke-width="11"/><path d="M109 -20Q112 40 116 70Q121 100 122 130Q124 160 123 190Q121 220 120 250Q118 280 119 310Q120 340 120 370Q120 400 116 430Q113 460 110 490Q107 520 109 550Q111 580 115 610Q119 640 119 670Q120 700 119 730Q118 760 119 790Q120 820 123 850Q125 880 124 910Q122 940 118 970Q113 1000 111 1030Q109 1060 111 1090Q113 1120 114 1150Q116 1180 115 1210Q114 1240 114 1270Q114 1300 118 1330Q121 1360 124 1390Q127 1420 125 1450Q123 1480 119 1510Q115 1540 115 1570Q114 1600 115 1630Q116 1660 115 1690Q114 1720 112 1750Q109 1780 111 1810" stroke="#F6EBCF" stroke-width="2.5" transform="translate(-2.5 0)" opacity=".7"/><path d="M136 -20Q137 40 136 70Q136 100 132 130Q129 160 128 190Q126 220 129 250Q132 280 136 310Q141 340 141 370Q142 400 140 430Q139 460 139 490Q140 520 141 550Q142 580 140 610Q138 640 133 670Q129 700 128 730Q126 760 129 790Q132 820 134 850Q137 880 136 910Q136 940 136 970Q137 1000 140 1030Q143 1060 144 1090Q146 1120 143 1150Q140 1180 135 1210Q131 1240 131 1270Q130 1300 132 1330Q133 1360 133 1390Q132 1420 131 1450Q130 1480 132 1510Q134 1540 139 1570Q143 1600 144 1630Q146 1660 143 1690Q140 1720 137 1750Q135 1780 135 1810" stroke="#8F774A" stroke-width="15"/><path d="M136 -20Q137 40 136 70Q136 100 132 130Q129 160 128 190Q126 220 129 250Q132 280 136 310Q141 340 141 370Q142 400 140 430Q139 460 139 490Q140 520 141 550Q142 580 140 610Q138 640 133 670Q129 700 128 730Q126 760 129 790Q132 820 134 850Q137 880 136 910Q136 940 136 970Q137 1000 140 1030Q143 1060 144 1090Q146 1120 143 1150Q140 1180 135 1210Q131 1240 131 1270Q130 1300 132 1330Q133 1360 133 1390Q132 1420 131 1450Q130 1480 132 1510Q134 1540 139 1570Q143 1600 144 1630Q146 1660 143 1690Q140 1720 137 1750Q135 1780 135 1810" stroke="#CDB27C" stroke-width="11"/><path d="M136 -20Q137 40 136 70Q136 100 132 130Q129 160 128 190Q126 220 129 250Q132 280 136 310Q141 340 141 370Q142 400 140 430Q139 460 139 490Q140 520 141 550Q142 580 140 610Q138 640 133 670Q129 700 128 730Q126 760 129 790Q132 820 134 850Q137 880 136 910Q136 940 136 970Q137 1000 140 1030Q143 1060 144 1090Q146 1120 143 1150Q140 1180 135 1210Q131 1240 131 1270Q130 1300 132 1330Q133 1360 133 1390Q132 1420 131 1450Q130 1480 132 1510Q134 1540 139 1570Q143 1600 144 1630Q146 1660 143 1690Q140 1720 137 1750Q135 1780 135 1810" stroke="#F6EBCF" stroke-width="2.5" transform="translate(-2.5 0)" opacity=".7"/><path d="M155 -20Q154 40 152 70Q149 100 146 130Q143 160 145 190Q147 220 152 250Q157 280 160 310Q163 340 162 370Q161 400 160 430Q160 460 161 490Q162 520 161 550Q159 580 155 610Q150 640 146 670Q143 700 145 730Q147 760 150 790Q154 820 155 850Q156 880 156 910Q156 940 159 970Q161 1000 164 1030Q166 1060 165 1090Q163 1120 158 1150Q152 1180 150 1210Q147 1240 148 1270Q149 1300 150 1330Q151 1360 150 1390Q149 1420 150 1450Q151 1480 156 1510Q160 1540 164 1570Q167 1600 165 1630Q163 1660 160 1690Q156 1720 155 1750Q154 1780 154 1810" stroke="#8F774A" stroke-width="15"/><path d="M155 -20Q154 40 152 70Q149 100 146 130Q143 160 145 190Q147 220 152 250Q157 280 160 310Q163 340 162 370Q161 400 160 430Q160 460 161 490Q162 520 161 550Q159 580 155 610Q150 640 146 670Q143 700 145 730Q147 760 150 790Q154 820 155 850Q156 880 156 910Q156 940 159 970Q161 1000 164 1030Q166 1060 165 1090Q163 1120 158 1150Q152 1180 150 1210Q147 1240 148 1270Q149 1300 150 1330Q151 1360 150 1390Q149 1420 150 1450Q151 1480 156 1510Q160 1540 164 1570Q167 1600 165 1630Q163 1660 160 1690Q156 1720 155 1750Q154 1780 154 1810" stroke="#E2CC9B" stroke-width="11"/><path d="M155 -20Q154 40 152 70Q149 100 146 130Q143 160 145 190Q147 220 152 250Q157 280 160 310Q163 340 162 370Q161 400 160 430Q160 460 161 490Q162 520 161 550Q159 580 155 610Q150 640 146 670Q143 700 145 730Q147 760 150 790Q154 820 155 850Q156 880 156 910Q156 940 159 970Q161 1000 164 1030Q166 1060 165 1090Q163 1120 158 1150Q152 1180 150 1210Q147 1240 148 1270Q149 1300 150 1330Q151 1360 150 1390Q149 1420 150 1450Q151 1480 156 1510Q160 1540 164 1570Q167 1600 165 1630Q163 1660 160 1690Q156 1720 155 1750Q154 1780 154 1810" stroke="#F6EBCF" stroke-width="2.5" transform="translate(-2.5 0)" opacity=".7"/><path d="M172 -20Q181 40 181 70Q182 100 179 130Q177 160 176 190Q176 220 176 250Q177 280 176 310Q174 340 170 370Q166 400 165 430Q164 460 167 490Q171 520 174 550Q177 580 177 610Q177 640 176 670Q176 700 178 730Q180 760 181 790Q182 820 179 850Q176 880 172 910Q167 940 167 970Q166 1000 168 1030Q171 1060 172 1090Q173 1120 172 1150Q171 1180 173 1210Q174 1240 178 1270Q182 1300 183 1330Q184 1360 180 1390Q177 1420 174 1450Q170 1480 170 1510Q171 1540 171 1570Q172 1600 170 1630Q169 1660 168 1690Q166 1720 169 1750Q172 1780 177 1810" stroke="#8F774A" stroke-width="15"/><path d="M172 -20Q181 40 181 70Q182 100 179 130Q177 160 176 190Q176 220 176 250Q177 280 176 310Q174 340 170 370Q166 400 165 430Q164 460 167 490Q171 520 174 550Q177 580 177 610Q177 640 176 670Q176 700 178 730Q180 760 181 790Q182 820 179 850Q176 880 172 910Q167 940 167 970Q166 1000 168 1030Q171 1060 172 1090Q173 1120 172 1150Q171 1180 173 1210Q174 1240 178 1270Q182 1300 183 1330Q184 1360 180 1390Q177 1420 174 1450Q170 1480 170 1510Q171 1540 171 1570Q172 1600 170 1630Q169 1660 168 1690Q166 1720 169 1750Q172 1780 177 1810" stroke="#E9D7AE" stroke-width="11"/><path d="M172 -20Q181 40 181 70Q182 100 179 130Q177 160 176 190Q176 220 176 250Q177 280 176 310Q174 340 170 370Q166 400 165 430Q164 460 167 490Q171 520 174 550Q177 580 177 610Q177 640 176 670Q176 700 178 730Q180 760 181 790Q182 820 179 850Q176 880 172 910Q167 940 167 970Q166 1000 168 1030Q171 1060 172 1090Q173 1120 172 1150Q171 1180 173 1210Q174 1240 178 1270Q182 1300 183 1330Q184 1360 180 1390Q177 1420 174 1450Q170 1480 170 1510Q171 1540 171 1570Q172 1600 170 1630Q169 1660 168 1690Q166 1720 169 1750Q172 1780 177 1810" stroke="#F6EBCF" stroke-width="2.5" transform="translate(-2.5 0)" opacity=".7"/></svg></div>
+<div>
+<blockquote><p data-copy="slurp.text_2">"Nobody talks for the first five minutes. That's the review."</p><cite data-copy="slurp.cite">Pete W.</cite></blockquote>
+<blockquote><p data-copy="slurp.text_3">"I went alone and it was the best part of my week."</p><cite data-copy="slurp.cite_2">Simone L.</cite></blockquote>
+<blockquote><p data-copy="slurp.text_4">"The vegetable broth has no business being that good."</p><cite data-copy="slurp.cite_3">Arjun N.</cite></blockquote>
+</div>
+</div>
+</section>
+<!-- /section:slurp -->
+</div>
+
+<!-- section:questions -->
+<section class="asks" id="questions" data-section="questions">
+<div class="wrap">
+<h2 data-copy="questions.title">Good to know</h2>
+<dl><div><dt data-copy="questions.term">Do you do takeout?</dt><dd data-copy="questions.detail">No. Noodles don't wait.</dd></div>
+<div><dt data-copy="questions.term_2">How long is the wait?</dt><dd data-copy="questions.detail_2">Usually 20 to 40 minutes at peak times.</dd></div>
+<div><dt data-copy="questions.term_3">Is there a gluten-free noodle?</dt><dd data-copy="questions.detail_3">Not yet. All our noodles contain wheat.</dd></div></dl>
+</div>
+</section>
+<!-- /section:questions -->
+
+<!-- section:waitlist -->
+<section class="wait" id="waitlist" data-section="waitlist">
+<div class="wrap">
+<div>
+<h2 data-copy="waitlist.title">Join the waitlist on your phone.</h2>
+<ol class="steps"><li><b data-copy="waitlist.b">1</b><span data-copy="waitlist.span">Put your name down here.</span></li><li><b data-copy="waitlist.b_2">2</b><span data-copy="waitlist.span_2">Choose broth, noodle firmness and extras while you wait.</span></li><li><b data-copy="waitlist.b_3">3</b><span data-copy="waitlist.span_3">We text when your stool is ready. Your bowl follows within minutes.</span></li><li class="thread" aria-hidden="true" style="padding:0;min-height:0"><i></i></li></ol>
+<div class="where"><p data-copy="waitlist.text">6 Alder Lane, Vancouver, BC</p><p data-copy="waitlist.text_2">Open Wednesday to Monday, 11.30am to 3pm and 5pm to 9.30pm.</p><p><a data-copy="waitlist.link" class="link" href="tel:6045550168">(604) 555-0168</a></p><p><a data-copy="waitlist.link_2" class="link" href="mailto:counter@elevenstools.example">counter@elevenstools.example</a></p></div>
+</div>
+<form class="card" data-mail action="mailto:counter@elevenstools.example" method="post" enctype="text/plain">
+<h3 data-copy="waitlist.heading">Your name and your bowl</h3>
+<label data-copy="waitlist.label" for="name">Name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error"></p>
+<label data-copy="waitlist.label_2" for="phone">Phone, for the text</label><input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-error"><p class="err" id="phone-error"></p>
+<label data-copy="waitlist.label_3" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="err" id="email-error"></p>
+<label data-copy="waitlist.label_4" for="message">Bowl, and how many of you</label><textarea id="message" name="message" required aria-describedby="message-error"></textarea><p class="err" id="message-error"></p>
+<button data-copy="waitlist.button" class="btn" type="submit">Join the waitlist</button>
+<p role="status"></p>
+<p class="note"><span data-copy="waitlist.span_4">Opens your mail app. Or use</span> <a data-copy="waitlist.link_3" class="link" href="https://elevenstools.example/wait">the waitlist page</a></p>
+</form>
+</div>
+<script type="application/json" data-copy-json="waitlist.form">{"name":"Add your name.","phone":"Add a phone number, so we can text you.","email":"Add an email like name@example.com.","message":"Say which bowl, and how many of you.","fix":"Some boxes need a second look.","ready":"Your mail app is opening. Press send there.","subject":"Waitlist"}</script>
+<script>
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim()).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+</script>
+</section>
+<!-- /section:waitlist -->
+</main>
+<footer><div class="wrap"><p data-copy="site.text">Eleven Stools</p><p><span data-copy="site.span">A fictional business, made for a Tailor demo. Photos are free stock, credited in</span> <a data-copy="site.link_7" href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></div></footer>
+</body>
+</html>

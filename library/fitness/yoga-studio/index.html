@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-copy="site.title">Mosslight Yoga, Bergen</title>
+<meta data-copy-content="site.description" name="description" content="A fourteen-mat yoga studio in Bergen with no mirrors, low light, and a warm rail for wet coats.">
+<meta name="theme-color" content="#161E1A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161E1A'/%3E%3Cpath d='M4 7h24' stroke='%23E9ECE2' stroke-width='3'/%3E%3Cpath d='M16 8v4M16 12 6 25h20z' fill='none' stroke='%23A9C25D' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:wght@300;400&family=Karla:wght@400;600&display=swap">
+<style>
+:root{--ground:#161E1A;--surface:#212B26;--ink:#E9ECE2;--ink-2:#B4BDB2;--rule:#3A4740;--edge:#7F8E84;--accent:#A9C25D;--on-accent:#161E1A;
+ --mist:#DDE3D8;--on-mist:#161E1A;--on-mist-2:#46534B;--mist-rule:#A9B3A8;--dusk:#8B9A8F;
+ --display:"Averia Serif Libre","Iowan Old Style",Georgia,serif;--body:"Karla","Segoe UI",sans-serif;
+ --bar:78px;--rail:10px;--pad:clamp(20px,5vw,80px);--front:url(data:image/webp;base64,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);--ease:cubic-bezier(.22,.7,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{background:var(--ground);color-scheme:dark;scroll-padding-top:var(--bar)}
+body{background:var(--ground);color:var(--ink);font:400 18px/1.6 var(--body)}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:2px}
+h1,h2,h3,.say,.num{font-family:var(--display);font-weight:300;text-wrap:balance;overflow-wrap:break-word}
+h2{font-size:clamp(44px,6.4vw,96px);line-height:1;letter-spacing:-.025em}
+p{text-wrap:pretty}
+.wrap{padding-inline:var(--pad);max-width:1600px;margin-inline:auto}
+.skip{background:var(--accent);color:var(--on-accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border-radius:3px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s var(--ease),background .2s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--accent);color:var(--on-accent)}
+.more{display:inline-flex;align-items:center;min-height:48px;text-underline-offset:6px;text-decoration-thickness:1px;text-decoration-color:var(--edge)}
+@media(hover:hover){.btn.main:hover{background:#BAD270}.more:hover{text-decoration-color:currentColor}}
+
+/* the bar: its lower edge is the warm rail, and things hang from it */
+.bar{position:sticky;top:0;z-index:50;height:var(--bar);background:var(--ground)}
+.bar .wrap{height:calc(var(--bar) - var(--rail));display:flex;align-items:center;gap:28px}
+.name{font:400 23px/1.1 var(--display);text-decoration:none;min-height:44px;display:flex;align-items:center;margin-right:auto;min-width:0}
+.bar ul{display:flex;gap:26px}.bar li a{display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--ink-2)}
+.bar li a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:8px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+@media(hover:hover){.bar li a:hover{color:var(--ink)}}
+.bar .btn{min-height:44px;padding:6px 18px}
+.rail{display:block;height:var(--rail);border-radius:0;background:linear-gradient(#F3F1E6 0,#C9CDBF 22%,#8F998D 55%,#59655C 86%,#3A4740);}
+.bar .rail{position:absolute;inset:auto 0 0}
+[data-menu-btn]{width:48px;height:44px;background:none;border:0;padding:0;align-items:center;justify-content:center;flex:none}
+[data-menu-btn] i{display:block;width:24px;height:2px;background:var(--ink);box-shadow:0 7px var(--ink);transform:translateY(-3px);transition:transform .2s}
+.menu-open [data-menu-btn] i{transform:translateY(0) rotate(90deg)}
+@media(max-width:999px){.js #menu{background:var(--ground);padding:28px var(--pad)}.js #menu ul{display:block}.js #menu li a{font:300 34px/1.2 var(--display);min-height:62px;color:var(--ink);border-bottom:1px solid var(--rule)}
+ html:not(.js) .bar{height:auto;position:static}html:not(.js) .bar .wrap{height:auto;flex-wrap:wrap}html:not(.js) .bar ul{flex-wrap:wrap}}
+
+/* 1 the coat */
+.hero{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+.stage{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));overflow:clip}
+.hang{position:absolute;left:54%;top:0;height:min(91%,74vw);aspect-ratio:1000/1400;translate:-50% 0;transform-origin:50% 0}
+.hang img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.wire{position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible}
+.wet{position:absolute;inset:0 0 auto;height:122%;overflow:hidden}.wet picture{position:absolute;inset:0 0 auto;height:81.967%;display:block}
+@media(min-width:768px){.wet{-webkit-mask:var(--front) 0 0/100% 100% no-repeat;mask:var(--front) 0 0/100% 100% no-repeat}}
+.puddle{position:absolute;left:14%;right:14%;bottom:1.5%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(180,189,178,.26),rgba(180,189,178,.10) 60%,transparent)}
+.drop{position:absolute;top:95.2%;width:5px;height:9px;border-radius:50% 50% 50% 50%/70% 70% 40% 40%;background:linear-gradient(#8fa083,#E9ECE2);opacity:0}
+.say-col{padding:0 var(--pad) 0 2vw}
+.open{min-height:calc(100vh - var(--bar));min-height:calc(100svh - var(--bar));display:flex;flex-direction:column;justify-content:flex-end;padding-block:40px clamp(40px,8vh,90px)}
+h1{font-size:clamp(46px,7.1vw,118px);line-height:.98;letter-spacing:-.03em}
+h1 span{display:block}
+.open p{max-width:33ch;font-size:clamp(18px,1.5vw,22px);line-height:1.5;color:var(--ink-2);margin:28px 0 30px}
+.go{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.how{font-size:20px;font-family:var(--body);font-weight:600;letter-spacing:0;color:var(--ink-2)}
+.steps li{min-height:64vh;display:flex;align-items:center}
+.steps .say{font-size:clamp(28px,3.1vw,50px);line-height:1.18;letter-spacing:-.015em;max-width:17em}
+.steps img{display:none}
+.quote{font:300 clamp(22px,1.9vw,30px)/1.35 var(--display)}.quote cite{display:block;font:400 17px/1.5 var(--body);color:var(--ink-2);margin-top:12px}
+.after{padding-bottom:22vh;max-width:24em}
+
+/* 2 the classes: a strip of light as long as the class */
+.classes{padding-block:clamp(90px,14vh,170px)}
+.classes header{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end;margin-bottom:clamp(40px,7vh,80px)}
+.lead{font-size:clamp(18px,1.45vw,21px);color:var(--ink-2);max-width:40ch}
+.lead b{color:var(--ink);font-weight:600}
+.cls{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 32px;padding-block:26px;border-top:1px solid var(--rule)}
+.cls h3{font-size:clamp(32px,3.5vw,54px);line-height:1.05;letter-spacing:-.02em}
+.cls .when{color:var(--ink-2)}
+.beam{overflow:hidden;width:calc(var(--m)/90*100%);height:clamp(64px,10vh,104px);position:relative;border-radius:2px}
+.beam i{position:absolute;inset:0;background:var(--l);transform-origin:0 50%;border-radius:2px}
+.beam b{position:relative;display:flex;height:100%;align-items:center;padding-left:20px;font-weight:600;color:var(--t)}
+.beam.low::after{content:"";position:absolute;right:26px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:#F6E9C6}
+.cls .what{grid-column:2;max-width:46ch}
+
+/* 3 the week, falling */
+.timetable{background:var(--surface);padding-block:clamp(90px,13vh,150px)}
+.timetable .top{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end;margin-bottom:48px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead th{font-weight:600;padding:10px 0;text-align:center;border-bottom:1px solid var(--edge)}
+thead th:first-child,tbody th{text-align:left;width:33%}
+tbody th{font-weight:400;padding:16px 12px 16px 0;vertical-align:top}
+tbody th b{display:block;font:300 clamp(24px,2.3vw,36px)/1.1 var(--display)}
+tbody th span{color:var(--ink-2)}
+td{padding:0;height:calc(var(--m)*1.75px);overflow:hidden;vertical-align:top;text-align:center;border-left:1px solid var(--rule)}
+tbody tr{border-bottom:1px solid var(--rule)}
+.shut{color:var(--ink-2);vertical-align:middle;overflow:visible}
+.fall{display:block;height:100%;overflow:hidden}
+.fall i{display:block;width:clamp(5px,.75vw,10px);height:92%;margin:0 auto;border-radius:50% 50% 50% 50%/100% 100% 10px 10px;border-radius:99px;background:linear-gradient(rgba(233,236,226,0),rgba(233,236,226,.42) 55%,#E9ECE2 97%)}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:16px 40px;align-items:center;margin-top:34px}
+
+/* 4 the prices hang from a rail */
+.prices{background:var(--mist);color:var(--on-mist);padding-block:clamp(80px,12vh,130px)}
+.prices .more{text-decoration-color:var(--on-mist-2)}
+.prices .rail{margin-top:clamp(36px,6vh,64px);background:linear-gradient(#9aa69a,#46534B 45%,#212B26)}
+.tags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(16px,2.4vw,40px);align-items:start}
+.tag{transform-origin:50% 0;padding-top:var(--s);position:relative}
+.tag::before{content:"";position:absolute;left:50%;top:0;width:1.5px;height:calc(var(--s) + 26px);background:var(--on-mist-2);z-index:1}
+.card{position:relative;background:var(--surface);color:var(--ink);padding:62px 24px 26px;min-height:230px;border-radius:3px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;clip-path:polygon(28px 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%,0 28px)}
+.card::before{content:"";position:absolute;left:50%;top:18px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--mist)}
+.tag:first-child .card{background:var(--accent);color:var(--on-accent)}
+.card .num{font-size:clamp(34px,3.6vw,56px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.card small{display:block;font-size:16px;opacity:1}
+.shop{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;align-items:end;margin-top:clamp(70px,11vh,130px);border-top:1px solid var(--mist-rule);padding-top:44px}
+.shop h3{font-size:clamp(32px,3.6vw,56px);line-height:1.05;letter-spacing:-.02em;margin-bottom:16px}
+.shop p{max-width:42ch}
+.mats{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(8px,1.2vw,18px);height:clamp(150px,26vh,230px)}
+.mats i{position:relative;overflow:hidden;display:block}
+.mats i::before{content:"";position:absolute;inset:0;border-radius:3px;background:var(--on-mist-2);transform:translateY(calc(var(--u,0)*-1%))}
+.mats i::after{content:"";position:absolute;left:0;right:0;top:0;height:12px;border-radius:6px;background:var(--on-mist)}
+
+/* 5 the room */
+.room{padding-top:clamp(80px,12vh,140px)}
+.room .cols{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,6vw,110px);padding-left:var(--pad);max-width:none}
+.words{position:sticky;top:calc(var(--bar) + 5vh);align-self:start;padding-bottom:80px}
+.words .say{font-size:clamp(27px,2.9vw,46px);line-height:1.2;letter-spacing:-.015em;margin:36px 0 44px;max-width:18em}
+.words .lead{margin-top:36px}
+.pic{position:relative;overflow:hidden;aspect-ratio:984/1750}
+.pic img{position:absolute;inset:auto 0 0;width:100%;height:auto;max-width:none}
+.pic .mv{position:absolute;inset:0}
+.note{font-size:16px;color:var(--ink-2);padding-top:12px}
+
+/* 6 one lamp, three teachers */
+.teachers{padding-block:clamp(90px,14vh,170px)}
+.teachers header{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end;margin-bottom:56px}
+.three{position:relative}
+.three li{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:6px 32px;align-items:center;min-height:clamp(170px,25vh,240px);border-top:1px solid var(--rule)}
+.three h3{font-size:clamp(38px,5.4vw,84px);line-height:1;letter-spacing:-.025em}
+.lamp{position:absolute;left:-12vw;top:0;width:min(62vw,900px);aspect-ratio:2/1;margin-top:-10vw;background:radial-gradient(closest-side,rgba(246,233,198,.24),rgba(246,233,198,.10) 45%,transparent);pointer-events:none}
+.glow{display:none}
+
+/* 7 one flight of stairs */
+.know{background:var(--surface);padding-block:clamp(90px,13vh,150px)}
+.flight{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;margin-top:20px}
+.flight li{border-top:2px solid var(--ink);border-left:2px solid var(--ink);padding:22px 26px 0 22px;height:calc(250px + var(--n)*76px)}
+.flight li:nth-child(1){--n:0}.flight li:nth-child(2){--n:1}.flight li:nth-child(3){--n:2}.flight li:nth-child(4){--n:3}
+.know h2{font-size:clamp(44px,5.6vw,84px);margin-bottom:-206px;max-width:4.2em}
+.asks{margin-top:clamp(60px,9vh,100px);border-top:1px solid var(--edge)}
+.asks details{border-bottom:1px solid var(--rule)}
+.asks summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:76px;padding-block:14px}
+.asks summary::-webkit-details-marker{display:none}
+.asks h3{font-size:clamp(23px,2vw,32px);line-height:1.2}
+.asks summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(var(--ink),var(--ink)) 50%/100% 2px no-repeat,linear-gradient(var(--ink),var(--ink)) 50%/2px 100% no-repeat;transition:transform .25s var(--ease)}
+.asks details[open] summary::after{transform:rotate(45deg)}
+.asks details p{padding:0 60px 26px 0;max-width:60ch;color:var(--ink-2)}
+
+/* 8 the empty hanger */
+.book{background:var(--ground);padding-top:clamp(90px,14vh,160px)}
+.book .head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px}
+.book h2{font-size:clamp(60px,11.5vw,190px);padding-top:clamp(30px,8vh,90px)}
+.empty{width:clamp(190px,26vw,380px);height:auto;justify-self:center;transform-origin:50% 0;overflow:visible;margin-top:-2px}
+form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(20px,3vw,48px);margin-top:clamp(20px,4vh,50px)}
+.f label{display:block;font-weight:600;margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;min-height:58px;background:transparent;border:0;border-bottom:2px solid var(--edge);border-radius:0;font:300 25px/1.35 var(--display);color:var(--ink);padding:10px 0;caret-color:var(--accent)}
+.f select{appearance:none;background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) calc(100% - 13px) 55%/8px 8px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) calc(100% - 5px) 55%/8px 8px no-repeat;padding-right:30px}
+.f select option{background:var(--surface);color:var(--ink);font:400 18px var(--body)}
+.f :is(input,select,textarea):focus-visible{outline:none;border-color:var(--accent);box-shadow:0 2px var(--accent)}
+.f [aria-invalid]{border-color:#E9B49A}.err{color:#E9B49A;min-height:1.6em}
+.f.wide{grid-column:1/-1}.f textarea{resize:vertical;display:block}
+.send{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+.send p{color:var(--ink-2);max-width:52ch}
+.find{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(20px,3vw,48px);margin-top:clamp(50px,8vh,90px);padding-top:28px;border-top:1px solid var(--rule);align-items:start}
+.find a{overflow-wrap:anywhere}
+.woods{position:relative;height:clamp(300px,64vh,640px);overflow:hidden;margin-top:clamp(50px,8vh,90px)}
+.woods img{position:absolute;left:0;top:-14%;width:100%;height:128%;object-fit:cover;object-position:50% 50%}
+footer{padding-block:28px 40px;color:var(--ink-2);font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}
+
+@media(min-width:768px){@keyframes settle{0%{transform:rotate(4.6deg)}28%{transform:rotate(-3deg)}52%{transform:rotate(1.7deg)}74%{transform:rotate(-.8deg)}100%{transform:none}}}
+@media(max-width:767px){@keyframes settle{0%{transform:rotate(3deg)}40%{transform:rotate(-1.8deg)}72%{transform:rotate(.7deg)}100%{transform:none}}}
+.js:not(.calm) .hang>.swing{animation:settle 3.2s cubic-bezier(.4,.1,.4,1) backwards}
+.swing{position:absolute;inset:0;transform-origin:50% 0}
+
+@media(max-width:999px){.name{font-size:21px}.card{padding-inline:16px}.card .num{font-size:31px}}
+@media(max-width:767px){
+ :root{--bar:66px;--rail:8px}
+ .bar .wrap{gap:8px}.name{font-size:clamp(17px,4.9vw,21px)}.bar .btn{padding:6px 14px;font-size:16px;white-space:nowrap}
+ .hero{display:block}
+ .stage{position:relative;top:0;height:max(220px,calc(100svh - 446px))}
+ .hang{left:50%;height:104%}
+ .puddle,.drop{display:none}.wet,.wet picture{height:100%;overflow:visible}
+ .say-col{padding-inline:var(--pad)}
+ .open{min-height:0;padding-block:18px 26px}
+ h1{font-size:clamp(40px,12.6vw,56px)}
+ .open p{margin:16px 0 20px;font-size:18px;line-height:1.45}
+ .open .go{gap:2px 22px}
+ .how{padding-top:40px}
+ .steps li{min-height:0;display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;padding-block:22px;border-bottom:1px solid var(--rule)}
+ .steps img{display:block;width:104px;height:auto;transform-origin:50% 0}
+ .steps .say{font-size:24px}
+ .after{padding:36px 0 0}
+ .classes header,.timetable .top,.teachers header,.book .head,.shop{grid-template-columns:minmax(0,1fr)}
+ .cls{grid-template-columns:minmax(0,1fr)}.cls .what{grid-column:1}.beam{height:60px;margin-block:6px}
+ thead th:first-child,tbody th{width:38%}
+ thead th{font-size:16px}thead th span{display:none}
+ td{height:calc(var(--m)*1.5px)}
+ tbody th{padding-right:8px;line-height:1.4}tbody th b{font-size:23px;margin-block:2px}
+ .doors{grid-template-columns:minmax(0,1fr)}
+ .tags{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+ .tag:nth-child(n+3){--s:26px!important}.tag:nth-child(3)::before{top:-56px;height:108px}.tag:nth-child(4)::before{top:0;height:52px}
+ .card{padding:48px 16px 18px;min-height:190px}.card .num{font-size:35px}
+ .mats{height:130px}
+ .room .cols{grid-template-columns:minmax(0,1fr);padding-left:0}
+ .words{position:static;padding:0 var(--pad) 8px}.words .say{margin:26px 0 30px}
+ .pic,.room .note{margin-left:var(--pad)}.pic{aspect-ratio:984/1600}.shut span{writing-mode:vertical-rl}
+ .three li{grid-template-columns:minmax(0,1fr);align-content:center;padding-block:26px;min-height:0}
+ .lamp{display:none}.glow{display:block;position:absolute;left:-30%;top:-20%;width:120%;height:140%;background:radial-gradient(closest-side,rgba(246,233,198,.24),transparent);pointer-events:none}
+ .three h3,.three p{position:relative}
+ .know h2{margin-bottom:34px;max-width:none}
+ .flight{grid-template-columns:minmax(0,1fr)}
+ .flight li{height:auto;padding:16px 0 24px 18px;margin-left:calc((3 - var(--n))*20px)}
+ .asks details p{padding-right:0}
+ form,.find{grid-template-columns:minmax(0,1fr)}form{gap:20px}
+ .empty{grid-row:1;width:210px;justify-self:start}
+ .book h2{padding-top:0}
+ .woods{height:300px}
+}
+@media(max-width:767px) and (max-height:700px){.stage{height:max(170px,calc(100svh - 418px))}h1{font-size:40px}}
+@media(min-width:768px) and (max-height:560px){.open{padding-block:20px}h1{font-size:clamp(38px,5.4vw,60px)}.open p{margin:12px 0 14px}.hang{height:125%}}
+
+/* phones: the browser runs each move from the scroll */
+@keyframes n-dry{from{opacity:1}to{opacity:.12}}
+@keyframes n-swing{0%{transform:rotate(var(--a,5deg))}35%{transform:rotate(calc(var(--a,5deg)*-.6))}70%{transform:rotate(calc(var(--a,5deg)*.3))}100%{transform:none}}
+@keyframes n-beam{from{transform:scaleX(.3)}to{transform:none}}
+@keyframes n-fall{from{transform:translateY(-105%)}to{transform:none}}
+@keyframes n-in{from{opacity:0}to{opacity:1}}
+@keyframes n-step{from{transform:translateY(46px)}to{transform:none}}
+@keyframes n-pan{from{transform:translateY(-8%)}to{transform:translateY(8%)}}
+.native .wet{animation:n-dry linear both;animation-timeline:scroll();animation-range:40px 520px}
+
+.native .beam i{animation:n-beam linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+.native table{view-timeline:--week}
+.native .fall i{animation:n-fall linear both;animation-timeline:--week;animation-range:cover calc(12% + var(--d)*3%) cover calc(30% + var(--d)*3%)}
+.native .tag{animation:n-swing linear both;animation-timeline:view();animation-range:entry 0% cover 65%}
+.native .mats i::before{animation:n-fall linear both;animation-timeline:view();animation-range:entry 20% cover 40%}
+.native .pic .lamps{animation:n-in linear both;animation-timeline:view();animation-range:cover 38% cover 68%}
+.native .glow{animation:n-in linear both;animation-timeline:view();animation-range:cover 18% cover 48%}
+.native .flight li{animation:n-step linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+.native .empty{--a:9deg;animation:n-swing linear both;animation-timeline:view();animation-range:entry 0% cover 70%}
+.native .woods img{animation:n-pan linear both;animation-timeline:view()}
+</style>
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the page</a>
+<header class="bar"><div class="wrap">
+ <a data-copy="site.link_2" class="name" href="#top" translate="no">Mosslight Yoga</a>
+ <nav data-copy-aria-label="site.nav_aria_label" data-nav id="menu" aria-label="Main"><ul>
+  <li><a data-copy="site.link_3" href="#classes">Classes</a></li><li><a data-copy="site.link_4" href="#timetable">Timetable</a></li><li><a data-copy="site.link_5" href="#prices">Prices</a></li><li><a data-copy="site.link_6" href="#room">The room</a></li><li><a data-copy="site.link_7" href="#book">Book</a></li>
+ </ul></nav>
+ <a data-copy="site.button" class="btn main" href="#book" data-action="primary">Book a mat</a>
+ <button data-copy-aria-label="site.button_aria_label" type="button" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i></button>
+</div><i class="rail" aria-hidden="true"></i></header>
+<main id="main">
+
+<!-- section:hero -->
+<section class="hero" id="top" data-section="hero" data-signature>
+ <div class="stage"><div class="hang" id="coat"><div class="swing">
+  <svg class="wire" viewBox="0 0 1000 120" aria-hidden="true"><path d="M500 118V-6" stroke="#B4BDB2" stroke-width="7" fill="none"/></svg>
+  <div class="puddle" aria-hidden="true"></div>
+  <picture><source media="(max-width:767px)" srcset="assets/coat-dry-phone.webp"><img src="assets/coat-dry.webp" width="1000" height="1400" alt="" fetchpriority="high"></picture>
+  <div class="wet"><picture><source media="(max-width:767px)" srcset="assets/coat-wet-phone.webp"><img data-copy-alt="hero.img_alt" src="assets/coat-wet.webp" width="1000" height="1400" alt="A raincoat hanging from a rail, with wet moss and trees still in the cloth" fetchpriority="high"></picture></div>
+  <span class="drop" style="left:27%"></span><span class="drop" style="left:41%"></span><span class="drop" style="left:52%"></span><span class="drop" style="left:63%"></span><span class="drop" style="left:75%"></span>
+ </div></div></div>
+ <div class="say-col">
+  <div class="open">
+   <h1><span data-copy="hero.span">It is probably raining.</span> <span data-copy="hero.span_2">Come in.</span></h1>
+   <p data-copy="hero.text">A fourteen-mat yoga studio in Bergen with no mirrors, low light, and a warm rail for wet coats.</p>
+   <div class="go"><a data-copy="hero.button" class="btn main" href="#book">Book a mat</a><a data-copy="hero.link" class="more" href="#timetable">See this week’s classes</a></div>
+  </div>
+  <h2 data-copy="hero.title" class="how">How it works</h2>
+  <ol class="steps">
+   <li><img src="assets/coat-step-1-phone.webp" width="260" height="364" alt="" loading="lazy"><p data-copy="hero.text_2" class="say">Hang your coat on the warm rail and leave your shoes beneath it.</p></li>
+   <li><img src="assets/coat-step-2-phone.webp" width="260" height="364" alt="" loading="lazy"><p data-copy="hero.text_3" class="say">Take any mat. They are already out, with a blanket and two blocks.</p></li>
+   <li><img src="assets/coat-step-3-phone.webp" width="260" height="364" alt="" loading="lazy"><p data-copy="hero.text_4" class="say">The teacher speaks quietly and shows each pose twice. Rest whenever you like.</p></li>
+   <li><img src="assets/coat-step-4-phone.webp" width="260" height="364" alt="" loading="lazy"><p data-copy="hero.text_5" class="say">At the end the lamps stay low. Leave when you are ready. Your coat will be nearly dry.</p></li>
+  </ol>
+  <blockquote data-copy="hero.quote" class="quote after">“I sleep on the bus home. I count that as part of it.”<cite style="font-style:normal">Ingvild H.</cite></blockquote>
+ </div>
+</section>
+<!-- /section:hero -->
+
+<!-- section:classes -->
+<section class="classes" id="classes" data-section="classes"><div class="wrap">
+ <header><h2 data-copy="classes.title">Classes</h2><p data-copy="classes.lede" class="lead"><b>Which class should I begin with?</b> Early Light or Lamp Hour. Neither asks you to know anything.</p></header>
+ <article class="cls"><h3 data-copy="classes.heading">Early Light</h3><div class="beam" style="--m:45;--l:#C7D0C6;--t:#161E1A"><i></i><b data-copy="classes.b">45 minutes</b></div><p data-copy="classes.text" class="what"><span class="when">Weekdays at 7am.</span> Gentle and mostly standing.</p></article>
+ <article class="cls"><h3 data-copy="classes.heading_2">Slow Flow</h3><div class="beam" style="--m:60;--l:#8B9A8F;--t:#161E1A"><i></i><b data-copy="classes.b_2">60 minutes</b></div><p data-copy="classes.text_2" class="what"><span class="when">Weekdays at 5.30pm.</span> Steady movement with long pauses.</p></article>
+ <article class="cls"><h3 data-copy="classes.heading_3">Lamp Hour</h3><div class="beam low" style="--m:75;--l:#3A4740;--t:#E9ECE2"><i></i><b data-copy="classes.b_3">75 minutes</b></div><p data-copy="classes.text_3" class="what"><span class="when">Weekdays at 7.30pm and Sunday at 6pm.</span> Floor poses, held for several minutes, by lamplight.</p></article>
+ <article class="cls"><h3 data-copy="classes.heading_4">Long Sunday</h3><div class="beam" style="--m:90;--l:#DDE3D8;--t:#161E1A"><i></i><b data-copy="classes.b_4">90 minutes</b></div><p data-copy="classes.text_4" class="what"><span class="when">Sunday at 10am.</span> A full practice, then tea.</p></article>
+</div></section>
+<!-- /section:classes -->
+
+<div class="pair">
+<!-- section:timetable -->
+<section class="timetable hold" id="timetable" data-section="timetable"><div class="wrap">
+ <div class="top"><h2 data-copy="timetable.title">Timetable</h2><blockquote data-copy="timetable.quote" class="quote">“The sound of rain on that roof should be on the timetable.”<cite style="font-style:normal">Camille O.</cite></blockquote></div>
+ <table id="week"><caption data-copy="timetable.caption" class="sr">Classes by day</caption>
+  <thead><tr><th scope="col"><b data-copy="timetable.b" class="sr">Class</b></th><th data-copy="timetable.th" scope="col">M<span>on</span></th><th data-copy="timetable.th_2" scope="col">T<span>ue</span></th><th data-copy="timetable.th_3" scope="col">W<span>ed</span></th><th data-copy="timetable.th_4" scope="col">T<span>hu</span></th><th data-copy="timetable.th_5" scope="col">F<span>ri</span></th><th data-copy="timetable.th_6" scope="col">S<span>at</span></th><th data-copy="timetable.th_7" scope="col">S<span>un</span></th></tr></thead>
+  <tbody>
+   <tr style="--m:45"><th scope="row"><span data-copy="timetable.span">7am</span><b data-copy="timetable.b_2">Early Light</b><span data-copy="timetable.span_2">45 minutes</span></th><td><span class="fall"><i style="--d:0.0"></i></span><b data-copy="timetable.b_3" class="sr">Yes</b></td><td><span class="fall"><i style="--d:2.2"></i></span><b data-copy="timetable.b_4" class="sr">Yes</b></td><td><span class="fall"><i style="--d:0.8"></i></span><b data-copy="timetable.b_5" class="sr">Yes</b></td><td><span class="fall"><i style="--d:3.0"></i></span><b data-copy="timetable.b_6" class="sr">Yes</b></td><td><span class="fall"><i style="--d:1.5"></i></span><b data-copy="timetable.b_7" class="sr">Yes</b></td><td class="shut" rowspan="5"><span data-copy="timetable.span_3">Closed</span></td><td></td></tr>
+   <tr style="--m:90"><th scope="row"><span data-copy="timetable.span_4">10am</span><b data-copy="timetable.b_8">Long Sunday</b><span data-copy="timetable.span_5">90 minutes</span></th><td></td><td></td><td></td><td></td><td></td><td><span class="fall"><i style="--d:2.7"></i></span><b data-copy="timetable.b_9" class="sr">Yes</b></td></tr>
+   <tr style="--m:60"><th scope="row"><span data-copy="timetable.span_6">5.30pm</span><b data-copy="timetable.b_10">Slow Flow</b><span data-copy="timetable.span_7">60 minutes</span></th><td><span class="fall"><i style="--d:3.4"></i></span><b data-copy="timetable.b_11" class="sr">Yes</b></td><td><span class="fall"><i style="--d:5.6"></i></span><b data-copy="timetable.b_12" class="sr">Yes</b></td><td><span class="fall"><i style="--d:4.2"></i></span><b data-copy="timetable.b_13" class="sr">Yes</b></td><td><span class="fall"><i style="--d:6.4"></i></span><b data-copy="timetable.b_14" class="sr">Yes</b></td><td><span class="fall"><i style="--d:4.9"></i></span><b data-copy="timetable.b_15" class="sr">Yes</b></td><td></td></tr>
+   <tr style="--m:75"><th scope="row"><span data-copy="timetable.span_8">6pm</span><b data-copy="timetable.b_16">Lamp Hour</b><span data-copy="timetable.span_9">75 minutes</span></th><td></td><td></td><td></td><td></td><td></td><td><span class="fall"><i style="--d:6.1"></i></span><b data-copy="timetable.b_17" class="sr">Yes</b></td></tr>
+   <tr style="--m:75"><th scope="row"><span data-copy="timetable.span_10">7.30pm</span><b data-copy="timetable.b_18">Lamp Hour</b><span data-copy="timetable.span_11">75 minutes</span></th><td><span class="fall"><i style="--d:6.8"></i></span><b data-copy="timetable.b_19" class="sr">Yes</b></td><td><span class="fall"><i style="--d:9.0"></i></span><b data-copy="timetable.b_20" class="sr">Yes</b></td><td><span class="fall"><i style="--d:7.6"></i></span><b data-copy="timetable.b_21" class="sr">Yes</b></td><td><span class="fall"><i style="--d:9.8"></i></span><b data-copy="timetable.b_22" class="sr">Yes</b></td><td><span class="fall"><i style="--d:8.3"></i></span><b data-copy="timetable.b_23" class="sr">Yes</b></td><td></td></tr>
+  </tbody></table>
+ <div class="doors"><p data-copy="timetable.text">The door opens 20 minutes before each class.</p><p data-copy="timetable.text_2">The door closes when class begins, so that the room stays quiet.</p><a data-copy="timetable.link" class="more" href="https://mosslight.example/timetable">Open the full timetable</a></div>
+</div><i class="dim" aria-hidden="true"></i></section>
+<!-- /section:timetable -->
+
+<!-- section:prices -->
+<section class="prices over" id="prices" data-section="prices"><div class="wrap"><h2 data-copy="prices.title">Prices</h2></div>
+ <i class="rail" aria-hidden="true"></i>
+ <div class="wrap"><ul class="tags">
+  <li class="tag" style="--s:64px;--a:6deg"><div class="card"><span data-copy="prices.span">Your first class</span><strong data-copy="prices.strong" class="num">100 kr</strong></div></li>
+  <li class="tag" style="--s:120px;--a:-5deg"><div class="card"><span data-copy="prices.span_2">Single class</span><strong data-copy="prices.strong_2" class="num">190 kr</strong></div></li>
+  <li class="tag" style="--s:84px;--a:5deg"><div class="card"><span data-copy="prices.span_3">Ten classes <small>valid for six months</small></span><strong data-copy="prices.strong_3" class="num">1,600 kr</strong></div></li>
+  <li class="tag" style="--s:144px;--a:-6deg"><div class="card"><span data-copy="prices.span_4">Monthly <small>all 17 classes a week</small></span><strong data-copy="prices.strong_4" class="num">1,150 kr</strong></div></li>
+ </ul>
+ <div class="shop"><div><h3 data-copy="prices.heading">Starting From the Floor</h3><p data-copy="prices.text">Four Tuesdays for beginners, 7.30pm to 8.30pm in the small room. 640 kr, eight places.</p></div>
+  <div class="mats" id="mats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+ </div></section>
+<!-- /section:prices -->
+</div>
+
+<!-- section:room -->
+<section class="room" id="room" data-section="room"><div class="cols">
+ <div class="words"><h2 data-copy="room.title">The room</h2>
+  <p data-copy="room.text" class="say">There are no mirrors. After a few minutes you stop wondering what it looks like.</p>
+  <blockquote data-copy="room.quote" class="quote">“I can’t touch my toes and nobody has brought it up.”<cite style="font-style:normal">Stian R.</cite></blockquote>
+  <p data-copy="room.lede" class="lead">It rains here on most days of the year. We decided early on to build the studio around that, starting with the coat rail.</p></div>
+ <figure><div class="pic" id="pic"><div class="mv">
+   <picture><source media="(max-width:767px)" srcset="assets/room-day-phone.webp"><img data-copy-alt="room.img_alt" src="assets/room-day.webp" width="984" height="1755" alt="A bare room with a tall arched window and a dark wooden floor" loading="lazy"></picture>
+   <picture><source media="(max-width:767px)" srcset="assets/room-lamp-phone.webp"><img data-copy-alt="room.img_alt_2" class="lamps" src="assets/room-lamp.webp" width="984" height="1755" alt="The same room at night, lit by two low lamps on the floor" loading="lazy"></picture>
+  </div></div><figcaption data-copy="room.caption" class="note">The room in this photo is a stand-in.</figcaption></figure>
+</div></section>
+<!-- /section:room -->
+
+<!-- section:teachers -->
+<section class="teachers" id="teachers" data-section="teachers"><div class="wrap">
+ <header><h2 data-copy="teachers.title">Teachers</h2><p data-copy="teachers.lede" class="lead"><b>Is the lamplight too dim to see?</b> You can see the teacher clearly. You just can’t see everyone else very well, which most people like.</p></header>
+ <div class="three" id="three"><i class="lamp" aria-hidden="true"></i><ul>
+  <li><i class="glow" aria-hidden="true"></i><h3 data-copy="teachers.heading">Solveig Raknes</h3><p data-copy="teachers.text">Founder, teaches Lamp Hour and Long Sunday.</p></li>
+  <li><i class="glow" aria-hidden="true"></i><h3 data-copy="teachers.heading_2">Amari Lund</h3><p data-copy="teachers.text_2">Teaches Early Light. Cycles in, whatever the weather.</p></li>
+  <li><i class="glow" aria-hidden="true"></i><h3 data-copy="teachers.heading_3">Tuva Eikeland</h3><p data-copy="teachers.text_3">Teaches Slow Flow and the beginners’ workshop.</p></li>
+ </ul></div>
+</div></section>
+<!-- /section:teachers -->
+
+<div class="pair">
+<!-- section:know -->
+<section class="know hold" id="know" data-section="know"><div class="wrap">
+ <h2 data-copy="know.title">Good to know</h2>
+ <ul class="flight" id="flight">
+  <li data-copy="know.item">The studio is up one flight of stairs. There is no lift. Chairs are available for every class.</li>
+  <li data-copy="know.item_2">Fourteen mats. If a class is full, join the list and we write to you when a place opens.</li>
+  <li data-copy="know.item_3">Cancel up to 6 hours before and your class goes back on your card.</li>
+  <li data-copy="know.item_4">Tell the teacher about injuries or pregnancy and they will offer other shapes. If you are unsure, ask your doctor or midwife first.</li>
+ </ul>
+ <div class="asks">
+  <details><summary><h3 data-copy="know.heading">Do I need to bring a mat?</h3></summary><p data-copy="know.text">No. Bring a warm layer for the end.</p></details>
+  <details><summary><h3 data-copy="know.heading_2">Are classes in English?</h3></summary><p data-copy="know.text_2">They are in Norwegian, with English whenever someone needs it.</p></details>
+ </div>
+</div><i class="dim" aria-hidden="true"></i></section>
+<!-- /section:know -->
+
+<!-- section:book -->
+<section class="book over" id="book" data-section="book">
+ <i class="rail" aria-hidden="true"></i>
+ <div class="wrap">
+ <div class="head"><h2 data-copy="book.title">Book a mat</h2>
+  <svg class="empty" id="empty" viewBox="0 0 380 230" width="380" height="230" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M190 0V52c0 16 0 20 0 30" stroke="#B4BDB2" stroke-width="5"/><path d="M190 84C150 104 74 136 30 164c-16 11-10 30 8 30h304c18 0 24-19 8-30-44-28-120-60-160-80z" stroke="#8B9A8F" stroke-width="13"/><path d="M190 79C150 99 74 131 30 159" stroke="#DDE3D8" stroke-width="2.5" opacity=".7"/><path d="M190 79c40 20 116 52 160 80" stroke="#DDE3D8" stroke-width="2.5" opacity=".9"/></g></svg></div>
+ <form data-mail action="mailto:hei@mosslight.example">
+  <div class="f"><label data-copy="book.label" for="n">Your name</label><input id="n" name="name" autocomplete="name" required aria-describedby="n-error"><p class="err" id="n-error"></p></div>
+  <div class="f"><label data-copy="book.label_2" for="e">Your email</label><input id="e" name="email" type="email" autocomplete="email" required aria-describedby="e-error"><p class="err" id="e-error"></p></div>
+  <div class="f"><label data-copy="book.label_3" for="c">Which class</label><select id="c" name="class"><option data-copy="book.option">Early Light</option><option data-copy="book.option_2">Slow Flow</option><option data-copy="book.option_3">Lamp Hour</option><option data-copy="book.option_4">Long Sunday</option><option data-copy="book.option_5">Starting From the Floor</option></select><p class="err" id="c-error"></p></div>
+  <div class="f wide"><label data-copy="book.label_4" for="m">Which day, and anything else</label><textarea id="m" name="message" rows="2" required aria-describedby="m-error"></textarea><p class="err" id="m-error"></p></div>
+  <div class="send"><button data-copy="book.button" class="btn main" type="submit">Write the email</button><p data-copy="book.text">Opens your mail app. Please don’t put health details in the email: tell the teacher when you arrive.</p><p role="status"></p></div>
+ </form>
+ <script type="application/json" data-copy-json="book.form">{"name":"Please add your name.","email":"Please add an email address we can answer.","message":"Please say which day you would like.","fix":"Something is missing above.","ready":"Your mail app should open now. Press send there to finish.","subject":"Book a mat"}</script>
+ <script>(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim()).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();</script>
+ <div class="find">
+  <p data-copy="book.text_2">Regnbakken 9, Bergen</p>
+  <p><a data-copy="book.link" class="more" href="mailto:hei@mosslight.example">hei@mosslight.example</a><br><a data-copy="book.link_2" class="more" href="https://mosslight.example/book">Book online</a></p>
+  <p data-copy="book.text_3">Monday to Friday, classes at 7am, 5.30pm and 7.30pm. Sunday, 10am and 6pm. Closed Saturday.</p>
+ </div></div>
+ <figure><div class="woods" id="woods"><picture><source media="(max-width:767px)" srcset="assets/moss-phone.webp"><img data-copy-alt="book.img_alt" src="assets/moss.webp" width="1920" height="900" alt="Moss on a wet tree root" loading="lazy"></picture></div>
+ <figcaption data-copy="book.caption" class="note wrap">These woods are a stand-in.</figcaption></figure>
+</section>
+<!-- /section:book -->
+</div>
+</main>
+<footer><div class="wrap"><p data-copy="site.text" translate="no">Mosslight Yoga</p><p data-copy="site.text_2">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></div></footer>
+<script>
+(() => { const T = Tailor, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], set = T.set, part = T.part;
+  // 1. The coat. The wet cloth is a box that slides down while its picture slides up by the same amount, so the
+  // picture stays still and only the drying edge moves.
+  const hero = $('.hero'), coat = $('#coat'), wet = $('.wet'), wetPic = $('.wet picture'), pud = $('.puddle'), drops = $$('.drop').map((el, i) => ({ el, t: 9, gone: true, i }));
+  let dry = 0, sway = 0, vel = 0, lastY = 0, walked = 0, next = 0, start = 0;
+  T.add(hero, s => { if (s.phone) { set(wet, 'transform', ''); set(wetPic, 'transform', ''); set(coat, 'transform', ''); return; }
+    dry = s.calm ? .5 : s.pin; const p = -21 + dry * 97;
+    set(wet, 'transform', `translate3d(0,${(p / 1.22).toFixed(3)}%,0)`); set(wetPic, 'transform', `translate3d(0,${(-p).toFixed(3)}%,0)`);
+    set(pud, 'transform', `scale(${(1 - .82 * dry).toFixed(3)})`); set(pud, 'opacity', (1 - .7 * dry).toFixed(3));
+    if (s.calm) set(coat, 'transform', '');
+  }, { park: .5 });
+  const drip = () => T.tick(hero, (dt, now) => { if (T.phone) return; start ||= now;
+    const dy = T.y - lastY; lastY = T.y; walked += Math.abs(dy);
+    vel += (-sway * 26 - vel * 2.6 + T.clamp(dy, -40, 40) * .55) * dt; sway += vel * dt * 6; sway = T.clamp(sway, -3.2, 3.2);
+    set(coat, 'transform', Math.abs(sway) < .004 && Math.abs(vel) < .004 ? '' : `rotate(${sway.toFixed(3)}deg)`);
+    // drops: a few after the coat is hung, then one for every stretch of reading, further apart as it dries
+    const early = now - start < 4200; if ((early && now > next) || walked > 60 + dry * 420) { const d = drops.find(d => d.gone && Math.random() < .6) || drops.find(d => d.gone); if (d) { d.gone = false; d.t = 0; } walked = 0; next = now + 520; }
+    for (const d of drops) { if (d.gone) continue; d.t += dt; const g = d.t < .5 ? 0 : (d.t - .5) ** 2 * 900;
+      if (g > coat.offsetHeight * .075) { d.gone = true; set(d.el, 'opacity', '0'); continue; }
+      set(d.el, 'opacity', Math.min(1, d.t * 4).toFixed(2)); set(d.el, 'transform', `translate3d(0,${g.toFixed(1)}px,0) scale(${Math.min(1, .4 + d.t * 1.2).toFixed(2)})`); } });
+  // Wide screens only: on phones no script runs while the page scrolls.
+  const wide = matchMedia('(min-width: 768px)'); wide.matches ? drip() : wide.addEventListener('change', drip, { once: true });
+  // 2. Light falls across each class, as long as the class lasts.
+  $$('.beam').forEach(b => { const i = b.firstElementChild; T.add(b, s => set(i, 'transform', `scaleX(${(.3 + .7 * T.ease(s.map(1, .34))).toFixed(4)})`)); });
+  // 3. The week fills like rain.
+  const falls = $$('.fall i').map(i => [i, +i.style.getPropertyValue('--d')]);
+  T.add($('#week'), s => { const p = s.map(.92, .08); for (const [i, d] of falls) set(i, 'transform', `translate3d(0,${(-105 * (1 - T.ease(part(p, d * .05, d * .05 + .34)))).toFixed(1)}%,0)`); });
+  // 4. Tags swing and settle. Mats lie down one after another.
+  $$('.tag').forEach((t, k) => { const a = parseFloat(t.style.getPropertyValue('--a')); T.add(t, s => { const p = s.map(1, .12); set(t, 'transform', p >= 1 ? '' : `rotate(${(a * 1.3 * Math.cos(p * 11 + k) * (1 - p)).toFixed(2)}deg)`); }); });
+  const mats = $$('#mats i'); T.add($('#mats'), s => { const p = s.map(1, .5); mats.forEach((m, k) => { const v = (102 * (1 - T.ease(part(p, k * .07, k * .07 + .5)))).toFixed(1); if (m._v !== v) { m._v = v; m.style.setProperty('--u', v); } }); });
+  // 5. Daylight goes, the lamps stay.
+  const lamps = $('.lamps'), mv = $('.mv'); T.add($('#pic'), s => { set(lamps, 'opacity', s.map(.25, -.38).toFixed(3)); });
+  // 6. One lamp, from teacher to teacher.
+  const lamp = $('.lamp'), three = $('#three'); T.add(three, s => { const p = s.map(.72, .02), h = s.h; set(lamp, 'transform', `translate3d(${(Math.sin(p * 9) * 3).toFixed(1)}vw,${(p * h * .74).toFixed(1)}px,0)`); });
+  // 7. The stairs build, a step at a time.
+  const steps = $$('#flight li'); T.add($('#flight'), s => { const p = s.map(1, .42); steps.forEach((l, k) => set(l, 'transform', s.phone ? '' : `translate3d(0,${((1 - T.ease(part(p, k * .16, k * .16 + .5))) * (60 + k * 46)).toFixed(1)}px,0)`)); });
+  // 8. The hanger is empty and still swinging. The woods pass behind.
+  const empty = $('#empty'); T.add(empty, s => { const p = s.map(1, 0); set(empty, 'transform', p >= 1 ? '' : `rotate(${(11 * Math.cos(p * 13) * (1 - p)).toFixed(2)}deg)`); });
+  const wood = $('#woods img'); T.add($('#woods'), s => set(wood, 'transform', s.calm ? '' : `translate3d(0,${(s.map(1, -.4) * 20 - 10).toFixed(2)}%,0)`));
+  for (const id of ['classes', 'teachers']) T.rise(document.getElementById(id), .1);
+  T.rise($('#timetable'), .16); T.cover($('#timetable'), $('#prices'));
+  // The rail comes up over the section before it, with the next things hanging from it.
+  T.cover($('#know'), $('#book'));
+})();
+</script>
+</body>
+</html>

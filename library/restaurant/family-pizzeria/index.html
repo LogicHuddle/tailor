@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-copy="site.title">Doughmoor Pizza House, Sheffield</title>
+<meta data-copy-content="site.description" name="description" content="A family pizzeria in Sheffield serving 20-inch pizzas made for sharing, with a dough counter where children make their own.">
+<meta name="theme-color" content="#F6F5EE">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;800&display=swap">
+<style>
+:root{--ground:#F6F5EE;--surface:#FFFFFF;--ground-2:#ECEBE0;--ink:#242A20;--ink-2:#565C50;--rule:#D3D2C5;--accent:#2F6B2B;--on-accent:#FFFFFF;
+--counter:#323A2C;--on-dark:#F6F5EE;--on-dark-2:#C6C8BB;--chair:#DAD8C9;--chair-back:#BAB8A7;--kraft:#CBAE82;--kraft-2:#B8986A;--dough:#EBDCB9;--dough-2:#DCC799;
+--display:"Gabarito",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif;
+--bar:68px;--pad:clamp(20px,3.4vw,56px);--ease:cubic-bezier(.22,.7,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{background:var(--ground);scroll-padding-top:var(--bar)}
+body{font:400 1.0625rem/1.5 var(--body);color:var(--ink);background:var(--ground)}
+h1,h2,h3,.big{font-family:var(--display);font-weight:800;line-height:1;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(2.5rem,5.4vw,5.25rem)}
+.nb{white-space:nowrap}
+section{overflow-x:clip}html{overflow-x:clip}
+.wrap{max-width:1440px;margin:0 auto;padding:clamp(72px,9vw,136px) var(--pad)}
+.skip{background:var(--ink);color:var(--ground)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border-radius:12px;background:var(--accent);color:var(--on-accent);font:600 1.0625rem/1.2 var(--body);text-decoration:none;border:2px solid var(--accent);cursor:pointer;transition:transform .14s cubic-bezier(.23,1,.32,1)}
+.btn:active{transform:scale(.97)}
+.btn.alt{background:none;color:var(--ink);border-color:var(--ink)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px)}}
+.said{font:600 clamp(1.375rem,2vw,1.875rem)/1.25 var(--display);letter-spacing:-.01em}
+.said cite{display:block;margin-top:10px;font:400 1rem/1.4 var(--body);letter-spacing:0;color:var(--ink-2)}
+
+/* one motion system: each .mv plays its own keyframes over the part --a to --b of its track ([data-t]) */
+.js:not(.calm) .mv{animation:var(--kf) 1s var(--e,linear) both paused}
+.sda [data-t]{view-timeline:--t block;view-timeline-inset:0px}
+.sda:not(.calm) [data-t] .mv{animation-timeline:--t;animation-play-state:running;animation-duration:auto;animation-range:cover calc(var(--a,0)*100%) cover calc(var(--b,1)*100%)}
+.sda:not(.calm) [data-t="pin"] .mv{animation-range:contain calc(var(--a,0)*100%) contain calc(var(--b,1)*100%)}
+
+/* bar */
+.bar{position:fixed;inset:0 0 auto;z-index:40;min-height:var(--bar);display:flex;align-items:center;gap:20px;padding:0 var(--pad);background:var(--ground)}
+.bar::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--rule)}
+.name{font:800 1.375rem/1.05 var(--display);letter-spacing:-.015em;text-decoration:none;min-height:44px;display:flex;align-items:center;margin-right:auto;min-width:0}
+.bar ul{display:flex;gap:6px}.bar li a{display:flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-weight:600}
+.bar li a[aria-current]{box-shadow:inset 0 -3px var(--accent)}
+.bar .btn{min-height:44px;padding:8px 18px;font-size:1rem;flex:none}
+[data-menu-btn]{width:46px;height:44px;flex:none;border:2px solid var(--ink);border-radius:12px;background:none;align-items:center;justify-content:center;cursor:pointer}
+[data-menu-btn] i{width:18px;height:10px;border:solid var(--ink);border-width:2.5px 0}
+@media(max-width:999px){#menu{background:var(--ground);flex-direction:column;padding:20px var(--pad);gap:0}.bar ul#menu{display:flex}
+#menu a{font:800 2.25rem/1 var(--display);min-height:72px;padding:0;border-bottom:1px solid var(--rule)}
+html:not(.js) #menu{display:none}}
+
+/* hero: the table from above. --u is one pixel of a 1440 x 832 plan */
+#hero{--u:min(100vw/1440,(100svh - 68px)/832);--d:calc(760*var(--u));--px:calc(-115*var(--u));--py:calc(84*var(--u));--tw:calc(1180*var(--u));--th:calc(620*var(--u));--sx:.523;--sy:.995;--plate:calc(152*var(--u));--sc:.36;--cw:calc(92*var(--u));--ch:calc(70*var(--u))}
+.stage{position:relative;overflow:clip;padding-top:var(--bar)}
+.o{position:absolute;left:50%;top:calc(var(--bar) + (100svh - var(--bar))/2);width:0;height:0}
+.o>*{position:absolute}
+.top{width:var(--tw);height:var(--th);left:calc(var(--tw)/-2);top:calc(var(--th)/-2);border-radius:calc(48*var(--u))/calc(30*var(--u));background:var(--surface);box-shadow:0 0 0 1px var(--rule),0 10px 0 var(--chair);transform:translate(var(--px),var(--py)) scale(var(--sx),var(--sy));--kf:grow;--a:.06;--b:.42;--e:cubic-bezier(.4,0,.2,1)}
+@keyframes grow{from{transform:translate(var(--px),var(--py)) scale(var(--sx),var(--sy))}to{transform:none}}
+.ch{width:var(--cw);height:var(--ch);left:calc(var(--cw)/-2);top:calc(var(--ch)/-2);transform:translate(var(--x0),var(--y0)) rotate(var(--rot));--kf:pull;--e:cubic-bezier(.4,0,.2,1)}
+@keyframes pull{from{transform:translate(var(--x0),var(--y0)) rotate(var(--rot))}to{transform:translate(var(--x1),var(--y1)) rotate(var(--rot))}}
+.ch b,.ch3 b{display:block;height:100%;border-radius:26% 26% 14% 14%/34% 34% 16% 16%;background:linear-gradient(var(--chair-back) 0 24%,var(--chair) 24%)}
+.plate{width:var(--plate);height:var(--plate);left:calc(var(--plate)/-2);top:calc(var(--plate)/-2);border-radius:50%;background:var(--ground);box-shadow:inset 0 0 0 1px var(--rule),inset 0 0 0 calc(var(--plate)*.12) var(--surface),inset 0 0 0 calc(var(--plate)*.12 + 1px) var(--rule);transform:translate(var(--X),var(--Y)) scale(0);--kf:plate;--e:var(--ease)}
+@keyframes plate{from{transform:translate(var(--X),var(--Y)) scale(0)}to{transform:translate(var(--X),var(--Y)) scale(1)}}
+.pz{width:var(--d);height:var(--d);left:calc(var(--px) - var(--d)/2);top:calc(var(--py) - var(--d)/2)}
+.pz img{position:absolute;max-width:none;height:auto}
+.slice{--kf:reach;--e:cubic-bezier(.45,.05,.2,1)}
+@keyframes reach{to{transform:translate(calc(var(--X) - var(--px) - var(--dx)*var(--d)),calc(var(--Y) - var(--py) - var(--dy)*var(--d))) rotate(var(--R)) scale(var(--sc))}}
+.js:not(.calm) .pz{animation:land .95s cubic-bezier(.3,.1,.2,1) backwards}
+@keyframes land{0%{transform:scale(1.55) rotate(-32deg);opacity:0}30%{opacity:1}72%{transform:scale(.975) rotate(1.5deg)}100%{transform:none}}
+.first{position:absolute;inset:0 0 auto;height:100svh}
+.lead{position:absolute;--kf:away;--a:.01;--b:.13}
+@keyframes away{to{transform:translate(var(--ax),var(--ay,0));opacity:0;visibility:hidden}}
+h1{display:contents}
+h1 .lead{display:block}
+.h-a{left:var(--pad);top:calc(var(--bar) + 40*var(--u));font-size:calc(76*var(--u));--ax:-60px}
+.h-b{right:var(--pad);top:calc(var(--bar) + 34*var(--u));font-size:calc(142*var(--u));line-height:.9;letter-spacing:-.035em;--ax:60px}
+.h-a span,.h-b span{display:block}
+.what{right:var(--pad);bottom:calc(44*var(--u));width:calc(372*var(--u));min-width:312px;--ax:60px}
+.what p{font-size:max(16px,calc(20*var(--u)));line-height:1.45}
+.what .btn{padding:10px 16px;white-space:nowrap}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.when{left:var(--pad);bottom:calc(44*var(--u));width:calc(212*var(--u));min-width:150px;font-size:max(14px,calc(16*var(--u)));line-height:1.45;color:var(--ink-2);--ax:-60px}
+.when b{display:block;color:var(--ink);font-weight:600;margin-bottom:6px}
+.laid{text-align:center;margin:calc(100svh - var(--bar) + 84px) auto 64px;max-width:900px;padding:48px 28px;background:var(--surface);border-radius:28px}
+.laid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,26px) clamp(20px,3vw,48px);text-align:left}
+.laid li{font-size:max(1rem,calc(20*var(--u)));line-height:1.35;display:flex;gap:14px;align-items:baseline}
+.laid li b{font:800 1.7em/1 var(--display);color:var(--accent)}
+.laid .third{grid-column:1/-1;gap:20px}.laid h2{font-size:clamp(1.75rem,calc(57*var(--u)),4.5rem)}.laid .third b{font-size:clamp(1.75rem,calc(57*var(--u)),4.5rem)}
+.js:not(.calm) .pin{height:330svh}
+.js:not(.calm) .stage{position:sticky;top:0;height:100svh}
+.js:not(.calm) .laid{position:absolute;margin:0;padding:0;background:none;max-width:none;width:calc(748*var(--u));left:calc(50% - 374*var(--u));top:calc(var(--bar) + (100svh - var(--bar))/2);translate:0 -50%}
+.laid{--kf:show;--a:.64;--b:.78;--e:var(--ease)}
+@keyframes show{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media(max-width:899px){
+ :root{--bar:60px}
+ #hero{--d:min(106vw,100svh - 418px);--tw:calc(100vw - 24px);--th:calc(100svh - 154px);--px:0px;--py:calc(120px + var(--d)/2 - (100svh - 60px)/2);--sx:.92;--sy:.5;--plate:calc(var(--d)*.2);--row:calc(var(--th)/2 - var(--d)*.125);--sc:.4;--cw:52px;--ch:44px}
+ .top{border-radius:26px/30px}
+ .slice{--X:var(--mX)!important;--Y:var(--mY)!important;--R:var(--mR)!important}
+ .plate{--X:var(--mX)!important;--Y:var(--mY)!important}
+ .ch{--x0:var(--mx0)!important;--y0:var(--my0)!important;--x1:var(--mx1)!important;--y1:var(--my1)!important;--rot:var(--mrot)!important}
+ .h-a{top:calc(var(--bar) + 14px);font-size:min(9vw,48px);--ax:0px;--ay:-30px}
+ .h-b{left:var(--pad);right:auto;top:calc(var(--bar) + 14px + min(9.4vw,50px));font-size:min(12.3vw,76px);--ax:0px;--ay:-30px;white-space:nowrap}
+ .h-a span,.h-b span{display:inline}
+ .what{left:var(--pad);right:var(--pad);width:auto;bottom:80px;--ax:0px;--ay:30px}
+ .what p{font-size:1.0625rem;line-height:1.4}
+ .go{gap:10px;margin-top:14px;flex-wrap:nowrap}.go .btn{flex:1;padding:8px 10px;font-size:1rem}
+ .when{left:var(--pad);right:var(--pad);width:auto;bottom:14px;font-size:.875rem;line-height:1.4;--ax:0px;--ay:30px}
+ .when b{display:inline;margin:0}
+ .js:not(.calm) .laid{width:calc(100vw - 72px);left:36px}
+ .laid{grid-template-columns:1fr;gap:16px}.laid li{font-size:1.1875rem}.laid h2,.laid .third b{font-size:min(9vw,3rem)}.laid .third{gap:12px}
+ .js:not(.calm) .pin{height:290svh}
+}
+@media(max-width:899px) and (max-height:739px){#hero{--sx:.7;--d:min(106vw,100svh - 376px)}.when{display:none}.what{bottom:18px}.laid h2,.laid .third b{font-size:1.5rem}.laid{gap:8px}.laid li{font-size:1rem;line-height:1.25}}
+
+@media(min-width:560px) and (max-width:899px){#hero{--sx:.68}}
+
+/* pizzas */
+#pizzas{background:var(--surface)}
+.menu{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,6vw,96px);align-items:stretch}
+.menu h2 small{display:block;font:400 1.1875rem/1.4 var(--body);letter-spacing:0;color:var(--ink-2);margin-top:16px}
+.list{margin-top:clamp(28px,4vw,56px)}
+.list li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:22px 0;border-top:1px solid var(--rule)}
+.list h3{font-size:clamp(1.75rem,3vw,2.75rem)}
+.list p{grid-column:1;color:var(--ink-2);font-size:1.125rem}
+.price{font:800 clamp(1.75rem,3vw,2.75rem)/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.shot{overflow:hidden;border-radius:28px;min-height:440px;position:relative}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%;--kf:ease-in-frame}
+@keyframes ease-in-frame{from{transform:scale(1.28) translateX(5%)}to{transform:scale(1.02)}}
+.hh{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:clamp(32px,7vw,120px);align-items:center;margin-top:clamp(72px,9vw,128px)}
+.disc{display:flex;aspect-ratio:1;width:100%}
+.half{width:50%;overflow:hidden;--b:.46;--a:.08;--e:cubic-bezier(.3,.1,.2,1)}
+.half img{width:200%;max-width:none;height:auto}
+.half+.half img{margin-left:-100%}
+.half:first-child{--kf:fromL;transform-origin:100% 50%}.half+.half{--kf:fromR;transform-origin:0 50%}
+@keyframes fromL{from{transform:translate(-14%,-7%) rotate(-24deg)}to{transform:none}}
+@keyframes fromR{from{transform:translate(14%,7%) rotate(-24deg)}to{transform:none}}
+.hh h3{font-size:clamp(2.25rem,4.4vw,4rem)}.hh>div>p{font-size:1.1875rem;color:var(--ink-2);margin-top:12px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px;max-width:520px}
+.pick label{font-weight:600;display:block;margin-bottom:6px}
+select,input,textarea{width:100%;min-height:50px;border:1.5px solid var(--ink-2);border-radius:12px;background:var(--surface);color:var(--ink);padding:10px 14px;font-size:1.0625rem}
+.sum{display:flex;align-items:baseline;gap:18px;margin-top:24px;flex-wrap:wrap}
+.sum b{font:800 clamp(3.5rem,7vw,6.5rem)/.9 var(--display);letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums}
+.sum span{font-weight:600;font-size:1.1875rem}
+.hh .said{margin-top:36px;color:var(--ink);font-size:clamp(1.25rem,1.7vw,1.5rem)}
+
+/* kids */
+.kids{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:clamp(32px,6vw,96px);align-items:center}
+.kids .cost{display:flex;gap:16px;align-items:baseline;margin-top:28px;font-size:1.1875rem}
+.kids .cost+p{margin-top:12px;font-size:1.1875rem}
+.kids .said{margin-top:clamp(32px,4vw,56px);padding-top:24px;border-top:1px solid var(--rule)}
+.bench{--k:min(600px,100vw - 2*var(--pad));width:var(--k);height:var(--k);justify-self:end;position:relative;border-radius:40px;background:var(--ground-2);overflow:hidden}
+.bench>*{position:absolute;left:50%;top:50%;width:var(--w);height:var(--h,var(--w));margin:calc(var(--h,var(--w))/-2) 0 0 calc(var(--w)/-2)}
+.dgh{--w:calc(var(--k)*.76);--kf:roll;--a:.08;--b:.42}
+.dgh path{vector-effect:none}
+@keyframes roll{0%{transform:scale(.36)}8%{transform:scale(.36)}46%{transform:scale(.98,.4)}56%{transform:scale(.98,.4)}94%{transform:none}100%{transform:none}}
+.rpin{--w:calc(var(--k)*.92);--h:calc(var(--k)*.13);--kf:rpin;--a:.08;--b:.47;transform:translateY(calc(var(--k)*.62))}
+@keyframes rpin{0%{transform:translateX(calc(var(--k)*-.42)) rotate(90deg)}44%{transform:translateX(calc(var(--k)*.42)) rotate(90deg)}54%{transform:translateY(calc(var(--k)*-.42)) rotate(180deg)}84%{transform:translateY(calc(var(--k)*.36)) rotate(180deg)}100%{transform:translateY(calc(var(--k)*.62)) rotate(180deg)}}
+.tp{--w:calc(var(--k)*.76);--kf:pop;--e:var(--ease)}
+@keyframes pop{from{transform:scale(0)}to{transform:none}}
+
+/* parties */
+#parties{background:var(--ground-2)}
+.ptop{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,6vw,96px);align-items:end}
+.ptop div p{font-size:1.1875rem}.ptop h3{font-size:clamp(1.5rem,2.3vw,2.125rem);margin-bottom:10px}
+.ptop .btn{margin-top:22px}
+.long{margin:clamp(40px,6vw,84px) 0 clamp(28px,3vw,44px);--g:clamp(4px,1vw,16px)}
+.seats{display:grid;grid-template-columns:repeat(11,1fr);gap:var(--g);padding:0 3%}
+.c2{display:grid;place-items:center;aspect-ratio:1.15;border-radius:26% 26% 12% 12%/30% 30% 14% 14%;background:linear-gradient(var(--chair-back) 0 22%,var(--chair) 22%);margin-bottom:-1.2%;padding-top:12%}
+.seats+.board+.seats .c2{transform:rotate(180deg);margin:-1.2% 0 0}
+.c2 b{width:56%;aspect-ratio:1;border-radius:50%;background:var(--accent);--kf:pop;--e:var(--ease)}
+.board{position:relative;display:flex;justify-content:space-around;align-items:center;height:clamp(46px,11vw,160px);background:var(--surface);border-radius:clamp(10px,2vw,28px);box-shadow:0 0 0 1px var(--rule)}
+.board img{height:112%;width:auto;aspect-ratio:1;max-width:none;--kf:drop2;--e:var(--ease);transform:rotate(var(--r))}
+@keyframes drop2{from{transform:rotate(calc(var(--r) - 90deg)) scale(0)}to{transform:rotate(var(--r))}}
+.pfoot{display:flex;justify-content:flex-end}.pfoot .said{max-width:560px}
+
+/* house */
+#house{background:var(--ink);color:var(--on-dark)}
+#house .big{font-size:clamp(2.125rem,5vw,4.75rem);line-height:1.04;max-width:19ch;max-width:min(100%,1180px)}
+.counter{position:relative;height:clamp(140px,14vw,210px);margin:clamp(36px,5vw,72px) 0;border-radius:28px;background:var(--counter);overflow:hidden}
+.clip{position:absolute;inset:0;overflow:hidden;transform:translateX(101%);--kf:wipeA}
+.clip img{width:100%;height:100%;object-fit:cover;transform:translateX(-101%);--kf:wipeB}
+.cloth{position:absolute;inset:0;transform:translateX(86%);--kf:wipeA;pointer-events:none}
+.clip,.clip img,.cloth{--a:.16;--b:.48}
+@keyframes wipeA{from{transform:translateX(3%)}to{transform:translateX(101%)}}
+@keyframes wipeB{from{transform:translateX(-3%)}to{transform:translateX(-101%)}}
+.cloth svg{position:absolute;left:0;top:50%;height:104%;width:auto;translate:-62% -50%;rotate:-9deg;max-width:none}
+.good{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,64px)}
+.good h2,.good h3{font-size:1.5rem;margin-bottom:12px}
+.good p,.good li{color:var(--on-dark-2);font-size:1.0625rem}.good li+li,.good p+p{margin-top:10px}
+
+/* questions */
+#questions{background:var(--ground)}
+.qs{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,6vw,96px);align-items:center}
+.qs dl{margin-top:clamp(24px,3vw,44px)}
+.qs dt{font:800 clamp(1.375rem,2.1vw,1.875rem)/1.15 var(--display);letter-spacing:-.01em;padding-top:22px;border-top:1px solid var(--rule)}
+.qs dd{font-size:1.1875rem;color:var(--ink-2);margin:8px 0 22px}
+.take{text-align:center}
+.boxs{--q:clamp(230px,25vw,350px);height:calc(var(--q)*1.72);position:relative;overflow:hidden}
+.box{position:absolute;left:50%;top:0;width:var(--q);height:var(--q);margin-left:calc(var(--q)/-2);transform:translateY(calc(var(--q)*.6));--kf:boxup;--a:.3;--b:.62}
+@keyframes boxup{from{transform:translateY(calc(var(--q)*.7))}to{transform:translateY(calc(var(--q)*.6))}}
+.tray{position:absolute;inset:0;background:var(--kraft);border-radius:10px;box-shadow:inset 0 0 0 calc(var(--q)*.035) var(--kraft-2)}
+.tray span{position:absolute;inset:6%}.tray img{position:absolute;max-width:none;height:auto}
+.lid{position:absolute;inset:0;transform-origin:50% 0;--kf:lid;--a:.3;--b:.62;--e:cubic-bezier(.5,0,.3,1)}
+.lid svg{width:100%;height:100%}
+@keyframes lid{from{transform:scaleY(-.68)}to{transform:none}}
+.take .btn{margin-top:8px}
+
+/* book */
+#book{background:var(--ground)}
+#book .wrap{padding-top:clamp(56px,6vw,90px);padding-bottom:clamp(56px,6vw,90px)}
+.around{display:flex;justify-content:space-around;padding:0 6%;height:44px}
+.ch3{width:clamp(48px,7vw,96px);height:70px;transform:none;--kf:out}
+@keyframes out{from{transform:translateY(46px)}to{transform:none}}
+.greentop{position:relative;z-index:1;background:var(--accent);color:var(--on-accent);border-radius:clamp(24px,3.4vw,48px);padding:clamp(28px,5vw,80px);display:grid;grid-template-columns:1fr minmax(0,520px);gap:clamp(36px,6vw,96px)}
+.greentop h2{font-size:clamp(3rem,7.4vw,7rem);letter-spacing:-.03em}
+.greentop .btn{background:var(--surface);color:var(--ink);border-color:var(--surface)}
+.greentop .btn.alt{background:none;color:var(--on-accent);border-color:var(--on-accent)}
+.greentop :focus-visible{outline-color:var(--on-accent)}
+.find{margin-top:clamp(28px,4vw,56px);display:grid;gap:14px;font-size:1.125rem}
+.find div{display:grid;grid-template-columns:minmax(110px,190px) 1fr;gap:4px 16px}.find dt{font-weight:600}
+.find a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;overflow-wrap:anywhere}
+form{background:var(--surface);color:var(--ink);border-radius:24px;padding:clamp(22px,2.6vw,36px)}
+form h3{font-size:1.625rem}form>p.hint{color:var(--ink-2);margin:8px 0 18px}
+form label{display:block;font-weight:600;margin:14px 0 6px}form .btn,.greentop form .btn{background:var(--accent);color:var(--on-accent);border-color:var(--accent);margin-top:18px;width:100%}
+.greentop form :focus-visible{outline-color:var(--accent)}
+.err{color:#9A2B1C;font-size:1rem;min-height:0}.err:empty{display:none}[aria-invalid]{border-color:#9A2B1C}
+textarea{min-height:120px;resize:vertical}[role=status]:not(:empty){margin-top:12px;font-weight:600}
+footer{padding:28px var(--pad) 40px;max-width:1440px;margin:0 auto;color:var(--ink-2);font-size:1rem;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+footer a{display:inline-block;padding:10px 0}
+
+@media(max-width:899px){
+ .menu,.hh,.kids,.ptop,.qs,.greentop,.good{grid-template-columns:minmax(0,1fr)}
+ .shot{min-height:0;aspect-ratio:1.1}.bench{justify-self:center}.list li{gap:4px 16px}
+ .find div{grid-template-columns:1fr}.pfoot{justify-content:flex-start}
+}
+@media(max-width:420px){.bar{gap:10px;padding:0 14px}.name{font-size:1.1875rem}.bar .btn{padding:8px 13px}.pick{grid-template-columns:1fr}}
+</style>
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+// every [data-t] is a track, 0 as it comes in at the foot of the screen and 1 as it leaves at the top (or 0 to 1 through a pin).
+// The browser runs the tracks itself where it can (class "sda"); elsewhere the loop below sets each move's time.
+const SDA = CSS.supports('animation-timeline: view()'); document.documentElement.classList.toggle('sda', SDA);
+addEventListener('DOMContentLoaded', () => {
+  if (!SDA) document.querySelectorAll('[data-t]').forEach(el => { const pin = el.dataset.t === 'pin'; let moves;
+    const read = () => [...el.querySelectorAll('.mv')].map(m => { const c = getComputedStyle(m); return { an: m.getAnimations()[0], a: +c.getPropertyValue('--a') || 0, b: +(c.getPropertyValue('--b') || 1) }; });
+    Tailor.add(el, s => { if (s.calm) { moves = null; return; } moves ??= read(); const p = pin ? s.pin : Tailor.clamp((s.y + s.vh - s.top) / (s.h + s.vh));
+      for (const m of moves) { const t = Tailor.part(p, m.a, m.b) * 999.9; if (m.an && m.t !== t) { m.t = t; m.an.currentTime = t; } } }); });
+  for (const id of ['pizzas', 'kids', 'parties', 'house', 'book']) Tailor.rise(document.getElementById(id));
+  Tailor.cover(document.getElementById('house'), document.getElementById('questions'));
+});
+</script>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the menu and booking</a>
+<header class="bar">
+  <a data-copy="site.link_2" class="name" href="#hero">Doughmoor Pizza House</a>
+  <nav data-copy-aria-label="site.nav_aria_label" data-nav aria-label="Main"><ul id="menu"><li><a data-copy="site.link_3" href="#pizzas">Pizzas</a></li><li><a data-copy="site.link_4" href="#kids">Kids</a></li><li><a data-copy="site.link_5" href="#parties">Parties</a></li><li><a data-copy="site.link_6" href="#book">Book</a></li></ul></nav>
+  <a data-copy="site.button" class="btn" href="https://doughmoor.example/book">Book a table</a>
+  <button data-copy-aria-label="site.button_aria_label" data-menu-btn type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i aria-hidden="true"></i></button>
+</header>
+<main id="main">
+<!-- section:hero -->
+<section id="hero" data-section="hero" data-signature>
+  <div class="pin" data-t="pin"><div class="stage">
+    <div class="o" aria-hidden="true">
+      <i class="mv ch" style="--x0:calc(-115*var(--u));--y0:calc(-240*var(--u));--x1:calc(0*var(--u));--y1:calc(-326*var(--u));--rot:0deg;--mx0:calc(0.125*var(--d)*.8);--my0:calc(var(--py) + -1*var(--d)*.425);--mx1:calc(0.125*var(--tw));--my1:calc(-1*(var(--th)/2 + 12px));--mrot:0deg;--a:.06;--b:.42"><b></b></i><i class="mv ch" style="--x0:calc(65*var(--u));--y0:calc(-240*var(--u));--x1:calc(380*var(--u));--y1:calc(-326*var(--u));--rot:0deg;--mx0:calc(0.375*var(--d)*.8);--my0:calc(var(--py) + -1*var(--d)*.425);--mx1:calc(0.375*var(--tw));--my1:calc(-1*(var(--th)/2 + 12px));--mrot:0deg;--a:.06;--b:.42"><b></b></i><i class="mv ch" style="--x0:calc(209*var(--u));--y0:calc(84*var(--u));--x1:calc(606*var(--u));--y1:calc(0*var(--u));--rot:90deg;--mx0:calc(0.375*var(--d)*.8);--my0:calc(var(--py) + 1*var(--d)*.425);--mx1:calc(0.375*var(--tw));--my1:calc(1*(var(--th)/2 + 12px));--mrot:180deg;--a:.06;--b:.42"><b></b></i><i class="mv ch" style="--x0:calc(65*var(--u));--y0:calc(408*var(--u));--x1:calc(380*var(--u));--y1:calc(326*var(--u));--rot:180deg;--mx0:calc(0.125*var(--d)*.8);--my0:calc(var(--py) + 1*var(--d)*.425);--mx1:calc(0.125*var(--tw));--my1:calc(1*(var(--th)/2 + 12px));--mrot:180deg;--a:.06;--b:.42"><b></b></i><i class="mv ch" style="--x0:calc(-115*var(--u));--y0:calc(408*var(--u));--x1:calc(0*var(--u));--y1:calc(326*var(--u));--rot:180deg;--mx0:calc(-0.125*var(--d)*.8);--my0:calc(var(--py) + 1*var(--d)*.425);--mx1:calc(-0.125*var(--tw));--my1:calc(1*(var(--th)/2 + 12px));--mrot:180deg;--a:.06;--b:.42"><b></b></i><i class="mv ch" style="--x0:calc(-295*var(--u));--y0:calc(408*var(--u));--x1:calc(-380*var(--u));--y1:calc(326*var(--u));--rot:180deg;--mx0:calc(-0.375*var(--d)*.8);--my0:calc(var(--py) + 1*var(--d)*.425);--mx1:calc(-0.375*var(--tw));--my1:calc(1*(var(--th)/2 + 12px));--mrot:180deg;--a:.06;--b:.42"><b></b></i><i class="mv ch" style="--x0:calc(-439*var(--u));--y0:calc(84*var(--u));--x1:calc(-606*var(--u));--y1:calc(0*var(--u));--rot:-90deg;--mx0:calc(-0.375*var(--d)*.8);--my0:calc(var(--py) + -1*var(--d)*.425);--mx1:calc(-0.375*var(--tw));--my1:calc(-1*(var(--th)/2 + 12px));--mrot:0deg;--a:.06;--b:.42"><b></b></i><i class="mv ch" style="--x0:calc(-295*var(--u));--y0:calc(-240*var(--u));--x1:calc(-380*var(--u));--y1:calc(-326*var(--u));--rot:0deg;--mx0:calc(-0.125*var(--d)*.8);--my0:calc(var(--py) + -1*var(--d)*.425);--mx1:calc(-0.125*var(--tw));--my1:calc(-1*(var(--th)/2 + 12px));--mrot:0deg;--a:.06;--b:.42"><b></b></i>
+      <div class="mv top"></div>
+      <i class="mv plate" style="--X:calc(0*var(--u));--Y:calc(-222*var(--u));--mX:calc(0.125*var(--tw));--mY:calc(-1*var(--row));--a:0.255;--b:0.415"></i><i class="mv plate" style="--X:calc(380*var(--u));--Y:calc(-222*var(--u));--mX:calc(0.375*var(--tw));--mY:calc(-1*var(--row));--a:0.435;--b:0.595"></i><i class="mv plate" style="--X:calc(500*var(--u));--Y:calc(0*var(--u));--mX:calc(0.375*var(--tw));--mY:calc(1*var(--row));--a:0.120;--b:0.280"></i><i class="mv plate" style="--X:calc(380*var(--u));--Y:calc(222*var(--u));--mX:calc(0.125*var(--tw));--mY:calc(1*var(--row));--a:0.345;--b:0.505"></i><i class="mv plate" style="--X:calc(0*var(--u));--Y:calc(222*var(--u));--mX:calc(-0.125*var(--tw));--mY:calc(1*var(--row));--a:0.165;--b:0.325"></i><i class="mv plate" style="--X:calc(-380*var(--u));--Y:calc(222*var(--u));--mX:calc(-0.375*var(--tw));--mY:calc(1*var(--row));--a:0.300;--b:0.460"></i><i class="mv plate" style="--X:calc(-500*var(--u));--Y:calc(0*var(--u));--mX:calc(-0.375*var(--tw));--mY:calc(-1*var(--row));--a:0.390;--b:0.550"></i><i class="mv plate" style="--X:calc(-380*var(--u));--Y:calc(-222*var(--u));--mX:calc(-0.125*var(--tw));--mY:calc(-1*var(--row));--a:0.210;--b:0.370"></i>
+      <div class="pz">
+        <img class="mv slice" src="assets/slice-1.webp" srcset="assets/slice-1-phone.webp 364w, assets/slice-1.webp 666w" sizes="(max-width:899px) 48vw, 24vw" width="666" height="682" alt="" style="left:16.58%;top:3.36%;width:45.62%;transform-origin:56.8% 37.7%;--dx:-0.075;--dy:-0.2905;--X:calc(0*var(--u));--Y:calc(-222*var(--u));--R:10.5deg;--mX:calc(0.125*var(--tw));--mY:calc(-1*var(--row));--mR:17.5deg;--a:0.235;--b:0.495">
+        <img class="mv slice" src="assets/slice-2.webp" srcset="assets/slice-2-phone.webp 302w, assets/slice-2.webp 552w" sizes="(max-width:899px) 40vw, 20vw" width="552" height="652" alt="" style="left:50%;top:5.41%;width:37.81%;transform-origin:44.1% 44%;--dx:0.1666;--dy:-0.2495;--X:calc(380*var(--u));--Y:calc(-222*var(--u));--R:-27.7deg;--mX:calc(0.375*var(--tw));--mY:calc(-1*var(--row));--mR:-38.7deg;--a:0.415;--b:0.675">
+        <img class="mv slice" src="assets/slice-3.webp" srcset="assets/slice-3-phone.webp 396w, assets/slice-3.webp 724w" sizes="(max-width:899px) 53vw, 26vw" width="724" height="490" alt="" style="left:50%;top:20.75%;width:49.59%;transform-origin:58% 61.9%;--dx:0.2878;--dy:-0.0848;--X:calc(500*var(--u));--Y:calc(0*var(--u));--R:18.4deg;--mX:calc(0.375*var(--tw));--mY:calc(1*var(--row));--mR:110.4deg;--a:0.100;--b:0.360">
+        <img class="mv slice" src="assets/slice-4.webp" srcset="assets/slice-4-phone.webp 396w, assets/slice-4.webp 724w" sizes="(max-width:899px) 53vw, 26vw" width="724" height="473" alt="" style="left:50%;top:50%;width:49.59%;transform-origin:55.8% 35.9%;--dx:0.2765;--dy:0.1163;--X:calc(380*var(--u));--Y:calc(222*var(--u));--R:63.2deg;--mX:calc(0.125*var(--tw));--mY:calc(1*var(--row));--mR:63.2deg;--a:0.325;--b:0.585">
+        <img class="mv slice" src="assets/slice-5.webp" srcset="assets/slice-5-phone.webp 300w, assets/slice-5.webp 549w" sizes="(max-width:899px) 40vw, 20vw" width="549" height="726" alt="" style="left:50%;top:50%;width:37.6%;transform-origin:33.3% 54.8%;--dx:0.1254;--dy:0.2726;--X:calc(0*var(--u));--Y:calc(222*var(--u));--R:28.7deg;--mX:calc(-0.125*var(--tw));--mY:calc(1*var(--row));--mR:27.7deg;--a:0.145;--b:0.405">
+        <img class="mv slice" src="assets/slice-6.webp" srcset="assets/slice-6-phone.webp 275w, assets/slice-6.webp 502w" sizes="(max-width:899px) 36vw, 18vw" width="502" height="726" alt="" style="left:15.75%;top:50%;width:34.38%;transform-origin:67.6% 56.1%;--dx:-0.1101;--dy:0.2791;--X:calc(-380*var(--u));--Y:calc(222*var(--u));--R:-23.5deg;--mX:calc(-0.375*var(--tw));--mY:calc(1*var(--row));--mR:-25.5deg;--a:0.280;--b:0.540">
+        <img class="mv slice" src="assets/slice-7.webp" srcset="assets/slice-7-phone.webp 395w, assets/slice-7.webp 722w" sizes="(max-width:899px) 52vw, 26vw" width="722" height="551" alt="" style="left:0.62%;top:48.84%;width:49.45%;transform-origin:43.9% 33.8%;--dx:-0.2767;--dy:0.1159;--X:calc(-500*var(--u));--Y:calc(0*var(--u));--R:18.7deg;--mX:calc(-0.375*var(--tw));--mY:calc(-1*var(--row));--mR:108.7deg;--a:0.370;--b:0.630">
+        <img class="mv slice" src="assets/slice-8.webp" srcset="assets/slice-8-phone.webp 394w, assets/slice-8.webp 720w" sizes="(max-width:899px) 52vw, 26vw" width="720" height="502" alt="" style="left:0.75%;top:15.68%;width:49.32%;transform-origin:44.1% 64.9%;--dx:-0.2749;--dy:-0.12;--X:calc(-380*var(--u));--Y:calc(-222*var(--u));--R:59.4deg;--mX:calc(-0.125*var(--tw));--mY:calc(-1*var(--row));--mR:71.4deg;--a:0.190;--b:0.450">
+      </div>
+    </div>
+    <div class="first"><h1><span class="mv lead h-a"><span data-copy="hero.span">Big</span> <span data-copy="hero.span_2">tables.</span></span> <span class="mv lead h-b"><span data-copy="hero.span_3">Bigger</span> <span data-copy="hero.span_4">pizzas.</span></span></h1>
+    <div class="mv lead what"><p data-copy="hero.text">A family pizzeria in Sheffield serving <span class="nb">20-inch</span> pizzas made for sharing, with a dough counter where children make their own.</p>
+      <div class="go"><a data-copy="hero.button" class="btn" data-action="primary" href="https://doughmoor.example/book">Book a table</a><a data-copy="hero.button_2" class="btn alt" href="https://doughmoor.example/takeaway">Order takeaway</a></div></div>
+    <p class="mv lead when"><b data-copy="hero.b">112 Millrace Road, Sheffield</b> <span data-copy="hero.span_5">Monday to Thursday, 4pm to 9.30pm. Friday to Sunday, noon to 10pm.</span></p></div>
+    <ol class="mv laid"><li><b data-copy="hero.b_2">1</b><span data-copy="hero.span_6">Book, or walk in before 5.30pm.</span></li><li><b data-copy="hero.b_3">2</b><span data-copy="hero.span_7">Children go to the dough counter while you order.</span></li><li class="third"><b data-copy="hero.b_4">3</b><h2 data-copy="hero.title">One pizza lands in the middle. Everyone reaches.</h2></li></ol>
+  </div></div>
+</section>
+<!-- /section:hero -->
+<!-- section:pizzas -->
+<section id="pizzas" data-section="pizzas"><div class="wrap">
+  <div class="menu">
+    <div><h2 data-copy="pizzas.title">20-inch pizzas <small>Each one feeds three or four.</small></h2>
+      <ul class="list">
+        <li data-pizza="plain"><h3 data-copy="pizzas.heading">Plain Good</h3><span data-copy="pizzas.span" class="price">£19</span><p data-copy="pizzas.text">Tomato, mozzarella, basil</p></li>
+        <li data-pizza="allotment"><h3 data-copy="pizzas.heading_2">The Allotment</h3><span data-copy="pizzas.span_2" class="price">£22</span><p data-copy="pizzas.text_2">Courgette, peppers, red onion</p></li>
+        <li data-pizza="honey"><h3 data-copy="pizzas.heading_3">Hot Honey</h3><span data-copy="pizzas.span_3" class="price">£24</span><p data-copy="pizzas.text_3">Pepperoni, chilli honey</p></li>
+        <li data-pizza="sunday"><h3 data-copy="pizzas.heading_4">The Sunday</h3><span data-copy="pizzas.span_4" class="price">£24</span><p data-copy="pizzas.text_4">Sausage, roast potato, rosemary</p></li>
+      </ul></div>
+    <div class="shot" data-t><img data-copy-alt="pizzas.img_alt" class="mv" src="assets/margherita.webp" srcset="assets/margherita-small.webp 760w, assets/margherita.webp 1200w" sizes="(max-width:899px) 100vw, 42vw" width="1200" height="900" loading="lazy" alt="Hands cutting into a pizza with tomato, mozzarella and basil"></div>
+  </div>
+  <div class="hh">
+    <div class="disc" data-t aria-hidden="true"><div class="mv half"><img id="half-l" src="assets/pizza-sunday.svg" width="500" height="500" alt=""></div><div class="mv half"><img id="half-r" src="assets/pizza-honey.svg" width="500" height="500" alt=""></div></div>
+    <div><h3 data-copy="pizzas.heading_5">Half and half</h3><p data-copy="pizzas.text_5">Any two, at the dearer price.</p>
+      <div class="pick"><div><label data-copy="pizzas.label" for="left">Left half</label><select id="left"><option data-copy="pizzas.option" value="0">Plain Good</option><option data-copy="pizzas.option_2" value="1">The Allotment</option><option data-copy="pizzas.option_3" value="2">Hot Honey</option><option data-copy="pizzas.option_4" value="3" selected>The Sunday</option></select></div><div><label data-copy="pizzas.label_2" for="right">Right half</label><select id="right"><option data-copy="pizzas.option_5" value="0">Plain Good</option><option data-copy="pizzas.option_6" value="1">The Allotment</option><option data-copy="pizzas.option_7" value="2" selected>Hot Honey</option><option data-copy="pizzas.option_8" value="3">The Sunday</option></select></div></div>
+      <p class="sum" aria-live="polite"><b data-copy="pizzas.b" id="hh-price">£24</b> <span data-copy="pizzas.span_5"><span id="hh-l">The Sunday</span> and <span id="hh-r">Hot Honey</span></span></p>
+      <blockquote data-copy="pizzas.quote" class="said">"Roast potato on a pizza. I was wrong to doubt it." <cite>Farah A.</cite></blockquote></div>
+  </div>
+</div>
+<script>
+(() => { const rows = [...document.querySelectorAll('#pizzas [data-pizza]')], $ = id => document.getElementById(id), L = $('left'), R = $('right');
+  const price = r => r.querySelector('.price').textContent.trim(), num = t => parseFloat(t.replace(/[^\d.]/g, '')), name = r => r.querySelector('h3').textContent;
+  const show = () => { const a = rows[L.value], b = rows[R.value]; $('half-l').src = `assets/pizza-${a.dataset.pizza}.svg`; $('half-r').src = `assets/pizza-${b.dataset.pizza}.svg`;
+    $('hh-l').textContent = name(a); $('hh-r').textContent = name(b); $('hh-price').textContent = num(price(a)) >= num(price(b)) ? price(a) : price(b); };
+  L.addEventListener('change', show); R.addEventListener('change', show); })();
+</script>
+</section>
+<!-- /section:pizzas -->
+<!-- section:kids -->
+<section id="kids" data-section="kids"><div class="wrap kids">
+  <div><h2 data-copy="kids.title"><span class="nb">Make-your-own</span> pizza at the dough counter</h2>
+    <p class="cost"><b data-copy="kids.b" class="price">£7.50</b></p><p data-copy="kids.text">Under-threes eat plain pasta free.</p>
+    <blockquote data-copy="kids.quote" class="said">"The only restaurant where my son asks to go early." <cite>Claire B.</cite></blockquote></div>
+  <div class="bench" data-t aria-hidden="true">
+    <svg class="mv dgh" viewBox="0 0 400 400"><path d="M200 6c60-4 118 22 154 68 38 50 48 118 24 178-24 62-80 118-150 136-66 16-138-6-180-58C8 280-4 210 18 148 42 80 122 12 200 6Z" fill="#DCC799"/><path d="M200 14c56-4 112 20 146 64 36 48 46 112 24 168-24 60-76 110-142 128-64 14-130-6-170-56C18 268 8 206 30 148 52 84 126 20 200 14Z" fill="#EBDCB9"/><path d="M200 46c44-2 88 18 114 52 30 40 38 92 20 138-18 48-62 90-116 104-50 12-104-6-136-46-30-38-38-90-22-136 18-52 80-108 140-112Z" fill="#F2E7CB"/></svg>
+    <svg class="mv tp" viewBox="0 0 400 400" style="--a:.36;--b:.42"><path d="M202 62c40-2 80 16 104 48 26 36 34 82 18 124-18 44-56 82-104 94-46 10-94-6-122-42-28-34-34-80-20-122 18-46 70-98 124-102Z" fill="#B9482C"/><path d="M200 78c36-2 72 14 94 44 24 32 30 72 16 110-16 40-50 72-94 84-42 8-84-6-110-38-24-30-30-72-18-108 16-42 64-88 112-92Z" fill="#EFCF8B"/></svg>
+    <svg class="mv tp" viewBox="0 0 400 400" style="transform-origin:37% 42%;--a:.41;--b:.45"><circle cx="150" cy="168" r="25" fill="#8E2F1E"/><circle cx="150" cy="166" r="24" fill="#B2432C"/></svg>
+    <svg class="mv tp" viewBox="0 0 400 400" style="transform-origin:62% 42%;--a:.43;--b:.47"><circle cx="248" cy="168" r="25" fill="#8E2F1E"/><circle cx="248" cy="166" r="24" fill="#B2432C"/></svg>
+    <svg class="mv tp" viewBox="0 0 400 400" style="transform-origin:50% 64%;--a:.45;--b:.49"><path d="M134 236q66 62 132 0" fill="none" stroke="#DD9E2E" stroke-width="17" stroke-linecap="round"/></svg>
+    <svg class="mv tp" viewBox="0 0 400 400" style="transform-origin:50% 26%;--a:.47;--b:.51"><g fill="#3E7434"><path d="M198 112c-18-30-44-30-62-22 8 22 34 34 62 22Z"/><path d="M200 112c18-30 44-30 62-22-8 22-34 34-62 22Z"/><path d="M199 112c-16-22-12-44 2-56 14 14 14 38-2 56Z"/></g></svg>
+    <svg class="mv rpin" viewBox="0 0 520 74"><rect y="26" width="520" height="22" rx="11" fill="#A97B47"/><rect x="66" width="388" height="74" rx="16" fill="#CF9F63"/><rect x="66" y="8" width="388" height="16" rx="8" fill="#DEB67F"/></svg>
+  </div>
+</div></section>
+<!-- /section:kids -->
+<!-- section:parties -->
+<section id="parties" data-section="parties"><div class="wrap">
+  <div class="ptop"><h2 data-copy="parties.title">Long table for up to 22, no hire fee</h2>
+    <div><h3 data-copy="parties.heading">Dough party for 8 to 20 children</h3><p data-copy="parties.text">£14 a child, 90 minutes.</p><a data-copy="parties.button" class="btn alt" href="https://doughmoor.example/book">Book a table</a></div></div>
+  <div class="long" data-t aria-hidden="true"><div class="seats"><i class="c2"><b class="mv pop" style="--a:0.240;--b:0.300"></b></i><i class="c2"><b class="mv pop" style="--a:0.335;--b:0.394"></b></i><i class="c2"><b class="mv pop" style="--a:0.429;--b:0.489"></b></i><i class="c2"></i><i class="c2"><b class="mv pop" style="--a:0.321;--b:0.381"></b></i><i class="c2"><b class="mv pop" style="--a:0.415;--b:0.475"></b></i><i class="c2"></i><i class="c2"><b class="mv pop" style="--a:0.307;--b:0.367"></b></i><i class="c2"><b class="mv pop" style="--a:0.402;--b:0.462"></b></i><i class="c2"></i><i class="c2"><b class="mv pop" style="--a:0.294;--b:0.354"></b></i></div><div class="board"><img class="mv drop2" src="assets/pizza-small.webp" width="292" height="292" alt="" style="--r:0deg;--a:0.16;--b:0.30"><img class="mv drop2" src="assets/pizza-small.webp" width="292" height="292" alt="" style="--r:67deg;--a:0.20;--b:0.34"><img class="mv drop2" src="assets/pizza-small.webp" width="292" height="292" alt="" style="--r:134deg;--a:0.24;--b:0.38"><img class="mv drop2" src="assets/pizza-small.webp" width="292" height="292" alt="" style="--r:201deg;--a:0.28;--b:0.42"><img class="mv drop2" src="assets/pizza-small.webp" width="292" height="292" alt="" style="--r:268deg;--a:0.32;--b:0.46"><img class="mv drop2" src="assets/pizza-small.webp" width="292" height="292" alt="" style="--r:335deg;--a:0.36;--b:0.50"></div><div class="seats"><i class="c2"><b class="mv pop" style="--a:0.388;--b:0.449"></b></i><i class="c2"><b class="mv pop" style="--a:0.483;--b:0.543"></b></i><i class="c2"><b class="mv pop" style="--a:0.280;--b:0.340"></b></i><i class="c2"><b class="mv pop" style="--a:0.375;--b:0.435"></b></i><i class="c2"><b class="mv pop" style="--a:0.470;--b:0.529"></b></i><i class="c2"><b class="mv pop" style="--a:0.267;--b:0.327"></b></i><i class="c2"><b class="mv pop" style="--a:0.361;--b:0.421"></b></i><i class="c2"><b class="mv pop" style="--a:0.456;--b:0.516"></b></i><i class="c2"><b class="mv pop" style="--a:0.254;--b:0.314"></b></i><i class="c2"><b class="mv pop" style="--a:0.348;--b:0.408"></b></i><i class="c2"><b class="mv pop" style="--a:0.443;--b:0.502"></b></i></div></div>
+  <div class="pfoot"><blockquote data-copy="parties.quote" class="said">"We were nineteen people and they didn't blink." <cite>Owen S.</cite></blockquote></div>
+</div></section>
+<!-- /section:parties -->
+<div class="pair">
+<!-- section:house -->
+<section id="house" data-section="house" class="hold"><div class="wrap">
+  <h2 data-copy="house.title" class="big">"We have three kids. We know what you need: food quickly, a wipeable table and nobody tutting."</h2>
+  <div class="counter" data-t aria-hidden="true"><div class="mv clip"><img class="mv" src="assets/flour.svg" width="1600" height="240" alt="" loading="lazy"></div>
+    <div class="mv cloth"><svg viewBox="0 0 220 220" width="220" height="220"><path d="M10 16Q60 4 110 12T208 12Q216 60 209 110T210 208Q160 214 110 209T12 210Q4 160 11 110T10 16Z" fill="#F6F5EE"/><path d="M38 11V209M52 11V209M168 11V209M182 11V209" stroke="#2F6B2B" stroke-width="5"/><path d="M110 12Q118 110 110 209" stroke="#D3D2C5" stroke-width="3" fill="none"/></svg></div></div>
+  <div class="good">
+    <div><h3 data-copy="house.heading">With little ones</h3><p data-copy="house.text">High chairs, a buggy corner and changing facilities.</p></div>
+    <div><h3 data-copy="house.heading_2">Vegan and gluten-free</h3><ul><li data-copy="house.item">Vegan cheese on any pizza, £2.</li><li data-copy="house.item_2">Gluten-free bases in 10-inch only, cooked in the same oven.</li></ul></div>
+    <div><h3 data-copy="house.heading_3">Who you'll meet</h3><p data-copy="house.text_2">Paolo and Jen Askwith, owners, with three children who test everything.</p><p data-copy="house.text_3">Dev Mistry, head pizza maker.</p></div>
+  </div>
+</div><i class="dim" aria-hidden="true"></i></section>
+<!-- /section:house -->
+<!-- section:questions -->
+<section id="questions" data-section="questions" class="over"><div class="wrap qs">
+  <div><h2 data-copy="questions.title">Before you come</h2>
+    <dl><dt data-copy="questions.term">Is a 20-inch pizza too big for two?</dt><dd data-copy="questions.detail">Yes. We'll box the rest.</dd><dt data-copy="questions.term_2">When is it quiet?</dt><dd data-copy="questions.detail_2">Monday to Wednesday before 6pm.</dd><dt data-copy="questions.term_3">Can we bring a birthday cake?</dt><dd data-copy="questions.detail_3">Please do. We'll find candles.</dd></dl></div>
+  <div class="take" data-t><div class="boxs" aria-hidden="true"><div class="mv box"><div class="tray"><span><img src="assets/slice-5-phone.webp" width="300" height="397" alt="" loading="lazy" style="left:50%;top:50%;width:37.6%"><img src="assets/slice-6-phone.webp" width="275" height="397" alt="" loading="lazy" style="left:15.75%;top:50%;width:34.38%"><img src="assets/slice-7-phone.webp" width="395" height="301" alt="" loading="lazy" style="left:0.62%;top:48.84%;width:49.45%"><img src="assets/slice-8-phone.webp" width="394" height="275" alt="" loading="lazy" style="left:0.75%;top:15.68%;width:49.32%"></span></div>
+    <div class="mv lid"><svg viewBox="0 0 300 300"><rect width="300" height="300" rx="9" fill="#CBAE82"/><rect x="9" y="9" width="282" height="282" rx="5" fill="none" stroke="#B8986A" stroke-width="2.5"/><circle cx="150" cy="150" r="86" fill="none" stroke="#8E7146" stroke-width="5"/><path d="M150 64v172M64 150h172M89 89l122 122M211 89 89 211" stroke="#8E7146" stroke-width="4"/><path d="M118 286h64v-9a8 8 0 0 0-8-8h-48a8 8 0 0 0-8 8Z" fill="#B8986A"/></svg></div></div></div>
+    <a data-copy="questions.button" class="btn alt" href="https://doughmoor.example/takeaway">Order takeaway</a></div>
+</div></section>
+<!-- /section:questions -->
+</div>
+<!-- section:book -->
+<section id="book" data-section="book"><div class="wrap" data-t>
+  <div class="around" aria-hidden="true"><i class="mv ch3" style="--a:0.12;--b:0.30"><b></b></i><i class="mv ch3" style="--a:0.15;--b:0.33"><b></b></i><i class="mv ch3" style="--a:0.18;--b:0.36"><b></b></i><i class="mv ch3" style="--a:0.21;--b:0.39"><b></b></i><i class="mv ch3" style="--a:0.24;--b:0.42"><b></b></i></div>
+  <div class="greentop">
+    <div><h2 data-copy="book.title">Your table</h2>
+      <div class="go"><a data-copy="book.button" class="btn" href="https://doughmoor.example/book">Book a table</a><a data-copy="book.button_2" class="btn alt" href="https://doughmoor.example/takeaway">Order takeaway</a></div>
+      <dl class="find"><div><dt data-copy="book.term">Monday to Thursday</dt><dd data-copy="book.detail">4pm to 9.30pm</dd></div><div><dt data-copy="book.term_2">Friday to Sunday</dt><dd data-copy="book.detail_2">noon to 10pm</dd></div><div><dt data-copy="book.term_3">Address</dt><dd data-copy="book.detail_3">112 Millrace Road, Sheffield</dd></div><div><dt data-copy="book.term_4">Phone</dt><dd><a data-copy="book.link" href="tel:01144960127">0114 496 0127</a></dd></div><div><dt data-copy="book.term_5">Email</dt><dd><a data-copy="book.link_2" href="mailto:hello@doughmoor.example">hello@doughmoor.example</a></dd></div></dl></div>
+    <form data-mail action="mailto:hello@doughmoor.example"><h3 data-copy="book.heading">Ask about a party</h3><p data-copy="book.text" class="hint">This opens your mail app with the message ready to send.</p>
+      <label data-copy="book.label" for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-error"><p class="err" id="f-name-error"></p>
+      <label data-copy="book.label_2" for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-error"><p class="err" id="f-email-error"></p>
+      <label data-copy="book.label_3" for="f-message">Message</label><textarea id="f-message" name="message" required aria-describedby="f-message-error"></textarea><p class="err" id="f-message-error"></p>
+      <button data-copy="book.button_3" class="btn" type="submit">Write the email</button><p role="status"></p></form>
+  </div>
+</div>
+<script type="application/json" data-copy-json="book.form">{"name":"Enter your name.","email":"Enter an email so we can reply.","message":"Tell us the date and how many of you.","fix":"Fill in the marked fields.","ready":"Your mail app has the message. Press send there.","subject":"A party at the pizza house"}</script>
+<script>
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim()).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+</script>
+</section>
+<!-- /section:book -->
+</main>
+<footer><span data-copy="site.span">Doughmoor Pizza House</span><span data-copy="site.span_2">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</span></footer>
+</body>
+</html>

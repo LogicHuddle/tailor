@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-copy="site.title">Spannerby Garage: a repair garage in Newcastle that shows you the part</title>
+<meta data-copy-content="site.description" name="description" content="A three-ramp repair garage in Newcastle that sorts every fault into Now, Soon or Fine, and shows you the worn part before you pay.">
+<meta name="theme-color" content="#EDEFF0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 4h19v24H9L3 16z' fill='%23B9301E'/%3E%3Ccircle cx='11' cy='16' r='3' fill='%23EDEFF0'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/signika.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/part.webp" media="(min-width:768px)"><link rel="preload" as="image" href="assets/part-phone.webp" media="(max-width:767px)">
+<script>(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+<style>
+@font-face{font-family:Signika;src:url(assets/signika.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{--ground:#EDEFF0;--surface:#FAFBFB;--ink:#1D2328;--accent:#B9301E;--on-accent:#FFFFFF;--ink-2:#4C555C;--rule:#C6CCD0;--pale:#C9D0D4;--steel:#343C43;--amber:#D98E12;
+  --display:Signika,"Trebuchet MS",sans-serif;--body:Signika,"Trebuchet MS",sans-serif;--bar:64px;--pad:clamp(20px,4.6vw,72px);--out:cubic-bezier(.16,1,.3,1);--u:min(1vw,1.6vh)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{background:var(--ground);scroll-padding-top:var(--bar)}
+body{font:400 18px/1.5 var(--body);color:var(--ink);background:var(--ground)}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:.94;text-wrap:balance}
+h2{font-size:clamp(40px,5.4vw,80px)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.skip{background:var(--ink);color:var(--ground)}
+section{scroll-margin-top:var(--bar)}
+.wrap{padding-inline:var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:18px;text-decoration:none;border:0;border-radius:4px;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .16s}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{background:#9F2717}}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px}
+/* job tag: the one label shape on the page */
+.tag{display:inline-flex;align-items:center;gap:.36em;font-weight:700;line-height:1;letter-spacing:-.02em;padding:.24em .5em .28em .34em;border-radius:.14em;background:var(--ink);color:var(--ground)}
+.tag::before{content:"";width:.26em;height:.26em;border-radius:50%;background:var(--ground)}
+.tag.now{background:var(--accent);color:var(--on-accent)}
+.tag.fine{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.tag.fine::before{background:var(--ink)}
+.shade{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(29,35,40,.42),rgba(29,35,40,0));pointer-events:none}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:40;height:var(--bar);display:flex;align-items:center;gap:20px;padding-inline:var(--pad);background:var(--ground);border-bottom:1px solid var(--rule)}
+.name{display:flex;align-items:center;min-height:44px;font-weight:700;font-size:22px;letter-spacing:-.02em;line-height:1.05;text-decoration:none;margin-right:auto;min-width:0}
+.bar nav ul{display:flex;gap:26px;align-items:center}.bar nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:17px;white-space:nowrap}
+.bar nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--ink)}
+@media(hover:hover){.bar nav a:hover{text-decoration:underline;text-underline-offset:6px}}
+.bar .btn{order:4;min-height:44px;padding:0 18px;font-size:17px;flex:none;white-space:nowrap}
+[data-menu-btn]{align-items:center;justify-content:center;width:48px;height:44px;background:none;border:0;border-radius:4px;cursor:pointer;flex:none}
+[data-menu-btn] i{display:block;width:24px;height:2.5px;background:var(--ink);position:relative;transition:background-color .15s}
+[data-menu-btn] i::before,[data-menu-btn] i::after{content:"";position:absolute;left:0;width:24px;height:2.5px;background:var(--ink);transition:transform .2s;top:-8px}[data-menu-btn] i::after{top:8px}
+.menu-open [data-menu-btn] i{background:transparent}.menu-open [data-menu-btn] i::before{transform:translateY(8px) rotate(45deg)}.menu-open [data-menu-btn] i::after{transform:translateY(-8px) rotate(-45deg)}
+@media(max-width:999px){.bar{gap:10px}.bar .btn{order:2}.bar nav{order:3}#menu{background:var(--ground);padding:12px var(--pad) 40px}.js .bar nav ul,.bar nav ul{gap:0}.js #menu{display:block}.bar nav #menu a{font-size:28px;font-weight:600;min-height:64px;border-bottom:1px solid var(--rule)}
+  html:not(.js) .bar{height:auto;flex-wrap:wrap}html:not(.js) #menu{display:flex;flex-wrap:wrap}}
+
+/* hero: the ramp lifts the photo, the part is under it */
+.hero{min-height:max(620px,calc(100svh - var(--bar)));overflow:clip;display:grid;grid-template-columns:calc(50% - .5 * var(--u)) 1fr}
+.lift{position:relative}
+.post{position:absolute;background:linear-gradient(90deg,#49525A,var(--steel) 45%,#262D33);width:calc(3 * var(--u))}
+.lift .post{right:0;top:0;bottom:0}
+.rise-up{position:absolute;left:0;right:calc(3 * var(--u));top:clamp(20px,3.4vh,40px);z-index:2}
+.rise-up img{width:100%;height:min(53vh,33vw);object-fit:cover;object-position:40% 40%}
+.arm{height:20px;background:linear-gradient(#49525A,#262D33);position:relative}
+.arm::after{content:"";position:absolute;right:calc(-3 * var(--u) - 5px);top:-44px;width:calc(3 * var(--u) + 10px);height:92px;border-radius:4px;background:linear-gradient(90deg,#49525A,#2A3137);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.under{position:absolute;left:5vw;bottom:12px;width:min(40vw,62vh);z-index:1}
+.under img{width:100%;height:auto;position:relative}.under .shade{left:6%;right:4%;bottom:7%;height:20%}
+.under .tag{position:absolute;font-size:clamp(26px,2.9vw,44px);right:2%;bottom:5%;transform:rotate(-7deg);transform-origin:10% 50%}
+.say{padding:clamp(24px,4.4vh,52px) var(--pad) 28px 5vw;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+h1{font-size:min(10.2vw,16.4vh);line-height:.88;letter-spacing:-.045em;margin-left:-.04em}
+.say .lead{font-size:clamp(18px,1.5vw,22px);line-height:1.42;max-width:30em}
+.acts{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin-top:20px}
+.quick{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;padding-top:16px;border-top:2px solid var(--ink);font-size:17px;line-height:1.4}
+.quick b{font-weight:700;white-space:nowrap}
+.js:not(.calm) .rise-up{animation:lift 1.25s .15s var(--out) backwards}.js:not(.calm) .under .tag{animation:swing .9s 1s var(--out) backwards}
+@keyframes lift{from{transform:translate3d(0,44vh,0)}}@keyframes swing{from{transform:rotate(38deg);opacity:0}30%{opacity:1}}
+
+/* sort: the pinned scene */
+.sort{background:linear-gradient(var(--ground),#E3E7E9)}
+.stage{position:relative;height:100vh;min-height:600px;padding-top:var(--bar);overflow:clip}
+.sort h2{position:absolute;left:var(--pad);top:calc(var(--bar) + 4.2 * var(--u));font-size:calc(6.4 * var(--u));z-index:3}
+.ramp{position:absolute;left:50%;top:calc(var(--bar) + .6 * var(--u));width:calc(56 * var(--u));margin-left:calc(-23 * var(--u));aspect-ratio:2;z-index:2}
+.ramp img{width:100%;height:100%}
+.sort .post{left:calc(50% - 23 * var(--u) + 19.5 * var(--u));top:0;bottom:calc(12 * var(--u));width:calc(3 * var(--u));z-index:0}
+.trays{position:absolute;left:50%;bottom:calc(1.4 * var(--u));width:min(calc(90 * var(--u)),calc(100vw - 48px));transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,1fr)}
+.trays::before{content:"";position:absolute;left:-50vw;right:-50vw;top:calc(6.2 * var(--u));bottom:calc(-2 * var(--u));background:#DCE1E4;border-top:3px solid #F7F9F9}.bin{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding-inline:14px}
+.pan{position:relative;width:calc(22 * var(--u));aspect-ratio:2}.pan>picture img{width:100%;height:auto}
+.part{position:absolute;left:50%;top:50%;z-index:1;will-change:transform}.part img{width:100%;height:auto}
+.part.pad{width:calc(17 * var(--u));margin:calc(-6.9 * var(--u)) 0 0 calc(-8.5 * var(--u))}
+.part.tyre{width:calc(12.6 * var(--u));margin:calc(-9.4 * var(--u)) 0 0 calc(-6.3 * var(--u))}
+.part.exhaust{width:calc(19 * var(--u));margin:calc(-6.4 * var(--u)) 0 0 calc(-9.5 * var(--u))}
+.bin .tag{font-size:calc(3.3 * var(--u));margin-top:calc(-.9 * var(--u));position:relative;z-index:2}
+.bin p{font-size:clamp(16px,calc(1.42 * var(--u)),21px);line-height:1.34;margin-top:calc(.8 * var(--u));max-width:19em}.bin p b{display:block;font-weight:600}
+.bin p span{color:var(--ink-2)}
+.js:not(.calm) .sort{height:300vh}.js:not(.calm) .stage{position:sticky;top:0}
+
+/* prices */
+.prices{background:var(--surface);padding-block:clamp(72px,10vw,150px)}
+.p-in{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,7vw,120px)}
+.check{align-self:start}
+.check .fee{max-width:none;position:relative;display:inline-block;font-weight:700;font-size:clamp(150px,21vw,320px);letter-spacing:-.06em;line-height:.86;margin:clamp(28px,4vw,60px) 0 22px -.04em}
+.fee i{position:absolute;left:-3%;right:-5%;top:50%;height:.065em;background:var(--accent);transform:rotate(-9deg);border-radius:2px}
+.fee i::before{content:"";position:absolute;inset:0;background:inherit}
+.fee i{transform-origin:0 50%}
+.check p{font-size:clamp(20px,1.7vw,25px);line-height:1.35;max-width:18em}.check p b{font-weight:600;color:var(--accent);display:block}
+.list li{display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--rule);font-size:clamp(20px,2vw,29px);line-height:1.25}
+.list li>b{font-weight:700;white-space:nowrap}
+.list li:first-child{border-top:2px solid var(--ink)}
+.also{margin-top:44px}.also h3{font-size:20px;font-weight:700;margin-bottom:6px}
+.also li{display:flex;justify-content:space-between;gap:28px;padding:12px 0;border-bottom:1px solid var(--rule)}.also b{font-weight:600;text-align:right;flex:0 0 auto;max-width:11em}
+
+/* how: the key's journey */
+.how{background:var(--ink);color:var(--ground);padding-block:clamp(72px,9vw,130px) clamp(80px,10vw,150px)}
+.how :focus-visible{outline-color:var(--ground)}
+.rail{position:relative;height:clamp(190px,17vw,240px);margin-top:clamp(28px,4vw,56px)}
+.rail::before{content:"";position:absolute;left:0;right:0;top:14px;height:6px;border-radius:3px;background:linear-gradient(#8C979E,#59636B)}
+.keyrun{position:absolute;inset:0;pointer-events:none}
+.key{position:absolute;left:0;top:6px;width:clamp(84px,7.4vw,108px);transform-origin:50% 6%}
+.key img{width:100%;height:auto}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.6vw,44px)}
+.steps li{display:flex;flex-direction:column;gap:26px}
+.steps p{font-size:clamp(18px,1.45vw,21px);line-height:1.42}.steps p b{display:block;font-weight:700;font-size:clamp(24px,2.2vw,32px);line-height:1.12;letter-spacing:-.02em;margin-bottom:12px}
+.pic{position:relative;margin-top:auto;aspect-ratio:4/3;display:grid;place-items:center}
+.pic.photo img{width:100%;height:100%;object-fit:cover}
+.pic.auto>img{width:100%;height:auto;position:relative}
+.pic .tins{position:relative;width:100%}.pic .tins .in{position:absolute;width:64%;left:16%;top:6%}
+.yes{list-style:none;display:grid;gap:10px;width:100%;font-size:clamp(26px,2.3vw,34px)}
+.yes span{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #4A545B;padding-bottom:10px}
+.yes svg{width:1.15em;height:1.15em}
+.how .tag{background:var(--ground);color:var(--ink)}.how .tag::before{background:var(--ink)}.how .tag.now{background:var(--accent);color:var(--on-accent)}.how .tag.now::before{background:var(--ink)}
+.how .tag.fine{background:none;color:var(--ground);box-shadow:inset 0 0 0 2px var(--pale)}.how .tag.fine::before{background:var(--pale)}
+.vrail{display:none}
+
+/* proof */
+.proof{padding-block:clamp(80px,10vw,150px)}
+.clipq{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,80px);align-items:center}
+blockquote p{letter-spacing:-.02em}
+.big p{font-weight:700;font-size:clamp(34px,5vw,76px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+cite{font-style:normal;display:block;margin-top:18px;color:var(--ink-2)}
+.turn{position:relative;width:min(100%,360px);aspect-ratio:9/10;overflow:clip;justify-self:center}
+.turn img{height:100%;width:auto;max-width:none;position:relative}
+.turnbox{position:relative;justify-self:center;width:min(100%,360px)}.turnbox .shade{left:14%;right:14%;bottom:-3%;height:12%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);margin-top:clamp(56px,7vw,100px)}
+.two p{font-size:clamp(22px,2.1vw,31px);line-height:1.25;font-weight:500;text-wrap:pretty}
+.crew{margin-top:clamp(56px,7vw,100px);display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.crew li{padding:22px 24px 0 0;font-size:19px;line-height:1.4;color:var(--ink-2)}.crew b{display:block;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.02em;color:var(--ink);line-height:1.15;margin-bottom:6px}
+
+/* questions */
+.questions{background:var(--surface);padding-block:clamp(72px,9vw,140px)}
+.q-in{display:grid;grid-template-columns:7fr 5fr;gap:clamp(40px,7vw,120px)}
+.light h2{max-width:10em;font-size:clamp(38px,4.6vw,68px)}
+.lamp{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,2.4vw,36px);align-items:center;margin-top:clamp(28px,3.4vw,48px);font-size:clamp(20px,1.8vw,26px);line-height:1.35}
+.dial{position:relative;width:clamp(84px,9vw,132px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,#2C343B,#14191D 72%);box-shadow:0 0 0 5px #C9CFD3,0 0 0 6px #8E989F}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#55606A;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.dial svg.on{stroke:#E2523D}.dial.am svg.on{stroke:var(--amber)}
+.asks dt{font-weight:700;font-size:clamp(22px,1.9vw,27px);letter-spacing:-.02em;line-height:1.2}.asks dd{margin:6px 0 26px;padding-bottom:26px;border-bottom:1px solid var(--rule);color:var(--ink-2)}.asks div:last-child dd{border:0;margin-bottom:0}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(56px,7vw,100px);padding-top:24px;border-top:2px solid var(--ink)}.rules li{line-height:1.42}
+
+/* book */
+.book{padding-top:clamp(80px,10vw,150px);overflow:clip}
+.voice{font-weight:700;font-size:clamp(38px,6.1vw,96px);line-height:.98;letter-spacing:-.04em;text-wrap:balance}
+.voice span{display:block}.voice .soft{color:#68737B}
+.ticket{transform-origin:clamp(26px,5vw,72px) 50%;position:relative;margin-top:clamp(40px,5vw,76px)}
+.ticket form{background:var(--surface);padding:clamp(24px,3.6vw,54px) clamp(22px,4vw,60px) clamp(26px,3.6vw,54px) clamp(56px,10vw,150px);clip-path:polygon(clamp(26px,4.4vw,66px) 0,100% 0,100% 100%,clamp(26px,4.4vw,66px) 100%,0 calc(100% - clamp(40px,6vw,90px)),0 clamp(40px,6vw,90px));display:grid;grid-template-columns:1fr 1fr;gap:22px clamp(20px,3vw,48px)}
+.eye{position:absolute;left:clamp(16px,3.6vw,52px);top:50%;width:clamp(22px,3vw,42px);aspect-ratio:1;border-radius:50%;background:var(--ground);box-shadow:0 0 0 clamp(4px,.5vw,8px) #9BA5AB;transform:translateY(-50%)}
+.ticket h2{grid-column:1/-1;font-size:clamp(36px,4.2vw,62px)}
+.f label{display:block;font-weight:600;margin-bottom:6px}
+.f input,.f textarea{width:100%;min-height:54px;padding:12px 14px;font-size:18px;background:var(--ground);border:0;border-bottom:2px solid var(--ink);border-radius:3px 3px 0 0}.f textarea{min-height:120px;resize:vertical;display:block}
+.f [aria-invalid]{border-color:var(--accent)}.err{color:var(--accent);font-weight:600;font-size:16px;min-height:1.5em}
+.wide{grid-column:1/-1}.send{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}.send p{color:var(--ink-2);font-size:17px}.send [role=status]{flex-basis:100%;color:var(--ink);font-weight:600}
+.find{display:grid;grid-template-columns:6fr 3fr 3fr;gap:clamp(28px,4vw,64px);margin-top:clamp(64px,8vw,120px);align-items:start;scroll-margin-top:calc(var(--bar) + 30px)}
+.find address{font-style:normal;font-weight:700;font-size:clamp(28px,3.4vw,50px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+.find dl{display:grid;gap:12px}.find dt{color:var(--ink-2);font-size:17px}.find dd{font-weight:600;font-size:20px;line-height:1.3;overflow-wrap:anywhere}.find dd a{display:inline-flex;align-items:center;min-height:44px}
+.road{position:relative;height:calc(clamp(300px,42vw,620px) * .4);margin-top:clamp(40px,5vw,80px);border-bottom:3px solid var(--ink)}
+.auto{--w:clamp(300px,42vw,620px)}
+.drive{position:absolute;left:var(--pad);bottom:-1px;width:clamp(300px,42vw,620px)}
+.drive>img{width:100%;height:auto}
+.whl{position:absolute;width:16.86%;top:53.8%}.whl.r{left:12.76%}.whl.f{left:72.16%}.whl img{width:100%;height:auto}
+.drive .shade{left:4%;right:4%;bottom:-4%;height:12%}
+footer{padding-block:28px 36px;font-size:16px;line-height:1.5;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}footer a{display:inline-block;padding-block:10px;margin-block:-10px}
+
+@media(max-width:1180px) and (min-width:768px){.trays{width:calc(100vw - 32px)}.pan{width:min(22vw,calc(22 * var(--u)))}}
+@media(max-width:999px) and (min-width:768px){.sort h2{font-size:calc(5 * var(--u))}.steps{grid-template-columns:1fr 1fr}.rail{display:none}}
+@media(max-width:767px){
+  :root{--bar:60px}body{font-size:17px}
+  .name{font-size:20px}.bar .btn{padding:0 14px;font-size:16px}
+  .hero{display:block;min-height:0;padding-bottom:36px}
+  .lift{height:min(47svh,400px)}.lift .post{width:22px;right:18px;bottom:16px}.lift .post::after{content:"";position:absolute;background:#262D33;border-radius:3px 3px 0 0;left:-14px;right:-14px;height:9px;bottom:-9px}
+  .rise-up{right:40px;top:14px}.rise-up img{height:min(29svh,252px)}.arm{height:12px}.arm::after{right:-28px;top:-26px;width:34px;height:56px}
+  .under{left:16px;width:min(66vw,36svh);bottom:0}.under .tag{font-size:28px;right:-8%;bottom:10%}
+  .say{padding:18px var(--pad) 0;gap:20px;display:block}
+  h1{font-size:min(16.4vw,72px);line-height:.9}.say .lead{margin-top:14px;font-size:18px}.acts{margin-top:16px;gap:4px 22px}
+  .quick{margin-top:24px}
+  .sort{background:var(--ground);padding-block:44px 24px}
+  .stage{height:auto;min-height:0;padding:0;overflow:clip}.js:not(.calm) .sort{height:auto}.js:not(.calm) .stage{position:relative}
+  .sort h2{position:relative;left:auto;top:auto;font-size:15vw;padding-inline:var(--pad)}
+  .ramp{position:relative;left:auto;top:auto;width:104vw;margin:4px 0 0 -2vw}.sort .post{left:34.5vw;top:34vw;width:7vw;height:70vw;display:none}
+  .trays{position:static;transform:none;width:auto;display:block;margin-top:8px}.trays::before{display:none}
+  .bin{padding:44px var(--pad) 26px}.bin+.bin{padding-top:24vw}.pan{width:76vw}.bin .tag{font-size:40px;margin-top:-14px}.bin p{font-size:20px;margin-top:14px}
+  .part.pad{width:60vw;margin:-24vw 0 0 -30vw}.part.tyre{width:42vw;margin:-31vw 0 0 -21vw}.part.exhaust{width:66vw;margin:-22vw 0 0 -33vw}
+  .part{will-change:auto}
+  .p-in{grid-template-columns:1fr;gap:48px}.check .fee{font-size:44vw}
+  .list li{padding:17px 0}.also li{flex-direction:column;gap:2px}.also b{text-align:left;max-width:none}
+  .rail{display:none}.how-in{position:relative}
+  .steps{grid-template-columns:1fr;gap:60px;margin-top:40px;padding-left:84px}.steps li{gap:20px}.pic{margin-top:0}
+  .pic.auto{aspect-ratio:2.4}
+  .vrail{display:block;position:absolute;left:var(--pad);top:0;bottom:0;width:58px;overflow:clip;overflow-clip-margin:20px}.vrail::before{content:"";position:absolute;left:26px;top:0;bottom:0;width:6px;border-radius:3px;background:#59636B}
+  .vrun{position:absolute;inset:0}.vrun img{position:absolute;left:0;bottom:0;width:58px;height:auto}
+  .clipq{grid-template-columns:minmax(0,1fr)}.turnbox{order:-1;width:62vw}.two,.crew,.q-in{grid-template-columns:1fr}.crew li{padding:18px 0;border-bottom:1px solid var(--rule)}
+  .rules{grid-template-columns:1fr;gap:0}.rules li{padding:14px 0;border-bottom:1px solid var(--rule)}
+  .ticket{margin-inline:calc(var(--pad) * -.5)}.ticket form{grid-template-columns:1fr;gap:12px;padding-left:52px}.eye{top:88px;left:14px}
+  .ticket form{clip-path:polygon(24px 0,100% 0,100% 100%,0 100%,0 40px)}
+  .find{grid-template-columns:1fr}.send .btn{width:100%}
+  /* the phone's own moments: the browser runs them, one small layer each */
+  .native .sort .part{animation:drop linear both;animation-timeline:view();animation-range:entry 30% cover 46%}
+  .native .sort .part.tyre,.native .sort .part.exhaust{animation-name:drop2;animation-range:entry 60% cover 44%}
+  .native .fee i{animation:strike linear both;animation-timeline:view();animation-range:cover 30% cover 58%}
+  .native .vrun{animation:down linear both;animation-timeline:view();animation-range:cover 18% cover 88%}
+  .native .turn img{animation:turn steps(15,end) both;animation-timeline:view();animation-range:cover 8% cover 78%}
+  .native .dial .on{animation:glow linear both;animation-timeline:view();animation-range:cover 18% cover 40%}
+  .native .drive{animation:roll linear both;animation-timeline:view();animation-range:entry 10% entry 112%}
+  .native .whl{animation:spin linear both;animation-timeline:view();animation-range:entry 10% entry 112%}
+}
+@keyframes drop{from{transform:translate3d(18vw,-52vw,0) rotate(38deg) scale(.6)}80%{transform:translate3d(0,0,0) rotate(0)}90%{transform:translate3d(0,-2.4vw,0) rotate(-2deg)}to{transform:none}}
+@keyframes drop2{from{transform:translate3d(0,-22vw,0) rotate(-40deg) scale(.6);opacity:0}25%{opacity:1}80%{transform:translate3d(0,0,0) rotate(0)}90%{transform:translate3d(0,-4vw,0) rotate(5deg)}to{transform:none}}
+@keyframes strike{from{transform:rotate(-9deg) scaleX(0)}to{transform:rotate(-9deg) scaleX(1)}}
+@keyframes down{from{transform:translate3d(0,calc(-100% + 112px),0)}to{transform:none}}
+@keyframes turn{from{transform:none}to{transform:translate3d(-93.75%,0,0)}}
+@keyframes glow{from{opacity:0}to{opacity:1}}
+@keyframes roll{from{transform:translate3d(-100vw,0,0)}to{transform:none}}@keyframes spin{from{transform:rotate(-700deg)}to{transform:none}}
+@media(max-width:380px){.name{font-size:18px}.bar .btn{padding:0 11px}}
+@media(max-width:767px) and (max-height:700px){.lift{height:40svh}.rise-up img{height:20svh}.under{width:31svh}h1{font-size:15vw}.say .lead{font-size:17px;margin-top:10px}}
+.calm .turn img,html:not(.js) .turn img{transform:translateX(-25%)}
+</style>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the main content</a>
+<header class="bar">
+  <a data-copy="site.link_2" class="name" href="#top">Spannerby Garage</a>
+  <a data-copy="site.button" class="btn" href="#book" data-action="primary">Book a check</a>
+  <nav data-copy-aria-label="site.nav_aria_label" data-nav aria-label="Main">
+    <button data-copy-aria-label="site.button_aria_label" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Menu"><i aria-hidden="true"></i></button>
+    <ul id="menu">
+      <li><a data-copy="site.link_3" href="#sort">Now, Soon, Fine</a></li>
+      <li><a data-copy="site.link_4" href="#prices">Prices</a></li>
+      <li><a data-copy="site.link_5" href="#how">How it works</a></li>
+      <li><a data-copy="site.link_6" href="#find">Find us</a></li>
+      <li><a data-copy="site.link_7" href="#book">Book</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<!-- section:hero -->
+<section class="hero" id="top" data-section="hero">
+  <div class="lift">
+    <i class="post" aria-hidden="true"></i>
+    <div class="rise-up" data-lift>
+      <picture><source media="(max-width:767px)" srcset="assets/part-phone.webp"><img data-copy-alt="hero.img_alt" src="assets/part.webp" width="1600" height="1000" alt="Two hands lift an old filter box out of an engine bay" fetchpriority="high"></picture>
+      <div class="arm" aria-hidden="true"></div>
+    </div>
+    <div class="under" data-under><i class="shade" aria-hidden="true"></i>
+      <picture><source media="(max-width:767px)" srcset="assets/pad-phone.webp"><img data-copy-alt="hero.img_alt_2" src="assets/pad.webp" width="1200" height="760" alt="A worn brake pad. At one end the lining has gone and bare metal shows."></picture>
+      <span data-copy="hero.span" class="tag now">Now</span></div>
+  </div>
+  <div class="say">
+    <h1 data-copy="hero.title">We show you the part.</h1>
+    <div>
+      <p data-copy="hero.lede" class="lead">A three-ramp repair garage in Newcastle that sorts every fault into Now, Soon or Fine, and shows you the worn part before you pay.</p>
+      <p class="acts"><a data-copy="hero.button" class="btn" href="#book" data-action="primary">Book a check</a><a data-copy="hero.link" class="link" href="#prices">See our prices</a></p>
+    </div>
+    <p class="quick"><b data-copy="hero.b">Fault check £45</b><span data-copy="hero.span_2">Up to an hour, parts and VAT included</span><b data-copy="hero.b_2">0191 498 0146</b><span data-copy="hero.span_3">Monday to Friday, 8am to 5.30pm. Saturday, 8.30am to 12.30pm.</span></p>
+  </div>
+</section>
+<!-- /section:hero -->
+
+<!-- section:sort -->
+<section class="sort" id="sort" data-section="sort" data-signature>
+  <div class="stage">
+    <h2 data-copy="sort.title">Now, <br>Soon <br>or Fine</h2>
+    <i class="post" aria-hidden="true"></i>
+    <div class="ramp" data-ramp><picture><source media="(max-width:767px)" srcset="assets/car-phone.webp"><img data-copy-alt="sort.img_alt" src="assets/car.webp" width="1800" height="900" alt="An everyday silver hatchback raised on a garage ramp"></picture></div>
+    <div class="trays">
+      <div class="bin"><div class="pan"><picture><source media="(max-width:767px)" srcset="assets/tray-phone.webp"><img src="assets/tray.webp" width="880" height="440" alt=""></picture><div class="part pad" data-part=".318,.62,.3,46"><picture><source media="(max-width:767px)" srcset="assets/pad-phone.webp"><img src="assets/pad.webp" width="1200" height="760" alt=""></picture></div></div>
+        <h3 data-copy="sort.heading" class="tag now">Now</h3><p><b data-copy="sort.b">Unsafe, or about to leave you stranded.</b> <span data-copy="sort.span">Example: brake pads worn to the metal.</span></p></div>
+      <div class="bin"><div class="pan"><picture><source media="(max-width:767px)" srcset="assets/tray-phone.webp"><img src="assets/tray.webp" width="880" height="440" alt=""></picture><div class="part tyre" data-part=".834,.665,.74,-90"><picture><source media="(max-width:767px)" srcset="assets/tyre-phone.webp"><img src="assets/tyre.webp" width="700" height="700" alt=""></picture></div></div>
+        <h3 data-copy="sort.heading_2" class="tag">Soon</h3><p><b data-copy="sort.b_2">Wearing out, with a rough idea of when.</b> <span data-copy="sort.span_2">Example: tyres at 3 mm.</span></p></div>
+      <div class="bin"><div class="pan"><picture><source media="(max-width:767px)" srcset="assets/tray-phone.webp"><img src="assets/tray.webp" width="880" height="440" alt=""></picture><div class="part exhaust" data-part=".82,.74,.4,14"><picture><source media="(max-width:767px)" srcset="assets/exhaust-phone.webp"><img src="assets/exhaust.webp" width="1000" height="509" alt=""></picture></div></div>
+        <h3 data-copy="sort.heading_3" class="tag fine">Fine</h3><p><b data-copy="sort.b_3">Leave it alone.</b> <span data-copy="sort.span_3">Example: surface rust on an exhaust.</span></p></div>
+    </div>
+  </div>
+</section>
+<!-- /section:sort -->
+
+<div class="pair">
+<!-- section:prices -->
+<section class="prices hold" id="prices" data-section="prices">
+  <div class="wrap p-in">
+    <div class="check">
+      <h2 data-copy="prices.title">Prices, parts and VAT included</h2>
+      <p data-copy="prices.text" class="fee">£45<i data-strike aria-hidden="true"></i></p>
+      <p data-copy="prices.text_2">Fault check, up to an hour. <b>Taken off the bill if we do the repair.</b></p>
+    </div>
+    <div>
+      <ul class="list">
+        <li><span data-copy="prices.span">Interim service</span><b data-copy="prices.b">£120</b></li>
+        <li><span data-copy="prices.span_2">Full service</span><b data-copy="prices.b_2">£195</b></li>
+        <li><span data-copy="prices.span_3">Front brake pads, fitted</span><b data-copy="prices.b_3">from £110</b></li>
+        <li><span data-copy="prices.span_4">Battery, fitted</span><b data-copy="prices.b_4">from £95</b></li>
+        <li><span data-copy="prices.span_5">Clutch</span><b data-copy="prices.b_5">always a written quote</b></li>
+      </ul>
+      <div class="also"><h3 data-copy="prices.heading">Other work</h3><ul>
+        <li><span data-copy="prices.span_6">Labour on quoted repairs</span><b data-copy="prices.b_6">£62 an hour</b></li>
+        <li><span data-copy="prices.span_7">We take your car to a test centre for its MOT and bring it back</span><b data-copy="prices.b_7">£15 plus the test fee</b></li>
+      </ul></div>
+    </div>
+  </div><i class="dim" aria-hidden="true"></i>
+</section>
+<!-- /section:prices -->
+
+<!-- section:how -->
+<section class="how over" id="how" data-section="how">
+  <div class="wrap">
+    <h2 data-copy="how.title">Nothing starts without your yes</h2>
+    <div class="rail" aria-hidden="true"><div class="keyrun" data-keyrun><div class="key" data-key><img src="assets/key.webp" width="320" height="602" alt=""></div></div></div>
+    <div class="how-in">
+    <div class="vrail" aria-hidden="true"><div class="vrun"><img src="assets/key.webp" width="320" height="602" alt=""></div></div>
+    <ol class="steps">
+      <li><p><b data-copy="how.b">Drop the car off</b> <span data-copy="how.span">From 8am, or leave the key in the wall box the night before.</span></p><div class="pic auto"><img src="assets/hatch.webp" width="1400" height="580" alt=""></div></li>
+      <li><p><b data-copy="how.b_2">We check it</b> <span data-copy="how.span_2">And send you photos with a list: Now, Soon and Fine.</span></p><div class="pic photo"><img data-copy-alt="how.img_alt" src="assets/hands.webp" width="900" height="675" alt="Two hands at work among the pipes of an old engine"></div></li>
+      <li><p><b data-copy="how.b_3">You choose what gets done</b> <span data-copy="how.span_3">The price you agree is the price you pay.</span></p><div class="pic" aria-hidden="true"><div class="yes">
+        <span><i data-copy="how.i" class="tag now" style="font-style:normal">Now</i><svg viewBox="0 0 32 32" fill="none" stroke="#EDEFF0" stroke-width="3"><rect x="3" y="3" width="26" height="26" rx="3"/><path d="M9 16.5l5 5 9.500-11"/></svg></span>
+        <span><i data-copy="how.i_2" class="tag" style="font-style:normal">Soon</i><svg viewBox="0 0 32 32" fill="none" stroke="#EDEFF0" stroke-width="3"><rect x="3" y="3" width="26" height="26" rx="3"/></svg></span>
+        <span><i data-copy="how.i_3" class="tag fine" style="font-style:normal">Fine</i><svg viewBox="0 0 32 32" fill="none" stroke="#EDEFF0" stroke-width="3"><rect x="3" y="3" width="26" height="26" rx="3"/></svg></span></div></div></li>
+      <li><p><b data-copy="how.b_4">Collect the car</b> <span data-copy="how.span_4">The old parts are in a tray on the counter. Have a look, take them home, or leave them with us.</span></p><div class="pic"><div class="tins"><img src="assets/tray.webp" width="880" height="440" alt="" style="width:100%;height:auto"><img class="in" src="assets/pad-phone.webp" width="700" height="443" alt="" style="height:auto"></div></div></li>
+    </ol></div>
+  </div>
+</section>
+<!-- /section:how -->
+</div>
+
+<!-- section:proof -->
+<section class="proof" id="proof" data-section="proof">
+  <div class="wrap">
+    <h2 data-copy="proof.title" class="sr">What drivers say, and who they met</h2>
+    <div class="clipq">
+      <blockquote class="big"><p data-copy="proof.text">“I came in expecting a new gearbox. It was a £9 clip, and he showed me the clip.”</p><cite data-copy="proof.cite">Denise C., Gateshead</cite></blockquote>
+      <div class="turnbox"><i class="shade" aria-hidden="true"></i><div class="turn" data-turn><picture><source media="(max-width:767px)" srcset="assets/clip-phone.webp"><img data-copy-alt="proof.img_alt" src="assets/clip.webp" width="5760" height="400" alt="A small steel hose clip, turning"></picture></div></div>
+    </div>
+    <div class="two">
+      <blockquote><p data-copy="proof.text_2">“The list said Fine next to four things I’d been worrying about for a year.”</p><cite data-copy="proof.cite_2">Imran S., Heaton</cite></blockquote>
+      <blockquote><p data-copy="proof.text_3">“I understood my own brakes for the first time at 44.”</p><cite data-copy="proof.cite_3">Kath L., Wallsend</cite></blockquote>
+    </div>
+    <ul class="crew">
+      <li><b data-copy="proof.b">Maureen Tait</b><span data-copy="proof.span">Owner and mechanic. 26 years on the tools.</span></li>
+      <li><b data-copy="proof.b_2">Gary Olusanya</b><span data-copy="proof.span_2">Mechanic, and the one for electrical faults.</span></li>
+      <li><b data-copy="proof.b_3">Beth Tait</b><span data-copy="proof.span_3">Front desk. She writes the lists in English.</span></li>
+    </ul>
+  </div>
+</section>
+<!-- /section:proof -->
+
+<!-- section:questions -->
+<section class="questions" id="questions" data-section="questions">
+  <div class="wrap">
+    <div class="q-in">
+      <div class="light">
+        <h2 data-copy="questions.title">A warning light has come on. Can I drive?</h2>
+        <div class="lamp"><div class="dial" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#brake"/></svg><svg class="on" data-lamp=".72" viewBox="0 0 100 100"><g id="brake"><circle cx="50" cy="50" r="17"/><path d="M27 31a29 29 0 0 0 0 38M73 31a29 29 0 0 1 0 38M50 41v11M50 59.500v.1"/></g></svg></div>
+          <p data-copy="questions.text">If it’s red, or the brakes or steering feel wrong, stop somewhere safe and ring us or a breakdown service.</p></div>
+        <div class="lamp"><div class="dial am" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#engine"/></svg><svg class="on" data-lamp=".72" viewBox="0 0 100 100"><path id="engine" d="M33 41h8v-6h-6M41 35h16M49 35v6M41 41h20l7 8h5v-6h5v22h-5v-6h-5v9H45l-7-7h-5zM33 50h-7M26 42v17"/></svg></div>
+          <p data-copy="questions.text_2">If it’s amber and the car feels normal, ring us and describe it.</p></div>
+      </div>
+      <dl class="asks">
+        <div><dt data-copy="questions.term">How long does a service take?</dt><dd data-copy="questions.detail">Usually the same day if you drop off by 9am.</dd></div>
+        <div><dt data-copy="questions.term_2">Can I supply my own parts?</dt><dd data-copy="questions.detail_2">Yes, but then we can only guarantee the labour.</dd></div>
+        <div><dt data-copy="questions.term_3">Can I wait?</dt><dd data-copy="questions.detail_3">Of course. There’s a kettle, a window onto the ramps and a radio nobody agrees about.</dd></div>
+      </dl>
+    </div>
+    <ul class="rules">
+      <li data-copy="questions.item">Our parts and labour are guaranteed for 12 months.</li>
+      <li data-copy="questions.item_2">We work on petrol and diesel cars, hybrids and small vans. We don’t repair high-voltage batteries.</li>
+      <li data-copy="questions.item_3">If we find something extra halfway through, we stop and ask you.</li>
+      <li data-copy="questions.item_4">One loan car at £15 a day and two loan bikes for free. Book them early.</li>
+    </ul>
+  </div>
+</section>
+<!-- /section:questions -->
+
+<!-- section:book -->
+<section class="book" data-section="book">
+  <div class="wrap">
+    <p class="voice"><span data-copy="book.span">If it can wait, we’ll say so.</span> <span data-copy="book.span_2" class="soft">You’ll come back when it can’t, and that suits us fine.</span></p>
+    <div class="ticket" id="book" data-ticket>
+      <form data-mail action="mailto:desk@spannerby.example" method="post" enctype="text/plain">
+        <h2 data-copy="book.title">Book a check</h2>
+        <div class="f"><label data-copy="book.label" for="name">Your name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error"></p></div>
+        <div class="f"><label data-copy="book.label_2" for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="err" id="email-error"></p></div>
+        <div class="f wide"><label data-copy="book.label_3" for="message">What is the car doing?</label><textarea id="message" name="message" rows="3" required aria-describedby="message-error"></textarea><p class="err" id="message-error"></p></div>
+        <div class="send"><button data-copy="book.button" class="btn" type="submit">Book a check</button><p data-copy="book.text">Opens your mail app, so you can read it before it goes.</p><p role="status"></p></div>
+      </form>
+      <i class="eye" aria-hidden="true"></i>
+    </div>
+    <div class="find" id="find">
+      <address data-copy="book.address">Unit 4, Copperas Bank, Newcastle upon Tyne</address>
+      <dl><div><dt data-copy="book.term">Phone</dt><dd><a data-copy="book.link" href="tel:01914980146">0191 498 0146</a></dd></div><div><dt data-copy="book.term_2">Email</dt><dd><a data-copy="book.link_2" href="mailto:desk@spannerby.example">desk@spannerby.example</a></dd></div><div><dt data-copy="book.term_3">Book online</dt><dd><a data-copy="book.link_3" href="https://spannerby.example/book">spannerby.example/book</a></dd></div></dl>
+      <dl><div><dt data-copy="book.term_4">Monday to Friday</dt><dd data-copy="book.detail">8am to 5.30pm</dd></div><div><dt data-copy="book.term_5">Saturday</dt><dd data-copy="book.detail_2">8.30am to 12.30pm</dd></div><div><dt data-copy="book.term_6">Sunday</dt><dd data-copy="book.detail_3">Closed</dd></div></dl>
+    </div>
+  </div>
+  <div class="road" data-road aria-hidden="true"><div class="drive" data-drive><i class="shade"></i><img src="assets/hatch.webp" width="1400" height="580" alt=""><div class="whl r" data-whl><img src="assets/wheel.webp" width="236" height="236" alt=""></div><div class="whl f" data-whl><img src="assets/wheel.webp" width="236" height="236" alt=""></div></div></div>
+  <script type="application/json" data-copy-json="book.form">{"name":"Please add your name.","email":"Please add an email we can reply to.","message":"Tell us what the car is doing, in your own words.","fix":"Something is missing. Please check the marked boxes.","ready":"Your mail app should be open with the message in it. If not, ring us.","subject":"Book a check"}</script>
+  <script>(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim() && (f.checked || !/^(radio|checkbox)$/.test(f.type))).map(f => `${(f.type === 'radio' && f.closest('fieldset')?.querySelector('legend') || form.querySelector(`label[for="${f.id}"]`)).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();</script>
+</section>
+<!-- /section:book -->
+</main>
+<footer class="wrap"><p data-copy="site.text">Spannerby Garage</p><p data-copy="site.text_2">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>. The people in them are not our team.</p></footer>
+<script>
+(() => { const T = Tailor, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], c = T.clamp;
+  // hero: the ramp goes on rising as you leave
+  const lift = $('[data-lift]'), under = $('[data-under]');
+  T.add($('.hero'), s => { const p = s.calm || s.phone ? 0 : c((s.y - s.top + 64) / s.h); T.set(lift, 'translate', p ? `0 ${(-p * .34 * s.vh).toFixed(1)}px` : ''); T.set(under, 'translate', p ? `0 ${(p * .1 * s.vh).toFixed(1)}px` : ''); });
+  // sort: each part leaves its own place on the car and lands in its tray
+  const ramp = $('[data-ramp]'), parts = $$('[data-part]').map(el => ({ el, at: el.dataset.part.split(',').map(Number), text: el.closest('.bin').querySelector('p') }));
+  const box = el => { let x = 0, y = 0; const w = el.offsetWidth, h = el.offsetHeight; for (let e = el; e && !e.classList.contains('stage'); e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return { x, y, w, h }; };
+  T.measured(() => { const r = box(ramp), tr = $('.trays'); const shift = tr.offsetWidth / 2; for (const q of parts) { const b = box(q.el); q.dx = r.x + r.w * q.at[0] - (b.x - shift + b.w / 2); q.dy = r.y + r.h * q.at[1] - (b.y + b.h / 2); } });
+  T.add($('.sort'), s => { const still = s.calm || s.phone, lifted = still ? 0 : (1 - T.ease(c(s.pin / .16))) * .045 * s.vh; T.set(ramp, 'transform', lifted ? `translate3d(0,${lifted.toFixed(1)}px,0)` : '');
+    parts.forEach((q, i) => { const a = .1 + i * .27, t = c((s.pin - a) / .24);
+      if (still) { T.set(q.el, 'transform', ''); T.set(q.text, 'opacity', ''); return; }
+      const f = c(t / .78), hop = t > .78 ? Math.sin((t - .78) / .22 * Math.PI) * -.022 * s.vh * (1 - (t - .78) / .3) : 0, fall = f * f, k = q.at[2] + (1 - q.at[2]) * f;
+      T.set(q.el, 'transform', t === 1 ? '' : `translate3d(${(q.dx * (1 - f)).toFixed(1)}px,${(q.dy * (1 - fall) + lifted * (1 - f) + hop).toFixed(1)}px,0) rotate(${(q.at[3] * (1 - f)).toFixed(2)}deg) scale(${k.toFixed(3)})`);
+      T.set(q.text, 'opacity', c((t - .55) / .3).toFixed(2)); }); });
+  // prices: the £45 comes off the bill
+  T.add($('.fee'), s => T.set($('[data-strike]'), 'transform', `rotate(-9deg) scaleX(${s.calm ? 1 : T.ease(s.map(.62, .28)).toFixed(3)})`));
+  T.cover($('.prices'), $('.how'));
+  // how: the key travels from the wall box to the counter
+  const key = $('[data-key]'), run = $('[data-keyrun]'); let far = 0; T.measured(() => far = run.offsetWidth - key.offsetWidth);
+  T.add(run, s => { const p = s.map(.82, .02), e = p * p * (3 - 2 * p); T.set(key, 'transform', `translate3d(${(far * e).toFixed(1)}px,0,0) rotate(${s.calm ? 0 : (Math.sin(p * 15) * 13 * Math.sin(p * Math.PI)).toFixed(2)}deg)`); });
+  // proof: the clip turns in the hand
+  T.add($('[data-turn]'), s => T.set($('[data-turn] img'), 'transform', s.calm ? '' : `translate3d(${(-Math.round(s.map(1, .02) * 15) * 6.25).toFixed(2)}%,0,0)`));
+  // questions: the lamps light one after the other
+  $$('[data-lamp]').forEach(l => T.add(l.closest('.lamp'), s => T.set(l, 'opacity', s.map(.8, .56).toFixed(2))));
+  // book: the finished car rolls out
+  const drive = $('[data-drive]'), road = $('[data-road]'), whl = $$('[data-whl]'); let go = 0, r = 1, end = .6;
+  T.measured(() => { go = road.offsetWidth - drive.offsetWidth - drive.offsetLeft * 2; r = whl[0].offsetWidth / 2 * .97; const left = document.documentElement.scrollHeight - (road.getBoundingClientRect().top + scrollY); end = Math.min(.9, (T.vh - left) / T.vh + .02); });
+  T.add(road, s => { const p = T.ease(s.map(1.02, end)), from = -(drive.offsetWidth + 80), x = s.calm ? go : from + (go - from) * p; T.set(drive, 'transform', `translate3d(${x.toFixed(1)}px,0,0)`); for (const w of whl) T.set(w, 'transform', s.calm ? '' : `rotate(${((x - go) / r * 57.3).toFixed(1)}deg)`); });
+  // two rows are laid out left to right; the second half of the promise waits its turn; the tag swings to rest on its hole
+  for (const row of ['.two', '.crew', '.rules']) T.add($(row), s => [...s.el.children].forEach((k, i) => { const p = s.calm || s.phone ? 1 : T.ease(c(s.map(1, .55) * 1.4 - i * .12)); T.set(k, 'transform', p === 1 ? '' : `translate3d(${((1 - p) * (4 + i * 2) * s.vw / 100).toFixed(1)}px,0,0)`); }));
+  T.add($('.voice .soft'), s => { const p = s.calm || s.phone ? 1 : T.ease(s.map(.95, .35)); T.set(s.el, 'transform', p === 1 ? '' : `translate3d(${((1 - p) * .3 * s.vw).toFixed(1)}px,0,0)`); });
+  T.add($('[data-ticket]'), s => { const p = s.calm || s.phone ? 1 : s.map(1, .12); T.set(s.el, 'transform', p === 1 ? '' : `rotate(${(Math.cos(p * 9) * (1 - p) * 4).toFixed(2)}deg)`); });
+  T.rise($('.proof')); T.rise($('.questions')); T.rise($('.book'));
+})();
+</script>
+</body>
+</html>

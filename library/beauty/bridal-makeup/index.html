@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-copy="site.title">Veil &amp; Vesper: bridal makeup and hair in Cape Town</title>
+<meta data-copy-content="site.description" name="description" content="A bridal makeup and hair duo in Cape Town who hold your trial at the same hour as your ceremony, so you see your face in the right light.">
+<meta name="theme-color" content="#221C26">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23221C26'/%3E%3Cpath d='M3 10l6-2v18l-6-2zM29 10l-6-2v18l6-2zM11 26V10q5-6 10 0v16z' fill='%23E3A27C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Belleza&family=Onest:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{
+  --ground:#221C26; --deep:#1A151D; --surface:#2F2733; --rule:#51465A;
+  --ink:#F1EAE6; --ink-2:#C4B8BE;
+  --accent:#E3A27C; --on-accent:#221C26; --frame:#6E544C;
+  --pale:#F1EAE6; --pale-2:#E4DAD6; --pale-ink-2:#5C4F61; --pale-rule:#BDAFB4;
+  --display:"Belleza","Optima","Candara",sans-serif; --body:"Onest","Segoe UI",sans-serif;
+  --bar:68px; --pad:clamp(20px,4.6vw,68px); --ease:cubic-bezier(.22,.7,.2,1);
+}
+html{background:var(--ground);scroll-padding-top:var(--bar);color-scheme:dark}
+body{background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:var(--display);font-weight:400;line-height:1.08;text-wrap:balance;font-synthesis:none}
+h2{font-size:clamp(33px,3.9vw,56px)}
+h3{font-size:clamp(25px,2.1vw,30px);line-height:1.15}
+p{text-wrap:pretty}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--pad)}
+.soft{color:var(--ink-2)}
+.note{font-size:15px;color:var(--ink-2)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:2px}
+.skip{background:var(--accent);color:var(--on-accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none;border:0;border-radius:3px;cursor:pointer;transition:background .16s,transform .16s}
+.btn:active{transform:scale(.97)}
+.text-link{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-underline-offset:6px;text-decoration-thickness:1px;text-decoration-color:var(--accent)}
+@media(hover:hover){.btn:hover{background:#EDB391}.text-link:hover{text-decoration-thickness:2px}}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:40;height:var(--bar);background:var(--ground);border-bottom:1px solid var(--rule)}
+.bar .wrap{height:100%;display:flex;align-items:center;gap:20px}
+.logo{display:inline-flex;align-items:center;min-height:44px;margin-right:auto;font:400 25px/1.05 var(--display);text-decoration:none}
+.bar ul{display:flex;gap:28px;align-items:center}
+.bar li a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px;border-bottom:2px solid transparent}
+.bar li a[aria-current]{border-color:var(--accent)}
+@media(hover:hover){.bar li a:hover{color:var(--accent)}}
+.bar .btn{min-height:44px;padding:6px 18px;font-size:16px;white-space:nowrap}
+.menu-btn{width:48px;height:48px;flex:none;align-items:center;justify-content:center;background:none;border:1px solid var(--rule);border-radius:3px;padding:0}
+.menu-btn i{position:relative;width:20px;height:2px;background:var(--ink);transition:background .15s}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(-6px);transition:transform .2s var(--ease)}
+.menu-btn i::after{transform:translateY(6px)}
+.menu-open .menu-btn i{background:transparent}.menu-open .menu-btn i::before{transform:rotate(45deg)}.menu-open .menu-btn i::after{transform:rotate(-45deg)}
+@media(max-width:999px){
+  :root{--bar:64px}
+  @media(max-width:479px){.bar .btn{display:none}}
+  .bar .wrap{gap:10px}.logo{font-size:23px}.bar .btn{padding-inline:14px}
+  .bar ul{display:block}
+  #menu{background:var(--ground);padding:20px var(--pad) 40px}
+  html:not(.js) #menu{display:none}
+  .bar li a{min-height:62px;font:400 30px/1.1 var(--display);border-bottom:1px solid var(--rule)}
+}
+
+/* 1. the mirror */
+.intro{padding-top:clamp(26px,4.4vh,44px);text-align:center}
+h1{font-size:clamp(46px,6.3vw,92px);line-height:1.02;letter-spacing:-.012em}
+.intro .under{display:flex;justify-content:space-between;align-items:center;gap:32px;max-width:1190px;margin:20px auto 0;text-align:left}
+.intro .under p{max-width:56ch}
+.acts{display:flex;gap:26px;align-items:center;flex:none}
+.stage{--m:clamp(300px,min(100vh - 402px,42vw),620px)}
+.scene{perspective:1900px;perspective-origin:50% 100%;padding-top:66px}
+.mirror{position:relative;height:var(--m);width:calc(var(--m)*.8);margin:0 auto;transform-style:preserve-3d}
+.leaf{position:absolute;top:0;height:100%;background:linear-gradient(100deg,#86675B,var(--frame) 30%,#4A3A40)}
+.leaf .glass{position:absolute;inset:7px;overflow:hidden;background:var(--surface)}
+.leaf img{width:100%;height:100%;object-fit:cover}
+.leaf .shade{position:absolute;inset:0;background:var(--deep);opacity:0}
+.mid{inset:0;border-radius:50% 50% 0 0/11% 11% 0 0}.mid .glass{border-radius:50% 50% 0 0/11% 11% 0 0}
+.left,.right{width:calc(var(--m)*.64)}
+.left{right:100%;transform-origin:100% 50%;transform:rotateY(34deg);clip-path:polygon(0 3%,100% 11%,100% 100%,0 100%)}
+.right{left:100%;transform-origin:0 50%;transform:rotateY(-34deg);clip-path:polygon(0 11%,100% 3%,100% 100%,0 100%)}
+.left .glass{clip-path:polygon(0 3.2%,100% 11.2%,100% 100%,0 100%)}.right .glass{clip-path:polygon(0 11.2%,100% 3.2%,100% 100%,0 100%)}
+.js:not(.calm) .left{animation:openL 1.5s .1s var(--ease) backwards}.js:not(.calm) .right{animation:openR 1.5s .22s var(--ease) backwards}
+@keyframes openL{from{transform:rotateY(100deg)}}@keyframes openR{from{transform:rotateY(-100deg)}}
+.shelf{height:12px;margin-top:-1px;position:relative;z-index:1;background:linear-gradient(#65535F,var(--surface) 25%)}
+.lights{display:grid;grid-template-columns:1.12fr 1fr 1fr 1fr;gap:clamp(24px,3vw,48px);padding-top:24px;padding-bottom:28px}
+.lights h2{font-size:clamp(28px,2.4vw,34px)}
+.lights .say{margin-top:8px}
+.light{position:relative;padding-top:14px}
+.light::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--rule)}
+.light .mark{position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--accent);transform-origin:0 50%}
+.light p{margin-top:6px;color:var(--ink-2)}
+.light .hard{color:var(--ink)}
+.thumb{display:none}
+@media(min-width:768px) and (min-height:620px){
+  .js:not(.calm) .track{height:calc(100vh + 1750px)}
+  .js:not(.calm) .stage{position:sticky;top:var(--bar);min-height:calc(100vh - var(--bar))}
+  .js:not(.calm) .light .mark{transform:scaleX(0)}
+}
+@media(min-width:768px) and (max-width:1099px){.lights{grid-template-columns:repeat(3,1fr)}.lights>div:first-child{grid-column:1/-1}.lights .say{margin-top:2px}.stage{--m:clamp(240px,min(100vh - 520px,40vw),520px)}.intro .under{display:block}.acts{margin-top:14px}}
+
+/* 2. prices */
+.prices{background:var(--ground);padding-block:clamp(64px,6vw,90px) clamp(80px,10vw,140px)}
+.price-grid{display:grid;grid-template-columns:.86fr 1fr 1fr;gap:clamp(32px,4.4vw,72px);align-items:start}
+.price-grid figure{position:relative}
+.curl{overflow:clip;aspect-ratio:4/5.6;border-radius:50% 50% 0 0/9% 9% 0 0;border:7px solid var(--frame)}
+.curl img{width:100%;height:112%;object-fit:cover}
+.glass picture,.curl picture{display:block;height:100%}
+figcaption{margin-top:12px}
+.main-price{position:relative;margin-top:22px;padding-bottom:24px}
+.big{display:block;font:400 clamp(66px,7.2vw,104px)/.95 var(--display);letter-spacing:-.015em}
+.main-price span:last-child{display:block;margin-top:8px;font-size:19px}
+.line.off{position:relative;padding:18px 0 18px 32px;border-top:0}
+.off .arm{position:absolute;left:4px;top:-34px;bottom:50%;width:14px;overflow:clip}
+.off .arm i{position:absolute;inset:0;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent)}
+.line{display:flex;justify-content:space-between;gap:20px;align-items:baseline;border-top:1px solid var(--rule);padding:18px 0}
+.line .r{font:400 30px/1.1 var(--display);white-space:nowrap}
+.ledger .plain{border-top:1px solid var(--rule);padding:18px 0}
+.ledger h2{color:var(--ink)}
+.types{font:400 clamp(25px,2.1vw,30px)/1.28 var(--display)}
+
+/* 3. the morning, on the pale of the same hue */
+.morning{background:var(--pale);color:var(--ground);padding-block:clamp(80px,9vw,130px)}
+.morning .soft,.morning .note{color:var(--pale-ink-2)}
+.morning :focus-visible{outline-color:var(--ground)}
+.m-head{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,90px);align-items:end}
+.m-head p{font-size:20px}
+.day{margin-top:clamp(44px,5vw,72px)}
+.belt{position:relative;padding-right:22.7273%;border-bottom:2px solid var(--ground)}
+.window{overflow:clip}
+.train{display:flex;height:clamp(92px,10vw,140px)}
+.train div{flex:45 1 0;min-width:0;border-right:2px solid var(--pale);background:#4A3F50;color:var(--ink);padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between}
+.train .you{flex-grow:75;background:var(--accent);color:var(--on-accent);border:0}
+.train b{font:400 clamp(24px,2.6vw,38px)/1 var(--display)}
+.train span{font-size:15px;line-height:1.2}
+.wed{position:absolute;right:0;bottom:0;width:2px;height:calc(100% + 34px);background:var(--ground)}
+.wed span{position:absolute;right:12px;top:-4px;font:400 clamp(25px,2.1vw,30px)/1 var(--display)}
+.ticks{position:relative;height:44px;font-weight:500}
+.ticks span{position:absolute;top:10px}.ticks .b{left:77.2727%;transform:translateX(-100%)}.ticks .c{right:0}
+.ask{display:grid;grid-template-columns:1fr 2fr;gap:clamp(14px,5vw,90px);margin-top:26px}
+.before{display:grid;grid-template-columns:.95fr 1.25fr;gap:clamp(32px,5vw,90px);margin-top:clamp(64px,8vw,120px);align-items:center}
+.lace{overflow:clip;aspect-ratio:3/2}.lace img{width:100%;height:112%;object-fit:cover}
+.before li{padding:22px 0;border-top:1px solid var(--pale-rule);font-size:19px}
+.before h3{margin-bottom:20px}
+
+/* 4. us */
+.us{padding-top:clamp(80px,10vw,140px);padding-bottom:clamp(80px,9vw,130px)}
+.us h2{max-width:36ch}
+.us .under2{display:flex;justify-content:space-between;gap:16px 60px;flex-wrap:wrap;margin-top:18px}
+.shades{margin-top:clamp(36px,4vw,56px);display:grid;gap:6px;overflow:clip}
+.row{position:relative;display:grid;grid-template-columns:calc(var(--pad) + 84px) 1fr;align-items:center}
+.row b{padding-left:var(--pad);font-weight:500;font-size:16px}
+.sw{display:flex;height:clamp(58px,6.4vw,92px)}
+.sw i{flex:1 1 0;min-width:0}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,90px);margin-top:clamp(56px,7vw,100px)}
+.people h3{font-size:clamp(40px,5vw,72px);line-height:1}
+.people p{margin-top:14px;max-width:44ch;font-size:19px}
+.roll{overflow:clip;margin-top:clamp(48px,6vw,84px);aspect-ratio:4.6/1}.roll img{width:106%;max-width:none;height:100%;object-fit:cover;object-position:50% 100%}
+
+/* 5. words */
+.words{background:var(--surface);padding-block:clamp(80px,9vw,130px)}
+.words h2{max-width:27ch}
+.sky{position:relative;margin-top:44px;height:190px}
+.sky svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sun{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--accent)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4.4vw,72px)}
+blockquote p{font:400 clamp(25px,2.2vw,32px)/1.24 var(--display)}
+.quotes figcaption{margin-top:18px;color:var(--ink-2)}
+
+/* 6. good to know */
+.know{padding-block:clamp(80px,10vw,140px)}
+.k-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,7vw,120px);align-items:start}
+.k-grid>div:first-child>p{margin-top:18px;font-size:19px}
+.far{margin-top:56px}
+.road{position:relative;height:18px;margin:26px 0 8px;display:flex;align-items:center}
+.road .in{position:relative;flex:0 0 58%;height:4px;overflow:clip}.road .in i{position:absolute;inset:0;background:var(--accent)}
+.road .out{flex:1;height:4px;overflow:clip}.road .out i{display:block;height:4px;background:repeating-linear-gradient(90deg,var(--ink-2) 0 10px,transparent 10px 22px)}
+.road::before,.road .post{content:"";position:absolute;left:0;top:0;width:4px;height:18px;background:var(--ink)}.road .post{left:58%}
+.road-names{display:grid;grid-template-columns:58% 1fr;font-weight:500}
+.far p{margin-top:20px}
+.faq>div{border-top:1px solid var(--rule);padding:26px 0 28px}
+.faq p{margin-top:10px;color:var(--ink-2)}
+
+/* 7. your date: the candle leaf, opened to the whole room */
+.date{background:var(--deep);overflow:clip}
+.room{position:absolute;inset:0 0 0 14%;overflow:clip}
+.room img{width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+.room::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1A151D,rgba(26,21,29,.72) 28%,rgba(26,21,29,0) 58%)}
+.date .wrap{position:relative;z-index:1;padding-block:clamp(80px,8vw,120px)}
+.date form{max-width:570px;margin-top:26px}
+.date h2{font-size:clamp(44px,5.6vw,82px)}
+.fill{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:7px 0}
+.fill label{font:400 clamp(25px,2.2vw,31px)/1.2 var(--display)}
+.fill input,.fill textarea{flex:1 1 190px;min-width:0;min-height:48px;padding:6px 4px;background:transparent;border:0;border-bottom:2px solid var(--ink-2);border-radius:0;font-size:19px;color:var(--ink)}
+.fill textarea{flex-basis:100%;min-height:84px;resize:vertical}
+.fill input:focus,.fill textarea:focus{border-color:var(--accent)}
+.err{flex-basis:100%;color:var(--accent);font-weight:500}.err:empty{display:none}
+.send{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:22px}
+[role=status]{margin-top:12px;min-height:1.6em;font-weight:500}
+.foot{background:var(--deep);padding-block:44px 48px}
+.foot .wrap{display:grid;grid-template-columns:1.1fr 1.5fr 1.1fr;gap:32px clamp(32px,5vw,80px)}
+.foot .logo{font-size:30px}
+.foot a{text-underline-offset:4px}
+
+/* phones: everything flows, and the browser runs the scroll moves itself */
+@media(max-width:767px){
+  body{font-size:17px}
+  .intro{text-align:left;padding-top:24px}
+  h1{font-size:clamp(44px,13vw,56px)}
+  .intro .under{display:block;margin-top:14px}
+  .acts{margin-top:16px;gap:20px}
+  .stage{--m:min(76vw,310px)}
+  .scene{padding-top:22px;overflow:clip;perspective:1100px}
+  .left{transform:rotateY(46deg)}.right{transform:rotateY(-46deg)}
+  .lights{display:block;padding-block:36px 0}
+  .lights .say{margin-bottom:26px}
+  .light{display:grid;grid-template-columns:104px 1fr;gap:20px;padding:22px 0;align-items:center}
+  .thumb{display:block;width:104px;height:140px;overflow:clip;border:4px solid var(--frame);border-radius:50% 50% 0 0/11% 11% 0 0}
+  .thumb img{width:100%;height:118%;object-fit:cover}
+  .price-grid,.m-head,.ask,.before,.people,.quotes,.k-grid,.foot .wrap{grid-template-columns:1fr}
+  .price-grid{gap:56px}
+  .curl{aspect-ratio:4/4.4}
+  .price-grid figure{order:3}
+  .train div{padding:10px 5px}.train .you{padding-inline:10px}.train div:not(.you) span{display:none}.train b{font-size:23px}
+  .wed span{right:10px}
+  .ask{gap:10px}
+  .row{grid-template-columns:1fr}.row b{padding:10px var(--pad) 6px}
+  .roll{aspect-ratio:2/1}.roll img{width:auto;height:100%}
+  .sky{height:90px;margin-top:28px}
+  .quotes{gap:44px}
+  .room{position:relative;inset:auto;height:78vw}.room img{object-position:62% 35%}
+  .room::after{background:linear-gradient(rgba(26,21,29,0) 60%,var(--deep))}
+  .date .wrap{padding-top:22px}
+  .send .btn{width:100%}
+}
+.native .mirror{animation:turn linear both;animation-timeline:view();animation-range:cover 30% cover 100%}
+@keyframes turn{from{transform:rotateY(0)}50%{transform:rotateY(-24deg)}to{transform:rotateY(26deg)}}
+.native .light .mark,.native .road .in i,.native .road .out i{animation:slide linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+@keyframes slide{from{transform:translateX(-101%)}to{transform:none}}
+.native .light{overflow:clip}
+.native .thumb img,.native .curl img,.native .lace img{animation:drift linear both;animation-timeline:view()}
+@keyframes drift{from{transform:translateY(-10%)}to{transform:none}}
+.native .off .arm i{animation:climb linear both;animation-timeline:view();animation-range:entry 100% cover 55%}
+@keyframes climb{from{transform:translateY(101%)}to{transform:none}}
+.native .train{animation:back linear both;animation-timeline:view();animation-range:entry 20% cover 48%}
+@keyframes back{from{transform:translateX(100%)}to{transform:none}}
+.native .row:nth-child(odd) .sw{animation:sl linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+.native .row:nth-child(even) .sw{animation:sr linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+@keyframes sl{from{transform:translateX(-45%)}to{transform:none}}@keyframes sr{from{transform:translateX(45%)}to{transform:none}}
+.native .roll img{animation:along linear both;animation-timeline:view()}
+@keyframes along{from{transform:none}to{transform:translateX(-46%)}}
+.native .sun{animation:cross linear both;animation-timeline:view();animation-range:cover 10% cover 80%}
+@keyframes cross{from{transform:translate(0,20px)}50%{transform:translate(48vw,14px)}to{transform:translate(84vw,58px)}}
+</style>
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+addEventListener('DOMContentLoaded', () => {
+  const T = Tailor, $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+  const io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  // 1. the mirror: 0 faces you, -1 turns the noon leaf to you, 1 the candle leaf
+  const track = $('.track'), mirror = $('.mirror'), shades = ['.left', '.mid', '.right'].map(q => $(q + ' .shade')), marks = $$('.light .mark');
+  let m = 0, lean = 0, want = 0, turn = 0, pinned = false; T.measured(() => { m = mirror.offsetHeight; pinned = innerWidth >= 768 && innerHeight >= 620; });
+  const place = () => T.set(mirror, 'transform', pinned ? `translate3d(${(-turn * m * .52).toFixed(1)}px,0,${(Math.abs(turn) * m * .2).toFixed(1)}px) rotateY(${(turn * 33 + lean).toFixed(2)}deg)` : '');
+  T.add(track, s => {
+    if (s.calm || !pinned) { shades.forEach(e => T.set(e, 'opacity', '')); marks.forEach(e => T.set(e, 'transform', '')); T.set(mirror, 'transform', ''); return; }
+    const p = s.pin; turn = -io(T.part(p, .03, .24)) + io(T.part(p, .38, .56)) + io(T.part(p, .7, .9));
+    const f = T.part(p, .03, .16), a = [T.clamp(-turn), p > .38 ? 1 - Math.abs(turn) : 0, T.clamp(turn)];
+    a.forEach((v, i) => { T.set(shades[i], 'opacity', (f * (1 - v) * .55).toFixed(3)); T.set(marks[i], 'transform', `scaleX(${v.toFixed(3)})`); });
+    place();
+  });
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') want = (e.clientX / innerWidth - .5) * 7; }, { passive: true });
+  if (innerWidth >= 768) T.tick($('.stage'), dt => { if (!pinned || Math.abs(want - lean) < .01) return; lean += (want - lean) * (1 - Math.exp(-5 * dt)); place(); });
+  // 2 to 6. one small moment each
+  const y = (el, by) => T.add(el.parentElement, s => T.set(el, 'transform', s.calm ? '' : `translate3d(0,${((s.map(1, -.6) - 1) * by).toFixed(2)}%,0)`));
+  $$('.curl img,.lace img').forEach(e => y(e, 10));
+  const off = $('.off'), arm = $('.off .arm i'); T.add(off, s => T.set(arm, 'transform', `translateY(${((1 - T.ease(s.map(.86, .5))) * 101).toFixed(1)}%)`));
+  T.add($('.belt'), s => T.set($('.train'), 'transform', `translate3d(${((1 - io(s.map(.92, .36))) * 100).toFixed(2)}%,0,0)`));
+  const rows = $$('.sw').map(r => [...r.children]); let sw = 0; T.measured(() => { sw = rows[0][0].offsetWidth; });
+  T.add($('.shades'), s => { const p = T.ease(s.map(.95, .3)); rows.forEach(r => r.forEach((e, i) => T.set(e, 'transform', s.phone || p === 1 ? '' : `translate3d(${((p - 1) * i * sw).toFixed(1)}px,0,0)`))); });
+  T.add($('.roll'), s => T.set($('.roll img'), 'transform', s.calm ? '' : `translate3d(${(-s.map(1, -.2) * 5.6).toFixed(2)}%,0,0)`));
+  const sky = $('.sky'), sun = $('.sun'); let W = 0, H = 0; T.measured(() => { W = sky.offsetWidth; H = sky.offsetHeight; });
+  T.add(sky, s => { const p = s.calm ? .5 : s.map(.9, -.15); T.set(sun, 'transform', `translate3d(${(p * W).toFixed(1)}px,${((.12 + .72 * p * p) * H).toFixed(1)}px,0)`); });
+  T.add($('.far'), s => { const p = s.map(.9, .08); T.set($('.road .in i'), 'transform', `translateX(${(T.part(p, 0, .6) * 101 - 101).toFixed(1)}%)`); T.set($('.road .out i'), 'transform', `translateX(${(T.part(p, .6, 1) * 101 - 101).toFixed(1)}%)`); });
+  $$('.quotes figure').forEach((e, i) => T.add(e.parentElement, s => T.set(e, 'transform', s.calm || s.phone ? '' : `translate3d(0,${((1 - T.ease(s.map(1.02 - i * .1, .42 - i * .1))) * (60 + i * 46)).toFixed(1)}px,0)`)));
+  $$('.faq>div').forEach(e => T.add(e, s => T.set(e, 'transform', s.calm || s.phone ? '' : `translate3d(${((1 - s.map(1, .12)) * 4.4 * innerWidth / 100).toFixed(1)}px,0,0)`)));
+  // 7. the candle leaf opens to the whole room
+  const room = $('.room'); T.add($('.date'), s => { const p = s.calm || s.phone ? 1 : T.ease(s.map(1, .08)); T.set(room, 'clipPath', p === 1 ? '' : `inset(${((1 - p) * 12).toFixed(2)}% ${((1 - p) * 20).toFixed(2)}% 0 ${((1 - p) * 50).toFixed(2)}% round ${((1 - p) * 180).toFixed(0)}px ${((1 - p) * 180).toFixed(0)}px 0 0)`); });
+  T.cover($('.prices'), $('.morning')); T.rise($('.us'), .08); T.rise($('.know'), .1);
+});
+</script>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the main content</a>
+<header class="bar"><div class="wrap">
+  <a data-copy="site.link_2" class="logo" href="#main" translate="no">Veil &amp; Vesper</a>
+  <nav data-copy-aria-label="site.nav_aria_label" data-nav aria-label="Main"><ul id="menu">
+    <li><a data-copy="site.link_3" href="#light">The light</a></li><li><a data-copy="site.link_4" href="#prices">Prices</a></li><li><a data-copy="site.link_5" href="#morning">The morning</a></li><li><a data-copy="site.link_6" href="#us">Us</a></li><li><a data-copy="site.link_7" href="#date">Your date</a></li>
+  </ul></nav>
+  <a data-copy="site.button" class="btn" href="#date">Check your date</a>
+  <button data-copy-aria-label="site.button_aria_label" class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Menu"><i aria-hidden="true"></i></button>
+</div></header>
+<main id="main">
+
+<!-- section:hero -->
+<section class="hero" data-section="hero" data-signature>
+  <div class="wrap intro">
+    <h1 data-copy="hero.title">Made for the light you’ll marry in.</h1>
+    <div class="under">
+      <p data-copy="hero.text">A bridal makeup and hair duo in Cape Town who hold your trial at the same hour as your ceremony, so you see your face in the right light.</p>
+      <div class="acts"><a data-copy="hero.button" class="btn" href="#date" data-action="primary">Check your date</a><a data-copy="hero.link" class="text-link" href="#prices">See the prices</a></div>
+    </div>
+  </div>
+  <div class="track" id="light"><div class="stage">
+    <div class="scene"><div class="mirror">
+      <div class="leaf left"><div class="glass"><picture><source media="(max-width:767px)" srcset="assets/noon-phone.webp"><img data-copy-alt="hero.img_alt" src="assets/noon.webp" width="800" height="1157" alt="A person in a white lace wedding dress on pale sand in bright daylight, seen from behind, shoes in one hand"></picture><i class="shade" aria-hidden="true"></i></div></div>
+      <div class="leaf right"><div class="glass"><picture><source media="(max-width:767px)" srcset="assets/candles-phone.webp"><img data-copy-alt="hero.img_alt_2" src="assets/candles-small.webp" width="800" height="1208" alt="Two hands around a lit candle in a glass jar in a dim room"></picture><i class="shade" aria-hidden="true"></i></div></div>
+      <div class="leaf mid"><div class="glass"><picture><source media="(max-width:767px)" srcset="assets/late-phone.webp"><img data-copy-alt="hero.img_alt_3" src="assets/late.webp" width="800" height="960" alt="Two people in an embrace in low light, one hand holding a bouquet of roses"></picture><i class="shade" aria-hidden="true"></i></div></div>
+    </div></div>
+    <div class="shelf" aria-hidden="true"></div>
+    <div class="wrap lights">
+      <div><h2 data-copy="hero.title_2">Three lights we plan for</h2><p data-copy="hero.text_2" class="say">The mirror in the bathroom has never been to your wedding. Come outside and look.</p></div>
+      <div class="light"><i class="mark" aria-hidden="true"></i><picture class="thumb"><img src="assets/noon-phone.webp" width="420" height="608" alt="" loading="lazy"></picture><div><h3 data-copy="hero.heading">Noon</h3><p data-copy="hero.text_3"><span class="hard">High and hard.</span> Less powder, thin layers, colour that holds up beside white fabric.</p></div></div>
+      <div class="light"><i class="mark" aria-hidden="true"></i><picture class="thumb"><img src="assets/late-phone.webp" width="420" height="504" alt="" loading="lazy"></picture><div><h3 data-copy="hero.heading_2">Late afternoon</h3><p data-copy="hero.text_4"><span class="hard">Low and gold.</span> Warmer cheeks, and nothing that turns orange in photographs.</p></div></div>
+      <div class="light"><i class="mark" aria-hidden="true"></i><picture class="thumb"><img src="assets/candles-phone.webp" width="420" height="635" alt="" loading="lazy"></picture><div><h3 data-copy="hero.heading_3">Candles</h3><p data-copy="hero.text_5"><span class="hard">Dim and close.</span> A deeper lip and eye, added in ten minutes before dinner.</p></div></div>
+    </div>
+  </div></div>
+</section>
+<!-- /section:hero -->
+
+<div class="pair">
+<!-- section:prices -->
+<section class="prices hold" id="prices" data-section="prices">
+  <div class="wrap price-grid">
+    <figure><div class="curl"><picture><source media="(max-width:767px)" srcset="assets/curls-phone.webp"><img data-copy-alt="prices.img_alt" src="assets/curls.webp" width="800" height="960" alt="Long dark curls over the shoulder of a lace dress, with two hands holding a bouquet" loading="lazy"></picture></div>
+      <figcaption data-copy="prices.caption" class="note">The people in these photos are stand-ins, not our clients.</figcaption></figure>
+    <div class="ledger">
+      <h2 data-copy="prices.title">Makeup</h2>
+      <p class="main-price"><span data-copy="prices.span" class="big">R6,800</span><span data-copy="prices.span_2">You: a trial and the wedding day</span></p>
+      <div class="line off"><span class="arm" aria-hidden="true"><i></i></span><span data-copy="prices.span_3">Trial on its own, taken off the price above if you book</span><span data-copy="prices.span_4" class="r">R1,900</span></div>
+      <div class="line"><span data-copy="prices.span_5">Family and friends, each, up to six people</span><span data-copy="prices.span_6" class="r">R1,250</span></div>
+      <div class="line"><span data-copy="prices.span_7">Staying until the first dance, with an evening change of look</span><span data-copy="prices.span_8" class="r">R1,600</span></div>
+    </div>
+    <div class="ledger">
+      <h2 data-copy="prices.title_2">Hair</h2>
+      <p class="main-price"><span data-copy="prices.span_9" class="big">R3,200</span><span data-copy="prices.span_10">A trial and the wedding day, for you</span></p>
+      <div class="line"><span data-copy="prices.span_11">Family and friends, each</span><span data-copy="prices.span_12" class="r">R950</span></div>
+      <p data-copy="prices.text" class="plain types">Coils, curls, waves, straight hair, locs, braids and wigs</p>
+      <p data-copy="prices.text_2" class="plain">Veil, headscarf, doek or fresh flowers pinned in at no extra charge</p>
+    </div>
+  </div>
+  <i class="dim" aria-hidden="true"></i>
+</section>
+<!-- /section:prices -->
+
+<!-- section:morning -->
+<section class="morning over" id="morning" data-section="morning">
+  <div class="wrap">
+    <div class="m-head"><h2 data-copy="morning.title">On the day we work back from your ceremony.</h2><p data-copy="morning.text">You need 75 minutes for makeup and everyone else needs 45.</p></div>
+    <div class="day">
+      <div class="belt"><div class="window"><div class="train">
+        <div><b data-copy="morning.b">45</b><span data-copy="morning.span">minutes</span></div><div><b data-copy="morning.b_2">45</b><span data-copy="morning.span_2">minutes</span></div><div><b data-copy="morning.b_3">45</b><span data-copy="morning.span_3">minutes</span></div><div><b data-copy="morning.b_4">45</b><span data-copy="morning.span_4">minutes</span></div><div class="you"><b data-copy="morning.b_5">75</b><span data-copy="morning.span_5">You</span></div>
+      </div></div><div class="wed"><span data-copy="morning.span_6">Ceremony</span></div></div>
+      <div class="ticks"><span data-copy="morning.span_7" class="a">10.30am</span><span data-copy="morning.span_8" class="b">2.45pm</span><span data-copy="morning.span_9" class="c">4pm</span></div>
+      <div class="ask"><h3 data-copy="morning.heading">What time do you start?</h3><p data-copy="morning.text_2">For a 4pm ceremony with you and four others, makeup runs from 10.30am to 2.45pm. Hair happens alongside.</p></div>
+    </div>
+    <div class="before">
+      <div class="lace"><img data-copy-alt="morning.img_alt" src="assets/henna.webp" width="1200" height="800" alt="Two hands covered in wedding henna, with a flower ring and gold nails, over dark red silk" loading="lazy"></div>
+      <div><h3 data-copy="morning.heading_2">Before the day</h3><ol>
+        <li data-copy="morning.item">Send your date, your venue and your ceremony time.</li>
+        <li data-copy="morning.item_2">Come for a trial six to ten weeks before, at the hour you’ll be married. We look at you by the window, outdoors and by lamp.</li>
+        <li data-copy="morning.item_3">We write the look down, product by product, with a photo in each light.</li>
+      </ol></div>
+    </div>
+  </div>
+</section>
+<!-- /section:morning -->
+</div>
+
+<!-- section:us -->
+<section class="us" id="us" data-section="us"><div>
+  <div class="wrap"><h2 data-copy="us.title">The kit holds 60 foundation shades, very deep to very fair, in warm, cool and neutral undertones.</h2></div>
+  <div class="shades">
+<div class="row"><b data-copy="us.b">Warm</b><div class="sw" aria-hidden="true"><i style="background:#341f08"></i><i style="background:#41280e"></i><i style="background:#4e3113"></i><i style="background:#5a3a19"></i><i style="background:#65421f"></i><i style="background:#714b26"></i><i style="background:#7c542e"></i><i style="background:#865e36"></i><i style="background:#91673f"></i><i style="background:#9b714a"></i><i style="background:#a47b55"></i><i style="background:#ad8561"></i><i style="background:#b5906d"></i><i style="background:#bd9a7b"></i><i style="background:#c5a589"></i><i style="background:#ccb097"></i><i style="background:#d2bba6"></i><i style="background:#d9c6b6"></i><i style="background:#dfd1c5"></i><i style="background:#e8dcd1"></i></div></div>
+<div class="row"><b data-copy="us.b_2">Neutral</b><div class="sw" aria-hidden="true"><i style="background:#361d0d"></i><i style="background:#442614"></i><i style="background:#512e1a"></i><i style="background:#5d3720"></i><i style="background:#693f27"></i><i style="background:#75482e"></i><i style="background:#805136"></i><i style="background:#8b5a3e"></i><i style="background:#966447"></i><i style="background:#a06d51"></i><i style="background:#a9785c"></i><i style="background:#b28268"></i><i style="background:#ba8d74"></i><i style="background:#c29780"></i><i style="background:#c9a28e"></i><i style="background:#d0ae9b"></i><i style="background:#d6b9aa"></i><i style="background:#dbc5b8"></i><i style="background:#e1d0c7"></i><i style="background:#eadbd3"></i></div></div>
+<div class="row"><b data-copy="us.b_3">Cool</b><div class="sw" aria-hidden="true"><i style="background:#381b14"></i><i style="background:#46241b"></i><i style="background:#532c22"></i><i style="background:#5f3429"></i><i style="background:#6c3c31"></i><i style="background:#774538"></i><i style="background:#834e40"></i><i style="background:#8e5749"></i><i style="background:#996152"></i><i style="background:#a36a5c"></i><i style="background:#ac7566"></i><i style="background:#b57f71"></i><i style="background:#bd8a7d"></i><i style="background:#c59589"></i><i style="background:#cca095"></i><i style="background:#d2aca2"></i><i style="background:#d8b7af"></i><i style="background:#ddc3bc"></i><i style="background:#e2cfca"></i><i style="background:#ebdad5"></i></div></div>
+  </div>
+  <div class="wrap">
+    <div class="under2"><p data-copy="us.text">Tell us about allergies and we’ll test products on your arm at the trial.</p><p data-copy="us.text_2" class="note">Drawn to show the range, not to match a shade from.</p></div>
+    <div class="people">
+      <div><h3 data-copy="us.heading">Zinhle Marais</h3><p data-copy="us.text_3">Makeup. Eleven years of weddings, most of them outdoors.</p></div>
+      <div><h3 data-copy="us.heading_2">Aaliyah Fortuin</h3><p data-copy="us.text_4">Hair. Coils, silk presses, pinned veils and hijab styling in a private room.</p></div>
+    </div>
+    <div class="roll"><img data-copy-alt="us.img_alt" src="assets/brushes.webp" width="2000" height="485" alt="A row of makeup brushes with copper handles on pale stone" loading="lazy"></div>
+  </div>
+</div></section>
+<!-- /section:us -->
+
+<!-- section:words -->
+<section class="words" id="words" data-section="words"><div class="wrap">
+  <h2 data-copy="words.title">You should recognise yourself in the photographs. So should your grandmother.</h2>
+  <div class="sky" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 12Q50 12 100 84" fill="none" stroke="#6B5E74" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><i class="sun"></i></div>
+  <div class="quotes">
+    <figure><blockquote><p data-copy="words.text">“My sister is much fairer than I am and my mother is much darker. We all looked like ourselves.”</p></blockquote><figcaption data-copy="words.caption">Naledi and Ruan</figcaption></figure>
+    <figure><blockquote><p data-copy="words.text_2">“I cried at eleven, at three and at the speeches. You’d never know.”</p></blockquote><figcaption data-copy="words.caption_2">Farzana S.</figcaption></figure>
+    <figure><blockquote><p data-copy="words.text_3">“She checked my face in the car park, because that’s where the sun would be.”</p></blockquote><figcaption data-copy="words.caption_3">Megan O.</figcaption></figure>
+  </div>
+</div></section>
+<!-- /section:words -->
+
+<!-- section:know -->
+<section class="know" id="know" data-section="know"><div class="wrap k-grid">
+  <div>
+    <h2 data-copy="know.title">We take one wedding a day, so your date is yours.</h2>
+    <p data-copy="know.text">A 30 percent deposit holds it. Move your date once at no charge, if we’re free on the new one.</p>
+    <div class="far">
+      <h3 data-copy="know.heading">How far we travel</h3>
+      <div class="road" aria-hidden="true"><span class="in"><i></i></span><span class="out"><i></i></span><b class="post"></b></div>
+      <div class="road-names" aria-hidden="true"><span data-copy="know.span">Central Cape Town</span><span data-copy="know.span_2">40&nbsp;km</span></div>
+      <p data-copy="know.text_2">Travel is included within 40&nbsp;km of central Cape Town. Beyond that it is R9 a kilometre, there and back.</p>
+    </div>
+  </div>
+  <div class="faq">
+    <div><h3 data-copy="know.heading_2">I hardly ever wear makeup. Is that all right?</h3><p data-copy="know.text_3">Yes. Bring a photo of a day you liked how you looked. We start from there.</p></div>
+    <div><h3 data-copy="know.heading_3">Do you work with grooms?</h3><p data-copy="know.text_4">Yes, with anyone getting married. Same price, same light.</p></div>
+    <div><h3 data-copy="know.heading_4">We have eight people in the party. Can you do it?</h3><p data-copy="know.text_5">We can do makeup for six besides you. For more, we’d suggest a second artist for you to book directly.</p></div>
+  </div>
+</div></section>
+<!-- /section:know -->
+
+<!-- section:date -->
+<section class="date" id="date" data-section="date">
+  <div class="room"><img data-copy-alt="date.img_alt" src="assets/candles.webp" width="2000" height="1334" alt="Hands around a lit candle against a dark plum wall" loading="lazy"></div>
+  <div class="wrap">
+    <h2 data-copy="date.title">Check your date</h2>
+    <form data-mail action="mailto:date@veilandvesper.example" method="post">
+      <div class="fill"><label data-copy="date.label" for="day">We’re getting married on</label><input id="day" name="day" type="date" required autocomplete="off" aria-describedby="day-error"><p class="err" id="day-error"></p></div>
+      <div class="fill"><label data-copy="date.label_2" for="venue">at</label><input data-copy-placeholder="date.input_placeholder" id="venue" name="venue" type="text" placeholder="your venue" autocomplete="off" aria-describedby="venue-error"><p class="err" id="venue-error"></p></div>
+      <div class="fill"><label data-copy="date.label_3" for="time">and the ceremony is at</label><input id="time" name="time" type="time" autocomplete="off" aria-describedby="time-error"><p class="err" id="time-error"></p></div>
+      <div class="fill"><label data-copy="date.label_4" for="name">My name is</label><input id="name" name="name" type="text" required autocomplete="name" aria-describedby="name-error"><p class="err" id="name-error"></p></div>
+      <div class="fill"><label data-copy="date.label_5" for="email">and you can write to me at</label><input id="email" name="email" type="email" required autocomplete="email" spellcheck="false" aria-describedby="email-error"><p class="err" id="email-error"></p></div>
+      <div class="fill"><label data-copy="date.label_6" for="message">You should also know that</label><textarea id="message" name="message" rows="2" autocomplete="off" aria-describedby="message-error"></textarea><p class="err" id="message-error"></p></div>
+      <div class="send"><button data-copy="date.button" class="btn" type="submit">Check your date</button><span data-copy="date.span">Opens your mail app.</span></div>
+      <p role="status"></p>
+    </form>
+    <script type="application/json" data-copy-json="date.form">{"day":"Add the date you're getting married.","name":"Add your name.","email":"Add an email address we can reply to.","message":"Add a line about your day.","fix":"One or two blanks still need filling in.","ready":"Your mail app should open now. Press send there to reach us.","subject":"Is our date free?"}</script>
+    <script>
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim() && (f.checked || !/^(radio|checkbox)$/.test(f.type))).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+    </script>
+  </div>
+</section>
+<!-- /section:date -->
+</main>
+<footer class="foot"><div class="wrap">
+  <div><a data-copy="site.link_8" class="logo" href="#main" translate="no">Veil &amp; Vesper</a><p data-copy="site.text">Studio 4, 19 Silverleaf Close, Cape Town</p><p><a data-copy="site.link_9" href="mailto:date@veilandvesper.example">date@veilandvesper.example</a></p></div>
+  <p data-copy="site.text_2" class="soft">Weddings any day of the week. Trials Tuesday to Friday, at your ceremony hour, from 9am to 7pm. We reply to messages within one working day.</p>
+  <p data-copy="site.text_3" class="note">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p>
+</div></footer>
+</body>
+</html>

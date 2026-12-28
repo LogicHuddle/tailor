@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><title data-copy="site.title">Margin Notes Tutoring | Exam tutoring in Adelaide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F7F7F4">
+<meta data-copy-content="site.description" name="description" content="Exam tutoring for Year 11 and 12 students in Adelaide, built on practice papers marked by hand and returned within 48 hours.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F7F7F4'/%3E%3Cpath d='M20 0v32' stroke='%23C2202B' stroke-width='2.5'/%3E%3Cpath d='M4 9h12M4 16h12M4 23h8' stroke='%2323252B' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400&family=Playwrite+AU+SA:wght@100..400&family=Gaegu:wght@400;700&display=swap">
+<link rel="preload" as="image" href="assets/pencil.webp" media="(min-width:768px)"><link rel="preload" as="image" href="assets/pencil-phone.webp" media="(max-width:767px)">
+<style>
+:root{--ground:#F7F7F4;--surface:#FFFFFF;--ink:#23252B;--ink-2:#565A63;--rule:#D6D7D6;--accent:#C2202B;--on-accent:#FFFFFF;--on-ink:#FFFFFF;--green:#3C6549;--dark:#1C1B1E;--on-dark:#F4F3EF;--on-dark-2:#B9B8B4;
+--type:"STIX Two Text",Cambria,Georgia,serif;--hand:"Playwrite AU SA","Segoe Print","Bradley Hand",cursive;--student:"Gaegu","Comic Sans MS",cursive;--bar:72px;--m:66%;--pad:clamp(24px,3.4vw,64px);--gap:clamp(24px,2.6vw,44px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:var(--bar)}
+body{background:var(--ground);color:var(--ink);font:400 clamp(18px,1.32vw,21px)/1.5 var(--type)}
+h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(44px,5.6vw,92px);line-height:.98;letter-spacing:-.04em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}.skip{background:var(--ink);color:var(--on-ink)}
+.hand{font-family:var(--hand);color:var(--accent);font-weight:300;line-height:1.72;letter-spacing:0}
+.green .hand{color:var(--green)}
+.w{display:inline-block}
+.sheet::before{content:"";position:absolute;z-index:0;left:var(--m);top:0;bottom:0;width:1px;background:var(--accent);opacity:.5}
+.g{display:grid;grid-template-columns:var(--m) 1fr;position:relative}
+.main{padding:0 var(--gap) 0 var(--pad);min-width:0}.note{padding:0 var(--pad) 0 var(--gap);min-width:0;position:relative}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 26px;background:var(--ink);color:var(--on-ink);text-decoration:none;font-weight:600;border:0;cursor:pointer;transition:background .15s,transform .12s}
+.btn:active{transform:scale(.97)}
+.text{display:inline-flex;align-items:center;min-height:48px;text-underline-offset:5px;text-decoration-thickness:1px}
+@media(hover:hover){.btn:hover{background:#3A3D45}.text:hover{text-decoration-thickness:2px}}
+/* bar */
+header.bar{position:sticky;top:0;z-index:40;height:var(--bar);background:var(--ground);border-bottom:1px solid var(--rule)}
+.bar .g{height:100%;align-items:center}.bar .main{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.name{font-weight:600;font-size:21px;letter-spacing:-.02em;line-height:1.05;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;min-width:0}
+#menu ul{display:flex;gap:clamp(16px,1.7vw,30px)}#menu a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-size:17px;text-decoration:none;white-space:nowrap}
+#menu a[aria-current],#menu a:hover{text-decoration:underline;text-underline-offset:6px}
+.bar .btn{min-height:44px;padding:6px 20px;font-size:17px;white-space:nowrap}
+[data-menu-btn]{width:48px;height:48px;background:none;border:0;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer}
+[data-menu-btn] i{width:24px;height:2px;background:var(--ink);transition:transform .18s}.menu-open [data-menu-btn] i:first-child{transform:translateY(4.5px) rotate(45deg)}.menu-open [data-menu-btn] i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+/* first screen */
+.travel{position:relative;overflow-x:clip}
+#pencil,.lay{position:absolute;left:0;top:0;max-width:none;pointer-events:none;z-index:6}
+#pencil{width:clamp(560px,48vw,820px);height:auto;transform-origin:100% 43.7%;display:none;filter:drop-shadow(-5px -9px 6px rgb(20 20 30/.2))}
+.js #pencil.on{display:block}
+.hero{min-height:calc(100svh - var(--bar));display:grid;grid-template-rows:1fr auto}
+.hero h1{font-size:min(13.4vw,24.5svh);line-height:.88;letter-spacing:-.045em;padding-top:clamp(20px,4svh,48px)}
+.hero h1 .main>span{display:block}
+.hero h1 .note{align-self:end;padding-bottom:.02em;font-size:clamp(34px,4.35vw,74px)}
+.hero h1 .hand{line-height:1.5}.hero h1 .note{text-wrap:wrap}
+.hero .foot{padding:clamp(20px,4svh,44px) 0 clamp(26px,5svh,52px);align-items:end}
+.hero .foot .main{display:flex;justify-content:space-between;align-items:end;gap:36px}.hero .foot p{max-width:32em;font-size:clamp(19px,1.5vw,23px);line-height:1.42;text-wrap:pretty}
+.acts{display:flex;flex-direction:column;align-items:flex-start;gap:4px;flex:none}
+.pen-p,.mini{display:none}
+.mk{position:relative;display:inline-block}.mk svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;max-width:none}.mk path{fill:none;stroke:var(--accent);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.fix{font-family:var(--hand);color:var(--accent);font-weight:300;font-size:.8em;line-height:1.2;padding:0 .1em}.fix sup{font-size:.6em;line-height:0}
+html:not(.js) .mk{border-bottom:3px solid var(--accent)}
+.drawn{position:absolute;left:var(--m);width:3px;margin-left:-1px;background:var(--accent);transform-origin:50% 0;border-radius:2px;z-index:1}
+/* a marked page */
+#marked{padding:clamp(90px,13vh,150px) 0 clamp(70px,10vh,120px)}
+.head{margin-bottom:clamp(50px,9vh,100px)}.head .main p{margin-top:26px;max-width:30em;font-size:clamp(20px,1.7vw,26px);line-height:1.4}.head .eg{color:var(--ink-2)}
+.head .main p.eg{font-size:18px;margin-top:14px}
+.row{min-height:58vh;align-content:center}.row h3{font-size:18px;letter-spacing:0;font-weight:600;margin-bottom:14px}
+.row .q{font-size:clamp(23px,2.1vw,32px);line-height:1.3;font-weight:500;letter-spacing:-.015em;max-width:24em;text-wrap:balance}
+.ans{font:400 clamp(27px,2.65vw,40px)/1.4 var(--student);margin-top:26px;max-width:22em;padding-left:clamp(0px,2.6vw,40px)}.ans p+p{margin-top:6px}
+.essay p+p{margin-top:18px}.essay{font-size:clamp(24px,2.1vw,31px);line-height:1.3;max-width:25em}.good{position:relative}.good .mk{position:absolute;left:-26px;top:0;bottom:0;width:12px}
+.row .note{align-self:center}.row .hand{font-size:clamp(23px,2.05vw,32px)}
+.voice{margin-top:clamp(40px,8vh,90px)}.voice p,.kv{font-size:clamp(28px,3vw,46px);line-height:1.16;letter-spacing:-.025em;text-wrap:balance}.voice cite,.by{display:block;font-style:normal;font-size:18px;letter-spacing:0;margin-top:16px;color:var(--ink-2)}
+/* how */
+#how{background:var(--surface);padding-bottom:clamp(80px,12vh,130px)}
+.strip{height:min(58vh,560px);overflow:clip;position:relative}.strip img{position:absolute;left:0;top:-32%;width:100%;height:164%;object-fit:cover;object-position:50% 40%}
+#how .cap{padding:clamp(40px,7vh,76px) var(--pad) clamp(38px,6vh,64px)}
+.stepwrap{position:relative}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(24px,3vw,52px);padding:0 var(--pad)}
+.steps li{padding-top:26px}.steps b{display:block;font-weight:500;font-size:clamp(54px,5vw,84px);line-height:1;letter-spacing:-.04em;margin-bottom:14px}.steps p{max-width:17em;text-wrap:pretty}
+.run{position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent);transform-origin:0 50%}
+/* subjects */
+.sub .main{overflow-x:clip}#subjects .inner,#tutors .inner,#contact{padding:clamp(90px,14vh,150px) 0}.hold{background:var(--ground)}#contact{padding-bottom:clamp(50px,7vh,80px)}
+#subjects h2,#fees h2{margin-bottom:clamp(36px,7vh,76px)}
+.sub{align-items:center;min-height:clamp(120px,19vh,176px)}.sub .main{display:flex;align-items:center;gap:26px;padding-right:0}.sub h3{font-size:clamp(60px,8.4vw,138px);letter-spacing:-.05em;line-height:.95}
+.lead{flex:1;height:3px;background:var(--accent);transform-origin:0 50%;min-width:0;margin-top:.6em}.green .lead{background:var(--green)}
+.sub .hand{font-size:clamp(22px,1.9vw,30px)}.sub .hand.sm{font-size:clamp(17px,1.28vw,20px);margin-top:4px}
+.aside{margin-top:40px}
+/* fees */
+#fees{overflow-x:clip;background:var(--surface);padding:clamp(90px,14vh,150px) 0}
+.fee{border-top:1px solid var(--rule);padding:clamp(22px,3.4vh,34px) 0;align-items:center}.fee h3{font-size:clamp(28px,2.9vw,46px);line-height:1.05}.fee .main p{margin-top:8px;color:var(--ink-2)}
+.price{padding:0 var(--pad) 0 var(--gap);font-size:clamp(50px,5.4vw,88px);line-height:1;letter-spacing:-.045em;font-weight:500;font-variant-numeric:lining-nums tabular-nums}.price span{display:inline-block}.price small{font-size:22px;letter-spacing:0;font-weight:400}
+.fee .main p.was{font-size:clamp(22px,1.9vw,30px);color:var(--ink);margin-top:16px}
+.was span{position:relative;display:inline-block}.was i{position:absolute;left:-6%;right:-6%;top:52%;height:3px;background:var(--accent);rotate:-7deg;transform-origin:0 50%}
+.terms{border-top:1px solid var(--rule);padding-top:30px}
+/* tutors */
+#tutors .kv{margin-top:26px}
+.places{display:grid;grid-template-columns:repeat(4,1fr);gap:40px clamp(24px,3vw,52px);padding:0 var(--pad);margin:clamp(50px,9vh,96px) 0;position:relative}
+.places li{background:var(--ground);position:relative}.tally{width:100%;max-width:290px;height:auto;margin-bottom:22px}.tally path{fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round}.green .tally path{stroke:var(--green)}
+.places h3{font-size:clamp(24px,1.95vw,30px);line-height:1.1;letter-spacing:-.02em}.places p{color:var(--ink-2);margin-top:5px}
+.safe{font-size:clamp(24px,2.35vw,36px);line-height:1.26;letter-spacing:-.02em;max-width:23em;text-wrap:pretty}
+#tutors blockquote p{font-size:clamp(22px,1.75vw,28px);line-height:1.3;letter-spacing:-.01em}
+/* answers */
+#answers{background:var(--dark);color:var(--on-dark);overflow:clip;padding:clamp(80px,12vh,130px) 0}
+.two{position:absolute;right:-8%;top:0;width:62%;height:78%;overflow:clip}.two img{width:100%;height:112%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,#0000,#000 28%),linear-gradient(#000 72%,#0000);mask-image:linear-gradient(90deg,#0000,#000 28%),linear-gradient(#000 72%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
+#answers .first{position:relative;width:44%;padding-left:var(--pad)}#answers h2{font-size:clamp(36px,3.5vw,56px);line-height:1.04;max-width:8.6em}
+.no{font-size:clamp(150px,19vw,310px);line-height:.95;letter-spacing:-.07em;font-weight:500;margin:.04em 0 .08em -.03em}#answers .first p.say{font-size:clamp(21px,1.65vw,26px);line-height:1.4;max-width:21em}
+.qs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:36px clamp(28px,4vw,70px);padding:0 var(--pad);margin-top:clamp(60px,10vh,110px)}.qs h3{font-size:clamp(23px,1.9vw,30px);line-height:1.15;letter-spacing:-.02em;margin-bottom:12px}.qs p{color:var(--on-dark-2);max-width:24em}
+/* contact */
+#contact h2{font-size:clamp(56px,9.6vw,158px);letter-spacing:-.055em;line-height:.9;margin-bottom:.18em}#contact .main>p{font-size:clamp(20px,1.6vw,25px);max-width:29em;line-height:1.42}
+form{margin-top:clamp(36px,6vh,64px)}.f{position:relative;display:grid;grid-template-columns:9.5em 1fr;align-items:baseline;gap:4px 20px;padding:14px 0 12px}
+.f::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink)}
+.f label{font-weight:600}.f input,.f select,.f textarea{width:100%;min-height:48px;border:0;border-radius:0;background:transparent;font-size:clamp(20px,1.6vw,25px);padding:8px 6px;appearance:none;-webkit-appearance:none}.f textarea{min-height:116px;resize:vertical;display:block;line-height:1.4}
+.f select{background:linear-gradient(45deg,#0000 50%,var(--ink) 50%) calc(100% - 20px) 55%/8px 8px no-repeat,linear-gradient(-45deg,#0000 50%,var(--ink) 50%) calc(100% - 12px) 55%/8px 8px no-repeat}
+.err{grid-column:2;color:var(--accent);font-size:17px}.err:empty{display:none}[aria-invalid]{box-shadow:inset 0 -3px var(--accent)}
+.send{display:flex;align-items:center;gap:24px;margin-top:30px;flex-wrap:wrap}.send p{font-size:17px;color:var(--ink-2)}form [role=status]{margin-top:14px;font-weight:600;min-height:1.5em}
+.where{align-self:end}.where dt{color:var(--ink-2);font-size:17px;margin-top:24px}.where dd{font-size:clamp(20px,1.55vw,24px);line-height:1.35}.where a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+/* the end */
+#end{padding:clamp(80px,14vh,150px) 0 0;overflow:clip}
+#end blockquote{padding:0 var(--pad);position:relative;background:none}#end .kv{font-size:clamp(34px,4.4vw,72px);line-height:1.1}#end .kv .hand{display:block;font-size:clamp(33px,6vw,100px);line-height:1.6;margin:.1em 0}
+.stop{position:relative;margin:clamp(40px,7vh,70px) 0 0;height:9px}.stop i{position:absolute;left:0;right:0;height:3px;background:var(--accent);transform-origin:0 50%}.stop i+i{top:9px}
+.rest{height:clamp(90px,16vh,160px);position:relative}.rest img{position:absolute;right:7%;top:42%;width:min(62%,860px);height:auto;rotate:-2.4deg;filter:drop-shadow(0 8px 6px rgb(20 20 30/.22))}
+footer{padding:26px var(--pad) 34px;display:flex;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;font-size:17px;color:var(--ink-2)}footer a{text-underline-offset:4px}
+/* start states, only when motion can run */
+.js:not(.calm) [data-write]:not(.split){opacity:0}
+@media(max-width:999px){.bar .g{display:flex;padding:0 16px 0 20px;gap:10px}.bar .main{padding:0;flex:1;min-width:0}.bar .note{padding:0;order:0}[data-menu-btn]{order:2;flex:none}
+.js #menu{background:var(--ground);padding:20px 34px;z-index:39}#menu ul{flex-direction:column;gap:0}#menu a{justify-content:flex-start;font-size:34px;min-height:66px;letter-spacing:-.02em;border-bottom:1px solid var(--rule)}
+html:not(.js) header.bar{height:auto;position:static}html:not(.js) .bar .main{flex-wrap:wrap}html:not(.js) #menu ul{flex-direction:row;flex-wrap:wrap}html:not(.js) #menu a{font-size:17px;min-height:44px}}
+@media(max-width:767px){:root{--bar:64px;--pad:22px}
+.sheet::before{left:20px}.sheet .main,.sheet .note{padding:0 22px 0 40px}.g{display:block}.drawn{display:none}#pencil,.js #pencil.on{display:none}
+.bar .g{display:flex}.bar .main{padding:0}.name{font-size:19px}.bar .btn{padding:6px 14px;font-size:16px}
+.hero h1>span{display:block}.hero{display:block;min-height:0;padding-bottom:44px}.hero h1{font-size:min(20.5vw,100px);padding-top:26px;position:relative}.hero h1 .note{font-size:min(9.6vw,46px);margin-top:.42em;padding-right:10px;overflow-x:clip;padding-bottom:78px}.hero h1 .hand{line-height:1.42}
+.pen-p{display:block;position:absolute;left:0;top:0;width:300px;max-width:none;height:auto;transform-origin:100% 43.7%;z-index:3}html:not(.js) .pen-p{display:none}
+.hero .foot{padding:0}.hero .foot .main{display:block}.hero .foot p{font-size:19px}.acts{margin-top:20px;flex-direction:row;align-items:center;gap:20px;flex-wrap:wrap}
+#marked{padding:56px 0}.row{min-height:0;padding:44px 0 34px}.row .note{margin-top:24px;overflow-x:clip;padding-bottom:42px}.row .hand{font-size:23px;line-height:1.66}.ans{margin-top:18px}.good .mk{left:-14px}
+.mini{display:block;position:absolute;bottom:0;left:40px;width:240px;height:auto;max-width:none}html:not(.js) .mini{display:none}
+.strip{height:300px}.strip img{top:-12%;height:124%}#how .cap{padding:44px 22px 34px 40px}.steps{display:block;padding:0 22px 0 40px}.steps li{padding:0 0 30px 26px;display:grid;grid-template-columns:46px 1fr;gap:8px;align-items:start}.steps li:last-child{padding-bottom:0}.steps b{margin:-4px 0 0}
+.run{left:40px;right:auto;top:6px;bottom:6px;width:3px;height:auto;transform-origin:50% 0}
+.sub{padding:18px 0}.sub .main{padding-right:0!important;gap:14px}.sub h3{font-size:min(15.4vw,76px)}.sub .note{margin-top:4px}
+.fee .price{padding:12px 22px 0 40px}.fee,.terms{border-top:0}.fee::after{content:"";position:absolute;left:40px;right:22px;top:0;height:1px;background:var(--rule)}.fee .note{padding:0}.terms .note{margin-top:14px}
+.places{grid-template-columns:1fr 1fr;padding:0 22px 0 40px;gap:38px 22px}#tutors blockquote{margin-top:44px}
+#answers{padding:0 0 70px}.two{position:relative;right:auto;width:100%;height:270px}.two img{height:100%;-webkit-mask-image:none;mask-image:none}.two::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(#1C1B1E00,var(--dark))}#answers .first{width:auto;padding:0 22px}.qs{grid-template-columns:1fr;padding:0 22px;margin-top:52px}
+.f{grid-template-columns:1fr}.err{grid-column:1}.where{margin-top:40px}
+#end blockquote{padding:0 22px 0 40px}.rest img{width:78%;filter:none}footer{padding:22px 22px 34px 40px;display:block}footer p+p{margin-top:14px}
+/* phones: the browser runs these from the scroll */
+.native .row .hand{animation:show linear both;animation-timeline:view();animation-range:cover 8% cover 26%}
+.native .mini{animation:along linear both;animation-timeline:view();animation-range:cover 6% cover 34%}
+.native [data-line=x]{animation:lx linear both;animation-timeline:view();animation-range:cover 10% cover 34%}
+.native .run{animation:ly linear both;animation-timeline:view();animation-range:entry 30% cover 55%}
+.native .sub .hand,.native #end .hand{animation:show linear both;animation-timeline:view();animation-range:cover 12% cover 28%}
+.native .tally{animation:show linear both;animation-timeline:view();animation-range:cover 8% cover 28%}
+.native .strip img{animation:pan linear both;animation-timeline:--st}.native .strip{view-timeline:--st;view-timeline-inset:0px}
+.native .rest img{animation:lie linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+}
+@media(min-width:768px) and (max-width:999px){.hero .foot .main{display:block}.acts{margin-top:20px}.places,.steps{grid-template-columns:1fr 1fr;row-gap:44px}}
+@media(max-width:999px) and (max-height:480px){.hero h1{font-size:12vw}}
+@keyframes show{from{opacity:0}}@keyframes lx{from{transform:scaleX(0)}}@keyframes ly{from{transform:scaleY(0)}}@keyframes along{from{transform:translateX(-300px)}}@keyframes pan{from{transform:translateY(-7%)}to{transform:translateY(7%)}}@keyframes lie{from{transform:translateX(60%)}}
+</style>
+<script>(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();</script></head><body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the page</a>
+<header class="bar"><div class="g"><div class="main"><a data-copy="site.link_2" class="name" href="#top">Margin Notes Tutoring</a>
+<nav data-copy-aria-label="site.nav_aria_label" id="menu" data-nav aria-label="Main"><ul><li><a data-copy="site.link_3" href="#marked">A marked page</a></li><li><a data-copy="site.link_4" href="#subjects">Subjects</a></li><li><a data-copy="site.link_5" href="#fees">Fees</a></li><li><a data-copy="site.link_6" href="#tutors">Tutors</a></li><li><a data-copy="site.link_7" href="#contact">Contact</a></li></ul></nav></div>
+<div class="note"><a data-copy="site.button" class="btn" href="#contact" data-action="primary">Send us a paper</a></div>
+<button data-copy-aria-label="site.button_aria_label" data-menu-btn aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div></header>
+<main id="main">
+<div class="travel" id="top"><img id="pencil" src="assets/pencil.webp" width="1374" height="72" alt="" aria-hidden="true">
+<!-- section:hero -->
+<section class="hero sheet" data-section="hero" data-signature>
+<h1 class="g"><span class="main"><span data-copy="hero.span">The mark</span> <span data-copy="hero.span_2">tells you</span> <span><span data-copy="hero.span_3" class="mk" data-mk="link">what.</span></span></span> <span class="note"><span data-copy="hero.span_4" class="hand" data-write id="why">The margin tells you why.</span><img class="pen-p" src="assets/pencil-phone.webp" width="520" height="27" alt="" aria-hidden="true"></span></h1>
+<div class="g foot"><div class="main"><p data-copy="hero.text">Exam tutoring for Year 11 and 12 students in Adelaide, built on practice papers marked by hand and returned within 48 hours.</p>
+<div class="acts"><a data-copy="hero.button" class="btn" href="#contact" data-action="primary">Send us a paper</a><a data-copy="hero.link" class="text" href="#marked">See a marked page</a></div></div></div>
+</section>
+<!-- /section:hero -->
+<!-- section:marked -->
+<section class="sheet" id="marked" data-section="marked"><i class="drawn" data-thread aria-hidden="true"></i>
+<div class="g head"><div class="main"><h2 data-copy="marked.title">A mark of 61 is a fact. It isn’t advice.</h2><p data-copy="marked.text">The advice is in the margin, beside the line where the trouble began.</p><p data-copy="marked.text_2" class="eg">Example answers, written for this page to show real kinds of notes.</p></div></div>
+<article class="g row "><div class="main"><h3 data-copy="marked.heading">Mathematics</h3><p data-copy="marked.text_3" class="q">Solve 3(x − 4) = 2x + 7.</p><div class="ans"><p data-copy="marked.text_4">3x − 12 = 2x + <span class="mk" data-mk="circle">1</span></p><p data-copy="marked.text_5">x = 13</p></div></div>
+<div class="note"><p data-copy="marked.text_6" class="hand" data-write>Correct method, wrong line copied. Two marks lost to handwriting.</p><img class="mini" src="assets/pencil-phone.webp" width="520" height="27" alt="" loading="lazy" aria-hidden="true"></div></article>
+<article class="g row "><div class="main"><h3 data-copy="marked.heading_2">Biology</h3><p data-copy="marked.text_7" class="q">Describe two <span class="mk" data-mk="circle">effects</span> of warmer water on a coral reef.</p><div class="ans"><p data-copy="marked.text_8">The water is warmer <span class="mk" data-mk="under">because</span> the ocean takes in heat from the air. Currents carry warm water in as well.</p></div></div>
+<div class="note"><p data-copy="marked.text_9" class="hand" data-write>You answered a question about causes. They asked about effects.</p><img class="mini" src="assets/pencil-phone.webp" width="520" height="27" alt="" loading="lazy" aria-hidden="true"></div></article>
+<article class="g row swap"><div class="main"><h3 data-copy="marked.heading_3">English</h3><p data-copy="marked.text_10" class="q">How does the writer make the house feel alive?</p><div class="ans essay"><p data-copy="marked.text_11">The story is about a family who live in an old house.</p><p data-copy="marked.text_12">The writer uses many techniques, such as imagery.</p><p data-copy="marked.text_13" class="good"><span class="mk" data-mk="side"></span>The house breathes before anyone speaks. Its doors sigh, its stairs complain, and the family learns to listen.</p></div></div>
+<div class="note"><p data-copy="marked.text_14" class="hand" data-write>This paragraph is good. It should have been your first.</p><img class="mini" src="assets/pencil-phone.webp" width="520" height="27" alt="" loading="lazy" aria-hidden="true"></div></article>
+<article class="g row "><div class="main"><h3 data-copy="marked.heading_4">Mathematics</h3><p data-copy="marked.text_15" class="q">A tank is 2 m long, 3 m wide and 0.5 m deep. Find its volume.</p><div class="ans"><p data-copy="marked.text_16">V = 2 × 3 × 0.5</p><p data-copy="marked.text_17">V = 3 <span class="mk fixed" data-mk="under"><span class="fix">m<sup>3</sup></span></span></p></div></div>
+<div class="note"><p data-copy="marked.text_18" class="hand" data-write>Units. Again. Let’s make a habit of the last ten seconds.</p><img class="mini" src="assets/pencil-phone.webp" width="520" height="27" alt="" loading="lazy" aria-hidden="true"></div></article>
+<div class="g voice"><blockquote class="main"><p data-copy="marked.text_19">“I kept losing marks in the same place and had no idea. It was the reading time.”</p><cite data-copy="marked.cite">Hugo, Year 12</cite></blockquote></div>
+</section>
+<!-- /section:marked -->
+</div>
+<!-- section:how -->
+<section id="how" data-section="how"><div class="strip"><img data-copy-alt="how.img_alt" src="assets/notebook.webp" srcset="assets/notebook-phone.webp 800w,assets/notebook.webp 1500w" sizes="100vw" width="1500" height="1060" alt="A sharpened pencil lying on the blank page of an open notebook" loading="lazy"></div>
+<div class="cap"><h2 data-copy="how.title">Send one paper. Start from its notes.</h2></div>
+<div class="stepwrap"><i class="run" aria-hidden="true"></i><ol class="steps">
+<li><b data-copy="how.b">1</b><p data-copy="how.text">Send a practice paper you have already done, in one subject. The first is marked free.</p></li>
+<li><b data-copy="how.b_2">2</b><p data-copy="how.text_2">We return it within 48 hours with notes in the margin and a one-page summary.</p></li>
+<li><b data-copy="how.b_3">3</b><p data-copy="how.text_3">Meet the tutor who marked it. Lessons start from those notes.</p></li>
+<li><b data-copy="how.b_4">4</b><p data-copy="how.text_4">Every second week, sit another paper. We compare the margins as well as the marks.</p></li></ol></div></section>
+<!-- /section:how -->
+<!-- section:subjects -->
+<div class="pair"><section class="hold" id="subjects" data-section="subjects"><div class="sheet inner"><div class="g"><div class="main"><h2 data-copy="subjects.title">Four subjects, Years 11 and 12</h2></div></div>
+<ul><li class="g sub "><div class="main"><h3 data-copy="subjects.heading">Mathematics</h3><i class="lead" data-line="x" aria-hidden="true"></i></div><div class="note"><p data-copy="subjects.text" class="hand" data-ink>Callan Whitford</p></div></li>
+<li class="g sub green"><div class="main"><h3 data-copy="subjects.heading_2">Chemistry</h3><i class="lead" data-line="x" aria-hidden="true"></i></div><div class="note"><p data-copy="subjects.text_2" class="hand" data-ink>Dr Imogen Vasey, founder</p><p data-copy="subjects.text_3" class="hand sm" data-ink>Marks in green because red feels like shouting.</p></div></li>
+<li class="g sub "><div class="main"><h3 data-copy="subjects.heading_3">Biology</h3><i class="lead" data-line="x" aria-hidden="true"></i></div><div class="note"><p data-copy="subjects.text_4" class="hand" data-ink>Dev Ramanathan</p></div></li>
+<li class="g sub "><div class="main"><h3 data-copy="subjects.heading_4">English</h3><i class="lead" data-line="x" aria-hidden="true"></i></div><div class="note"><p data-copy="subjects.text_5" class="hand" data-ink>Ngaire Tamihana</p></div></li></ul>
+<div class="g aside"><p data-copy="subjects.text_6" class="main">Lessons are in person or online, at the same fee.</p></div></div><i class="dim" aria-hidden="true"></i></section>
+<!-- /section:subjects -->
+<!-- section:fees -->
+<section class="sheet over" id="fees" data-section="fees"><div class="g"><div class="main"><h2 data-copy="fees.title">Fees</h2></div></div>
+<ul><li class="g fee"><div class="main"><h3 data-copy="fees.heading">One-to-one lesson</h3><p data-copy="fees.text">60 minutes</p></div><p class="price"><span data-copy="fees.span">$85</span></p></li>
+<li class="g fee"><div class="main"><h3 data-copy="fees.heading_2">Lesson for two students</h3><p data-copy="fees.text_2">60 minutes</p></div><p class="price"><span data-copy="fees.span_2">$55</span> <small data-copy="fees.small">each</small></p></li>
+<li class="g fee"><div class="main"><h3 data-copy="fees.heading_3">One practice paper</h3><p data-copy="fees.text_3">marked with margin notes</p></div><p class="price"><span data-copy="fees.span_3">$40</span></p></li>
+<li class="g fee plan"><div class="main"><h3 data-copy="fees.heading_4">Eight-week paper plan</h3><p data-copy="fees.text_4">eight one-to-one lessons and four marked papers</p><p data-copy="fees.text_5" class="was">bought separately, <span>$840<i data-line="x" aria-hidden="true"></i></span></p></div><p class="price"><span data-copy="fees.span_4">$760</span></p></li></ul>
+<div class="g terms"><p data-copy="fees.text_6" class="main">Cancel a lesson with 24 hours’ notice at no charge.</p><p class="note"><a data-copy="fees.link" class="text" href="#contact">Send us a paper</a></p></div></section>
+<!-- /section:fees --></div>
+<!-- section:tutors -->
+<div class="pair"><section class="hold" id="tutors" data-section="tutors"><div class="sheet inner"><div class="g"><div class="main"><h2 data-copy="tutors.title">Each tutor takes at most 14 students</h2><p data-copy="tutors.text" class="kv">So 56 places in all. When a tutor is full, we keep a waiting list.</p></div></div>
+<ul class="places"><li class="green"><svg class="tally " viewBox="0 0 224 72" width="224" height="72" aria-hidden="true"><path style="--k:0.00" d="M6.7 6.1Q7.5 36 6.3 61.9"/><path style="--k:0.07" d="M22.5 10.0Q24.4 36 24.3 62.7"/><path style="--k:0.14" d="M38.2 6.9Q36.4 36 36.1 62.6"/><path style="--k:0.21" d="M55.1 9.6Q54.5 36 54.4 62.5"/><path style="--k:0.29" d="M0 52.9Q34 38 65 15.8"/><path style="--k:0.36" d="M88.1 9.7Q88.8 36 85.0 64.5"/><path style="--k:0.43" d="M102.8 8.0Q100.5 36 101.9 62.0"/><path style="--k:0.50" d="M119.1 9.8Q117.2 36 116.0 66.0"/><path style="--k:0.57" d="M132.3 9.8Q133.7 36 132.0 63.6"/><path style="--k:0.64" d="M79 54.6Q113 38 144 14.6"/><path style="--k:0.71" d="M164.4 7.1Q167.5 36 163.8 61.8"/><path style="--k:0.79" d="M181.6 6.9Q181.2 36 180.9 63.2"/><path style="--k:0.86" d="M198.4 6.5Q195.6 36 194.6 64.6"/><path style="--k:0.93" d="M209.9 7.3Q212.2 36 210.1 64.3"/></svg><h3 data-copy="tutors.heading">Dr Imogen Vasey</h3><p data-copy="tutors.text_2">Chemistry</p></li>
+<li class=""><svg class="tally " viewBox="0 0 224 72" width="224" height="72" aria-hidden="true"><path style="--k:0.00" d="M9.9 6.1Q5.9 36 6.7 65.3"/><path style="--k:0.07" d="M23.6 6.7Q22.2 36 21.5 63.8"/><path style="--k:0.14" d="M35.8 8.9Q39.9 36 40.2 65.1"/><path style="--k:0.21" d="M55.2 5.7Q52.0 36 55.2 65.3"/><path style="--k:0.29" d="M0 53.5Q34 38 65 17.7"/><path style="--k:0.36" d="M87.6 9.5Q86.0 36 85.5 63.7"/><path style="--k:0.43" d="M100.3 7.4Q104.2 36 101.2 61.6"/><path style="--k:0.50" d="M114.8 6.4Q118.4 36 116.3 63.0"/><path style="--k:0.57" d="M130.1 10.3Q131.6 36 130.6 61.9"/><path style="--k:0.64" d="M79 51.3Q113 38 144 13.0"/><path style="--k:0.71" d="M166.8 6.3Q163.8 36 166.0 62.8"/><path style="--k:0.79" d="M183.4 6.2Q181.1 36 182.3 63.6"/><path style="--k:0.86" d="M198.3 7.9Q194.8 36 195.6 61.8"/><path style="--k:0.93" d="M210.6 6.8Q212.9 36 212.6 64.0"/></svg><h3 data-copy="tutors.heading_2">Callan Whitford</h3><p data-copy="tutors.text_3">Mathematics</p></li>
+<li class=""><svg class="tally " viewBox="0 0 224 72" width="224" height="72" aria-hidden="true"><path style="--k:0.00" d="M5.8 6.8Q6.8 36 6.6 62.7"/><path style="--k:0.07" d="M24.8 6.3Q20.8 36 25.1 64.3"/><path style="--k:0.14" d="M40.4 7.5Q39.9 36 38.7 65.4"/><path style="--k:0.21" d="M54.2 8.0Q51.0 36 51.6 65.8"/><path style="--k:0.29" d="M0 56.4Q34 38 65 17.5"/><path style="--k:0.36" d="M86.2 8.8Q88.4 36 87.7 65.5"/><path style="--k:0.43" d="M102.1 8.7Q102.9 36 100.9 66.0"/><path style="--k:0.50" d="M119.2 6.0Q119.3 36 119.2 64.8"/><path style="--k:0.57" d="M129.8 9.9Q130.2 36 134.2 64.8"/><path style="--k:0.64" d="M79 51.4Q113 38 144 13.0"/><path style="--k:0.71" d="M166.6 8.3Q167.2 36 168.1 62.6"/><path style="--k:0.79" d="M178.6 10.0Q178.7 36 182.8 62.2"/><path style="--k:0.86" d="M197.5 9.4Q197.8 36 196.2 65.8"/><path style="--k:0.93" d="M209.6 8.8Q210.2 36 212.9 65.3"/></svg><h3 data-copy="tutors.heading_3">Ngaire Tamihana</h3><p data-copy="tutors.text_4">English</p></li>
+<li class=""><svg class="tally " viewBox="0 0 224 72" width="224" height="72" aria-hidden="true"><path style="--k:0.00" d="M7.9 8.1Q5.7 36 5.8 64.5"/><path style="--k:0.07" d="M22.9 9.8Q23.5 36 21.3 63.3"/><path style="--k:0.14" d="M39.3 8.1Q35.7 36 39.6 65.6"/><path style="--k:0.21" d="M51.0 8.2Q52.4 36 54.4 63.1"/><path style="--k:0.29" d="M0 52.4Q34 38 65 14.9"/><path style="--k:0.36" d="M89.2 6.1Q85.1 36 87.6 65.8"/><path style="--k:0.43" d="M102.1 7.7Q103.7 36 103.3 61.9"/><path style="--k:0.50" d="M118.8 6.5Q116.1 36 118.6 63.6"/><path style="--k:0.57" d="M133.4 6.4Q133.8 36 130.4 62.3"/><path style="--k:0.64" d="M79 54.0Q113 38 144 14.0"/><path style="--k:0.71" d="M166.2 9.9Q167.0 36 163.6 63.1"/><path style="--k:0.79" d="M181.2 7.9Q182.0 36 180.9 62.0"/><path style="--k:0.86" d="M194.8 9.7Q195.3 36 197.3 66.3"/><path style="--k:0.93" d="M211.6 8.8Q211.5 36 210.1 66.0"/></svg><h3 data-copy="tutors.heading_4">Dev Ramanathan</h3><p data-copy="tutors.text_5">Biology</p></li></ul>
+<div class="g"><p data-copy="tutors.text_6" class="main safe">Every tutor has a background check. Teaching rooms have glass doors, parents may sit in, and all messages to a student are copied to a parent.</p>
+<blockquote class="note"><p data-copy="tutors.text_7">“The first honest description of my daughter’s maths I had been given.”</p><cite data-copy="tutors.cite" class="by">Catherine V., parent</cite></blockquote></div></div><i class="dim" aria-hidden="true"></i></section>
+<!-- /section:tutors -->
+<!-- section:answers -->
+<section class="over" id="answers" data-section="answers"><div class="two"><img data-copy-alt="answers.img_alt" src="assets/pencils.webp" srcset="assets/pencils-phone.webp 900w,assets/pencils.webp 2000w" sizes="(max-width:767px) 100vw,66vw" width="2000" height="1180" alt="Two red pencils side by side on a dark table" loading="lazy"></div>
+<div class="first"><h2 data-copy="answers.title">Can you guarantee a grade?</h2><p data-copy="answers.text" class="no">No.</p><p data-copy="answers.text_2" class="say">We can show a student where marks are being lost and help them practise. The exam is theirs.</p></div>
+<div class="qs"><div><h3 data-copy="answers.heading">When should we start?</h3><p data-copy="answers.text_3">Two terms before the exam is comfortable. Eight weeks is workable. The final week is for sleep.</p></div>
+<div><h3 data-copy="answers.heading_2">What if one lesson a week is too much?</h3><p data-copy="answers.text_4">Then buy marked papers alone. Some students need only the notes.</p></div>
+<div><h3 data-copy="answers.heading_3">Do you teach younger students?</h3><p data-copy="answers.text_5">No. Years 11 and 12 only.</p></div></div></section>
+<!-- /section:answers --></div>
+<!-- section:contact -->
+<section class="sheet" id="contact" data-section="contact"><div class="g"><div class="main"><h2 data-copy="contact.title">Send us a paper</h2><p data-copy="contact.text">We are calm about exams. It is easier when they are someone else’s, and we try to lend it out.</p>
+<form data-mail action="mailto:papers@marginnotes.example" method="post">
+<div class="f"><label data-copy="contact.label" for="name">Your name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error"></p></div>
+<div class="f"><label data-copy="contact.label_2" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="err" id="email-error"></p></div>
+<div class="f"><label data-copy="contact.label_3" for="subject">Subject</label><select id="subject" name="subject" autocomplete="off"><option data-copy="contact.option">Mathematics</option><option data-copy="contact.option_2">Chemistry</option><option data-copy="contact.option_3">Biology</option><option data-copy="contact.option_4">English</option></select></div>
+<div class="f"><label data-copy="contact.label_4" for="message">Message</label><textarea id="message" name="message" autocomplete="off" required aria-describedby="message-error"></textarea><p class="err" id="message-error"></p></div>
+<div class="send"><button data-copy="contact.button" class="btn" type="submit">Send us a paper</button><p data-copy="contact.text_2">Opens your mail app. Attach the paper there.</p></div><p role="status"></p>
+<script type="application/json" data-copy-json="contact.form">{"name":"Please add your name.","email":"Please add an email address we can reply to.","message":"Please add a short message.","fix":"Something is missing above.","ready":"Your mail app should now be open. Attach the paper, then send it.","subject":"A practice paper to mark"}</script>
+<script>(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim() && (f.checked || !/^(radio|checkbox)$/.test(f.type))).map(f => `${(f.type === 'radio' && f.closest('fieldset')?.querySelector('legend') || form.querySelector(`label[for="${f.id}"]`)).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();</script></form></div>
+<div class="note where"><p data-copy="contact.text_3">We mark practice papers only. We don’t write, correct or edit work that will be assessed.</p><dl><dt data-copy="contact.term">Email</dt><dd><a data-copy="contact.link" href="mailto:papers@marginnotes.example">papers@marginnotes.example</a></dd><dt data-copy="contact.term_2">Phone</dt><dd><a data-copy="contact.link_2" href="tel:0855503107">(08) 5550 3107</a></dd><dt data-copy="contact.term_3">Address</dt><dd data-copy="contact.detail">Level 1, 92 Inkpen Terrace, Adelaide</dd><dt data-copy="contact.term_4">Hours</dt><dd data-copy="contact.detail_2">Monday to Thursday, 3.30pm to 8.30pm. Saturday, 9am to 1pm. Closed Friday and Sunday.</dd></dl></div></div></section>
+<!-- /section:contact -->
+<!-- section:end -->
+<section id="end" data-section="end"><blockquote><p data-copy="end.text" class="kv">“She wrote <span class="hand" data-ink>‘stop here, you have finished’</span> on my essay. I had written another page.”</p><cite data-copy="end.cite" class="by">Shreya, Year 11</cite></blockquote>
+<div class="stop" aria-hidden="true"><i></i><i></i></div><div class="rest"><img src="assets/pencil.webp" width="1374" height="72" alt="" aria-hidden="true" loading="lazy"></div></section>
+<!-- /section:end -->
+</main>
+<footer><p data-copy="site.text">Margin Notes Tutoring, Level 1, 92 Inkpen Terrace, Adelaide</p><p data-copy="site.text_2">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></footer>
+<script>
+(() => {
+  const T = Tailor, $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], root = document.documentElement;
+  const travel = $('.travel'), pen = $('#pencil'), penP = $('.pen-p'), why = $('#why'), NS = 'http://www.w3.org/2000/svg';
+  const lerp = (a, b, t) => a + (b - a) * t, io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, clamp = T.clamp;
+  // 1. Handwriting: each word is a span, so a note can be written word by word wherever its lines break.
+  const notes = $$('[data-write],[data-ink]').map(el => { const words = el.textContent.trim().split(/\s+/); el.textContent = '';
+    words.forEach((t, i) => { const s = document.createElement('span'); s.className = 'w'; if (T.phone) s.textContent = t; else for (const c of t) { const l = document.createElement('span'); l.textContent = c; s.append(l); } s.style.setProperty('--k', (i / words.length).toFixed(3)); el.append(i ? ' ' : '', s); });
+    el.classList.add('split'); return { el, ws: $$('.w', el), at: [] }; });
+  const noteOf = el => notes.find(n => n.el === el);
+  // Shows a note up to p; returns where the pencil's tip is.
+  const ink = (n, p) => { const len = n.ws.length; let tip; const f = p * len;
+    n.ws.forEach((w, i) => { const q = clamp(f - i); const cs = w.children, c = cs.length; for (let j = 0; j < c; j++) T.set(cs[j], 'opacity', q >= 1 ? '' : clamp(q * c - j).toFixed(2)); if (!c) T.set(w, 'opacity', q > 0 ? '' : '0');
+      if (n.at[i] && (f >= i || !i)) { const a = n.at[i]; tip = [a.x + a.w * q + 4, a.y + a.h * (.66 + .12 * Math.sin(q * 14) * (q < 1 ? 1 : 0))]; } }); return tip; };
+  // 2. Pencil marks, drawn to the size of the word they sit on.
+  const shape = {
+    circle: (w, h) => t => { const a = -2.3 + t * 6.9, r = 1 + .07 * t; return [w / 2 + Math.cos(a) * (w / 2 + 13) * r, h / 2 + Math.sin(a) * (h / 2 + 1) * r]; },
+    under: (w, h) => t => [w * t, h * .93 + Math.sin(t * 5) * 2],
+    link: (w, h, el) => { const phone = T.phone, x0 = w * .03, x1 = phone ? w * .97 : Math.max(w, travel.offsetWidth * .66 - el.getBoundingClientRect().left) + 26; return t => [lerp(x0, x1, t), h * .955 + Math.sin(t * 6.2) * 5 - t * 6]; },
+    side: (w, h) => t => [w - 5 + Math.sin(t * 5) * 2, h * t],
+    caret: (w, h) => t => t < .5 ? [lerp(8, 18, t * 2), lerp(h * 1.02, h * .78, t * 2)] : [lerp(18, 29, t * 2 - 1), lerp(h * .78, h * 1.02, t * 2 - 1)]
+  };
+  const marks = $$('.mk').map(el => { const s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('width', 1); s.setAttribute('height', 1); p.setAttribute('pathLength', 1); s.append(p); el.append(s); return { el, s, p, fix: $('.fix', el) }; });
+  const markOf = el => marks.find(m => m.el === el);
+  const draw = (m, t) => { T.set(m.s, 'opacity', t > 0 ? '1' : '0'); if (m.fix) T.set(m.fix, 'opacity', clamp(t * 1.4).toFixed(2)); T.set(m.p, 'strokeDasharray', t >= 1 ? 'none' : '1'); T.set(m.p, 'strokeDashoffset', t >= 1 ? '0' : (1 - t).toFixed(4)); const q = m.fn(clamp(t)); return [m.x + q[0], m.y + q[1]]; };
+  // 3. The timeline: rows of work, in scroll pixels, measured on load and on resize.
+  const rows = $$('.row').map(el => ({ el, marks: $$('.mk', el).map(markOf), note: noteOf($('.hand', el)) }));
+  const link = markOf($('.hero .mk')), whyN = noteOf(why), drawn = $('.drawn'), essay = $$('.essay p');
+  let intro = 0, M = null, played = false;
+  const box = (e, o) => { const r = e.getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height }; };
+  T.measured(() => { const o = travel.getBoundingClientRect(), wide = !T.phone;
+    essay.forEach(e => T.set(e, 'transform', ''));
+    for (const m of marks) { const b = box(m.el, o); m.x = b.x; m.y = b.y; m.fn = shape[m.el.dataset.mk](m.el.offsetWidth, m.el.offsetHeight, m.el); let d = ''; for (let i = 0; i <= 40; i++) { const q = m.fn(i / 40); d += (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); } m.p.setAttribute('d', d); }
+    for (const n of notes) n.at = n.ws.map(w => box(w, o));
+    const top = travel.offsetTop, vh = T.vh, mx = o.width * .66, r0 = box(rows[0].el, o);
+    const start = whyN.at.at(-1), y0 = start.y + start.h + 30, y1 = r0.y - vh * .02;
+    drawn.style.top = (y0 - $('#marked').offsetTop) + 'px'; drawn.style.height = (y1 - y0) + 'px';
+    for (const r of rows) { const b = box(r.el, o), mid = top + b.y + b.h / 2; r.a = mid - vh * 1.0; r.b = mid - vh * .52; }
+    M = { mx, y0, y1, w: pen.offsetWidth || 700, h: 0 }; if (essay.length === 3) { const [a, b, c] = essay.map(e => box(e, o)); M.up = a.y - c.y; M.down = c.h + (b.y - a.y - a.h); }
+    M.w = Math.min(820, Math.max(560, T.vw * .48)); M.h = M.w * 72 / 1374; pen.classList.toggle('on', wide);
+    if (!wide) phoneRest(); });
+  const put = (tip, turn = 0, lift = 0) => T.set(pen, 'transform', `translate3d(${(tip[0] - M.w).toFixed(1)}px,${(tip[1] - M.h * .437 - lift).toFixed(1)}px,0) rotate(${(228 + turn).toFixed(2)}deg)`);
+  const go = (a, b, t) => { const e = io(clamp(t)); return [lerp(a[0], b[0], e), lerp(a[1], b[1], e), Math.sin(e * Math.PI)]; };
+  function scene(y, done) { if (!M) return;
+    // the first screen, by the clock
+    const u = done ? 1 : intro; const t1 = draw(link, clamp((u - .1) / .3)), t2 = ink(whyN, clamp((u - .46) / .54));
+    let tip = u < .1 ? [t1[0], t1[1]] : u < .4 ? t1 : u < .46 ? go(t1, t2, (u - .4) / .06) : t2, turn = Math.sin(u * 40) * (u < 1 ? 2.5 : 0), lift = u < .1 ? (1 - u / .1) * 120 : 0;
+    // then by the scroll: down the margin, and row by row
+    const a0 = rows[0].a, s1 = T.vh * .1; let k = 0; const home = tip;
+    if (!done) { const q = clamp((y - s1) / Math.max(1, a0 - s1)); k = q;
+      if (y > 2 && u >= 1) { const from = tip; if (y < s1) { const g = go(from, [M.mx, M.y0], y / s1); tip = g; turn = g[2] * 8; } else tip = [M.mx, lerp(M.y0, M.y1, q)]; } }
+    T.set(drawn, 'transform', `scaleY(${k.toFixed(4)})`);
+    rows.forEach((r, i) => { const p = done ? 1 : clamp((y - r.a) / (r.b - r.a)); const n = r.marks.length; let m; const prev = tip;
+      r.marks.forEach((mk, j) => { const l = .24 / n, q = clamp((p - .2 - j * l) / (l * .8)), at = draw(mk, q); if (p > .2 + j * l || !j) m = at; });
+      const nt = ink(r.note, clamp((p - .54) / .46));
+      if (p > 0) { if (p < .2) { const g = go(prev, m, p / .2); tip = g; turn = g[2] * 10; lift = g[2] * 26; } else if (p < .44) { tip = m; turn = Math.sin(p * 90) * 2; lift = 0; } else if (p < .54) { const g = go(m, nt, (p - .44) / .1); tip = g; turn = g[2] * 6; lift = g[2] * 14; } else { tip = nt; turn = p < 1 ? Math.sin(p * 120) * 2.5 : 0; lift = 0; } }
+      if (r.el.classList.contains('swap') && essay.length === 3) { const v = done ? 1 : io(clamp((y - r.b) / (T.vh * .2))); T.set(essay[2], 'transform', v ? `translate3d(0,${(M.up * v).toFixed(1)}px,0)` : ''); for (const e of essay.slice(0, 2)) T.set(e, 'transform', v ? `translate3d(0,${(M.down * v).toFixed(1)}px,0)` : ''); } });
+    put(done ? home : tip, done ? 0 : turn, done ? 0 : lift); }
+  // phones: the first note is written once by the browser's own animation, the rest by CSS from the scroll
+  function phoneRest() { const o = $('.hero h1 .note').getBoundingClientRect(), a = whyN.ws.map(w => { const r = w.getBoundingClientRect(); return [r.left - o.left, r.top - o.top, r.width, r.height]; }), l = a.at(-1), H = 300 * 27 / 520;
+    const at = (x, y) => `translate(${(x - 300).toFixed(1)}px,${(y - H * .437).toFixed(1)}px) rotate(195deg)`; penP.style.transform = at(l[0] + l[2] + 3, l[1] + l[3] * .7);
+    marks.forEach(m => { T.set(m.p, 'strokeDasharray', 'none'); T.set(m.s, 'opacity', ''); if (m.fix) T.set(m.fix, 'opacity', ''); }); notes.forEach(n => n.ws.forEach(w => { T.set(w, 'opacity', ''); [...w.children].forEach(c => T.set(c, 'opacity', '')); }));
+    if (played || T.calm) return; played = true; const D = 2100, N = a.length;
+    penP.animate(a.flatMap((w, i) => [{ transform: at(w[0], w[1] + w[3] * .7), offset: (i + .1) / N }, { transform: at(w[0] + w[2], w[1] + w[3] * .7), offset: (i + .9) / N }]).concat({ transform: penP.style.transform, offset: 1 }), { duration: D, delay: 250, fill: 'backwards' });
+    whyN.ws.forEach((w, i) => w.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D / N * .8, delay: 250 + D * i / N, fill: 'backwards' })); }
+  T.add(travel, s => { if (s.phone) return; if (s.y > s.vh * .3) intro = 1; scene(s.y, s.calm); }, { pad: .1 });
+  T.tick($('.hero'), dt => { if (T.phone || intro >= 1 || !M) return; intro = Math.min(1, intro + dt / 3.1); scene(T.y, false); });
+  // 4. The smaller moments, wide screens (phones use the CSS versions)
+  const still = s => s.phone || s.calm;
+  $$('[data-line]').forEach(el => T.add(el, s => T.set(el, 'transform', still(s) ? '' : `scaleX(${s.map(.86, .56).toFixed(4)})`)));
+  notes.filter(n => n.el.hasAttribute('data-ink')).forEach(n => T.add(n.el, s => ink(n, still(s) ? 1 : s.map(.8, .5))));
+  T.cover($('#subjects'), $('#fees')); T.cover($('#tutors'), $('#answers'));
+  T.rise($('#subjects .inner')); T.rise($('#fees')); T.rise($('#tutors .inner')); T.rise($('#contact'), .1);
+  $$('.sub').forEach(el => { const h = $('h3', el); T.add(el, s => T.set(h, 'transform', still(s) ? '' : `translate3d(${(-(1 - T.ease(s.map(1, .55))) * .3 * s.vw).toFixed(1)}px,0,0)`)); });
+  $$('.fee').forEach(el => { const h = $('.price span', el); T.add(el, s => T.set(h, 'transform', still(s) ? '' : `translate3d(${((1 - T.ease(s.map(1, .55))) * .3 * s.vw).toFixed(1)}px,0,0)`)); });
+  $$('.places li').forEach((el, i) => T.add(el.parentElement, s => T.set(el, 'transform', still(s) ? '' : `translate3d(0,${((1 - T.ease(s.map(1 - i * .04, .5 - i * .04))) * (90 + i * 50)).toFixed(1)}px,0)`)));
+  $$('.steps li').forEach((el, i) => T.add(el.parentElement, s => T.set(el, 'transform', still(s) ? '' : `translate3d(0,${((1 - T.ease(s.map(1 - i * .05, .55 - i * .05))) * (70 + i * 45)).toFixed(1)}px,0)`)));
+  const endq = $('#end blockquote'); T.add($('#end'), s => T.set(endq, 'transform', still(s) ? '' : `translate3d(0,${((1 - s.map(1, .35)) * 110).toFixed(1)}px,0)`));
+  const run = $('.run'); T.add(run, s => T.set(run, 'transform', still(s) ? '' : `scaleX(${s.map(.92, .4).toFixed(4)})`));
+  const strip = $('.strip'), nb = $('.strip img'); T.add(strip, s => T.set(nb, 'transform', still(s) ? '' : `translate3d(0,${((s.map(1, -.6) - .5) * .3 * s.h).toFixed(1)}px,0)`));
+  $$('.tally').forEach((t, i) => { const ps = $$('path', t); T.add(t.parentElement, s => { const p = still(s) ? 99 : s.map(.88, .42) * 14; ps.forEach((e, j) => T.set(e, 'opacity', p > j + .4 ? '' : '0')); }); });
+  const ans = $('#answers'), two = $('.two img'); T.add(ans, s => T.set(two, 'transform', still(s) ? '' : `translate3d(${((1 - s.map(1, -.5)) * 150 - 40).toFixed(1)}px,${(-s.map(1, -.5) * 40).toFixed(1)}px,0) scale(1.06)`));
+  const rest = $('.rest img'), st = $$('.stop i'); T.add($('.stop'), s => { const p = still(s) ? 1 : s.map(1, .66); st.forEach((e, i) => T.set(e, 'transform', `scaleX(${clamp(p * 1.5 - i * .5).toFixed(4)})`)); T.set(rest, 'transform', still(s) ? '' : `translate3d(${((1 - T.ease(s.map(1.02, .7))) * 70).toFixed(2)}%,0,0)`); });
+})();
+</script></body></html>

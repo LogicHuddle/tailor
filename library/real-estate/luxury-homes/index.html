@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-copy="site.title">Thornquist Vale, private house sales in Santa Barbara</title>
+<meta data-copy-content="site.description" name="description" content="A three-person agency in Santa Barbara that represents no more than eight houses at once and shows each one at the hour its light is best.">
+<meta name="theme-color" content="#F3F0EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232F5C6B'/%3E%3Cpath d='M12 6h12l-4 20H8z' fill='%23F3F0EA'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@200..600&family=Ysabeau+Office:wght@200..700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--ground:#F3F0EA;--surface:#FFFFFF;--ink:#20262A;--accent:#2F5C6B;--on-accent:#FFFFFF;--ink-2:#50595F;--surface-2:#E9E5DC;--late:#E8E1D4;--rule:#CFC9BD;--on-soft:#DCE7EA;--sun:#FFFDF6;--floor:#DAD4C7;
+  --display:'Ysabeau','Gill Sans',sans-serif;--body:'Ysabeau Office','Gill Sans',sans-serif;
+  --bar:76px;--side:clamp(20px,5vw,96px);--out:cubic-bezier(.16,1,.3,1);--ui:cubic-bezier(.23,1,.32,1)}
+html{background:var(--ground);scroll-padding-top:var(--bar)}
+body{background:var(--ground);color:var(--ink);font:450 19px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:300;letter-spacing:-.025em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(42px,5.6vw,92px)}
+h1,h2,h3{font-variant-numeric:lining-nums}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+#contact :focus-visible{outline-color:#fff}
+.skip{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:600;border:0;cursor:pointer;transition:transform .16s var(--ui),background-color .16s}
+.btn:active{transform:scale(.97)}
+.line{display:inline-flex;align-items:center;min-height:52px;font-weight:600;text-underline-offset:6px;text-decoration-thickness:1px}
+@media(hover:hover){.btn:hover{background:#244955}.line:hover{text-decoration-thickness:2px}}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:20;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 var(--side);background:var(--ground)}
+.mark{display:flex;align-items:center;min-height:48px;font:500 clamp(20px,1.9vw,27px)/1.05 var(--display);letter-spacing:-.01em;text-decoration:none;min-width:0}
+#menu{display:flex;align-items:center;gap:clamp(18px,2.2vw,36px)}
+#menu ul{display:flex;gap:clamp(18px,2.2vw,36px)}
+#menu li a{display:flex;align-items:center;min-height:48px;text-decoration:none;font-weight:500;font-size:18px;text-underline-offset:7px}
+#menu li a[aria-current],#menu li a:hover{text-decoration:underline}
+#menu .btn{min-height:46px;padding:8px 20px;font-size:17px}
+[data-menu-btn]{align-items:center;min-height:48px;padding:0 0 0 16px;background:none;border:0;font-weight:600;flex:none;cursor:pointer}
+@media(max-width:999px){
+  :root{--bar:64px}
+  #menu{background:var(--ground);flex-direction:column;align-items:stretch;gap:24px;padding:20px var(--side) 40px;z-index:19}
+  #menu ul{flex-direction:column;gap:0}
+  #menu li a{min-height:66px;border-bottom:1px solid var(--rule);font:300 34px/1 var(--display)}
+  #menu .btn{min-height:56px;font-size:19px}}
+
+/* 1. the day. As written: a plain list of pictures standing square. The stage is added below for wide screens. */
+.wall{position:relative;padding:0 var(--side)}
+.lean{position:relative;overflow:clip;aspect-ratio:6/5}
+.lean img{width:100%;height:100%;object-fit:cover}
+.glow,.bars{position:absolute;inset:0;opacity:0}
+.glow{background:var(--sun)}
+.bars{--b:clamp(6px,.8vw,12px);background:linear-gradient(var(--late),var(--late)) 33.3% 0/var(--b) 100% no-repeat,linear-gradient(var(--late),var(--late)) 66.7% 0/var(--b) 100% no-repeat,linear-gradient(var(--late),var(--late)) 0 42%/100% var(--b) no-repeat}
+.shade-of-day{position:absolute;inset:0;background:var(--late);opacity:0}
+h1{font-size:clamp(42px,5.5vw,104px);line-height:.97;letter-spacing:-.035em}
+.f0 .words>p{max-width:33em;margin-top:clamp(14px,2vw,30px);font-size:clamp(18px,1.5vw,23px)}
+.acts{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:clamp(16px,2.2vw,34px)}
+.hour{font:250 clamp(76px,11vw,200px)/.84 var(--body);letter-spacing:-.055em;margin-left:-.04em}
+.house h2{font-size:clamp(32px,3.5vw,62px);font-weight:400;letter-spacing:-.02em;margin:clamp(24px,3.3vw,56px) 0 10px}
+.house p:not(.hour){font-size:clamp(18px,1.5vw,23px)}
+.house .price{font-weight:600;margin-top:6px}
+.note{font-size:18px;color:var(--ink-2)}
+.ruler{display:none}
+.lean{animation:none}
+.js:not(.calm) .f0 .lean{animation:sunup 1.7s var(--out) .1s backwards}
+.js:not(.calm) .f0 .glow{animation:clear 1.5s ease-in-out .15s backwards}
+.js:not(.calm) .f0 .bars{animation:clear 1.5s ease-in-out .3s backwards}
+@keyframes sunup{from{transform:skewX(32deg) scaleX(.5)}}
+@keyframes clear{from{opacity:1}}
+@media(min-width:768px){
+  .wall{display:grid;grid-template-columns:1fr 1fr;gap:70px 5vw;padding-bottom:80px}
+  .f0,.foot{grid-column:1/-1}
+  .f0{display:grid;grid-template-columns:46vw 1fr;gap:5vw;align-items:center}
+  .house .hour{margin-top:28px}
+  /* the stage */
+  .js:not(.calm) .day{height:620vh}
+  .js:not(.calm) .wall{display:block;position:sticky;top:var(--bar);height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));padding:0;overflow:clip;--pw:min(46vw,calc((100svh - var(--bar) - 190px)*1.2))}
+  .js:not(.calm) .frame{position:absolute;inset:0 0 150px;display:block}
+  .js:not(.calm) .house{visibility:hidden}
+  .js:not(.calm) .patch{position:absolute;left:0;top:50%;width:var(--pw);margin-top:calc(var(--pw)/-2.4);will-change:transform}
+  .js:not(.calm) .words{position:absolute;left:57vw;width:38vw;top:50%;translate:0 -50%}
+  .js:not(.calm) .late-side .words{left:var(--side)}
+  .js:not(.calm) .house .hour{margin-top:0}
+  .js:not(.calm) .foot{position:absolute;left:var(--side);right:var(--side);bottom:18px}
+  .js:not(.calm) .ruler{display:block;position:relative;height:72px;margin-bottom:12px}
+  .ticks{position:absolute;inset:0 0 auto;height:10px;background:repeating-linear-gradient(90deg,#9A968C 0 1px,transparent 1px calc((100% - 1px)/28))}
+  .ruler button{position:absolute;top:0;translate:-50% 0;min-width:48px;height:60px;padding:22px 4px 0;background:none;border:0;font-size:19px;font-weight:500;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+  .ruler button:last-of-type{translate:-100% 0;padding-right:0;text-align:right}
+  .ruler button::before{content:"";position:absolute;left:50%;top:0;width:1px;height:18px;background:var(--ink-2)}
+  .ruler button:last-of-type::before{left:auto;right:0}
+  .ruler button[aria-current]{color:var(--accent);font-weight:700}
+  .ruler button:hover{color:var(--ink)}
+  .now{position:absolute;left:0;top:-9px;width:3px;height:30px;margin-left:-1px;background:var(--accent);z-index:1}
+}
+@media(max-width:767px){
+  .wall{display:flex;flex-direction:column;padding-bottom:50px}
+  .foot{order:1;margin-top:64px}.house{order:2;margin-top:44px}
+  .f0{padding-top:6px}
+  .f0 .lean{aspect-ratio:1.36}.f0 .words{margin-top:24px}
+  .f0 .words>p{line-height:1.4}
+  .house .hour{font-size:92px;margin-top:22px}
+  .f0 .btn{width:100%}
+  :where(.native) .house .lean{animation:pass linear both;animation-timeline:view()}
+  :where(.native) .house .glow{animation:pale linear both;animation-timeline:view()}
+  :where(.native) .house .bars{animation:pale linear both;animation-timeline:view()}
+}
+@keyframes pass{0%{transform:skewX(24deg) scaleX(.55)}40%,66%{transform:none}100%{transform:skewX(-20deg) scaleX(.6)}}
+@keyframes pale{0%,8%{opacity:1}36%,70%{opacity:0}100%{opacity:.9}}
+
+/* 2. the eight */
+.eight{padding:clamp(80px,11vw,170px) var(--side) clamp(80px,10vw,160px)}
+.eight .top{display:grid;grid-template-columns:1.35fr 1fr;gap:5vw;align-items:end;margin-bottom:clamp(36px,5vw,76px)}
+.eight .top p{max-width:32em}
+.list{position:relative;border-top:1px solid var(--rule)}
+.list li{position:relative;display:grid;grid-template-columns:16% 41% 1fr auto;gap:2vw;align-items:baseline;min-height:clamp(74px,6.4vw,104px);padding:clamp(16px,1.5vw,26px) clamp(0px,1.5vw,26px);border-bottom:1px solid var(--rule)}
+.when{font-size:clamp(20px,1.7vw,27px);font-weight:300}
+.name{font:400 clamp(25px,2.5vw,42px)/1.08 var(--display);letter-spacing:-.015em}
+.cost{font-size:clamp(20px,1.7vw,27px);font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.taken .when{color:var(--accent);font-weight:700;font-size:19px}
+.taken .name,.taken .cost,.what{color:var(--ink-2)}
+.band{display:none}
+@media(min-width:768px){.js:not(.calm) .band{display:block;position:absolute;left:0;right:0;top:0;height:clamp(74px,6.4vw,104px);background:var(--surface)}}
+@media(max-width:767px){
+  .eight .top{grid-template-columns:1fr;gap:20px}
+  .list li{grid-template-columns:1fr auto;gap:2px 16px;padding:18px 0}
+  .when{grid-row:1;grid-column:1}.cost{grid-row:1;grid-column:2}.name,.what{grid-column:1/-1}.name{font-size:30px}
+  .list li::before{content:"";position:absolute;inset:0 calc(var(--side)*-1);background:var(--surface);opacity:0}
+  .list li>span{position:relative}
+  :where(.native) .list li::before{animation:lit linear both;animation-timeline:view();animation-range:cover 25% cover 75%}}
+@keyframes lit{0%,100%{opacity:0}40%,60%{opacity:1}}
+
+/* 3. selling */
+.selling{background:var(--surface-2);padding:clamp(80px,10vw,160px) var(--side)}
+.work{display:grid;grid-template-columns:52fr 38fr;gap:6vw;margin-top:clamp(20px,3vw,50px)}
+.plan-box{position:sticky;top:calc(var(--bar) + 5vh);align-self:start}
+.plan{width:100%;height:auto;max-width:calc((100svh - var(--bar) - 190px)*1.36)}
+.sun{transform-origin:0 380px;transform:skewX(-34deg) scaleY(1.05)}
+blockquote{font:400 clamp(24px,2vw,32px)/1.25 var(--display);letter-spacing:-.01em}
+cite{display:block;margin-top:8px;font:500 18px/1.4 var(--body);letter-spacing:0;color:var(--ink-2)}
+.plan-box blockquote{margin-top:22px;max-width:26em}
+.steps li{padding:clamp(26px,7vh,72px) 0;border-top:1px solid #BDB7AA;display:grid;grid-template-columns:2.6em 1fr;font-size:clamp(20px,1.75vw,28px);line-height:1.35}
+.steps li:first-child{border-top:0;padding-top:0}
+.steps b{font-weight:300;color:var(--accent);font-size:1.5em;line-height:.95}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:5vw;margin-top:clamp(60px,8vw,130px)}
+.terms h3{font:300 clamp(44px,5vw,84px)/1 var(--body);letter-spacing:-.04em;margin-bottom:12px}
+.terms p{max-width:22em}
+.sixty{overflow:clip;height:clamp(80px,11vw,170px);margin-top:clamp(34px,4vw,60px)}
+.sixty div{height:100%;overflow:clip}
+.sixty i{display:block;height:100%;background:linear-gradient(90deg,transparent 20%,var(--late) 20% 62%,transparent 62%) 0 20%/calc(100%/60) 26% repeat-x,linear-gradient(90deg,var(--ink-2) 0 82%,transparent 82%) 0 0/calc(100%/60) 100% repeat-x}
+@media(max-width:767px){
+  .work{grid-template-columns:1fr;gap:34px}.plan-box{position:static}.plan{max-width:none}
+  .steps li{padding:22px 0}
+  .terms{grid-template-columns:1fr;gap:34px}
+  :where(.native) .sun{animation:swing linear both;animation-timeline:--plan}
+  .plan-box{view-timeline:--plan}
+  .sixty{view-timeline:--sixty}
+  :where(.native) .sixty div{animation:from-left linear both;animation-timeline:--sixty;animation-range:entry 20% cover 60%}
+  :where(.native) .sixty i{animation:from-right linear both;animation-timeline:--sixty;animation-range:entry 20% cover 60%}}
+@keyframes swing{0%{transform:skewX(48deg) scaleY(1.2)}50%{transform:skewX(0) scaleY(.6)}100%{transform:skewX(-48deg) scaleY(1.2)}}
+@keyframes from-left{from{transform:translateX(-100%)}}
+@keyframes from-right{from{transform:translateX(100%)}}
+
+/* 4. a viewing */
+.visit{padding:clamp(80px,10vw,160px) var(--side)}
+.visit .top{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:end}
+.visit .top p{font-size:clamp(20px,1.75vw,28px);line-height:1.35;max-width:24em}
+.view{position:relative;overflow:clip;margin:clamp(30px,4vw,64px) 0 14px;aspect-ratio:2.1}
+.view img{width:100%;height:100%;object-fit:cover}
+.view i{position:absolute;inset:0 -24% 0 -24%;background:var(--ink);opacity:.62;transform:translateX(50%) skewX(-14deg)}
+.asks{display:grid;grid-template-columns:38fr 52fr;gap:6vw;margin-top:clamp(50px,7vw,110px)}
+.asks dl{display:grid;grid-template-columns:1fr 1fr;gap:36px 4vw}
+.asks dt{font-weight:650;margin-bottom:6px}
+.asks dd{color:var(--ink-2)}
+@media(max-width:767px){.visit .top,.asks,.asks dl{grid-template-columns:1fr;gap:24px}.view{aspect-ratio:1.2;margin-inline:calc(var(--side)*-1);view-timeline:--view}
+  :where(.native) .view i{animation:draw-back linear both;animation-timeline:--view;animation-range:cover 15% cover 80%}}
+@keyframes draw-back{from{transform:translateX(0) skewX(-14deg)}to{transform:translateX(100%) skewX(-14deg)}}
+
+/* 5. partners */
+.partners{background:var(--surface);padding:clamp(80px,10vw,160px) var(--side)}
+.partners h2{max-width:15em;font-size:clamp(36px,4.4vw,74px);line-height:1.04}
+.tape{overflow:clip;height:46px;margin:clamp(40px,5vw,80px) 0 clamp(30px,3vw,48px)}
+.tape div{height:100%;overflow:clip}
+.tape i{display:block;height:100%;background:
+  linear-gradient(var(--accent),var(--accent)) 100% 0/9px 100% no-repeat,
+  repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px calc(100%/12)) 0 0/100% 30px no-repeat,
+  repeating-linear-gradient(90deg,var(--ink-2) 0 1px,transparent 1px calc(100%/120)) 0 0/100% 14px no-repeat,var(--ground)}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}
+.people h3{font-size:clamp(32px,3.1vw,52px);font-weight:400}
+.people .role{font-weight:650;margin:10px 0 4px}
+.people li p:last-child{color:var(--ink-2);max-width:20em}
+.also{display:grid;grid-template-columns:52fr 38fr;gap:6vw;margin-top:clamp(50px,6vw,100px);align-items:start}
+.also ul li+li{margin-top:12px}
+@media(max-width:767px){.people,.also{grid-template-columns:1fr;gap:30px}.tape{view-timeline:--tape}
+  :where(.native) .tape div{animation:from-left linear both;animation-timeline:--tape;animation-range:entry 20% cover 62%}
+  :where(.native) .tape i{animation:from-right linear both;animation-timeline:--tape;animation-range:entry 20% cover 62%}}
+
+/* 6. contact */
+.contact{background:var(--accent);color:var(--on-accent);padding:clamp(76px,8vw,130px) var(--side)}
+.contact .in{display:grid;grid-template-columns:44fr 46fr;gap:6vw}
+.contact p.lead{margin:22px 0 34px;max-width:28em}
+.contact dt{color:var(--on-soft);font-size:18px}
+.contact dd{margin-bottom:16px}
+.contact dd a{display:inline-flex;align-items:center;min-height:44px;font-size:clamp(21px,1.8vw,28px);font-weight:500;text-underline-offset:6px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;align-content:start}
+form .full{grid-column:1/-1}
+label{display:block;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:54px;padding:12px 16px;background:var(--surface);color:var(--ink);border:2px solid var(--surface);border-radius:0;font-size:19px}
+textarea{min-height:140px;resize:vertical;display:block}
+[aria-invalid]{border-color:var(--ink);box-shadow:inset 6px 0 0 var(--ink)}
+.err{font-weight:600;min-height:0}.err:not(:empty){margin-top:6px}
+.contact .btn{background:var(--ground);color:var(--ink)}
+@media(hover:hover){.contact .btn:hover{background:#fff}}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+footer{padding:40px var(--side) 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px}
+footer p{max-width:44em}footer a{text-underline-offset:4px;display:inline-block;padding:11px 0;margin:-11px 0}
+@media(max-width:767px){.contact .in{grid-template-columns:1fr;gap:34px}form{grid-template-columns:1fr}.contact .btn{width:100%}}
+</style>
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the houses</a>
+<header class="bar">
+  <a data-copy="site.link_2" class="mark" href="#top">Thornquist Vale</a>
+  <button data-copy="site.button" type="button" data-menu-btn aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav data-copy-aria-label="site.nav_aria_label" id="menu" data-nav aria-label="Main">
+    <ul>
+      <li><a data-copy="site.link_3" href="#eight">The eight</a></li>
+      <li><a data-copy="site.link_4" href="#selling">Selling with us</a></li>
+      <li><a data-copy="site.link_5" href="#partners">The partners</a></li>
+    </ul>
+    <a data-copy="site.button_2" class="btn" href="#contact">Arrange a viewing</a>
+  </nav>
+</header>
+<main id="main">
+<!-- section:hero -->
+<section class="day" id="top" data-section="hero" data-signature>
+  <div class="wall">
+    <i class="shade-of-day" aria-hidden="true"></i>
+      <article class="frame f0">
+        <figure class="patch"><div class="lean"><picture><source media="(max-width: 767px)" srcset="assets/hall-phone.webp"><img data-copy-alt="hero.img_alt" src="assets/hall.webp" alt="Low sun through a tall window, throwing its shape and the shadow of a small tree on a plaster wall" width="1000" height="833" fetchpriority="high"></picture><i class="glow" aria-hidden="true"></i><i class="bars" aria-hidden="true"></i></div></figure>
+        <div class="words">
+          <h1 data-copy="hero.title">Eight houses, each shown at its best hour.</h1>
+          <p data-copy="hero.text">A three-person agency in Santa Barbara that represents no more than eight houses at once and shows each one at the hour its light is best.</p>
+          <div class="acts"><a data-copy="hero.button" class="btn" data-action="primary" href="#contact">Arrange a private viewing</a><a data-copy="hero.link" class="line" href="#eight">See the eight houses</a></div>
+        </div>
+      </article>
+      <article class="frame house">
+        <figure class="patch"><div class="lean"><picture><source media="(max-width: 767px)" srcset="assets/saltgrass-phone.webp"><img data-copy-alt="hero.img_alt_2" src="assets/saltgrass.webp" alt="Morning mist over surf below a grassy coastal slope" width="1100" height="917" loading="lazy"></picture><i class="glow" aria-hidden="true"></i><i class="bars" aria-hidden="true"></i></div></figure>
+        <div class="words">
+          <p data-copy="hero.text_2" class="hour">7am</p>
+          <h2 data-copy="hero.title_2">Saltgrass House</h2>
+          <p data-copy="hero.text_3">4 bedrooms, cedar and glass above the beach</p>
+          <p data-copy="hero.text_4" class="price">$6,400,000</p>
+        </div>
+      </article>
+      <article class="frame house">
+        <figure class="patch"><div class="lean"><picture><source media="(max-width: 767px)" srcset="assets/lemon-walk-phone.webp"><img data-copy-alt="hero.img_alt_3" src="assets/lemon-walk.webp" alt="Old stucco wall with tall shutters and a small planted balcony" width="1000" height="833" loading="lazy"></picture><i class="glow" aria-hidden="true"></i><i class="bars" aria-hidden="true"></i></div></figure>
+        <div class="words">
+          <p data-copy="hero.text_5" class="hour">9am</p>
+          <h2 data-copy="hero.title_3">The Lemon Walk</h2>
+          <p data-copy="hero.text_6">5 bedrooms, 1920s stucco with 40 lemon trees</p>
+          <p data-copy="hero.text_7" class="price">$7,850,000</p>
+        </div>
+      </article>
+      <article class="frame house">
+        <figure class="patch"><div class="lean"><picture><source media="(max-width: 767px)" srcset="assets/cinder-court-phone.webp"><img data-copy-alt="hero.img_alt_4" src="assets/cinder-court.webp" alt="Corner of a poured-concrete wall in full sun" width="1000" height="833" loading="lazy"></picture><i class="glow" aria-hidden="true"></i><i class="bars" aria-hidden="true"></i></div></figure>
+        <div class="words">
+          <p data-copy="hero.text_8" class="hour">Noon</p>
+          <h2 data-copy="hero.title_4">Cinder Court</h2>
+          <p data-copy="hero.text_9">3 bedrooms, a poured-concrete house around one oak</p>
+          <p data-copy="hero.text_10" class="price">$5,200,000</p>
+        </div>
+      </article>
+      <article class="frame house late-side">
+        <figure class="patch"><div class="lean"><picture><source media="(max-width: 767px)" srcset="assets/upper-fallow-phone.webp"><img data-copy-alt="hero.img_alt_5" src="assets/upper-fallow.webp" alt="A path through long summer grass under a tree" width="1100" height="917" loading="lazy"></picture><i class="glow" aria-hidden="true"></i><i class="bars" aria-hidden="true"></i></div></figure>
+        <div class="words">
+          <p data-copy="hero.text_11" class="hour">3pm</p>
+          <h2 data-copy="hero.title_5">Upper Fallow</h2>
+          <p data-copy="hero.text_12">4 bedrooms on 11 acres of meadow</p>
+          <p data-copy="hero.text_13" class="price">$8,900,000</p>
+        </div>
+      </article>
+      <article class="frame house late-side">
+        <figure class="patch"><div class="lean"><picture><source media="(max-width: 767px)" srcset="assets/glass-stair-phone.webp"><img data-copy-alt="hero.img_alt_6" src="assets/glass-stair.webp" alt="Oak stairs beside a glass balustrade" width="1000" height="833" loading="lazy"></picture><i class="glow" aria-hidden="true"></i><i class="bars" aria-hidden="true"></i></div></figure>
+        <div class="words">
+          <p data-copy="hero.text_14" class="hour">4pm</p>
+          <h2 data-copy="hero.title_6">The Glass Stair</h2>
+          <p data-copy="hero.text_15">3 bedrooms on four half-levels</p>
+          <p data-copy="hero.text_16" class="price">$4,750,000</p>
+        </div>
+      </article>
+      <article class="frame house late-side">
+        <figure class="patch"><div class="lean"><picture><source media="(max-width: 767px)" srcset="assets/pelican-ledge-phone.webp"><img data-copy-alt="hero.img_alt_7" src="assets/pelican-ledge.webp" alt="Low sun over a calm sea, seen from a rocky ledge" width="1100" height="917" loading="lazy"></picture><i class="glow" aria-hidden="true"></i><i class="bars" aria-hidden="true"></i></div></figure>
+        <div class="words">
+          <p data-copy="hero.text_17" class="hour">Sunset</p>
+          <h2 data-copy="hero.title_7">Pelican Ledge</h2>
+          <p data-copy="hero.text_18">5 bedrooms, terraces facing west</p>
+          <p data-copy="hero.text_19" class="price">$11,300,000</p>
+        </div>
+      </article>
+    <div class="foot">
+      <div data-copy-aria-label="hero.div_aria_label" class="ruler" role="group" aria-label="Hours of the day">
+        <i class="ticks" aria-hidden="true"></i><i class="now" aria-hidden="true"></i>
+        <button type="button" style="left:10.71%"><span data-copy="hero.span">7am</span><span data-copy="hero.span_2" class="sr">, Saltgrass House</span></button>
+        <button type="button" style="left:25%"><span data-copy="hero.span_3">9am</span><span data-copy="hero.span_4" class="sr">, The Lemon Walk</span></button>
+        <button type="button" style="left:46.43%"><span data-copy="hero.span_5">Noon</span><span data-copy="hero.span_6" class="sr">, Cinder Court</span></button>
+        <button type="button" style="left:67.86%"><span data-copy="hero.span_7">3pm</span><span data-copy="hero.span_8" class="sr">, Upper Fallow</span></button>
+        <button type="button" style="left:75%"><span data-copy="hero.span_9">4pm</span><span data-copy="hero.span_10" class="sr">, The Glass Stair</span></button>
+        <button type="button" style="left:100%"><span data-copy="hero.span_11">Sunset</span><span data-copy="hero.span_12" class="sr">, Pelican Ledge</span></button>
+      </div>
+      <p data-copy="hero.text_20" class="note">Example listings. The homes and places in these photos are stand-ins, and are not for sale.</p>
+    </div>
+  </div>
+</section>
+<!-- /section:hero -->
+<!-- section:eight -->
+<section class="eight" id="eight" data-section="eight">
+  <div>
+    <div class="top"><h2 data-copy="eight.title">Eight houses at most</h2><p data-copy="eight.text">When one closes, its place opens. Prices are published. We do not list a house as "price on request".</p></div>
+    <div class="list"><i class="band" aria-hidden="true"></i>
+      <ul>
+        <li><span data-copy="eight.span" class="when">7am</span><span data-copy="eight.span_2" class="name">Saltgrass House</span><span data-copy="eight.span_3" class="what">4 bedrooms</span><span data-copy="eight.span_4" class="cost">$6,400,000</span></li>
+        <li><span data-copy="eight.span_5" class="when">9am</span><span data-copy="eight.span_6" class="name">The Lemon Walk</span><span data-copy="eight.span_7" class="what">5 bedrooms</span><span data-copy="eight.span_8" class="cost">$7,850,000</span></li>
+        <li><span data-copy="eight.span_9" class="when">Noon</span><span data-copy="eight.span_10" class="name">Cinder Court</span><span data-copy="eight.span_11" class="what">3 bedrooms</span><span data-copy="eight.span_12" class="cost">$5,200,000</span></li>
+        <li><span data-copy="eight.span_13" class="when">3pm</span><span data-copy="eight.span_14" class="name">Upper Fallow</span><span data-copy="eight.span_15" class="what">4 bedrooms</span><span data-copy="eight.span_16" class="cost">$8,900,000</span></li>
+        <li><span data-copy="eight.span_17" class="when">4pm</span><span data-copy="eight.span_18" class="name">The Glass Stair</span><span data-copy="eight.span_19" class="what">3 bedrooms</span><span data-copy="eight.span_20" class="cost">$4,750,000</span></li>
+        <li><span data-copy="eight.span_21" class="when">Sunset</span><span data-copy="eight.span_22" class="name">Pelican Ledge</span><span data-copy="eight.span_23" class="what">5 bedrooms</span><span data-copy="eight.span_24" class="cost">$11,300,000</span></li>
+        <li class="taken"><span data-copy="eight.span_25" class="when">Under contract</span><span data-copy="eight.span_26" class="name">Quiet Orchard</span><span data-copy="eight.span_27" class="what">4 bedrooms, adobe walls two feet thick</span><span data-copy="eight.span_28" class="cost">$5,950,000</span></li>
+        <li class="taken"><span data-copy="eight.span_29" class="when">Under contract</span><span data-copy="eight.span_30" class="name">Number Nine, Alderline Road</span><span data-copy="eight.span_31" class="what">2 bedrooms and a painter's studio</span><span data-copy="eight.span_32" class="cost">$3,600,000</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- /section:eight -->
+<!-- section:selling -->
+<section class="selling" id="selling" data-section="selling">
+  <div>
+    <h2 data-copy="selling.title">Selling with us</h2>
+    <div class="work">
+      <div class="plan-box">
+        <svg data-copy-aria-label="selling.svg_aria_label" class="plan" viewBox="0 0 600 440" role="img" aria-label="Floor plan of a house with window light falling across its rooms">
+          <rect x="20" y="20" width="560" height="380" fill="var(--floor)"/>
+          <svg x="20" y="20" width="350" height="380" viewBox="0 0 350 380" overflow="hidden"><g class="sun" fill="var(--sun)"><path d="M44 160h28v220H44zM78 160h28v220H78zM168 160h28v220h-28zM202 160h28v220h-28z"/></g></svg>
+          <svg x="370" y="190" width="210" height="210" viewBox="0 170 210 210" overflow="hidden"><g class="sun" fill="var(--sun)"><path d="M62 160h28v220H62zM96 160h28v220H96z"/></g></svg>
+          <g fill="none" stroke="var(--ink)" stroke-width="9"><path d="M60 400H20V20h170M250 20h330v380h-84M430 400H254M184 400h-54"/><path d="M370 20v110M370 190v210M370 190h70M500 190h80" stroke-width="6"/></g>
+          <g fill="none" stroke="var(--ink)" stroke-width="1.5"><path d="M60 397h70M60 403h70M184 397h70M184 403h70M430 397h66M430 403h66"/><path d="M440 190v-60a60 60 0 0 1 60 60" opacity=".6"/><path d="M190 20v60a60 60 0 0 0 60-60" opacity=".6"/><path d="M400 20v74M416 20v74M432 20v74M448 20v74M464 20v74M480 20v74M496 20v74M384 94h126"/></g>
+          <circle cx="232" cy="232" r="8" fill="var(--accent)"/>
+        </svg>
+        <blockquote data-copy="selling.quote">"They came at dawn, sat on the floor of the hall and said: here. They were right about the hall."<cite>Seller, The Long Porch</cite></blockquote>
+      </div>
+      <ol class="steps">
+        <li><b data-copy="selling.b">1</b><span data-copy="selling.span">We visit, stay for a day, and note where the light goes.</span></li>
+        <li><b data-copy="selling.b_2">2</b><span data-copy="selling.span_2">If one of the eight places is free and we think we can do the house justice, we agree a price and a plan. If not, we say so that week.</span></li>
+        <li><b data-copy="selling.b_3">3</b><span data-copy="selling.span_3">The house is photographed and its book is printed. This takes about four weeks.</span></li>
+        <li><b data-copy="selling.b_4">4</b><span data-copy="selling.span_4">Buyers come one party at a time, at the hour we chose.</span></li>
+      </ol>
+    </div>
+    <div class="terms">
+      <div><h3 data-copy="selling.heading">2.5%</h3><p data-copy="selling.text">Commission on the sale price, paid at closing. No other charges from us.</p></div>
+      <div><h3 data-copy="selling.heading_2">One full day</h3><p data-copy="selling.text_2">Photography, dawn to dusk.</p></div>
+      <div><h3 data-copy="selling.heading_3">60 copies</h3><p data-copy="selling.text_3">A printed book of the house, given to serious buyers.</p></div>
+    </div>
+    <div class="sixty" aria-hidden="true"><div><i></i></div></div>
+  </div>
+</section>
+<!-- /section:selling -->
+<!-- section:visit -->
+<section class="visit" id="visit" data-section="visit">
+  <div>
+    <div class="top"><h2 data-copy="visit.title">A viewing lasts 90 minutes</h2><p data-copy="visit.text">A house has an hour. At Pelican Ledge it is the last one before dark. At Saltgrass it is seven in the morning, with the tide out.</p></div>
+    <figure><div class="view"><picture><source media="(max-width: 767px)" srcset="assets/valley-phone.webp"><img data-copy-alt="visit.img_alt" src="assets/valley.webp" alt="Palms on a valley floor below green hills, half in shade" width="1500" height="857" loading="lazy"></picture><i aria-hidden="true"></i></div><figcaption data-copy="visit.caption" class="note">A stand-in view, not one of the eight.</figcaption></figure>
+    <div class="asks">
+      <blockquote data-copy="visit.quote">"We were left alone in the garden for twenty minutes. No one else has ever done that."<cite>Buyers, Fig House</cite></blockquote>
+      <dl>
+        <div><dt data-copy="visit.term">Can I see a house at a different hour?</dt><dd data-copy="visit.detail">Of course. We suggest seeing it twice, once at its best hour and once at its worst.</dd></div>
+        <div><dt data-copy="visit.term_2">Do you hold open houses?</dt><dd data-copy="visit.detail_2">No. Viewings are private.</dd></div>
+        <div><dt data-copy="visit.term_3">Can my own agent come with me?</dt><dd data-copy="visit.detail_3">Yes. We work with buyers' agents every week.</dd></div>
+        <div><dt data-copy="visit.term_4">Is there a waiting list for sellers?</dt><dd data-copy="visit.detail_4">Yes. Two of the eight are under contract, so we expect places to open soon.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+<!-- /section:visit -->
+<div class="pair">
+<!-- section:partners -->
+<section class="partners hold" id="partners" data-section="partners">
+  <div>
+    <h2 data-copy="partners.title">We keep to eight because that is how many houses three people can know well.</h2>
+    <div class="tape" aria-hidden="true"><div><i></i></div></div>
+    <ul class="people">
+      <li><h3 data-copy="partners.heading">Ingrid Thornquist</h3><p data-copy="partners.text" class="role">Partner</p><p data-copy="partners.text_2">Trained as an architect and still carries a tape measure.</p></li>
+      <li><h3 data-copy="partners.heading_2">Marcus Vale</h3><p data-copy="partners.text_3" class="role">Partner</p><p data-copy="partners.text_4">Handles every offer and every contract himself.</p></li>
+      <li><h3 data-copy="partners.heading_3">Odile Renner</h3><p data-copy="partners.text_5" class="role">Photographer</p><p data-copy="partners.text_6">Works only on our houses.</p></li>
+    </ul>
+    <div class="also">
+      <blockquote data-copy="partners.quote">"They turned us down in March because all eight places were taken, and called in June as promised."<cite>Seller, Harrow Point</cite></blockquote>
+      <ul><li data-copy="partners.item">We represent either the seller or the buyer of a house, never both.</li><li data-copy="partners.item_2">We work with every buyer on equal terms, whoever they are.</li></ul>
+    </div>
+  </div>
+  <i class="dim" aria-hidden="true"></i>
+</section>
+<!-- /section:partners -->
+<!-- section:contact -->
+<section class="contact over" id="contact" data-section="contact">
+  <div class="in">
+    <div>
+      <h2 data-copy="contact.title">Arrange a private viewing</h2>
+      <p data-copy="contact.lede" class="lead">Tell us about access needs when you arrange a viewing and we will say plainly what the house can and can't do.</p>
+      <dl>
+        <dt data-copy="contact.term">Phone</dt><dd><a data-copy="contact.link" href="tel:8055550136">(805) 555-0136</a></dd>
+        <dt data-copy="contact.term_2">Email</dt><dd><a data-copy="contact.link_2" href="mailto:office@thornquistvale.example">office@thornquistvale.example</a></dd>
+        <dt data-copy="contact.term_3">Office</dt><dd data-copy="contact.detail">300 Marlstone Drive, Suite 2, Santa Barbara, CA</dd>
+        <dt data-copy="contact.term_4">Hours</dt><dd data-copy="contact.detail_2">Viewings every day by appointment, from first light to an hour after sunset. Office open Monday to Friday, 9am to 5pm.</dd>
+      </dl>
+    </div>
+    <form data-mail action="mailto:office@thornquistvale.example">
+      <div><label data-copy="contact.label" for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-error"><p class="err" id="f-name-error"></p></div>
+      <div><label data-copy="contact.label_2" for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-error"><p class="err" id="f-email-error"></p></div>
+      <div class="full"><label data-copy="contact.label_3" for="f-about">I would like to</label><select id="f-about" name="about" autocomplete="off"><option data-copy="contact.option">See a house</option><option data-copy="contact.option_2">Sell a house</option></select><p class="err" id="f-about-error"></p></div>
+      <div class="full"><label data-copy="contact.label_4" for="f-message">Which house, and when</label><textarea id="f-message" name="message" required autocomplete="off" aria-describedby="f-message-error"></textarea><p class="err" id="f-message-error"></p></div>
+      <div class="full send"><button data-copy="contact.button" class="btn" type="submit">Write the email</button><p data-copy="contact.text">Opens your mail app.</p></div>
+      <p class="full" role="status"></p>
+    </form>
+  </div>
+  <script type="application/json" data-copy-json="contact.form">{"name":"Enter your name.","email":"Enter an email address, like name@example.com.","message":"Tell us which house, and when.","fix":"Please check the marked fields.","ready":"Your mail app should now be open. Nothing is sent until you send it there.","subject":"A private viewing"}</script>
+  <script>
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim()).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+  </script>
+</section>
+<!-- /section:contact -->
+</div>
+</main>
+<footer><p data-copy="site.text">Thornquist Vale</p><p data-copy="site.text_2">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></footer>
+<script>
+(() => { const T = Tailor, $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+  // The day. t runs 0 (before the first house) to 6 (sunset). At a whole t the light stands square and the house shows;
+  // half way between, it is a slanting patch of bare light. LEAN[i] is the slant between frame i and i + 1: long in the
+  // morning, short at noon, long the other way by evening. X is the left edge of the patch in hundredths of the width.
+  const day = $('.day'), wall = $('.wall'), frames = $$('.frame', wall).map(f => ({ f, patch: $('.patch', f), lean: $('.lean', f), glow: $('.glow', f), bars: $('.bars', f), words: $('.words', f) }));
+  const LEAN = [34, 28, 15, -15, -26, -34], LAST = 6, RUN = 6.3, HOLD = .2, AT = [0, 10.71, 25, 46.43, 67.86, 75, 100];
+  const late = $('.shade-of-day'), now = $('.now'), marks = $$('.ruler button'), smooth = v => v * v * (3 - 2 * v);
+  let X = [], ruler = 0;
+  T.measured(() => { ruler = $('.ruler').offsetWidth; const pw = frames[0].patch.offsetWidth, vw = document.documentElement.clientWidth, left = $('.foot').offsetLeft, right = vw - left - pw;
+    X = [left, left, left + .01 * vw, left + .02 * vw, right - .025 * vw, right - .012 * vw, right]; });
+  marks.forEach((b, i) => b.addEventListener('click', () => { const top = day.getBoundingClientRect().top + scrollY; scrollTo({ top: top + (i + 1) / RUN * (day.offsetHeight - innerHeight), behavior: T.calm ? 'auto' : 'smooth' }); }));
+  T.add(day, s => {
+    if (s.phone || s.calm) { for (const o of frames) { T.set(o.f, 'visibility', ''); T.set(o.patch, 'transform', ''); T.set(o.lean, 'transform', ''); T.set(o.words, 'opacity', ''); T.set(o.words, 'transform', '');
+        if (s.calm) { T.set(o.glow, 'opacity', ''); T.set(o.bars, 'opacity', ''); continue; }
+        if (o.f.classList.contains('house') && !T.native) { const r = o.f.getBoundingClientRect(), d = T.clamp((r.top + r.width * .4 - s.vh * .5) / (s.vh * .6), -1, 1), w = smooth(T.clamp((Math.abs(d) - .35) / .65));
+          T.set(o.lean, 'transform', w ? `skewX(${(Math.sign(d) * 22 * w).toFixed(2)}deg) scaleX(${(1 - .45 * w).toFixed(3)})` : ''); T.set(o.glow, 'opacity', w.toFixed(3)); T.set(o.bars, 'opacity', w.toFixed(3)); } }
+      return; }
+    const t = Math.min(LAST, s.pin * RUN);
+    frames.forEach((o, i) => { const d = t - i, a = Math.abs(d), on = a < .5 || (i === LAST && d > 0);
+      T.set(o.f, 'visibility', on ? 'visible' : 'hidden'); if (!on) return;
+      const w = T.clamp((a - HOLD) / (.5 - HOLD)), e = smooth(w), j = d < 0 ? i - 1 : i, k = d < 0 ? i - 1 : i + 1, to = k < 0 || k > LAST ? X[i] : (X[i] + X[k]) / 2;
+      const x = X[i] + (to - X[i]) * e + d * .012 * s.vw * (1 - e), lean = j < 0 || j >= LAST ? 0 : LEAN[j];
+      T.set(o.patch, 'transform', `translate3d(${x.toFixed(1)}px,0,0)`);
+      T.set(o.lean, 'transform', e ? `skewX(${(lean * e).toFixed(2)}deg) scaleX(${(1 - .5 * e).toFixed(4)})` : '');
+      T.set(o.glow, 'opacity', smooth(T.clamp(w / .75)).toFixed(3)); T.set(o.bars, 'opacity', smooth(T.clamp(w / .5)).toFixed(3));
+      const p = 1 - T.clamp((a - .24) / .16); T.set(o.words, 'opacity', p.toFixed(3)); T.set(o.words, 'transform', p < 1 ? `translate3d(0,${(d * -60).toFixed(1)}px,0)` : ''); T.set(o.words, 'visibility', p ? '' : 'hidden'); });
+    const i = Math.min(LAST - 1, Math.floor(t)), f = t - i, near = Math.round(t);
+    T.set(now, 'transform', `translate3d(${((AT[i] + (AT[i + 1] - AT[i]) * f) / 100 * ruler).toFixed(1)}px,0,0)`);
+    marks.forEach((b, n) => { const is = n + 1 === near; if (is !== b.hasAttribute('aria-current')) is ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
+    const off = smooth(T.clamp((Math.abs(t - near) - .2) / .3)); // between hours the room dims, so the bare light reads
+    T.set(late, 'opacity', Math.max(off, T.clamp((t - 2) / 4)).toFixed(3));
+  }, { park: 0 });
+
+  // The eight: a band of light steps from house to house down the list, slanting as it goes.
+  const list = $('.list'), band = $('.band'), rows = $$('li', list); let R = [];
+  T.measured(() => { R = rows.map(r => [r.offsetTop, r.offsetHeight]); });
+  T.add(list, s => { if (s.phone || s.calm || !R.length) return; const p = T.clamp((s.y + s.vh * .56 - s.top) / s.h) * (rows.length - 1), i = Math.min(rows.length - 2, Math.floor(p)), f = p - i, e = smooth(T.clamp((f - .25) / .5));
+    T.set(band, 'height', (R[i][1] + (R[i + 1][1] - R[i][1]) * e).toFixed(1) + 'px');
+    T.set(band, 'transform', `translate3d(0,${(R[i][0] + (R[i + 1][0] - R[i][0]) * e).toFixed(1)}px,0) skewX(${(Math.sin(e * Math.PI) * 24).toFixed(2)}deg)`); });
+
+  // Selling: the light on the plan follows the scroll from morning to evening.
+  const suns = $$('.sun'), work = $('.work');
+  T.add(work, s => { const p = s.calm ? .82 : T.clamp((s.y + s.vh * .75 - s.top) / (s.h * .95)), a = 48 - 96 * p, len = .6 + .6 * Math.pow(Math.abs(p - .5) * 2, 1.4);
+    for (const g of suns) T.set(g, 'transform', `skewX(${a.toFixed(2)}deg) scaleY(${len.toFixed(3)})`); });
+
+  // Things drawn out from the left: an outer box and its inner layer move in opposite directions.
+  const out = (box, a, b) => { const o = box.firstElementChild, n = o.firstElementChild; T.add(box, s => { const p = s.calm ? 0 : (1 - s.map(a, b)) * 100; T.set(o, 'transform', p ? `translateX(${(-p).toFixed(2)}%)` : ''); T.set(n, 'transform', p ? `translateX(${p.toFixed(2)}%)` : ''); }); };
+  out($('.sixty'), .95, .4); out($('.tape'), .95, .4);
+
+  // A viewing: the shade draws back from left to right.
+  const view = $('.view'), shade = $('i', view);
+  T.add(view, s => { if (s.calm) { T.set(shade, 'transform', ''); return; } T.set(shade, 'transform', `translateX(${(T.clamp((s.y + s.vh * .8 - s.top) / (s.vh * .85)) * 100).toFixed(2)}%) skewX(-14deg)`); });
+
+  const vista = $('img', view), asks = $('.asks dl');
+  T.add(view, s => T.set(vista, 'transform', s.phone || s.calm ? '' : `scale(1.16) translate3d(0,${((s.map(1, -.75) - .5) * 13).toFixed(2)}%,0)`));
+  T.add(asks, s => T.set(asks, 'transform', s.phone || s.calm ? '' : `translate3d(0,${((1 - s.map(1, .15)) * 110).toFixed(1)}px,0)`));
+  T.rise($('.eight')); T.rise($('.selling')); T.rise($('.visit')); T.add($('.asks'), s => T.set(s.el.firstElementChild, 'transform', s.phone || s.calm ? '' : `translate3d(0,${((.62 - s.map(1, -.35)) * 130).toFixed(1)}px,0)`)); T.rise($('.partners')); T.cover($('.partners'), $('.contact'), .4);
+})();
+</script>
+</body>
+</html>

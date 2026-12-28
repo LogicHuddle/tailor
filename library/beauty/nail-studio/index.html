@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-copy="site.title">Little Finger Gallery | Nail studio in Lisbon</title>
+<meta data-copy-content="site.description" name="description" content="A Lisbon nail studio run by three painters, who treat each set as ten tiny paintings and hang a new collection every month.">
+<meta name="theme-color" content="#F8F6F4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F8F6F4'/%3E%3Cpath d='M8 13C8 6 11 3 16 3s8 3 8 10v9c0 5-3 7-8 7s-8-2-8-7z' fill='%238C2459'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/piazzolla.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Piazzolla;src:url(assets/piazzolla.woff2) format("woff2");font-weight:500 800;font-display:swap}
+@font-face{font-family:Commissioner;src:url(assets/commissioner.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--ground:#F8F6F4;--surface:#FFFFFF;--ink:#2A1C2A;--ink-2:#66566A;--rule:#DDD5DA;--line:#8A7A8A;--accent:#8C2459;--on-accent:#FFFFFF;--on-ink:#F3ECF0;
+--display:Piazzolla,Georgia,serif;--body:Commissioner,"Helvetica Neue",Arial,sans-serif;
+--skin-left:#7B4A30;--skin-right:#D9A884;
+--bar:72px;--pad:clamp(20px,5vw,80px);--max:1360px;--gap:clamp(88px,11vw,168px);--shade:42,28,42}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:var(--bar)}
+body{background:var(--ground);color:var(--ink);font:400 18px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(44px,7.5vw,124px);line-height:.94}h2{font-size:clamp(38px,5vw,80px)}h3{font-size:clamp(25px,2.4vw,36px);line-height:1.08;letter-spacing:-.012em}
+p{text-wrap:pretty}
+.wrap{max-width:calc(var(--max) + 2*var(--pad));margin:auto;padding:0 var(--pad)}
+section{scroll-margin-top:var(--bar)}
+.soft{color:var(--ink-2)}
+.num{font-variant-numeric:lining-nums tabular-nums}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:26px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1),background .16s}
+.txt{display:inline-flex;align-items:center;min-height:48px;font-weight:600;text-underline-offset:6px;text-decoration-thickness:1.5px;text-decoration-color:var(--accent)}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{background:#731B48}.txt:hover{color:var(--accent)}}
+/* bar */
+header{position:sticky;top:0;z-index:40;background:var(--ground);height:var(--bar)}
+header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.name{font:700 23px/1.05 var(--display);letter-spacing:-.012em;text-decoration:none;min-height:44px;display:flex;align-items:center}
+#menu{display:flex;align-items:center;gap:30px}
+#menu a{text-decoration:none;font-weight:500;font-size:16px;min-height:44px;display:inline-flex;align-items:center}
+#menu a:not(.btn){box-shadow:inset 0 0 0 transparent}#menu a[aria-current]:not(.btn){text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:7px}
+#menu .btn{padding:0 20px;font-weight:600}
+[data-menu-btn]{width:48px;height:48px;flex:none;border:0;background:none;align-items:center;justify-content:center;margin-right:-10px;cursor:pointer}
+[data-menu-btn] span,[data-menu-btn] span::after{display:block;width:26px;height:2px;background:var(--ink);transition:transform .2s cubic-bezier(.23,1,.32,1)}
+[data-menu-btn] span{position:relative;transform:translateY(-4px)}[data-menu-btn] span::after{content:"";position:absolute;top:8px}
+.menu-open [data-menu-btn] span{transform:rotate(45deg)}.menu-open [data-menu-btn] span::after{transform:translateY(-8px) rotate(-90deg)}
+@media(max-width:999px){#menu{background:var(--ground);flex-direction:column;align-items:flex-start;gap:4px;padding:24px var(--pad)}#menu a:not(.btn){font:700 34px/1.1 var(--display);min-height:58px}#menu .btn{margin-top:18px;min-height:54px;padding:0 28px;font-size:18px}}
+/* fingers and nails, drawn */
+.nail{position:absolute;display:block;left:22.5%;top:-1.2%;width:55%;aspect-ratio:3/4;border-radius:47% 47% 42% 42%/34% 34% 32% 32%;overflow:clip;background:#fff;box-shadow:0 1px 2px rgba(var(--shade),.4)}
+.nail img{width:100%;height:100%;object-fit:cover}
+.nail::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(100deg,rgba(255,255,255,0) 14%,rgba(255,255,255,.3) 21%,rgba(255,255,255,.05) 31%,rgba(255,255,255,0) 60%,rgba(var(--shade),.16))}
+.nail.bare{background:color-mix(in srgb,var(--skin) 62%,#F6D9D4)}
+.f{position:absolute;color:var(--skin)}.f>.fi{width:100%;height:auto;max-width:none}.f>svg{width:100%;height:auto;overflow:visible}
+.hand{position:absolute;width:calc(var(--u)*5.72);height:calc(var(--u)*4.4)}
+.left{--skin:var(--skin-left)}.right{--skin:var(--skin-right)}
+.f0{width:calc(var(--u)*.84);top:calc(var(--u)*.96);--l:.02;--w:.84;--t:-4deg}.f1{width:calc(var(--u)*.95);top:calc(var(--u)*.3);--l:1;--w:.95;--t:-1.5deg}.f2{width:var(--u);top:0;--l:2.1;--w:1;--t:0deg}.f3{width:calc(var(--u)*.97);top:calc(var(--u)*.28);--l:3.24;--w:.97;--t:2deg}.f4{width:calc(var(--u)*1.12);top:calc(var(--u)*1.62);--l:4.5;--w:1.12;--t:9deg}
+.left .f{left:calc(var(--u)*var(--l));transform:rotate(var(--t))}.right .f{left:calc(var(--u)*(5.72 - var(--l) - var(--w)));transform:rotate(calc(var(--t)*-1))}.f{transform-origin:50% calc(var(--u)*1.8)}
+/* one small move, written once: from (--x --y --r --s --o) to rest, between --a and --b of the pass through the screen */
+.js:not(.calm) .mv{transform:translate3d(calc(var(--x,0px)*var(--q,0)),calc(var(--y,0px)*var(--q,0)),0) rotate(calc(var(--r,0deg)*var(--q,0))) scale(calc(1 + (var(--s,1) - 1)*var(--q,0)));opacity:calc(1 - (1 - var(--o,1))*var(--q,0))}
+@keyframes mv{from{transform:translate3d(var(--x,0px),var(--y,0px),0) rotate(var(--r,0deg)) scale(var(--s,1));opacity:var(--o,1)}}
+.native .near .mv{animation:mv cubic-bezier(.3,.7,.4,1) both;animation-timeline:view();animation-range:cover calc(var(--a,.05)*100%) cover calc(var(--b,.4)*100%)}
+/* hero */
+.stage{position:relative;overflow:clip}
+.copy{position:relative;z-index:3;padding-top:clamp(20px,5vh,56px)}
+.copy h1{max-width:6.5em}
+.intro{max-width:29em;margin-top:28px;font-size:clamp(18px,1.4vw,21px);line-height:1.5}
+.acts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px}
+.after{display:none}
+.big{display:none}
+.hands{position:relative;--u:min(8.35vw,132px);height:calc(var(--u)*3.5);margin-top:48px}
+.hands .left{right:calc(50% + var(--u)*.12)}.hands .right{left:calc(50% + var(--u)*.12)}
+.js:not(.calm) .hero{height:290vh}
+.js:not(.calm) .stage{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));height:calc(100svh - var(--bar))}
+.js:not(.calm) .hands{position:absolute;inset:auto 0 0;margin:0;height:calc(var(--u)*3.35);max-height:54svh;z-index:1}
+.js:not(.calm) .after{display:block;position:absolute;z-index:3;right:var(--pad);top:clamp(24px,6vh,64px);width:min(24vw,360px);opacity:0;font:600 clamp(25px,2.3vw,36px)/1.12 var(--display);letter-spacing:-.012em}
+.js:not(.calm) .big{display:block;position:absolute;z-index:2;right:clamp(40px,11vw,190px);top:clamp(24px,4.5vh,48px);height:min(76svh,46vw);aspect-ratio:3/4}
+.big .hang{position:absolute;inset:0;transform-origin:50% -12%;border-radius:47% 47% 42% 42%/34% 34% 32% 32%;overflow:clip;box-shadow:0 2px 5px rgba(var(--shade),.3)}
+.big .cast{position:absolute;inset:3% 3% -4%;border-radius:47% 47% 42% 42%/34% 34% 32% 32%;background:radial-gradient(closest-side,rgba(var(--shade),.42),rgba(var(--shade),.2) 70%,transparent);transform:translateY(2.5%)}
+.big img{width:100%;height:100%;object-fit:cover}
+.tag{background:var(--surface);padding:10px 14px 11px;box-shadow:0 1px 3px rgba(var(--shade),.22);font-size:15px;line-height:1.3;display:inline-block}
+.tag b{display:block;font:700 19px/1.15 var(--display)}
+.big .tag{position:absolute;left:100%;bottom:9%;margin-left:16px;white-space:nowrap}
+.js:not(.calm) .slot{visibility:hidden}
+@keyframes hang{0%{transform:rotate(-9deg)}38%{transform:rotate(4deg)}64%{transform:rotate(-1.8deg)}84%{transform:rotate(.7deg)}100%{transform:none}}
+@keyframes up{from{transform:translateY(28px);opacity:0}}
+.js:not(.calm) .hang{animation:hang 1.7s .1s cubic-bezier(.4,0,.3,1) backwards}
+.js:not(.calm) .copy h1{animation:up .7s cubic-bezier(.23,1,.32,1) backwards}
+.meas .big,.meas .hand{animation:none!important;transform:none!important}
+@media(max-width:999px) and (min-width:768px){.big .tag{left:auto;right:100%;margin:0 14px 0 0}.js:not(.calm) .big{right:var(--pad);height:min(56svh,44vw)}}
+@media(max-width:767px){
+ :root{--bar:62px}.name{font-size:21px}
+ .copy{padding-top:14px}.intro{margin-top:16px;font-size:17px;line-height:1.45}.acts{margin-top:14px;gap:0 22px}
+ .hands{--u:min(17.2vw,9.4svh);height:calc(var(--u)*5.1);margin-top:26px}
+ .hands .left{right:auto;left:calc(50% - var(--u)*2.86);top:0}.hands .right{left:calc(50% - var(--u)*2.86);top:calc(var(--u)*2.4)}
+ .hands .f4{top:calc(var(--u)*1.3)}
+ .js:not(.calm) .hero{height:235vh;height:235svh}
+ .js:not(.calm) .hands{height:clamp(calc(var(--u)*5.2),calc(100svh - 350px),calc(var(--u)*6.4));max-height:none}
+ .js:not(.calm) .after{left:var(--pad);right:var(--pad);width:auto;top:calc(14px + min(12.4vw,56px)*2.82 + 18px);font-size:25px}
+ .js:not(.calm) .big{right:auto;left:var(--pad);top:auto;bottom:22px;height:clamp(150px,calc(100svh - 500px),288px)}
+ .copy h1{font-size:min(12.4vw,56px)}
+}
+.native .hero{view-timeline:--hero}
+@keyframes nBig{0%,6%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}74%,100%{transform:translate3d(var(--dx),var(--dy),0) rotate(-4deg) scale(var(--ds))}}
+@keyframes nHand{0%,14%{transform:translate3d(0,var(--away),0)}58%,100%{transform:translate3d(0,0,0)}}
+@keyframes nOut{0%,10%{opacity:1;visibility:visible}26%,100%{opacity:0;visibility:hidden}}
+@keyframes nIn{0%,64%{opacity:0;transform:translate3d(0,24px,0)}82%,100%{opacity:1;transform:none}}
+.native .hero .big,.native .hero .hand,.native .hero .intro,.native .hero .after,.native .hero .tag{animation:nBig cubic-bezier(.4,.1,.4,1) both;animation-timeline:--hero;animation-range:contain 0% contain 100%}
+.native .hero .hand{animation-name:nHand;--away:calc(var(--u)*8)}.native .hero .hand.right{--away:calc(var(--u)*8)}.native .hero .intro,.native .hero .tag{animation-name:nOut;animation-timing-function:linear}.native .hero .after{animation-name:nIn}
+/* month */
+.month{padding:var(--gap) 0 var(--gap)}
+.month .head{display:flex;justify-content:space-between;align-items:end;gap:20px 60px;flex-wrap:wrap}.month h2{max-width:9em;font-size:clamp(42px,6.6vw,108px);line-height:.95}
+.wall{display:flex;flex-wrap:wrap;justify-content:space-between;gap:72px 0;margin-top:72px}
+.work{display:flex;flex-direction:column;align-items:flex-start}
+.work .canvas{width:100%;transform-origin:50% 0;box-shadow:0 1px 2px rgba(var(--shade),.4),0 22px 30px -20px rgba(var(--shade),.5)}
+.work img{width:100%;height:auto}.work .tag{margin-top:22px}
+@media(min-width:768px){.work:nth-child(1){width:25%}.work:nth-child(2){width:15.5%;margin-top:9%}.work:nth-child(3){width:18%;margin-top:3%}.work:nth-child(4){width:20%}.work:nth-child(5){width:13.5%;margin-top:7%}.work:nth-child(6){width:14%;margin-top:4%}.work:nth-child(7){width:19%;margin-top:8%}.work:nth-child(8){width:16%}.work:nth-child(9){width:24%;margin-top:2%}.work:nth-child(10){width:17%;margin-top:9%}}
+@media(max-width:767px){.wall{gap:38px 0;margin-top:40px}.work{width:47%}.work:nth-child(even){margin-top:34px}.work:nth-child(4n+3){width:43%}.work:nth-child(4n){width:51%}.work .tag{margin-top:14px;padding:8px 11px 9px}.tag b{font-size:17px}}
+/* tone */
+.tone{background:var(--surface);overflow:clip}
+.tone .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:0 6vw}
+.tone .say{padding:var(--gap) 0}.tone h2{font-size:clamp(36px,4.5vw,72px)}.tone .say>p{max-width:33em;margin-top:14px}.tone h2+p{margin-top:24px!important}
+.pick{margin-top:36px}
+.range{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 16px;max-width:520px}
+.range label{grid-column:1/-1;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#38201A,#6B3F2A,#A0694A,#CF9D7A,#F2D9C6)}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#38201A,#6B3F2A,#A0694A,#CF9D7A,#F2D9C6)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-9px;border-radius:50%;background:var(--surface);border:3px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--surface);border:3px solid var(--ink)}
+.tips{display:grid;grid-template-columns:repeat(10,44px);gap:14px 8px;margin-top:22px}
+.tip{border:0;padding:0;background:none;width:44px;height:60px;position:relative;cursor:pointer;border-radius:16px}
+.tip .nail{left:2px;top:2px;width:40px}.tip::before{content:"";position:absolute;left:12px;right:12px;bottom:-7px;height:3px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .2s cubic-bezier(.23,1,.32,1)}.tip[aria-pressed=true]::before{transform:none}
+.now{font:700 clamp(25px,2.4vw,36px)/1.1 var(--display);margin-top:26px;min-height:1.1em}
+.one{position:relative;align-self:stretch;min-height:560px;--skin:#A0694A}
+.one .f{--u:clamp(230px,24vw,350px);width:var(--u);left:50%;margin-left:calc(var(--u)*-.5);top:clamp(80px,9vw,130px);transform:rotate(-3deg)}
+.one .f .held{position:absolute;inset:0 0 auto;height:calc(var(--u)*.75)}.held .nail{top:-12%}
+@media(max-width:767px){.tone .wrap{grid-template-columns:minmax(0,1fr)}.tone .say{padding:72px 0 0}.tips{grid-template-columns:repeat(5,44px);gap:18px 20px}.one{min-height:0;height:400px;margin-top:14px}.one .f{--u:220px;top:56px}}
+/* sittings */
+.sittings{padding:var(--gap) 0}
+.sit{display:grid;grid-template-columns:minmax(0,1.15fr) auto minmax(0,.75fr) auto;gap:8px 4vw;align-items:center;padding:30px 0;border-top:1px solid var(--rule)}
+.sittings .rows{margin-top:52px;border-bottom:1px solid var(--rule)}
+.sit h3{font-size:clamp(29px,3vw,46px)}.sit .p{font:700 clamp(32px,3.4vw,52px)/1 var(--display);text-align:right;min-width:2.1em}
+.mns{display:flex;gap:6px}.mn{display:block;width:33px;height:44px;border-radius:47% 47% 42% 42%/34% 34% 32% 32%;overflow:clip;background:#E7DCDD}.mn:nth-child(5){margin-right:14px}.mn b{display:block;width:100%;height:100%;background:var(--accent)}.mn img{width:100%;height:100%;object-fit:cover}
+.also{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 5vw;margin-top:34px}
+@media(max-width:999px){.sit{grid-template-columns:minmax(0,1fr) auto;padding:26px 0}.sit .mns{grid-row:2;grid-column:1/-1;margin:10px 0 6px}.sit .t{grid-row:3;grid-column:1/-1}.also{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:767px){.mns{gap:4px}.mn{width:min(28px,7.2vw);height:auto;aspect-ratio:3/4}.mn:nth-child(5){margin-right:8px}}
+/* how */
+.how{background:var(--surface);padding:var(--gap) 0}
+.how .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:0 5vw;align-items:start}
+.sheet{position:relative;overflow:clip;aspect-ratio:3/4;box-shadow:0 1px 3px rgba(var(--shade),.35),0 26px 40px -26px rgba(var(--shade),.5);transform:rotate(-2deg)}.sheet img,.sheet .wipe,.sheet .in{position:absolute;inset:0;width:100%;height:100%}.sheet .wipe{overflow:clip}
+.steps{counter-reset:s;margin-top:40px}.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:18px 0;border-top:1px solid var(--rule)}.steps li::before{content:counter(s);font:700 26px/1.1 var(--display);color:var(--accent)}
+.how figure{margin-top:120px}.how figure img{width:100%;height:auto}
+@media(max-width:999px){.how .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 5vw}.how .tell{grid-column:1/-1;grid-row:1}.how figure{margin-top:60px}}
+@media(max-width:767px){.how .wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px 20px}}
+/* painters */
+.painters{padding:var(--gap) 0}
+.painters .top{display:grid;grid-template-columns:1fr minmax(0,460px);gap:30px 6vw;align-items:end}.painters .top img{width:100%;height:auto}
+.painter{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px 5vw;align-items:center;padding:44px 0;border-top:1px solid var(--rule);position:relative}
+.painters .list{margin-top:64px}
+.painter h3{font-size:clamp(36px,5vw,78px);line-height:.98;letter-spacing:-.022em}.painter p{margin-top:14px;max-width:32em}
+.set{display:flex;gap:18px;align-items:flex-end;justify-content:flex-end;min-height:180px}.set span{position:static;flex:none;width:122px;transform-origin:50% 100%}
+.set span{position:relative;left:auto;top:auto}.set.less span:nth-child(1){width:135px}.set.less span:nth-child(2){width:82px}.set.less span:nth-child(3){width:34px}
+.rule{position:absolute;left:0;right:0;top:-2px;height:3px;background:var(--accent);transform-origin:0 50%}
+.js:not(.calm) .rule{transform:scaleX(calc(1 - var(--q,0)))}@keyframes draw{from{transform:scaleX(0)}}.native .near .rule.mv{animation-name:draw}
+@media(max-width:767px){.painters .top,.painter{grid-template-columns:minmax(0,1fr)}.painter{padding:32px 0}.set{justify-content:flex-start;min-height:0;margin-top:10px}.set span{width:92px}.set.less span:nth-child(1){width:112px}.set.less span:nth-child(2){width:68px}.set.less span:nth-child(3){width:30px}}
+/* words */
+.words{background:var(--ground)}.words .in{padding:40px 0 0;overflow:clip}
+.words .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:0 5vw}
+.q{display:flex;flex-direction:column;justify-content:space-between;gap:44px}
+.q blockquote{margin:0;font:600 clamp(22px,1.9vw,29px)/1.22 var(--display);letter-spacing:-.01em}.q:first-child blockquote{font-size:clamp(30px,3.3vw,52px);line-height:1.06}.q cite{display:block;font:500 16px/1.4 var(--body);letter-spacing:0;margin-top:14px;color:var(--ink-2)}
+.q .prop{position:relative;height:300px;overflow:clip;overflow-clip-margin:0px}.q:first-child .prop{height:340px}
+.q .prop .f{--u:170px;width:var(--u);top:26px;left:calc(50% - 85px)}.q:first-child .prop .f{--u:215px;top:20px;left:24%}
+.short .nail{top:2.4%;aspect-ratio:1/1;border-radius:36% 36% 45% 45%/30% 30% 40% 40%}
+.turn{position:absolute;inset:0;transform-origin:42% 100%}
+@media(max-width:767px){.words .wrap{grid-template-columns:minmax(0,1fr);gap:64px}.q{gap:26px}.q .prop,.q:first-child .prop{height:230px}.words .q .prop .f{--u:150px}.q:nth-child(2) .prop .f{left:auto;right:12%}.q:nth-child(3) .prop .f{left:12%}}
+/* post */
+.post{background:var(--ink);color:var(--on-ink);padding:clamp(80px,9vw,140px) 0}
+.post .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px 7vw;align-items:center}
+.box{background:#3B2A3B;border-radius:18px;padding:clamp(18px,2.4vw,36px);display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.8vw,26px) clamp(8px,1.3vw,20px);align-items:end}
+.box .cell{position:relative;aspect-ratio:3/4;border-radius:47% 47% 42% 42%/34% 34% 32% 32%;background:#221622}.box .nail{position:absolute;left:4%;top:4%;width:92%;box-shadow:0 5px 10px rgba(0,0,0,.35)}
+.box .cell:nth-child(5n+1){margin:0 9%}.box .cell:nth-child(5n+2),.box .cell:nth-child(5n+4){margin:0 4%}
+.post .price{font:700 clamp(58px,7vw,112px)/.9 var(--display);margin-top:26px}
+.post ul{margin-top:26px}.post li{padding:14px 0;border-top:1px solid #58455A}.post .txt{margin-top:14px;text-decoration-color:currentColor;overflow-wrap:anywhere}.post .txt:hover{color:#fff}.post :focus-visible{outline-color:#fff}
+@media(max-width:767px){.post .wrap{grid-template-columns:minmax(0,1fr)}}
+/* questions */
+.questions{padding:var(--gap) 0}
+.questions .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px 6vw}
+.questions dl>div{padding:24px 0;border-top:1px solid var(--rule)}.questions dt{font:700 clamp(22px,1.8vw,27px)/1.15 var(--display)}.questions dd{margin-top:10px;max-width:36em}
+.chairs{display:flex;justify-content:flex-start;gap:14px;margin-top:56px}.chairs svg{width:clamp(76px,8vw,124px);height:auto;flex:none}
+@media(max-width:767px){.questions .wrap{grid-template-columns:minmax(0,1fr)}.chairs{margin-top:32px}}
+/* book */
+.book{background:var(--accent);color:var(--on-accent)}
+.book .in{padding:clamp(80px,9vw,140px) 0}.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 7vw;align-items:start}
+.book h2{font-size:clamp(48px,7vw,112px);line-height:.92}.book address{font-style:normal;margin-top:30px;display:grid;gap:6px}.book address a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px;overflow-wrap:anywhere}
+.book .mns{margin-top:34px;gap:7px}.book .mn{width:clamp(23px,2.9vw,42px);height:auto;aspect-ratio:3/4;background:rgba(255,255,255,.22)}.book .mn b{background:var(--ink)}
+.book .mn img{transition:transform .35s cubic-bezier(.23,1,.32,1)}.book .mn.off img{transform:translateY(102%)}
+.book form{background:var(--surface);color:var(--ink);padding:clamp(22px,2.6vw,40px);border-radius:6px;display:grid;gap:18px}
+.book label{font-weight:600;font-size:16px;display:block;margin-bottom:6px}.book input,.book select,.book textarea{width:100%;font-size:17px;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink)}.book textarea{min-height:108px;resize:vertical}
+.book [aria-invalid]{border-color:var(--accent);border-width:2px}.err{color:var(--accent);font-size:15px;font-weight:500}.err:empty,.status:empty{display:none}.hint{font-size:15px;color:var(--ink-2);line-height:1.45}
+.book :focus-visible{outline-color:var(--ink)}.book .left-col :focus-visible{outline-color:#fff}
+@media(max-width:767px){.book .mns{gap:5px}.book .wrap{grid-template-columns:minmax(0,1fr)}}
+/* closing */
+.closing{padding-top:clamp(72px,8vw,120px)}
+.closing .last{font:700 clamp(30px,4.3vw,66px)/1.04 var(--display);letter-spacing:-.02em;max-width:17em;text-wrap:balance}
+.closing .hands{overflow:clip;margin-top:36px;padding-top:0;height:calc(var(--u)*3.3)}.js:not(.calm) .closing .hands{position:relative;inset:auto;height:calc(var(--u)*3.3);max-height:none;margin-top:36px}
+.closing .hand{top:22px!important}
+.gl{position:absolute;left:-7%;top:-5%;width:114%;color:var(--ink)}.gl svg{width:100%;height:auto}
+.foot{background:var(--surface);padding:30px 0 40px;font-size:16px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 48px;justify-content:space-between}footer a{min-height:44px;display:inline-flex;align-items:center}footer p{max-width:44em}
+.fict a{display:inline;min-height:0;padding:12px 0}
+@media(max-width:767px){:root{--gap:76px}.closing .hands{--u:15.8vw}.closing .hands .right{display:none}.closing .hands,.js:not(.calm) .closing .hands{height:calc(var(--u)*3.4)}}
+.calm .gl{transform:translateY(-34%)}
+</style>
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#1c0c0c" stop-opacity=".42"/><stop offset=".16" stop-color="#1c0c0c" stop-opacity=".12"/><stop offset=".4" stop-color="#fff" stop-opacity=".13"/><stop offset=".68" stop-color="#1c0c0c" stop-opacity=".04"/><stop offset="1" stop-color="#1c0c0c" stop-opacity=".46"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb8a8" stop-opacity=".22"/><stop offset=".2" stop-color="#ffb8a8" stop-opacity="0"/></linearGradient>
+<g id="finger"><path id="fp" d="M20 1500L22 900C22 760 8 690 10 600C12 510 24 480 20 390C17 300 14 230 14 130C14 48 50 4 100 4C150 4 186 48 186 130C186 230 183 300 180 390C176 480 188 510 190 600C192 690 178 760 178 900L180 1500Z" fill="currentColor"/><path d="M20 1500L22 900C22 760 8 690 10 600C12 510 24 480 20 390C17 300 14 230 14 130C14 48 50 4 100 4C150 4 186 48 186 130C186 230 183 300 180 390C176 480 188 510 190 600C192 690 178 760 178 900L180 1500Z" fill="url(#g1)"/><path d="M14 330V130C14 48 50 4 100 4C150 4 186 48 186 130V330Z" fill="url(#g2)"/>
+<path d="M38 40C32 90 34 128 46 140C66 154 134 154 154 140C166 128 168 90 162 40" fill="none" stroke="#1c0c0c" stroke-opacity=".2" stroke-width="7"/><path d="M52 152Q100 168 148 152" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="5" stroke-linecap="round"/>
+<g fill="none" stroke="#1c0c0c" stroke-opacity=".3" stroke-linecap="round" stroke-width="3.4"><path d="M56 288Q100 278 146 288M46 302Q100 292 156 303M58 317Q100 309 144 318"/><path d="M50 566Q100 546 150 566M36 586Q100 562 164 586M34 606Q100 588 166 606M44 626Q100 612 156 626M60 644Q100 636 140 644"/></g></g>
+<pattern id="knit" width="22" height="16" patternUnits="userSpaceOnUse"><path d="M0 2L11 13L22 2" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="3.6"/></pattern>
+<g id="glove"><path d="M8 430V140C8 50 50 6 110 6C170 6 212 50 212 140V430Z" fill="#4B384B"/><path d="M8 430V140C8 50 50 6 110 6C170 6 212 50 212 140V430Z" fill="url(#knit)"/><path d="M8 430V140C8 50 50 6 110 6C170 6 212 50 212 140V430Z" fill="url(#g1)"/><rect x="0" y="424" width="220" height="92" rx="14" fill="#2A1C2A"/><path d="M22 436v68M44 436v68M66 436v68M88 436v68M110 436v68M132 436v68M154 436v68M176 436v68M198 436v68" stroke="#fff" stroke-opacity=".2" stroke-width="5"/></g>
+<g id="chair" fill="none" stroke="#2A1C2A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M34 20Q60 8 86 20L82 88H38Z" fill="#fff"/><path d="M26 96Q60 88 94 96Q98 112 90 116H30Q22 112 26 96Z" fill="#8C2459"/><path d="M60 116V160M60 160L26 186M60 160L94 186M60 160V190M42 88L40 96M78 88L80 96"/></g>
+</defs></svg>
+<header><div class="wrap"><a data-copy="site.link_2" class="name" href="#main">Little Finger Gallery</a>
+<button data-copy-aria-label="site.button_aria_label" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button>
+<nav data-copy-aria-label="site.nav_aria_label" id="menu" data-nav aria-label="Main"><a data-copy="site.link_3" href="#month">This month</a><a data-copy="site.link_4" href="#sittings">Sittings</a><a data-copy="site.link_5" href="#painters">Painters</a><a data-copy="site.link_6" href="#post">By post</a><a data-copy="site.button" class="btn" href="#book">Book a sitting</a></nav></div></header>
+<main id="main">
+<!-- section:hero -->
+<section class="hero" data-section="hero" data-signature><div class="stage">
+<div class="wrap copy"><h1 data-copy="hero.title">An exhibition you can open doors with.</h1>
+<div class="intro"><p data-copy="hero.text">A Lisbon nail studio run by three painters, who treat each set as ten tiny paintings and hang a new collection every month.</p>
+<div class="acts"><a data-copy="hero.button" class="btn" data-action="primary" href="#book">Book a sitting</a><a data-copy="hero.link" class="txt" href="#month">See this month's collection</a></div></div></div>
+<p data-copy="hero.text_2" class="after">Number 4 is called Unpaid Bill. It's very popular.</p>
+<div class="big"><div class="cast"></div><div class="hang"><img data-copy-alt="hero.img_alt" src="assets/work-01-half-a-lemon.webp" alt="Half a lemon, painted on a dark plum cloth" width="750" height="1000" decoding="async" fetchpriority="high"></div><div class="tag"><span data-copy="hero.span" class="num">No. 1</span><b data-copy="hero.b">Half a lemon</b></div></div>
+<div class="hands" aria-hidden="true"><div class="hand left "><div class="f f0"><img class="fi" src="assets/finger-left.webp" alt="" width="300" height="1950"><span class="nail bare"></span><span class="nail slot"><img src="assets/work-01-half-a-lemon-small.webp" alt="" width="330" height="440" decoding="async"></span></div><div class="f f1"><img class="fi" src="assets/finger-left.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-02-blue-rimmed-plate-small.webp" alt="" width="330" height="440" decoding="async"></span></div><div class="f f2"><img class="fi" src="assets/finger-left.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-03-three-olives-small.webp" alt="" width="330" height="440" decoding="async"></span></div><div class="f f3"><img class="fi" src="assets/finger-left.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-04-unpaid-bill-small.webp" alt="" width="330" height="440" decoding="async"></span></div><div class="f f4"><img class="fi" src="assets/finger-left.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-05-sardine-tin-small.webp" alt="" width="330" height="440" decoding="async"></span></div></div><div class="hand right "><div class="f f4"><img class="fi" src="assets/finger-right.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-06-good-knife-small.webp" alt="" width="330" height="440" decoding="async"></span></div><div class="f f3"><img class="fi" src="assets/finger-right.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-07-crumbs-small.webp" alt="" width="330" height="440" decoding="async"></span></div><div class="f f2"><img class="fi" src="assets/finger-right.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-08-coffee-ring-small.webp" alt="" width="330" height="440" decoding="async"></span></div><div class="f f1"><img class="fi" src="assets/finger-right.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-09-fig-small.webp" alt="" width="330" height="440" decoding="async"></span></div><div class="f f0"><img class="fi" src="assets/finger-right.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-10-keys-small.webp" alt="" width="330" height="440" decoding="async"></span></div></div></div>
+</div></section>
+<!-- /section:hero -->
+<!-- section:month -->
+<section class="month" id="month" data-section="month"><div class="wrap"><div class="head"><h2 data-copy="month.title">Things on My Kitchen Table</h2><p data-copy="month.text" class="soft">This month's collection</p></div>
+<ol class="wall"><li class="work"><div class="canvas mv" style="--r:-8deg;--a:.03;--b:0.5"><img data-copy-alt="month.img_alt" src="assets/work-01-half-a-lemon.webp" alt="A cut lemon on a dark plum cloth" width="750" height="1000" decoding="async" loading="lazy" srcset="assets/work-01-half-a-lemon-small.webp 330w, assets/work-01-half-a-lemon.webp 750w" sizes="(max-width:767px) 47vw, 22vw"></div><div class="tag"><span data-copy="month.span" class="num">No. 1</span><b data-copy="month.b">Half a lemon</b></div></li>
+<li class="work"><div class="canvas mv" style="--r:7deg;--a:.03;--b:0.58"><img data-copy-alt="month.img_alt_2" src="assets/work-02-blue-rimmed-plate.webp" alt="A white plate with a blue rim on checked linen" width="750" height="1000" decoding="async" loading="lazy" srcset="assets/work-02-blue-rimmed-plate-small.webp 330w, assets/work-02-blue-rimmed-plate.webp 750w" sizes="(max-width:767px) 47vw, 22vw"></div><div class="tag"><span data-copy="month.span_2" class="num">No. 2</span><b data-copy="month.b_2">Blue-rimmed plate</b></div></li>
+<li class="work"><div class="canvas mv" style="--r:-6deg;--a:.03;--b:0.52"><img data-copy-alt="month.img_alt_3" src="assets/work-03-three-olives.webp" alt="Two green olives and one dark one" width="750" height="1000" decoding="async" loading="lazy" srcset="assets/work-03-three-olives-small.webp 330w, assets/work-03-three-olives.webp 750w" sizes="(max-width:767px) 47vw, 22vw"></div><div class="tag"><span data-copy="month.span_3" class="num">No. 3</span><b data-copy="month.b_3">Three olives</b></div></li>
+<li class="work"><div class="canvas mv" style="--r:9deg;--a:.03;--b:0.6"><img data-copy-alt="month.img_alt_4" src="assets/work-04-unpaid-bill.webp" alt="A folded bill with a red stamp" width="750" height="1000" decoding="async" loading="lazy" srcset="assets/work-04-unpaid-bill-small.webp 330w, assets/work-04-unpaid-bill.webp 750w" sizes="(max-width:767px) 47vw, 22vw"></div><div class="tag"><span data-copy="month.span_4" class="num">No. 4</span><b data-copy="month.b_4">Unpaid bill</b></div></li>
+<li class="work"><div class="canvas mv" style="--r:-10deg;--a:.03;--b:0.56"><img data-copy-alt="month.img_alt_5" src="assets/work-05-sardine-tin.webp" alt="Four sardines in an open tin" width="750" height="1000" decoding="async" loading="lazy" srcset="assets/work-05-sardine-tin-small.webp 330w, assets/work-05-sardine-tin.webp 750w" sizes="(max-width:767px) 47vw, 22vw"></div><div class="tag"><span data-copy="month.span_5" class="num">No. 5</span><b data-copy="month.b_5">Sardine tin, open</b></div></li>
+<li class="work"><div class="canvas mv" style="--r:9deg;--a:.03;--b:0.52"><img data-copy-alt="month.img_alt_6" src="assets/work-06-good-knife.webp" alt="A kitchen knife on a wooden board" width="750" height="1000" decoding="async" loading="lazy" srcset="assets/work-06-good-knife-small.webp 330w, assets/work-06-good-knife.webp 750w" sizes="(max-width:767px) 47vw, 22vw"></div><div class="tag"><span data-copy="month.span_6" class="num">No. 6</span><b data-copy="month.b_6">The good knife</b></div></li>
+<li class="work"><div class="canvas mv" style="--r:-7deg;--a:.03;--b:0.6"><img data-copy-alt="month.img_alt_7" src="assets/work-07-crumbs.webp" alt="Bread crumbs on a plum napkin" width="750" height="1000" decoding="async" loading="lazy" srcset="assets/work-07-crumbs-small.webp 330w, assets/work-07-crumbs.webp 750w" sizes="(max-width:767px) 47vw, 22vw"></div><div class="tag"><span data-copy="month.span_7" class="num">No. 7</span><b data-copy="month.b_7">Crumbs</b></div></li>
+<li class="work"><div class="canvas mv" style="--r:10deg;--a:.03;--b:0.54"><img data-copy-alt="month.img_alt_8" src="assets/work-08-coffee-ring.webp" alt="A brown coffee ring on lined paper" width="750" height="1000" decoding="async" loading="lazy" srcset="assets/work-08-coffee-ring-small.webp 330w, assets/work-08-coffee-ring.webp 750w" sizes="(max-width:767px) 47vw, 22vw"></div><div class="tag"><span data-copy="month.span_8" class="num">No. 8</span><b data-copy="month.b_8">Coffee ring</b></div></li>
+<li class="work"><div class="canvas mv" style="--r:-6deg;--a:.03;--b:0.58"><img data-copy-alt="month.img_alt_9" src="assets/work-09-fig.webp" alt="A fig cut in half" width="750" height="1000" decoding="async" loading="lazy" srcset="assets/work-09-fig-small.webp 330w, assets/work-09-fig.webp 750w" sizes="(max-width:767px) 47vw, 22vw"></div><div class="tag"><span data-copy="month.span_9" class="num">No. 9</span><b data-copy="month.b_9">Fig, cut</b></div></li>
+<li class="work"><div class="canvas mv" style="--r:8deg;--a:.03;--b:0.56"><img data-copy-alt="month.img_alt_10" src="assets/work-10-keys.webp" alt="Two keys on a ring with a plum tag" width="750" height="1000" decoding="async" loading="lazy" srcset="assets/work-10-keys-small.webp 330w, assets/work-10-keys.webp 750w" sizes="(max-width:767px) 47vw, 22vw"></div><div class="tag"><span data-copy="month.span_10" class="num">No. 10</span><b data-copy="month.b_10">Somebody else's keys</b></div></li></ol></div></section>
+<!-- /section:month -->
+<!-- section:tone -->
+<section class="tone" data-section="tone"><div class="wrap"><div class="say"><h2 data-copy="tone.title">Hold a tip against your hand to see how it will look on yours.</h2><p data-copy="tone.text">Every colour is for every skin tone, from very deep to very fair.</p><p data-copy="tone.text_2">Any length, any shape, any age of hand from 16. Very short nails are welcome.</p>
+<div class="pick"><div class="range"><label data-copy="tone.label" for="tone">Skin tone</label><span data-copy="tone.span">very deep</span><input id="tone" type="range" min="0" max="100" value="50"><span data-copy="tone.span_2">very fair</span></div>
+<p data-copy="tone.text_3" class="now" aria-live="polite">Blue-rimmed plate</p>
+<div data-copy-aria-label="tone.div_aria_label" class="tips" role="group" aria-label="Paintings"><button class="tip" type="button" aria-pressed="false" data-src="assets/work-01-half-a-lemon.webp"><span data-copy="tone.span_3" class="sr">Half a lemon</span><span class="nail"><img src="assets/work-01-half-a-lemon-mini.webp" alt="" width="105" height="140" decoding="async"></span></button><button class="tip" type="button" aria-pressed="true" data-src="assets/work-02-blue-rimmed-plate.webp"><span data-copy="tone.span_4" class="sr">Blue-rimmed plate</span><span class="nail"><img src="assets/work-02-blue-rimmed-plate-mini.webp" alt="" width="105" height="140" decoding="async"></span></button><button class="tip" type="button" aria-pressed="false" data-src="assets/work-03-three-olives.webp"><span data-copy="tone.span_5" class="sr">Three olives</span><span class="nail"><img src="assets/work-03-three-olives-mini.webp" alt="" width="105" height="140" decoding="async"></span></button><button class="tip" type="button" aria-pressed="false" data-src="assets/work-04-unpaid-bill.webp"><span data-copy="tone.span_6" class="sr">Unpaid bill</span><span class="nail"><img src="assets/work-04-unpaid-bill-mini.webp" alt="" width="105" height="140" decoding="async"></span></button><button class="tip" type="button" aria-pressed="false" data-src="assets/work-05-sardine-tin.webp"><span data-copy="tone.span_7" class="sr">Sardine tin, open</span><span class="nail"><img src="assets/work-05-sardine-tin-mini.webp" alt="" width="105" height="140" decoding="async"></span></button><button class="tip" type="button" aria-pressed="false" data-src="assets/work-06-good-knife.webp"><span data-copy="tone.span_8" class="sr">The good knife</span><span class="nail"><img src="assets/work-06-good-knife-mini.webp" alt="" width="105" height="140" decoding="async"></span></button><button class="tip" type="button" aria-pressed="false" data-src="assets/work-07-crumbs.webp"><span data-copy="tone.span_9" class="sr">Crumbs</span><span class="nail"><img src="assets/work-07-crumbs-mini.webp" alt="" width="105" height="140" decoding="async"></span></button><button class="tip" type="button" aria-pressed="false" data-src="assets/work-08-coffee-ring.webp"><span data-copy="tone.span_10" class="sr">Coffee ring</span><span class="nail"><img src="assets/work-08-coffee-ring-mini.webp" alt="" width="105" height="140" decoding="async"></span></button><button class="tip" type="button" aria-pressed="false" data-src="assets/work-09-fig.webp"><span data-copy="tone.span_11" class="sr">Fig, cut</span><span class="nail"><img src="assets/work-09-fig-mini.webp" alt="" width="105" height="140" decoding="async"></span></button><button class="tip" type="button" aria-pressed="false" data-src="assets/work-10-keys.webp"><span data-copy="tone.span_12" class="sr">Somebody else's keys</span><span class="nail"><img src="assets/work-10-keys-mini.webp" alt="" width="105" height="140" decoding="async"></span></button></div></div></div>
+<div class="one" aria-hidden="true"><div class="mv" style="position:absolute;inset:0;--y:150px;--a:.02;--b:.62"><div class="f"><svg viewBox="0 0 200 1500" aria-hidden="true"><use href="#finger"/></svg><span class="nail bare"></span><div class="held mv" style="--x:52%;--y:-34%;--r:24deg;--a:.16;--b:.66"><span class="nail "><img src="assets/work-02-blue-rimmed-plate.webp" alt="" width="330" height="440" decoding="async"></span></div></div></div></div></div></section>
+<!-- /section:tone -->
+<!-- section:sittings -->
+<section class="sittings" id="sittings" data-section="sittings"><div class="wrap"><h2 data-copy="sittings.title">Sittings</h2>
+<div class="rows"><article class="sit"><div><h3 data-copy="sittings.heading">One colour</h3><p data-copy="sittings.text" class="soft">Ten nails, beautifully plain</p></div><div class="mns" aria-hidden="true"><i class="mn"><b class="mv" style="--y:102%;--a:0.140;--b:0.300"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.152;--b:0.312"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.164;--b:0.324"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.176;--b:0.336"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.188;--b:0.348"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.200;--b:0.360"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.212;--b:0.372"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.224;--b:0.384"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.236;--b:0.396"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.248;--b:0.408"></b></i></div><p data-copy="sittings.text_2" class="t num">45 minutes</p><p data-copy="sittings.text_3" class="p num">€28</p></article>
+<article class="sit"><div><h3 data-copy="sittings.heading_2">Two paintings</h3><p data-copy="sittings.text_4" class="soft">Eight plain and two painted</p></div><div class="mns" aria-hidden="true"><i class="mn"><b class="mv" style="--y:102%;--a:0.140;--b:0.300"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.152;--b:0.312"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.164;--b:0.324"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.176;--b:0.356"><img src="assets/work-04-unpaid-bill-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.188;--b:0.348"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.200;--b:0.360"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.212;--b:0.392"><img src="assets/work-07-crumbs-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.224;--b:0.384"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.236;--b:0.396"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.248;--b:0.408"></b></i></div><p data-copy="sittings.text_5" class="t num">75 minutes</p><p data-copy="sittings.text_6" class="p num">€42</p></article>
+<article class="sit"><div><h3 data-copy="sittings.heading_3">Five and five</h3><p data-copy="sittings.text_7" class="soft">One painted hand, one plain</p></div><div class="mns" aria-hidden="true"><i class="mn"><b class="mv" style="--y:102%;--a:0.140;--b:0.320"><img src="assets/work-01-half-a-lemon-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.152;--b:0.332"><img src="assets/work-02-blue-rimmed-plate-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.164;--b:0.344"><img src="assets/work-03-three-olives-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.176;--b:0.356"><img src="assets/work-04-unpaid-bill-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.188;--b:0.368"><img src="assets/work-05-sardine-tin-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.200;--b:0.360"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.212;--b:0.372"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.224;--b:0.384"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.236;--b:0.396"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.248;--b:0.408"></b></i></div><p data-copy="sittings.text_8" class="t num">1 hour 45 minutes</p><p data-copy="sittings.text_9" class="p num">€62</p></article>
+<article class="sit"><div><h3 data-copy="sittings.heading_4">All ten</h3><p data-copy="sittings.text_10" class="soft">A full set of paintings</p></div><div class="mns" aria-hidden="true"><i class="mn"><b class="mv" style="--y:102%;--a:0.140;--b:0.320"><img src="assets/work-01-half-a-lemon-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.152;--b:0.332"><img src="assets/work-02-blue-rimmed-plate-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.164;--b:0.344"><img src="assets/work-03-three-olives-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.176;--b:0.356"><img src="assets/work-04-unpaid-bill-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.188;--b:0.368"><img src="assets/work-05-sardine-tin-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.200;--b:0.380"><img src="assets/work-06-good-knife-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.212;--b:0.392"><img src="assets/work-07-crumbs-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.224;--b:0.404"><img src="assets/work-08-coffee-ring-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.236;--b:0.416"><img src="assets/work-09-fig-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn"><b class="mv" style="--y:102%;--a:0.248;--b:0.428"><img src="assets/work-10-keys-mini.webp" alt="" width="105" height="140" decoding="async"></b></i></div><p data-copy="sittings.text_11" class="t num">2 hours 15 minutes</p><p data-copy="sittings.text_12" class="p num">€85</p></article></div>
+<div class="also"><p data-copy="sittings.text_13">Taking off an old set, 20 minutes, €12, or free with a new one.</p><p data-copy="sittings.text_14">A €20 deposit holds your sitting and comes off the price. You can move it up to 24 hours before.</p><p data-copy="sittings.text_15">The last sitting for all ten starts at 4.30pm.</p></div></div></section>
+<!-- /section:sittings -->
+<!-- section:how -->
+<section class="how" data-section="how"><div class="wrap">
+<div data-copy-aria-label="how.div_aria_label" class="sheet" role="img" aria-label="A pencil sketch of half a lemon, filling with paint"><img src="assets/sketch-lemon.webp" alt="" width="600" height="800" decoding="async"><div class="wipe mv" style="--y:-100%;--a:.24;--b:.62"><div class="in mv" style="--y:100%;--a:.24;--b:.62"><img src="assets/work-01-half-a-lemon.webp" alt="" width="750" height="1000" decoding="async" loading="lazy"></div></div></div>
+<div class="tell"><h2 data-copy="how.title">Nothing goes on until you like it.</h2><ol class="steps"><li><span data-copy="how.span">Pick a sitting and a painter, or let us match you.</span></li><li><span data-copy="how.span_2">Choose from the collection, or bring an idea: a tile, a postcard, your cat.</span></li><li><span data-copy="how.span_3">Your painter sketches it on paper at real size.</span></li><li><span data-copy="how.span_4">Sit back. All ten are dry when you leave.</span></li></ol></div>
+<figure><img data-copy-alt="how.img_alt" src="assets/painting-hands.jpg" alt="One hand brushes plum polish on to another person's short nails" width="639" height="864" loading="lazy"></figure></div></section>
+<!-- /section:how -->
+<!-- section:painters -->
+<section class="painters" id="painters" data-section="painters"><div class="wrap"><div class="top"><h2 data-copy="painters.title">Painters</h2><img data-copy-alt="painters.img_alt" src="assets/big-brushes.jpg" alt="A pile of large, pale paint brushes" width="1000" height="573" loading="lazy"></div>
+<div class="list">
+<article class="painter"><div><h3 data-copy="painters.heading">Marisol Teixeira</h3><p data-copy="painters.text">Painter and owner. Studied mural painting, then went smaller.</p></div><div class="set less" aria-hidden="true"><span class="nail mv" style="--s:1.5;--x:0%;--a:.12;--b:.5"><img src="assets/idea-mural.webp" alt="" width="330" height="440" decoding="async"></span><span class="nail mv" style="--s:2.1;--x:-30%;--a:.12;--b:.5"><img src="assets/idea-mural.webp" alt="" width="330" height="440" decoding="async"></span><span class="nail mv" style="--s:4;--x:-120%;--a:.12;--b:.5"><img src="assets/idea-mural.webp" alt="" width="330" height="440" decoding="async"></span></div></article>
+<article class="painter"><i class="rule mv" style="--a:.08;--b:.5"></i><div><h3 data-copy="painters.heading_2">Kwame Asante-Reis</h3><p data-copy="painters.text_2">Painter. Patterns, letters and very straight lines.</p></div><div class="set" aria-hidden="true"><span class="nail mv" style="--y:60%;--o:0;--a:0.08;--b:0.34"><img src="assets/idea-tiles.webp" alt="" width="330" height="440" decoding="async"></span><span class="nail mv" style="--y:85%;--o:0;--a:0.13;--b:0.39"><img src="assets/idea-letter.webp" alt="" width="330" height="440" decoding="async"></span><span class="nail mv" style="--y:110%;--o:0;--a:0.18;--b:0.44000000000000006"><img src="assets/idea-stripes.webp" alt="" width="330" height="440" decoding="async"></span></div></article>
+<article class="painter"><div><h3 data-copy="painters.heading_3">Ilse Brandt</h3><p data-copy="painters.text_3">Painter. Fruit, animals and weather.</p></div><div class="set" aria-hidden="true"><span class="nail mv" style="--r:-24deg;--y:50%;--o:0;--a:0.08;--b:0.34"><img src="assets/idea-pear.webp" alt="" width="330" height="440" decoding="async"></span><span class="nail mv" style="--r:18deg;--y:50%;--o:0;--a:0.13;--b:0.39"><img src="assets/idea-cat.webp" alt="" width="330" height="440" decoding="async"></span><span class="nail mv" style="--r:-20deg;--y:50%;--o:0;--a:0.18;--b:0.44000000000000006"><img src="assets/idea-rain.webp" alt="" width="330" height="440" decoding="async"></span></div></article>
+</div></div></section>
+<!-- /section:painters -->
+<div class="pair">
+<!-- section:words -->
+<section class="words hold" data-section="words"><div class="in"><div class="wrap">
+<figure class="q"><blockquote data-copy="words.quote">"I had the unpaid bill on my left thumb for my job interview. I got the job."<cite>Beatriz F.</cite></blockquote><div class="prop" aria-hidden="true"><div class="turn mv" style="--r:64deg;--a:.12;--b:.5"><div class="f"><img class="fi" src="assets/finger-three.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-04-unpaid-bill-small.webp" alt="" width="330" height="440" decoding="async"></span></div></div></div></figure>
+<figure class="q"><blockquote data-copy="words.quote_2">"She painted my grandmother's curtains from a phone photo. On something eight millimetres wide."<cite>Louise K.</cite></blockquote><div class="prop" aria-hidden="true"><div class="f mv" style="--y:170px;--a:.05;--b:.45"><img class="fi" src="assets/finger-right.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/idea-curtain.webp" alt="" width="330" height="440" decoding="async"></span></div></div></figure>
+<figure class="q"><blockquote data-copy="words.quote_3">"I bite mine. They found room for three olives anyway."<cite>Tomás A.</cite></blockquote><div class="prop" aria-hidden="true"><div class="f short mv" style="--y:170px;--a:.08;--b:.5"><img class="fi" src="assets/finger-four.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-03-three-olives-small.webp" alt="" width="330" height="440" decoding="async"></span></div></div></figure>
+</div></div><i class="dim" aria-hidden="true"></i></section>
+<!-- /section:words -->
+<!-- section:post -->
+<section class="post over" id="post" data-section="post"><div class="wrap"><div class="box" aria-hidden="true"><div class="cell"><div class="mv" style="position:absolute;inset:0;--y:-150%;--r:-30deg;--o:0;--a:0.06;--b:0.440"><span class="nail "><img src="assets/work-01-half-a-lemon-small.webp" alt="" width="330" height="440" decoding="async"></span></div></div><div class="cell"><div class="mv" style="position:absolute;inset:0;--y:-172%;--r:24deg;--o:0;--a:0.09;--b:0.485"><span class="nail "><img src="assets/work-02-blue-rimmed-plate-small.webp" alt="" width="330" height="440" decoding="async"></span></div></div><div class="cell"><div class="mv" style="position:absolute;inset:0;--y:-194%;--r:-18deg;--o:0;--a:0.12;--b:0.530"><span class="nail "><img src="assets/work-03-three-olives-small.webp" alt="" width="330" height="440" decoding="async"></span></div></div><div class="cell"><div class="mv" style="position:absolute;inset:0;--y:-216%;--r:28deg;--o:0;--a:0.15;--b:0.575"><span class="nail "><img src="assets/work-04-unpaid-bill-small.webp" alt="" width="330" height="440" decoding="async"></span></div></div><div class="cell"><div class="mv" style="position:absolute;inset:0;--y:-238%;--r:-24deg;--o:0;--a:0.18;--b:0.620"><span class="nail "><img src="assets/work-05-sardine-tin-small.webp" alt="" width="330" height="440" decoding="async"></span></div></div><div class="cell"><div class="mv" style="position:absolute;inset:0;--y:-150%;--r:-30deg;--o:0;--a:0.06;--b:0.440"><span class="nail "><img src="assets/work-06-good-knife-small.webp" alt="" width="330" height="440" decoding="async"></span></div></div><div class="cell"><div class="mv" style="position:absolute;inset:0;--y:-172%;--r:24deg;--o:0;--a:0.09;--b:0.485"><span class="nail "><img src="assets/work-07-crumbs-small.webp" alt="" width="330" height="440" decoding="async"></span></div></div><div class="cell"><div class="mv" style="position:absolute;inset:0;--y:-194%;--r:-18deg;--o:0;--a:0.12;--b:0.530"><span class="nail "><img src="assets/work-08-coffee-ring-small.webp" alt="" width="330" height="440" decoding="async"></span></div></div><div class="cell"><div class="mv" style="position:absolute;inset:0;--y:-216%;--r:28deg;--o:0;--a:0.15;--b:0.575"><span class="nail "><img src="assets/work-09-fig-small.webp" alt="" width="330" height="440" decoding="async"></span></div></div><div class="cell"><div class="mv" style="position:absolute;inset:0;--y:-238%;--r:-24deg;--o:0;--a:0.18;--b:0.620"><span class="nail "><img src="assets/work-10-keys-small.webp" alt="" width="330" height="440" decoding="async"></span></div></div></div>
+<div><h2 data-copy="post.title">A press-on set of ten, painted to your sizes</h2><p data-copy="post.text" class="price num">€65</p><ul><li data-copy="post.item">A sizing kit comes first, €5, taken off your set</li><li data-copy="post.item_2">Allow three weeks</li></ul><a data-copy="post.link" class="txt" href="https://littlefingergallery.example/by-post">littlefingergallery.example/by-post</a></div></div></section>
+<!-- /section:post -->
+</div>
+<!-- section:questions -->
+<section class="questions" data-section="questions"><div class="wrap"><div><h2 data-copy="questions.title">Questions</h2><div class="chairs" aria-hidden="true"><svg class="mv" style="--x:-40%;--a:.12;--b:.66" viewBox="0 0 120 200"><use href="#chair"/></svg><svg class="mv" style="--x:55%;--a:.12;--b:.66" viewBox="0 0 120 200"><use href="#chair"/></svg><svg class="mv" style="--x:150%;--a:.12;--b:.66" viewBox="0 0 120 200"><use href="#chair"/></svg></div></div>
+<dl><div><dt data-copy="questions.term">Can two of us come together?</dt><dd data-copy="questions.detail">Yes. There are three chairs, side by side.</dd></div><div><dt data-copy="questions.term_2">How long does a set last?</dt><dd data-copy="questions.detail_2">Usually two to three weeks, depending on what your hands do all day. Chips in the first week are mended free.</dd></div><div><dt data-copy="questions.term_3">Can you copy a set I saw online?</dt><dd data-copy="questions.detail_3">We'll use it as a starting point and paint something of yours. We don't copy another painter's work.</dd></div><div><dt data-copy="questions.term_4">Are collections gone when the month ends?</dt><dd data-copy="questions.detail_4">Off the wall, yes. We keep the sketches, so you can still ask.</dd></div></dl></div></section>
+<!-- /section:questions -->
+<!-- section:book -->
+<section class="book" id="book" data-section="book"><div class="in"><div class="wrap"><div class="left-col"><h2 data-copy="book.title">Book a sitting</h2>
+<div class="mns" aria-hidden="true"><i class="mn" data-i="0"><b class="mv" style="--y:102%;--a:0.160;--b:0.400"><img src="assets/work-01-half-a-lemon-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn" data-i="1"><b class="mv" style="--y:102%;--a:0.190;--b:0.430"><img src="assets/work-02-blue-rimmed-plate-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn" data-i="2"><b class="mv" style="--y:102%;--a:0.220;--b:0.460"><img src="assets/work-03-three-olives-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn" data-i="3"><b class="mv" style="--y:102%;--a:0.250;--b:0.490"><img src="assets/work-04-unpaid-bill-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn" data-i="4"><b class="mv" style="--y:102%;--a:0.280;--b:0.520"><img src="assets/work-05-sardine-tin-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn" data-i="5"><b class="mv" style="--y:102%;--a:0.310;--b:0.550"><img src="assets/work-06-good-knife-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn" data-i="6"><b class="mv" style="--y:102%;--a:0.340;--b:0.580"><img src="assets/work-07-crumbs-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn" data-i="7"><b class="mv" style="--y:102%;--a:0.370;--b:0.610"><img src="assets/work-08-coffee-ring-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn" data-i="8"><b class="mv" style="--y:102%;--a:0.400;--b:0.640"><img src="assets/work-09-fig-mini.webp" alt="" width="105" height="140" decoding="async"></b></i><i class="mn" data-i="9"><b class="mv" style="--y:102%;--a:0.430;--b:0.670"><img src="assets/work-10-keys-mini.webp" alt="" width="105" height="140" decoding="async"></b></i></div>
+<address><span data-copy="book.span">Beco da Tinta Fresca 6, Lisbon</span><span data-copy="book.span_2">Tuesday to Saturday, 10am to 7pm</span><a data-copy="book.link" href="mailto:ola@littlefingergallery.example">ola@littlefingergallery.example</a><a data-copy="book.link_2" href="https://littlefingergallery.example/sittings">littlefingergallery.example/sittings</a></address></div>
+<form data-mail action="mailto:ola@littlefingergallery.example">
+<div><label data-copy="book.label" for="sitting">Sitting</label><select id="sitting" name="sitting"><option data-copy="book.option">One colour</option><option data-copy="book.option_2">Two paintings</option><option data-copy="book.option_3">Five and five</option><option data-copy="book.option_4" selected>All ten</option></select></div>
+<div><label data-copy="book.label_2" for="name">Name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error"></p></div>
+<div><label data-copy="book.label_3" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="err" id="email-error"></p></div>
+<div><label data-copy="book.label_4" for="message">Your idea, and a day that suits you</label><textarea id="message" name="message" rows="3" required aria-describedby="message-error"></textarea><p class="err" id="message-error"></p></div>
+<p data-copy="book.text" class="hint">Tell us about allergies or sore skin when you book. We may ask you to wait or see a doctor first. A short note is enough: please don't send medical details by email.</p>
+<button data-copy="book.button" class="btn" type="submit">Book a sitting</button><p data-copy="book.text_2" class="hint">Opens your mail app.</p><p class="status" role="status"></p></form>
+<script type="application/json" data-copy-json="book.form">{"name":"Please add your name.","email":"Please add an email address we can reply to.","message":"Please add a line about what you would like.","fix":"Please check the marked fields.","ready":"Your mail app should open with the message ready. Send it from there.","subject":"Book a sitting"}</script>
+<script>
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim()).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+</script></div></div></section>
+<!-- /section:book -->
+</main>
+<!-- section:closing -->
+<footer class="closing" data-section="closing" style="background:none;padding-bottom:0;font-size:inherit"><div class="wrap" style="display:block"><p data-copy="closing.text" class="last">The smallest gallery in Lisbon holds ten works and closes when you put your gloves on.</p></div>
+<div class="hands" aria-hidden="true"><div class="hand left "><div class="f f0"><img class="fi" src="assets/finger-left.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-01-half-a-lemon-small.webp" alt="" width="330" height="440" decoding="async"></span><div class="gl mv" style="--y:-125%;--a:0.120;--b:0.360"><svg viewBox="0 0 220 520" aria-hidden="true"><use href="#glove"/></svg></div></div><div class="f f1"><img class="fi" src="assets/finger-left.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-02-blue-rimmed-plate-small.webp" alt="" width="330" height="440" decoding="async"></span><div class="gl mv" style="--y:-125%;--a:0.132;--b:0.372"><svg viewBox="0 0 220 520" aria-hidden="true"><use href="#glove"/></svg></div></div><div class="f f2"><img class="fi" src="assets/finger-left.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-03-three-olives-small.webp" alt="" width="330" height="440" decoding="async"></span><div class="gl mv" style="--y:-125%;--a:0.144;--b:0.384"><svg viewBox="0 0 220 520" aria-hidden="true"><use href="#glove"/></svg></div></div><div class="f f3"><img class="fi" src="assets/finger-left.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-04-unpaid-bill-small.webp" alt="" width="330" height="440" decoding="async"></span><div class="gl mv" style="--y:-125%;--a:0.156;--b:0.396"><svg viewBox="0 0 220 520" aria-hidden="true"><use href="#glove"/></svg></div></div><div class="f f4"><img class="fi" src="assets/finger-left.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-05-sardine-tin-small.webp" alt="" width="330" height="440" decoding="async"></span><div class="gl mv" style="--y:-125%;--a:0.168;--b:0.408"><svg viewBox="0 0 220 520" aria-hidden="true"><use href="#glove"/></svg></div></div></div><div class="hand right "><div class="f f4"><img class="fi" src="assets/finger-right.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-06-good-knife-small.webp" alt="" width="330" height="440" decoding="async"></span><div class="gl mv" style="--y:-125%;--a:0.180;--b:0.420"><svg viewBox="0 0 220 520" aria-hidden="true"><use href="#glove"/></svg></div></div><div class="f f3"><img class="fi" src="assets/finger-right.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-07-crumbs-small.webp" alt="" width="330" height="440" decoding="async"></span><div class="gl mv" style="--y:-125%;--a:0.192;--b:0.432"><svg viewBox="0 0 220 520" aria-hidden="true"><use href="#glove"/></svg></div></div><div class="f f2"><img class="fi" src="assets/finger-right.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-08-coffee-ring-small.webp" alt="" width="330" height="440" decoding="async"></span><div class="gl mv" style="--y:-125%;--a:0.204;--b:0.444"><svg viewBox="0 0 220 520" aria-hidden="true"><use href="#glove"/></svg></div></div><div class="f f1"><img class="fi" src="assets/finger-right.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-09-fig-small.webp" alt="" width="330" height="440" decoding="async"></span><div class="gl mv" style="--y:-125%;--a:0.216;--b:0.456"><svg viewBox="0 0 220 520" aria-hidden="true"><use href="#glove"/></svg></div></div><div class="f f0"><img class="fi" src="assets/finger-right.webp" alt="" width="300" height="1950"><span class="nail "><img src="assets/work-10-keys-small.webp" alt="" width="330" height="440" decoding="async"></span><div class="gl mv" style="--y:-125%;--a:0.228;--b:0.468"><svg viewBox="0 0 220 520" aria-hidden="true"><use href="#glove"/></svg></div></div></div></div>
+<div class="foot"><div class="wrap"><p data-copy="closing.text_2" style="font:700 21px/1.2 var(--display)">Little Finger Gallery</p><p data-copy="closing.text_3" class="fict">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></div></div></footer>
+<!-- /section:closing -->
+<script>
+(() => { const T = Tailor, $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+  // every small move: how far the element is through the screen sets --q, 1 at the start and 0 at rest
+  $$('.mv').forEach(el => { const c = getComputedStyle(el), a = parseFloat(c.getPropertyValue('--a')) || .05, b = parseFloat(c.getPropertyValue('--b')) || .4; let was;
+    T.add(el, s => { const cover = (s.y + s.vh - s.top) / (s.vh + s.h), q = s.calm || T.native ? 0 : 1 - T.ease(T.part(cover, a, b)), v = q.toFixed(3); if (v !== was) el.style.setProperty('--q', was = v); }, { pad: .1 }); });
+  // the lemon: measured from where it hangs to the bare little finger
+  const hero = $('.hero'), stage = $('.stage'), big = $('.big'), slot = $('.slot'), hands = $$('.hero .hand'), intro = $('.intro'), after = $('.after'), tag = $('.big .tag');
+  let dx = 0, dy = 0, ds = .1;
+  T.measured(() => { if (T.calm) return; stage.classList.add('meas'); const b = big.getBoundingClientRect(), n = slot.getBoundingClientRect(); stage.classList.remove('meas');
+    dx = n.left + n.width / 2 - b.left - b.width / 2; dy = n.top + n.height / 2 - b.top - b.height / 2; ds = slot.offsetWidth / big.offsetWidth * 1.01;
+    big.style.setProperty('--dx', dx.toFixed(1) + 'px'); big.style.setProperty('--dy', dy.toFixed(1) + 'px'); big.style.setProperty('--ds', ds.toFixed(4)); });
+  const io = t => t < .5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t);
+  T.add(hero, s => { if (s.calm) { for (const e of [big, ...hands, intro, after, tag]) e.style.cssText = ''; return; } if (T.native) { for (const e of [...hands, intro, after, tag]) e.style.cssText = ''; T.set(big, 'transform', ''); return; }
+    const p = s.pin, m = io(T.part(p, .05, .74)), sc = Math.pow(ds, m), t = (1 - sc) / (1 - ds);
+    T.set(big, 'transform', m === 0 ? '' : `translate3d(${(dx * t).toFixed(1)}px,${(dy * t).toFixed(1)}px,0) rotate(${(-4 * m).toFixed(2)}deg) scale(${sc.toFixed(4)})`);
+    hands.forEach((h, i) => { const r = 1 - T.ease(T.part(p, .16 + i * .07, .56 + i * .07)); T.set(h, 'transform', `translate3d(0,${(r * h.offsetHeight * 1.1).toFixed(1)}px,0)`); });
+    const o = 1 - T.part(p, .05, .24); T.set(intro, 'opacity', o.toFixed(3)); T.set(intro, 'visibility', o === 0 ? 'hidden' : ''); T.set(tag, 'opacity', (1 - T.part(p, .02, .12)).toFixed(3));
+    const i = T.part(p, .64, .8); T.set(after, 'opacity', i.toFixed(3)); T.set(after, 'transform', `translate3d(0,${((1 - i) * 30).toFixed(1)}px,0)`); });
+  T.cover($('.words'), $('.post')); for (const k of ['month', 'tone', 'how', 'painters', 'questions', 'book', 'closing']) T.rise($('.' + k), k === 'closing' ? .08 : .14);
+  // phones: the browser runs these moves itself, and only for the sections near the screen
+  const near = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('near', e.isIntersecting)), { rootMargin: '60% 0px' }); $$('[data-section]').forEach(e => near.observe(e));
+  // hold a tip against your hand
+  const stops = ['#38201A', '#6B3F2A', '#A0694A', '#CF9D7A', '#F2D9C6'].map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))), one = $('.one'), range = $('#tone'), held = $('.held img'), now = $('.now');
+  const tone = () => { const v = range.value / 25, i = Math.min(3, Math.floor(v)), f = v - i; one.style.setProperty('--skin', `rgb(${stops[i].map((c, k) => Math.round(c + (stops[i + 1][k] - c) * f)).join(' ')})`); }; range.addEventListener('input', tone); tone();
+  $$('.tip').forEach(b => b.addEventListener('click', () => { $$('.tip').forEach(o => o.setAttribute('aria-pressed', o === b)); held.src = b.dataset.src; now.textContent = b.querySelector('.sr').textContent;
+    if (!T.calm) held.parentNode.animate([{ transform: 'translateY(-14%) rotate(6deg)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.23,1,.32,1)' }); }));
+  // the ten small nails follow the sitting chosen in the form
+  const sets = [[], [3, 6], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]], pick = $('#sitting'), show = () => $$('.book .mn').forEach((n, i) => n.classList.toggle('off', !sets[pick.selectedIndex].includes(i))); pick.addEventListener('change', show); show();
+})();
+</script>
+</body>
+</html>

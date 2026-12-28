@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-copy="site.title">Wobbly Lemon Studio, painting classes in Cape Town</title>
+<meta data-copy-content="site.description" name="description" content="A painting studio in Cape Town where twelve people sit around one table and paint the same object from twelve sides.">
+<meta name="theme-color" content="#F6F6F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 17c3-7 8-10 14-10 5 0 8 3 10 6l3 3-3 3c-2 4-6 6-11 6S7 23 3 17z' fill='%23F3D02F' stroke='%23282A22' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#F6F6F2;--surface:#FFFFFF;--ink:#282A22;--ink-2:#5B5D50;--accent:#6A6410;--on-accent:#FFFFFF;--mark:#F3D02F;--wall:#EDEDE7;--rule:#D3D3C9;--rule-2:#85877A;--on-dark:#F6F6F2;--on-dark-2:#C6C8BB;
+--font:"Bricolage Grotesque",system-ui,sans-serif;--bar:68px;--pad:clamp(20px,4.4vw,72px);--out:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:var(--bar);background:var(--ground)}
+body{font:400 18px/1.5 var(--font);color:var(--ink);background:var(--ground);font-optical-sizing:auto}
+h1,h2,h3{font-weight:700;font-stretch:86%;letter-spacing:-.03em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(42px,6.4vw,96px)}h3{font-size:clamp(28px,3vw,44px);line-height:1.02;letter-spacing:-.022em}
+p{text-wrap:pretty}blockquote{margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.private :focus-visible{outline-color:var(--on-dark)}
+.skip{background:var(--ink);color:var(--ground);border-radius:6px}
+.wrap{padding-inline:var(--pad);max-width:1600px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:background .18s,transform .18s var(--out)}
+.btn:active{transform:scale(.97)}@media(hover:hover){.btn:hover{background:#544F0A}}
+.link{display:inline-flex;align-items:center;min-height:48px;color:var(--accent);font-weight:600;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.board{background:var(--surface);box-shadow:0 1px 0 #fff inset,0 2px 3px rgba(40,42,34,.22),0 14px 24px -10px rgba(40,42,34,.34)}
+.board img{width:100%;height:auto}
+.quote p{font-size:clamp(20px,1.7vw,25px);line-height:1.32;font-weight:500;letter-spacing:-.01em}.quote footer{margin-top:8px;color:var(--ink-2)}
+/* bar */
+.bar{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:1px solid var(--rule)}
+.bar .wrap{min-height:var(--bar);display:flex;align-items:center;gap:28px}
+.name{font-weight:700;font-stretch:86%;font-size:22px;letter-spacing:-.02em;line-height:1.05;text-decoration:none;min-height:44px;display:flex;align-items:center;margin-right:auto;min-width:0}
+#menu{display:flex;align-items:center;gap:26px}#menu a{text-decoration:none;font-size:16.5px;min-height:44px;display:flex;align-items:center}
+#menu a[aria-current]{text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:4px;text-underline-offset:7px}@media(hover:hover){#menu a:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1.5px}}
+.bar .btn{min-height:44px;padding:0 18px;font-size:16.5px}
+[data-menu-btn]{width:48px;height:48px;border:0;background:none;align-items:center;justify-content:center;flex:none;margin-right:-12px}
+[data-menu-btn] svg{width:26px;height:26px;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}[data-menu-btn] line{transition:transform .2s var(--out);transform-origin:13px 13px}
+[aria-expanded=true] .l1{transform:translateY(5px) rotate(45deg)}[aria-expanded=true] .l2{transform:translateY(-5px) rotate(-45deg)}
+@media(max-width:999px){#menu{background:var(--ground);flex-direction:column;align-items:stretch;gap:0;padding:12px var(--pad) 40px}#menu a{font-size:30px;font-weight:700;font-stretch:86%;letter-spacing:-.02em;min-height:66px;border-bottom:1px solid var(--rule)}}
+@media(max-width:767px){.bar .wrap{gap:12px}.name{font-size:20px}}
+/* hero: flow by default (phones, reduced motion, no script); pinned on wide screens below */
+.hero{background:linear-gradient(var(--ground),var(--wall))}
+.stage{position:relative;overflow:clip}
+h1{font-size:clamp(46px,14.4vw,60px);padding:26px var(--pad) 0}h1 span{display:block}
+.lead{padding:18px var(--pad) 0;max-width:34em}
+.act{padding:20px var(--pad) 0;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.room{position:relative;margin-top:10px;padding-top:10px;overflow:clip}
+.top{position:absolute;left:-30%;right:-30%;top:46%;height:120%;border-radius:50%;background:var(--surface);box-shadow:0 -1px 0 var(--rule)}
+.lemon{position:relative;width:min(112vw,470px);aspect-ratio:900/570;left:50%;translate:-50% 0;overflow:clip}
+.turn{position:absolute;left:0;top:0;width:600%;max-width:none;height:auto}
+@media(max-width:767px){.turn{width:100%}}
+.rock{transform-origin:50% 67%;height:100%;position:relative;animation:rock 2.6s .5s backwards}
+@keyframes rock{0%{transform:rotate(0)}12%{transform:rotate(5deg)}28%{transform:rotate(-3.8deg)}44%{transform:rotate(2.6deg)}60%{transform:rotate(-1.6deg)}76%{transform:rotate(.8deg)}100%{transform:rotate(0)}}
+.say{position:relative;background:var(--surface);padding:0 var(--pad) 34px;font-size:30px;line-height:1.08;font-weight:700;font-stretch:86%;letter-spacing:-.022em}
+.say p+p{margin-top:12px}.js:not(.calm) .say{pointer-events:none}
+.boards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 14px;padding:36px var(--pad) 48px;background:var(--wall)}
+.boards span{display:block;margin-top:9px;font-size:15px;color:var(--ink-2);line-height:1.2}
+@media(min-width:768px){
+ h1{font-size:min(7.7vw,15.4vh);text-align:center;padding-top:min(5vh,46px);line-height:.96}
+ .lemon{width:min(60vw,96vh)}
+ .room{margin-top:-6vh}
+ .lead,.act{position:absolute;padding:0;z-index:3}.stage{--side:min(23vw,340px)}
+ .lead{left:var(--pad);width:var(--side);top:min(70vh,630px)}
+ .act{right:var(--pad);width:var(--side);top:min(70vh,630px);flex-direction:column;align-items:flex-end}
+ .say{display:flex;justify-content:space-between;gap:40px;padding-top:36px;font-size:clamp(28px,2.7vw,42px)}.say p{max-width:9.5em}.say p+p{margin:0;text-align:right}
+ .boards{grid-template-columns:repeat(6,1fr);gap:26px 28px;max-width:1500px;margin-inline:auto;background:none}
+ .js:not(.calm) .hero{height:400vh}
+ .js:not(.calm) .stage{position:sticky;top:var(--bar);height:calc(100vh - var(--bar))}
+ .js:not(.calm) .room{position:absolute;inset:0;margin:0;padding:0}
+ .js:not(.calm) .top{left:-14vw;right:-14vw;top:63%;height:120%}
+ .js:not(.calm) .lemon{position:absolute;top:calc(79% - min(60vw,96vh)*.633*.67);transform-origin:50% 67%;z-index:2}
+ .js:not(.calm) .lead,.js:not(.calm) .act{top:auto;bottom:min(7vh,64px)}
+ .js:not(.calm) .say{position:absolute;inset:auto 0 min(7vh,64px);padding:0 var(--pad);background:none;z-index:3;align-items:end}
+ .js:not(.calm) .say p{opacity:0}
+ .js:not(.calm) .boards{--b:min(13.2vw,22.6vh);position:absolute;left:0;right:0;top:min(3vh,28px);padding:0;max-width:none;grid-template-columns:repeat(6,var(--b));justify-content:center;gap:min(1.9vh,17px) min(2.1vw,32px);z-index:1}
+ .js:not(.calm) .boards li{opacity:0;will-change:transform}
+ .js:not(.calm) .boards span{margin-top:6px}
+}
+/* phones: the browser runs these */
+@keyframes spin{to{transform:translate3d(0,-97.2222%,0)}}
+@keyframes hang{from{transform:translate3d(0,22px,0) rotate(-5deg)}60%{transform:translate3d(0,3px,0) rotate(1.5deg)}to{transform:none}}
+.native .lemon{view-timeline:--lemon;view-timeline-inset:0}
+.native .hero .turn{animation:spin steps(36,jump-none) both;animation-timeline:--lemon;animation-range:cover 32% cover 100%}
+.native .boards li{animation:hang linear both;animation-timeline:view();animation-range:entry 10% cover 34%;transform-origin:50% 0}
+/* on the table */
+.table{padding-block:clamp(72px,9vw,140px) 0;background:var(--ground)}
+.table .head{display:grid;gap:18px}
+.table .note{color:var(--ink-2);max-width:30em}
+.weeks{display:grid;grid-template-columns:1fr 1fr;gap:34px 16px;margin-top:40px;padding-bottom:64px}
+.weeks li{display:flex;flex-direction:column;justify-content:flex-end}
+.stand{perspective:900px;border-bottom:7px solid var(--surface);box-shadow:0 1px 0 var(--rule-2);padding-inline:6%}
+.stand .board{transform-origin:50% 100%;box-shadow:0 -1px 0 rgba(255,255,255,.7) inset,4px 0 10px -4px rgba(40,42,34,.35)}
+.weeks p{margin-top:16px;color:var(--ink-2)}.weeks h3{margin-top:2px;font-size:clamp(24px,2.7vw,40px);min-height:2.05em}
+@media(min-width:768px){.table .head{grid-template-columns:1fr auto;align-items:end}
+ .table .note{width:21em}
+ .weeks{display:flex;gap:0;align-items:flex-end;margin-top:56px;padding-bottom:110px}.stand{padding-inline:8%}.weeks li>*:not(.stand){padding-inline:8%}.weeks li{display:block;min-width:0;flex:23 1 0}.weeks li:nth-child(2){flex-grow:29}.weeks li:nth-child(3){flex-grow:26}.weeks li:nth-child(4){flex-grow:22}}
+@keyframes tip{from{transform:rotateX(-62deg)}to{transform:none}}
+.native .weeks .board{animation:tip linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
+/* classes */
+.classes{background:var(--surface);padding-block:clamp(72px,9vw,140px)}
+.class{display:grid;gap:26px;padding-block:44px;border-top:1px solid var(--rule)}.classes h2{margin-bottom:clamp(28px,4vw,60px)}
+.class:last-of-type{border-bottom:1px solid var(--rule)}
+.price{font-size:clamp(46px,5.4vw,84px);font-weight:700;font-stretch:78%;letter-spacing:-.035em;line-height:1;margin-top:20px}.price small{font-size:.42em;letter-spacing:-.01em;font-weight:600}
+.class .what{font-size:20px;margin-top:12px;max-width:22em}
+.see{display:grid;gap:22px;align-items:end}.see .board{max-width:300px}
+.coats{position:relative;aspect-ratio:1;max-width:none!important}.coats img{position:absolute;inset:0}
+.days{display:flex;gap:10px;margin-top:16px}.days i{height:6px;flex:1;background:var(--rule);position:relative;border-radius:3px;overflow:clip}.days i::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--d,1))}
+.two{display:flex;gap:18px;align-items:flex-end}.two .board:first-child{width:56%}.two .board:last-child{width:40%}.two .board{max-width:none}
+@media(min-width:768px){.class{grid-template-columns:5fr 7fr;gap:40px;padding-block:64px;align-items:center}
+ .c1 .see{grid-template-columns:270px 1fr;gap:36px}.c2 .see{display:block;width:min(100%,540px);justify-self:center}.c3 .see{grid-template-columns:1.7fr 1fr;gap:36px}}
+@keyframes coat{from{opacity:0}to{opacity:1}}@keyframes fill{from{transform:scaleX(0)}to{transform:none}}
+.native .c2 .see{view-timeline:--oils;view-timeline-inset:0}
+.native .coats img:not(:first-child){animation:coat linear both;animation-timeline:--oils}
+.native .days i::after{animation:fill linear both;animation-timeline:--oils}
+.native .coats img:nth-child(1),.native .days i:nth-child(1)::after{animation-range:cover 22% cover 28%}
+.native .coats img:nth-child(2),.native .days i:nth-child(2)::after{animation-range:cover 30% cover 36%}
+.native .coats img:nth-child(3),.native .days i:nth-child(3)::after{animation-range:cover 38% cover 44%}
+.native .coats img:nth-child(4),.native .days i:nth-child(4)::after{animation-range:cover 46% cover 52%}
+.native .coats img:nth-child(5),.native .days i:nth-child(5)::after{animation-range:cover 54% cover 60%}
+.native .coats img:nth-child(6),.native .days i:nth-child(6)::after{animation-range:cover 62% cover 68%}
+@keyframes up{from{transform:translate3d(0,40px,0)}to{transform:none}}
+.native .two .board:last-child,.native .c1 .board{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+.incl{display:grid;gap:28px;margin-top:clamp(56px,7vw,110px);align-items:center}
+.incl figure{margin:0;overflow:clip;aspect-ratio:1;max-width:460px}.incl figure img{width:100%;height:100%;object-fit:cover}
+.incl li{font-size:clamp(24px,2.7vw,40px);font-weight:600;font-stretch:86%;letter-spacing:-.02em;line-height:1.12;padding-block:18px;border-bottom:1px solid var(--rule)}.incl h3{margin-bottom:12px}
+@media(min-width:768px){.incl{grid-template-columns:5fr 7fr;gap:40px}}
+@keyframes stir{from{transform:scale(1.24) rotate(-14deg)}to{transform:scale(1.24) rotate(10deg)}}
+.native .incl figure img{animation:stir linear both;animation-timeline:view()}
+/* first time */
+.first{background:var(--ground);padding-block:clamp(72px,9vw,140px)}
+.first .say2{font-size:clamp(28px,3.5vw,54px);font-weight:600;font-stretch:86%;letter-spacing:-.025em;line-height:1.08;max-width:19em}
+.first .open{display:grid;gap:30px;margin-top:clamp(28px,4vw,56px)}.first figure{margin:0;overflow:clip}.first figure img{width:100%;height:auto}
+.scale{margin-top:clamp(44px,6vw,88px)}
+.track{display:flex;gap:4px;height:14px}.track i{background:var(--rule);position:relative;overflow:clip}.track i:first-child{flex:5}.track i:last-child{flex:120}.track i::after{content:"";position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--d,1))}.track i:first-child::after{background:var(--mark)}
+.steps{display:grid;gap:30px;margin-top:26px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:4px}.steps b{font-size:30px;line-height:1.1;font-stretch:80%}.steps p{font-size:20px;line-height:1.42}
+.first .quote{margin-top:48px}
+@media(min-width:768px){.first .open{grid-template-columns:7fr 5fr;gap:48px;align-items:end}.steps{grid-template-columns:repeat(4,1fr);gap:36px}.steps li{display:block}.steps b{display:block;font-size:54px;margin-bottom:12px}.first .quote{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}.first .quote>div{grid-column:3/5}}
+.native .track i::after{animation:fill linear both;animation-timeline:view()}
+.native .track i:first-child::after{animation-range:entry 100% cover 34%}.native .track i:last-child::after{animation-range:cover 34% cover 70%}
+.native .first figure img{animation:zoom linear both;animation-timeline:view()}@keyframes zoom{from{transform:scale(1.1)}to{transform:none}}
+/* private */
+.private{background:var(--ink);color:var(--on-dark);padding-block:clamp(72px,9vw,140px) clamp(48px,5vw,80px);overflow:clip}
+.pgrid{display:grid;gap:34px}.private .txt p{font-size:20px;max-width:26em;margin-top:20px;color:var(--on-dark-2)}.private .txt h3{margin-top:28px}
+.private .btn{background:var(--on-dark);color:var(--ink);margin-top:30px}@media(hover:hover){.private .btn:hover{background:#fff}}
+.own{display:flex;gap:16px;align-items:flex-start}.own .board:first-child{width:54%}.own .board:last-child{width:42%;margin-top:18%}
+.private .board{box-shadow:0 18px 30px -12px rgba(0,0,0,.6)}
+.lane{margin-top:40px;border-bottom:1px solid #6B6E60}.lane .board{width:min(62vw,300px);box-shadow:none}
+@media(min-width:768px){.pgrid{grid-template-columns:7fr 6fr;gap:56px;align-items:start}.lane{margin-top:56px;position:relative}.lane .board{width:min(22vw,320px)}}
+.native .lane .board{animation:walk linear both;animation-timeline:view()}@keyframes walk{from{transform:none}to{transform:translate3d(24vw,0,0)}}
+.native .own .board:last-child{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+/* people */
+.people{background:var(--ground);padding-block:clamp(72px,9vw,140px)}
+.ask{display:grid;gap:24px}.ask .no{font-size:clamp(24px,2.5vw,38px);line-height:1.2;font-weight:500;letter-spacing:-.015em;max-width:20em}
+.qa{display:grid;gap:0;margin-top:44px}.qa div{padding-block:22px;position:relative}.qa dt{font-weight:700;font-size:22px;line-height:1.2}.qa dd{margin-top:8px;max-width:30em}
+.ln{position:absolute;left:0;right:0;top:0;height:1px;background:var(--rule-2);transform-origin:0 0}
+.team{display:grid;gap:34px;margin-top:clamp(60px,8vw,120px)}.team p{margin-top:10px;max-width:22em;font-size:20px}
+.know{display:grid;gap:14px;margin-top:clamp(60px,8vw,120px)}.know li{position:relative;padding-block:18px;max-width:none}
+@media(min-width:768px){.ask{grid-template-columns:7fr 5fr;gap:56px;align-items:end}.qa{grid-template-columns:repeat(3,1fr);gap:36px;margin-top:64px}.team{grid-template-columns:5fr 3.5fr 3.5fr;gap:36px;align-items:start}.team li:first-child h3{font-size:clamp(34px,4vw,60px)}.know{grid-template-columns:4fr 8fr;gap:36px}.know ul{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}.know li:last-child{grid-column:1/-1}}
+.native .ln{animation:fill linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+/* book */
+.book{background:linear-gradient(var(--ground),var(--wall));padding-block:clamp(72px,9vw,130px)}
+.book form{display:grid;gap:44px;margin-top:36px}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;font-weight:700;font-size:20px}
+.round{position:relative;width:min(100%,350px);aspect-ratio:1;margin:22px auto 0;--r:calc(min(100vw - 40px,350px)*.44)}
+.round .disc{position:absolute;inset:17%;border-radius:50%;background:var(--surface);box-shadow:0 0 0 1px var(--rule),0 10px 26px -8px rgba(40,42,34,.35)}
+.round .disc img{position:absolute;left:50%;top:50%;width:96%;height:auto;translate:-50% -50%}
+.seat{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;transform:translate(calc(var(--x)*var(--r)),calc(var(--y)*var(--r)));display:block;cursor:pointer}
+.seat .pull,.seat input{position:absolute;inset:0;width:100%;height:100%}
+.seat input{appearance:none;margin:0;border-radius:11px;background:var(--surface);border:1.5px solid var(--rule-2);cursor:pointer;transition:background .15s,border-color .15s}
+.seat span span{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-weight:700;font-size:19px}
+.seat input:checked{background:var(--ink);border-color:var(--ink)}.seat input:checked+span{color:var(--ground)}
+@media(hover:hover){.seat input:not(:checked):hover{background:var(--wall);border-color:var(--ink)}}
+.view{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;margin-top:26px}.view .win{position:relative;aspect-ratio:900/570;overflow:clip;background:linear-gradient(var(--wall) 45%,var(--surface) 45.5%);border:1px solid var(--rule)}.view p{font-size:18px;line-height:1.35}.view output{display:block;font-weight:700;font-size:26px;font-stretch:86%;letter-spacing:-.02em;line-height:1.1}
+.fields{display:grid;gap:24px;align-content:start}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.pick label{position:relative;min-height:48px;display:flex;align-items:center;padding:0 18px;cursor:pointer}.pick input{appearance:none;margin:0;position:absolute;inset:0;border:1.5px solid var(--rule-2);border-radius:8px;background:var(--surface);cursor:pointer}.pick span{position:relative;pointer-events:none;font-weight:600}.pick input:checked{background:var(--ink);border-color:var(--ink)}.pick input:checked+span{color:var(--ground)}
+.f label{font-weight:700;font-size:20px;display:block}.f input,.f textarea{width:100%;min-height:54px;padding:10px 0;border:0;border-bottom:2px solid var(--rule-2);background:none;border-radius:0;font-size:20px}.f textarea{min-height:104px;resize:vertical;line-height:1.4}
+.f input:focus,.f textarea:focus{border-color:var(--ink)}.f [aria-invalid]{border-color:#9B2C1C}.err{color:#9B2C1C;font-size:16px;min-height:0}.err:not(:empty){margin-top:6px}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.send p{font-size:16px;color:var(--ink-2)}
+.where{display:grid;gap:22px;margin-top:clamp(52px,6vw,90px);font-size:20px;line-height:1.4}.where b{display:block;font-size:16px;font-weight:500;color:var(--ink-2)}.where a{color:var(--accent);min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere}
+@media(min-width:768px){.where{grid-template-columns:4fr 5fr 4fr;gap:36px}}
+@media(min-width:1000px){.book form{grid-template-columns:minmax(0,660px) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center;margin-top:28px}.round{width:100%;--r:calc(min(660px,46vw)*.435);margin:26px 0 0}.seat{width:64px;height:64px;margin:-32px}.seat span span{font-size:24px}.view{grid-template-columns:230px 1fr;margin:0}}
+@keyframes pull{from{transform:translate(calc(var(--x)*26px),calc(var(--y)*26px))}to{transform:none}}
+.native .round{view-timeline:--round;view-timeline-inset:0}.native .pull{animation:pull linear both;animation-timeline:--round;animation-range:entry 20% cover 48%}
+footer.foot{border-top:1px solid var(--rule);padding-block:30px;color:var(--ink-2);font-size:16px;background:var(--wall)}.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;align-items:center}.foot a{color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+</style>
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the main content</a>
+<header class="bar"><div class="wrap">
+<a data-copy="site.link_2" class="name" href="#top">Wobbly Lemon Studio</a>
+<nav data-copy-aria-label="site.nav_aria_label" data-nav aria-label="Main"><div id="menu"><a data-copy="site.link_3" href="#table">On the table</a><a data-copy="site.link_4" href="#classes">Classes</a><a data-copy="site.link_5" href="#first">Your first time</a><a data-copy="site.link_6" href="#private">Private tables</a><a data-copy="site.link_7" href="#book">Book</a></div></nav>
+<a data-copy="site.button" class="btn" href="#book">Take a chair</a>
+<button data-copy-aria-label="site.button_aria_label" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 26 26" aria-hidden="true"><line class="l1" x1="3" y1="8" x2="23" y2="8"/><line class="l2" x1="3" y1="18" x2="23" y2="18"/></svg></button>
+</div></header>
+<main id="main">
+<!-- section:hero -->
+<section class="hero" id="top" data-section="hero" data-signature>
+<div class="stage">
+<h1><span data-copy="hero.span">Twelve people. One lemon.</span> <span data-copy="hero.span_2">Twelve paintings.</span></h1>
+<p data-copy="hero.lede" class="lead">A painting studio in Cape Town where twelve people sit around one table and paint the same object from twelve sides.</p>
+<div class="act"><a data-copy="hero.button" class="btn" href="#book" data-action="primary">Take a chair</a><a data-copy="hero.link" class="link" href="#table">See what’s on the table</a></div>
+<div class="room"><div class="top" aria-hidden="true"></div><div class="lemon"><div class="rock"><picture><source media="(max-width:767px)" srcset="assets/lemon-turn-phone.webp" width="420" height="9576"><img data-copy-alt="hero.img_alt" class="turn" src="assets/lemon-turn.webp" width="5400" height="3420" alt="One lemon lying on a white table, lit from a window" fetchpriority="high"></picture></div></div></div>
+<div class="say"><p data-copy="hero.text">There is one lemon on the table.</p><p data-copy="hero.text_2">By nine o’clock there will be thirteen.</p></div>
+<ol class="boards">
+<li><div class="board"><img data-copy-alt="hero.img_alt_2" src="assets/chair-01.webp" srcset="assets/chair-01-small.webp 340w, assets/chair-01.webp 640w" sizes="(max-width:767px) 30vw, 200px" width="640" height="640" alt="Example painting: a wide lemon on grey" decoding="async"></div><span data-copy="hero.span_3">Chair one</span></li>
+<li><div class="board"><img data-copy-alt="hero.img_alt_3" src="assets/chair-02.webp" srcset="assets/chair-02-small.webp 340w, assets/chair-02.webp 640w" sizes="(max-width:767px) 30vw, 200px" width="640" height="640" alt="Example painting: a broad, blunt lemon" decoding="async"></div><span data-copy="hero.span_4">Chair two</span></li>
+<li><div class="board"><img data-copy-alt="hero.img_alt_4" src="assets/chair-03.webp" srcset="assets/chair-03-small.webp 340w, assets/chair-03.webp 640w" sizes="(max-width:767px) 30vw, 200px" width="640" height="640" alt="Example painting: a lemon seen end-on" decoding="async"></div><span data-copy="hero.span_5">Chair three</span></li>
+<li><div class="board"><img data-copy-alt="hero.img_alt_5" src="assets/chair-04.webp" srcset="assets/chair-04-small.webp 340w, assets/chair-04.webp 640w" sizes="(max-width:767px) 30vw, 200px" width="640" height="640" alt="Example painting: a brown lump much like a potato" decoding="async"></div><span data-copy="hero.span_6">Chair four</span></li>
+<li><div class="board"><img data-copy-alt="hero.img_alt_6" src="assets/chair-05.webp" srcset="assets/chair-05-small.webp 340w, assets/chair-05.webp 640w" sizes="(max-width:767px) 30vw, 200px" width="640" height="640" alt="Example painting: a lemon against a dark wall" decoding="async"></div><span data-copy="hero.span_7">Chair five</span></li>
+<li><div class="board"><img data-copy-alt="hero.img_alt_7" src="assets/chair-06.webp" srcset="assets/chair-06-small.webp 340w, assets/chair-06.webp 640w" sizes="(max-width:767px) 30vw, 200px" width="640" height="640" alt="Example painting: a lemon on a green-grey table" decoding="async"></div><span data-copy="hero.span_8">Chair six</span></li>
+<li><div class="board"><img data-copy-alt="hero.img_alt_8" src="assets/chair-07.webp" srcset="assets/chair-07-small.webp 340w, assets/chair-07.webp 640w" sizes="(max-width:767px) 30vw, 200px" width="640" height="640" alt="Example painting: a lemon with a long shadow in front" loading="lazy" decoding="async"></div><span data-copy="hero.span_9">Chair seven</span></li>
+<li><div class="board"><img data-copy-alt="hero.img_alt_9" src="assets/chair-08.webp" srcset="assets/chair-08-small.webp 340w, assets/chair-08.webp 640w" sizes="(max-width:767px) 30vw, 200px" width="640" height="640" alt="Example painting: a lemon too big for the board" loading="lazy" decoding="async"></div><span data-copy="hero.span_10">Chair eight</span></li>
+<li><div class="board"><img data-copy-alt="hero.img_alt_10" src="assets/chair-09.webp" srcset="assets/chair-09-small.webp 340w, assets/chair-09.webp 640w" sizes="(max-width:767px) 30vw, 200px" width="640" height="640" alt="Example painting: a very small lemon" loading="lazy" decoding="async"></div><span data-copy="hero.span_11">Chair nine</span></li>
+<li><div class="board"><img data-copy-alt="hero.img_alt_11" src="assets/chair-10.webp" srcset="assets/chair-10-small.webp 340w, assets/chair-10.webp 640w" sizes="(max-width:767px) 30vw, 200px" width="640" height="640" alt="Example painting: a lemon in greys" loading="lazy" decoding="async"></div><span data-copy="hero.span_12">Chair ten</span></li>
+<li><div class="board"><img data-copy-alt="hero.img_alt_12" src="assets/chair-11.webp" srcset="assets/chair-11-small.webp 340w, assets/chair-11.webp 640w" sizes="(max-width:767px) 30vw, 200px" width="640" height="640" alt="Example painting: a lopsided lemon" loading="lazy" decoding="async"></div><span data-copy="hero.span_13">Chair eleven</span></li>
+<li><div class="board"><img data-copy-alt="hero.img_alt_13" src="assets/chair-12.webp" srcset="assets/chair-12-small.webp 340w, assets/chair-12.webp 640w" sizes="(max-width:767px) 30vw, 200px" width="640" height="640" alt="Example painting: a lemon on white" loading="lazy" decoding="async"></div><span data-copy="hero.span_14">Chair twelve</span></li>
+</ol>
+</div>
+</section>
+<!-- /section:hero -->
+<!-- section:table -->
+<section class="table" id="table" data-section="table"><div class="wrap">
+<div class="head"><h2 data-copy="table.title">On the table this month</h2><p data-copy="table.text" class="note">The paintings on this page are examples, made for this page. They are not our students’ work.</p></div>
+<ol class="weeks">
+<li><div class="stand"><div class="board"><img data-copy-alt="table.img_alt" src="assets/week-lemon.webp" srcset="assets/week-lemon-small.webp 340w, assets/week-lemon.webp 640w" sizes="(max-width:767px) 42vw, 360px" width="640" height="640" alt="Example painting of a yellow lemon on a pale table" loading="lazy" decoding="async"></div></div><p data-copy="table.text_2">Week one</p><h3 data-copy="table.heading">A lemon</h3></li>
+<li><div class="stand"><div class="board"><img data-copy-alt="table.img_alt_2" src="assets/week-jug.webp" srcset="assets/week-jug-small.webp 340w, assets/week-jug.webp 640w" sizes="(max-width:767px) 42vw, 360px" width="640" height="640" alt="Example painting of a white enamel jug with a blue rim and handle" loading="lazy" decoding="async"></div></div><p data-copy="table.text_3">Week two</p><h3 data-copy="table.heading_2">A dented enamel jug</h3></li>
+<li><div class="stand"><div class="board"><img data-copy-alt="table.img_alt_3" src="assets/week-protea.webp" srcset="assets/week-protea-small.webp 340w, assets/week-protea.webp 640w" sizes="(max-width:767px) 42vw, 360px" width="640" height="640" alt="Example painting of a pink king protea with a white centre" loading="lazy" decoding="async"></div></div><p data-copy="table.text_4">Week three</p><h3 data-copy="table.heading_3">One king protea</h3></li>
+<li><div class="stand"><div class="board"><img data-copy-alt="table.img_alt_4" src="assets/week-shoe.webp" srcset="assets/week-shoe-small.webp 340w, assets/week-shoe.webp 640w" sizes="(max-width:767px) 42vw, 360px" width="640" height="640" alt="Example painting of a brown lace-up shoe" loading="lazy" decoding="async"></div></div><p data-copy="table.text_5">Week four</p><h3 data-copy="table.heading_4">Somebody’s left shoe</h3></li>
+</ol>
+</div></section>
+<!-- /section:table -->
+<!-- section:classes -->
+<section class="classes" id="classes" data-section="classes"><div class="wrap">
+<h2 data-copy="classes.title">Three ways to sit down</h2>
+<article class="class c1"><div><h3 data-copy="classes.heading">One Evening</h3><p data-copy="classes.text" class="what">Wednesday, Thursday or Friday, acrylics</p><p data-copy="classes.text_2" class="price">R420</p></div>
+<div class="see"><div class="board"><img data-copy-alt="classes.img_alt" src="assets/chair-04.webp" srcset="assets/chair-04-small.webp 340w, assets/chair-04.webp 640w" sizes="300px" width="640" height="640" alt="The example from chair four, a brown lump much like a potato" loading="lazy" decoding="async"></div><blockquote class="quote"><p data-copy="classes.text_3">“Mine looks like a potato. From chair four, I maintain, it did.”</p><footer data-copy="classes.footer">Lwazi M.</footer></blockquote></div></article>
+<article class="class c2"><div><h3 data-copy="classes.heading_2">Slow Oils</h3><p data-copy="classes.text_4" class="what">Six Tuesdays, one painting</p><p data-copy="classes.text_5" class="price">R2,700</p></div>
+<div class="see"><div class="board coats"><img src="assets/oils-s1.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><img src="assets/oils-s2.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><img src="assets/oils-s3.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><img src="assets/oils-s4.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><img src="assets/oils-s5.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><img data-copy-alt="classes.img_alt_2" src="assets/oils-s6.webp" width="640" height="640" alt="Example oil painting of a lemon against a dark wall, built up in six layers" loading="lazy" decoding="async"></div><div class="days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></article>
+<article class="class c3"><div><h3 data-copy="classes.heading_3">Saturday Pairs</h3><p data-copy="classes.text_6" class="what">One adult and one child aged 6 to 12, two hours</p><p data-copy="classes.text_7" class="price">R300 <small>a pair</small></p></div>
+<div class="see"><div class="two"><div class="board"><img data-copy-alt="classes.img_alt_3" src="assets/pair-adult.webp" srcset="assets/pair-adult-small.webp 340w, assets/pair-adult.webp 640w" sizes="(max-width:767px) 45vw, 400px" width="640" height="640" alt="Example painting of a brown shoe, carefully done" loading="lazy" decoding="async"></div><div class="board"><img data-copy-alt="classes.img_alt_4" src="assets/pair-child.webp" srcset="assets/pair-child-small.webp 340w, assets/pair-child.webp 640w" sizes="(max-width:767px) 45vw, 400px" width="640" height="640" alt="Example painting of the same shoe, looser and brighter" loading="lazy" decoding="async"></div></div><blockquote class="quote"><p data-copy="classes.text_8">“My son’s shoe was better than my shoe. We’ve hung both.”</p><footer data-copy="classes.footer_2">Zubair P.</footer></blockquote></div></article>
+<div class="incl"><figure><img data-copy-alt="classes.img_alt_5" src="assets/jar.webp" width="800" height="800" alt="A glass jar of paintbrushes and pencils, seen from above on a white table" loading="lazy" decoding="async"></figure>
+<div><h3 data-copy="classes.heading_4">In the price</h3><ul><li data-copy="classes.item">Paint, brushes, apron and board</li><li data-copy="classes.item_2">Tea, coffee and rooibos</li><li data-copy="classes.item_3">A flat box to carry your painting home</li></ul></div></div>
+</div></section>
+<!-- /section:classes -->
+<div class="pair">
+<!-- section:first -->
+<section class="first hold" id="first" data-section="first"><div class="wrap">
+<h2 data-copy="first.title">Your first time</h2>
+<div class="open"><figure><img data-copy-alt="first.img_alt" src="assets/hand.webp" srcset="assets/hand-small.webp 760w, assets/hand.webp 1344w" sizes="(max-width:767px) 90vw, 55vw" width="1344" height="810" alt="A hand holding a fine brush, laying strokes of blue-grey paint on white paper" loading="lazy" decoding="async"></figure>
+<p data-copy="first.text" class="say2">You aren’t here to paint it correctly. You’re here to paint it from where you are sitting.</p></div>
+<div class="scale"><div class="track" aria-hidden="true"><i></i><i></i></div>
+<ol class="steps"><li><b data-copy="first.b" aria-hidden="true">1</b><p data-copy="first.text_2">Choose a chair. Each one has a different view, and number seven gets the odd shadow.</p></li><li><b data-copy="first.b_2" aria-hidden="true">2</b><p data-copy="first.text_3">Look at the object for five minutes before you touch a brush.</p></li><li><b data-copy="first.b_3" aria-hidden="true">3</b><p data-copy="first.text_4">Paint for two hours. A teacher walks around the table and helps when you want it.</p></li><li><b data-copy="first.b_4" aria-hidden="true">4</b><p data-copy="first.text_5">At the end, all twelve go up on the wall in table order. Then you take yours home, probably still wet.</p></li></ol>
+<blockquote class="quote"><div><p data-copy="first.text_6">“I’d forgotten I could concentrate on one thing for two hours.”</p><footer data-copy="first.footer">Annelise D.</footer></div></blockquote></div>
+</div><i class="dim" aria-hidden="true"></i></section>
+<!-- /section:first -->
+<!-- section:private -->
+<section class="private over" id="private" data-section="private"><div class="wrap">
+<div class="pgrid"><div class="txt"><h2 data-copy="private.title">Bring your own object</h2><h3 data-copy="private.heading">The whole table, R4,600</h3><p data-copy="private.text">On a Wednesday, Thursday or Friday, up to twelve people.</p><p data-copy="private.text_2">We have painted a wedding cake, a drill and a very patient tortoise.</p><a data-copy="private.button" class="btn" href="#book" data-table>Take the table</a></div>
+<div class="own"><div class="board"><img data-copy-alt="private.img_alt" src="assets/own-cake.webp" srcset="assets/own-cake-small.webp 340w, assets/own-cake.webp 640w" sizes="(max-width:767px) 45vw, 400px" width="640" height="640" alt="Example painting of a three-tier white wedding cake with red berries" loading="lazy" decoding="async"></div><div class="board"><img data-copy-alt="private.img_alt_2" src="assets/own-drill.webp" srcset="assets/own-drill-small.webp 340w, assets/own-drill.webp 640w" sizes="(max-width:767px) 45vw, 400px" width="640" height="640" alt="Example painting of a green cordless drill" loading="lazy" decoding="async"></div></div></div>
+<div class="lane"><div class="board"><img data-copy-alt="private.img_alt_3" src="assets/own-tortoise.webp" srcset="assets/own-tortoise-small.webp 340w, assets/own-tortoise.webp 640w" sizes="(max-width:767px) 45vw, 400px" width="640" height="640" alt="Example painting of a tortoise in profile" loading="lazy" decoding="async"></div></div>
+</div></section>
+<!-- /section:private -->
+</div>
+<!-- section:people -->
+<section class="people" id="people" data-section="people"><div class="wrap">
+<div class="ask"><h2 data-copy="people.title">I can’t draw. Is that a problem?</h2><p data-copy="people.text" class="no">No. We start with big shapes and it sorts itself out, or it doesn’t and you have an interesting lemon.</p></div>
+<dl class="qa"><div><i class="ln"></i><dt data-copy="people.term">Will everyone’s painting look the same?</dt><dd data-copy="people.detail">They can’t. Nobody else has your chair.</dd></div><div><i class="ln"></i><dt data-copy="people.term_2">Can we bring wine?</dt><dd data-copy="people.detail_2">Yes, to One Evening and private tables. Keep it on the other side from the brush water.</dd></div><div><i class="ln"></i><dt data-copy="people.term_3">What should I wear?</dt><dd data-copy="people.detail_3">Something you don’t mind losing. Paint gets everywhere.</dd></div></dl>
+<ul class="team"><li><h3 data-copy="people.heading">Thembeka Sokhela</h3><p data-copy="people.text_2">Founder and painter. She chooses the object, and won’t explain the shoe.</p></li><li><h3 data-copy="people.heading_2">Ruan Oosthuizen</h3><p data-copy="people.text_3">Teaches Slow Oils.</p></li><li><h3 data-copy="people.heading_3">Farida Jappie</h3><p data-copy="people.text_4">Teaches Saturday Pairs and most Thursdays.</p></li></ul>
+<div class="know"><h3 data-copy="people.heading_4">Good to know</h3><ul><li data-copy="people.item"><i class="ln"></i>Twelve chairs, so twelve people. Saturday Pairs takes six pairs.</li><li data-copy="people.item_2"><i class="ln"></i>On Saturdays the adult stays and paints too. We don’t look after children on their own.</li><li data-copy="people.item_3"><i class="ln"></i>Move your booking up to 24 hours before, free. After that, send a friend in your place.</li><li data-copy="people.item_4"><i class="ln"></i>Oil paint takes weeks to dry. Slow Oils paintings stay on our rack until you collect them.</li><li data-copy="people.item_5"><i class="ln"></i>The studio is on the ground floor, with a wide door and two chairs that can be removed for wheelchairs.</li></ul></div>
+</div></section>
+<!-- /section:people -->
+<!-- section:book -->
+<section class="book" id="book" data-section="book"><div class="wrap">
+<h2 data-copy="book.title">Take a chair</h2>
+<form data-mail action="mailto:chair@wobblylemon.example" method="post" enctype="text/plain">
+<fieldset class="seats"><legend data-copy="book.legend">Choose your chair</legend><div class="round"><div class="disc" aria-hidden="true"><img src="assets/lemon-above.webp" width="640" height="640" alt="" loading="lazy" decoding="async"></div>
+<label class="seat" style="--x:0.000;--y:1.000"><span class="pull"><input type="radio" name="chair" value="Chair one" checked><span data-copy="book.span">1</span></span></label>
+<label class="seat" style="--x:0.500;--y:0.866"><span class="pull"><input type="radio" name="chair" value="Chair two"><span data-copy="book.span_2">2</span></span></label>
+<label class="seat" style="--x:0.866;--y:0.500"><span class="pull"><input type="radio" name="chair" value="Chair three"><span data-copy="book.span_3">3</span></span></label>
+<label class="seat" style="--x:1.000;--y:0.000"><span class="pull"><input type="radio" name="chair" value="Chair four"><span data-copy="book.span_4">4</span></span></label>
+<label class="seat" style="--x:0.866;--y:-0.500"><span class="pull"><input type="radio" name="chair" value="Chair five"><span data-copy="book.span_5">5</span></span></label>
+<label class="seat" style="--x:0.500;--y:-0.866"><span class="pull"><input type="radio" name="chair" value="Chair six"><span data-copy="book.span_6">6</span></span></label>
+<label class="seat" style="--x:0.000;--y:-1.000"><span class="pull"><input type="radio" name="chair" value="Chair seven"><span data-copy="book.span_7">7</span></span></label>
+<label class="seat" style="--x:-0.500;--y:-0.866"><span class="pull"><input type="radio" name="chair" value="Chair eight"><span data-copy="book.span_8">8</span></span></label>
+<label class="seat" style="--x:-0.866;--y:-0.500"><span class="pull"><input type="radio" name="chair" value="Chair nine"><span data-copy="book.span_9">9</span></span></label>
+<label class="seat" style="--x:-1.000;--y:-0.000"><span class="pull"><input type="radio" name="chair" value="Chair ten"><span data-copy="book.span_10">10</span></span></label>
+<label class="seat" style="--x:-0.866;--y:0.500"><span class="pull"><input type="radio" name="chair" value="Chair eleven"><span data-copy="book.span_11">11</span></span></label>
+<label class="seat" style="--x:-0.500;--y:0.866"><span class="pull"><input type="radio" name="chair" value="Chair twelve"><span data-copy="book.span_12">12</span></span></label>
+</div></fieldset>
+<div class="fields">
+<div class="view"><div class="win"><picture><source media="(max-width:767px)" srcset="assets/lemon-turn-phone.webp" width="420" height="9576"><img data-copy-alt="book.img_alt" class="turn" src="assets/lemon-turn.webp" width="5400" height="3420" alt="The lemon as seen from the chosen chair" loading="lazy"></picture></div><p><span data-copy="book.span_13">The lemon from</span> <output data-check-skip>Chair one</output></p></div>
+<fieldset><legend data-copy="book.legend_2">Which class?</legend><div class="pick"><label><input type="radio" name="class" value="One Evening" checked><span data-copy="book.span_14">One Evening</span></label><label><input type="radio" name="class" value="Slow Oils"><span data-copy="book.span_15">Slow Oils</span></label><label><input type="radio" name="class" value="Saturday Pairs"><span data-copy="book.span_16">Saturday Pairs</span></label><label><input type="radio" name="class" value="Private table"><span data-copy="book.span_17">Private table</span></label></div></fieldset>
+<div class="f"><label data-copy="book.label" for="name">Your name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error"></p></div>
+<div class="f"><label data-copy="book.label_2" for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="err" id="email-error"></p></div>
+<div class="f"><label data-copy="book.label_3" for="message">Which day, and anything we should know</label><textarea id="message" name="message" required aria-describedby="message-error"></textarea><p class="err" id="message-error"></p></div>
+<div class="send"><button data-copy="book.button" class="btn" type="submit">Take a chair</button><p data-copy="book.text">Opens your mail app.</p></div><p role="status"></p>
+</div>
+</form>
+<div class="where"><p data-copy="book.text_2"><b>Where</b>19 Turpentine Lane, Observatory, Cape Town</p><p data-copy="book.text_3"><b>When</b>Tuesday to Friday, 6.30pm to 9pm. Saturday, 10am to noon. Closed Sunday and Monday.</p><p><b data-copy="book.b">Email</b><a data-copy="book.link" href="mailto:chair@wobblylemon.example">chair@wobblylemon.example</a></p></div>
+</div>
+<script type="application/json" data-copy-json="book.form">{"name":"Please add your name.","email":"Please add an email address we can answer.","message":"Please tell us which day you would like.","fix":"Something is missing. Please check the lines above.","ready":"Your mail app should open with the message written. Press send there.","subject":"Take a chair"}</script>
+<script>(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim() && (f.checked || !/^(radio|checkbox)$/.test(f.type))).map(f => `${(f.type === 'radio' && f.closest('fieldset')?.querySelector('legend') || form.querySelector(`label[for="${f.id}"]`)).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();</script>
+</section>
+<!-- /section:book -->
+</main>
+<footer class="foot"><div class="wrap"><p data-copy="site.text">Wobbly Lemon Studio</p><p data-copy="site.text_2">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></div></footer>
+<script>
+(() => { const T = Tailor, $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], part = T.part, ease = T.ease;
+  const px = v => v.toFixed(1) + 'px';
+  // one frame of the turning lemon: a strip on phones, a six by six sheet on wide screens
+  const frame = (img, k) => { k = ((Math.round(k) % 36) + 36) % 36; T.set(img, 'transform', !k ? '' : T.phone ? `translate3d(0,${(-k / 36 * 100).toFixed(4)}%,0)` : `translate3d(${(-(k % 6) / 6 * 100).toFixed(4)}%,${(-Math.floor(k / 6) / 6 * 100).toFixed(4)}%,0)`); };
+  // signature: the lemon turns once, and each chair's painting leaves the table for the wall
+  const hero = $('.hero'), stage = $('.stage'), h1 = $('h1'), lemon = $('.hero .lemon'), spin = $('.hero .turn'), boards = $$('.boards li'), lead = $('.lead'), act = $('.act'), say = $$('.say p');
+  let from = [];
+  T.measured(() => { const cx = stage.offsetWidth / 2, cy = lemon.offsetTop + lemon.offsetHeight * .5; from = boards.map(b => [cx - b.offsetLeft - b.offsetWidth / 2, cy - b.offsetTop - b.offsetWidth / 2]); });
+  const show = (el, o) => { T.set(el, 'opacity', o.toFixed(3)); T.set(el, 'visibility', o < .02 ? 'hidden' : 'visible'); };
+  T.add(hero, s => {
+    if (s.calm || s.phone) { [h1, lemon, lead, act, ...say, ...boards].forEach(e => { T.set(e, 'transform', ''); T.set(e, 'opacity', ''); T.set(e, 'visibility', ''); }); frame(spin, s.calm ? 0 : s.map(.5, -.6) * 35); return; }
+    const p = s.pin, out = part(p, .015, .13);
+    T.set(h1, 'transform', out ? `translate3d(0,${px(-out * s.vh * .62)},0)` : ''); show(h1, 1 - part(out, .55, 1));
+    show(lead, 1 - part(p, .02, .08)); show(act, 1 - part(p, .02, .08));
+    show(say[0], part(p, .1, .15)); show(say[1], part(p, .84, .89));
+    const small = ease(part(p, .03, .2)); T.set(lemon, 'transform', small ? `translate3d(0,${px(small * s.vh * .045)},0) scale(${(1 - small * .37).toFixed(4)})` : '');
+    frame(spin, part(p, .1, .92) * 36);
+    boards.forEach((b, i) => { const q = part(p, .085 + i * .0665, .185 + i * .0665), e = ease(q), [dx, dy] = from[i] || [0, 0];
+      T.set(b, 'opacity', part(q, 0, .12).toFixed(3)); T.set(b, 'transform', q === 1 ? 'none' : `translate3d(${px(dx * (1 - e))},${px(dy * (1 - e))},0) rotate(${((1 - e) * (i % 2 ? 9 : -9)).toFixed(2)}deg) scale(${(.3 + .7 * e).toFixed(4)})`); });
+  }, { pad: .1 });
+  // four boards tip up on their ledge
+  $$('.weeks li').forEach((li, i) => { const b = $('.board', li); T.add($('.weeks'), s => { const q = s.calm ? 1 : ease(part(s.map(1, .22), i * .13, i * .13 + .58)); T.set(b, 'transform', q === 1 ? '' : `rotateX(${(-74 * (1 - q)).toFixed(2)}deg)`); }); });
+  // six Tuesdays: one painting, six layers
+  const coats = $$('.coats img'), days = $$('.days i');
+  T.add($('.c2'), s => { const p = s.map(.72, .08) * 6; coats.forEach((c, k) => k && T.set(c, 'opacity', part(p, k, k + .5).toFixed(3))); days.forEach((d, k) => { const v = part(p, k, k + .5).toFixed(3); if (d.dataset.v !== v) { d.dataset.v = v; d.style.setProperty('--d', v); } }); });
+  T.add($('.c1'), s => { const q = s.map(1, .4); T.set($('.c1 .board'), 'transform', q === 1 ? '' : `translate3d(0,${px((1 - q) * 90)},0) rotate(${((1 - q) * -8).toFixed(2)}deg)`); });
+  $$('.two .board').forEach((b, i) => T.add($('.c3'), s => { const q = s.map(1, .35); T.set(b, 'transform', q === 1 ? '' : `translate3d(0,${px((1 - q) * (i ? 170 : 70))},0)`); }));
+  const jar = $('.incl img'); T.add($('.incl'), s => T.set(jar, 'transform', s.calm ? '' : `scale(1.24) rotate(${(-16 + 30 * s.map(1, -.4)).toFixed(2)}deg)`));
+  // the bar is to scale: five minutes, then two hours
+  const bars = $$('.track i'); T.add($('.scale'), s => { const p = s.map(.86, .28); [part(p, 0, .22), part(p, .22, 1)].forEach((v, i) => { v = v.toFixed(4); if (bars[i].dataset.v !== v) { bars[i].dataset.v = v; bars[i].style.setProperty('--d', v); } }); });
+  const hand = $('.first figure img'); T.add($('.first .open'), s => { const q = s.map(1, -.2); T.set(hand, 'transform', q === 1 ? '' : `scale(${(1.14 - .14 * q).toFixed(4)})`); });
+  T.cover($('.first'), $('.private'), .3);
+  ['.table', '.classes', '.first', '.people', '.book'].forEach(q => T.rise($(q), .13));
+  $$('.know li').forEach((l, i) => T.add(l, s => { const q = ease(s.map(1.05, .5)); T.set(l, 'transform', q === 1 || s.phone ? '' : `translate3d(${px((1 - q) * (i % 2 ? 110 : 60))},0,0)`); }));
+  const no = $('.ask .no'); T.add($('.ask'), s => { const q = s.map(1, .2); T.set(no, 'transform', q === 1 || s.phone ? '' : `translate3d(0,${px((1 - q) * 120)},0)`); });
+  // very patient
+  const walk = $('.lane .board'), lane = $('.lane'); let far = 0; T.measured(() => far = lane.offsetWidth - walk.offsetWidth);
+  T.add(lane, s => T.set(walk, 'transform', `translate3d(${px((s.calm ? .1 : s.map(1.05, -.05)) * far * (s.phone ? .5 : .62))},0,0)`), { pad: .1 });
+  $$('.own .board').forEach((b, i) => T.add($('.private'), s => { const q = s.map(1, .1); T.set(b, 'transform', q === 1 ? '' : `translate3d(0,${px((1 - q) * (i ? 190 : 80))},0)`); }));
+  $$('.ln').forEach((l, i) => T.add(l.parentElement, s => { const q = s.map(1, .55); T.set(l, 'transform', q === 1 ? '' : `scaleX(${q.toFixed(4)})`); }));
+  $$('.team li').forEach((l, i) => T.add($('.team'), s => { const q = s.map(1, .5); T.set(l, 'transform', q === 1 || s.phone ? '' : `translate3d(${px((1 - q) * (i + 1) * 60)},0,0)`); }));
+  // chairs pull up to the table; choosing one turns the lemon to that view
+  const pulls = $$('.pull'); T.add($('.round'), s => { const q = ease(s.map(.95, .3)); pulls.forEach(e => { const st = e.parentElement.style; T.set(e, 'transform', q === 1 ? '' : `translate(${px((1 - q) * 46 * st.getPropertyValue('--x'))},${px((1 - q) * 46 * st.getPropertyValue('--y'))})`); }); });
+  const seats = $$('.seat input'), view = $('.view .turn'), says = $('.view output'); let at = 0, id = 0;
+  const go = i => { says.textContent = seats[i].value; let d = (i * 3 - at) % 36; if (d > 18) d -= 36; if (d < -18) d += 36; const a = at, t0 = performance.now(), ms = T.calm ? 0 : 260 + Math.abs(d) * 26; cancelAnimationFrame(id);
+    const step = t => { const q = ms ? ease((t - t0) / ms) : 1; at = a + d * q; frame(view, at); if (q < 1) id = requestAnimationFrame(step); }; step(ms ? t0 : 0); };
+  seats.forEach((r, i) => r.addEventListener('change', () => go(i))); T.measured(() => frame(view, at));
+  $('[data-table]').addEventListener('click', () => { $('input[value="Private table"]').checked = true; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-copy="site.title">Halewick Motor Restoration, Ludlow. Every hour, written down.</title>
+<meta data-copy-content="site.description" name="description" content="A four-person workshop in Ludlow restoring cars from the 1930s to the 1970s, three at a time, with every hour and part recorded in a book that stays with the car.">
+<meta name="theme-color" content="#17231D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2317231D'/%3E%3Cpath d='M8 7v18M13 7v18M18 7v18M23 7v18' stroke='%23EFEBDF' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M4 20L28 11' stroke='%23E0643C' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&amp;family=Hammersmith+One&amp;family=Playwrite+GB+S&amp;display=swap">
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+// the book is live unless motion is off or the screen is too short to hold it
+{ const q = matchMedia("(min-height: 540px) and (prefers-reduced-motion: no-preference)"), live = () => document.documentElement.classList.toggle("live", q.matches); live(); q.addEventListener("change", () => { live(); Tailor.remeasure(); }); }
+</script>
+<style>
+:root{--ground:#17231D;--surface:#213029;--ink:#EFEBDF;--ink-2:#B4BDB1;--rule:#3A4B42;--accent:#E0643C;--on-accent:#17231D;
+--paper:#EFEBDF;--paper-2:#E4E0D2;--on-paper:#17231D;--on-paper-2:#4C5A51;--paper-rule:#D0CEC0;--cloth:#34483D;--board:#B89F7B;
+--display:"Hammersmith One","Gill Sans",sans-serif;--body:"Cabin","Gill Sans",sans-serif;--hand:"Playwrite GB S","Segoe Script",cursive;
+--bar:68px;--pad:max(24px,calc((100vw - 1240px)/2));--marks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 88'%3E%3Cpath d='M4.3 6.0l-0.3 28.1M10.9 6.7l1.1 29.8M19.7 6.3l0.1 28.4M25.1 6.0l-0.7 30.1M2.9 29.8L32.8 13.2M44.5 7.3l0.6 29.9M53.0 5.9l0.3 29.4M59.0 6.2l-0.1 27.9M67.1 8.0l0.1 28.5M43.1 29.2L73.0 14.9M85.0 6.8l0.3 28.8M91.1 6.5l0.8 27.8M97.8 7.3l-0.6 29.1M105.9 6.6l1.3 28.2M81.8 28.2L112.3 13.4M124.6 7.6l-0.5 29.2M133.1 6.0l-1.1 28.3M139.7 7.3l-0.7 28.6M145.2 6.9l-1.2 29.5M123.0 30.2L152.6 15.2M163.7 6.5l1.2 29.7M171.8 8.2l0.3 29.8M178.5 6.2l-0.1 28.1M185.7 8.2l-0.4 27.7M160.8 28.1L192.7 13.6M4.5 50.0l1.3 28.8M11.2 49.9l-1.2 28.1M19.5 50.1l-1.2 29.0M25.3 52.3l-1.0 29.1M2.7 72.8L33.3 57.9M44.3 50.8l-1.2 28.8M51.3 52.0l0.9 29.0M57.8 50.4l-0.7 28.2M65.3 52.0l-0.9 27.8M43.1 73.2L73.3 57.7M86.0 51.4l0.8 29.6M92.0 49.9l-0.8 30.0M100.0 52.1l-0.4 29.4M106.8 51.4l0.8 29.1M82.4 73.5L111.4 59.1M126.2 49.9l1.2 30.2M132.4 49.8l1.0 28.0M140.2 51.4l-1.1 28.1M146.4 51.2l0.6 30.1M121.3 71.7L153.1 56.7M166.0 50.0l0.8 29.7M173.0 51.1l1.0 28.2M179.4 50.6l1.0 29.7M185.9 51.1l-1.2 27.8M162.2 73.0L192.9 58.3' fill='none' stroke='%23EFEBDF' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E");--marks-2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 88'%3E%3Cpath d='M4.1 6.6l0.7 29.1M10.7 7.9l0.9 27.9M19.1 6.7l0.7 28.5M25.3 7.0l1.2 27.9M1.0 29.3L33.0 14.0M44.8 7.9l0.7 27.9M53.0 6.2l-0.5 29.9M58.8 7.8l-0.9 30.0M65.2 6.1l-0.0 28.6M42.1 30.1L72.5 12.7M84.5 7.1l-0.0 29.6M92.0 5.9l-0.7 29.9M98.6 7.7l1.3 29.3M106.5 7.3l-0.5 30.1M81.9 30.1L111.5 15.0M125.7 7.3l-0.2 28.1M132.7 6.6l0.4 28.0M137.9 6.1l0.8 28.2M147.0 6.7l0.2 28.6M122.3 27.9L151.7 15.1M164.2 7.4l-0.5 28.5M170.8 5.8l1.2 29.9M179.8 7.8l1.2 28.1M186.2 7.0l0.2 30.1M162.7 30.2L191.0 14.4M5.5 51.6l0.3 29.9M11.5 52.1l-0.2 29.3M20.0 51.5l-0.5 28.3M25.5 51.3l1.3 30.0M1.7 72.7L32.8 57.4M44.8 49.7l-0.8 29.1M52.5 51.3l-0.4 30.2M59.3 50.1l-1.1 30.2M67.3 52.1l0.3 28.5M40.9 72.4L71.3 59.1M86.0 51.7l-0.9 28.3M91.5 52.2l-0.9 29.8M99.5 51.1l1.2 28.4M106.1 50.1l-1.0 27.8M81.5 72.0L110.9 59.3M124.5 52.0l0.5 29.6M132.4 52.2l1.0 29.6M139.2 51.5l0.6 29.1M146.0 50.1l0.9 29.0M120.9 72.1L153.0 57.4M164.7 51.5l0.9 28.6M171.7 50.8l-1.2 30.0M177.7 52.2l-0.9 28.1M186.9 51.8l-0.7 29.1M161.9 73.6L191.2 58.8' fill='none' stroke='%23E0643C' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{background:var(--ground);scroll-padding-top:var(--bar)}
+body{font:400 18px/1.55 var(--body);color:var(--ink);background:var(--ground)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.04;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.3vw,3.9rem)}
+p{text-wrap:pretty}
+.hand{font-family:var(--hand);line-height:2}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.paper :focus-visible{outline-color:var(--on-paper)}
+.skip{background:var(--ink);color:var(--ground);border-radius:4px}
+.wrap{padding-inline:var(--pad)}
+.sec{overflow-x:clip;padding-block:clamp(84px,11vw,152px)}
+.paper{background:var(--paper);color:var(--on-paper)}
+.surface{background:var(--surface)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:1.05rem;line-height:1.2;text-decoration:none;border:0;border-radius:5px;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.btn:active{transform:scale(.97)}
+.link{display:inline-flex;align-items:center;min-height:48px;font-weight:600;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--accent)}
+@media(hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px)}.btn:hover:active{transform:scale(.97)}nav a:hover{color:var(--ink)}}
+/* bar */
+header{position:sticky;top:0;z-index:30;height:var(--bar);background:var(--ground);border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:20px;padding-inline:max(16px,var(--pad))}
+.name{font-family:var(--display);font-size:1.16rem;line-height:1.1;text-decoration:none;min-height:44px;display:flex;align-items:center;margin-right:auto}
+header .btn{min-height:44px;padding:8px 16px;font-size:1rem}
+#menu{display:flex;gap:26px}
+#menu a{display:flex;align-items:center;min-height:44px;color:var(--ink-2);text-decoration:none;font-weight:500;font-size:1rem;border-bottom:2px solid transparent;border-top:2px solid transparent}
+#menu a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
+[data-menu-btn]{width:46px;height:46px;border:1px solid var(--rule);border-radius:5px;background:none;align-items:center;justify-content:center;cursor:pointer;flex:none}
+[data-menu-btn] i{display:block;width:20px;height:2px;background:var(--ink);box-shadow:0 6px 0 var(--ink),0 -6px 0 var(--ink)}
+.menu-open [data-menu-btn] i{box-shadow:none}
+@media(max-width:999px){.js #menu{flex-direction:column;gap:0;background:var(--ground);padding:12px 24px}#menu a{font:400 1.7rem/1.1 var(--display);color:var(--ink);min-height:68px;border-bottom:1px solid var(--rule)}html:not(.js) #menu{display:none}}
+/* hero: the flat version, for no script and reduced motion */
+#top{background:var(--ground)}
+.mark{position:absolute;top:600px;left:0;width:1px;height:1px}
+.stage{display:grid;grid-template-columns:repeat(6,1fr);gap:28px;padding:48px var(--pad) 72px;align-items:center}
+.intro{grid-column:span 3}
+h1{font-size:clamp(3.1rem,6.7vw,6.4rem);line-height:.96}
+.intro p{font-size:clamp(1.08rem,1.4vw,1.25rem);max-width:33ch;margin-top:24px;color:var(--ink-2)}
+.acts{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:28px;align-items:center}
+.now{grid-column:1/-1;order:2;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}.now h2{font-size:1.7rem}.now p{color:var(--ink-2)}
+.book,.leaf{display:contents}
+.leaf .front{grid-column:span 2;order:3}.leaf .cover{grid-column:span 3;order:0}
+.back{display:none}
+.board{display:none}
+.cover{background:var(--cloth) repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px);border-radius:3px 8px 8px 3px;padding:7% 8% 6% 14%;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:7%;background:var(--accent);border-radius:3px 0 0 3px}
+.print{background:#F6F3EA;padding:10px 10px 22px;position:relative}
+.print img{width:100%;height:auto;object-fit:cover}
+.print::before,.print::after{content:"";position:absolute;width:74px;height:24px;background:#D9D2B8;top:-12px;left:-22px;transform:rotate(-32deg);opacity:.93}
+.print::after{left:auto;right:-22px;transform:rotate(32deg)}
+.lab{background:var(--paper);color:var(--on-paper);padding:6px 18px 10px;font-size:.98rem;line-height:32px;background-image:repeating-linear-gradient(transparent 0 31px,var(--paper-rule) 31px 32px);background-position:0 4px}
+.page{background:var(--paper);color:var(--on-paper);overflow:hidden;position:relative;border-radius:2px 5px 5px 2px}
+.plate{position:relative;aspect-ratio:1200/440}
+.plate img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.frame{transform:translateY(-21%)}
+.entry{padding:10px 26px 26px}.entry h3{font-size:1.6rem}.entry .hand{font-size:1rem;margin-top:6px;--lh:38px;line-height:var(--lh);flex:1;background:repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px),var(--paper-rule) calc(var(--lh) - 1px) var(--lh)) 0 -3px}.rp{display:flex;flex-direction:column}.entry{flex:1;display:flex;flex-direction:column}.rp .plate{flex:none}.hr{font-weight:700;color:var(--on-paper-2)}
+.bignum{position:absolute;left:44px;bottom:30px;font-family:var(--display);line-height:1;font-size:1.5rem;color:var(--on-paper-2)}.bignum b{font-weight:400;font-size:clamp(4rem,8.6vw,7.8rem);color:var(--on-paper);letter-spacing:-.03em;margin-left:8px}
+.ruler{overflow-x:clip;grid-column:1/-1;order:4;position:relative;height:62px;margin-top:14px}
+.ruler .line{position:absolute;inset:0 0 auto;height:16px;background:repeating-linear-gradient(90deg,var(--ink-2) 0 1px,transparent 1px calc(100%/36));border-bottom:2px solid var(--ink-2)}
+.ruler .zone{position:absolute;left:66.667%;right:0;top:14px;height:6px;background:var(--ink-2)}
+.ruler span{position:absolute;top:26px;font-size:.95rem;font-weight:600;color:var(--ink-2);transform:translateX(-50%);white-space:nowrap}
+.ruler .fr{left:83.3%}
+.run{position:absolute;inset:0 0 auto;height:18px;overflow:hidden}.run i{position:absolute;inset:14px 0 0;height:4px;background:var(--accent);transform-origin:0 0;transform:scaleX(.6222)}
+.needle{position:absolute;inset:0;pointer-events:none;transform:translateX(62.22%)}.needle i{position:absolute;left:-2px;top:-8px;width:4px;height:28px;background:var(--accent);border-radius:2px}
+@media(max-width:767px){.stage{display:block}.stage>*,.page,.cover{margin-bottom:24px}.fr{display:none}}
+/* hero: the live book */
+.live #top{height:470vh}
+.live .mark{top:calc(370vh*.3)}
+.live .stage{--hb:min(640px,100svh - var(--bar) - 176px,(100vw - 72px)/1.84);--pw:calc(var(--hb)*.92);--drop:0px;display:block;position:sticky;top:var(--bar);height:calc(100svh - var(--bar));padding:0;overflow:clip}
+.live .intro{position:absolute;left:calc(50% - var(--pw));width:calc(var(--pw) - 44px);top:calc(72px + var(--hb)/2);translate:0 -50%;z-index:2}
+.live .now{position:absolute;left:calc(50% - var(--pw));top:22px;opacity:0}
+.live .book{display:block;position:absolute;left:calc(50% - var(--pw));top:72px;width:calc(var(--pw)*2);height:var(--hb);perspective:2600px;transform-style:preserve-3d}
+.live .leaf{display:block;position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d}
+.live .leaf>.face{position:absolute;inset:0;margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.live .leaf>.back{display:block;transform:rotateY(180deg);border-radius:5px 2px 2px 5px}
+.live .leaf>.cover{display:flex;inset:-9px -9px -9px 0}
+.l1{--z:3px}.l2{--z:2px}.l3{--z:1px}.live .l0{transform:translateZ(.5px)}
+.live .cback{position:absolute;inset:-9px -9px -9px 0;background:var(--cloth);transform:rotateY(180deg) translateZ(-.5px);backface-visibility:hidden;border-radius:8px 3px 3px 8px}
+.live .board{display:block;position:absolute;inset:-9px -9px -9px 50%;background:var(--cloth);border-radius:3px 8px 8px 3px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.live .board::after{content:"";position:absolute;inset:9px 3px 5px 0;background:repeating-linear-gradient(90deg,#D8D4C4 0 1px,#BDB9A9 1px 3px);border-radius:0 4px 4px 0}
+.live .rp .plate{width:200%;margin-left:-100%}.live .entry .hand{margin-right:-40px;margin-left:-48px;padding-left:48px}.live .lp .plate{width:200%}
+.live .rp::after,.live .lp::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(23,35,29,.24),rgba(23,35,29,.05) 7%,transparent 16%)}
+.live .lp::after{background:linear-gradient(270deg,rgba(23,35,29,.2),rgba(23,35,29,.04) 7%,transparent 16%)}
+.live .hr{display:none}
+.live .entry{padding:14px 40px 0 48px}.live .entry h3{font-size:clamp(1.4rem,2.5vw,2.2rem)}.live .entry .hand{font-size:clamp(.86rem,1.3vw,1.12rem)}
+.live .ruler{position:absolute;left:calc(50% - var(--pw));width:calc(var(--pw)*2);top:calc(72px + var(--hb) + 34px);margin:0}
+.live .print img{height:calc(var(--hb)*.62)}
+@keyframes ink{from{opacity:0}}@keyframes lay{from{opacity:0;transform:translateY(-26px) rotate(-2.5deg)}}
+.js:not(.calm) .lab .w{animation:ink .28s calc(.7s + var(--i)*.085s) backwards}
+.live .print{animation:lay .7s .15s cubic-bezier(.23,1,.32,1) backwards}
+@media(max-width:767px){
+.live #top{height:430vh}.live .mark{top:calc(330vh*.3)}
+.live .stage{--hb:min(520px,100svh - var(--bar) - 168px);--pw:calc(100vw - 40px);--drop:var(--dropv,336px)}
+.live .intro{left:20px;width:auto;right:20px;top:22px;translate:none}
+.live .now{left:20px;top:18px;margin:0}.live .now h2{font-size:1.5rem}.now p{font-size:1rem}
+.live .book{left:20px;top:92px;width:var(--pw);transform:translateY(var(--drop));perspective:1500px}
+.live .leaf{left:0;width:100%}.live .leaf>.back,.live .cback{display:none}
+.live .board{left:0}
+.live .rp .plate{width:134%;margin-left:-13%;margin-top:40px}.live .rp .plate.sal{width:112%;margin-left:-9%;margin-top:56px}
+.live .hr{display:block;font:400 3.3rem/1 var(--display);color:var(--on-paper);margin-bottom:10px}
+.live .entry{padding:14px 22px 0 28px}.live .entry h3{font-size:1.4rem}.live .entry .hand{font-size:1rem;margin-right:-22px;margin-left:-28px;padding-left:28px}
+.live .ruler{left:20px;width:var(--pw);top:calc(92px + var(--hb) + 30px)}
+.lab{font-size:.84rem;line-height:28px;background-image:repeating-linear-gradient(transparent 0 27px,var(--paper-rule) 27px 28px);padding-inline:12px}
+.intro h1{font-size:clamp(2.9rem,14.4vw,3.7rem)}.intro p{margin-top:14px;max-width:none;font-size:1.04rem;line-height:1.45}.acts{margin-top:16px}
+}
+@media(max-width:767px) and (max-height:700px){.live .hr{font-size:1.8rem;margin-bottom:4px}.live .rp .plate{margin-top:6px}.live .rp .plate.sal{margin-top:10px}}
+/* phones: the browser runs the book itself */
+.live.native #top{view-timeline:--book}
+.live.native :is(.intro,.now,.book,.l1,.l2,.l3,.ruler,.ruler .run i,.needle,.frame,.primer,.seat){animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--book}
+@keyframes n-out{to{opacity:0;transform:translateY(-50px);visibility:hidden}}@keyframes n-in{from{opacity:0}to{opacity:1}}
+@keyframes n-up{from{transform:translateY(var(--drop))}to{transform:none}}
+@keyframes n-turn{0%{transform:rotateY(0) translateZ(var(--z));opacity:1}85%{opacity:1}100%{transform:rotateY(-125deg) translateZ(var(--z));opacity:0;visibility:hidden}}
+@keyframes n-frame{from{transform:none}to{transform:translateY(-21%)}}@keyframes n-seat{from{transform:translateY(-46%)}to{transform:none}}
+@keyframes n-run{0%{transform:scaleX(0)}30%,38%{transform:scaleX(.1167)}58%,68%{transform:scaleX(.3556)}86%,100%{transform:scaleX(.6222)}}
+@keyframes n-needle{0%{transform:none}30%,38%{transform:translateX(11.67%)}58%,68%{transform:translateX(35.56%)}86%,100%{transform:translateX(62.22%)}}
+.live.native .intro{animation-name:n-out;animation-range:contain 0% contain 9%}.live.native .now{animation-name:n-in;animation-range:contain 11% contain 16%}
+.live.native .book{animation-name:n-up;animation-range:contain 1% contain 13%}
+.live.native .ruler{animation-name:n-in;animation-range:contain 8% contain 14%}
+.live.native .l1{animation-name:n-turn;animation-range:contain 12% contain 25%}.live.native .l2{animation-name:n-turn;animation-range:contain 40% contain 53%}.live.native .l3{animation-name:n-turn;animation-range:contain 69% contain 82%}
+.live.native .frame{animation-name:n-frame;animation-range:contain 20% contain 34%}.live.native .primer{animation-name:n-in;animation-range:contain 50% contain 62%}.live.native .seat{animation-name:n-seat;animation-range:contain 78% contain 91%}
+.live.native .run i{animation-name:n-run;animation-range:contain 0% contain 100%}.live.native .needle{animation-name:n-needle;animation-range:contain 0% contain 100%}
+/* the book */
+#book .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:40px clamp(40px,7vw,110px);align-items:start}
+.holds{margin-top:clamp(28px,4vw,52px);border-top:2px solid var(--on-paper)}
+.holds li{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:center;padding:24px 0;border-bottom:1px solid var(--paper-rule);font-size:clamp(1.2rem,1.9vw,1.6rem);line-height:1.32}
+.tick{position:relative;width:46px;height:40px;overflow:hidden}.tick i{position:absolute;inset:0}.tick svg{width:46px;height:40px;max-width:none}
+.prints{position:relative;display:grid;gap:34px;padding-top:12px}
+.prints .print{background:#F8F6EE;box-shadow:0 14px 26px -16px rgba(23,35,29,.55),0 0 0 1px var(--paper-rule)}
+.prints .a{rotate:-1.6deg;width:84%}.prints .b{rotate:1.8deg;width:92%;justify-self:end}
+.stand{font-size:1rem;color:var(--on-paper-2)}
+/* cost */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px clamp(40px,7vw,110px)}
+.cgrid .say{margin-top:24px;color:var(--ink-2);max-width:44ch}
+.work{border-top:2px solid var(--ink)}
+.work li{display:grid;grid-template-columns:1fr auto;gap:4px 28px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule)}
+.work h3{font-size:1.5rem}.work .p{font:400 1.7rem/1 var(--display);white-space:nowrap}.work div p{color:var(--ink-2);margin-top:6px;max-width:40ch}
+.wall{margin-top:clamp(56px,8vw,104px)}
+.wall .cap{font-size:1.05rem;color:var(--ink-2);margin-bottom:18px}
+.tally{overflow:hidden;aspect-ratio:1200/352}.tally.two{aspect-ratio:1200/176}
+.tw{height:100%;overflow:hidden}.tw i{display:block;height:100%;background:var(--marks) 0 0/16.6667% auto}.two .tw i{background-image:var(--marks-2)}
+.at{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:14px 0 26px;border-top:2px solid var(--ink);margin-top:8px;font:400 clamp(1.35rem,2.6vw,2.2rem)/1.1 var(--display)}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(40px,7vw,110px)}.sum p{max-width:52ch}
+/* steps */
+#steps .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px clamp(40px,7vw,110px)}
+.side{align-self:start;position:sticky;top:calc(var(--bar) + 60px)}
+.odo{display:inline-flex;gap:5px;margin-top:44px;padding:12px;background:#0F1814;border-radius:8px;border:1px solid var(--rule)}
+.drum{display:block;width:clamp(58px,6.4vw,88px);height:clamp(78px,8.6vw,118px);overflow:hidden;background:var(--ink);color:var(--ground);border-radius:4px;position:relative}
+.drum::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(23,35,29,.42),transparent 28% 72%,rgba(23,35,29,.42))}
+.drum span{display:block}.drum b{display:flex;align-items:center;justify-content:center;height:clamp(78px,8.6vw,118px);font:400 clamp(3.2rem,6vw,5.2rem)/1 var(--display)}
+.drum:nth-child(1) span{transform:translateY(-66.6667%)}.drum:nth-child(2) span{transform:translateY(-90.909%)}.drum:nth-child(3) span{transform:translateY(-95.2381%)}
+.miles{margin-top:12px;color:var(--ink-2)}
+.go li{display:grid;grid-template-columns:64px 1fr;gap:8px 20px;padding:30px 0;border-top:1px solid var(--rule);align-items:baseline}.go li:first-child{border-top:0;padding-top:6px}
+.go .n{font:400 2.6rem/1 var(--display);color:var(--ink-2)}.go p{font-size:clamp(1.15rem,1.7vw,1.42rem);line-height:1.45}
+/* people */
+#people .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px clamp(40px,6vw,96px);align-items:center}
+#people h2{grid-column:1/-1;font-size:clamp(2rem,4.4vw,4.1rem);max-width:22ch}
+.door{position:relative;width:min(400px,72%);aspect-ratio:520/560;justify-self:end;margin-right:24px;perspective:1700px}
+.door img{position:absolute;inset:0;width:100%;height:100%}
+.names{position:absolute;left:14%;right:14%;top:31.5%;height:44%;display:grid;align-content:space-between;font-size:clamp(.84rem,1.25vw,1.1rem);line-height:1.6!important;color:var(--ink)}
+.names span:nth-child(even){justify-self:end}
+.card{position:absolute;inset:0;transform-origin:7% 50%;transform-style:preserve-3d;transform:rotateY(-122deg)}
+.card img{backface-visibility:hidden;-webkit-backface-visibility:hidden}.card .cb{transform:rotateY(180deg)}
+.folk li{padding:22px 0;border-top:1px solid var(--rule)}.folk h3{font-size:clamp(1.5rem,2.5vw,2.1rem)}.folk p{color:var(--ink-2);margin-top:6px}
+/* words */
+#words .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(56px,7vw,96px) clamp(40px,7vw,110px)}
+#words figure{margin:0}#words blockquote{margin:0;font-size:clamp(1.35rem,2.2vw,1.9rem);line-height:1.34}
+#words .big{grid-column:1/-1}#words .big blockquote{font:400 clamp(2.2rem,5.6vw,5.2rem)/1.06 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.pl{display:block;height:9px;margin:20px 0 14px;width:min(100%,420px);transform-origin:0 50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 9' preserveAspectRatio='none'%3E%3Cpath d='M2 6C60 2 120 7 190 4S330 3 418 5' fill='none' stroke='%23C24F29' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+figcaption{font-weight:600;color:var(--on-paper-2)}
+/* questions */
+#questions .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px clamp(40px,7vw,110px);align-items:end}
+#questions h2{font-size:clamp(1.9rem,3.5vw,3.2rem)}
+.shelf{margin-top:clamp(40px,5vw,72px);overflow:hidden;border-bottom:10px solid var(--rule)}
+.boxes{display:flex;align-items:flex-end;gap:14px;padding-top:6px}
+.box{flex:1;min-width:0;height:clamp(96px,11vw,150px);background:linear-gradient(90deg,transparent 45%,#CDBB98 45% 55%,transparent 55%) 0 0/100% 34% no-repeat,linear-gradient(transparent 25px,rgba(23,35,29,.34) 25px 28px,transparent 28px),linear-gradient(90deg,transparent 88%,rgba(23,35,29,.13) 88%),var(--board);border-radius:3px 3px 0 0;display:flex;align-items:center;justify-content:center;padding-top:7%}
+.box:nth-child(2){height:clamp(116px,14vw,190px);flex:1.15}.box:nth-child(3){height:clamp(82px,9vw,124px)}
+.box span{background:var(--paper);color:var(--on-paper);padding:4px 12px;font-size:clamp(.72rem,1vw,.94rem);line-height:1.9}
+.faq dt{font:400 1.45rem/1.15 var(--display)}.faq dd{color:var(--ink-2);margin-top:8px}.faq div{padding:22px 0;border-top:1px solid var(--rule)}
+/* contact */
+#assessment .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px clamp(40px,7vw,110px);align-items:start}
+.det{margin-top:32px;display:grid;gap:18px}.det dt{font-weight:600;color:var(--ink-2);font-size:1rem}.det dd{font-size:1.14rem}.det a{display:inline-flex;min-height:44px;align-items:center;text-underline-offset:5px;overflow-wrap:anywhere}
+#assessment h2+p{margin-top:20px;font-size:1.2rem;max-width:36ch}
+form{padding:clamp(24px,4vw,48px);display:grid;gap:20px;border-radius:4px;box-shadow:0 34px 60px -34px rgba(0,0,0,.7)}
+form label{font-weight:600;display:block;margin-bottom:6px}
+form input,form textarea{width:100%;min-height:52px;padding:12px 14px;background:#fff;border:1px solid #7D877F;border-radius:4px;font-size:1.05rem}form textarea{min-height:150px;resize:vertical}
+form :is(input,textarea)[aria-invalid]{border:2px solid #A33B1A}
+.err{color:#8F3215;font-weight:600;font-size:1rem}.err:empty,[role=status]:empty{display:none}
+form .btn{justify-self:start}.hint{font-size:1rem;color:var(--on-paper-2)}[role=status]{font-weight:600}
+footer{border-top:1px solid var(--rule);padding-block:40px;color:var(--ink-2);font-size:1rem;display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;align-items:center}footer .name{color:var(--ink);margin:0}footer p{max-width:62ch}footer p a{text-underline-offset:4px}
+@media(max-width:767px){
+:root{--bar:62px}body{font-size:17px}
+header{gap:10px}.name{font-size:1rem;max-width:9.5em}header .btn{padding:6px 12px;font-size:.92rem}
+#book .wrap,.cgrid,.sum,#steps .wrap,#people .wrap,#words .wrap,#questions .wrap,#assessment .wrap{grid-template-columns:minmax(0,1fr)}
+.side{position:static}.odo{margin-top:28px}.drum{width:74px;height:98px}.drum b{height:98px;font-size:4.2rem}
+.tally{aspect-ratio:600/704}.tally.two{aspect-ratio:600/352}.tw i{background-size:33.3333% auto}
+.work li{grid-template-columns:1fr}.go li{grid-template-columns:44px 1fr;gap:12px;padding:24px 0}.go .n{font-size:2.1rem}
+.door{width:70%;justify-self:end;margin-right:4px}.names{font-size:.86rem}.boxes{gap:8px}.box span{padding:4px 7px}
+.prints{margin-top:16px}.holds li{grid-template-columns:44px 1fr;padding:18px 0}
+}
+/* phone moments, run by the browser */
+.native :where(.tick,.tick i,.prints .print,.tw,.tw i,.drum span,.card,.names,.pl,.box){animation-timing-function:linear;animation-fill-mode:both;animation-timeline:view()}
+@keyframes wx{from{transform:translateX(-100%)}}@keyframes wxi{from{transform:translateX(100%)}}
+@keyframes wy{from{transform:translateY(-100%)}}@keyframes wyi{from{transform:translateY(100%)}}
+@keyframes slidein{from{transform:translateX(34px)}}@keyframes roll{from{transform:none}}@keyframes shut{from{transform:rotateY(0)}}@keyframes sx{from{transform:scaleX(0)}}@keyframes push{from{transform:translateX(120%)}}
+.native .holds li{view-timeline:--li}.native :is(.tick,.tick i){animation-timeline:--li;animation-range:cover 22% cover 42%}.native .tick{animation-name:wx}.native .tick i{animation-name:wxi}
+.native .prints .print{animation-name:slidein;animation-range:cover 0% cover 45%}
+.native .tally{view-timeline:--t}.native :is(.tw,.tw i){animation-timeline:--t;animation-range:cover 14% cover 62%;animation-timing-function:steps(16)}.native .two :is(.tw,.tw i){animation-timing-function:steps(8)}.native .tw{animation-name:wy}.native .tw i{animation-name:wyi}
+.native .odo{view-timeline:--o}.native .drum span{animation-name:roll;animation-timeline:--o;animation-range:cover 12% cover 62%}
+.native .door{view-timeline:--d}.native .card{animation-name:shut;animation-timeline:--d;animation-range:cover 24% cover 56%}.native .names{animation-name:n-in;animation-timeline:--d;animation-range:cover 32% cover 42%}
+.native #words figure{view-timeline:--q}.native .pl{animation-name:sx;animation-timeline:--q;animation-range:cover 30% cover 58%}
+.native .shelf{view-timeline:--s}.native .box{animation-name:push;animation-timeline:--s;animation-range:cover 10% cover 40%}.native .box:nth-child(2){animation-range:cover 16% cover 48%}.native .box:nth-child(3){animation-range:cover 22% cover 56%}
+</style>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the main content</a>
+<header>
+<a data-copy="site.link_2" class="name" href="#top">Halewick Motor Restoration</a>
+<nav data-copy-aria-label="site.nav_aria_label" aria-label="Main" data-nav id="menu"><a data-copy="site.link_3" href="#workshop">In the workshop</a><a data-copy="site.link_4" href="#book">The book</a><a data-copy="site.link_5" href="#cost">What it costs</a><a data-copy="site.link_6" href="#people">The people</a></nav>
+<a data-copy="site.button" class="btn" href="#assessment" data-action="primary">Arrange an assessment</a>
+<button data-copy-aria-label="site.button_aria_label" type="button" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Menu"><i aria-hidden="true"></i></button>
+</header>
+<main id="main">
+<!-- section:hero -->
+<section id="top" data-section="hero" data-signature>
+<div class="mark" id="workshop"></div>
+<div class="stage">
+<div class="intro">
+<h1 data-copy="hero.title">Every hour, written down.</h1>
+<p data-copy="hero.text">A four-person workshop in Ludlow restoring cars from the 1930s to the 1970s, three at a time, with every hour and part recorded in a book that stays with the car.</p>
+<div class="acts"><a data-copy="hero.button" class="btn" href="#assessment">Arrange an assessment</a><a data-copy="hero.link" class="link" href="#workshop">Read a car’s book</a></div>
+</div>
+<div class="now"><h2 data-copy="hero.title_2">In the workshop now</h2></div>
+<div class="book">
+<div class="board" aria-hidden="true"></div>
+<div class="leaf l1">
+<div class="face front cover"><div class="print"><img data-copy-alt="hero.img_alt" src="assets/workshop.webp" srcset="assets/workshop-small.webp 760w, assets/workshop.webp 1200w" sizes="(max-width:767px) 80vw, 480px" width="1200" height="1030" alt="A restorer kneels at the open door of a dark classic car, working on the seat, with wiring and tools on the floor" fetchpriority="high"></div>
+<p data-copy="hero.text_2" class="lab hand" id="lab">A car arrives with a history that is mostly rumour. It leaves with one that is written down.</p></div>
+<div class="cback" aria-hidden="true"></div><div class="face back page lp"><div class="plate tou" aria-hidden="true"><img class="base" src="assets/tourer-chassis.webp" width="1800" height="660" alt=""><img class="frame" src="assets/tourer-frame.webp" width="1800" height="660" alt=""></div><p class="bignum" aria-hidden="true"><span data-copy="hero.span">Hour</span> <b data-copy="hero.b">210</b></p></div></div>
+<div class="leaf l2"><div class="face front page rp"><div class="plate tou" aria-hidden="true"><img class="base" src="assets/tourer-chassis.webp" width="1800" height="660" alt=""><img class="frame" src="assets/tourer-frame.webp" width="1800" height="660" alt=""></div><div class="entry"><p data-copy="hero.text_3" class="hr">Hour 210</p><h3 data-copy="hero.heading">A 1930s open tourer</h3><p data-copy="hero.text_4" class="hand">Body off, ash frame being repaired.</p></div></div><div class="face back page lp"><div class="plate sal" aria-hidden="true"><img class="base" src="assets/saloon-steel.webp" width="1800" height="660" alt=""><img class="primer" src="assets/saloon-primer.webp" width="1800" height="660" alt=""></div><p class="bignum" aria-hidden="true"><span data-copy="hero.span_2">Hour</span> <b data-copy="hero.b_2">640</b></p></div></div>
+<div class="leaf l3"><div class="face front page rp"><div class="plate sal" aria-hidden="true"><img class="base" src="assets/saloon-steel.webp" width="1800" height="660" alt=""><img class="primer" src="assets/saloon-primer.webp" width="1800" height="660" alt=""></div><div class="entry"><p data-copy="hero.text_5" class="hr">Hour 640</p><h3 data-copy="hero.heading_2">A 1950s family saloon</h3><p data-copy="hero.text_6" class="hand">In primer. Engine rebuilt and waiting.</p></div></div><div class="face back page lp"><div class="plate roa" aria-hidden="true"><img class="base" src="assets/roadster-back.webp" width="1800" height="660" alt=""><img class="seat" src="assets/roadster-seat.webp" width="1800" height="660" alt=""><img class="base" src="assets/roadster-body.webp" width="1800" height="660" alt=""></div><p class="bignum" aria-hidden="true"><span data-copy="hero.span_3">Hour</span> <b data-copy="hero.b_3">1,120</b></p></div></div>
+<div class="leaf l0"><div class="face front page rp"><div class="plate roa" aria-hidden="true"><img class="base" src="assets/roadster-back.webp" width="1800" height="660" alt=""><img class="seat" src="assets/roadster-seat.webp" width="1800" height="660" alt=""><img class="base" src="assets/roadster-body.webp" width="1800" height="660" alt=""></div><div class="entry"><p data-copy="hero.text_7" class="hr">Hour 1,120</p><h3 data-copy="hero.heading_3">A 1960s two-seat roadster</h3><p data-copy="hero.text_8" class="hand">Trim going in.</p></div></div></div>
+</div>
+<div class="ruler" aria-hidden="true"><div class="line"></div><div class="zone"></div><div class="run"><i></i></div><div class="needle"><i></i></div>
+<span data-copy="hero.span_4" style="left:11.67%">210</span><span data-copy="hero.span_5" style="left:35.56%">640</span><span data-copy="hero.span_6" style="left:62.22%">1,120</span><span data-copy="hero.span_7" class="fr">Full restoration</span></div>
+</div>
+</section>
+<!-- /section:hero -->
+<!-- section:book -->
+<section id="book" class="sec paper" data-section="book"><div class="wrap">
+<div><h2 data-copy="book.title">What the book holds</h2>
+<ul class="holds">
+<li><span class="tick" aria-hidden="true"><i><svg viewBox="0 0 46 40"><path d="M7 22L17 33L39 6" fill="none" stroke="#C24F29" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span><span data-copy="book.span">Every hour, with the name of whoever worked it</span></li><li><span class="tick" aria-hidden="true"><i><svg viewBox="0 0 46 40"><path d="M6 20L18 32L38 8" fill="none" stroke="#C24F29" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span><span data-copy="book.span_2">Every part: kept, repaired or replaced, and why</span></li><li><span class="tick" aria-hidden="true"><i><svg viewBox="0 0 46 40"><path d="M8 23L16 34L40 5" fill="none" stroke="#C24F29" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span><span data-copy="book.span_3">Photographs of each stage, including the ugly ones</span></li><li><span class="tick" aria-hidden="true"><i><svg viewBox="0 0 46 40"><path d="M6 21L17 32L38 6" fill="none" stroke="#C24F29" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span><span data-copy="book.span_4">Paint mixes, thread sizes and wiring notes for whoever comes next</span></li>
+</ul></div>
+<div class="prints">
+<div class="print a"><img data-copy-alt="book.img_alt" src="assets/tail.webp" width="960" height="700" loading="lazy" alt="The tail light and chrome bumper of an old cream car, with small rust spots"></div>
+<div class="print b"><img data-copy-alt="book.img_alt_2" src="assets/trim.webp" width="1010" height="455" loading="lazy" alt="Two hands smoothing dark seat fabric beside a sewing machine"></div>
+<p data-copy="book.text" class="stand">Example photographs. They stand in for cars in our care.</p>
+</div>
+</div></section>
+<!-- /section:book -->
+<!-- section:cost -->
+<section id="cost" class="sec" data-section="cost"><div class="wrap">
+<div class="cgrid">
+<div><h2 data-copy="cost.title">We give a range of hours, never a fixed price.</h2>
+<p data-copy="cost.text" class="say">Labour is £68 an hour. Parts, trim materials and paint are charged at cost, with the invoices in the book. We review the range with you each month.</p></div>
+<ul class="work">
+<li><div><h3 data-copy="cost.heading">Assessment</h3><p data-copy="cost.text_2">Two days, and a written report with photographs.</p></div><span data-copy="cost.span" class="p">£480</span></li>
+<li><div><h3 data-copy="cost.heading_2">Recommissioning a stored car</h3><p data-copy="cost.text_3">Brakes, fuel, cooling, wiring and tyres.</p></div><span data-copy="cost.span_2" class="p">from £6,500</span></li>
+<li><div><h3 data-copy="cost.heading_3">Full restoration</h3><p data-copy="cost.text_4">Usually 1,200 to 1,800 hours over 14 to 20 months. Three cars at a time, so the wait is currently about nine months.</p></div></li>
+</ul></div>
+<div class="wall">
+<p data-copy="cost.text_5" class="cap">One mark for every hour of a full restoration, and what the labour comes to.</p>
+<div class="tally one" aria-hidden="true"><div class="tw"><i></i></div></div>
+<p class="at"><span data-copy="cost.span_3">1,200 hours</span><span data-copy="cost.span_4">£81,600</span></p>
+<div class="tally two" aria-hidden="true"><div class="tw"><i></i></div></div>
+<p class="at"><span data-copy="cost.span_5">1,800 hours</span><span data-copy="cost.span_6">£122,400</span></p>
+<div class="sum"><p data-copy="cost.text_6">Both figures are before parts. Many cars need less.</p><p data-copy="cost.text_7">The assessment tells you which kind you have.</p></div>
+</div></div></section>
+<!-- /section:cost -->
+<!-- section:steps -->
+<section id="steps" class="sec surface" data-section="steps"><div class="wrap">
+<div class="side"><h2 data-copy="steps.title">You can pause or stop at the end of any month.</h2>
+<div class="odo" aria-hidden="true" data-check-skip><div class="drum"><span><b>0</b><b>1</b><b>2</b></span></div><div class="drum"><span><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>0</b></span></div><div class="drum"><span><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>0</b></span></div></div>
+<p data-copy="steps.text" class="miles">Miles driven before we hand it over</p></div>
+<ol class="go">
+<li><span data-copy="steps.span" class="n">1</span><p data-copy="steps.text_2">Tell us about the car, and send whatever papers and photographs you have.</p></li><li><span data-copy="steps.span_2" class="n">2</span><p data-copy="steps.text_3">We assess it here for two days and write down what we find.</p></li><li><span data-copy="steps.span_3" class="n">3</span><p data-copy="steps.text_4">We talk about what the car should be: shown, driven, or simply saved. Sometimes our advice is to leave it alone.</p></li><li><span data-copy="steps.span_4" class="n">4</span><p data-copy="steps.text_5">Work begins when a space opens. You get the book’s new pages and an invoice at the end of every month.</p></li><li><span data-copy="steps.span_5" class="n">5</span><p data-copy="steps.text_6">We drive it for 200 miles, correct what that reveals, and hand over the car and its book.</p></li>
+</ol></div></section>
+<!-- /section:steps -->
+<div class="pair">
+<!-- section:people -->
+<section id="people" class="sec hold" data-section="people"><div class="wrap">
+<h2 data-copy="people.title">Good work inside a door is seen by nobody for forty years. Then one person opens it, and they know.</h2>
+<div class="door" aria-hidden="true"><img src="assets/door-inner.webp" width="832" height="896" alt="" loading="lazy">
+<div class="names hand"><span data-copy="people.span">Edmund</span><span data-copy="people.span_2">Sunniva</span><span data-copy="people.span_3">Tomasz</span><span data-copy="people.span_4">Clemency</span></div>
+<div class="card"><img src="assets/door-card.webp" width="832" height="896" alt="" loading="lazy"><img class="cb" src="assets/door-back.webp" width="624" height="672" alt="" loading="lazy"></div></div>
+<ul class="folk">
+<li><h3 data-copy="people.heading">Edmund Halewick</h3><p data-copy="people.text">Founder. Engines and gearboxes. Began with his grandmother’s saloon.</p></li>
+<li><h3 data-copy="people.heading_2">Sunniva Reece</h3><p data-copy="people.text_2">Bodywork and panel beating.</p></li>
+<li><h3 data-copy="people.heading_3">Tomasz Bielak</h3><p data-copy="people.text_3">Paint and wiring.</p></li>
+<li><h3 data-copy="people.heading_4">Clemency Holt</h3><p data-copy="people.text_4">Trim and upholstery. She also keeps the books, in both senses.</p></li>
+</ul></div><i class="dim" aria-hidden="true"></i></section>
+<!-- /section:people -->
+<!-- section:words -->
+<section id="words" class="sec paper over" data-section="words"><div class="wrap">
+<h2 data-copy="words.title" class="sr">What owners say</h2>
+<figure class="big"><blockquote data-copy="words.quote">“My father’s car came back with 1,430 hours of handwriting. I have read all of it.”</blockquote><i class="pl" aria-hidden="true"></i><figcaption data-copy="words.caption">Rosalind E.</figcaption></figure>
+<figure><blockquote data-copy="words.quote_2">“They advised against repainting. They could have charged me for it.”</blockquote><i class="pl" aria-hidden="true"></i><figcaption data-copy="words.caption_2">Alastair K.</figcaption></figure>
+<figure><blockquote data-copy="words.quote_3">“In month five it cost more than expected, and I knew why the same day.”</blockquote><i class="pl" aria-hidden="true"></i><figcaption data-copy="words.caption_3">Winifred and Hugh B.</figcaption></figure>
+</div></section>
+<!-- /section:words -->
+</div>
+<!-- section:questions -->
+<section id="questions" class="sec" data-section="questions"><div class="wrap">
+<div><h2 data-copy="questions.title">We keep original parts and return them to you, boxed and labelled.</h2>
+<div class="shelf" aria-hidden="true"><div class="boxes"><div class="box"><span data-copy="questions.span" class="hand">kept</span></div><div class="box"><span data-copy="questions.span_2" class="hand">repaired</span></div><div class="box"><span data-copy="questions.span_3" class="hand">replaced</span></div></div></div></div>
+<dl class="faq">
+<div><dt data-copy="questions.term">Will it be worth more than I spend?</dt><dd data-copy="questions.detail">Often not. Most of our customers restore a car because of who drove it.</dd></div>
+<div><dt data-copy="questions.term_2">Do you work on newer cars?</dt><dd data-copy="questions.detail_2">No. Our skills and tools suit cars from the 1930s to the 1970s.</dd></div>
+<div><dt data-copy="questions.term_3">Can I visit my car?</dt><dd data-copy="questions.detail_3">Yes, by appointment. Wear old shoes.</dd></div>
+<div><dt data-copy="questions.term_4">Where is my car kept?</dt><dd data-copy="questions.detail_4">Cars in our care are kept indoors. Ask us about insurance arrangements before you send one.</dd></div>
+</dl></div></section>
+<!-- /section:questions -->
+<!-- section:assessment -->
+<section id="assessment" class="sec surface" data-section="assessment"><div class="wrap">
+<div><h2 data-copy="assessment.title">Arrange an assessment</h2>
+<p data-copy="assessment.text">It takes two days and costs £480.</p>
+<dl class="det">
+<div><dt data-copy="assessment.term">Phone</dt><dd><a data-copy="assessment.link" href="tel:01632960348">01632 960348</a></dd></div>
+<div><dt data-copy="assessment.term_2">Email</dt><dd><a data-copy="assessment.link_2" href="mailto:workshop@halewick.example">workshop@halewick.example</a></dd></div>
+<div><dt data-copy="assessment.term_3">Workshop</dt><dd data-copy="assessment.detail">The Drying Barn, Fallowgate Lane, Ludlow</dd></div>
+<div><dt data-copy="assessment.term_4">Hours</dt><dd data-copy="assessment.detail_2">Monday to Friday, 8am to 5pm. Visits by appointment, including the first Saturday of each month.</dd></div>
+</dl></div>
+<div class="sheet"><form class="paper" data-mail action="mailto:workshop@halewick.example" method="post">
+<div><label data-copy="assessment.label" for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-error"><p class="err" id="f-name-error"></p></div>
+<div><label data-copy="assessment.label_2" for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-error"><p class="err" id="f-email-error"></p></div>
+<div><label data-copy="assessment.label_3" for="f-message">The car, and what you know about it</label><textarea id="f-message" name="message" required aria-describedby="f-message-error"></textarea><p class="err" id="f-message-error"></p></div>
+<button data-copy="assessment.button" class="btn" type="submit">Arrange an assessment</button>
+<p data-copy="assessment.text_2" class="hint">Opens your mail app, where you can add papers and photographs.</p>
+<p role="status"></p>
+</form></div>
+</div>
+<script type="application/json" data-copy-json="assessment.form">{"name":"Please tell us your name.","email":"Please give an email address we can reply to.","message":"Please tell us a little about the car.","fix":"Please fill in the marked fields.","ready":"Your mail app should now be open. Check the message and send it from there.","subject":"Arrange an assessment"}</script>
+<script>
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim()).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+</script>
+</section>
+<!-- /section:assessment -->
+</main>
+<footer class="wrap"><a data-copy="site.link_7" class="name" href="#top">Halewick Motor Restoration</a><p data-copy="site.text">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></footer>
+<script>
+(() => {
+  const T = Tailor, $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], io = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+  // the label on the cover is written a word at a time
+  const lab = $('#lab'); if (!T.calm) { const words = lab.textContent.split(' '); lab.textContent = ''; words.forEach((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i); s.textContent = w; lab.append(s, ' '); }); }
+  // phones: the closed book starts just under the words, however long they are
+  const stage = $('.stage'), intro = $('.intro');
+  T.measured(() => { if (T.phone) stage.style.setProperty('--dropv', Math.max(0, intro.offsetTop + intro.offsetHeight + 24 - 92) + 'px'); });
+  const now = $('.now'), book = $('.book'), leaves = [$('.l1'), $('.l2'), $('.l3')], turn = [[.05, .22], [.38, .53], [.68, .83]], ruler = $('.ruler');
+  const frames = $$('.frame'), primers = $$('.primer'), seats = $$('.seat'), run = $('.run i'), needle = $('.needle');
+  const hours = p => p < .3 ? .1167 * T.part(p, .05, .3) : p < .6 ? .1167 + .2389 * T.part(p, .38, .58) : .3556 + .2667 * T.part(p, .68, .88);
+  T.add($('#top'), s => {
+    if (!document.documentElement.classList.contains("live")) { [now, intro, book, ruler, run, needle, ...leaves, ...frames, ...primers, ...seats].forEach(e => { T.set(e, 'transform', ''); T.set(e, 'opacity', ''); T.set(e, 'visibility', ''); }); return; }
+    const p = s.pin, out = T.part(p, .01, .075);
+    T.set(intro, 'opacity', (1 - out).toFixed(3)); T.set(intro, 'transform', `translate3d(${s.phone ? 0 : (-50 * out).toFixed(1)}px,0,0)`); T.set(intro, 'visibility', out === 1 ? 'hidden' : '');
+    T.set(now, 'opacity', T.part(p, .12, .17).toFixed(3));
+    T.set(book, 'transform', s.phone ? `translateY(calc(var(--drop)*${(1 - T.part(p, .01, .13)).toFixed(4)}))` : '');
+    T.set(ruler, 'opacity', s.phone ? T.part(p, .08, .14).toFixed(3) : '');
+    leaves.forEach((l, i) => { const [a, b] = turn[i], r = io(T.part(p, a, b)); T.set(l, 'transform', `rotateY(${(-180 * r).toFixed(2)}deg) translateZ(${3 - i}px)`); T.set(l, 'visibility', s.phone && r === 1 ? 'hidden' : ''); });
+    const f = io(T.part(p, .2, .34)), pr = T.part(p, .5, .62), se = io(T.part(p, .79, .92)), h = hours(p);
+    frames.forEach(e => T.set(e, 'transform', `translate3d(0,${(-21 * f).toFixed(2)}%,0)`)); primers.forEach(e => T.set(e, 'opacity', pr.toFixed(3))); seats.forEach(e => T.set(e, 'transform', `translate3d(0,${(-46 * (1 - se)).toFixed(2)}%,0)`));
+    T.set(run, 'transform', `scaleX(${h.toFixed(4)})`); T.set(needle, 'transform', `translate3d(${(h * 100).toFixed(2)}%,0,0)`);
+  }, { pad: .1 });
+  // a wipe: the box and what is in it move opposite ways, so nothing is redrawn
+  const wipe = (box, inn, ax, p) => { const v = ((1 - p) * 100).toFixed(2); T.set(box, 'transform', p === 1 ? '' : `translate${ax}(-${v}%)`); T.set(inn, 'transform', p === 1 ? '' : `translate${ax}(${v}%)`); };
+  $$('.holds li').forEach(li => { const b = $('.tick', li), v = $('i', li); T.add(li, s => wipe(b, v, 'X', s.map(.82, .6))); });
+  $$('.prints .print').forEach((e, i) => T.add(e, s => { const p = T.ease(s.map(1.05, .45)); T.set(e, 'transform', p === 1 ? '' : `translate3d(${((1 - p) * (i ? 150 : 220)).toFixed(1)}px,${((1 - p) * 60).toFixed(1)}px,0)`); }));
+  $$('.tally').forEach(t => { const n = () => (t.classList.contains('two') ? 4 : 8) * (T.phone ? 2 : 1), w = $('.tw', t), i = $('i', t); T.add(t, s => { const p = T.calm ? 1 : T.clamp((.86 * s.vh - (s.top - s.y)) / (s.h + .12 * s.vh)); wipe(w, i, 'Y', Math.floor(p * n()) / n()); }); });
+  const drums = $$('.drum span'), len = [3, 11, 21];
+  T.add($('#steps'), s => { const p = s.calm ? 1 : T.clamp((.7 * s.vh - (s.top - s.y)) / (s.h - .2 * s.vh)); drums.forEach((d, i) => T.set(d, 'transform', `translate3d(0,${(-p * (len[i] - 1) / len[i] * 100).toFixed(3)}%,0)`)); });
+  const card = $('.card'), names = $('.names');
+  T.add($('.door'), s => { const p = s.map(.86, .36); T.set(card, 'transform', `rotateY(${(-122 * io(p)).toFixed(2)}deg)`); T.set(names, 'opacity', T.part(p, .32, .55).toFixed(3)); });
+  $$('#words figure').forEach(f => { const l = $('.pl', f); T.add(f, s => T.set(l, 'transform', `scaleX(${s.map(.75, .35).toFixed(4)})`)); });
+  $$('.box').forEach((b, i) => T.add($('.shelf'), s => T.set(b, 'transform', `translate3d(${((1 - T.ease(s.map(1 - i * .07, .55 - i * .07))) * 130 + 0).toFixed(1)}%,0,0)`)));
+  const sheet = $('.sheet'); T.add($('#assessment'), s => { const p = s.phone ? 1 : T.ease(s.map(1, .3)); T.set(sheet, 'transform', p === 1 ? '' : `translate3d(0,${((1 - p) * 120).toFixed(1)}px,0) rotate(${((1 - p) * 4).toFixed(2)}deg)`); }, { pad: .4 });
+  ['#book', '#cost', '#steps', '#people', '#questions'].forEach(q => T.rise($(q))); T.cover($('#people'), $('#words'), .4);
+})();
+</script>
+</body>
+</html>

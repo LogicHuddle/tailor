@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<title data-copy="site.title">Larkspur Eye Clinic, Wellington: a 75-minute eye exam</title>
+<meta data-copy-content="site.description" name="description" content="An eye clinic in Wellington where one optometrist takes you through five stations in 75 minutes and shows you every picture on a big screen.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F5F5F8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%235B3FA8'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&display=swap">
+<link rel="preload" as="image" href="assets/eye-side.webp" media="(min-width:768px)"><link rel="preload" as="image" href="assets/eye-side-phone.webp" media="(max-width:767px)">
+<style>
+:root{--ground:#F5F5F8;--surface:#FFFFFF;--surface-2:#E6E6EE;--ink:#1F2030;--ink-2:#4A4B60;--accent:#5B3FA8;--on-accent:#FFFFFF;--rule:#C9C9D6;--night:#15151F;--on-night:#FFFFFF;--on-night-2:#D3D3E0;
+--display:"Atkinson Hyperlegible Next",Verdana,sans-serif;--body:"Atkinson Hyperlegible Next",Verdana,sans-serif;
+--bar:76px;--gut:clamp(22px,4.6vw,72px);--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:var(--bar)}
+body{background:var(--ground);color:var(--ink);font:400 clamp(1.15rem,1.05rem + .3vw,1.3rem)/1.5 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(2.5rem,1.6rem + 3.7vw,5.2rem)}
+h3{font-size:clamp(1.7rem,1.3rem + 1.3vw,2.4rem);line-height:1.08}
+p,dd,li{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+.night :focus-visible{outline-color:#fff}
+.skip{background:var(--ink);color:#fff;border-radius:6px}
+.wrap{padding:clamp(76px,10vw,150px) var(--gut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 26px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;border:0;cursor:pointer;transition:transform .14s var(--out)}
+.btn:active{transform:scale(.97)}
+.lnk{display:inline-flex;align-items:center;min-height:48px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px}
+@media(hover:hover){.btn:hover{transform:translateY(-2px)}.lnk:hover,.bar a:hover{color:var(--accent)}.night .lnk:hover{color:#fff;text-decoration-thickness:4px}}
+/* bar */
+.bar{position:sticky;top:0;z-index:50;height:var(--bar);display:flex;align-items:center;gap:28px;padding:0 var(--gut);background:var(--ground);border-bottom:1px solid var(--rule)}
+.name{display:flex;align-items:center;min-height:44px;min-width:0;font-weight:800;font-size:1.3rem;line-height:1.05;letter-spacing:-.015em;text-decoration:none;margin-right:auto}
+.bar ul{display:flex;align-items:center;gap:30px}
+.bar li a:not(.btn){display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:1.12rem;font-weight:500;border-bottom:4px solid transparent;border-top:4px solid transparent}
+.bar li a[aria-current]{border-bottom-color:var(--accent)}
+.bar .btn{min-height:48px;padding:6px 20px;font-size:1.08rem}
+[data-menu-btn]{flex:none;width:52px;height:48px;align-items:center;justify-content:center;background:none;border:2px solid var(--ink);border-radius:8px;cursor:pointer}
+[data-menu-btn] i,[data-menu-btn] i::before{content:"";display:block;width:22px;height:3px;background:var(--ink);transition:transform .2s var(--out)}
+[data-menu-btn] i{transform:translateY(-4px)}[data-menu-btn] i::before{transform:translateY(8px)}
+[aria-expanded=true] i{transform:rotate(45deg)}[aria-expanded=true] i::before{transform:rotate(-90deg)}
+@media(max-width:999px){:root{--bar:66px}#menu{background:var(--ground);padding:16px var(--gut) 40px;flex-direction:column;align-items:stretch;gap:0}
+ .bar ul li a:not(.btn){font-size:1.9rem;font-weight:700;min-height:68px;border:0;border-bottom:1px solid var(--rule)}.bar ul .btn{width:100%;min-height:60px;margin-top:26px;font-size:1.25rem}}
+/* hero */
+.hero{background:var(--ground)}
+.stage{position:relative;overflow:clip}
+.first{position:relative;min-height:calc(100svh - var(--bar))}
+.look{position:absolute;left:0;bottom:0;width:min(51vw,calc((100svh - var(--bar))*.883));height:100%}
+.look img{width:100%;height:100%;object-fit:cover;object-position:100% 62%;transform-origin:var(--px,41%) var(--py,63%)}
+.pupil{position:absolute;left:var(--px,41%);top:var(--py,63%);width:720px;height:720px;margin:-360px 0 0 -360px;border-radius:50%;background:var(--night);opacity:0;pointer-events:none}
+.chart{position:relative;margin-left:min(51vw,calc((100svh - var(--bar))*.883));padding:24px var(--gut) 24px 24px;min-height:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.chart h1{--u:min(7.4vw,15.5svh,7.6rem);line-height:1.04;letter-spacing:-.03em}
+.chart h1 span{display:block;white-space:nowrap}
+.chart .l1{font-size:var(--u)}.chart .l2{font-size:calc(var(--u)*.76)}.chart .l3{font-size:calc(var(--u)*.58)}.chart .l4{font-size:calc(var(--u)*.45);letter-spacing:-.02em}
+.read{display:block;width:calc(var(--u)*1.9);height:8px;border-radius:2px;background:var(--accent);margin:14px auto 0}
+.chart p{max-width:33ch;margin:26px 0 24px}
+.acts{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:center}
+.inside{position:relative;background:var(--night);color:var(--on-night);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,4vw,80px);padding:40px calc(var(--gut) + 20px) 40px var(--gut);min-height:calc(100svh - var(--bar))}
+.says p{font-weight:700;font-size:clamp(1.7rem,1rem + 2.35vw,3.2rem);line-height:1.13;letter-spacing:-.02em;max-width:17ch}
+.says p+p{font-weight:400;font-size:clamp(1.2rem,1rem + .6vw,1.6rem);line-height:1.4;letter-spacing:0;margin-top:24px;color:var(--on-night-2);max-width:26ch}
+.retina{position:relative;width:min(50vw,calc(100svh - var(--bar) - 90px));aspect-ratio:1}
+.retina img{position:absolute;inset:0;width:100%;height:100%}
+.retina svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.retina b{position:absolute;font-weight:600;font-size:clamp(1.05rem,.95rem + .4vw,1.35rem);line-height:1.1}
+.n1{right:0;top:0}.n2{right:0;bottom:0}.n3{left:0;bottom:0}
+@media(min-width:768px){.n1{right:-28px}.n2{right:-10px}}
+.js:not(.calm) .hero{height:360vh}
+.js:not(.calm) .stage{position:sticky;top:var(--bar);height:calc(100svh - var(--bar))}
+.js:not(.calm) .inside{position:absolute;inset:0;min-height:0;background:none;pointer-events:none}
+.js:not(.calm):not(.native) .inside{opacity:0}
+.js:not(.calm) .look img,.js:not(.calm) .pupil{will-change:transform}
+/* on load the lines clear one by one, large to small */
+@media(prefers-reduced-motion:no-preference){.js .chart h1 span:not(.read){animation:clear .7s var(--out) backwards}.js .l1{animation-delay:.05s!important}.js .l2{animation-delay:.25s!important}.js .l3{animation-delay:.45s!important}.js .l4{animation-delay:.65s!important}
+ .js .read{animation:read .95s cubic-bezier(.65,0,.35,1) .05s backwards}
+ @media(min-width:768px){.js .chart h1 span:not(.read){animation-name:clearb}}}
+@keyframes clear{from{opacity:.15}}@keyframes clearb{from{opacity:.25;filter:blur(12px)}}
+@keyframes read{from{transform:translateY(calc(var(--u)*-1.95)) scaleX(2.6)}}
+/* exam */
+.exam{background:var(--ground)}
+.exhead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-bottom:clamp(44px,6vw,90px)}
+.exhead h2{max-width:16ch}
+.run{--m:17px;position:relative;padding-left:clamp(70px,9vw,140px)}
+.ruler{position:absolute;left:0;top:0;bottom:0;width:44px;background:repeating-linear-gradient(to bottom,var(--ink) 0 2px,transparent 2px calc(var(--m)*5)) 0 0/44px 100% no-repeat,repeating-linear-gradient(to bottom,#8A8A9C 0 1px,transparent 1px var(--m)) 0 0/24px 100% no-repeat;border-bottom:2px solid var(--ink)}
+.person{position:absolute;left:44px;top:0;bottom:-34px;width:26px;overflow:hidden}
+.person i{position:absolute;inset:0}
+.person i::before{content:"";position:absolute;left:9px;width:8px;top:0;bottom:13px;background:var(--accent)}
+.person i::after{content:"";position:absolute;left:0;bottom:0;width:26px;height:26px;border-radius:50%;background:var(--accent)}
+.st{min-height:calc(var(--min)*var(--m));display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto 1fr;gap:0 50px;border-top:2px solid var(--ink);padding:18px 0}
+.st h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+.st h3 small{font-size:1.2rem;font-weight:500;letter-spacing:0;color:var(--ink-2)}
+.st p{max-width:36ch;margin-top:10px;grid-column:1;font-size:1.12em}.see,.scr{grid-column:2;grid-row:1/3}
+.see{width:calc(var(--min)*var(--m) - 38px);aspect-ratio:1;border-radius:50%;overflow:hidden;justify-self:center;background:var(--surface);border:2px solid var(--ink)}
+.see img,.see svg{width:100%;height:100%}
+.scr{width:330px;justify-self:center;align-self:center}.scr svg{width:100%;height:auto}
+.same{margin:52px 0 0 clamp(70px,9vw,140px);max-width:24ch;font-weight:700;font-size:clamp(1.6rem,1.2rem + 1.4vw,2.5rem);line-height:1.18;letter-spacing:-.015em}
+.who{display:block;font-weight:400;font-size:1.15rem;letter-spacing:0;color:var(--ink-2);margin-top:14px}
+/* drops */
+.drops{overflow-x:clip;background:var(--surface);border-top:1px solid var(--rule)}
+.drops h2{max-width:13ch}
+.drops .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px 70px;align-items:end}
+.glare{grid-column:1/-1;position:relative;width:min(100%,1120px);margin:14px auto 10px}
+.glare svg{width:100%;height:auto}
+.lens{position:absolute;top:21%;height:62%;width:35%;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:700;padding:0 3%;font-size:clamp(1.15rem,3.5vw,3rem);line-height:1.05;letter-spacing:-.02em}
+.lens.a{left:10%}.lens.b{right:10%}
+.drops .more{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:30px 70px;border-top:2px solid var(--ink);padding-top:26px}
+/* visits and fees */
+.visits{background:var(--ground);border-top:1px solid var(--rule)}
+.today{display:grid;grid-template-columns:minmax(0,1fr);border:3px solid var(--ink);border-radius:10px;background:var(--surface);padding:24px 28px;margin:40px 0 46px;font-weight:600;font-size:clamp(1.2rem,1.1rem + .5vw,1.5rem);line-height:1.4}
+.today p{max-width:62ch}
+.row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 6.6rem;gap:8px 40px;align-items:center;border-top:2px solid var(--ink);padding:22px 0}
+.rows{border-bottom:2px solid var(--ink)}
+.row h3{font-size:clamp(1.35rem,1.15rem + .8vw,1.85rem);font-weight:700;letter-spacing:-.015em;line-height:1.15}
+.dur{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.dur i{display:block;height:14px;width:calc(var(--min)/60*62%);background:var(--ink);transform-origin:0 50%}
+.cost{font-weight:800;font-size:clamp(1.6rem,1.3rem + 1vw,2.2rem);text-align:right;font-variant-numeric:tabular-nums}
+.full{display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px clamp(40px,7vw,120px);align-items:center;padding-top:clamp(80px,9vw,140px)}
+.full .sum{font-weight:800;font-size:clamp(6.4rem,16vw,15rem);line-height:.82;letter-spacing:-.05em;color:var(--accent);transform-origin:0 100%}
+.full h2{font-size:clamp(2.2rem,1.6rem + 2vw,3.6rem)}
+.full ul{margin:20px 0 28px}.full li{padding:12px 0;border-top:1px solid var(--rule);max-width:44ch}
+.murray{grid-column:1/-1;border-top:2px solid var(--ink);padding-top:30px;font-weight:700;font-size:clamp(1.7rem,1.2rem + 2.2vw,3.2rem);line-height:1.12;letter-spacing:-.02em}
+.murray p{max-width:25ch;transform-origin:0 0}
+/* people */
+.people{background:var(--surface);border-top:1px solid var(--rule)}
+.people .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:50px clamp(40px,6vw,100px);align-items:start}
+.people h2{grid-column:1/-1;max-width:14ch}
+.env{position:relative;width:100%;filter:drop-shadow(0 10px 18px rgb(31 32 48/.16))}
+.env svg{width:100%;height:auto}
+.penbox,.penbox svg{position:absolute;inset:0;width:100%;height:100%}.penbox{overflow:hidden}
+.hana p{margin-top:12px}
+.team li{border-top:2px solid var(--ink);padding:20px 0 24px}.team p{margin-top:8px;color:var(--ink-2)}
+.losa{font-weight:700;font-size:clamp(1.4rem,1.2rem + .9vw,2rem);line-height:1.2;letter-spacing:-.01em;margin-top:34px}
+/* here */
+.here{background:var(--ground);border-top:1px solid var(--rule)}
+.here .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(50px,6vw,90px) clamp(40px,6vw,100px)}
+.addr{font-style:normal;font-weight:700;font-size:clamp(1.6rem,1.2rem + 1.5vw,2.6rem);line-height:1.15;letter-spacing:-.015em;margin:26px 0 22px}
+.here .p{max-width:38ch;margin-top:12px}
+.pic{overflow:hidden;border-radius:10px;align-self:stretch;min-height:300px;position:relative}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pt{grid-column:1/-1;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:28px 0;min-height:112px;display:flex;align-items:center}
+.pt p{font-size:20pt;font-weight:600;line-height:1.3;transform-origin:0 50%}
+.qs{grid-column:1/-1}
+.qs dl{display:grid;grid-template-columns:1fr 1fr;gap:34px clamp(40px,6vw,100px);margin-top:40px}
+.qs dt{font-weight:800;font-size:clamp(1.35rem,1.2rem + .6vw,1.7rem);line-height:1.2;letter-spacing:-.01em}
+.qs dd{margin-top:8px;max-width:44ch}
+/* book */
+.book{background:var(--night);color:var(--on-night);overflow:clip}
+.book .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px clamp(40px,6vw,100px);align-items:start;padding-bottom:clamp(210px,23vw,340px)}
+.book .lede{margin:26px 0 30px;max-width:36ch;font-size:clamp(1.25rem,1.1rem + .6vw,1.55rem);line-height:1.45}
+.book .acts{justify-content:flex-start}
+.card{background:var(--surface);color:var(--ink);border-radius:12px;padding:clamp(24px,3vw,44px)}
+.card h3{margin-bottom:8px}
+.card label{display:block;font-weight:700;margin:18px 0 6px}
+.card input,.card textarea{width:100%;min-height:54px;padding:12px 14px;border:2px solid #6D6E84;border-radius:8px;background:var(--surface);font-size:1.15rem}
+.card textarea{min-height:120px;resize:vertical;display:block}
+.card [aria-invalid]{border-color:var(--accent);border-width:3px}
+.err{font-weight:600;color:var(--accent)}.err:empty,.card [role=status]:empty{display:none}
+.card .btn{width:100%;margin-top:22px}.card .hint{margin-top:14px;font-size:1.08rem;color:var(--ink-2)}.card [role=status]{margin-top:14px;font-weight:600}
+.planet{position:absolute;left:50%;top:calc(100% - clamp(150px,17vw,250px));width:min(130vw,1180px);margin-left:calc(min(130vw,1180px)/-2);aspect-ratio:1}
+.planet img{width:100%;height:100%}
+footer{background:var(--night);color:var(--on-night);border-top:1px solid #4A4B60;position:relative;z-index:1}
+footer div{padding:34px var(--gut) 44px;display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;font-size:1.08rem;color:var(--on-night-2)}
+footer b{color:#fff}footer a{display:inline-block;padding:10px 0}
+/* tablet and phone */
+@media(max-width:1180px) and (min-width:768px){.chart p{font-size:1.1rem}.st{grid-template-columns:minmax(0,1fr) 270px}.see{max-width:250px}.scr{width:260px}.bar ul{gap:20px}}
+@media(max-width:767px){
+ .bar .name{font-size:1.2rem}
+ .chart{margin-left:0;justify-content:flex-start;padding:clamp(14px,3.4svh,30px) var(--gut) 0}
+ .chart h1{--u:min(15.6vw,8.6svh)}.chart .l2{font-size:calc(var(--u)*.78)}.chart .l3{font-size:calc(var(--u)*.62)}.chart .l4{font-size:calc(var(--u)*.52)}
+ .read{height:6px;margin-top:9px}
+ .chart p{margin:16px 0 14px;max-width:34ch;font-size:1.12rem;line-height:1.4}
+ .chart .lnk{min-height:46px}.acts{gap:2px 22px}
+ .look{width:100%;height:auto;aspect-ratio:1240/1404;max-width:460px}.look img{object-position:50% 50%}
+ .pupil{width:440px;height:440px;margin:-220px 0 0 -220px}
+ .inside{grid-template-columns:minmax(0,1fr);align-content:center;gap:26px;padding:20px var(--gut)}
+ .retina{order:-1;width:min(100%,48svh);margin:0 auto}
+ .js:not(.calm) .hero{height:330svh}
+ .exhead,.drops .wrap,.drops .more,.full,.people .wrap,.here .wrap,.qs dl,.book .wrap{grid-template-columns:minmax(0,1fr)}
+ .run{--m:17.5px;padding-left:66px}.ruler{width:26px;background-size:26px 100%,14px 100%}.person{left:26px}
+ .st{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:none;gap:4px 12px;align-content:start;padding:14px 0 22px}
+ .st h3{display:block}.st h3 small{display:block;margin-top:4px}.st p{grid-column:1/-1;margin-top:6px}
+ .st .see,.st .scr{grid-column:2;grid-row:1}.see{width:calc(var(--min)*5.6px)}.scr{width:112px}
+ .same{margin-left:66px;margin-top:40px}
+ .glare{width:calc(100% + 24px);margin-left:-12px}.lens{font-size:5vw;top:18%;height:62%}
+ .row{grid-template-columns:minmax(0,1fr) auto;padding:18px 0}.row h3{grid-column:1}.cost{grid-column:2;grid-row:1}.dur{grid-column:1/-1}
+ .today{padding:20px;margin:28px 0 36px}
+ .full{gap:26px}.pt{min-height:150px}.pt p{line-height:1.25}
+ .pic{min-height:220px}
+}
+@media(max-width:767px) and (max-height:740px){.look{bottom:-140px}.chart p{font-size:1.05rem;margin:10px 0 8px}.btn{min-height:50px}}
+@media(max-width:999px) and (max-height:500px){.js:not(.calm) .hero{height:auto}.js:not(.calm) .stage{position:relative;height:auto;top:0}.js:not(.calm) .inside{position:relative;opacity:1!important;background:var(--night);min-height:420px}.first{min-height:360px}.chart p{margin:10px 0}.pupil{display:none}.look,.chart{--h:360px}.look{width:300px}.chart{margin-left:300px}.chart h1{--u:4rem}.retina{width:360px}}
+/* phones: the browser runs every moment */
+@media(max-width:767px){
+.native .hero{view-timeline:--hero block;view-timeline-inset:0}
+:where(.native) .look img{animation:eye linear both;animation-timeline:--hero;animation-range:contain 0% contain 100%}
+:where(.native) .chart{animation:chart linear both;animation-timeline:--hero;animation-range:contain 0% contain 100%}
+:where(.native) .pupil{animation:pupil linear both;animation-timeline:--hero;animation-range:contain 0% contain 100%}
+:where(.native) .retina{animation:retina linear both;animation-timeline:--hero;animation-range:contain 0% contain 100%}
+:where(.native) .rivers{animation:rivers linear both;animation-timeline:--hero;animation-range:contain 0% contain 100%}
+:where(.native) .says,:where(.native) .marks{animation:says linear both;animation-timeline:--hero;animation-range:contain 0% contain 100%}
+:where(.native) .marks{animation-name:marks}
+.native .run{view-timeline:--run block;view-timeline-inset:0}
+:where(.native) .person i{animation:line linear both;animation-timeline:--run;animation-range:cover 45vh cover calc(100% - 50vh)}
+:where(.native) .see,:where(.native) .scr{animation:wide linear both;animation-timeline:view();animation-range:cover 12% cover 45%}
+:where(.native) .glasses{animation:down linear both;animation-timeline:view();animation-range:cover 2% cover 38%}
+:where(.native) .dur i{animation:bar linear both;animation-timeline:view();animation-range:cover 5% cover 40%}
+:where(.native) .sum{animation:sum linear both;animation-timeline:view();animation-range:cover 0% cover 40%}
+:where(.native) .penbox{animation:slip linear both;animation-timeline:--env;animation-range:cover 22% cover 62%}
+:where(.native) .penbox svg{animation:slipin linear both;animation-timeline:--env;animation-range:cover 22% cover 62%}
+.native .env{view-timeline:--env block}
+:where(.native) .pt p{animation:pt linear both;animation-timeline:view();animation-range:cover 8% cover 42%}
+:where(.native) .pic img{animation:pic linear both;animation-timeline:view()}
+.native .book{view-timeline:--book block}
+:where(.native) .planet{animation:rise linear both;animation-timeline:--book;animation-range:exit-crossing 0% contain 100%}
+}
+@keyframes eye{0%,3%{transform:none}38%,100%{transform:scale(5)}}
+@keyframes chart{0%,3%{opacity:1;transform:none;visibility:visible}15%{opacity:0;transform:translateY(-40px);visibility:visible}15.1%,100%{opacity:0;visibility:hidden}}
+@keyframes pupil{0%,8%{opacity:0;transform:scale(.16)}18%{opacity:1;transform:scale(.4)}40%,100%{opacity:1;transform:scale(4.2)}}
+@keyframes retina{0%,38%{opacity:0;transform:translateY(18%) scale(.08)}42%{opacity:1}64%,100%{opacity:1;transform:none}}
+@keyframes rivers{0%,56%{opacity:0}72%,100%{opacity:1}}
+@keyframes says{0%,60%{opacity:0;transform:translateY(24px)}70%,100%{opacity:1;transform:none}}
+@keyframes marks{0%,72%{opacity:0}80%,100%{opacity:1}}
+@keyframes line{from{transform:translateY(-100%)}to{transform:none}}
+@keyframes wide{from{transform:scale(.55)}to{transform:none}}
+@keyframes down{from{transform:translateX(70%) rotate(7deg)}to{transform:none}}
+@keyframes bar{from{transform:scaleX(0)}to{transform:none}}
+@keyframes sum{from{transform:scale(.6)}to{transform:none}}
+@keyframes slip{from{transform:translateX(-100%)}to{transform:none}}@keyframes slipin{from{transform:translateX(100%)}to{transform:none}}
+@keyframes pt{from{transform:scale(.55)}to{transform:none}}
+@keyframes pic{from{transform:scale(1.18)}to{transform:none}}
+@keyframes rise{from{transform:translateY(34%)}to{transform:none}}
+</style>
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the main content</a>
+<header class="bar">
+ <a data-copy="site.link_2" class="name" href="#top">Larkspur Eye Clinic</a>
+ <nav data-copy-aria-label="site.nav_aria_label" data-nav aria-label="Main"><ul id="menu">
+  <li><a data-copy="site.link_3" href="#exam">The exam</a></li><li><a data-copy="site.link_4" href="#visits">Other visits</a></li><li><a data-copy="site.link_5" href="#fees">Fees</a></li><li><a data-copy="site.link_6" href="#here">Getting here</a></li>
+  <li><a data-copy="site.button" class="btn" href="#book">Book</a></li></ul></nav>
+ <button data-copy-aria-label="site.button_aria_label" data-menu-btn type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i></button>
+</header>
+<main id="main">
+<!-- section:hero -->
+<section class="hero" id="top" data-section="hero" data-signature>
+ <div class="stage">
+  <div class="first">
+   <div class="look"><picture><source media="(max-width:767px)" srcset="assets/eye-side-phone.webp" width="840" height="951"><img data-copy-alt="hero.img_alt" src="assets/eye-side.webp" width="1240" height="1404" alt="An eye seen from the side, looking to the right" fetchpriority="high"></picture><i class="pupil" aria-hidden="true"></i></div>
+   <div class="chart">
+    <h1><span data-copy="hero.span" class="l1">Have a look </span><span data-copy="hero.span_2" class="l2">at the back </span><span data-copy="hero.span_3" class="l3">of your </span><span data-copy="hero.span_4" class="l4">own eye.</span><span class="read" aria-hidden="true"></span></h1>
+    <p data-copy="hero.text">An eye clinic in Wellington where one optometrist takes you through five stations in 75 minutes and shows you every picture on a big screen.</p>
+    <div class="acts"><a data-copy="hero.button" class="btn" data-action="primary" href="https://larkspureye.example/book">Book an eye exam</a><a data-copy="hero.link" class="lnk" href="#exam">Walk through the five stations</a></div>
+   </div>
+  </div>
+  <div class="inside night">
+   <div class="says"><p data-copy="hero.text_2">The back of your eye looks a bit like a small orange planet with rivers on it.</p><p data-copy="hero.text_3">You ought to see it at least once.</p></div>
+   <div class="retina"><img data-copy-alt="hero.img_alt_2" src="assets/retina-base.webp" width="1100" height="1100" alt="A drawing of the back of an eye: an orange disc with dark red vessels branching from a pale spot"><img class="rivers" src="assets/retina-rivers.webp" width="1000" height="1000" alt="">
+    <div class="marks"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width=".45" aria-hidden="true"><path d="M71 46 88 6M58 74.500 87 93M22 48 9 91"/><circle cx="70" cy="49" r="6.300"/></svg><b data-copy="hero.b" class="n1">Optic nerve</b><b data-copy="hero.b_2" class="n2">Rivers</b><b data-copy="hero.b_3" class="n3">Retina</b></div></div>
+  </div>
+ </div>
+</section>
+<!-- /section:hero -->
+<!-- section:exam -->
+<section class="exam" id="exam" data-section="exam">
+ <div class="wrap">
+  <div class="exhead"><h2 data-copy="exam.title">Five stations, one optometrist</h2><p data-copy="exam.text">The full exam takes 75 minutes and costs $185. Here it is, drawn to scale.</p></div>
+  <div class="run">
+   <div class="ruler" aria-hidden="true"></div><div class="person" aria-hidden="true"><i></i></div>
+   <ol>
+    <li class="st" style="--min:10"><div><h3><span data-copy="exam.span">The chat</span> <small data-copy="exam.small">10 minutes</small></h3></div><p data-copy="exam.text_2">What you have noticed, your health, and your family’s eyes.</p>
+     <div class="see" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#1F2030" stroke-width="3.500" stroke-linejoin="round"><path d="M22 30h38v24H40l-9 9v-9h-9z"/><path d="M46 60v8h22l9 9v-9h3V44H67" stroke="#5B3FA8"/></svg></div></li>
+    <li class="st" style="--min:15"><div><h3><span data-copy="exam.span_2">The letters</span> <small data-copy="exam.small_2">15 minutes</small></h3></div><p data-copy="exam.text_3">How well you see near and far, with and without lenses.</p>
+     <div class="see" aria-hidden="true"><svg viewBox="0 0 100 100" fill="#1F2030"><defs><path id="e" d="M0 0h5v1H1v1h4v1H1v1h4v1H0z"/></defs><use href="#e" transform="translate(37 11) scale(5.200)"/><use href="#e" transform="translate(29.500 45) scale(3.100)"/><use href="#e" transform="translate(70.500 45) rotate(90) scale(3.100)"/><use href="#e" transform="translate(27 67) scale(1.900)"/><use href="#e" transform="translate(54.700 76.500) rotate(180) scale(1.900)"/><use href="#e" transform="translate(73 67) rotate(90) scale(1.900)"/><path d="M27 81h46v2.500H27z" fill="#5B3FA8"/></svg></div></li>
+    <li class="st" style="--min:15"><div><h3><span data-copy="exam.span_3">The front</span> <small data-copy="exam.small_3">15 minutes</small></h3></div><p data-copy="exam.text_4">Lids, tears, lens and pressure. The pressure test is a light tap or a small puff of air.</p>
+     <div class="see"><img data-copy-alt="exam.img_alt" src="assets/eye-front.jpg" width="600" height="600" alt="A grey-green eye seen from the front, with its lids and lashes" loading="lazy"></div></li>
+    <li class="st" style="--min:20"><div><h3><span data-copy="exam.span_4">The back</span> <small data-copy="exam.small_4">20 minutes</small></h3></div><p data-copy="exam.text_5">Drops to widen the pupils, a short wait, then photographs of the retina.</p>
+     <div class="see" aria-hidden="true"><img src="assets/retina-small.webp" width="640" height="640" alt="" loading="lazy"></div></li>
+    <li class="st" style="--min:15"><div><h3><span data-copy="exam.span_5">The big screen</span> <small data-copy="exam.small_5">15 minutes</small></h3></div><p data-copy="exam.text_6">We put your pictures up and go through them with you.</p>
+     <div class="scr" aria-hidden="true"><svg viewBox="0 0 330 222"><rect x="2" y="2" width="326" height="190" rx="8" fill="#1F2030"/><rect x="11" y="11" width="308" height="172" rx="2" fill="#15151F"/><image href="assets/retina-small.webp" x="16" y="23" width="148" height="148"/><image href="assets/retina-small.webp" x="-314" y="23" width="148" height="148" transform="scale(-1 1)"/><path d="M165 192v26M112 219h106" stroke="#1F2030" stroke-width="6"/></svg></div></li>
+   </ol>
+  </div>
+  <blockquote class="same"><p data-copy="exam.text_7">“Same person all the way through. I didn’t have to repeat a thing.”</p><cite data-copy="exam.cite" class="who" style="font-style:normal">Bronwyn C., Lower Hutt</cite></blockquote>
+ </div>
+</section>
+<!-- /section:exam -->
+<div class="pair">
+<!-- section:drops -->
+<section class="drops hold" id="drops" data-section="drops">
+ <div class="wrap">
+  <h2 data-copy="drops.title">Please don’t drive yourself home</h2>
+  <p data-copy="drops.text">The drops make near things blurry and bright light uncomfortable for a few hours.</p>
+  <div class="glare"><div class="glasses"><svg viewBox="0 0 1120 430" aria-hidden="true"><path d="M92 96C60 78 34 74 6 78l2 34c30 0 58 8 84 26z" fill="#1F2030"/><path d="M1028 96c32-18 58-22 86-18l-2 34c-30 0-58 8-84 26z" fill="#1F2030"/><path d="M500 118q60-46 120 0v34q-60-40-120 0z" fill="#1F2030"/><path d="M118 74h354c30 0 44 22 40 54-12 142-70 244-216 244S92 270 82 128c-3-34 8-54 36-54z" fill="#1F2030"/><path d="M1002 74H648c-30 0-44 22-40 54 12 142 70 244 216 244s204-102 214-244c3-34-8-54-36-54z" fill="#1F2030"/><path d="M132 94h330c20 0 28 14 26 36-11 128-62 220-192 220S114 258 104 130c-2-24 8-36 28-36z" fill="#2B2C40"/><path d="M988 94H658c-20 0-28 14-26 36 11 128 62 220 192 220s182-92 192-220c2-24-8-36-28-36z" fill="#2B2C40"/><path d="M150 112c50-8 110-8 150-4-60 14-120 40-168 92-8-34-8-78 18-88z" fill="#3E3F57"/><path d="M676 112c50-8 110-8 150-4-60 14-120 40-168 92-8-34-8-78 18-88z" fill="#3E3F57"/></svg><p data-copy="drops.text_2" class="lens a">Bring sunglasses,</p><p data-copy="drops.text_3" class="lens b">or borrow ours.</p></div></div>
+  <div class="more"><p data-copy="drops.text_4">Pip at reception will call you a taxi.</p><p data-copy="drops.text_5"><b>Do I have to have the drops?</b> No. We can photograph without them, though we may see less. It is your choice.</p></div>
+ </div><i class="dim" aria-hidden="true"></i>
+</section>
+<!-- /section:drops -->
+<!-- section:visits -->
+<section class="visits over" id="visits" data-section="visits">
+ <div class="wrap">
+  <h2 data-copy="visits.title">Other visits</h2>
+  <div class="today"><p data-copy="visits.text">Sudden loss of vision, new flashes or a painful red eye should be seen the same day. Come straight in, or go to an emergency department if we are closed.</p></div>
+  <ul class="rows">
+   <li class="row"><h3 data-copy="visits.heading">Dry eye appointment</h3><div class="dur" style="--min:40"><i></i><span data-copy="visits.span">40 minutes</span></div><p data-copy="visits.text_2" class="cost">$130</p></li>
+   <li class="row"><h3 data-copy="visits.heading_2">Eye pressure and optic nerve review</h3><div class="dur" style="--min:45"><i></i><span data-copy="visits.span_2">45 minutes</span></div><p data-copy="visits.text_3" class="cost">$160</p></li>
+   <li class="row"><h3 data-copy="visits.heading_3">Cataract assessment</h3><div class="dur" style="--min:60"><i></i><span data-copy="visits.span_3">60 minutes</span></div><p data-copy="visits.text_4" class="cost">$175</p></li>
+   <li class="row"><h3 data-copy="visits.heading_4">Contact lens fitting with a trial pair</h3><div class="dur" style="--min:60"><i></i><span data-copy="visits.span_4">60 minutes</span></div><p data-copy="visits.text_5" class="cost">$140</p></li>
+   <li class="row"><h3 data-copy="visits.heading_5">Vision check for a driver licence form</h3><div class="dur" style="--min:15"><i></i><span data-copy="visits.span_5">15 minutes</span></div><p data-copy="visits.text_6" class="cost">$45</p></li>
+  </ul>
+  <div class="full" id="fees">
+   <p data-copy="visits.text_7" class="sum">$185</p>
+   <div><h2 data-copy="visits.title_2">The full exam</h2><ul><li data-copy="visits.item">Five stations, one optometrist, 75 minutes</li><li data-copy="visits.item_2">Includes the photographs of your eyes, emailed to you the same day</li><li data-copy="visits.item_3">Includes your glasses prescription, to use anywhere</li></ul><a data-copy="visits.button" class="btn" href="https://larkspureye.example/book">Book an eye exam</a></div>
+   <blockquote class="murray"><p data-copy="visits.text_8">“I have had eyes for 61 years and that was the first time I saw one from the inside.”</p><cite data-copy="visits.cite" class="who" style="font-style:normal">Murray P.</cite></blockquote>
+  </div>
+ </div>
+</section>
+<!-- /section:visits -->
+</div>
+<div class="pair">
+<!-- section:people -->
+<section class="people hold" id="people" data-section="people">
+ <div class="wrap">
+  <h2 data-copy="people.title">Three optometrists, and Pip</h2>
+  <div class="hana">
+   <div class="env"><svg viewBox="0 0 640 420" aria-hidden="true"><rect x="2" y="2" width="636" height="416" rx="6" fill="#FBFBFD" stroke="#C9C9D6" stroke-width="2"/><path d="M4 416 268 196M636 416 372 196" stroke="#C9C9D6" stroke-width="2" fill="none"/><path d="M4 5 300 236q20 14 40 0L636 5" fill="#F1F1F6" stroke="#C9C9D6" stroke-width="2"/></svg>
+    <div class="penbox" aria-hidden="true"><svg viewBox="0 0 640 420" fill="none" stroke="#5B3FA8" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round" class="pen"><path d="M214 152c36-62 120-84 186-54 66 30 92 104 66 168-28 66-108 92-176 62-50-22-80-66-80-114"/><path d="M215 150c-34 12-48 36-46 56 2 22 20 38 44 42"/><path d="M226 158c14 16 20 32 19 50-1 14-6 26-15 36-10-12-16-26-16-44 0-16 4-30 12-42z"/><path d="M468 184c30 2 56 8 86 20M466 232c30 2 54 10 80 24"/><path d="M462 206c-34-30-50-62-96-76M462 210c-40 22-52 62-104 78M430 176c-10-4-22-2-34 4M424 238c-12-2-20-8-34-6"/><path d="M52 150c36 12 66 26 104 44M52 262c36-10 66-24 104-40M136 178l22 17-27 5M132 220l26 2-20 17"/><path d="M412 62c30-26 62-34 98-30M428 40l-18 24 30 2"/></svg></div></div>
+   <h3 data-copy="people.heading" style="margin-top:34px">Hana Whitcombe</h3><p data-copy="people.text">Optometrist and clinic owner. Set up the big screen because she got tired of drawing eyes on the backs of envelopes.</p>
+  </div>
+  <div><ul class="team"><li><h3 data-copy="people.heading_2">Ravi Menon</h3><p data-copy="people.text_2">Optometrist. Pressure reviews and cataract assessments.</p></li><li><h3 data-copy="people.heading_3">Jude Calloway</h3><p data-copy="people.text_3">Optometrist. Dry eye and contact lenses.</p></li><li><h3 data-copy="people.heading_4">Pip Aldersley</h3><p data-copy="people.text_4">Reception. She will call you a taxi.</p></li></ul>
+   <blockquote class="losa"><p data-copy="people.text_5">“She explained the picture until I could explain it to my husband.”</p><cite data-copy="people.cite" class="who" style="font-style:normal">Losa T.</cite></blockquote></div>
+ </div><i class="dim" aria-hidden="true"></i>
+</section>
+<!-- /section:people -->
+<!-- section:here -->
+<section class="here over" id="here" data-section="here">
+ <div class="wrap">
+  <div><h2 data-copy="here.title">Getting here</h2><address data-copy="here.address" class="addr">Level 2, 88 Tidewrack Street, Wellington</address>
+   <p data-copy="here.text" class="p"><b>Monday to Friday,</b> 8.30am to 5.30pm. <b>First Saturday of the month,</b> 9am to 1pm.</p>
+   <p data-copy="here.text_2" class="p">Lift to all floors, and every station works from a wheelchair.</p></div>
+  <div class="pic"><img data-copy-alt="here.img_alt" src="assets/glasses.jpg" width="992" height="768" alt="Black metal glasses on a white table" loading="lazy"></div>
+  <div class="pt"><p data-copy="here.text_3">Forms and reports are available in 20-point type. Just ask.</p></div>
+  <div class="qs"><h2 data-copy="here.title_2">Before you come</h2><dl>
+   <div><dt data-copy="here.term">Can I wear my contact lenses in?</dt><dd data-copy="here.detail">Wear glasses that day if you can, and bring your lenses with you.</dd></div>
+   <div><dt data-copy="here.term_2">How often should I come?</dt><dd data-copy="here.detail_2">It depends on your age, health and family history. We suggest a date at the end of the exam and tell you why.</dd></div>
+   <div><dt data-copy="here.term_3">Do you sell glasses?</dt><dd data-copy="here.detail_3">No. You leave with a prescription you can take to any optician.</dd></div>
+   <div><dt data-copy="here.term_4">Do you operate?</dt><dd data-copy="here.detail_4">We don’t do surgery here. If an operation is worth considering, we explain why and refer you to a surgeon.</dd></div>
+  </dl></div>
+ </div>
+</section>
+<!-- /section:here -->
+</div>
+<!-- section:book -->
+<section class="book night" id="book" data-section="book">
+ <div class="wrap">
+  <div><h2 data-copy="book.title">Book an eye exam</h2><p data-copy="book.lede" class="lede">We go through the pictures together, in plain words, at whatever pace you like. Then we email them to you, because nobody remembers everything from an appointment.</p>
+   <div class="acts"><a data-copy="book.button" class="btn" href="https://larkspureye.example/book">Book an eye exam</a><a data-copy="book.link" class="lnk" href="https://larkspureye.example/call-me-back">Ask us to call you back</a></div></div>
+  <form class="card" data-mail action="mailto:kiaora@larkspureye.example">
+   <h3 data-copy="book.heading">Or write to us</h3><p data-copy="book.text">Please leave medical details out of the email. Tell us in person.</p>
+   <label data-copy="book.label" for="name">Your name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error"></p>
+   <label data-copy="book.label_2" for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="err" id="email-error"></p>
+   <label data-copy="book.label_3" for="message">Your message</label><textarea id="message" name="message" rows="4" autocomplete="off" required aria-describedby="message-error"></textarea><p class="err" id="message-error"></p>
+   <button data-copy="book.button_2" class="btn" type="submit">Write the email</button><p data-copy="book.text_2" class="hint">Opens your mail app, addressed to <a href="mailto:kiaora@larkspureye.example">kiaora@larkspureye.example</a></p><p role="status"></p>
+  </form>
+  <script type="application/json" data-copy-json="book.form">{"name":"Enter your name so we know who is writing.","email":"Enter an email address so we can reply.","message":"Write a line or two so we can help.","fix":"Some boxes still need filling in.","ready":"Your mail app should now be open with the message ready to send.","subject":"A question for the eye clinic"}</script>
+  <script>
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim()).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+  </script>
+ </div>
+ <div class="planet" aria-hidden="true"><img src="assets/retina.webp" width="1100" height="1100" alt="" loading="lazy"></div>
+</section>
+<!-- /section:book -->
+</main>
+<footer><div><p><b data-copy="site.b">Larkspur Eye Clinic</b></p><p data-copy="site.text">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></div></footer>
+<script>
+(() => { const T = Tailor, $ = q => document.querySelector(q), all = q => [...document.querySelectorAll(q)], { part, ease, set } = T;
+ // The way in: the chart leaves, the eye comes closer, its pupil fills the screen, and the back of the eye appears.
+ const hero = $('.hero'), look = $('.look'), eye = look.querySelector('img'), pupil = $('.pupil'), chart = $('.chart'), inside = $('.inside'), retina = $('.retina'), rivers = $('.rivers'), says = $('.says'), marks = $('.marks');
+ let G = { far: 1600, dx: 0, dy: 0, half: 360 };
+ T.measured(() => { if (T.phone) { look.style.removeProperty('--px'); look.style.removeProperty('--py'); }
+  const bw = look.offsetWidth, bh = look.offsetHeight, s = Math.max(bw / 1240, bh / 1404), px = T.phone ? .41 * bw : bw - 1240 * s + .41 * 1240 * s, py = T.phone ? .63 * bh : (bh - 1404 * s) * .62 + .63 * 1404 * s;
+  if (!T.phone) { look.style.setProperty('--px', px + 'px'); look.style.setProperty('--py', py + 'px'); }
+  const sw = hero.offsetWidth, sh = $('.stage').offsetHeight, x = look.offsetLeft + px, y = look.offsetTop + py;
+  const rx = inside.offsetLeft + retina.offsetLeft + retina.offsetWidth / 2, ry = inside.offsetTop + retina.offsetTop + retina.offsetHeight / 2;
+  G = { far: Math.hypot(Math.max(x, sw - x), Math.max(y, sh - y)) * 1.04, dx: x - rx, dy: y - ry, half: pupil.offsetWidth / 2, iris: 68 * s }; });
+ const short = matchMedia('(max-width:999px) and (max-height:500px)');
+ T.add(hero, s => { if (s.calm || short.matches) { for (const e of [eye, pupil, chart, inside, retina, rivers, says, marks]) for (const k of ['transform', 'opacity', 'visibility', 'clipPath']) set(e, k, ''); return; }
+  const p = s.pin, out = part(p, .03, .15), go = part(p, .03, .38), back = ease(part(p, .36, .62));
+  set(chart, 'opacity', (1 - out).toFixed(3)); set(chart, 'visibility', out === 1 ? 'hidden' : ''); set(chart, 'transform', out ? `translate3d(${s.phone ? 0 : (out * 70).toFixed(1)}px,0,0)` : '');
+  set(eye, 'transform', go ? `scale(${Math.exp(go * 1.7).toFixed(3)})` : '');
+  set(pupil, 'opacity', part(p, .09, .19).toFixed(3)); set(pupil, 'transform', `scale(${(G.iris * Math.pow(G.far / G.iris, go) / G.half).toFixed(4)})`);
+  set(inside, 'opacity', p > .36 ? 1 : 0); set(inside, 'visibility', p > .36 ? "" : "hidden");
+  set(retina, 'transform', back === 1 ? '' : `translate3d(${(G.dx * (1 - back)).toFixed(1)}px,${(G.dy * (1 - back)).toFixed(1)}px,0) scale(${(.05 + .95 * back).toFixed(4)})`); set(retina, 'opacity', part(p, .36, .4).toFixed(3));
+  const riv = part(p, .54, .76); set(rivers, 'clipPath', riv === 1 ? '' : `circle(${(riv * 80).toFixed(1)}% at 70% 49%)`);
+  const say = part(p, .6, .72); set(says, 'opacity', say.toFixed(3)); set(says, 'transform', say === 1 ? '' : `translate3d(0,${((1 - say) * 40).toFixed(1)}px,0)`); set(marks, 'opacity', part(p, .76, .84).toFixed(3)); }, { pad: .1 });
+ // One line, one person, all the way down.
+ T.add($('.run'), s => { const p = s.calm ? 1 : T.clamp((s.y + s.vh * .58 - s.top) / s.h); set($('.person i'), 'transform', p === 1 ? '' : `translate3d(0,${((p - 1) * 100).toFixed(2)}%,0)`); });
+ all('.st').forEach(li => { const c = li.querySelector('.see,.scr'); T.add(li, s => { const p = ease(s.map(.85, .42)); set(c, 'transform', p === 1 ? '' : `scale(${(.55 + .45 * p).toFixed(4)})`); }); });
+ T.add($('.glare'), s => { const p = ease(s.map(1, .42)); set($('.glasses'), 'transform', p === 1 ? '' : `translate3d(${((1 - p) * 70).toFixed(2)}%,0,0) rotate(${((1 - p) * 9).toFixed(2)}deg)`); });
+ all('.row').forEach(r => { const b = r.querySelector('.dur i'); T.add(r, s => { const p = ease(s.map(.95, .5)); set(b, 'transform', p === 1 ? '' : `scaleX(${p.toFixed(4)})`); }); });
+ T.add($('.full'), s => { const p = ease(s.map(1, .4)); set($('.sum'), 'transform', p === 1 ? '' : `scale(${(.55 + .45 * p).toFixed(4)})`); });
+ const pen = all('.pen path'); pen.forEach(p => p.setAttribute('pathLength', 1));
+ T.add($('.env'), s => { const p = s.map(.8, .12); pen.forEach((e, i) => { const q = part(p, i / pen.length, (i + 1) / pen.length); set(e, 'strokeDasharray', q === 1 ? '' : '1 1'); set(e, 'strokeDashoffset', q === 1 ? '' : (1 - q).toFixed(3)); set(e, 'opacity', q ? '' : 0); }); });
+ T.add($('.pt'), s => { const p = s.map(.95, .5); set($('.pt p'), 'transform', p === 1 ? '' : `scale(${(.55 + .45 * p).toFixed(4)})`); });
+ T.add($('.pic'), s => { const p = s.map(1, 0); set($('.pic img'), 'transform', p === 1 ? '' : `scale(${(1.18 - .18 * p).toFixed(4)})`); });
+ T.add($('.book'), s => { const p = s.calm ? 1 : ease(part(s.y + s.vh - s.top, s.h * .35, s.h)); set($('.planet'), 'transform', p === 1 ? '' : `translate3d(0,${((1 - p) * 34).toFixed(2)}%,0)`); });
+ const grow = (box, el, from) => T.add(box, s => { const p = ease(s.map(1, .3)); set(el, 'transform', p === 1 ? '' : `scale(${(from + (1 - from) * p).toFixed(4)})`); });
+ grow($('.murray'), $('.murray p'), .72);
+ all('.qs dl > div').forEach((d, i) => T.add($('.qs dl'), s => { const p = ease(part(s.map(1.05, .1), (i >> 1) * .3 + (i % 2) * .12, .62 + (i >> 1) * .3)); set(d, 'transform', p === 1 || s.phone ? '' : `translate3d(0,${((1 - p) * 120).toFixed(1)}px,0)`); }));
+ all('.full li').forEach((d, i) => T.add(d, s => { const p = ease(s.map(1, .5)); set(d, 'transform', p === 1 || s.phone ? '' : `translate3d(${((1 - p) * 90).toFixed(1)}px,0,0)`); }));
+ T.rise($('.exam')); T.rise($('.drops'), .2); T.rise($('.people'), .2); T.rise($('.book'), .22); T.cover($('.drops'), $('.visits'), .3); T.cover($('.people'), $('.here'), .3);
+})();
+</script>
+</body>
+</html>

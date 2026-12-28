@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-copy="site.title">Southpaw Lane, a boxing club in Glasgow</title>
+<meta data-copy-content="site.description" name="description" content="A neighbourhood boxing club in Glasgow where classes run in three-minute rounds and sparring is always optional.">
+<meta name="theme-color" content="#F0F1F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F0F1F0'/%3E%3Crect x='6' y='3' width='8' height='26' fill='%23214FA3'/%3E%3Cpath d='M14 10h18M14 18h18' stroke='%23214FA3' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{--ground:#F0F1F0;--surface:#FFFFFF;--ink:#1B222E;--ink-2:#4A5361;--rule:#D3D6D7;--field:#7B8490;--step:#E2E5E6;--accent:#214FA3;--on-accent:#FFFFFF;--on-ink-2:#B9C0CA;--rule-dark:#3A4352;
+--display:"Asap","Arial Narrow",sans-serif;--body:"Asap",system-ui,sans-serif;--bar:68px;--side:clamp(20px,4.4vw,72px);--ease:cubic-bezier(.2,.75,.25,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:var(--bar);background:var(--ground)}
+body{font:400 18px/1.55 var(--body);color:var(--ink);background:var(--ground)}
+h1,h2,h3,.big{font-family:var(--display);font-stretch:75%;font-weight:800;letter-spacing:-.008em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(44px,5.6vw,88px)}
+h3{font-size:clamp(25px,2.2vw,32px);line-height:1.08;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:3px}
+.dark :focus-visible{outline-color:var(--ground)}
+.skip{background:var(--ink);color:var(--ground)}
+.wrap{padding-inline:var(--side)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;background:var(--accent);color:var(--on-accent);font-weight:650;text-decoration:none;border:0;border-radius:5px;cursor:pointer;transition:background-color .16s,transform .16s var(--ease)}
+.btn:active{transform:scale(.97)}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--accent)}
+@media(hover:hover){.btn:hover{background:#193F85}.link:hover{color:var(--accent)}}
+.note{font-size:15px;color:var(--ink-2)}
+q,blockquote{quotes:none}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:40;height:var(--bar);display:flex;align-items:center;gap:20px;background:var(--ground);border-bottom:1px solid var(--rule)}
+.name{font-family:var(--display);font-stretch:80%;font-weight:800;font-size:24px;letter-spacing:-.01em;line-height:1.05;text-decoration:none;display:flex;align-items:center;min-height:44px;margin-right:auto;min-width:0}
+.bar nav ul{display:flex;gap:4px}
+.bar nav a{display:flex;align-items:center;min-height:44px;padding:0 13px;text-decoration:none;font-weight:550;font-size:16.5px;position:relative}
+.bar nav a::after{content:"";position:absolute;left:13px;right:13px;bottom:6px;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .2s var(--ease)}
+.bar nav a[aria-current]::after{transform:none}
+@media(hover:hover){.bar nav a:hover::after{transform:none}}
+.bar>.btn{min-height:46px;padding:8px 20px;font-size:16.5px}
+[data-menu-btn]{align-items:center;min-height:46px;padding:0 16px;border:2px solid var(--ink);background:none;border-radius:5px;font-weight:650;cursor:pointer;flex:none}
+@media(max-width:999px){.bar>.btn{display:none}
+  .js #menu{background:var(--ground);padding:18px var(--side) 40px;display:block}
+  #menu a{min-height:64px;font-size:30px;font-weight:750;font-family:var(--display);font-stretch:80%;padding:0;border-bottom:1px solid var(--rule)}#menu a::after{display:none}
+  html:not(.js) .bar{height:auto;flex-wrap:wrap}html:not(.js) .bar nav ul{flex-wrap:wrap}}
+
+/* 1 the jab that misses */
+.hero{--fs:min(9.15vw,17svh);--foot:148px}
+.stage{position:relative;height:calc(100svh - var(--bar));min-height:560px;overflow:clip;display:flex;flex-direction:column}
+.view{position:relative;flex:1;overflow:clip;min-height:0}
+.room{position:absolute;inset:0;transform-origin:58% 66%}
+.room img{width:100%;height:100%;object-fit:cover;object-position:50% 74%}
+.view::after{content:"";position:absolute;inset:0 0 34%;background:linear-gradient(rgba(240,241,240,.72),rgba(240,241,240,.6) 55%,rgba(240,241,240,0));pointer-events:none}
+.hero h1{position:absolute;z-index:3;left:var(--side);right:0;top:calc(var(--fs)*.3);font-size:var(--fs);line-height:1.12;text-wrap:wrap;letter-spacing:-.01em;padding-right:var(--side)}
+.hero h1 span{display:block}.hero h1 .w{display:inline-block;white-space:nowrap}.hero h1 .c{display:inline-block}
+.jab{position:absolute;z-index:2;left:0;top:calc(var(--fs)*2.5);width:min(36vw,58svh);transform:translate3d(-8%,0,0)}
+.jab img{width:100%;height:auto;filter:drop-shadow(0 18px 14px rgba(27,34,46,.28))}
+.foot{position:relative;z-index:4;background:var(--ground);min-height:var(--foot);display:grid;grid-template-columns:1.1fr 1fr auto;gap:12px clamp(24px,4vw,64px);align-items:center;padding-block:18px}
+.foot .what{font-size:21px;line-height:1.38;max-width:33em}
+.foot p{text-wrap:pretty}.foot .spar{border-left:4px solid var(--accent);padding-left:18px;max-width:27em}
+.acts{display:flex;gap:6px 24px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.acts .note{flex-basis:100%;text-align:right}
+@media(min-width:768px){.js:not(.calm) .hero{height:235svh}.js:not(.calm) .stage{position:sticky;top:var(--bar)}}
+@media(min-width:768px) and (max-width:1160px){.foot{grid-template-columns:1fr 1fr}.acts{grid-column:1/-1;justify-content:flex-start}.acts .note{flex-basis:auto}}
+
+/* 2 the week to scale */
+.week{padding-block:clamp(76px,9vw,136px) clamp(76px,9vw,130px)}
+.week .in{display:grid;grid-template-columns:minmax(270px,.62fr) 2fr;gap:clamp(32px,5vw,84px);align-items:start}
+.week h2{font-size:clamp(44px,4.9vw,76px)}
+.week .lead{margin-top:18px;font-size:19px;max-width:24em}
+.pick{margin-top:28px;display:grid;gap:8px}
+.pick button{display:block;width:100%;text-align:left;min-height:48px;padding:9px 16px;border:1.5px solid var(--field);background:var(--ground);border-radius:5px;font-weight:600;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.pick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+@media(hover:hover){.pick button:not([aria-pressed=true]):hover{border-color:var(--ink);background:var(--surface)}}
+.say{margin-top:16px;min-height:3.2em}.say p[hidden]{display:none}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;--h:104px;position:relative}
+.day h3{font-size:24px}.day>p{font-size:15px;color:var(--ink-2);line-height:1.35;min-height:2.7em;margin-top:4px}
+.slots{position:relative;height:calc(var(--h)*4.5);margin-top:12px}
+.open{position:absolute;left:0;right:0;top:calc(var(--from)*var(--h));height:calc(var(--len)*var(--h));background:var(--surface);border-radius:6px}
+.slot{z-index:1;position:absolute;left:8px;right:8px;top:calc(var(--at)*var(--h));height:calc(var(--for)*var(--h) - 4px);background:var(--step);border-radius:4px;padding:11px 8px 8px 20px;line-height:1.25;font-size:15px;overflow:hidden;transition:background-color .22s,color .22s}
+.slot b{display:block;font-size:17.5px;font-weight:700;line-height:1.15;margin-bottom:4px}
+.slot i{position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--ink);transform-origin:50% 0}
+.slot.on{background:var(--accent);color:var(--on-accent)}.slot.on i{background:var(--on-accent);opacity:.75}
+.sweep{position:absolute;left:0;right:0;height:3px;top:0;background:var(--ink);opacity:0;z-index:0}.day{position:relative;z-index:1}
+.js:not(.calm) .sweep{opacity:1}
+.shut{margin-top:16px}
+
+/* 3 the hour to scale */
+.hour{background:var(--ink);color:var(--ground)}
+.hour .in{--u:27px;padding-block:clamp(84px,9vw,140px);display:grid;grid-template-columns:minmax(300px,1.05fr) 116px 1.35fr;gap:0 clamp(24px,3.4vw,56px)}
+.hour .lead{font-size:21px;margin-top:20px;max-width:21em;color:var(--on-ink-2)}
+.stick{position:sticky;top:calc(var(--bar) + 6svh)}
+.clock{margin-top:clamp(20px,4svh,48px);display:flex;align-items:center;gap:26px}
+.clock svg{width:min(190px,24svh);height:auto;flex:none}
+.clock .big{font-size:clamp(48px,5vw,80px)}.clock p+p{font-size:28px;font-variant-numeric:tabular-nums;color:var(--on-ink-2);margin-top:8px}
+html:not(.js) .clock,.calm .clock{display:none}
+.tape{position:relative;height:calc(57*var(--u));background-color:#F4F5F4;background-image:repeating-linear-gradient(0deg,rgba(27,34,46,.07) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(27,34,46,.05) 0 1px,transparent 1px 4px);margin-left:36px;box-shadow:inset 7px 0 0 -4px #C9CED4,inset -7px 0 0 -4px #C9CED4}
+.tape li{position:absolute;left:10px;right:10px;top:calc(var(--m)*var(--u));height:calc(var(--d)*var(--u));overflow:hidden}
+.tape li i{position:absolute;inset:0;background:var(--accent);transform-origin:50% 0}
+.tape .warm i{background:#9AA5B5}
+.tape b{position:absolute;right:calc(100% + 12px);top:calc(var(--m)*var(--u));height:calc(3*var(--u));display:flex;align-items:center;font-family:var(--display);font-stretch:75%;font-weight:750;font-size:24px;color:var(--on-ink-2);font-variant-numeric:tabular-nums}
+.stages{position:relative;height:calc(57*var(--u))}
+.stages li{position:absolute;left:0;right:0;top:calc(var(--m)*var(--u));border-top:2px solid var(--rule-dark);padding-top:16px;display:grid;grid-template-columns:1fr minmax(0,1.05fr);gap:8px 28px;align-items:start}
+.stages p{color:var(--on-ink-2);margin-top:8px;font-size:19px;max-width:20em}
+.stages img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.stages .skipping img{aspect-ratio:16/10.5}.stages .bags{display:block}.stages .bags img{margin-top:22px}
+
+/* 4 juniors */
+.juniors{background:var(--ground);border-top:1px solid var(--rule)}
+.juniors .in{display:grid;grid-template-columns:1fr 1.12fr;min-height:820px}
+.juniors .txt{padding:clamp(84px,8vw,124px) clamp(130px,13vw,230px) 72px var(--side);align-self:end}
+.juniors .txt p{margin-top:20px;font-size:20px;max-width:24em}
+.juniors .txt .big{font-size:clamp(28px,2.7vw,40px);line-height:1.1;margin-top:28px}
+.juniors blockquote,.said{margin-top:32px;border-left:4px solid var(--accent);padding-left:18px;font-size:19px}
+cite{font-style:normal;display:block;color:var(--ink-2);font-size:16px;margin-top:4px}
+.juniors figure{position:relative;overflow:hidden;min-height:100%}
+.juniors figure img{position:absolute;inset:-5% 0;width:100%;height:110%;object-fit:cover;object-position:56% 50%}
+.hang{position:absolute;z-index:3;transform-origin:50% 0;pointer-events:none}
+.hang img{width:100%;height:auto;filter:drop-shadow(0 16px 12px rgba(27,34,46,.26))}
+.hang::before{content:"";display:block;width:3px;margin:0 auto;height:var(--cord);background:var(--cordc,#CDBFA6)}
+.juniors .hang{--cord:118px;top:0;left:calc(47% - 150px);width:300px}
+.juniors .hang::before{transform:translateX(26px)}
+.juniors .hang img{margin-top:-12px}
+.cap{position:absolute;right:0;bottom:0;background:var(--ground);padding:9px 14px;font-size:14.5px;color:var(--ink-2)}
+
+/* 5 stance */
+.stance{background:var(--surface);padding-block:clamp(84px,9vw,136px)}
+.stance .in{display:grid;grid-template-columns:.92fr 1fr;gap:clamp(36px,6vw,104px);align-items:center}
+.mat{position:relative;background:var(--ground);border:1.5px solid var(--rule);max-width:620px;width:100%}
+.mat svg{width:100%;height:auto}
+.swap{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;margin-top:20px}
+.swap p{flex:1 1 260px}
+.swap button{min-height:52px;padding:8px 26px;border:2px solid var(--ink);background:var(--surface);border-radius:5px;font-weight:650;cursor:pointer;transition:transform .16s var(--ease),background-color .16s,color .16s}
+.swap button:active{transform:scale(.97)}.swap button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.stance h2{font-size:clamp(42px,5vw,78px)}
+.crew{margin-top:clamp(30px,4vw,56px)}
+.crew li{border-top:1.5px solid var(--rule);padding:20px 0;display:grid;grid-template-columns:.85fr 1fr;gap:6px 24px}
+.crew p{color:var(--ink-2)}
+
+/* 6 prices */
+.prices{padding-block:clamp(84px,9vw,136px)}
+.prices .in{display:grid;grid-template-columns:.8fr 1.5fr;gap:clamp(32px,6vw,104px);align-items:start}
+.prices .stay{position:sticky;top:calc(var(--bar) + 48px)}
+.prices .btn{margin-top:30px}
+.plist li{display:grid;grid-template-columns:minmax(150px,.62fr) 1fr;align-items:baseline;gap:20px;border-top:2px solid var(--ink);padding:16px 0 20px}
+.plist .big{font-size:clamp(56px,7vw,112px);line-height:.95;font-variant-numeric:lining-nums}
+.plist .free{color:var(--accent)}
+.plist span+span{font-size:clamp(19px,1.7vw,25px);line-height:1.3}
+
+/* 7 questions */
+.qs{background:var(--surface)}
+.wide{overflow:clip;height:min(76svh,720px)}
+.wide img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.qs h2{padding-top:clamp(48px,6vw,88px);max-width:18em;font-size:clamp(38px,4.7vw,72px)}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(28px,4vw,64px);padding-block:clamp(36px,4vw,60px) 24px}
+.qa>div{border-top:2px solid var(--ink);padding:18px 0 40px}
+.qa dt{font-family:var(--display);font-stretch:75%;font-weight:750;font-size:27px;line-height:1.1}
+.qa dd{margin-top:8px;color:var(--ink-2)}
+.qs{padding-bottom:clamp(64px,8vw,120px)}.qs .said{margin:0;font-size:clamp(22px,2vw,28px);line-height:1.35;max-width:27em}
+
+/* 8 come down */
+.come{padding-block:clamp(84px,9vw,136px) 64px;overflow:clip}
+.come .top{max-width:62%}
+.come .top p{margin-top:18px;font-size:20px;max-width:29em}
+.come .hang{--cord:70px;right:calc(var(--side) + 1vw);top:0;width:min(25vw,350px);--cordc:#3B4048}
+.come .hang::after{content:"";position:absolute;top:-7px;left:calc(50% - 8px);width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.come .hang img{margin-top:-16px;margin-left:-1%}
+form{margin-top:clamp(56px,9vw,150px);display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 clamp(24px,3.4vw,56px);border-top:3px solid var(--ink)}
+.f{padding-top:20px;display:flex;flex-direction:column}.f.all{grid-column:1/-1}
+label{font-weight:650}
+input,select,textarea{width:100%;min-height:58px;background:transparent;border:0;border-bottom:2px solid var(--field);padding:10px 2px;font-size:24px;border-radius:0}
+select{appearance:none;background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) calc(100% - 16px) 26px/8px 8px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) calc(100% - 8px) 26px/8px 8px no-repeat;padding-right:34px}
+textarea{resize:vertical;min-height:110px;line-height:1.4}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+[aria-invalid]{border-bottom-color:var(--ink);border-bottom-width:4px}
+.err{min-height:1.5em;font-size:15.5px;font-weight:600;color:var(--accent)}
+.send{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:10px}
+.send p{max-width:34em}
+[role=status]{font-weight:650}
+.where{margin-top:clamp(56px,6vw,90px);display:grid;grid-template-columns:1.1fr .9fr 1.1fr;gap:24px clamp(24px,3.4vw,56px);border-top:1.5px solid var(--rule);padding-top:26px}
+.where .big{font-size:clamp(26px,2.3vw,34px);line-height:1.1}
+.where a{display:inline-flex;align-items:center;min-height:44px}
+footer{border-top:1px solid var(--rule);padding-block:26px 34px;display:flex;flex-wrap:wrap;gap:8px 36px;justify-content:space-between;font-size:15.5px;color:var(--ink-2)}
+
+/* phones and small screens: everything flows, nothing is held */
+@media(max-width:1100px) and (min-width:768px){.week .in,.stance .in,.prices .in{grid-template-columns:1fr}.pick{grid-template-columns:repeat(3,1fr)}.prices .stay{position:static}.hour .in{grid-template-columns:240px 90px 1fr}.stages li{grid-template-columns:1fr}.stages .skipping img{display:none}.clock{display:block}}
+@media(max-width:767px){
+  :root{--bar:62px}body{font-size:17px}
+  .name{font-size:23px}
+  .hero{--fs:min(16.2vw,70px)}
+  .stage{height:auto;min-height:0;overflow:visible;display:block}
+  .view{height:max(430px,calc(100svh - var(--bar) - 236px));max-height:620px}
+  .hero h1{line-height:1.09;top:16px;right:12px}
+  .room img{object-position:50% 45%}
+  .view::after{content:none}
+  .jab{top:calc(26px + var(--fs)*4.06);width:min(64vw,260px);transform:translate3d(-10%,0,0)}.jab img{filter:none}
+  .foot{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding-block:18px 28px;min-height:0}
+  .foot .what{font-size:18px;order:2}.acts{order:1;display:contents}.acts .btn{order:1;width:100%}.acts .link{order:3}.foot .spar{order:4}.acts .note{order:5;text-align:left}
+  .week .in,.stance .in,.prices .in{display:block}
+  .pick{grid-template-columns:1fr 1fr}.pick button:first-child{grid-column:1/-1}
+  .days{display:block;margin-top:26px}.sweep{display:none}
+  .day{border-top:2px solid var(--ink);padding:14px 0 18px}.day>p{min-height:0}
+  .slots{height:auto;display:grid;gap:8px}.open{display:none}
+  .slot{position:relative;inset:auto;height:auto;left:0;right:0;top:0;padding:12px 14px 13px 24px;font-size:16.5px}.slot b{font-size:19px}
+  .hour .in{--u:24px;display:grid;grid-template-columns:58px 1fr;gap:0 18px}
+  .hour .in>div:first-child{grid-column:1/-1}.stick{position:static;margin-bottom:44px}.clock{display:none}
+  .tape{margin-left:26px}.tape li{left:5px;right:5px}.tape b{font-size:19px;right:calc(100% + 8px)}
+  .stages li{display:block;padding-top:12px}.stages p{font-size:17.5px}.stages img{margin-top:14px}
+  .stages .skipping img{aspect-ratio:16/7;margin-top:10px;object-position:50% 72%}
+  .juniors .in{display:block;min-height:0}.juniors .txt{padding:210px var(--side) 44px}
+  .juniors .hang{left:auto;right:18px;width:170px;--cord:44px}.juniors .hang::before{transform:translateX(15px)}
+  .juniors figure{min-height:0;height:100vw;max-height:520px}
+  .stance h2{margin-top:48px}.crew li{grid-template-columns:1fr}
+  .plist{margin-top:44px}.plist li{grid-template-columns:118px 1fr;gap:14px}.prices .stay{position:static}
+  .wide{height:62vw}.qa{display:block}.qa>div{padding-bottom:28px}
+  .come{padding-top:0}.come .hang{position:relative;right:auto;top:0;margin:0 auto;width:250px;--cord:56px}.come .top{max-width:none;padding-top:34px}
+  form{grid-template-columns:1fr}.where{grid-template-columns:1fr}.send .btn{width:100%}
+}
+/* phone moments, run by the browser */
+.native .jab{animation:pass linear both;animation-timeline:scroll(root);animation-range:0 560px}
+.native .jab img{animation:land .9s var(--ease) .15s backwards;filter:none}
+.native .hero h1 .c.duck{animation:duck linear both;animation-timeline:scroll(root);animation-range:calc(var(--a)*1px) calc(var(--b)*1px)}
+@keyframes pass{to{transform:translate3d(105vw,0,0)}}
+@keyframes land{from{transform:translate3d(-105%,0,0)}}
+@keyframes duck{0%,100%{transform:none}26%{transform:translate3d(0,-.11em,0) rotate(7deg)}40%,70%{transform:translate3d(0,-.11em,0)}84%{transform:translate3d(0,-.07em,0) rotate(-5deg)}}
+.native .slot i,.native .tape i{animation:fill linear both;animation-timeline:view();animation-range:cover 18% cover 48%}
+.native .tape li{view-timeline:--r block}.native .tape i{animation-timeline:--r}
+@keyframes fill{from{transform:scaleY(0)}}
+.native .hang{animation:sway linear both;animation-timeline:view()}
+.native .hang img{filter:none}
+@keyframes sway{0%{transform:rotate(9deg)}30%{transform:rotate(-6deg)}52%{transform:rotate(3.5deg)}70%{transform:rotate(-1.5deg)}85%,100%{transform:none}}
+.native .plist li{animation:lead linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+@keyframes lead{from{transform:translate3d(-34px,0,0)}}
+@media(prefers-reduced-motion:reduce){.sweep{display:none}}
+</style>
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the page</a>
+<header class="bar wrap">
+  <a data-copy="site.link_2" class="name" href="#top">Southpaw Lane</a>
+  <nav data-copy-aria-label="site.nav_aria_label" aria-label="Main" data-nav><ul id="menu">
+    <li><a data-copy="site.link_3" href="#classes">Classes</a></li><li><a data-copy="site.link_4" href="#rounds">Twelve Rounds</a></li><li><a data-copy="site.link_5" href="#juniors">Juniors</a></li><li><a data-copy="site.link_6" href="#prices">Prices</a></li><li><a data-copy="site.link_7" href="#contact">Come down</a></li>
+  </ul></nav>
+  <a data-copy="site.button" class="btn" href="#contact">Come to a free class</a>
+  <button data-copy="site.button_2" type="button" data-menu-btn aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<main id="main">
+
+<!-- section:hero -->
+<section id="top" class="hero" data-section="hero" data-signature>
+  <div class="stage">
+    <div class="view">
+      <div class="room"><picture><source media="(max-width:767px)" srcset="assets/gym-room-phone.webp"><img data-copy-alt="hero.img_alt" src="assets/gym-room.webp" width="2000" height="1100" alt="An empty basement gym, seen from inside the ring. The corner post and ropes are blue and skipping ropes hang along the wall." fetchpriority="high"></picture></div>
+      <h1><span data-copy="hero.span" class="l1">Learn to box.</span> <span data-copy="hero.span_2" class="l2">Nobody's going to hit you.</span></h1>
+      <div class="jab"><picture><source media="(max-width:767px)" srcset="assets/gloves-left-phone.webp"><img data-copy-alt="hero.img_alt_2" src="assets/gloves-left.webp" width="1030" height="620" alt="An old laced leather glove, reaching in from the left"></picture></div>
+    </div>
+    <div class="foot wrap">
+      <p data-copy="hero.text" class="what">A neighbourhood boxing club in Glasgow where classes run in three-minute rounds and sparring is always optional.</p>
+      <p data-copy="hero.text_2" class="spar">Sparring is never part of a class. You can ask after 12 weeks, and a coach has to say yes.</p>
+      <div class="acts"><a data-copy="hero.button" class="btn" data-action="primary" href="#contact">Come to a free class</a><a data-copy="hero.link" class="link" href="#classes">See the timetable</a><p data-copy="hero.text_3" class="note">The gym in the photos is a stand-in.</p></div>
+    </div>
+  </div>
+</section>
+<script>
+(() => { const hero = document.querySelector('.hero'), line = hero.querySelector('.l2'), h1 = hero.querySelector('h1'), jab = hero.querySelector('.jab'), room = hero.querySelector('.room'), T = Tailor;
+  h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+  const words = line.textContent.trim().split(' '); line.textContent = '';
+  // the last two words stay together, so a phone's last line is long enough to duck
+  const L = []; words.forEach((w, i) => { const s = document.createElement('span'); s.className = 'w'; for (const ch of w) { const c = document.createElement('span'); c.className = 'c'; c.textContent = ch; s.append(c); L.push({ c }); }
+    if (i) line.append(' '); if (i === words.length - 1 && words.length > 2) { const last = line.querySelector('.w:last-of-type'); last.append('\u00a0', ...s.childNodes); line.lastChild.remove(); } else line.append(s); });
+  let W = 0, w = 0, left = 0, rest = 0, intro = T.calm ? 1 : 0, lastP = 0;
+  const sm = (a, b, v) => { const t = T.clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  T.measured(() => { W = T.vw; w = jab.offsetWidth; T.set(jab, 'top', Math.round(h1.offsetTop + h1.offsetHeight - parseFloat(getComputedStyle(h1).fontSize) * (T.phone ? .02 : .12)) + 'px'); rest = -w * (T.phone ? .1 : .08); const tops = [];
+    for (const l of L) { let x = 0, y = 0; for (let e = l.c; e && e !== h1.parentElement; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } l.x = x + l.c.offsetWidth / 2; l.y = y; tops.push(y); }
+    const low = Math.max(...tops); for (const l of L) { l.low = l.y >= low - 4; const d = l.low;
+      // phone: the scroll (px) at which the fist reaches this letter and at which the cuff has gone by
+      const v = (1.05 * W - rest) / 560; l.c.classList.toggle('duck', d); l.c.style.setProperty('--a', Math.round((l.x - (rest + w) - .12 * w) / v)); l.c.style.setProperty('--b', Math.round((l.x - rest + .04 * w) / v)); } });
+  const paint = p => { lastP = p; const go = T.phone ? p : T.clamp(p / .8), x = rest - (1 - T.ease(intro)) * w * 1.05 + go * (W * 1.03 - rest);
+    T.set(jab, 'transform', `translate3d(${x.toFixed(1)}px,0,0)`);
+    for (const l of L) { if (!l.low) { T.set(l.c, 'transform', ''); continue; } const f = x + w * .97 - l.x, b = l.x - x - w * .03, front = sm(-w * .13, w * .1, f), back = sm(-w * .1, w * .16, b), up = Math.min(front, back);
+      const lean = front < 1 ? 11 * Math.sin(front * Math.PI) : back < 1 ? -9 * Math.sin(back * Math.PI) : 0;
+      T.set(l.c, 'transform', up < .003 ? '' : `translate3d(0,${(-.23 * up).toFixed(4)}em,0) rotate(${lean.toFixed(2)}deg)`); } };
+  T.add(hero, s => { const p = s.calm ? 0 : s.phone ? T.clamp(s.y / 560) : s.pin; if (s.calm) intro = 1; paint(p); T.set(room, 'transform', s.calm || s.phone || !p ? '' : `scale(${(1 + .17 * p).toFixed(4)})`); });
+  // the first jab: fast in, stopped short
+  let t0 = 0; const run = t => { if (T.native || T.calm) { intro = 1; return; } if (!W) { requestAnimationFrame(run); return; } t0 ||= t + 200; intro = T.clamp((t - t0) / 950); paint(lastP); if (intro < 1) requestAnimationFrame(run); };
+  requestAnimationFrame(run);
+})();
+</script>
+<!-- /section:hero -->
+
+<!-- section:classes -->
+<section id="classes" class="week wrap" data-section="classes">
+  <div class="in">
+    <div>
+      <h2 data-copy="classes.title">Can I just turn up?</h2>
+      <p data-copy="classes.lede" class="lead">Aye, for anything except your first class. Book that so we can have gloves ready.</p>
+      <div data-copy-aria-label="classes.div_aria_label" class="pick" role="group" aria-label="Find a class in the week">
+        <button data-copy="classes.button" type="button" aria-pressed="true" data-k="first">First Round</button><button data-copy="classes.button_2" type="button" aria-pressed="false" data-k="twelve">Twelve Rounds</button><button data-copy="classes.button_3" type="button" aria-pressed="false" data-k="juniors">Juniors</button><button data-copy="classes.button_4" type="button" aria-pressed="false" data-k="lefties">Lefties' Night</button><button data-copy="classes.button_5" type="button" aria-pressed="false" data-k="bags">Open bags</button>
+      </div>
+      <div class="say" aria-live="polite">
+        <p data-copy="classes.text" data-k="first">First Round, for beginners: Monday and Wednesday, 6pm to 7pm</p>
+        <p data-copy="classes.text_2" data-k="twelve" hidden>Twelve Rounds: Tuesday and Thursday, 6pm to 7pm, and Saturday, 10am to 11am</p>
+        <p data-copy="classes.text_3" data-k="juniors" hidden>Juniors, ages 9 to 15: Monday and Wednesday, 4.45pm to 5.45pm</p>
+        <p data-copy="classes.text_4" data-k="lefties" hidden>Lefties' Night: Thursday, 7.30pm to 8.30pm. Right-handers welcome if they swap.</p>
+        <p data-copy="classes.text_5" data-k="bags" hidden>Open bags: Monday to Wednesday, 7.30pm to 9pm, and Saturday, 11.30am to 1pm</p>
+      </div>
+    </div>
+    <div>
+      <div class="days">
+        <div class="day"><h3 data-copy="classes.heading">Monday</h3><p data-copy="classes.text_6">4.30pm to 9pm</p><ul class="slots"><li class="open" aria-hidden="true" style="--from:0;--len:4.5"></li>
+          <li class="slot" data-k="juniors" style="--at:.25;--for:1"><i></i><b data-copy="classes.b">Juniors</b><span data-copy="classes.span">4.45pm to 5.45pm</span></li><li class="slot on" data-k="first" style="--at:1.5;--for:1"><i></i><b data-copy="classes.b_2">First Round</b><span data-copy="classes.span_2">6pm to 7pm</span></li><li class="slot" data-k="bags" style="--at:3;--for:1.5"><i></i><b data-copy="classes.b_3">Open bags</b><span data-copy="classes.span_3">7.30pm to 9pm</span></li></ul></div>
+        <div class="day"><h3 data-copy="classes.heading_2">Tuesday</h3><p data-copy="classes.text_7">4.30pm to 9pm</p><ul class="slots"><li class="open" aria-hidden="true" style="--from:0;--len:4.5"></li>
+          <li class="slot" data-k="twelve" style="--at:1.5;--for:1"><i></i><b data-copy="classes.b_4">Twelve Rounds</b><span data-copy="classes.span_4">6pm to 7pm</span></li><li class="slot" data-k="bags" style="--at:3;--for:1.5"><i></i><b data-copy="classes.b_5">Open bags</b><span data-copy="classes.span_5">7.30pm to 9pm</span></li></ul></div>
+        <div class="day"><h3 data-copy="classes.heading_3">Wednesday</h3><p data-copy="classes.text_8">4.30pm to 9pm</p><ul class="slots"><li class="open" aria-hidden="true" style="--from:0;--len:4.5"></li>
+          <li class="slot" data-k="juniors" style="--at:.25;--for:1"><i></i><b data-copy="classes.b_6">Juniors</b><span data-copy="classes.span_6">4.45pm to 5.45pm</span></li><li class="slot on" data-k="first" style="--at:1.5;--for:1"><i></i><b data-copy="classes.b_7">First Round</b><span data-copy="classes.span_7">6pm to 7pm</span></li><li class="slot" data-k="bags" style="--at:3;--for:1.5"><i></i><b data-copy="classes.b_8">Open bags</b><span data-copy="classes.span_8">7.30pm to 9pm</span></li></ul></div>
+        <div class="day"><h3 data-copy="classes.heading_4">Thursday</h3><p data-copy="classes.text_9">5.30pm to 9pm</p><ul class="slots"><li class="open" aria-hidden="true" style="--from:1;--len:3.5"></li>
+          <li class="slot" data-k="twelve" style="--at:1.5;--for:1"><i></i><b data-copy="classes.b_9">Twelve Rounds</b><span data-copy="classes.span_9">6pm to 7pm</span></li><li class="slot" data-k="lefties" style="--at:3;--for:1"><i></i><b data-copy="classes.b_10">Lefties' Night</b><span data-copy="classes.span_10">7.30pm to 8.30pm</span></li></ul></div>
+        <div class="day"><h3 data-copy="classes.heading_5">Saturday</h3><p data-copy="classes.text_10">9.30am to 1pm</p><ul class="slots"><li class="open" aria-hidden="true" style="--from:0;--len:3.5"></li>
+          <li class="slot" data-k="twelve" style="--at:.5;--for:1"><i></i><b data-copy="classes.b_11">Twelve Rounds</b><span data-copy="classes.span_11">10am to 11am</span></li><li class="slot" data-k="bags" style="--at:2;--for:1.5"><i></i><b data-copy="classes.b_12">Open bags</b><span data-copy="classes.span_12">11.30am to 1pm</span></li></ul></div>
+        <div class="sweep" aria-hidden="true"></div>
+      </div>
+      <p data-copy="classes.text_11" class="note shut">Closed Friday and Sunday.</p>
+    </div>
+  </div>
+</section>
+<script>
+(() => { const sec = document.getElementById('classes'), T = Tailor, btns = [...sec.querySelectorAll('.pick button')], slots = [...sec.querySelectorAll('.slot')], days = sec.querySelector('.days'), sweep = sec.querySelector('.sweep'), cols = [...sec.querySelectorAll('.day')];
+  btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.setAttribute('aria-pressed', x === b)); slots.forEach(s => s.classList.toggle('on', s.dataset.k === b.dataset.k)); sec.querySelectorAll('.say p').forEach(p => p.hidden = p.dataset.k !== b.dataset.k); }));
+  let top = 0, H = 0, box = []; T.measured(() => { const u = days.querySelector('.slots'); top = u.offsetTop; H = u.offsetHeight; box = slots.map(s => [s.offsetTop, s.offsetHeight]); });
+  // one line runs down the evening; each class fills while it is on
+  T.add(days, s => { const p = s.map(.62, -.42), at = p * H; T.set(sweep, 'transform', `translate3d(0,${(top + at).toFixed(1)}px,0)`); T.set(sweep, 'opacity', s.calm || p === 0 || p === 1 ? '0' : '1');
+    cols.forEach((c, i) => T.set(c, 'transform', s.calm || s.phone ? '' : `translate3d(0,${((1 - T.ease(s.map(1.05 - i * .03, .42 - i * .03))) * (50 + i * 46)).toFixed(1)}px,0)`));
+    slots.forEach((el, i) => T.set(el.firstElementChild, 'transform', s.calm ? '' : `scaleY(${T.clamp((at - box[i][0]) / box[i][1]).toFixed(3)})`)); });
+  T.rise(sec);
+})();
+</script>
+<!-- /section:classes -->
+
+<div class="pair">
+<!-- section:rounds -->
+<section id="rounds" class="hour dark hold" data-section="rounds">
+  <div class="in wrap">
+    <div><div class="stick">
+      <h2 data-copy="rounds.title">Three minutes doesn't sound like much.</h2>
+      <p data-copy="rounds.lede" class="lead">Come and stand in front of a bag for three minutes.</p>
+      <div class="clock" aria-hidden="true" data-check-skip>
+        <svg viewBox="0 0 200 200" width="200" height="200"><circle cx="100" cy="100" r="92" fill="#F0F1F0"/><path d="M100 14v16M100 170v16M14 100h16M170 100h16" stroke="#1B222E" stroke-width="6"/><circle class="arc" cx="100" cy="100" r="62" fill="none" stroke="#214FA3" stroke-width="22" pathLength="1" stroke-dasharray="1" transform="rotate(-90 100 100)"/><g class="hand"><path d="M100 112V32" stroke="#1B222E" stroke-width="6" stroke-linecap="round"/></g><circle cx="100" cy="100" r="8" fill="#1B222E"/></svg>
+        <div><p class="big" data-now></p><p data-left></p></div>
+      </div>
+    </div></div>
+    <ol class="tape" aria-hidden="true"></ol>
+    <ol class="stages">
+      <li class="skipping" style="--m:0"><div><h3 data-copy="rounds.heading">Ten-minute warm-up.</h3><p data-copy="rounds.text">There's skipping. Everybody trips.</p></div><picture><source media="(max-width:767px)" srcset="assets/gym-skip-phone.webp"><img data-copy-alt="rounds.img_alt" src="assets/gym-skip.webp" width="1000" height="750" loading="lazy" alt="A row of skipping ropes hanging on a gym wall"></picture></li>
+      <li style="--m:10"><div><h3 data-copy="rounds.heading_2">Rounds 1 to 3: feet.</h3><p data-copy="rounds.text_2">How to stand, step and get out of the way.</p></div></li>
+      <li class="bags" style="--m:22"><div><h3 data-copy="rounds.heading_3">Rounds 4 to 9: hands.</h3><p data-copy="rounds.text_3">Bags, then pads with a coach.</p></div><picture><source media="(max-width:767px)" srcset="assets/gym-bag-phone.webp"><img data-copy-alt="rounds.img_alt_2" src="assets/gym-bag.webp" width="1000" height="750" loading="lazy" alt="A heavy bag and a speed ball hanging beyond a blue ring corner"></picture></li>
+      <li style="--m:46"><div><h3 data-copy="rounds.heading_4">Rounds 10 to 12: put it together.</h3><p data-copy="rounds.text_4">Three minutes each, one minute between, and done inside the hour.</p></div></li>
+    </ol>
+  </div>
+  <i class="dim" aria-hidden="true"></i>
+</section>
+<script type="application/json" data-copy-json="rounds.clock">{"warm":"Warm-up","round":"Round","rest":"Rest","done":"Done"}</script>
+<script>
+(() => { const sec = document.getElementById('rounds'), T = Tailor, tape = sec.querySelector('.tape'), W = JSON.parse(document.querySelector('script[data-copy-json="rounds.clock"]').textContent);
+  // ten minutes of warm-up, then twelve rounds of three with one between: every length on the wrap is true
+  let h = '<li class="warm" style="--m:0;--d:9.6"><i></i></li>'; for (let i = 0; i < 12; i++) h += `<li style="--m:${10 + i * 4};--d:3"><i></i></li>`; for (let i = 0; i < 12; i++) h += `<b style="--m:${10 + i * 4}">${i + 1}</b>`; tape.innerHTML = h;
+  const bars = [...tape.querySelectorAll('li')].map((li, i) => ({ el: li.firstElementChild, m: i ? 6 + i * 4 : 0, d: i ? 3 : 9.6 })), now = sec.querySelector('[data-now]'), left = sec.querySelector('[data-left]'), arc = sec.querySelector('.arc'), hand = sec.querySelector('.hand');
+  const mmss = v => { const s = Math.max(0, Math.round(v * 60)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }; let a = '', b = '';
+  T.rise(sec, .2);
+  T.add(tape, s => { const t = s.calm ? 57 : T.clamp((s.y + s.vh * .56 - s.top) / s.h) * 57; bars.forEach(x => T.set(x.el, 'transform', `scaleY(${T.clamp((t - x.m) / x.d).toFixed(3)})`)); if (s.phone || s.calm) return;
+    let label, rem, part; if (t < 10) { label = W.warm; rem = 10 - t; part = t / 10; } else { const n = Math.min(11, Math.floor((t - 10) / 4)), r = t - 10 - n * 4; if (r < 3) { label = `${W.round} ${n + 1}`; rem = 3 - r; part = r / 3; } else if (n === 11) { label = W.done; rem = 0; part = 1; } else { label = W.rest; rem = 4 - r; part = r - 3; } }
+    if (label !== a) now.textContent = a = label; const m = mmss(rem); if (m !== b) left.textContent = b = m; T.set(arc, 'strokeDashoffset', (1 - part).toFixed(3)); hand.setAttribute('transform', `rotate(${(part * 360).toFixed(1)} 100 100)`); });
+})();
+</script>
+<!-- /section:rounds -->
+
+<!-- section:juniors -->
+<section id="juniors" class="juniors over" data-section="juniors">
+  <div class="in">
+    <div class="txt">
+      <h2 data-copy="juniors.title">Juniors, ages 9 to 15</h2>
+      <p data-copy="juniors.text">Monday and Wednesday, 4.45pm to 5.45pm. £5 a class.</p>
+      <p data-copy="juniors.text_2" class="big">A parent or carer signs juniors in the first time. They can stay and watch.</p>
+      <blockquote><q data-copy="juniors.q">"My son holds the door for folk now. I'm blaming the club."</q><cite data-copy="juniors.cite">Stevie G.</cite></blockquote>
+    </div>
+    <figure><picture><source media="(max-width:767px)" srcset="assets/chairs-phone.webp"><img data-copy-alt="juniors.img_alt" src="assets/chairs.webp" width="1300" height="1098" loading="lazy" alt="Three wooden chairs and a padded bench along the wall of an old boxing hall"></picture><figcaption data-copy="juniors.caption" class="cap">An old hall, standing in for ours.</figcaption></figure>
+  </div>
+  <div class="hang"><picture><source media="(max-width:767px)" srcset="assets/small-gloves-phone.webp"><img data-copy-alt="juniors.img_alt_2" src="assets/small-gloves.webp" width="800" height="662" loading="lazy" alt="A small pair of old canvas gloves hanging by their lace"></picture></div>
+</section>
+</div>
+<script>
+(() => { const sec = document.getElementById('juniors'), T = Tailor, hang = sec.querySelector('.hang'), pic = sec.querySelector('figure img'); T.cover(document.getElementById('rounds'), sec);
+  T.add(sec, s => { const p = s.map(1, -.7); T.set(hang, 'transform', s.calm ? '' : `rotate(${(11 * Math.cos(p * 9.5) * Math.pow(1 - p, 1.3)).toFixed(2)}deg)`); T.set(pic, 'transform', s.calm || s.phone ? '' : `translate3d(0,${((p - .5) * 7).toFixed(2)}%,0)`); });
+})();
+</script>
+<!-- /section:juniors -->
+
+<!-- section:coaches -->
+<section id="coaches" class="stance" data-section="coaches">
+  <div class="in wrap">
+    <div>
+      <div class="mat"><svg data-copy-aria-label="coaches.svg_aria_label" viewBox="0 0 600 560" width="600" height="560" role="img" aria-label="Two shoeprints on a canvas, seen from above. The right foot leads: a left-hander's stance.">
+        <defs><g id="sole"><path d="M-6-96C22-100 40-74 40-40 40-12 31 4 30 22H-27C-31 4-42-18-41-46-40-74-28-93-6-96Z"/><path d="M-26 34H29C31 56 30 84 20 97 10 109-10 109-19 97-29 84-28 56-26 34Z"/></g><g id="tread" fill="none" stroke="#F0F1F0" stroke-width="5"><path d="M-36-62 34-70M-40-42 39-48M-39-22 38-26M-34-2 34-5M-24 54H27M-25 72H27M-20 89H21"/></g></defs>
+        <path d="M300 0V560M0 280H600" stroke="#D3D6D7" stroke-width="14"/><path d="M0 26H600M0 52H600" stroke="#214FA3" stroke-width="7"/><path d="M0 78H600" stroke="#214FA3" stroke-width="7"/>
+        <g class="foot-l" transform="translate(212 412) rotate(-52)"><g fill="#1B222E"><use href="#sole"/></g><use href="#tread"/></g>
+        <g class="foot-r" transform="translate(372 226) rotate(-18)"><g transform="scale(-1 1)"><g fill="#1B222E"><use href="#sole"/></g><use href="#tread"/></g></g>
+      </svg></div>
+      <div class="swap"><button data-copy="coaches.button" type="button" aria-pressed="false">Swap</button><p data-copy="coaches.text">Lefties' Night is Thursday, 7.30pm to 8.30pm. Right-handers welcome if they swap.</p></div>
+    </div>
+    <div>
+      <h2 data-copy="coaches.title">"Finally somewhere I'm not standing the wrong way round."</h2>
+      <cite data-copy="coaches.cite">Anjali P., left-handed</cite>
+      <ul class="crew">
+        <li><h3 data-copy="coaches.heading">Rena Docherty</h3><p data-copy="coaches.text_2">Head coach and founder. Left-handed, and was told to switch at every gym she joined.</p></li>
+        <li><h3 data-copy="coaches.heading_2">Big Tam Lafferty</h3><p data-copy="coaches.text_3">Pads. Smaller than you'd think.</p></li>
+        <li><h3 data-copy="coaches.heading_3">Zainab Akhtar</h3><p data-copy="coaches.text_4">Runs the juniors.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<script>
+(() => { const sec = document.getElementById('coaches'), T = Tailor, L = sec.querySelector('.foot-l'), R = sec.querySelector('.foot-r'), btn = sec.querySelector('.swap button'); let p = 1, sw = 0, to = 0, last = 0;
+  // 0 is a right-hander's stance, 1 a left-hander's. The back foot steps round the front one.
+  const mix = (a, b, t) => a + (b - a) * t, e = t => t * t * (3 - 2 * t), put = () => { const v = e(T.clamp(p + sw * (1 - 2 * p))), arc = Math.sin(v * Math.PI) * 34;
+    L.setAttribute('transform', `translate(${(mix(228, 212, v) - arc).toFixed(1)} ${mix(226, 412, v).toFixed(1)}) rotate(${mix(18, -52, v).toFixed(1)})`); R.setAttribute('transform', `translate(${(mix(388, 372, v) + arc).toFixed(1)} ${mix(412, 226, v).toFixed(1)}) rotate(${mix(52, -18, v).toFixed(1)})`); };
+  T.add(sec.querySelector('.mat'), s => { p = s.calm ? 1 : s.map(.72, .24); put(); }, { js: true });
+  const run = t => { const d = Math.min(.05, (t - last) / 1000); last = t; sw += Math.sign(to - sw) * Math.min(Math.abs(to - sw), d * 2.4); put(); if (sw !== to) requestAnimationFrame(run); };
+  btn.addEventListener('click', () => { to = to ? 0 : 1; btn.setAttribute('aria-pressed', !!to); if (T.calm) { sw = to; put(); return; } last = performance.now(); requestAnimationFrame(run); });
+  T.rise(sec, .1);
+})();
+</script>
+<!-- /section:coaches -->
+
+<!-- section:prices -->
+<section id="prices" class="prices wrap" data-section="prices">
+  <div class="in">
+    <div class="stay"><h2 data-copy="prices.title">First class, free</h2><a data-copy="prices.button" class="btn" href="#contact">Come to a free class</a></div>
+    <ul class="plist">
+      <li><span data-copy="prices.span" class="big">£9</span><span data-copy="prices.span_2">Adult class or open bags</span></li>
+      <li><span data-copy="prices.span_3" class="big">£48</span><span data-copy="prices.span_4">Adult monthly, everything</span></li>
+      <li><span data-copy="prices.span_5" class="big">£5</span><span data-copy="prices.span_6">Juniors, a class</span></li>
+      <li><span data-copy="prices.span_7" class="big">£6</span><span data-copy="prices.span_8">Wraps to keep</span></li>
+      <li><span data-copy="prices.span_9" class="big free">Free</span><span data-copy="prices.span_10">Gloves to borrow</span></li>
+    </ul>
+  </div>
+</section>
+<script>
+(() => { const T = Tailor; document.querySelectorAll('.plist li').forEach(li => T.add(li, s => { const p = T.ease(s.map(1, .58)); T.set(li, 'transform', s.calm || p === 1 ? '' : `translate3d(${(-(1 - p) * 17).toFixed(2)}vw,0,0)`); })); T.rise(document.getElementById('prices'), .1); })();
+</script>
+<!-- /section:prices -->
+
+<!-- section:questions -->
+<section id="questions" class="qs" data-section="questions">
+  <div class="wide"><picture><source media="(max-width:767px)" srcset="assets/gym-wall-phone.webp"><img data-copy-alt="questions.img_alt" src="assets/gym-wall.webp" width="2200" height="1000" loading="lazy" alt="A bare white gym wall with skipping ropes hanging from a pipe, seen over the ring ropes"></picture></div>
+  <div class="wrap">
+    <h2 data-copy="questions.title">We've no posters about pain on the wall. There's a kettle, a clock and a list of whose turn it is to mop.</h2>
+    <dl class="qa">
+      <div><dt data-copy="questions.term">What do I bring?</dt><dd data-copy="questions.detail">Trainers, water and a T-shirt you don't love.</dd></div>
+      <div><dt data-copy="questions.term_2">Am I too old?</dt><dd data-copy="questions.detail_2">Our oldest regular is 74 and has a better jab than Tam.</dd></div>
+      <div><dt data-copy="questions.term_3">Is it only for left-handers?</dt><dd data-copy="questions.detail_3">No. One night a week it is. The rest of the time you're all right.</dd></div>
+      <div><dt data-copy="questions.term_4">Twenty-four places in a class, sixteen bags.</dt><dd data-copy="questions.detail_4">You'll share, and you'll be glad of the rest.</dd></div>
+      <div><dt data-copy="questions.term_5">Ground floor with a level entrance.</dt><dd data-copy="questions.detail_5">Seated boxing is on offer at every class.</dd></div>
+      <div><dt data-copy="questions.term_6">Tell a coach about injuries or health conditions before you start.</dt><dd data-copy="questions.detail_6">We may ask you to see a doctor first.</dd></div>
+    </dl>
+    <blockquote class="said"><q data-copy="questions.q">"I've been coming for a year and the only thing that's hit me is the skipping rope."</q><cite data-copy="questions.cite">Mhairi C.</cite></blockquote>
+  </div>
+</section>
+<script>
+(() => { const T = Tailor, w = document.querySelector('.wide'), im = w.querySelector('img'); T.add(w, s => { const q = s.calm || s.phone ? 0 : 1 - T.ease(s.map(1, .22)); T.set(w, 'clipPath', q ? `inset(0 ${(q * 24).toFixed(2)}% 0 ${(q * 5).toFixed(2)}% round 6px)` : ''); T.set(im, 'transform', q || !(s.calm || s.phone) ? `scale(${(1.12 - .12 * s.map(1, -.6)).toFixed(4)})` : ''); }); })();
+</script>
+<!-- /section:questions -->
+
+<!-- section:contact -->
+<section id="contact" class="come wrap" data-section="contact">
+  <div class="hang"><picture><source media="(max-width:767px)" srcset="assets/gloves-pair-phone.webp"><img data-copy-alt="contact.img_alt" src="assets/gloves-pair.webp" width="1100" height="904" loading="lazy" alt="A pair of old leather boxing gloves, hung up on a nail by their laces"></picture></div>
+  <div class="top"><h2 data-copy="contact.title">Come to a free class</h2><p data-copy="contact.text">Tell us who's coming and we'll have gloves ready.</p></div>
+  <div class="go"><form data-mail action="mailto:corner@southpawlane.example" method="post" enctype="text/plain">
+    <div class="f"><label data-copy="contact.label" for="name">Name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error"></p></div>
+    <div class="f"><label data-copy="contact.label_2" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="err" id="email-error"></p></div>
+    <div class="f"><label data-copy="contact.label_3" for="class">Class</label><select id="class" name="class" autocomplete="off"><option data-copy="contact.option">First Round</option><option data-copy="contact.option_2">Twelve Rounds</option><option data-copy="contact.option_3">Juniors</option><option data-copy="contact.option_4">Lefties' Night</option><option data-copy="contact.option_5">Open bags</option></select></div>
+    <div class="f all"><label data-copy="contact.label_4" for="message">Message</label><textarea id="message" name="message" rows="3" autocomplete="off" required aria-describedby="message-error"></textarea><p class="err" id="message-error"></p></div>
+    <div class="send"><button data-copy="contact.button" class="btn" type="submit">Come to a free class</button><p data-copy="contact.text_2" class="note">Opens your mail app. Please don't put health details in the email; tell a coach when you're here.</p><p role="status"></p></div>
+  </form></div>
+  <div class="where">
+    <p data-copy="contact.text_3" class="big">Unit 4, Farrier's Lane, Glasgow</p>
+    <p><a data-copy="contact.link" href="tel:01414960188">0141 496 0188</a><br><a data-copy="contact.link_2" href="mailto:corner@southpawlane.example">corner@southpawlane.example</a></p>
+    <p data-copy="contact.text_4">Monday to Wednesday, 4.30pm to 9pm. Thursday, 5.30pm to 9pm. Saturday, 9.30am to 1pm. Closed Friday and Sunday.</p>
+  </div>
+</section>
+<script type="application/json" data-copy-json="contact.form">{"name":"Add your name.","email":"Add an email address we can reply to.","message":"Add a line about who's coming.","fix":"Something is missing above.","ready":"Your mail app should be open with the message ready. Press send there.","subject":"A free class"}</script>
+<script>
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim()).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+(() => { const T = Tailor, sec = document.getElementById('contact'), h = sec.querySelector('.hang'); T.rise(sec.querySelector('.go')); T.add(sec, s => { const p = s.map(1, -.25); T.set(h, 'transform', s.calm ? '' : `rotate(${(-13 * Math.cos(p * 10) * Math.pow(1 - p, 1.25)).toFixed(2)}deg)`); }); })();
+</script>
+<!-- /section:contact -->
+</main>
+<footer class="wrap"><p data-copy="site.text">Southpaw Lane</p><p data-copy="site.text_2">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></footer>
+</body>
+</html>

@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<title data-copy="site.title">Dripwatch Plumbing, 24-hour plumber in Winnipeg</title>
+<meta data-copy-content="site.description" name="description" content="A 24-hour plumbing company in Winnipeg where a plumber answers the phone, helps you stop the water and tells you the call-out price before the van leaves.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#131A22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131A22'/%3E%3Cpath d='M16 5c5 7 7.500 10.500 7.500 14.500a7.500 7.500 0 0 1-15 0C8.500 15.500 11 12 16 5Z' fill='%23F2B53A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700&family=M+PLUS+Rounded+1c:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/tap.webp" media="(min-width:768px)">
+<link rel="preload" as="image" href="assets/tap-phone.webp" media="(max-width:767px)">
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+<style>
+:root{
+  --ground:#131A22; --surface:#1E2832; --ink:#EDF1F4; --ink-2:#AFBBC6; --rule:#3A4855;
+  --accent:#F2B53A; --on-accent:#131A22;
+  --day:#EDF1F4; --day-ink:#131A22; --day-ink-2:#465462; --day-rule:#BAC5CE; --day-block:#5E6E7B;
+  --water:#7AA0B8;
+  --display:"M PLUS Rounded 1c",ui-rounded,system-ui,sans-serif; --body:"M PLUS 1p",system-ui,sans-serif;
+  --bar:72px; --pad:clamp(20px,2.8vw,44px); --max:1520px;
+  --h2:clamp(34px,4.3vw,66px); --step:clamp(20px,1.85vw,28px);
+  --tw:min(42.3vw,66vh); --tx:calc(var(--tw)*.765);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{background:var(--ground);scroll-padding-top:var(--bar)}
+body{font:400 18px/1.6 var(--body);color:var(--ink);background:var(--ground)}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:var(--h2)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:6px}
+.skip{background:var(--ink);color:var(--ground)}
+.wrap{max-width:var(--max);margin:auto;padding:0 var(--pad)}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:48px;padding:.35em 1.1em;border-radius:99px;background:var(--accent);color:var(--on-accent);font:700 17px/1.2 var(--display);text-decoration:none;white-space:nowrap;transition:transform .15s cubic-bezier(.23,1,.32,1),background-color .15s}
+.btn svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;flex:none}
+.btn:active{transform:scale(.97)}
+.lnk{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
+@media(hover:hover){.btn:hover{background:#FFC757}.lnk:hover{text-decoration-color:var(--accent)}}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:40;height:var(--bar);background:var(--ground);border-bottom:1px solid var(--surface)}
+.bar .wrap{height:100%;display:flex;align-items:center;gap:clamp(14px,2.2vw,34px)}
+.name{font:700 19px/1.15 var(--display);text-decoration:none;min-height:44px;display:flex;align-items:center;margin-right:auto}
+#menu{display:flex;gap:clamp(14px,2.2vw,34px)}
+#menu a{min-width:44px;justify-content:center;font-size:16px;text-decoration:none;min-height:44px;display:flex;align-items:center;border-bottom:2px solid transparent}
+#menu a[aria-current]{border-color:var(--accent)}
+[data-menu-btn]{flex:none;width:44px;height:44px;padding:0;border:0;background:none;flex-direction:column;justify-content:center;align-items:center;gap:7px;cursor:pointer}
+[data-menu-btn] i{width:24px;height:2.5px;border-radius:2px;background:var(--ink);transition:transform .2s}
+.menu-open [data-menu-btn] i:first-child{transform:translateY(4.75px) rotate(45deg)}.menu-open [data-menu-btn] i:last-child{transform:translateY(-4.75px) rotate(-45deg)}
+
+/* hero scene */
+.hero{overflow-x:clip}
+.hold-stage{position:absolute;inset:0;z-index:0;pointer-events:none}
+.stage{position:relative;height:calc(100vh - var(--bar));overflow:hidden;pointer-events:none;z-index:0}
+.tap{position:absolute;right:0;top:0;width:var(--tw);height:auto;aspect-ratio:988/845;z-index:2}
+.jet{position:absolute;right:calc(var(--tx) - var(--tw)*.1335);top:calc(var(--tw)*.835);width:calc(var(--tw)*.2227);bottom:0;overflow:hidden;z-index:1}
+.jet .in{position:absolute;inset:0;transform-origin:59% 0}
+.jet img{position:absolute;left:0;width:100%;max-width:none}
+.jet .a{top:0;height:calc(var(--tw)*.3188)}
+.jet .b{top:calc(var(--tw)*.3178);height:calc(100% - var(--tw)*.3178)}
+.flow{position:absolute;left:53%;width:21%;top:calc(var(--tw)*.1);bottom:0;overflow:hidden;opacity:.75;border-radius:8px}
+.flow i{position:absolute;inset:-320px 0 0 0;background:repeating-linear-gradient(180deg,rgba(255,255,255,0) 0 40px,rgba(240,248,252,.55) 96px,rgba(255,255,255,0) 128px 190px,rgba(240,248,252,.35) 236px,rgba(255,255,255,0) 262px 320px)}
+.level{position:absolute;inset:auto 0 0 0;height:60vh;transform:translate3d(0,54vh,0);background:linear-gradient(180deg,rgba(122,160,184,.30),rgba(122,160,184,.13) 45%,rgba(122,160,184,.08));z-index:3}
+.level .top{position:absolute;left:0;top:-5px;width:200%;height:10px;max-width:none;fill:none;stroke:#C9DAE4;stroke-width:2;opacity:.8}
+.rip{position:absolute;right:calc(var(--tx) - 9%);width:18%;height:26px;top:-13px}
+.rip i{position:absolute;inset:0;border:2px solid #DCE9F0;border-radius:50%;opacity:0}
+.drop{position:absolute;right:calc(var(--tx) - 7px);top:calc(var(--tw)*.85);width:14px;height:22px;opacity:0;z-index:2}
+.js:not(.calm) .wet .flow i{animation:fall .55s linear infinite}
+.js:not(.calm) .wet .rip i{animation:rip 1.8s linear infinite}.js:not(.calm) .wet .rip i+i{animation-delay:-.9s}
+.js:not(.calm) .wet .level .top{animation:lap 7s linear infinite}
+.held .flow i,.held .rip i,.held .level .top{animation-play-state:paused!important}
+@keyframes fall{to{transform:translate3d(0,320px,0)}}
+@keyframes rip{0%{transform:scale(.12);opacity:.75}100%{transform:scale(1);opacity:0}}
+@keyframes lap{to{transform:translate3d(-25%,0,0)}}
+.js:not(.calm) .jet .a,.js:not(.calm) .jet .b,.js:not(.calm) .jet .flow{animation:pour .7s cubic-bezier(.5,0,.8,.6) .15s backwards}
+.js:not(.calm) .tap{animation:come .7s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes pour{from{transform:translate3d(0,-105vh,0)}}@keyframes come{from{transform:translate3d(12%,-6%,0)}}
+.open{position:relative;z-index:2;min-height:calc(100vh - var(--bar));padding:clamp(28px,6vh,64px) var(--pad) 9vh;display:flex;flex-direction:column;align-items:flex-start;max-width:none}
+h1{font-size:min(10vw,17.2vh);line-height:.98;letter-spacing:-.035em}
+h1 span{display:block}
+h1 .p{width:5.4em}
+h1 .q{position:absolute;left:calc(100% - var(--tx) + var(--tw)*.13);bottom:11vh;font-size:min(6.3vw,10.4vh);width:4.2em;line-height:1.02}
+.open .lead{font-size:clamp(18px,1.5vw,22px);max-width:33em;margin:clamp(18px,3.4vh,34px) 0 clamp(18px,3.4vh,32px)}
+.acts{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center}
+.big{font-size:clamp(20px,1.95vw,28px);min-height:64px;padding:.5em 1.25em}
+.pause{position:absolute;right:var(--pad);bottom:22px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink-2);background:var(--ground);z-index:3;cursor:pointer;display:none;place-items:center}
+.pause::before{content:"";width:12px;height:14px;border:solid var(--ink);border-width:0 4px}
+.pause[aria-pressed=true]::before{border-width:7px 0 7px 12px;border-color:transparent transparent transparent var(--ink);width:0;height:0}
+.stop{position:relative;z-index:2;scroll-margin-top:var(--bar)}
+.panel{padding:12vh var(--pad);position:relative}
+.panel h2{margin-bottom:clamp(22px,4vh,40px)}
+.steps{max-width:calc(100vw - var(--tx) - var(--pad)*2 - var(--tw)*.29);display:grid;gap:clamp(14px,2.6vh,26px)}
+.steps li{display:grid;grid-template-columns:52px 1fr;gap:20px;align-items:start;font:500 var(--step)/1.35 var(--display)}
+.n{position:relative;width:52px;height:52px;border-radius:50%;border:2px solid var(--ink-2);display:grid;place-items:center;font:700 22px/1 var(--display);background:var(--ground)}
+.n b{position:absolute;inset:-2px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;opacity:0}
+.steps p{text-wrap:pretty;padding-top:.32em}
+.gas{margin-top:clamp(20px,3.6vh,36px);padding:14px 0 0;border-top:1px solid var(--rule);max-width:calc(100vw - var(--tx) - var(--pad)*2 - var(--tw)*.29);font-weight:700}
+.valve{position:relative;width:min(24vw,44vh,calc(var(--tw)*.6 - var(--pad)*.6));aspect-ratio:1}
+.valve .pipe{position:absolute;left:0;top:-15%;width:100%;height:130%}
+.valve .wheel,.valve .turn{position:absolute;inset:0;width:100%;height:100%}
+.valve .turn{inset:-9%;width:118%;height:118%}
+@media(min-width:768px){
+  .valve{position:absolute;left:calc(100vw - var(--tx) + var(--tw)*.16);top:50%;margin-top:-4vh}
+  .js:not(.calm) .stage{position:sticky;top:var(--bar)}
+  .js:not(.calm) .stop{height:275vh}
+  .js:not(.calm) .panel{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));padding-block:clamp(24px,7vh,80px)}
+  .js:not(.calm) .pause{display:grid}
+}
+
+/* prices */
+section.s{padding:clamp(72px,11vw,150px) 0;overflow-x:clip}
+.sub{color:var(--ink-2);margin-top:14px}
+.clock{position:relative;display:grid;grid-template-columns:11fr 5fr 8fr;gap:0;align-items:end;margin-top:clamp(46px,6vw,84px);padding-top:64px}
+.band{position:relative;padding:22px 24px 26px;height:calc(var(--h)*min(1.72px,.119vw));min-height:178px;background:var(--surface);display:flex;flex-direction:column;border-right:1px solid var(--ground)}
+.band::before{content:"";position:absolute;inset:0;background:#33424F;opacity:var(--lit,0);transition:opacity .25s}
+.band>*{position:relative}
+.band h3{font-size:24px}
+.band .t{color:var(--ink-2)}
+.band .pr{font:500 clamp(48px,6.1vw,92px)/1 var(--display);letter-spacing:-.04em;margin-top:auto}
+.band.on{--lit:1}.band.on .t{color:var(--ink)}
+.lamp{position:absolute;left:0;top:0;bottom:0;width:100%;pointer-events:none}
+.lamp b{position:absolute;left:0;top:40px;bottom:0;width:3px;margin-left:-1.5px;background:var(--accent)}
+.lamp span{opacity:0;transition:opacity .25s;position:absolute;left:0;top:0;transform:translateX(-50%);font:700 16px/1.3 var(--display);color:var(--accent);white-space:nowrap}
+.lamp.there span,.calm .lamp span,html:not(.js) .lamp span{opacity:1}.lamp.end span{transform:translateX(-94%)}.lamp.start span{transform:translateX(-6%)}
+.mine{display:none}
+.after{display:grid;grid-template-columns:1fr 1fr;gap:20px 60px;margin-top:34px;font-size:clamp(18px,1.5vw,21px)}
+
+/* jobs: daytime, so the ground is light */
+.jobs{background:var(--day);color:var(--day-ink)}
+.jobs .lede{max-width:34em;margin-top:18px;color:var(--day-ink-2);font-size:clamp(18px,1.5vw,21px)}
+.rows{margin-top:clamp(36px,4.5vw,64px);border-top:1.5px solid var(--day-ink)}
+.job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) 7.2em 5.2em;gap:28px;align-items:center;padding:26px 0;border-bottom:1px solid var(--day-rule)}
+.job h3{font-size:clamp(21px,1.75vw,26px);line-height:1.25}
+.blk{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.blk i{height:44px;border-radius:5px;background:var(--day-block);transform-origin:0 50%}
+.blk i:first-child{grid-column:span 2;background:var(--accent)}
+.job .d{color:var(--day-ink-2)}
+.job .c{font:500 clamp(30px,2.7vw,42px)/1 var(--display);text-align:right;letter-spacing:-.03em}
+.key{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:24px;color:var(--day-ink-2)}
+.key span{display:flex;align-items:center;gap:12px}.key i{width:44px;height:18px;border-radius:4px;background:var(--accent)}.key span+span i{width:22px;background:var(--day-block)}
+
+/* how */
+.how h2{max-width:17em}
+.line{position:relative;margin-top:clamp(44px,5.5vw,80px);height:clamp(56px,5vw,72px)}
+.cordbox{position:absolute;left:0;top:0;width:49%;height:100%;overflow:hidden}
+.cord{width:100%;height:100%;fill:none;stroke:var(--ink-2);stroke-width:3;stroke-linecap:round}
+.road{position:absolute;left:50%;right:0;top:62%;height:2px;background:repeating-linear-gradient(90deg,var(--rule) 0 26px,transparent 26px 44px)}
+.car{position:absolute;left:50%;top:62%;width:50%;height:0}
+.car svg{position:absolute;left:0;top:-36px;width:200px;height:72px;overflow:visible}
+.call4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.6vw,44px);margin-top:26px}
+.call4 li{font-size:clamp(18px,1.45vw,21px);line-height:1.5}
+.call4 b{display:block;font:500 40px/1 var(--display);margin-bottom:14px}
+
+/* plumbers */
+.crew{background:var(--surface)}
+.crew .g{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,7vw,120px)}
+.lamps{display:flex;gap:clamp(12px,1.6vw,24px);margin:clamp(28px,3.4vw,48px) 0 20px}
+.lamps i{position:relative;width:clamp(34px,3.6vw,54px);aspect-ratio:1;border-radius:50%;border:2px solid #6D7D8A}
+.lamps i.l::after{content:"";opacity:var(--o,1);position:absolute;inset:-2px;border-radius:50%;background:var(--accent)}
+.lamps i:nth-child(1){margin-right:clamp(10px,1.4vw,22px)}.lamps i:nth-child(3){margin-right:clamp(10px,1.4vw,22px)}
+.tonight{font-size:clamp(18px,1.5vw,21px)}
+.who{margin-top:clamp(36px,4vw,60px);display:grid;gap:22px}
+.who h3{font-size:26px}.who p{color:var(--ink-2)}
+.said{display:grid;gap:clamp(34px,4vw,58px);align-content:start}
+.said blockquote{margin:0;font:500 clamp(24px,2.1vw,32px)/1.35 var(--display);letter-spacing:-.01em}
+.said figure{margin:0}.said figure:first-child blockquote{font-size:clamp(32px,3.7vw,56px);line-height:1.12;letter-spacing:-.025em}
+.said figcaption{margin-top:12px;color:var(--ink-2)}
+.keep{border-top:1px solid var(--rule);padding-top:22px;font-weight:700}
+
+/* area */
+.area .g{display:grid;grid-template-columns:6fr 6fr;gap:clamp(40px,7vw,120px);align-items:start}
+.ringbox{position:sticky;top:calc(var(--bar) + 5vh);width:min(100%,78vh);aspect-ratio:1/1}
+.ringbox svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ringbox .in{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:17%}
+.ringbox h2{font-size:clamp(28px,3.1vw,48px)}
+.qa{display:grid;gap:clamp(30px,3.6vw,54px)}
+.qa .out{font-size:clamp(18px,1.5vw,21px);border-bottom:1px solid var(--rule);padding-bottom:clamp(26px,3vw,44px)}
+.qa h3{font-size:clamp(24px,2.1vw,32px);margin-bottom:12px}.qa p{max-width:32em}
+
+/* call */
+.call{padding:0 0 60px;overflow:clip}
+.last{position:relative;overflow:hidden;height:min(82vh,58vw)}
+.last picture,.last img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;transform-origin:var(--dx,46%) var(--dy,50%)}
+.last::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ground),rgba(19,26,34,0) 18%,rgba(19,26,34,0) 58%,var(--ground) 97%)}
+.pool{position:relative;height:30px;margin-top:-34px;z-index:2}
+.pool hr{position:absolute;left:0;right:0;top:15px;margin:0;border:0;height:2px;background:#C9DAE4;opacity:.75}
+.pool .r{position:absolute;left:var(--dx,46%);top:3px;width:240px;height:26px;margin-left:-120px;border:2px solid #DCE9F0;border-radius:50%;opacity:0}
+.fall{position:absolute;left:var(--dx,46%);top:var(--dy,50%);width:16px;height:26px;margin-left:-8px;z-index:3;opacity:0}
+.call h2{margin-top:clamp(30px,4vw,60px)}
+.numb{display:block;font:500 min(12.1vw,190px)/1.05 var(--display);letter-spacing:-.04em;text-decoration:none;white-space:nowrap;margin:.08em 0 .16em -.03em}
+@media(hover:hover){.numb:hover{color:var(--accent)}}
+.meta{display:flex;flex-wrap:wrap;gap:8px 54px;font-size:clamp(18px,1.5vw,21px);align-items:baseline}
+form{margin-top:clamp(50px,6vw,90px);border-top:1px solid var(--rule);padding-top:34px}
+form h3{font-size:clamp(24px,2.1vw,32px)}form>p{margin-top:8px;color:var(--ink-2)}
+.f{display:grid;grid-template-columns:1fr 1.1fr 2fr auto;gap:28px;margin-top:26px;align-items:start}
+.f label{display:block;font-weight:700;font-size:16px;margin-bottom:6px}
+.f input,.f textarea{width:100%;min-height:52px;border:0;border-bottom:2px solid var(--ink-2);background:var(--surface);padding:12px 14px;border-radius:6px 6px 0 0;resize:vertical;font-size:17px}
+.f textarea{height:56px}.f input{height:56px}
+.f [aria-invalid]{border-color:var(--accent)}
+.err{color:var(--accent);font-size:15px;min-height:1.6em}
+.send{border:2px solid var(--ink);background:none;border-radius:99px;min-height:52px;padding:0 28px;font:700 17px/1 var(--display);cursor:pointer;margin-top:31px}
+@media(hover:hover){.send:hover{background:var(--ink);color:var(--ground)}}
+[role=status]{min-height:1.6em;margin-top:6px}
+footer{padding:26px 0 44px;color:var(--ink-2);font-size:15px}
+footer a{display:inline-block;padding:10px 0}
+
+@media(max-width:999px){
+  #menu{background:var(--ground);flex-direction:column;gap:0;padding:14px var(--pad)}
+  #menu a{justify-content:flex-start;font:500 30px/1.2 var(--display);min-height:68px;border-bottom:1px solid var(--rule)}
+  .call4{grid-template-columns:1fr 1fr}.f{grid-template-columns:1fr 1fr}.f>:nth-child(3){grid-column:1/-1}.send{margin-top:0;justify-self:start}
+  .job{grid-template-columns:1fr auto;gap:12px 20px}.job .blk{grid-column:1/-1;order:3}.job .d{grid-column:1;order:4}.job .c{grid-row:1;grid-column:2}
+  .crew .g{grid-template-columns:1fr}
+}
+@media(max-width:767px){
+  :root{--bar:64px;--tw:70vw;--tx:21vw}
+  html{scroll-padding-top:64px}
+  .bar .wrap{gap:8px;padding-right:10px}
+  .name{font-size:16.5px;max-width:8.5em}
+  .bar .btn{padding:.35em .85em;font-size:15.5px;min-height:44px;gap:.35em;letter-spacing:-.01em}
+  .tap{right:calc(var(--tx) - var(--tw)*.765);top:-10px}
+  .stage{height:var(--len,100vh)}
+  .jet{top:calc(var(--tw)*.835 - 10px)}
+  .level,.stage .drop{display:none}
+  .open{min-height:0;padding:22px 0 30px 20px;padding-right:calc(var(--tx) + 34px)}
+  h1{font-size:11.6vw;line-height:1.04}
+  h1 .p{width:auto;max-width:60vw}
+  h1 .q{position:static;font-size:inherit;width:auto;max-width:56vw}
+  .open .lead{margin:22px 0;font-size:17.5px;line-height:1.55}
+  .big{font-size:18.5px;min-height:56px;padding:.5em .95em}
+  .panel{padding:44px 20px 60px}
+  .panel h2{max-width:70vw;margin-bottom:30px}
+  .steps,.gas{max-width:none}
+  .steps{gap:30px}
+  .steps li{grid-template-columns:44px 1fr;gap:14px;font-size:20px;padding-right:calc(var(--tx) + 20px)}
+  .steps .v{padding-right:0}
+  .n{width:44px;height:44px;font-size:19px}
+  .panel{display:flex;flex-direction:column}
+  .valve .turn{inset:-5%;width:110%;height:110%}.valve{width:44vw;position:relative;margin:34px 0 6px;left:calc(100vw - var(--tx) - 20px - 19.5vw)}
+  .steps .v .vv{grid-column:1/-1}
+  section.s{padding:76px 0}
+  .clock{grid-template-columns:1fr;gap:10px;padding-top:0;margin-top:34px}
+  .band{height:auto;min-height:0;display:grid;grid-template-columns:1fr auto;padding:20px;border:0;overflow:hidden}
+  .band .pr{grid-row:1/3;grid-column:2;margin:0;align-self:center;font-size:56px}
+  .lamp{display:none}
+  .band::before{opacity:1;transform:scaleX(calc(var(--h)/260));transform-origin:0 50%;background:#2A3744}
+  .band.on::before{background:#3C4D5B}
+  .band.on .mine{display:block;grid-column:1/-1;color:var(--accent);font:700 15px/1.3 var(--display);margin-top:8px;letter-spacing:-.01em}
+  .after{grid-template-columns:1fr}
+  .blk i{height:34px}
+  .line{display:none}
+  .call4{grid-template-columns:1fr;gap:34px;position:relative;padding-left:46px;margin-top:38px}
+  .call4::before{content:"";position:absolute;left:14px;top:6px;bottom:0;width:2px;background:repeating-linear-gradient(180deg,var(--rule) 0 18px,transparent 18px 32px)}
+  .beam{position:absolute;left:15px;top:0;bottom:120px;width:0;display:block!important}
+  .area .g{grid-template-columns:1fr}
+  .ringbox{position:relative;top:0;width:100%}
+  .last{height:112vw}
+  .last picture,.last img{object-position:50% 50%}
+  .pool{margin-top:-20px}
+  .numb{font-size:12.2vw;margin:.35em 0 .3em}
+  .f{grid-template-columns:1fr;gap:12px}
+  .meta{flex-direction:column}
+}
+.beam{display:none}
+/* phones: the browser runs these from the scroll itself */
+.native .hero{timeline-scope:--v}
+.native .valve{view-timeline:--v block;view-timeline-inset:0}
+.native .valve .wheel{animation:spin linear both;animation-timeline:--v;animation-range:cover 26% cover 62%}
+.native .jet .in{animation:shut linear both;animation-timeline:--v;animation-range:cover 30% cover 66%}
+.native .stage.wet .flow i{animation:fall .55s linear 8}
+@keyframes spin{from{transform:rotate(-320deg)}to{transform:rotate(0)}}
+@keyframes shut{0%{transform:none}35%{transform:scaleX(.4)}100%{transform:translate3d(0,102%,0) scaleX(.3)}}
+.native .band::before{animation:fill linear backwards;animation-timeline:view();animation-range:entry 20% cover 45%}
+@keyframes fill{from{transform:scaleX(0)}}
+.native .blk i{animation:fill linear both;animation-timeline:view();animation-range:entry calc(var(--i)*14%) cover calc(24% + var(--i)*4%)}
+.native .call4{view-timeline:--road block}
+.native .beam{animation:drive linear both;animation-timeline:--road;animation-range:cover 26% cover 76%}
+@keyframes drive{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,calc(100% - 20px),0)}}
+.native .lamps{view-timeline:--lamps block}
+.native .lamps i.l::after{animation:lit linear both;animation-timeline:--lamps;animation-range:cover calc(16% + var(--i)*8%) cover calc(24% + var(--i)*8%)}
+@keyframes lit{from{opacity:0}}
+.native .ringbox{view-timeline:--ring block}
+.native .ringbox .dr{animation:draw linear both;animation-timeline:--ring;animation-range:entry 30% cover 62%}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.native .van{display:none}
+.native .last{view-timeline:--last block}
+.native .fall{animation:dropfall linear both;animation-timeline:--last;animation-range:cover 46% cover 74%}
+@keyframes dropfall{0%{opacity:0}6%{opacity:1}94%{opacity:1}100%{opacity:0;transform:translate3d(0,var(--fy,180px),0)}}
+.ringbox .dr{stroke-dasharray:1}
+.print{display:none}
+</style>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the page</a>
+<header class="bar"><div class="wrap">
+  <a data-copy="site.link_2" class="name" href="#top">Dripwatch Plumbing</a>
+  <nav data-copy-aria-label="site.nav_aria_label" id="menu" data-nav aria-label="Main"><a data-copy="site.link_3" href="#stop">Stop the water</a><a data-copy="site.link_4" href="#prices">Prices</a><a data-copy="site.link_5" href="#area">Area</a><a data-copy="site.link_6" href="#plumbers">Plumbers</a><a data-copy="site.link_7" href="#call">Call</a></nav>
+  <a data-copy-aria-label="site.button_aria_label" class="btn " href="tel:2045550174" data-action="primary" aria-label="Call (204) 555-0174"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9.3 3l1.9 4.6-2 1.6a12 12 0 0 0 5.6 5.6l1.6-2 4.6 1.9-.5 2.7c-.3 1.6-1.7 2.7-3.3 2.6C9.900 19.500 4.500 14.100 4 6.800c-.1-1.600 1-3 2.600-3.300Z"/></svg><span data-copy="site.span">(204) 555-0174</span></a>
+  <button data-copy-aria-label="site.button_aria_label_2" type="button" data-menu-btn aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</div></header>
+<main id="main">
+<!-- section:hero -->
+<section class="hero" id="top" data-section="hero" data-signature>
+  <div class="hold-stage"><div class="stage wet" aria-hidden="true">
+    <div class="jet"><div class="in"><img class="b" src="assets/stream-run.webp" width="220" height="460" alt=""><img class="a" src="assets/stream-top.webp" width="220" height="315" alt=""><div class="flow"><i></i></div></div></div>
+    <picture><source media="(max-width:767px)" srcset="assets/tap-phone.webp"><img class="tap" src="assets/tap.webp" width="988" height="845" alt=""></picture>
+    <svg class="drop" viewBox="0 0 14 22"><path d="M7 0c4 7 7 10 7 14.500a7 7 0 0 1-14 0C0 10 3 7 7 0Z" fill="#C9DAE4"/><path d="M4 14.500a3 3 0 0 0 3 4" fill="none" stroke="#fff" stroke-width="1.500"/></svg>
+    <div class="level"><svg class="top" viewBox="0 0 1600 10" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M0 5q20 -3 40 0t40 0q20 -3 40 0t40 0q20 -3 40 0t40 0q20 -3 40 0t40 0q20 -3 40 0t40 0q20 -3 40 0t40 0q20 -3 40 0t40 0q20 -3 40 0t40 0q20 -3 40 0t40 0q20 -3 40 0t40 0q20 -3 40 0t40 0q20 -3 40 0t40 0q20 -3 40 0t40 0q20 -3 40 0t40 0q20 -3 40 0t40 0q20 -3 40 0t40 0q20 -3 40 0t40 0q20 -3 40 0t40 0q20 -3 40 0t40 0q20 -3 40 0t40 0"/></svg><div class="rip"><i></i><i></i></div></div>
+  </div></div>
+  <div class="open">
+    <h1><span data-copy="hero.span" class="p">A plumber answers.</span> <span data-copy="hero.span_2" class="q">At 3am, too.</span></h1>
+    <p data-copy="hero.lede" class="lead">A 24-hour plumbing company in Winnipeg where a plumber answers the phone, helps you stop the water and tells you the call-out price before the van leaves.</p>
+    <div class="acts"><a class="btn big" href="tel:2045550174" data-action="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9.3 3l1.9 4.6-2 1.6a12 12 0 0 0 5.6 5.6l1.6-2 4.6 1.9-.5 2.7c-.3 1.6-1.7 2.7-3.3 2.6C9.900 19.500 4.500 14.100 4 6.800c-.1-1.600 1-3 2.600-3.300Z"/></svg><span data-copy="hero.span_3">Call (204) 555-0174</span></a><a data-copy="hero.link" class="lnk" href="#stop">Shut off your water</a></div>
+    <button data-copy-aria-label="hero.button_aria_label" type="button" class="pause" aria-pressed="false" aria-label="Pause the water"></button>
+  </div>
+  <div class="stop" id="stop"><div class="panel">
+    <h2 data-copy="hero.title">Before we get there</h2>
+    <ol class="steps">
+      <li><span data-copy="hero.span_4" class="n">1<b aria-hidden="true">1</b></span><p data-copy="hero.text">Find the main shut-off valve. It is usually in the basement, on the wall facing the street.</p></li>
+      <li class="v"><span data-copy="hero.span_5" class="n">2<b aria-hidden="true">2</b></span><p data-copy="hero.text_2">Turn it clockwise until it stops.</p><div class="vv"><div class="valve"><svg class="pipe" viewBox="-200 -260 400 520" aria-hidden="true"><defs><linearGradient id="p-b" x1="0" x2="1"><stop offset="0" stop-color="#1A232C"/><stop offset=".3" stop-color="#4C5B67"/><stop offset=".5" stop-color="#5C6C79"/><stop offset="1" stop-color="#1B242D"/></linearGradient></defs><path d="M-34 -260H34V260H-34Z" fill="url(#p-b)"/><path d="M-52 -128H52V-96H-52ZM-52 96H52V128H-52ZM-62 -258H62V-236H-62ZM-62 236H62V258H-62Z" fill="url(#p-b)" stroke="#0F161D" stroke-width="3"/><path d="M-70 -84H70V84H-70Z" fill="url(#p-b)" stroke="#0F161D" stroke-width="3"/></svg><svg class="wheel" viewBox="-200 -200 400 400" aria-hidden="true"><defs><linearGradient id="w-sp" x1="0" x2="1"><stop offset="0" stop-color="#5E6E7B"/><stop offset=".45" stop-color="#8E9EAA"/><stop offset="1" stop-color="#33404B"/></linearGradient><linearGradient id="w-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8C6D0"/><stop offset=".45" stop-color="#6D7D8A"/><stop offset="1" stop-color="#2F3B46"/></linearGradient><radialGradient id="w-hub" cx=".38" cy=".32"><stop offset="0" stop-color="#C6D2DB"/><stop offset=".6" stop-color="#6D7D8A"/><stop offset="1" stop-color="#2C3742"/></radialGradient></defs><g transform="rotate(0)"><path d="M-15 -40C-9 -80 -8 -110 -13 -146L13 -146C8 -110 9 -80 15 -40Z" fill="url(#w-sp)"/><path d="M-9 -46C-5 -84 -5 -112 -8 -142" stroke="#C9D5DD" stroke-opacity=".5" stroke-width="2.5" fill="none"/></g><g transform="rotate(72)"><path d="M-15 -40C-9 -80 -8 -110 -13 -146L13 -146C8 -110 9 -80 15 -40Z" fill="url(#w-sp)"/><path d="M-9 -46C-5 -84 -5 -112 -8 -142" stroke="#C9D5DD" stroke-opacity=".5" stroke-width="2.5" fill="none"/></g><g transform="rotate(144)"><path d="M-15 -40C-9 -80 -8 -110 -13 -146L13 -146C8 -110 9 -80 15 -40Z" fill="url(#w-sp)"/><path d="M-9 -46C-5 -84 -5 -112 -8 -142" stroke="#C9D5DD" stroke-opacity=".5" stroke-width="2.5" fill="none"/></g><g transform="rotate(216)"><path d="M-15 -40C-9 -80 -8 -110 -13 -146L13 -146C8 -110 9 -80 15 -40Z" fill="url(#w-sp)"/><path d="M-9 -46C-5 -84 -5 -112 -8 -142" stroke="#C9D5DD" stroke-opacity=".5" stroke-width="2.5" fill="none"/></g><g transform="rotate(288)"><path d="M-15 -40C-9 -80 -8 -110 -13 -146L13 -146C8 -110 9 -80 15 -40Z" fill="url(#w-sp)"/><path d="M-9 -46C-5 -84 -5 -112 -8 -142" stroke="#C9D5DD" stroke-opacity=".5" stroke-width="2.5" fill="none"/></g><circle r="160" fill="none" stroke="#0D1319" stroke-width="37"/><circle r="160" fill="none" stroke="url(#w-rim)" stroke-width="32"/><circle r="168" fill="none" stroke="#DDE7EE" stroke-opacity=".45" stroke-width="3"/><circle r="147" fill="none" stroke="#0D1319" stroke-opacity=".5" stroke-width="3"/><g stroke="#0D1319" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"><path d="M0 -182V-171" transform="rotate(0)"/><path d="M0 -182V-171" transform="rotate(12)"/><path d="M0 -182V-171" transform="rotate(24)"/><path d="M0 -182V-171" transform="rotate(36)"/><path d="M0 -182V-171" transform="rotate(48)"/><path d="M0 -182V-171" transform="rotate(60)"/><path d="M0 -182V-171" transform="rotate(72)"/><path d="M0 -182V-171" transform="rotate(84)"/><path d="M0 -182V-171" transform="rotate(96)"/><path d="M0 -182V-171" transform="rotate(108)"/><path d="M0 -182V-171" transform="rotate(120)"/><path d="M0 -182V-171" transform="rotate(132)"/><path d="M0 -182V-171" transform="rotate(144)"/><path d="M0 -182V-171" transform="rotate(156)"/><path d="M0 -182V-171" transform="rotate(168)"/><path d="M0 -182V-171" transform="rotate(180)"/><path d="M0 -182V-171" transform="rotate(192)"/><path d="M0 -182V-171" transform="rotate(204)"/><path d="M0 -182V-171" transform="rotate(216)"/><path d="M0 -182V-171" transform="rotate(228)"/><path d="M0 -182V-171" transform="rotate(240)"/><path d="M0 -182V-171" transform="rotate(252)"/><path d="M0 -182V-171" transform="rotate(264)"/><path d="M0 -182V-171" transform="rotate(276)"/><path d="M0 -182V-171" transform="rotate(288)"/><path d="M0 -182V-171" transform="rotate(300)"/><path d="M0 -182V-171" transform="rotate(312)"/><path d="M0 -182V-171" transform="rotate(324)"/><path d="M0 -182V-171" transform="rotate(336)"/><path d="M0 -182V-171" transform="rotate(348)"/></g><circle cx="0" cy="-160" r="9" fill="#F2B53A"/><circle r="46" fill="#0D1319"/><circle r="43" fill="url(#w-hub)"/><path d="M-19 -11L0 -22L19 -11V11L0 22L-19 11Z" fill="#A9B7C1" stroke="#26313B" stroke-width="3"/></svg><svg class="turn" viewBox="-200 -200 400 400" aria-hidden="true"><path pathLength="1" d="M-134 -134A190 190 0 0 1 134 -134" fill="none" stroke="#F2B53A" stroke-width="7" stroke-linecap="round"/><path d="M118 -160L139 -129L102 -128" fill="none" stroke="#F2B53A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></li>
+      <li><span data-copy="hero.span_6" class="n">3<b aria-hidden="true">3</b></span><p data-copy="hero.text_3">Open the lowest tap in the house to drain what is left.</p></li>
+      <li><span data-copy="hero.span_7" class="n">4<b aria-hidden="true">4</b></span><p data-copy="hero.text_4">Keep away from water near outlets, cords or the electrical panel.</p></li>
+    </ol>
+    <p data-copy="hero.text_5" class="gas">If you smell gas, leave the house first and call 911 from outside.</p>
+  </div></div>
+</section>
+<!-- /section:hero -->
+<div class="pair">
+<!-- section:prices -->
+<section class="s prices hold" id="prices" data-section="prices"><div class="wrap">
+  <h2 data-copy="prices.title">You don't need a brand story at 3am. You need a plumber and a price.</h2>
+  <p data-copy="prices.text" class="sub">Call-out price, first 30 minutes of work included</p>
+  <div class="clock">
+    <div class="band" style="--h:140"><h3 data-copy="prices.heading">Day</h3><p data-copy="prices.text_2" class="t">7am to 6pm</p><p data-copy="prices.text_3" class="pr">$140</p><p data-copy="prices.text_4" class="mine">Right now in Winnipeg</p></div>
+    <div class="band" style="--h:190"><h3 data-copy="prices.heading_2">Evening</h3><p data-copy="prices.text_5" class="t">6pm to 11pm</p><p data-copy="prices.text_6" class="pr">$190</p><p data-copy="prices.text_7" class="mine">Right now in Winnipeg</p></div>
+    <div class="band on" style="--h:260"><h3 data-copy="prices.heading_3">Night</h3><p data-copy="prices.text_8" class="t">11pm to 7am</p><p data-copy="prices.text_9" class="pr">$260</p><p data-copy="prices.text_10" class="mine">Right now in Winnipeg</p></div>
+    <div class="lamp"><b></b><span data-copy="prices.span">Right now in Winnipeg</span></div>
+  </div>
+  <div class="after"><p data-copy="prices.text_11">After the first 30 minutes, $35 for each 15 minutes, plus parts.</p><p data-copy="prices.text_12">Weekends and holidays cost the same as any other day.</p></div>
+</div><i class="dim" aria-hidden="true"></i></section>
+<!-- /section:prices -->
+<!-- section:jobs -->
+<section class="s jobs over" id="jobs" data-section="jobs"><div class="wrap">
+  <h2 data-copy="jobs.title">Typical daytime jobs, before parts</h2>
+  <p data-copy="jobs.lede" class="lede">If the job goes past the first 30 minutes, we tell you before the next 15 begin.</p>
+  <div class="rows">
+    <div class="job"><h3 data-copy="jobs.heading">Leaking water heater made safe</h3><div class="blk" aria-hidden="true"><i style="--i:0"></i></div><p data-copy="jobs.text" class="d">30 minutes</p><p data-copy="jobs.text_2" class="c">$140</p></div>
+    <div class="job"><h3 data-copy="jobs.heading_2">Blocked kitchen sink</h3><div class="blk" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i></div><p data-copy="jobs.text_3" class="d">45 minutes</p><p data-copy="jobs.text_4" class="c">$175</p></div>
+    <div class="job"><h3 data-copy="jobs.heading_3">Frozen pipe thawed</h3><div class="blk" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div><p data-copy="jobs.text_5" class="d">90 minutes</p><p data-copy="jobs.text_6" class="c">$280</p></div>
+    <div class="job"><h3 data-copy="jobs.heading_4">Burst pipe section replaced</h3><div class="blk" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i></div><p data-copy="jobs.text_7" class="d">two hours</p><p data-copy="jobs.text_8" class="c">$350</p></div>
+  </div>
+  <div class="key"><span><i></i><span data-copy="jobs.span">First 30 minutes, $140</span></span><span><i></i><span data-copy="jobs.span_2">Each 15 minutes after, $35</span></span></div>
+</div></section>
+<!-- /section:jobs -->
+</div>
+<!-- section:how -->
+<section class="s how" id="how" data-section="how"><div class="wrap">
+  <h2 data-copy="how.title">Turn the valve clockwise. Good. Now tell us what happened.</h2>
+  <div class="line" aria-hidden="true"><div class="cordbox"><svg class="cord" viewBox="0 0 640 60" preserveAspectRatio="none"><path pathLength="1" vector-effect="non-scaling-stroke" d="M4 46C40 46 40 46 60 46c26 0 40 -34 20 -36c-20 -2 -16 36 10 36c26 0 40 -34 20 -36c-20 -2 -16 36 10 36c26 0 40 -34 20 -36c-20 -2 -16 36 10 36c26 0 40 -34 20 -36c-20 -2 -16 36 10 36c26 0 40 -34 20 -36c-20 -2 -16 36 10 36c26 0 40 -34 20 -36c-20 -2 -16 36 10 36c26 0 40 -34 20 -36c-20 -2 -16 36 10 36c26 0 40 -34 20 -36c-20 -2 -16 36 10 36c26 0 40 -34 20 -36c-20 -2 -16 36 10 36c26 0 40 -34 20 -36c-20 -2 -16 36 10 36c26 0 40 -34 20 -36c-20 -2 -16 36 10 36c26 0 40 -34 20 -36c-20 -2 -16 36 10 36c26 0 40 -34 20 -36c-20 -2 -16 36 10 36c26 0 40 -34 20 -36c-20 -2 -16 36 10 36c26 0 40 -34 20 -36c-20 -2 -16 36 10 36c26 0 40 -34 20 -36c-20 -2 -16 36 10 36c26 0 40 -34 20 -36c-20 -2 -16 36 10 36H636"/></svg></div><div class="road"></div>
+    <div class="car"><svg viewBox="0 0 200 72"><defs><linearGradient id="bm"><stop offset="0" stop-color="#F2B53A" stop-opacity=".55"/><stop offset="1" stop-color="#F2B53A" stop-opacity="0"/></linearGradient></defs><path d="M12 26L196 2V46L12 32Z" fill="url(#bm)"/><path d="M12 42L196 28V70L12 48Z" fill="url(#bm)"/><circle cx="10" cy="29" r="6" fill="#F2B53A"/><circle cx="10" cy="45" r="6" fill="#F2B53A"/></svg></div></div>
+  <ol class="call4">
+    <li data-copy="how.item"><b>1</b>You call. The plumber on the desk picks up and asks where the water is.</li>
+    <li data-copy="how.item_2"><b>2</b>We talk you to the shut-off valve and stay on the line until it is closed.</li>
+    <li data-copy="how.item_3"><b>3</b>You hear the call-out price and an arrival time. If you say yes, the van leaves.</li>
+    <li data-copy="how.item_4"><b>4</b>We fix it, or make it safe and tell you what is left to do and what that costs.</li>
+    <li class="beam" aria-hidden="true"><svg viewBox="0 0 30 90" width="30" height="90" style="margin-left:-15px"><defs><linearGradient id="bn" x2="0" y2="1"><stop offset="0" stop-color="#F2B53A" stop-opacity=".6"/><stop offset="1" stop-color="#F2B53A" stop-opacity="0"/></linearGradient></defs><path d="M6 8L0 88H14L12 8ZM18 8L16 88H30L24 8Z" fill="url(#bn)"/><circle cx="9" cy="7" r="4.500" fill="#F2B53A"/><circle cx="21" cy="7" r="4.500" fill="#F2B53A"/></svg></li>
+  </ol>
+</div></section>
+<!-- /section:how -->
+<!-- section:plumbers -->
+<section class="s crew" id="plumbers" data-section="plumbers"><div class="wrap g">
+  <div>
+    <h2 data-copy="plumbers.title">Six plumbers in all.</h2>
+    <div class="lamps" aria-hidden="true"><i class="l" style="--i:0"></i><i class="l" style="--i:1"></i><i class="l" style="--i:2"></i><i></i><i></i><i></i></div>
+    <p data-copy="plumbers.text" class="tonight">One on the desk and two on the road every night.</p>
+    <div class="who"><div><h3 data-copy="plumbers.heading">Lorraine Baptista</h3><p data-copy="plumbers.text_2">Owner and plumber. Takes the night desk on Sundays.</p></div><div><h3 data-copy="plumbers.heading_2">Vic Olafson</h3><p data-copy="plumbers.text_3">Plumber. Frozen pipes a speciality, by necessity.</p></div></div>
+  </div>
+  <div class="said">
+    <figure><blockquote data-copy="plumbers.quote">“Said $260 on the phone, 2am, minus 31. Charged $260.”</blockquote><figcaption data-copy="plumbers.caption">Oksana B.</figcaption></figure>
+    <figure><blockquote data-copy="plumbers.quote_2">“She had me at the valve before I'd finished swearing.”</blockquote><figcaption data-copy="plumbers.caption_2">Glenn F.</figcaption></figure>
+    <figure><blockquote data-copy="plumbers.quote_3">“He fixed the pipe, then showed my daughter how to turn the water off. She's nine. She's in charge now.”</blockquote><figcaption data-copy="plumbers.caption_3">Tyrell J.</figcaption></figure>
+    <p data-copy="plumbers.text_4" class="keep">Our repairs are guaranteed for 12 months.</p>
+  </div>
+</div></section>
+<!-- /section:plumbers -->
+<!-- section:area -->
+<section class="s area" id="area" data-section="area"><div class="wrap g">
+  <div class="ringbox"><svg viewBox="0 0 600 600" aria-hidden="true"><path d="M300 22C396 18 486 58 536 142C584 224 590 330 552 418C510 512 414 576 306 578C196 580 100 528 52 436C8 350 14 236 62 150C112 64 204 26 300 22Z" fill="#1E2832" stroke="#3A4855" stroke-width="16"/><path class="dr" pathLength="1" d="M300 22C396 18 486 58 536 142C584 224 590 330 552 418C510 512 414 576 306 578C196 580 100 528 52 436C8 350 14 236 62 150C112 64 204 26 300 22Z" fill="none" stroke="#F2B53A" stroke-width="5"/><circle class="van" r="13" fill="#F2B53A" stroke="#131A22" stroke-width="6" cx="300" cy="22"/></svg>
+    <div class="in"><h2 data-copy="area.title">We cover all of Winnipeg inside the Perimeter.</h2></div></div>
+  <div class="qa">
+    <p data-copy="area.text" class="out">Outside it, call and we'll tell you if we can come.</p>
+    <div><h3 data-copy="area.heading">How long will you take?</h3><p data-copy="area.text_2">The desk gives you a time based on where the vans are. If it slips, we ring you before you ring us.</p></div>
+    <div><h3 data-copy="area.heading_2">I rent. Can I call?</h3><p data-copy="area.text_3">Yes. Try your landlord first if you can. We can send them the photos and the bill if they agree to pay.</p></div>
+    <div><h3 data-copy="area.heading_3">Can it wait until morning?</h3><p data-copy="area.text_4">Often it can, once the water is off. We'll tell you if it's safe to wait for the $140 rate.</p></div>
+    <div><h3 data-copy="area.heading_4">Do you do bathrooms?</h3><p data-copy="area.text_5">No. We do the thing that went wrong.</p></div>
+  </div>
+</div></section>
+<!-- /section:area -->
+<!-- section:call -->
+<section class="call" id="call" data-section="call">
+  <div class="last"><picture><source media="(max-width:767px)" srcset="assets/last-drop-phone.webp"><img data-copy-alt="call.img_alt" src="assets/last-drop.webp" width="2000" height="1333" loading="lazy" alt="A dark tap at night with a single drop left on its lip"></picture>
+    <svg class="fall" viewBox="0 0 14 22" aria-hidden="true"><path d="M7 0c4 7 7 10 7 14.500a7 7 0 0 1-14 0C0 10 3 7 7 0Z" fill="#DCE9F0"/></svg></div>
+  <div class="pool" aria-hidden="true"><hr><i class="r"></i></div>
+  <div class="wrap">
+    <h2 data-copy="call.title">Every hour of every day, holidays included.</h2>
+    <a data-copy="call.link" class="numb" href="tel:2045550174">(204) 555-0174</a>
+    <div class="meta"><p data-copy="call.text">Unit 12, 805 Culvert Road, Winnipeg, MB</p><a data-copy="call.link_2" class="lnk" href="mailto:desk@dripwatch.example">desk@dripwatch.example</a></div>
+    <form data-mail action="mailto:desk@dripwatch.example" method="post" enctype="text/plain">
+      <h3 data-copy="call.heading">Not an emergency? Write to the desk.</h3>
+      <p data-copy="call.text_2">If water is running now, call instead.</p>
+      <div class="f">
+        <div><label data-copy="call.label" for="name">Your name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error"></p></div>
+        <div><label data-copy="call.label_2" for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="err" id="email-error"></p></div>
+        <div><label data-copy="call.label_3" for="message">What happened, and where</label><textarea id="message" name="message" rows="1" required aria-describedby="message-error"></textarea><p class="err" id="message-error"></p></div>
+        <button data-copy="call.button" class="send" type="submit">Open your email</button>
+      </div>
+      <p role="status"></p>
+    </form>
+  </div>
+  <script type="application/json" data-copy-json="call.form">{"name":"Tell us your name.","email":"Check the email address.","message":"Tell us what happened.","fix":"Some details are missing.","ready":"Your email app is opening with the message ready. Press send there.","subject":"A question for the desk"}</script>
+  <script>
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim()).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+  </script>
+</section>
+<!-- /section:call -->
+</main>
+<footer><div class="wrap"><p data-copy="site.text">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></div></footer>
+<script>
+(() => {
+  const T = Tailor, $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], root = document.documentElement;
+  const io = (a, b, p) => { const t = T.part(p, a, b); return t * t * (3 - 2 * t); };
+
+  /* signature: one number from the scroll turns the wheel, thins the stream and moves the level */
+  const hero = $('.hero'), stage = $('.stage'), stop = $('.stop'), jet = $('.jet .in'), level = $('.level'), drop = $('.stage .drop'),
+    wheel = $('.valve .wheel'), turn = $('.valve .turn path'), valve = $('.valve'), marks = $$('.n b'), rip = $('.rip');
+  let stopTop = 0, stopH = 1, dropFar = 200, most = 24; const panel = $('.panel'), gas = $('.gas');
+  T.measured(() => { stopTop = stop.offsetTop; stopH = stop.offsetHeight;
+    if (innerWidth < 768) { const h = hero.getBoundingClientRect(), v = valve.getBoundingClientRect(); stage.style.setProperty('--len', Math.round(v.top - h.top + v.height / 2) + 'px'); } else stage.style.removeProperty('--len');
+    dropFar = stage.offsetHeight - drop.offsetTop;
+    most = Math.max(8, (stage.offsetHeight - gas.offsetTop - gas.offsetHeight - 22) / innerHeight * 100); });
+  T.add(hero, s => {
+    if (s.phone || s.calm) { for (const e of [jet, level, drop, wheel, turn, rip]) for (const k of ['transform', 'opacity']) T.set(e, k, ''); marks.forEach(m => T.set(m, 'opacity', ''));
+      if (s.phone && !s.calm) { const v = valve.getBoundingClientRect(), p = T.clamp((s.vh * .82 - v.top) / (s.vh * .55)); T.set(wheel, 'transform', `rotate(${((p - 1) * 320).toFixed(1)}deg)`); T.set(jet, 'transform', p ? `translate3d(0,${(io(.35, 1, p) * 102).toFixed(1)}%,0) scaleX(${(1 - io(0, .4, p) * .65).toFixed(3)})` : ''); }
+      return; }
+    const bar = 72, y = s.y - s.top, intro = T.clamp(y / Math.max(1, stopTop)), p = T.clamp((y - stopTop) / Math.max(1, stopH - s.vh + bar));
+    const w = T.part(p, .05, .6), gone = io(.55, .68, p), drain = T.part(p, .68, .95);
+    T.set(wheel, 'transform', `rotate(${(w * 720).toFixed(1)}deg)`);
+    T.set(turn, 'stroke-dashoffset', 0);
+    T.set(jet, 'transform', w || gone ? `translate3d(0,${(gone * 103).toFixed(2)}%,0) scaleX(${(1 - w * .72).toFixed(3)})` : '');
+    const lv = 6 + (most - 6) * (.7 * intro + .3 * io(0, .5, p)) - drain * (most + 4); // stays under the last line of the steps
+    T.set(level, 'transform', `translate3d(0,${(60 - lv).toFixed(2)}vh,0)`);
+    const d = p < .8 ? T.part(p, .69, .78) : T.part(p, .84, .94), far = dropFar - Math.max(0, lv) * s.vh / 100;
+    T.set(drop, 'opacity', d > 0 && d < 1 ? 1 : 0); T.set(drop, 'transform', `translate3d(0,${(d * d * far).toFixed(1)}px,0)`);
+    T.set(rip, 'opacity', (1 - gone).toFixed(2)); stage.classList.toggle('wet', p < .69 && y < s.h);
+    const at = p < .05 ? 0 : p < .66 ? 1 : p < .9 ? 2 : 3; marks.forEach((m, i) => T.set(m, 'opacity', i === at ? 1 : 0));
+  });
+  const pause = $('.pause'); pause.addEventListener('click', () => { const on = pause.getAttribute('aria-pressed') !== 'true'; pause.setAttribute('aria-pressed', on); stage.classList.toggle('held', on); });
+
+  /* the lamp crosses the day and stops at the hour it is now in Winnipeg */
+  const clock = $('.clock'), lamp = $('.lamp'), bands = $$('.band');
+  const now = () => { const q = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Winnipeg', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()); const g = t => +q.find(x => x.type === t).value; return ((g('hour') + g('minute') / 60 + 17) % 24) / 24; };
+  let here = now(); const light = f => { const h = f * 24, i = h < 11 ? 0 : h < 16 ? 1 : 2; bands.forEach((b, k) => b.classList.toggle('on', k === i)); lamp.classList.toggle('start', f < .1); lamp.classList.toggle('end', f > .9); };
+  light(here);
+  T.add(clock, s => { if (T.native || s.phone) { light(here); return; } const f = here * (s.calm ? 1 : T.ease(s.map(.92, .3))); T.set(lamp, 'transform', `translate3d(${(f * 100).toFixed(2)}%,0,0)`); light(f); lamp.classList.toggle('there', here - f < .004); });
+
+  /* minutes add up */
+  $$('.job').forEach(j => { const b = $$('.blk i', j); T.add(j, s => { const p = s.map(.95, .5) * 8; b.forEach((x, i) => T.set(x, 'transform', s.calm ? '' : `scaleX(${T.clamp(p - i).toFixed(3)})`)); }); });
+
+  /* the line stays open until the valve is closed, then the van leaves */
+  const line = $('.line'), cord = $('.cordbox'), cordIn = $('.cord'), car = $('.car');
+  T.add(line, s => { const p = s.map(.95, .22), a = s.calm ? 1 : T.part(p, 0, .5), b = s.calm ? 1 : io(.5, 1, p);
+    T.set(cord, 'transform', a < 1 ? `translate3d(${((a - 1) * 100).toFixed(2)}%,0,0)` : ''); T.set(cordIn, 'transform', a < 1 ? `translate3d(${((1 - a) * 100).toFixed(2)}%,0,0)` : '');
+    T.set(car, 'opacity', b > 0 ? 1 : 0); T.set(car, 'transform', `translate3d(${(b * 72).toFixed(2)}%,0,0)`); });
+  const beam = $('.beam'), four = $('.call4');
+  T.add(four, s => { if (s.phone) T.set(beam, 'transform', `translate3d(0,${(s.map(.8, .1) * 90).toFixed(1)}%,0)`); });
+
+  /* three of the six are on tonight */
+  const lamps = $$('.lamps i.l'); T.add($('.lamps'), s => { const p = s.map(.88, .45) * 3; lamps.forEach((l, i) => T.set(l, 'scale', s.calm ? '' : (.86 + .14 * T.clamp(p - i)).toFixed(3))); lamps.forEach((l, i) => l.style.setProperty('--o', s.calm ? 1 : T.clamp(p - i).toFixed(2))); });
+
+  /* the road round the city closes */
+  const ring = $('.ringbox .dr'), van = $('.van'), full = ring.getTotalLength(), qs = $$('.qa > *');
+  T.add($('.area'), s => { const p = s.calm ? 1 : T.clamp((s.y + s.vh * .85 - s.top) / (s.h * .92)), at = ring.getPointAtLength(p * full); T.set(ring, 'strokeDashoffset', (1 - p).toFixed(4)); T.set(van, 'transform', `translate(${(at.x - 300).toFixed(1)}px,${(at.y - 22).toFixed(1)}px)`); });
+  /* reviews and answers come in from the side they are read from */
+  [...$$('.said > *'), ...qs].forEach(q => T.add(q, s => { const p = s.map(1, .62); T.set(q, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(${((1 - T.ease(p)) * 90).toFixed(1)}px,0,0)`); }));
+
+  /* the last drop */
+  const last = $('.last'), fall = $('.fall'), r = $('.pool .r'), call = $('.call'), shot = $('.last img'), numb = $('.numb'); let far = 200;
+  T.measured(() => { const w = last.offsetWidth, h = last.offsetHeight, ph = innerWidth < 768, iw = ph ? 860 : 2000, ih = ph ? 1003 : 1333, k = Math.max(w / iw, h / ih), px = ph ? .5 : .6, py = ph ? .5 : .4;
+    const x = (w - iw * k) * px + (ph ? .393 : .4545) * iw * k, y = (h - ih * k) * py + (ph ? .561 : .478) * ih * k; call.style.setProperty('--dx', x.toFixed(1) + 'px'); call.style.setProperty('--dy', y.toFixed(1) + 'px'); far = h - y - (ph ? 14 : 34); call.style.setProperty('--fy', far.toFixed(0) + 'px'); });
+  T.add(last, s => { const p = s.map(.42, -.18), d = T.part(p, .1, .7), q = T.part(p, .68, 1); if (s.calm) { T.set(fall, 'opacity', 0); return; }
+    T.set(fall, 'opacity', d > 0 && d < 1 ? 1 : 0); T.set(fall, 'transform', `translate3d(0,${(d * d * far).toFixed(1)}px,0)`); T.set(r, 'opacity', q > 0 && q < 1 ? (1 - q).toFixed(2) : 0); T.set(r, 'transform', `scale(${(.1 + q * 1.5).toFixed(3)},${(.2 + q * .8).toFixed(3)})`); });
+
+  T.add(last, s => { const p = s.map(1, -.1); T.set(shot, 'transform', s.calm || s.phone ? '' : `scale(${(1.16 - p * .16).toFixed(4)})`); });
+  T.add(numb, s => { const p = s.map(1, .55); T.set(numb, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - T.ease(p)) * 60).toFixed(1)}px,0)`); });
+
+  T.cover($('.prices'), $('.jobs'));
+  T.rise($('.how')); T.rise($('.crew'), .1); T.rise($('.area'), .12); T.rise($('.prices'), .16);
+})();
+</script>
+</body>
+</html>

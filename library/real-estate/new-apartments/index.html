@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-copy="site.title">Kilnfold Yard: 48 new apartments in Utrecht</title>
+<meta data-copy-content="site.description" name="description" content="A development of 48 apartments on a former brickworks in Utrecht, four floors high, with the original kiln kept in the middle of the courtyard.">
+<meta name="theme-color" content="#ECEDEB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23A23A22' d='M12 2h8l3 20H9z'/%3E%3Cpath fill='%231E2123' d='M3 21h26v9h-8v-3a5 5 0 0 0-10 0v3H3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600&family=Rokkitt:wght@500;600&display=swap">
+<link rel="preload" as="image" href="assets/kiln.webp" media="(min-width:768px)"><link rel="preload" as="image" href="assets/kiln-phone.webp" media="(max-width:767px)">
+<style>
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--ground:#ECEDEB;--surface:#F8F8F6;--floor:#DEDFDD;--ink:#1E2123;--ink-2:#50565A;--rule:#C6C9C7;--accent:#A23A22;--accent-deep:#87301C;--on-accent:#FFFFFF;--on-ink:#ECEDEB;--on-ink-2:#AEB4B6;
+--display:"Rokkitt","Rockwell","Roboto Slab",serif;--body:"Albert Sans","Avenir Next",sans-serif;--bar:64px;--pad:clamp(20px,5vw,76px);--ease:cubic-bezier(.2,.7,.2,1)}
+html{background:var(--ground);scroll-padding-top:var(--bar)}
+body{font:400 17px/1.55 var(--body);color:var(--ink);background:var(--ground);-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--ground)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{background:var(--ink);color:var(--on-ink)}
+h1,h2,h3,.big{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:.94;text-wrap:balance}
+h2{font-size:clamp(44px,6.1vw,88px)}
+h3{font-size:clamp(25px,2.1vw,31px);line-height:1.06;letter-spacing:-.012em}
+p{text-wrap:pretty;max-width:60ch}
+.wrap{padding:0 var(--pad);max-width:1560px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s,transform .15s var(--ease)}
+.btn:active{transform:translateY(1px)}
+.txt{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--accent)}
+@media(hover:hover){.btn:hover{background:var(--accent-deep)}.txt:hover{text-decoration-color:var(--ink)}}
+.quote p{font:500 clamp(24px,2.1vw,30px)/1.18 var(--display);letter-spacing:-.01em}
+.quote cite{display:block;margin-top:12px;font-style:normal;color:var(--ink-2);font-size:16px}
+.small{font-size:15px;color:var(--ink-2);line-height:1.45}
+
+/* the bar */
+.bar{position:sticky;top:0;z-index:20;height:var(--bar);background:var(--ground);border-bottom:1px solid var(--rule)}
+.bar .wrap{height:100%;display:flex;align-items:center;gap:28px}
+.name{font:600 26px/1 var(--display);letter-spacing:-.02em;text-decoration:none;min-height:44px;display:flex;align-items:center;margin-right:auto}
+#menu ul{display:flex;gap:4px}
+#menu a{display:flex;align-items:center;min-height:44px;padding:0 13px;text-decoration:none;font-size:16px}
+#menu a span{background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;padding:3px 0;transition:background-size .25s var(--ease)}
+#menu a[aria-current] span{background-size:100% 2px}
+@media(hover:hover){#menu a:hover span{background-size:100% 2px}}
+[data-menu-btn]{align-items:center;gap:10px;min-height:44px;padding:0 14px;background:none;border:1px solid var(--ink);font-weight:600;cursor:pointer}
+[data-menu-btn] i{width:16px;height:8px;border:solid var(--ink);border-width:2px 0}
+@media(max-width:999px){.name{min-width:0;font-size:24px}[data-menu-btn]{flex:none}
+#menu{background:var(--ground);padding:18px var(--pad) 40px}#menu ul{flex-direction:column;gap:0}#menu a{font:600 36px/1 var(--display);min-height:68px;padding:0;border-bottom:1px solid var(--rule)}}
+
+/* 1 the kiln and the homes round it */
+#top{height:calc(100svh + 120vh)}
+.stage{--u:min(calc(100vw / 1440),calc((100svh - 64px) / 836));position:sticky;top:var(--bar);height:calc(100svh - var(--bar));overflow:hidden;background:linear-gradient(var(--ground) 86%,var(--floor) 86%)}
+.copy{position:absolute;z-index:3;left:50%;top:calc(50*var(--u));width:calc(1340*var(--u));margin-left:calc(-670*var(--u));display:grid;grid-template-columns:1fr 1fr;column-gap:calc(330*var(--u))}
+.copy h1{grid-column:1/-1;display:grid;grid-template-columns:subgrid;font-size:calc(98*var(--u));line-height:.9}
+.copy h1 span:first-child,.lede{text-align:right;justify-self:end}
+.copy h1 span:last-child{margin-right:-1em}
+.lede{margin-top:calc(24*var(--u));max-width:25em;font-size:max(16px,calc(18*var(--u)));line-height:1.45}
+.acts{margin-top:calc(26*var(--u));display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;align-self:start}
+.scene{position:absolute;inset:0}
+.scene img{position:absolute;max-width:none}
+.kiln{z-index:2;width:calc(434*var(--u));height:calc(695*var(--u));left:calc(50% - 217*var(--u));bottom:calc(96*var(--u))}
+.lay{position:absolute;overflow:hidden}
+.lay img{inset:0;width:100%;height:100%}
+.clip{position:absolute;inset:0;overflow:hidden;transform:translateY(75%)}
+.clip img{transform:translateY(-75%)}
+.edge{position:absolute;left:0;right:0;top:-2%;height:2.1%;transform:translateY(3500%);background:repeating-linear-gradient(90deg,#c3c6c3 0 9%,transparent 9% 11%,#d0d2cf 11% 19%,transparent 19% 33%)}
+.wing{width:calc(276*var(--u));height:calc(320*var(--u));bottom:calc(84*var(--u))}
+.wing.l{left:calc(50% - 708*var(--u))}.wing.r{left:calc(50% + 432*var(--u))}
+.back{width:calc(204*var(--u));height:calc(236.6*var(--u));bottom:calc(117*var(--u))}
+.back.l{left:calc(50% - 432*var(--u))}.back.r{left:calc(50% + 228*var(--u))}
+.back .clip img{filter:none;opacity:.86}
+.roof{position:absolute;height:calc(11*var(--u));background:var(--ink-2);opacity:0}
+.roof.wl{width:calc(292*var(--u));left:calc(50% - 716*var(--u));bottom:calc(404*var(--u))}.roof.wr{width:calc(292*var(--u));left:calc(50% + 424*var(--u));bottom:calc(404*var(--u))}
+.roof.bl{width:calc(204*var(--u));left:calc(50% - 432*var(--u));bottom:calc(353*var(--u));background:#7c8284}.roof.br{width:calc(204*var(--u));left:calc(50% + 228*var(--u));bottom:calc(353*var(--u));background:#7c8284}
+.band{position:absolute;z-index:3;left:50%;bottom:calc(18*var(--u));width:calc(1340*var(--u));margin-left:calc(-670*var(--u));display:flex;justify-content:space-between;align-items:baseline;gap:30px}
+.band b{font:600 max(20px,calc(26*var(--u)))/1.1 var(--display);letter-spacing:-.01em}
+.band p{font-size:15px;color:var(--ink-2)}
+@media(prefers-reduced-motion:no-preference) and (min-width:768px){
+ .lay .clip{animation:first-a 1.5s steps(12) .25s backwards}.lay .clip img{animation:first-b 1.5s steps(12) .25s backwards}.lay .edge{animation:first-e 1.5s steps(12) .25s backwards}
+ .wing .clip,.wing .clip img,.wing .edge{animation-delay:.6s}}
+@keyframes first-a{from{transform:translateY(100%)}to{transform:translateY(75%)}}@keyframes first-b{from{transform:translateY(-100%)}to{transform:translateY(-75%)}}@keyframes first-e{from{transform:translateY(4700%)}to{transform:translateY(3500%)}}
+.calm #top,html:not(.js) #top{height:auto}.calm .stage,html:not(.js) .stage{position:relative;top:0}
+.calm .clip,.calm .clip img,html:not(.js) .clip,html:not(.js) .clip img{transform:none}.calm .edge,html:not(.js) .edge{display:none}.calm .roof,html:not(.js) .roof{opacity:1}
+
+/* 2 the yard */
+.sec{padding:clamp(76px,9vw,136px) 0}#buying h2{letter-spacing:-.012em}#buying{padding-top:clamp(20px,2vw,30px)}
+.yard-top{display:grid;grid-template-columns:7fr 5fr;gap:24px 60px;align-items:end}
+.yard-top>p{font-size:clamp(18px,1.45vw,21px)}
+.wall{margin:clamp(36px,4.6vw,68px) 0 14px;position:relative;aspect-ratio:1370/680;max-height:78vh;width:100%;overflow:hidden}
+.course{position:absolute;left:0;right:0;overflow:hidden}
+.course img{position:absolute;left:-7%;width:114%;max-width:none}
+.yard-facts{display:grid;grid-template-columns:5fr 4fr 4fr;gap:44px 60px;margin-top:clamp(44px,5vw,76px)}
+.yard-facts h3+p{margin-top:12px}.yard-facts>div>*+h3{margin-top:36px}
+.shared li{padding:14px 0;border-top:1px solid var(--rule)}.shared li:last-child{border-bottom:1px solid var(--rule)}
+
+/* 3 the apartments, all to one scale */
+.apts{background:var(--floor)}
+.apts-head{display:grid;grid-template-columns:7fr 5fr;gap:24px 60px;align-items:end;margin-bottom:clamp(44px,5vw,76px)}
+.plans{display:grid;grid-template-columns:52fr 76fr 104fr;gap:clamp(24px,3vw,46px)}
+.plan-box{position:relative;overflow:hidden}
+.plan-box svg{width:100%;height:auto;overflow:hidden}
+.tape{fill:none;stroke:var(--ink);stroke-width:7}.tape.in{stroke-width:5}.thin{fill:none;stroke:var(--ink-2);stroke-width:1.6}.fit{fill:var(--ground);stroke:var(--ink-2);stroke-width:1.6}
+.floor{fill:var(--surface)}.move{stroke:var(--accent);stroke-width:6;stroke-dasharray:14 7;fill:none}
+.apt h3{margin-top:22px;font-size:clamp(25px,1.95vw,31px)}
+.apt .price{font:600 clamp(27px,2.55vw,40px)/1 var(--display);letter-spacing:0;margin-top:12px}
+.apt dl{margin-top:14px}.apt dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;border-top:1px solid #bfc3c0;padding:9px 0}.apt dt{color:var(--ink-2)}.apt dd{font-weight:600}
+.stock{display:grid;gap:4px;margin-top:16px}.stock i{height:15px;background:#c2c6c3}.stock i.on{background:var(--accent)}
+.apts-foot{display:grid;grid-template-columns:5fr 4fr 4fr;gap:44px 60px;margin-top:clamp(52px,6vw,90px)}
+.apts-foot h3+p{margin-top:12px}.key{display:inline-block;width:42px;border-top:5px dashed var(--accent);vertical-align:middle;margin-right:10px}
+
+/* 4 the timeline, laid in bond */
+.bond{margin-top:clamp(40px,5vw,72px);display:grid;gap:10px;overflow:hidden;padding:0 var(--pad)}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:10px;min-height:clamp(150px,13.5vw,204px)}.row:nth-child(even){grid-template-columns:1fr 2fr}
+.brick{background:var(--surface);border:1px solid var(--rule);padding:clamp(20px,2.2vw,34px);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.brick h3{font-size:clamp(34px,4vw,60px);line-height:.92;letter-spacing:-.025em}.brick p{font-size:18px}
+.brick.done{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.half{position:relative;overflow:hidden;border:1px solid var(--rule)}.half img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.half svg{position:absolute;inset:0;width:100%;height:100%}
+.time-note{margin-top:28px;display:grid;grid-template-columns:2fr 1fr;gap:20px 60px}
+
+/* 5 buying */
+.buy{display:grid;grid-template-columns:6fr 6fr;gap:56px clamp(40px,6vw,100px)}
+.buy h2+p{margin-top:24px;font-size:clamp(18px,1.45vw,21px)}
+.layers{margin-top:clamp(36px,4vw,60px);overflow:hidden}.layers svg{width:100%;height:auto;overflow:visible}
+.buy .quote{margin-top:26px}
+.terms>div{border-top:2px solid var(--ink);padding:18px 0 32px}.terms h3{margin-bottom:12px}.terms li{padding:5px 0}
+
+/* 6 visit */
+.visit{padding-top:clamp(40px,5vw,80px)}
+.visit .big{font-size:clamp(56px,10.6vw,160px);line-height:.84}
+.visit .pre{font:500 clamp(24px,2.5vw,36px)/1.15 var(--display);margin-bottom:18px;max-width:none}
+.boots{display:flex;justify-content:space-between;gap:12px;margin-top:clamp(36px,4vw,60px);border-bottom:2px solid var(--ink);padding:0 2px;overflow:hidden}
+.boots svg{width:clamp(74px,9vw,136px);height:auto;flex:none}
+.visit-info{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 60px;margin-top:26px}
+.visit-info h3{margin-bottom:8px}
+form{margin-top:clamp(48px,6vw,84px);display:grid;grid-template-columns:1fr 1fr 1.5fr auto;gap:26px 28px;align-items:start}
+.f label{font-weight:600;display:block}
+.f input,.f textarea{width:100%;height:56px;margin-top:8px;background:var(--surface);border:1px solid var(--ink-2);border-radius:0;padding:14px 14px;font-size:17px;line-height:1.5;resize:vertical;caret-color:var(--accent)}
+.f [aria-invalid]{border:2px solid var(--accent)}.err{color:var(--accent);font-size:15px;margin-top:6px}.err:empty{display:none}
+form .btn{height:56px;margin-top:34px}
+.form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}.form-foot a{display:inline-flex;align-items:center;min-height:44px}
+
+/* 7 evening */
+.evening{background:var(--ink);color:var(--on-ink);margin-top:clamp(84px,10vw,150px)}
+.night{--u:min(calc(100vw / 1440),1.15px);position:relative;height:calc(620*var(--u));overflow-x:clip}
+.night img{position:absolute;max-width:none}
+.night .kiln{width:calc(434*var(--u));height:calc(695*var(--u));left:calc(50% - 217*var(--u));bottom:0;z-index:1}
+.night .homes{position:absolute;bottom:0;width:calc(276*var(--u));height:calc(320*var(--u))}
+.night .homes>img{inset:0;width:100%;height:100%}
+.night .clip{transform:none}.night .clip img{inset:0;width:100%;height:100%;transform:none}
+.night .h1{left:calc(50% - 748*var(--u))}.night .h2{left:calc(50% - 472*var(--u))}.night .h3{left:calc(50% + 196*var(--u))}.night .h4{left:calc(50% + 472*var(--u))}
+.where{position:absolute;z-index:2;top:calc(92*var(--u));left:50%;width:calc(1340*var(--u));margin-left:calc(-670*var(--u));display:grid;grid-template-columns:1fr 1fr;column-gap:calc(300*var(--u));font-size:calc(70*var(--u));white-space:nowrap}
+.where span:first-child{text-align:right}
+footer{border-top:1px solid #3b4144;padding:34px 0 40px}
+footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:16px 60px;align-items:start}
+footer .name{color:var(--on-ink)}footer p{color:var(--on-ink-2);font-size:15px}footer a{text-underline-offset:4px}footer p a{display:inline-block;padding:12px 0;margin:-12px 0}
+footer :focus-visible{outline-color:var(--on-ink)}
+
+@media(max-width:1150px) and (min-width:768px){form{grid-template-columns:1fr 1fr}form .f:nth-child(3){grid-column:1/-1}form .btn{margin-top:0;justify-self:start}.apts-foot,.yard-facts{grid-template-columns:1fr 1fr}#menu a{padding:0 9px}}
+@media(max-width:767px){
+ body{font-size:17px}h2{font-size:clamp(42px,12.4vw,54px)}
+ #top{height:calc(100svh + 80svh)}
+ .stage{display:flex;flex-direction:column;background:var(--ground);min-height:540px}
+ .copy{position:relative;left:0;top:0;width:auto;margin:0;padding:22px var(--pad) 0;display:block;text-align:center}
+ .copy h1{display:block;font-size:min(12.6vw,7.4svh)}.copy h1 span{display:block}.copy h1 span:first-child,.copy h1 span:last-child{margin:0;text-align:center;justify-self:auto;width:100%}
+ .lede{text-align:center;margin:14px auto 0;max-width:34ch}.acts{justify-content:center;margin-top:16px;gap:0 20px}
+ .scene{position:relative;inset:auto;flex:1;min-height:150px;container-type:size;margin-top:6px;background:linear-gradient(transparent 90%,var(--floor) 90%)}
+ .scene .wing,.roof.wl,.roof.wr{display:none}
+ .kiln{--k:min(92cqh,118vw);height:var(--k);width:calc(var(--k)*.6244);left:calc(50% - var(--k)*.3122);bottom:0}
+ .back,.back.l,.back.r{--k:min(92cqh,118vw);--h:calc(var(--k)*.62);height:var(--h);width:calc(var(--h)*.8625);bottom:3cqh}
+ .back.l{left:calc(50% - var(--k)*.3 - var(--h)*.8625)}.back.r{left:calc(50% + var(--k)*.3)}.back .clip img{opacity:1}
+ .roof.bl,.roof.br{--k:min(92cqh,118vw);--h:calc(var(--k)*.62);height:6px;width:calc(var(--h)*.8625);bottom:calc(3cqh + var(--h))}
+ .roof.bl{left:calc(50% - var(--k)*.3 - var(--h)*.8625)}.roof.br{left:calc(50% + var(--k)*.3)}
+ .band{position:relative;left:0;bottom:0;margin:0;width:auto;display:block;padding:10px 12px 14px;text-align:center;background:var(--floor)}.band b{font-size:21px}.band p{font-size:14px;line-height:1.35;margin:2px auto 0}.band b+b{display:none}
+ .yard-top,.yard-facts,.apts-head,.apts-foot,.buy,.time-note,.visit-info{grid-template-columns:1fr}
+ .wall{aspect-ratio:1/1;margin-left:calc(-1*var(--pad));width:calc(100% + 2*var(--pad))}.course img{width:auto;height:var(--ih);left:-30%}
+ .plans{grid-template-columns:1fr;gap:56px}.plan-box{width:100%}.apt:nth-child(1) .plan-box{width:50%}.apt:nth-child(2) .plan-box{width:73.1%}
+ .stock i{height:18px}
+ .row,.row:nth-child(even){grid-template-columns:3.4fr 1fr;min-height:158px}.row:nth-child(even){grid-template-columns:1fr 3.4fr}.brick p{font-size:17px}
+ .boots{gap:0;justify-content:space-between}.boots svg{width:29%}.boots svg:nth-child(n+4){display:none}
+ form{grid-template-columns:1fr}form .btn{margin-top:0;width:100%}
+ .f textarea{height:112px}
+ .night{--u:calc(100vw / 560);height:calc(760*var(--u));overflow:hidden}.night .h1,.night .h4{display:none}.night .h2{left:calc(50% - 452*var(--u))}.night .h3{left:calc(50% + 176*var(--u))}
+ .where{position:relative;top:0;left:0;margin:0;width:auto;display:block;text-align:center;padding:calc(56*var(--u)) 0 0;font-size:calc(58*var(--u))}.where span{display:block}.where span:first-child{text-align:center}
+ .night .kiln{width:calc(334*var(--u));height:calc(535*var(--u));left:calc(50% - 167*var(--u))}
+ footer .wrap{grid-template-columns:1fr}}
+
+/* phones: the browser runs every move from the scroll */
+.native #top{view-timeline:--top block;view-timeline-inset:0}
+.native .lay .clip{animation:lay-a steps(36) both;animation-timeline:--top;animation-range:contain 0% contain 82%}
+.native .lay .clip img{animation:lay-b steps(36) both;animation-timeline:--top;animation-range:contain 0% contain 82%}
+.native .lay .edge{animation:lay-e steps(36) both;animation-timeline:--top;animation-range:contain 0% contain 82%}
+.native .roof{animation:lay-r linear both;animation-timeline:--top;animation-range:contain 78% contain 94%}
+.native .grow{position:absolute;inset:0;animation:grow 1.3s steps(12) .2s backwards}
+@keyframes lay-a{from{transform:translateY(75%)}to{transform:none}}@keyframes lay-b{from{transform:translateY(-75%)}to{transform:none}}@keyframes lay-e{from{transform:translateY(3500%)}to{transform:translateY(-120%)}}
+@keyframes lay-r{from{transform:translateY(-34px);opacity:0}to{transform:none;opacity:1}}@keyframes grow{from{transform:translateY(25%)}to{transform:none}}
+.native .course{animation:slide-l linear both;animation-timeline:view();animation-range:entry 0% cover 48%}.native .course:nth-child(even){animation-name:slide-r}
+@keyframes slide-l{from{transform:translateX(-16%)}to{transform:none}}@keyframes slide-r{from{transform:translateX(16%)}to{transform:none}}
+.native .plan-box .un{animation:wipe-a linear both;animation-timeline:view();animation-range:entry 30% cover 46%}.native .plan-box .un svg{animation:wipe-b linear both;animation-timeline:view();animation-range:entry 30% cover 46%}
+.un{overflow:hidden}
+@keyframes wipe-a{from{transform:translateX(-100%)}to{transform:none}}@keyframes wipe-b{from{transform:translateX(100%)}to{transform:none}}
+.native .row{animation:slide-l linear both;animation-timeline:view();animation-range:entry 0% cover 40%}.native .row:nth-child(even){animation-name:slide-r}
+.native .layers{view-timeline:--layers block}.native .layers g[data-l]{animation:apart linear both;animation-timeline:--layers;animation-range:entry 70% cover 58%}
+@keyframes apart{from{transform:translateX(var(--in))}to{transform:none}}
+.native .boots{view-timeline:--boots block}.native .boots svg{animation:step linear both;animation-timeline:--boots;animation-range:entry 0% cover calc(34% + var(--n)*5%)}
+@keyframes step{from{transform:translateX(70vw)}to{transform:none}}
+.native .night{view-timeline:--night block}.native .night .clip{animation:lit-a steps(4) both;animation-timeline:--night;animation-range:entry 35% entry 100%}.native .night .clip img{animation:lit-b steps(4) both;animation-timeline:--night;animation-range:entry 35% entry 100%}
+@keyframes lit-a{from{transform:translateY(100%)}to{transform:none}}@keyframes lit-b{from{transform:translateY(-100%)}to{transform:none}}
+</style>
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the main content</a>
+<header class="bar"><div class="wrap">
+ <a data-copy="site.link_2" class="name" href="#top" translate="no">Kilnfold Yard</a>
+ <nav data-copy-aria-label="site.nav_aria_label" id="menu" data-nav aria-label="Main"><ul>
+  <li><a href="#yard"><span data-copy="site.span">The yard</span></a></li><li><a href="#apartments"><span data-copy="site.span_2">Apartments</span></a></li><li><a href="#timeline"><span data-copy="site.span_3">Timeline</span></a></li><li><a href="#buying"><span data-copy="site.span_4">Buying</span></a></li><li><a href="#visit"><span data-copy="site.span_5">Visit</span></a></li>
+ </ul></nav>
+ <button type="button" data-menu-btn aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span data-copy="site.span_6">Menu</span></button>
+</div></header>
+<main id="main">
+
+<!-- section:top -->
+<section id="top" data-section="top" data-signature>
+ <div class="stage">
+  <div class="copy">
+   <h1><span data-copy="top.span">48 homes built</span> <span data-copy="top.span_2">round an old brick kiln.</span></h1>
+   <p data-copy="top.lede" class="lede">A development of 48 apartments on a former brickworks in Utrecht, four floors high, with the original kiln kept in the middle of the courtyard.</p>
+   <div class="acts"><a data-copy="top.button" class="btn" data-action="primary" href="#visit">Book a show apartment visit</a><a data-copy="top.link" class="txt" href="#apartments">See what is still available</a></div>
+  </div>
+  <div data-copy-aria-label="top.div_aria_label" class="scene" role="img" aria-label="A brick kiln and its chimney stand still while four floors of apartments are laid round them, course by course.">
+   <div class="lay back l" data-lay=".0"><div class="grow"><img src="assets/homes-line.webp" alt="" width="640" height="742"><div class="clip"><img src="assets/homes.webp" alt="" width="828" height="960"></div><i class="edge"></i></div></div>
+   <div class="lay back r" data-lay=".08"><div class="grow"><img src="assets/homes-line.webp" alt="" width="640" height="742"><div class="clip"><img src="assets/homes.webp" alt="" width="828" height="960"></div><i class="edge"></i></div></div>
+   <div class="lay wing l" data-lay=".16"><div class="grow"><img src="assets/homes-line.webp" alt="" width="640" height="742"><div class="clip"><img src="assets/homes.webp" alt="" width="828" height="960"></div><i class="edge"></i></div></div>
+   <div class="lay wing r" data-lay=".24"><div class="grow"><img src="assets/homes-line.webp" alt="" width="640" height="742"><div class="clip"><img src="assets/homes.webp" alt="" width="828" height="960"></div><i class="edge"></i></div></div>
+   <i class="roof bl"></i><i class="roof br"></i><i class="roof wl"></i><i class="roof wr"></i>
+   <picture><source media="(max-width:767px)" srcset="assets/kiln-phone.webp"><img class="kiln" src="assets/kiln.webp" alt="" width="900" height="1441" fetchpriority="high"></picture>
+  </div>
+  <div class="band"><b data-copy="top.b">18 of 48 available, 30 reserved</b><p data-copy="top.text">The homes are drawn; the chimney is a stand-in.</p></div>
+ </div>
+</section>
+<!-- /section:top -->
+
+<!-- section:yard -->
+<div class="pair"><section id="yard" data-section="yard" class="sec hold"><div class="wrap">
+ <div class="yard-top"><h2 data-copy="yard.title">The kiln is also a very good room</h2>
+ <p data-copy="yard.text">For about a century, clay came in at one end of this yard and bricks went out at the other. We are using some of them to build the garden walls.</p></div>
+ <div data-copy-aria-label="yard.div_aria_label" class="wall" role="img" aria-label="Old red bricks in pale mortar, sliding into place course by course">
+  <div class="course" style="top:0;height:29.8%"><img src="assets/bricks.webp" alt="" loading="lazy" width="1370" height="792" data-y="0"></div>
+  <div class="course" style="top:29.6%;height:15.2%"><img src="assets/bricks.webp" alt="" loading="lazy" width="1370" height="792" data-y=".296"></div>
+  <div class="course" style="top:44.6%;height:27.2%"><img src="assets/bricks.webp" alt="" loading="lazy" width="1370" height="792" data-y=".446"></div>
+  <div class="course" style="top:71.6%;height:28.6%"><img src="assets/bricks.webp" alt="" loading="lazy" width="1370" height="792" data-y=".716"></div>
+ </div>
+ <p data-copy="yard.text_2" class="small">Stand-in photo: these are not the yard’s own bricks.</p>
+ <div class="yard-facts">
+  <div><h3 data-copy="yard.heading">Are the bricks from the site?</h3><p data-copy="yard.text_3">Some are. We cleaned and kept 61,000 of them for the courtyard walls and paths.</p>
+   <h3 data-copy="yard.heading_2">Why keep the kiln?</h3><p data-copy="yard.text_4">It is the reason there was ever anything here.</p></div>
+  <ul class="shared"><li data-copy="yard.item">The kiln: a workroom with ten tables and a long bench, open to residents all day</li><li data-copy="yard.item_2">Courtyard garden, 900&nbsp;m²</li><li data-copy="yard.item_3">Two guest rooms, €45 a night</li><li data-copy="yard.item_4">20 parking spaces, bought separately at €32,000</li></ul>
+  <div><blockquote class="quote"><p data-copy="yard.text_5">“My grandfather stacked bricks here. Now I’ll have a desk in the kiln.”</p><cite data-copy="yard.cite">Willemijn B., ground floor</cite></blockquote></div>
+ </div>
+</div><i class="dim" aria-hidden="true"></i></section>
+<!-- /section:yard -->
+
+<!-- section:apartments -->
+<section id="apartments" data-section="apartments" class="sec apts over"><div class="wrap">
+ <div class="apts-head"><h2 data-copy="apartments.title">Three sizes, taped out at one scale</h2>
+ <blockquote class="quote"><p data-copy="apartments.text">“We chose ours from a floor plan taped out at full size on a warehouse floor. You could walk through the walls.”</p><cite data-copy="apartments.cite">Jasmijn and Pieter, second floor</cite></blockquote></div>
+ <div class="plans">
+  <article class="apt"><div class="plan-box"><div class="un"><svg viewBox="0 0 268 384" aria-hidden="true"><rect class="floor" x="4" y="4" width="260" height="320"/><path class="thin" d="M8 328v48h252v-48" stroke-dasharray="6 5"/>
+   <rect class="fit" x="22" y="196" width="72" height="96"/><path class="thin" d="M22 220h72"/><path class="fit" d="M136 10h122v30H136z"/><circle class="thin" cx="160" cy="25" r="7"/><circle class="thin" cx="182" cy="25" r="7"/><rect class="fit" x="170" y="104" width="56" height="36"/><rect class="fit" x="146" y="250" width="94" height="38"/><rect class="fit" x="14" y="14" width="34" height="66"/><circle class="fit" cx="94" cy="26" r="11"/>
+   <path class="tape" d="M4 4h260v320H4z"/><path class="tape in" d="M120 4v64M120 104v36M4 112h116M120 178v146"/><path class="thin" d="M120 68a36 36 0 0 0-36 36h36M120 140a38 38 0 0 0-38 38h38"/></svg></div></div>
+   <h3 data-copy="apartments.heading">One bedroom, 52&nbsp;m²</h3><p data-copy="apartments.text_2" class="price">from €365,000</p><dl><div><dt data-copy="apartments.term">In the plan</dt><dd data-copy="apartments.detail">14</dd></div><div><dt data-copy="apartments.term_2">Still available</dt><dd data-copy="apartments.detail_2">5</dd></div><div><dt data-copy="apartments.term_3">Monthly owners’ charge</dt><dd data-copy="apartments.detail_3">€156</dd></div></dl><div class="stock" data-n="14,5" aria-hidden="true"></div></article>
+  <article class="apt"><div class="plan-box"><div class="un"><svg viewBox="0 0 388 384" aria-hidden="true"><rect class="floor" x="4" y="4" width="380" height="320"/><path class="thin" d="M8 328v48h372v-48" stroke-dasharray="6 5"/>
+   <rect class="fit" x="22" y="206" width="78" height="96"/><path class="thin" d="M22 230h78"/><rect class="fit" x="300" y="212" width="66" height="92"/><path class="thin" d="M300 236h66"/><path class="fit" d="M210 10h168v30H210z"/><circle class="thin" cx="300" cy="25" r="7"/><circle class="thin" cx="322" cy="25" r="7"/><rect class="fit" x="232" y="92" width="86" height="40"/><rect class="fit" x="146" y="262" width="72" height="38"/><rect class="fit" x="14" y="14" width="34" height="72"/><circle class="fit" cx="102" cy="26" r="11"/>
+   <path class="tape" d="M4 4h380v320H4z"/><path class="tape in" d="M128 4v70M128 112v52M4 122h124M128 202v122M266 172h118"/><path class="thin" d="M128 74a38 38 0 0 0-38 38h38M128 164a38 38 0 0 0-38 38h38"/><path class="move" data-wall="-30" d="M268 172v152"/></svg></div></div>
+   <h3 data-copy="apartments.heading_2">Two bedrooms, 76&nbsp;m²</h3><p data-copy="apartments.text_3" class="price">from €495,000</p><dl><div><dt data-copy="apartments.term_4">In the plan</dt><dd data-copy="apartments.detail_4">22</dd></div><div><dt data-copy="apartments.term_5">Still available</dt><dd data-copy="apartments.detail_5">9</dd></div><div><dt data-copy="apartments.term_6">Monthly owners’ charge</dt><dd data-copy="apartments.detail_6">€228</dd></div></dl><div class="stock" data-n="22,9" aria-hidden="true"></div></article>
+  <article class="apt"><div class="plan-box"><div class="un"><svg viewBox="0 0 528 384" aria-hidden="true"><rect class="floor" x="4" y="4" width="520" height="320"/><path class="thin" d="M8 328v48h512v-48" stroke-dasharray="6 5"/>
+   <rect class="fit" x="20" y="210" width="78" height="96"/><path class="thin" d="M20 234h78"/><rect class="fit" x="150" y="214" width="66" height="92"/><path class="thin" d="M150 238h66"/><rect class="fit" x="438" y="14" width="68" height="92"/><path class="thin" d="M438 38h68"/><path class="fit" d="M190 10h176v30H190z"/><circle class="thin" cx="280" cy="25" r="7"/><circle class="thin" cx="302" cy="25" r="7"/><rect class="fit" x="250" y="92" width="96" height="42"/><rect class="fit" x="306" y="262" width="120" height="38"/><path class="fit" d="M474 196h34v104h-34z"/><rect class="fit" x="14" y="14" width="36" height="78"/><circle class="fit" cx="108" cy="26" r="11"/>
+   <path class="tape" d="M4 4h520v320H4z"/><path class="tape in" d="M134 4v70M134 112v14M4 126h130M4 176h52M94 176h84M216 176h34M130 176v148M400 4v46M400 88v58h124"/><path class="thin" d="M134 74a38 38 0 0 0-38 38h38M94 176a38 38 0 0 0-38-38v38M216 176a38 38 0 0 0-38-38v38M400 50a38 38 0 0 0-38 38h38"/><path class="move" data-wall="26" d="M250 176v148"/></svg></div></div>
+   <h3 data-copy="apartments.heading_3">Three bedrooms, 104&nbsp;m²</h3><p data-copy="apartments.text_4" class="price">from €660,000</p><dl><div><dt data-copy="apartments.term_7">In the plan</dt><dd data-copy="apartments.detail_7">12</dd></div><div><dt data-copy="apartments.term_8">Still available</dt><dd data-copy="apartments.detail_8">4</dd></div><div><dt data-copy="apartments.term_9">Monthly owners’ charge</dt><dd data-copy="apartments.detail_9">€312</dd></div></dl><div class="stock" data-n="12,4" aria-hidden="true"></div></article>
+ </div>
+ <div class="apts-foot">
+  <div><h3 data-copy="apartments.heading_4">Can I change the layout?</h3><p data-copy="apartments.text_5"><span class="key" aria-hidden="true"></span>Until 1&nbsp;September 2027 you can move or leave out the walls marked on your plan.</p></div>
+  <p data-copy="apartments.text_6">All 48 apartments can be reached by lift without steps. Six two-bedroom apartments have wider doors and a level shower.</p>
+  <div><p data-copy="apartments.text_7" class="small">These plans are sketches. One small brick is one home; a red brick is still available.</p><a data-copy="apartments.link" class="txt" href="https://kilnfoldyard.example/floor-plans">See the floor plans</a></div>
+ </div>
+</div></section></div>
+<!-- /section:apartments -->
+
+<!-- section:timeline -->
+<section id="timeline" data-section="timeline" class="sec"><div>
+ <div class="wrap"><h2 data-copy="timeline.title">Keys are planned for spring 2028</h2></div>
+ <ol class="bond wrap">
+  <li class="row"><div class="brick done"><h3 data-copy="timeline.heading">September 2026</h3><p data-copy="timeline.text">Building began.</p></div><div class="half"><img data-copy-alt="timeline.img_alt" src="assets/concrete.webp" alt="Two builders in boots pouring wet concrete over steel" loading="lazy" width="1000" height="427" style="object-position:58% 20%"></div></li>
+  <li class="row"><div class="half" aria-hidden="true"><img src="assets/kiln.webp" alt="" loading="lazy" width="900" height="1441" style="object-position:50% 2%"></div><div class="brick"><h3 data-copy="timeline.heading_2">Summer 2027</h3><p data-copy="timeline.text_2">The roof goes on and the kiln chimney is repaired.</p></div></li>
+  <li class="row"><div class="brick"><h3 data-copy="timeline.heading_3">Autumn 2027</h3><p data-copy="timeline.text_3">Buyers choose kitchen fronts and tiles.</p></div><div class="half" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><rect width="400" height="200" fill="#C6C9C7"/><g id="tiles"></g></svg></div></li>
+  <li class="row"><div class="half" aria-hidden="true"><img src="assets/homes.webp" alt="" loading="lazy" width="828" height="960" style="object-position:50% 100%"></div><div class="brick"><h3 data-copy="timeline.heading_4">Spring 2028</h3><p data-copy="timeline.text_4">The planned handover of keys, floor by floor from the ground up.</p></div></li>
+ </ol>
+ <div class="wrap time-note"><p data-copy="timeline.text_5">Handover dates are planned, not guaranteed. Reserved buyers get a progress letter each month.</p><p data-copy="timeline.text_6" class="small">The concrete in the photo was poured at another site.</p></div>
+</div></section>
+<!-- /section:timeline -->
+
+<!-- section:buying -->
+<section id="buying" data-section="buying" class="sec"><div class="wrap buy">
+ <div><h2 data-copy="buying.title">€1,500 holds an apartment</h2>
+  <p data-copy="buying.text">A reservation costs €1,500 and holds an apartment for 14 days. If you decide against it, you get all of it back.</p>
+  <div class="layers" aria-hidden="true"><svg viewBox="0 0 600 300"><defs>
+   <pattern id="pb" width="96" height="60" patternUnits="userSpaceOnUse"><path fill="#A9A49E" d="M0 0h96v60H0z"/><path fill="var(--accent)" d="M2 2h92v26H2zM-46 32h92v26h-92zM50 32h92v26H50z"/></pattern>
+   <pattern id="pi" width="70" height="40" patternUnits="userSpaceOnUse"><path fill="#F8F8F6" d="M0 0h70v40H0z"/><path d="M0 0q35 10 70 20Q35 30 0 40" fill="none" stroke="#50565A" stroke-width="2"/></pattern>
+   <pattern id="pc" width="110" height="75" patternUnits="userSpaceOnUse"><path fill="#C6C9C7" d="M0 0h110v75H0z"/><path d="M0 74h110" stroke="#50565A" stroke-width="2"/><g fill="#8C9294"><circle cx="18" cy="20" r="3"/><circle cx="60" cy="34" r="4"/><circle cx="92" cy="14" r="2.5"/><circle cx="34" cy="54" r="3.5"/><circle cx="82" cy="58" r="3"/></g></pattern></defs>
+   <g data-l style="--in:62px"><rect x="2" y="2" width="94" height="296" fill="url(#pb)" stroke="#1E2123" stroke-width="3"/></g>
+   <g data-l style="--in:0px"><rect x="160" y="2" width="70" height="296" fill="url(#pi)" stroke="#1E2123" stroke-width="3" transform="translate(0)"/></g>
+   <g data-l style="--in:-64px"><rect x="296" y="2" width="110" height="296" fill="url(#pc)" stroke="#1E2123" stroke-width="3"/></g>
+   <g data-l style="--in:-128px"><rect x="472" y="2" width="18" height="296" fill="#F8F8F6" stroke="#1E2123" stroke-width="3"/></g>
+   <g data-l style="--in:-160px"><rect x="556" y="2" width="6" height="296" fill="#1E2123"/></g></svg></div>
+  <blockquote class="quote"><p data-copy="buying.text_2">“I asked about noise and they gave me the drawing of the wall.”</p><cite data-copy="buying.cite">Emre Y., third floor</cite></blockquote>
+ </div>
+ <div class="terms">
+  <div><h3 data-copy="buying.heading">Included in the price</h3><ul><li data-copy="buying.item">Kitchen with oven, hob, fridge and dishwasher</li><li data-copy="buying.item_2">Oak floors, and tiles in the bathroom</li><li data-copy="buying.item_3">A balcony or a ground-floor terrace for every apartment</li><li data-copy="buying.item_4">A storage room and two bicycle places each</li></ul></div>
+  <div><h3 data-copy="buying.heading_2">Monthly owners’ charge, €3 per m²</h3><p data-copy="buying.text_3">Covers building insurance, lift, garden, cleaning and a maintenance fund.</p></div>
+  <div><h3 data-copy="buying.heading_3">Is parking included?</h3><p data-copy="buying.text_4">No. There are 20 spaces for 48 homes, so ask early. Everyone gets two bicycle places.</p></div>
+  <div><h3 data-copy="buying.heading_4">Pictures and drawings</h3><p data-copy="buying.text_5">Pictures of finished rooms are drawings or the show apartment. The building is under construction.</p></div>
+ </div>
+</div></section>
+<!-- /section:buying -->
+
+<!-- section:visit -->
+<section id="visit" data-section="visit" class="visit"><div class="wrap">
+ <p data-copy="visit.text" class="pre">It is a building site until 2028.</p>
+ <h2 data-copy="visit.title" class="big">Come and see it anyway.</h2>
+ <div class="boots" aria-hidden="true"><svg viewBox="0 0 136 128"><g transform="translate(44)"><path fill="#50565A" d="M10 4h38v72q2 14 20 18 18 3 20 18v8H10z"/><path fill="#1E2123" d="M8 116h82v10H40v-4H30v4H8z"/><path fill="none" stroke="#ECEDEB" stroke-opacity=".5" stroke-width="3" d="M10 18h38M18 30v44"/></g><g transform="translate(0)"><path fill="#50565A" d="M10 4h38v72q2 14 20 18 18 3 20 18v8H10z"/><path fill="#1E2123" d="M8 116h82v10H40v-4H30v4H8z"/><path fill="none" stroke="#ECEDEB" stroke-opacity=".5" stroke-width="3" d="M10 18h38M18 30v44"/></g></svg><svg viewBox="0 0 136 128"><g transform="translate(44)"><path fill="#A23A22" d="M10 4h38v72q2 14 20 18 18 3 20 18v8H10z"/><path fill="#1E2123" d="M8 116h82v10H40v-4H30v4H8z"/><path fill="none" stroke="#ECEDEB" stroke-opacity=".5" stroke-width="3" d="M10 18h38M18 30v44"/></g><g transform="translate(0)"><path fill="#A23A22" d="M10 4h38v72q2 14 20 18 18 3 20 18v8H10z"/><path fill="#1E2123" d="M8 116h82v10H40v-4H30v4H8z"/><path fill="none" stroke="#ECEDEB" stroke-opacity=".5" stroke-width="3" d="M10 18h38M18 30v44"/></g></svg><svg viewBox="0 0 136 128"><g transform="translate(44)"><path fill="#7C8284" d="M10 4h38v72q2 14 20 18 18 3 20 18v8H10z"/><path fill="#1E2123" d="M8 116h82v10H40v-4H30v4H8z"/><path fill="none" stroke="#ECEDEB" stroke-opacity=".5" stroke-width="3" d="M10 18h38M18 30v44"/></g><g transform="translate(0)"><path fill="#7C8284" d="M10 4h38v72q2 14 20 18 18 3 20 18v8H10z"/><path fill="#1E2123" d="M8 116h82v10H40v-4H30v4H8z"/><path fill="none" stroke="#ECEDEB" stroke-opacity=".5" stroke-width="3" d="M10 18h38M18 30v44"/></g></svg><svg viewBox="0 0 136 128"><g transform="translate(44)"><path fill="#50565A" d="M10 4h38v72q2 14 20 18 18 3 20 18v8H10z"/><path fill="#1E2123" d="M8 116h82v10H40v-4H30v4H8z"/><path fill="none" stroke="#ECEDEB" stroke-opacity=".5" stroke-width="3" d="M10 18h38M18 30v44"/></g><g transform="translate(0)"><path fill="#50565A" d="M10 4h38v72q2 14 20 18 18 3 20 18v8H10z"/><path fill="#1E2123" d="M8 116h82v10H40v-4H30v4H8z"/><path fill="none" stroke="#ECEDEB" stroke-opacity=".5" stroke-width="3" d="M10 18h38M18 30v44"/></g></svg><svg viewBox="0 0 136 128"><g transform="translate(44)"><path fill="#8C9294" d="M10 4h38v72q2 14 20 18 18 3 20 18v8H10z"/><path fill="#1E2123" d="M8 116h82v10H40v-4H30v4H8z"/><path fill="none" stroke="#ECEDEB" stroke-opacity=".5" stroke-width="3" d="M10 18h38M18 30v44"/></g><g transform="translate(0)"><path fill="#8C9294" d="M10 4h38v72q2 14 20 18 18 3 20 18v8H10z"/><path fill="#1E2123" d="M8 116h82v10H40v-4H30v4H8z"/><path fill="none" stroke="#ECEDEB" stroke-opacity=".5" stroke-width="3" d="M10 18h38M18 30v44"/></g></svg><svg viewBox="0 0 136 128"><g transform="translate(44)"><path fill="#50565A" d="M10 4h38v72q2 14 20 18 18 3 20 18v8H10z"/><path fill="#1E2123" d="M8 116h82v10H40v-4H30v4H8z"/><path fill="none" stroke="#ECEDEB" stroke-opacity=".5" stroke-width="3" d="M10 18h38M18 30v44"/></g><g transform="translate(0)"><path fill="#50565A" d="M10 4h38v72q2 14 20 18 18 3 20 18v8H10z"/><path fill="#1E2123" d="M8 116h82v10H40v-4H30v4H8z"/><path fill="none" stroke="#ECEDEB" stroke-opacity=".5" stroke-width="3" d="M10 18h38M18 30v44"/></g></svg></div>
+ <div class="visit-info">
+  <div><h3 data-copy="visit.heading">Boots to lend</h3><p data-copy="visit.text_2">The show apartment is finished, and we have boots to lend.</p></div>
+  <div><h3 data-copy="visit.heading_2">Thursday to Sunday, 11am to 5pm</h3><p data-copy="visit.text_3">Visits last 45 minutes and are by appointment.</p></div>
+  <div><h3 data-copy="visit.heading_3">Who you will meet</h3><p data-copy="visit.text_4">Ruben Haverlag, development manager, leads most of the Saturday visits. Sanne Tolboom, sales, knows which kitchens get morning sun.</p></div>
+ </div>
+ <form data-mail action="mailto:visit@kilnfoldyard.example" method="post" enctype="text/plain">
+  <div class="f"><label data-copy="visit.label" for="name">Your name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error"></p></div>
+  <div class="f"><label data-copy="visit.label_2" for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="err" id="email-error"></p></div>
+  <div class="f"><label data-copy="visit.label_3" for="message">Which day, and which size?</label><textarea id="message" name="message" rows="1" required aria-describedby="message-error"></textarea><p class="err" id="message-error"></p></div>
+  <button data-copy="visit.button" class="btn" type="submit">Book a show apartment visit</button>
+  <div class="form-foot"><span data-copy="visit.span" class="small">Opens your mail app.</span><a data-copy="visit.link" href="mailto:visit@kilnfoldyard.example">visit@kilnfoldyard.example</a><a data-copy="visit.link_2" href="https://kilnfoldyard.example/visit">Visit page</a><p role="status"></p></div>
+ </form>
+ <script type="application/json" data-copy-json="visit.form">{"name":"Enter your name so we know who to expect.","email":"Enter an email address so we can reply.","message":"Tell us a day and a size.","fix":"Please fill in the marked fields.","ready":"Your mail app should open with the message. Press send there.","subject":"Show apartment visit"}</script>
+ <script>
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim()).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+</script>
+</div></section>
+<!-- /section:visit -->
+</main>
+
+<!-- section:evening -->
+<div class="evening" data-section="evening">
+ <div class="night">
+  <p class="where big"><span data-copy="evening.span">Steenbakkerspad 1,</span> <span data-copy="evening.span_2">Utrecht</span></p>
+  <div class="homes h1"><img src="assets/homes-night.webp" alt="" loading="lazy" width="700" height="812"><div class="clip"><img src="assets/homes-lit.webp" alt="" loading="lazy" width="700" height="812"></div></div>
+  <div class="homes h2"><img src="assets/homes-night.webp" alt="" loading="lazy" width="700" height="812"><div class="clip"><img src="assets/homes-lit.webp" alt="" loading="lazy" width="700" height="812"></div></div>
+  <div class="homes h3"><img src="assets/homes-night.webp" alt="" loading="lazy" width="700" height="812"><div class="clip"><img src="assets/homes-lit.webp" alt="" loading="lazy" width="700" height="812"></div></div>
+  <div class="homes h4"><img src="assets/homes-night.webp" alt="" loading="lazy" width="700" height="812"><div class="clip"><img src="assets/homes-lit.webp" alt="" loading="lazy" width="700" height="812"></div></div>
+  <img class="kiln" src="assets/kiln-night.webp" alt="" loading="lazy" width="620" height="993">
+ </div>
+ <footer><div class="wrap"><a data-copy="evening.link" class="name" href="#top" translate="no">Kilnfold Yard</a><p data-copy="evening.text">Marit Oudeland, architect. Her first drawing was of the courtyard. The building came after.</p><p data-copy="evening.text_2">A fictional business, made for a Tailor demo.<br>Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></div></footer>
+</div>
+<!-- /section:evening -->
+<script>
+(() => { const T = Tailor, $ = s => document.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], tr = (e, v) => T.set(e, 'transform', v);
+  // bricks for each size: the first ones are still available
+  $$('.stock').forEach(b => { const [n, on] = b.dataset.n.split(',').map(Number); b.style.gridTemplateColumns = `repeat(${n / 2},1fr)`; for (let i = 0; i < n; i++) b.append(Object.assign(document.createElement('i'), { className: i < on ? 'on' : '' })); });
+  // the brick photo cut into courses at its mortar lines
+  const wall = $('.wall'), cs = $$('.course'); T.measured(() => { const h = wall.offsetHeight; wall.style.setProperty('--ih', h + 'px'); cs.forEach(c => { const i = c.firstElementChild; i.style.height = h + 'px'; i.style.objectFit = 'cover'; i.style.top = -c.offsetTop + 'px'; }); });
+  // signature: each block goes up by courses, 40 to the full height
+  const lays = $$('#top .lay').map(e => ({ at: +e.dataset.lay, clip: e.querySelector('.clip'), img: e.querySelector('.clip img'), edge: e.querySelector('.edge') })), roofs = $$('.roof');
+  T.add($('#top'), s => { if (s.calm) { lays.forEach(l => { tr(l.clip, ''); tr(l.img, ''); }); roofs.forEach(r => T.set(r, 'opacity', '1')); return; }
+    lays.forEach(l => { const k = .25 + .75 * T.part(s.pin, l.at * .5, .72 + l.at * .5), y = 100 - Math.round(k * 48) / .48; tr(l.clip, `translateY(${y.toFixed(2)}%)`); tr(l.img, `translateY(${(-y).toFixed(2)}%)`); tr(l.edge, `translateY(${(y * 47.6 - (k >= 1 ? 130 : 10)).toFixed(0)}%)`); });
+    roofs.forEach((r, i) => { const p = T.ease(T.part(s.pin, .74 + (i >> 1) * .08, .88 + (i >> 1) * .08)); T.set(r, 'opacity', p.toFixed(3)); tr(r, `translateY(${((p - 1) * 60).toFixed(1)}px)`); }); });
+  T.add(wall, s => { const p = T.ease(s.map(1, .3)); cs.forEach((c, i) => tr(c, p === 1 ? '' : `translateX(${((1 - p) * (i % 2 ? 1 : -1) * (9 + i * 3)).toFixed(2)}%)`)); });
+  $$('.un').forEach((u, i) => { const v = u.firstElementChild, w = v.querySelector('[data-wall]'); T.add(u, s => { const p = T.ease(s.map(.95 - i * .05, .45 - i * .05)); tr(u, p === 1 ? '' : `translateX(${((p - 1) * 100).toFixed(2)}%)`); tr(v, p === 1 ? '' : `translateX(${((1 - p) * 100).toFixed(2)}%)`);
+    if (w) tr(w, `translateX(${(T.ease(s.map(.42, .1)) * w.dataset.wall).toFixed(1)}px)`); }); });
+  $$('.row').forEach((r, i) => T.add(r, s => { const p = T.ease(s.map(1, .55)); tr(r, p === 1 ? '' : `translateX(${((1 - p) * (i % 2 ? 22 : -22)).toFixed(2)}%)`); }));
+  const ls = $$('.layers g'); T.add($('.layers'), s => { const p = T.ease(s.map(.85, .35)); ls.forEach(g => tr(g, p === 1 ? '' : `translateX(calc(var(--in) * ${(1 - p).toFixed(3)}))`)); });
+  const bs = $$('.boots svg'); bs.forEach((b, i) => b.style.setProperty('--n', i)); T.add($('.boots'), s => bs.forEach((b, i) => { const p = s.map(1.02 - i * .03, .62 - i * .03), n = p * 6, q = Math.floor(n) + T.ease(n % 1); tr(b, p === 1 ? '' : `translate3d(${((1 - q / 6) * 60).toFixed(2)}vw,${(-Math.sin((n % 1) * Math.PI) * 9).toFixed(1)}px,0)`); }));
+  const lit = $$('.night .clip'); T.add($('.night'), s => { const f = s.calm ? 4 : T.part(s.map(.85, .1 + Math.max(0, (s.vh - s.h - 140) / s.vh)), 0, .92) * 4; lit.forEach((c, i) => { const n = s.calm ? 4 : Math.min(4, Math.floor(f + (i % 2) * .35)), y = 100 - n * 25; tr(c, `translateY(${y}%)`); tr(c.firstElementChild, `translateY(${-y}%)`); }); });
+  $('#tiles').innerHTML = Array.from({ length: 36 }, (_, i) => `<rect x="${i % 9 * 46 - 6}" y="${(i / 9 | 0) * 52}" width="43" height="49" fill="${['#F8F8F6', '#ECEDEB', '#DFE1DE', '#50565A', '#F8F8F6', '#C6C9C7', '#ECEDEB'][i * 5 % 7]}"/>`).join('');
+  ['#yard', '#timeline', '#buying', '#visit'].forEach(q => T.rise($(q))); T.cover($('#yard'), $('#apartments'), .3);
+})();
+</script>
+</body></html>

@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-copy="site.title">Forkwander, walking food tours of Porto</title>
+<meta name="theme-color" content="#F5F2ED">
+<meta data-copy-content="site.description" name="description" content="Three walking food tours of Porto, each set at a different time of day and measured in bites and hills.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 17Q5 5 16 4q11 1 13 13-4-3-6.500 0-3-3-6.500 0-3-3-6.500 0-2.500-3-6.500 0z' fill='%2396233F'/%3E%3Cpath d='M16 4v21q0 4 4 3' fill='none' stroke='%232A2022' stroke-width='2.500'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze:wght@500;700&family=Wix+Madefor+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--ground:#F5F2ED;--surface:#FFFFFF;--ink:#2A2022;--ink-2:#5E5054;--rule:#D8CFC8;--stone:#EAE3DB;--stone-edge:#FBF9F6;--accent:#96233F;--accent-deep:#7A1A32;--on-accent:#FFFFFF;--night:#2A2022;--night-stone:#3A2D31;--night-edge:#6B5A60;--night-ink:#F1E9E4;
+--display:"Grenze",Georgia,serif;--body:"Wix Madefor Text",system-ui,sans-serif;--bar:64px;--pad:clamp(20px,4.4vw,72px);--ease:cubic-bezier(.3,.7,.2,1)}
+html{scroll-padding-top:var(--bar);background:var(--ground)}
+body{font:400 17px/1.55 var(--body);color:var(--ink);background:var(--ground)}
+h1,h2,h3,.time,.wname{font-family:var(--display);font-weight:700;line-height:.92;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(46px,6.4vw,100px)}
+a{text-underline-offset:.2em;text-decoration-thickness:1.5px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.dark :focus-visible{outline-color:var(--night-ink)}
+.skip{background:var(--ink);color:#fff}
+.wrap{padding-inline:var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:26px 26px 26px 6px;background:var(--accent);color:var(--on-accent);border:2px solid var(--accent);font-weight:600;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,transform .2s var(--ease)}
+.btn:active{transform:translateY(2px)}
+.btn.line{background:transparent;color:var(--accent)}
+@media(hover:hover){.btn:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}.more:hover{color:var(--accent)}}
+.more{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+/* bar */
+.bar{position:sticky;top:0;z-index:50;height:var(--bar);display:flex;align-items:center;gap:24px;background:var(--ground);border-bottom:2px solid var(--ink)}
+.logo{font:700 30px/1 var(--display);text-decoration:none;display:flex;align-items:center;min-height:44px;margin-right:auto;min-width:0}
+#menu ul{display:flex;gap:4px}
+#menu li a{display:flex;align-items:center;min-height:44px;padding:0 13px;text-decoration:none;font-size:16px}
+#menu a[aria-current]{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:.45em}
+.bar .btn{min-height:44px;padding:6px 20px;font-size:16px;white-space:nowrap}
+[data-menu-btn]{width:46px;height:46px;border:2px solid var(--ink);border-radius:50%;background:none;align-items:center;justify-content:center;flex:none;cursor:pointer}
+[data-menu-btn] i{width:18px;height:10px;border-block:2.5px solid var(--ink);transition:height .2s}
+.menu-open [data-menu-btn] i{height:2px}
+@media(max-width:999px){.bar{gap:12px}#menu{background:var(--ground);padding:12px var(--pad) 40px}#menu ul{display:block}#menu li a{font:700 40px/1 var(--display);min-height:68px;padding:0;border-bottom:2px solid var(--rule)}
+html:not(.js) #menu{position:absolute;top:100%;left:0;right:0}html:not(.js) .bar{position:static;height:auto;flex-wrap:wrap}html:not(.js) #menu{position:static;width:100%}}
+/* the climb, first as a page that flows (phones, reduced motion, no script) */
+.intro{padding:30px var(--pad) 0}
+.intro h1{font-size:clamp(66px,20.6vw,112px);line-height:.84}
+.intro p{margin-top:16px;max-width:33em;font-size:clamp(17px,1.5vw,21px);line-height:1.5}
+.acts{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:18px}
+.first img{width:100%;height:auto}
+.climb-art,.group,.sky{display:none}
+.last{background:var(--night);color:var(--night-ink);padding:30px var(--pad) 54px}
+.last p{font:700 clamp(36px,4.6vw,66px)/.95 var(--display);max-width:12em;text-wrap:balance}
+.last .btn{margin-top:22px}
+.leg{position:relative;padding:34px 0 44px;overflow:clip}
+.leg-midday{background:var(--surface)}
+.leg-evening{background:var(--night);color:var(--night-ink);--stone:var(--night-stone);--stone-edge:var(--night-edge);--line:#110C0D}
+.card{padding:0 var(--pad);display:flex;flex-wrap:wrap;gap:16px 22px;align-items:end}
+.time{font-size:clamp(84px,25vw,120px);line-height:.8}
+.wname{font-size:34px;margin-bottom:4px}
+.lead-guide{position:absolute;width:62px;height:auto;right:10px;bottom:46px}
+.bites{margin-top:12px}
+.bites li{position:relative;height:204px;--m:28%}
+.dish{position:absolute;bottom:46px;left:var(--m);margin-left:6px;width:152px;height:131px;z-index:1}
+.dish img{position:absolute;inset:0;width:100%;height:100%}
+.dname{position:absolute;bottom:0;left:var(--m);right:0;height:48px;display:flex;align-items:center;padding:4px 14px 0;background:var(--stone);border-top:3px solid var(--line,var(--ink));box-shadow:inset 0 6px 0 var(--stone-edge);font-weight:600;font-size:16px;line-height:1.2}
+.bites li:nth-child(even) .dish{left:auto;right:var(--m);margin:0 6px 0 0}
+.bites li:nth-child(even) .dname{left:0;right:var(--m);justify-content:flex-end;text-align:right}
+.gone{opacity:0}
+html:not(.js) .gone,.calm .gone{opacity:1}html:not(.js) .whole,.calm .whole{opacity:0}
+/* stairs from one landing down to the next */
+.bites li:not(:last-child)::after{content:"";position:absolute;top:calc(100% - 48px);left:0;width:28%;height:204px;background:var(--stair) 0 0/100% 100% no-repeat}
+.bites li:nth-child(even)::after{left:auto;right:0;transform:scaleX(-1)}
+.leg{--stair:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200' preserveAspectRatio='none'%3E%3Cpath d='M100 0V48H100L0 200V160H20V120H40V80H60V40H80V0z' fill='%23EAE3DB'/%3E%3Cpath d='M100 1.500H80V40H60V80H40V120H20V160H0' fill='none' stroke='%232A2022' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+.leg-evening{--stair:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200' preserveAspectRatio='none'%3E%3Cpath d='M100 0V48H100L0 200V160H20V120H40V80H60V40H80V0z' fill='%233A2D31'/%3E%3Cpath d='M100 1.500H80V40H60V80H40V120H20V160H0' fill='none' stroke='%23110C0D' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+@media(min-width:768px) and (max-width:999px){.bites{max-width:620px;margin-inline:auto}.lead-guide{width:70px}}
+@media(min-width:1000px){
+ html:not(.climb) .stage{display:grid;grid-template-columns:repeat(3,1fr)}
+ html:not(.climb) .world{display:contents}
+ html:not(.climb) .first{grid-area:1/1/2/4;height:calc(100vh - var(--bar));min-height:560px;overflow:hidden}
+ html:not(.climb) .first img{height:100%;object-fit:cover;object-position:left bottom}
+ html:not(.climb) .intro{grid-area:1/1/2/4;position:relative;z-index:2;width:62%;padding-top:4.4vh}
+ html:not(.climb) .intro h1{font-size:min(8.6vw,15.5vh)}
+ html:not(.climb) .last{grid-column:1/4;display:flex;justify-content:space-between;align-items:end;border-top:2px solid var(--night-edge)}
+ html:not(.climb) .lead-guide{display:none}
+}
+/* the climb, pinned: one street drawn 900 units tall */
+.climb [data-section=hero]{height:540vh}
+.climb .stage{--u:calc((100vh - var(--bar))/900);position:sticky;top:var(--bar);height:calc(100vh - var(--bar));overflow:clip}
+.climb .sky{display:block;position:absolute;top:0;left:0;height:100%;width:calc(var(--u)*6900);background:linear-gradient(90deg,#F5F2ED 0 38%,#FBFAF7 47%,#E4D9D7 53%,#A8959A 60%,#54454A 67%,#2A2022 75%)}
+.climb .world{position:absolute;inset:0;will-change:transform}
+.climb .climb-art{display:block;position:absolute;left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));width:calc(var(--u)*var(--w));height:calc(var(--u)*1400);max-width:none}
+.climb .first,.climb .lead-guide,.climb .leg::before{display:none}
+.climb .leg{position:static;padding:0;background:none}
+.climb .intro{position:absolute;left:calc(var(--u)*72);top:calc(var(--u)*44);width:calc(var(--u)*980);padding:0;z-index:2}
+.climb .intro h1,.climb .intro p{background:var(--ground)}
+.climb .intro h1{font-size:calc(var(--u)*146)}
+.climb .intro p{font-size:max(17px,calc(var(--u)*23));margin-top:calc(var(--u)*16);max-width:29em}
+.climb .acts{margin-top:calc(var(--u)*18)}
+.climb .bites{margin:0}
+.climb .bites li{position:absolute;left:calc(var(--u)*(700 + 400*var(--k)));top:calc(var(--u)*(760 - 105*var(--k)));width:calc(var(--u)*250);height:0}
+.climb .bites li::after{display:none}
+.climb .bites .dish{left:calc(var(--u)*-11);right:auto;margin:0;bottom:auto;top:calc(var(--u)*-226);width:calc(var(--u)*272);height:calc(var(--u)*234)}
+.climb .bites .dname{left:0;right:auto;width:100%;height:auto;top:calc(var(--u)*22);bottom:auto;padding:0;border:0;box-shadow:none;background:none;justify-content:flex-start;text-align:left;font-size:max(15px,calc(var(--u)*20))}
+.climb .whole,.climb .gone{transition:opacity .16s,transform .3s var(--ease)}
+.climb .gone{transform:scale(1.07);transform-origin:50% 95%}
+.climb .bitten .whole{opacity:0}.climb .bitten .gone{opacity:1;transform:none}
+.climb .card{position:absolute;padding:0;flex-wrap:nowrap;gap:calc(var(--u)*34);left:calc(var(--u)*(1100 + 1600*var(--i)));top:calc(var(--u)*(706 - 420*var(--i)));align-items:center;white-space:nowrap}
+.climb .time{font-size:calc(var(--u)*190)}
+.climb .wname{white-space:nowrap;font-size:calc(var(--u)*56);margin-bottom:calc(var(--u)*8)}
+.climb .card p:not([class]){font-size:max(16px,calc(var(--u)*22))}
+.climb .last{position:absolute;background:none;padding:0;left:calc(var(--u)*5640);top:calc(var(--u)*-440);width:calc(var(--u)*760)}
+.climb .last p{font-size:calc(var(--u)*76)}
+.climb .group{display:block;position:relative;z-index:3;animation:arrive 1.5s var(--ease) backwards}
+@keyframes arrive{from{transform:translateX(calc(var(--u)*-420))}}
+.climb .group img{position:absolute;left:0;top:0;width:calc(var(--u)*66);height:calc(var(--u)*110);will-change:transform;max-width:none}
+.climb .group img:last-child{width:calc(var(--u)*116);height:calc(var(--u)*182)}
+.climb .climb-art:nth-child(3){box-shadow:0 calc(var(--u)*700) 0 #3A2D31}
+@media(max-width:420px){.logo{font-size:25px}.bar{gap:10px}.bar .btn{padding:6px 14px}}
+@media(max-height:480px) and (max-width:999px) and (min-width:640px){.intro{padding-top:16px}.intro h1{font-size:68px}.intro p{margin-top:8px}.acts{margin-top:8px}}
+/* walks */
+.sec{padding-block:clamp(72px,9vw,140px)}
+.walk-list{display:grid;gap:56px;margin-top:36px}
+.frame{overflow:clip;aspect-ratio:1;border:3px solid var(--ink);border-radius:18px 18px 18px 4px;background:var(--stone)}
+.frame picture{display:block;height:100%}.frame img{width:100%;height:124%;object-fit:cover;max-width:none}
+.walk h3{font-size:clamp(40px,3.6vw,56px);margin-top:20px}
+.when{margin-top:6px}.when b{font:700 1.65em/1 var(--display);color:var(--accent);margin-right:.25em}
+.pips{display:flex;gap:7px;margin:14px 0 12px}.pips i{width:14px;height:14px;border-radius:50%;background:var(--accent)}
+.walk ul li{padding:8px 0;border-top:1px solid var(--rule)}
+.price{padding-top:10px;border-top:1px solid var(--rule)}.price b{font:700 44px/1 var(--display)}
+.walk .btn{margin-top:16px}
+.private{margin-top:64px;border-top:3px solid var(--ink);padding-top:26px;display:grid;gap:28px}
+.private h3{font-size:40px;margin-bottom:8px}
+.private li{padding:7px 0}
+.note{font-size:15px;color:var(--ink-2);margin-top:20px}
+@media(min-width:600px) and (max-width:899px){.walk{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;grid-template-rows:repeat(6,auto) 1fr;justify-items:start}.walk>*{grid-column:2}.walk>ul,.walk .price{width:100%}.walk .frame{grid-column:1;grid-row:1/8;width:100%;align-self:start}.walk h3{margin-top:0}}
+@media(min-width:900px){
+ .walks-in{display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(24px,3vw,48px)}
+ .walks-in>h2{grid-area:1/1/2/3;max-width:7em}
+ .walk-list{grid-area:1/1/2/4;grid-template-columns:subgrid;margin:0;gap:0 clamp(24px,3vw,48px)}
+ .walk:nth-child(1){margin-top:clamp(230px,24vw,360px)}.walk:nth-child(2){margin-top:clamp(200px,16vw,240px)}.walk:nth-child(3){margin-top:0}
+ .private{grid-column:1/4;grid-template-columns:1fr 2fr;align-items:start}.private ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
+ .note{grid-column:1/4}
+}
+/* eat */
+.eat{background:var(--surface);overflow:clip}
+.eat h2{max-width:9em}
+.drow{border-top:3px solid var(--ink);padding:18px 0 26px}
+.drow:first-of-type{margin-top:44px}
+.drow h3{font:600 17px/1.4 var(--body);letter-spacing:0;color:var(--accent)}
+.drow ul{font:700 clamp(33px,4.7vw,74px)/1.04 var(--display);letter-spacing:-.01em;margin-top:4px}
+.drow li{display:inline}.drow li:not(:last-child)::after{content:", "}
+.eat-notes{display:grid;gap:26px;margin-top:20px;border-top:3px solid var(--ink);padding-top:30px}
+.eat-notes h3{font-size:32px;margin-bottom:8px}
+.manners{font:500 clamp(25px,2.4vw,36px)/1.22 var(--display);max-width:24em}
+@media(min-width:900px){.drow{display:grid;grid-template-columns:11% 1fr;align-items:baseline}.eat-notes{grid-template-columns:2fr 1fr;gap:72px}}
+/* hills */
+.hills{background:var(--ground);overflow:clip}
+.hills h2{transform-origin:0 100%;font-size:clamp(58px,9.4vw,152px)}
+.hills .say{font-size:clamp(19px,1.7vw,24px);max-width:27em;margin-top:22px}
+.hill-list{margin-top:40px;display:grid;gap:30px}
+.hill-pic{position:relative;width:var(--w)}
+.hill svg{width:100%;height:auto;overflow:visible}
+.mass{fill:var(--stone)}.line{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.dots circle{fill:var(--accent);stroke:var(--ground);stroke-width:3}
+.cover{position:absolute;inset:-12% -2% 0 0;background:var(--ground);transform:scaleX(0);transform-origin:100% 50%}
+.mark{position:absolute;left:0;top:0;width:clamp(38px,5vw,74px);height:auto;transform:translate(-50%,-98%);left:100%;top:86%}
+.hname{border-top:3px solid var(--ink);padding-top:10px;display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline}
+.hname b{font:700 34px/1.1 var(--display)}
+blockquote{font:700 clamp(38px,4.6vw,72px)/.98 var(--display);text-wrap:balance}
+blockquote+figcaption{margin-top:14px}
+.hills figure{margin-top:56px;max-width:52em}
+/* diets */
+.diets{background:var(--surface);overflow:clip}.diets h2{max-width:9em}
+table{width:100%;border-collapse:collapse;margin-top:40px;table-layout:fixed;text-align:left}
+th,td{padding:18px 16px 18px 0;vertical-align:top}
+thead th{font:700 clamp(21px,2.3vw,34px)/1 var(--display);border-bottom:3px solid var(--ink)}
+tbody th{font-weight:600}tbody tr{border-bottom:1px solid var(--rule)}
+.yes,.no{display:block;width:26px;height:26px;border-radius:50%;margin-bottom:8px}.yes{background:var(--accent)}
+.no{border:2.5px solid var(--ink-2)}
+.asks{display:grid;gap:30px;margin-top:52px}
+.asks h3{font-size:32px;line-height:1;margin-bottom:10px}
+@media(min-width:900px){.asks{grid-template-columns:1.5fr 1fr 1fr;gap:56px}.asks div:first-child h3{font-size:46px}.asks div:first-child p{font-size:20px}}
+@media(max-width:767px){thead td{display:none}thead tr,tbody tr{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}thead tr{border-bottom:3px solid var(--ink)}thead th{border:0;padding:0 0 10px}th,td{padding:0 0 16px}tbody th{grid-column:1/4;padding:14px 0 10px;font:700 27px/1 var(--display)}td{font-size:15px;line-height:1.35}}
+/* people */
+.dark{background:var(--night);color:var(--night-ink)}
+.guides{display:grid;gap:44px;margin-top:44px}
+.guides img{width:180px;height:auto;transform-origin:50% 96%}
+.guides h3{font-size:clamp(40px,3.8vw,58px);margin:14px 0 8px}
+.quotes{display:grid;gap:44px;margin-top:72px;padding-top:44px;border-top:2px solid var(--night-edge)}
+@media(min-width:900px){.guides{grid-template-columns:repeat(3,1fr);gap:56px}.guides img{width:min(100%,270px)}.quotes{grid-template-columns:3fr 2fr;gap:72px}}
+/* how */
+.how{overflow:clip}
+.street{position:relative;height:200px;border-bottom:4px solid var(--ink);margin-top:10px}
+.street .door{position:absolute;right:0;bottom:-2px;width:auto;height:178px}
+.street .goer{position:absolute;left:0;bottom:-3px;width:84px;height:auto}
+.goer-run{position:absolute;inset:0 190px 0 0}
+.steps{counter-reset:s;display:grid;gap:22px;margin-top:22px}
+.steps li{counter-increment:s;font:700 32px/1.06 var(--display)}
+.steps li::before{content:counter(s) ". ";color:var(--accent)}
+.cancel{margin-top:36px;font-size:19px}
+@media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr);gap:40px}.steps li{font-size:clamp(29px,2.6vw,42px)}}
+/* the map */
+.book{background:var(--stone);overflow:clip}
+.map{margin-top:36px;display:grid;position:relative}
+.panel{position:relative;background:var(--surface);padding:26px 22px 30px;border:0;min-width:0;transform-origin:0 0}
+.panel h3{font-size:32px;margin-bottom:12px;position:relative}
+.panel::before{content:"";position:absolute;inset:0;background:var(--roads) 0 0/600px 400px;pointer-events:none}
+.book{--roads:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cg fill='none' stroke='%23F1ECE6' stroke-width='11'%3E%3Cpath d='M-10 90Q150 60 260 130T610 90M-10 290Q120 330 240 260T610 290M120 -10Q90 120 160 200T120 410M400 -10Q440 130 380 220T400 410M240 260L160 200M380 220L260 130'/%3E%3C/g%3E%3C/svg%3E")}
+.panel>*{position:relative}
+.shade{position:absolute!important;inset:0;background:var(--ink);opacity:0;pointer-events:none}
+.pick label{flex:1;display:flex;align-items:center;min-height:52px;padding:6px 10px 6px 4px;cursor:pointer;line-height:1.25;font-weight:600}
+.pick input{appearance:none;width:44px;height:44px;margin:0 0 0 -10px;flex:none;display:grid;place-items:center;border-radius:50%;cursor:pointer}
+.pick input::before{content:"";box-sizing:border-box;width:24px;height:24px;border:2px solid var(--ink);border-radius:50%;background:var(--surface)}
+.pick input:checked::before{border:8px solid var(--accent)}
+.pick .opt{display:flex;align-items:center;border-bottom:1px solid var(--rule)}
+.field{margin-bottom:14px}.field label{font-weight:600;display:block;margin-bottom:5px}
+.field input,.field textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--ink-2);border-radius:10px 10px 10px 3px;background:var(--surface)}
+.field textarea{min-height:128px;resize:vertical}
+.field [aria-invalid]{border-color:var(--accent);border-width:3px}
+.err{color:var(--accent);font-weight:600;font-size:15px}
+.small{font-size:15px;color:var(--ink-2)}
+.panel [role=status]{margin-top:12px;font-weight:600}
+.panel .btn{width:100%}
+.addr{margin-top:20px;font-style:normal}
+@media(min-width:1100px){.map{grid-template-columns:repeat(4,1fr)}.panel{padding:32px 28px 36px}.panel+.panel{border-left:1px solid var(--rule)}}
+@media(max-width:1099px){.panel+.panel{border-top:1px dashed var(--ink-2)}}
+footer{border-top:4px solid var(--ink);padding-block:34px 44px;display:grid;gap:20px}
+footer .logo{font-size:44px}
+footer p{max-width:36em}footer .small{max-width:44em}
+footer a{display:inline-block;padding:10px 0}
+@media(min-width:900px){footer{grid-template-columns:1fr 1.5fr 1.5fr;gap:48px;align-items:start}}
+/* phones: the browser runs these from the scroll itself */
+@media(max-width:767px){
+.native .bites .whole{animation:out linear both;animation-timeline:view();animation-range:cover 52% cover 56%}
+.native .bites .gone{animation:in linear both;animation-timeline:view();animation-range:cover 52% cover 56%}
+@keyframes out{to{opacity:0}}@keyframes in{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+.native .lead-guide{animation:stroll linear both;animation-timeline:view();animation-range:entry 20% cover 62%}
+@keyframes stroll{from{transform:translateX(76px)}to{transform:none}}
+.native .frame{view-timeline:--f block}
+.native .frame img{animation:slide linear both;animation-timeline:--f}
+@keyframes slide{from{transform:translateY(0)}to{transform:translateY(-19%)}}
+.native .drow ul{animation:shift linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+@keyframes shift{from{transform:translateX(22px)}to{transform:none}}
+.native .cover{animation:uncover linear both;animation-timeline:view();animation-range:entry 60% cover 55%}
+.native .mark{animation:show linear both;animation-timeline:view();animation-range:cover 46% cover 55%}
+@keyframes show{from{opacity:0}to{opacity:1}}
+@keyframes uncover{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.native .hills h2{animation:level linear both;animation-timeline:view();animation-range:entry 0% cover 46%}
+@keyframes level{from{transform:rotate(-8deg)}to{transform:none}}
+.native .yes{animation:fill linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+@keyframes fill{from{transform:scale(.2)}to{transform:none}}
+.native .guides img{animation:tip linear both;animation-timeline:view();animation-range:entry 10% cover 48%}
+@keyframes tip{from{transform:rotate(-15deg)}to{transform:none}}
+.native .street{view-timeline:--s block}
+.native .goer-run{animation:along linear both;animation-timeline:--s;animation-range:cover 18% cover 72%}
+@keyframes along{from{transform:none}to{transform:translateX(calc(100% - 78px))}}
+.native .panel .shade{animation:lift linear both;animation-timeline:view();animation-range:entry 0% cover 32%}
+@keyframes lift{from{opacity:.3}to{opacity:0}}
+}
+</style>
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+/* the pinned climb needs a wide window and motion; everything else gets the page that flows */
+(() => { const q = matchMedia('(min-width:1000px) and (min-aspect-ratio:6/5)'), root = document.documentElement;
+  const set = () => { root.classList.toggle('climb', q.matches && !Tailor.calm); Tailor.remeasure(); }; set();
+  q.addEventListener('change', set); matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => setTimeout(set)); })();
+</script>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the page</a>
+<header class="bar wrap">
+  <a data-copy="site.link_2" class="logo" href="#top">Forkwander</a>
+  <nav data-copy-aria-label="site.nav_aria_label" id="menu" data-nav aria-label="Main"><ul><li><a data-copy="site.link_3" href="#walks">Walks</a></li><li><a data-copy="site.link_4" href="#eat">What you eat</a></li><li><a data-copy="site.link_5" href="#hills">The hills</a></li><li><a data-copy="site.link_6" href="#diets">Diets</a></li><li><a data-copy="site.link_7" href="#book">Book</a></li></ul></nav>
+  <a data-copy="site.button" class="btn" href="#book">Pick a walk</a>
+  <button data-copy-aria-label="site.button_aria_label" type="button" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i></button>
+</header>
+<main id="main">
+<!-- section:hero -->
+<section id="top" data-section="hero" data-signature>
+  <div class="stage">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="world">
+      <img class="climb-art" style="--x:0;--y:-80;--w:2300" src="assets/climb-morning.webp" alt="" loading="lazy" width="2300" height="1400">
+      <img class="climb-art" style="--x:2300;--y:-500;--w:1600" src="assets/climb-midday.webp" alt="" loading="lazy" width="1600" height="1400">
+      <img class="climb-art" style="--x:3900;--y:-920;--w:3000" src="assets/climb-evening.webp" alt="" loading="lazy" width="3000" height="1400">
+      <div class="intro"><h1 data-copy="hero.title">Come hungry. Wear flat shoes.</h1>
+        <p data-copy="hero.text">Three walking food tours of Porto, each set at a different time of day and measured in bites and hills.</p>
+        <div class="acts"><a data-copy="hero.button" class="btn" data-action="primary" href="#book">Pick a walk</a><a data-copy="hero.link" class="more" href="#eat">See what you’ll eat</a></div></div>
+      <picture class="first"><source media="(max-width:999px)" srcset="assets/first-phone.webp" width="780" height="590"><img data-copy-alt="hero.img_alt" src="assets/first-wide.webp" alt="A drawn street of steep steps with a custard tart and a slice of buttered toast as big as its houses" width="2300" height="900" loading="lazy"></picture>
+      <div class="leg leg-morning" style="--i:0">
+        <div class="card"><p data-copy="hero.text_2" class="time">9am</p><div><p data-copy="hero.text_3" class="wname">The Early One</p><p data-copy="hero.text_4">Tuesday to Saturday</p><p data-copy="hero.text_5">6 tastings, two hills</p></div></div>
+        <ol class="bites">
+          <li style="--k:0"><span class="dish"><img class="whole" src="assets/tart.webp" alt="" width="272" height="234"><img class="gone" src="assets/tart-bitten.webp" alt="" width="272" height="234"></span><span data-copy="hero.span" class="dname">custard tart</span><img class="lead-guide" src="assets/guide.webp" alt="" width="58" height="91" loading="lazy"></li>
+          <li style="--k:1"><span class="dish"><img class="whole" src="assets/toast.webp" alt="" width="272" height="234"><img class="gone" src="assets/toast-bitten.webp" alt="" width="272" height="234"></span><span data-copy="hero.span_2" class="dname">buttered toast</span></li>
+          <li style="--k:2"><span class="dish"><img class="whole" src="assets/cheese.webp" alt="" width="272" height="234" loading="lazy"><img class="gone" src="assets/cheese-bitten.webp" alt="" width="272" height="234" loading="lazy"></span><span data-copy="hero.span_3" class="dname">sheep’s cheese</span></li>
+          <li style="--k:3"><span class="dish"><img class="whole" src="assets/coffee.webp" alt="" width="272" height="234" loading="lazy"><img class="gone" src="assets/coffee-bitten.webp" alt="" width="272" height="234" loading="lazy"></span><span data-copy="hero.span_4" class="dname">coffee at a counter</span></li>
+        </ol>
+      </div>
+      <div class="leg leg-midday" style="--i:1">
+        <div class="card"><p data-copy="hero.text_6" class="time">12.30pm</p><div><p data-copy="hero.text_7" class="wname">The Long Lunch</p><p data-copy="hero.text_8">Wednesday to Saturday</p><p data-copy="hero.text_9">8 tastings, three hills</p></div></div>
+        <ol class="bites">
+          <li style="--k:4"><span class="dish"><img class="whole" src="assets/soup.webp" alt="" width="272" height="234" loading="lazy"><img class="gone" src="assets/soup-bitten.webp" alt="" width="272" height="234" loading="lazy"></span><span data-copy="hero.span_5" class="dname">green cabbage soup</span><img class="lead-guide" src="assets/guide.webp" alt="" width="58" height="91" loading="lazy"></li>
+          <li style="--k:5"><span class="dish"><img class="whole" src="assets/sardines.webp" alt="" width="272" height="234" loading="lazy"><img class="gone" src="assets/sardines-bitten.webp" alt="" width="272" height="234" loading="lazy"></span><span data-copy="hero.span_6" class="dname">grilled sardines in season</span></li>
+          <li style="--k:6"><span class="dish"><img class="whole" src="assets/fritters.webp" alt="" width="272" height="234" loading="lazy"><img class="gone" src="assets/fritters-bitten.webp" alt="" width="272" height="234" loading="lazy"></span><span data-copy="hero.span_7" class="dname">salt cod fritters</span></li>
+          <li style="--k:7"><span class="dish"><img class="whole" src="assets/peppers.webp" alt="" width="272" height="234" loading="lazy"><img class="gone" src="assets/peppers-bitten.webp" alt="" width="272" height="234" loading="lazy"></span><span data-copy="hero.span_8" class="dname">roast peppers</span></li>
+        </ol>
+      </div>
+      <div class="leg leg-evening" style="--i:2">
+        <div class="card"><p data-copy="hero.text_10" class="time">7pm</p><div><p data-copy="hero.text_11" class="wname">The Late One</p><p data-copy="hero.text_12">Friday and Saturday</p><p data-copy="hero.text_13">7 tastings, one hill (a rude one)</p></div></div>
+        <ol class="bites">
+          <li style="--k:8"><span class="dish"><img class="whole" src="assets/sandwich.webp" alt="" width="272" height="234" loading="lazy"><img class="gone" src="assets/sandwich-bitten.webp" alt="" width="272" height="234" loading="lazy"></span><span data-copy="hero.span_9" class="dname">pork sandwich</span><img class="lead-guide" src="assets/guide-night.webp" alt="" width="58" height="91" loading="lazy"></li>
+          <li style="--k:9"><span class="dish"><img class="whole" src="assets/mackerel.webp" alt="" width="272" height="234" loading="lazy"><img class="gone" src="assets/mackerel-bitten.webp" alt="" width="272" height="234" loading="lazy"></span><span data-copy="hero.span_10" class="dname">tinned mackerel on toast</span></li>
+          <li style="--k:10"><span class="dish"><img class="whole" src="assets/clams.webp" alt="" width="272" height="234" loading="lazy"><img class="gone" src="assets/clams-bitten.webp" alt="" width="272" height="234" loading="lazy"></span><span data-copy="hero.span_11" class="dname">clams</span></li>
+          <li style="--k:11"><span class="dish"><img class="whole" src="assets/cake.webp" alt="" width="272" height="234" loading="lazy"><img class="gone" src="assets/cake-bitten.webp" alt="" width="272" height="234" loading="lazy"></span><span data-copy="hero.span_12" class="dname">almond cake</span></li>
+        </ol>
+      </div>
+      <div class="last"><p data-copy="hero.text_14">Groups are never bigger than eight.</p><a data-copy="hero.button_2" class="btn" href="#book">Pick a walk</a></div>
+      <div class="group" aria-hidden="true"><img src="assets/guest-1.webp" alt="" width="66" height="110" loading="lazy"><img src="assets/guest-2.webp" alt="" width="66" height="110" loading="lazy"><img src="assets/guest-3.webp" alt="" width="66" height="110" loading="lazy"><img src="assets/guest-4.webp" alt="" width="66" height="110" loading="lazy"><img src="assets/guest-5.webp" alt="" width="66" height="110" loading="lazy"><img src="assets/guest-6.webp" alt="" width="66" height="110" loading="lazy"><img src="assets/guest-7.webp" alt="" width="66" height="110" loading="lazy"><img src="assets/guide.webp" alt="" width="116" height="182" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+<!-- /section:hero -->
+<!-- section:walks -->
+<section id="walks" class="sec wrap" data-section="walks"><div class="walks-in">
+  <h2 data-copy="walks.title">Morning, midday or evening</h2>
+  <ul class="walk-list">
+        <li class="walk"><div class="frame"><picture><source media="(max-width:767px)" srcset="assets/street-morning-phone.webp"><img data-copy-alt="walks.img_alt" src="assets/street-morning.webp" alt="A narrow stone street between pale walls" width="900" height="1083" loading="lazy"></picture></div>
+          <h3 data-copy="walks.heading">The Early One</h3><p class="when"><b data-copy="walks.b">9am</b> <span data-copy="walks.span">Tuesday to Saturday</span></p>
+          <p class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></p>
+          <ul><li data-copy="walks.item">6 tastings</li><li data-copy="walks.item_2">3 hours</li><li data-copy="walks.item_3">Two hills, 2.5 km</li></ul>
+          <p class="price"><b data-copy="walks.b_2">€62</b> <span data-copy="walks.span_2">per person</span></p>
+          <a data-copy="walks.button" class="btn line" href="#book" data-walk="early">Pick The Early One</a></li>
+        <li class="walk"><div class="frame"><picture><source media="(max-width:767px)" srcset="assets/market-phone.webp"><img data-copy-alt="walks.img_alt_2" src="assets/market.webp" alt="A covered market hall with two shoppers walking away" width="900" height="1083" loading="lazy"></picture></div>
+          <h3 data-copy="walks.heading_2">The Long Lunch</h3><p class="when"><b data-copy="walks.b_3">12.30pm</b> <span data-copy="walks.span_3">Wednesday to Saturday</span></p>
+          <p class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
+          <ul><li data-copy="walks.item_4">8 tastings, three small wines</li><li data-copy="walks.item_5">4 hours</li><li data-copy="walks.item_6">Three hills, 3 km</li></ul>
+          <p class="price"><b data-copy="walks.b_4">€84</b> <span data-copy="walks.span_4">per person</span></p>
+          <a data-copy="walks.button_2" class="btn line" href="#book" data-walk="long">Pick The Long Lunch</a></li>
+        <li class="walk"><div class="frame"><picture><source media="(max-width:767px)" srcset="assets/street-evening-phone.webp"><img data-copy-alt="walks.img_alt_3" src="assets/street-evening.webp" alt="Old houses on a steep street at dusk with the lamps lit" width="900" height="1083" loading="lazy"></picture></div>
+          <h3 data-copy="walks.heading_3">The Late One</h3><p class="when"><b data-copy="walks.b_5">7pm</b> <span data-copy="walks.span_5">Friday and Saturday</span></p>
+          <p class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
+          <ul><li data-copy="walks.item_7">7 tastings, two drinks</li><li data-copy="walks.item_8">3.5 hours</li><li data-copy="walks.item_9">One hill (a rude one), 2 km</li></ul>
+          <p class="price"><b data-copy="walks.b_6">€78</b> <span data-copy="walks.span_6">per person</span></p>
+          <a data-copy="walks.button_3" class="btn line" href="#book" data-walk="late">Pick The Late One</a></li>
+  </ul>
+  <div class="private"><div><h3 data-copy="walks.heading_4">Private walk</h3><p data-copy="walks.text">Pay for eight places, bring up to eight people.</p></div>
+    <div><h3 data-copy="walks.heading_5">In the price</h3><ul><li data-copy="walks.item_10">Every tasting and drink listed for your walk</li><li data-copy="walks.item_11">A guide who lives in the city</li><li data-copy="walks.item_12">A paper map of the places we didn’t have time for</li></ul></div></div>
+  <p data-copy="walks.text_2" class="note">The streets and the market in these photos are stand-ins, not stops on the walks.</p>
+</div></section>
+<!-- /section:walks -->
+<!-- section:eat -->
+<section id="eat" class="sec wrap eat" data-section="eat"><div>
+  <h2 data-copy="eat.title">What you might eat</h2>
+        <div class="drow"><h3 data-copy="eat.heading">Morning</h3><ul><li data-copy="eat.item">Custard tart</li><li data-copy="eat.item_2">buttered toast</li><li data-copy="eat.item_3">sheep’s cheese</li><li data-copy="eat.item_4">coffee at a counter</li></ul></div>
+        <div class="drow"><h3 data-copy="eat.heading_2">Midday</h3><ul><li data-copy="eat.item_5">Green cabbage soup</li><li data-copy="eat.item_6">grilled sardines in season</li><li data-copy="eat.item_7">salt cod fritters</li><li data-copy="eat.item_8">roast peppers</li></ul></div>
+        <div class="drow"><h3 data-copy="eat.heading_3">Evening</h3><ul><li data-copy="eat.item_9">Pork sandwich</li><li data-copy="eat.item_10">tinned mackerel on toast</li><li data-copy="eat.item_11">clams</li><li data-copy="eat.item_12">almond cake</li></ul></div>
+  <div class="eat-notes"><p data-copy="eat.text" class="manners">The people who feed you on our walks are running a business, with regulars waiting behind you. Say <i lang="pt">bom dia</i>, order properly, and don’t block the counter.</p>
+    <div><h3 data-copy="eat.heading_4">Does the menu change?</h3><p data-copy="eat.text_2">Often. Kitchens close, sardines have a season, and we’d rather swap a stop than serve a poor one.</p>
+    <p data-copy="eat.text_3" style="margin-top:14px">We pay every kitchen its full menu price, and we ask before anyone takes photos of people at work.</p></div></div>
+</div></section>
+<!-- /section:eat -->
+<!-- section:hills -->
+<section id="hills" class="sec wrap hills" data-section="hills"><div>
+  <h2 data-copy="hills.title">Porto is steep.</h2>
+  <p data-copy="hills.text" class="say">This is excellent news, because by the next stop you’ll be hungry again.</p>
+  <ul class="hill-list">
+        <li class="hill" style="--w:83%"><div class="hill-pic"><svg viewBox="0 0 830 240" aria-hidden="true"><path class="mass" d="M0 214 C70 214 110 92 200 92 C280 92 300 178 380 178 C470 178 500 60 590 60 C680 60 720 200 830 200 V240 H0Z"/><path class="line" d="M0 214 C70 214 110 92 200 92 C280 92 300 178 380 178 C470 178 500 60 590 60 C680 60 720 200 830 200" pathLength="1"/><g class="dots"><circle cx="87" cy="159" r="9"/><circle cx="219" cy="94" r="9"/><circle cx="354" cy="175" r="9"/><circle cx="485" cy="119" r="9"/><circle cx="620" cy="65" r="9"/><circle cx="751" cy="173" r="9"/></g></svg><i class="cover" aria-hidden="true"></i><img class="mark" src="assets/guide.webp" alt="" width="58" height="91" loading="lazy"></div><p class="hname"><b data-copy="hills.b">The Early One</b> <span data-copy="hills.span">2.5 km, two hills</span></p></li>
+        <li class="hill" style="--w:100%"><div class="hill-pic"><svg viewBox="0 0 1000 240" aria-hidden="true"><path class="mass" d="M0 214 C60 214 90 110 170 110 C240 110 260 180 330 180 C400 180 430 70 510 70 C590 70 610 170 690 170 C750 170 780 100 850 100 C920 100 950 190 1000 190 V240 H0Z"/><path class="line" d="M0 214 C60 214 90 110 170 110 C240 110 260 180 330 180 C400 180 430 70 510 70 C590 70 610 170 690 170 C750 170 780 100 850 100 C920 100 950 190 1000 190" pathLength="1"/><g class="dots"><circle cx="80" cy="159" r="9"/><circle cx="201" cy="115" r="9"/><circle cx="320" cy="179" r="9"/><circle cx="441" cy="101" r="9"/><circle cx="561" cy="86" r="9"/><circle cx="678" cy="169" r="9"/><circle cx="801" cy="112" r="9"/><circle cx="921" cy="134" r="9"/></g></svg><i class="cover" aria-hidden="true"></i><img class="mark" src="assets/guide.webp" alt="" width="58" height="91" loading="lazy"></div><p class="hname"><b data-copy="hills.b_2">The Long Lunch</b> <span data-copy="hills.span_2">3 km, three hills</span></p></li>
+        <li class="hill" style="--w:67%"><div class="hill-pic"><svg viewBox="0 0 670 240" aria-hidden="true"><path class="mass" d="M0 214 C120 214 210 214 260 200 C320 184 330 26 400 22 C470 20 480 190 540 204 C590 214 630 214 670 214 V240 H0Z"/><path class="line" d="M0 214 C120 214 210 214 260 200 C320 184 330 26 400 22 C470 20 480 190 540 204 C590 214 630 214 670 214" pathLength="1"/><g class="dots"><circle cx="63" cy="214" r="9"/><circle cx="156" cy="212" r="9"/><circle cx="247" cy="203" r="9"/><circle cx="340" cy="78" r="9"/><circle cx="431" cy="34" r="9"/><circle cx="523" cy="195" r="9"/><circle cx="615" cy="213" r="9"/></g></svg><i class="cover" aria-hidden="true"></i><img class="mark" src="assets/guide.webp" alt="" width="58" height="91" loading="lazy"></div><p class="hname"><b data-copy="hills.b_3">The Late One</b> <span data-copy="hills.span_3">2 km, one hill (a rude one)</span></p></li>
+  </ul>
+  <p data-copy="hills.text_2" class="note">Lengths are to scale, hills are not. One dot for each tasting.</p>
+  <figure><blockquote data-copy="hills.quote">“The hill count was accurate, sadly.”</blockquote><figcaption data-copy="hills.caption">Dagmar and Uwe, Bremen</figcaption></figure>
+</div></section>
+<!-- /section:hills -->
+<!-- section:diets -->
+<section id="diets" class="sec wrap diets" data-section="diets"><div>
+  <h2 data-copy="diets.title">Tell us what you don’t eat</h2>
+  <table><thead><tr><td></td><th data-copy="diets.th" scope="col">The Early One</th><th data-copy="diets.th_2" scope="col">The Long Lunch</th><th data-copy="diets.th_3" scope="col">The Late One</th></tr></thead>
+  <tbody><tr><th data-copy="diets.th_4" scope="row">Vegetarians</th><td data-copy="diets.td"><i class="yes"></i>Looked after</td><td data-copy="diets.td_2"><i class="yes"></i>Looked after</td><td data-copy="diets.td_3"><i class="yes"></i>Looked after</td></tr>
+  <tr><th data-copy="diets.th_5" scope="row">Vegans</th><td data-copy="diets.td_4"><i class="yes"></i>With two days’ notice</td><td data-copy="diets.td_5"><i class="yes"></i>With two days’ notice</td><td data-copy="diets.td_6"><i class="no"></i>Not on this walk</td></tr>
+  <tr><th data-copy="diets.th_6" scope="row">Children from age eight</th><td data-copy="diets.td_7"><i class="yes"></i>Half price</td><td data-copy="diets.td_8"><i class="yes"></i>Half price</td><td data-copy="diets.td_9"><i class="no"></i>For adults</td></tr></tbody></table>
+  <div class="asks"><div><h3 data-copy="diets.heading">I have a serious allergy. Can I come?</h3><p data-copy="diets.text">Write to us first. These are small kitchens that share pans, so we can’t promise any dish is free of an allergen.</p></div>
+    <div><h3 data-copy="diets.heading_2">Is it suitable for a wheelchair or a buggy?</h3><p data-copy="diets.text_2">The public walks aren’t: there are cobbles, steps and steep streets. We can plan a flatter private walk.</p></div>
+    <div><h3 data-copy="diets.heading_3">What if it rains, or I change my mind?</h3><p data-copy="diets.text_3">Free cancellation until 24 hours before. We walk in rain.</p></div></div>
+</div></section>
+<!-- /section:diets -->
+<!-- section:people -->
+<section id="people" class="sec wrap dark" data-section="people"><div>
+  <h2 data-copy="people.title">Three guides who live here</h2>
+  <ul class="guides"><li><img src="assets/cheese.webp" alt="" width="272" height="234" loading="lazy"><h3 data-copy="people.heading">Catarina Vilar</h3><p data-copy="people.text">Founder. She worked in her family’s grocery until she was 26 and still inspects other people’s cheese.</p></li>
+    <li><img src="assets/coffee.webp" alt="" width="272" height="234" loading="lazy"><h3 data-copy="people.heading_2">Joana Teles</h3><p data-copy="people.text_2">Guides the mornings and plans the routes.</p></li>
+    <li><img src="assets/clams.webp" alt="" width="272" height="234" loading="lazy"><h3 data-copy="people.heading_3">Rui Penedo</h3><p data-copy="people.text_3">Guides the Late One. Knows every kitchen that stays open.</p></li></ul>
+  <div class="quotes"><figure><blockquote data-copy="people.quote">“Eight tastings sounded like marketing. By six I was bargaining with my belt.”</blockquote><figcaption data-copy="people.caption">Rufus A., Toronto</figcaption></figure>
+    <figure><blockquote data-copy="people.quote_2">“Came on my own, left with dinner plans.”</blockquote><figcaption data-copy="people.caption_2">Mei-Lin C., Singapore</figcaption></figure></div>
+</div></section>
+<!-- /section:people -->
+<!-- section:how -->
+<section id="how" class="sec wrap how" data-section="how"><div>
+  <h2 data-copy="how.title">Follow the orange umbrella</h2>
+  <div class="street" aria-hidden="true"><div class="goer-run"><img class="goer" src="assets/guide.webp" alt="" width="116" height="182" loading="lazy"></div><img class="door" src="assets/blue-door.webp" alt="" width="104" height="178" loading="lazy"></div>
+  <ol class="steps"><li data-copy="how.item">Choose morning, midday or evening.</li><li data-copy="how.item_2">Tell us what you don’t eat when you book.</li><li data-copy="how.item_3">Skip the meal before. We mean it.</li><li data-copy="how.item_4">Meet by the blue door on Rua do Garfo Torto. Your guide has the orange umbrella.</li></ol>
+</div></section>
+<!-- /section:how -->
+<!-- section:book -->
+<section id="book" class="sec wrap book" data-section="book"><div>
+  <h2 data-copy="book.title">Pick a walk</h2>
+  <form class="map" data-mail action="mailto:ola@forkwander.example">
+    <div class="panel"><h3 data-copy="book.heading" id="which">Which walk</h3><div class="pick" role="radiogroup" aria-labelledby="which">
+      <div class="opt"><input type="radio" name="walk" id="w-early" value="9am, Tuesday to Saturday" checked><label data-copy="book.label" for="w-early">The Early One</label><span data-copy="book.span">9am</span></div>
+      <div class="opt"><input type="radio" name="walk" id="w-long" value="12.30pm, Wednesday to Saturday"><label data-copy="book.label_2" for="w-long">The Long Lunch</label><span data-copy="book.span_2">12.30pm</span></div>
+      <div class="opt"><input type="radio" name="walk" id="w-late" value="7pm, Friday and Saturday"><label data-copy="book.label_3" for="w-late">The Late One</label><span data-copy="book.span_3">7pm</span></div>
+      <div class="opt"><input type="radio" name="walk" id="w-private" value="up to eight people"><label data-copy="book.label_4" for="w-private">Private walk</label></div></div><i class="shade" aria-hidden="true"></i></div>
+    <div class="panel"><h3 data-copy="book.heading_2">When and who</h3>
+      <div class="field"><label data-copy="book.label_5" for="day">Day you’d like</label><input id="day" name="day" type="text" autocomplete="off"></div>
+      <div class="field"><label data-copy="book.label_6" for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error"></p></div>
+      <div class="field"><label data-copy="book.label_7" for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="err" id="email-error"></p></div><i class="shade" aria-hidden="true"></i></div>
+    <div class="panel"><h3 data-copy="book.heading_3">What to leave out</h3>
+      <div class="field"><label data-copy="book.label_8" for="message">What don’t you eat?</label><textarea id="message" name="message" rows="5" required aria-describedby="message-error message-hint"></textarea><p class="err" id="message-error"></p></div>
+      <p data-copy="book.text" class="small" id="message-hint">Write “nothing” if you eat everything.</p><i class="shade" aria-hidden="true"></i></div>
+    <div class="panel"><h3 data-copy="book.heading_4">Send it</h3><button data-copy="book.button" class="btn" type="submit">Ask for this walk</button><p data-copy="book.text_2" class="small" style="margin-top:10px">Opens your mail app with the message written.</p><p role="status"></p>
+      <address data-copy="book.address" class="addr"><a class="more" href="mailto:ola@forkwander.example">ola@forkwander.example</a><br>14 Rua do Garfo Torto, Porto</address><i class="shade" aria-hidden="true"></i></div>
+  </form>
+  <script type="application/json" data-copy-json="book.form">{"name":"Enter your name so we know who to expect.","email":"Enter an email we can reply to.","message":"Tell us what you don’t eat, or write “nothing”.","fix":"One or more boxes still need an answer.","ready":"Your mail app should open now. Press send there to ask for the walk.","subject":"A walk with Forkwander"}</script>
+  <script>
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim() && (f.checked || !/^(radio|checkbox)$/.test(f.type))).map(f => `${(f.type === 'radio' && f.closest('fieldset')?.querySelector('legend') || form.querySelector(`label[for="${f.id}"]`)).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+  </script>
+</div></section>
+<!-- /section:book -->
+</main>
+<footer class="wrap"><a data-copy="site.link_8" class="logo" href="#top">Forkwander</a>
+  <p data-copy="site.text">The Early One: Tuesday to Saturday, 9am. The Long Lunch: Wednesday to Saturday, 12.30pm. The Late One: Friday and Saturday, 7pm.</p>
+  <p data-copy="site.text_2" class="small">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></footer>
+<script>
+(() => {
+  const T = Tailor, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
+  // the street, in units: the same steps the drawing has. 12 landings, 5 steps between each
+  const X0 = 700, LAND = 250, PITCH = 400, STEP = 30, RISE = 21, Y0 = 760, TOP = 12 * PITCH + X0, WIDE = 6900;
+  const street = x => { if (x < X0) return Y0; if (x >= TOP) return Y0 - 1260; const k = Math.floor((x - X0) / PITCH), r = (x - X0) % PITCH;
+    return Y0 - k * 105 - (r < LAND ? 0 : Math.min(105, (r - LAND) / STEP * RISE)); };
+  const hop = x => { const r = (x - X0) % PITCH; return x > X0 && x < TOP && r > LAND ? Math.abs(Math.sin((r - LAND) / STEP * Math.PI)) * 7 : Math.abs(Math.sin(x / 26)) * 3; };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const hero = $('[data-section=hero]'), world = $('.world'), sky = $('.sky'), group = $$('.group img'), dishes = $$('.bites li');
+  const back = [60, 104, 146, 190, 232, 272, 312], START = 540, END = 6060;
+  T.add(hero, s => {
+    if (!root.classList.contains('climb')) { T.set(world, 'transform', ''); T.set(sky, 'transform', ''); return; }
+    const u = (s.vh - 64) / 900, view = s.vw / u, p = T.clamp((s.pin - .02) / .95), gx = lerp(START, END, p), k = T.ease(T.part(p, 0, .16));
+    const cx = T.clamp(gx - lerp(START, view * .4, k), 0, WIDE - view), slope = Y0 - 1260 * T.clamp((gx - 760) / 4740), cy = Math.min(0, slope - lerp(Y0, 545, k));
+    T.set(world, 'transform', `translate3d(${(-cx * u).toFixed(1)}px,${(-cy * u).toFixed(1)}px,0)`);
+    T.set(sky, 'transform', `translate3d(${(-cx * u).toFixed(1)}px,0,0)`);
+    group.forEach((g, i) => { const lead = i === 7, x = gx - (lead ? 0 : back[i]); T.set(g, 'transform', `translate3d(${((x - (lead ? 40 : 32)) * u).toFixed(1)}px,${((street(x) - (lead ? 177 : 107) - (p > 0 && p < 1 ? hop(x) : 0)) * u).toFixed(1)}px,0)`); });
+    dishes.forEach((d, i) => { const on = gx > X0 + i * PITCH + 135; if (d.on !== on) { d.on = on; d.classList.toggle('bitten', on); } });
+  }, { pad: .1 });
+  // the same bites for wide windows that flow
+  dishes.forEach(d => T.add(d, s => { if (root.classList.contains('climb') || s.calm) { d.querySelectorAll('img').forEach(i => T.set(i, 'opacity', '')); return; } const on = s.map(1, .1) > .52; T.set(d.querySelector('.whole'), 'opacity', on ? '0' : '1'); T.set(d.querySelector('.gone'), 'opacity', on ? '1' : '0'); }));
+  ['walks', 'eat', 'hills', 'diets', 'people', 'how', 'book'].forEach(id => T.rise($(`[data-section=${id}]`), .1));
+  $$('.frame').forEach(f => { const im = f.querySelector('img'); T.add(f, s => T.set(im, 'transform', `translate3d(0,${(-19 * (s.calm ? .5 : s.map(1, -.4))).toFixed(2)}%,0)`)); });
+  $$('.walk').forEach(w => { const dots = [...w.querySelectorAll('.pips i')]; T.add(w.querySelector('.pips'), s => { const p = s.map(1.02, .55) * dots.length; dots.forEach((d, i) => T.set(d, 'transform', p >= i + 1 ? '' : `scale(${(.3 + .7 * T.clamp(p - i)).toFixed(2)})`)); }); });
+  $$('.drow ul').forEach((r, i) => T.add(r, s => T.set(r, 'transform', s.calm ? '' : `translate3d(${((1 - s.map(1, .3)) * (i % 2 ? -.045 : .07) * s.vw).toFixed(1)}px,0,0)`)));
+  const tilt = $('.hills h2'); T.add(tilt, s => { const p = s.map(1, .28); T.set(tilt, 'transform', p === 1 ? '' : `rotate(${(-9 * (1 - p)).toFixed(2)}deg)`); });
+  $$('.hill').forEach(h => { const line = h.querySelector('.line'), mark = h.querySelector('.mark'), mass = h.querySelector('.cover'), dots = [...h.querySelectorAll('circle')], w = h.querySelector('svg').viewBox.baseVal.width;
+    const len = line.getTotalLength(), pts = Array.from({ length: 121 }, (_, i) => line.getPointAtLength(len * i / 120));
+    T.add(h, s => { const p = s.map(.86, .3), a = Math.min(119.999, p * 120), i = Math.floor(a), t = a - i, x = lerp(pts[i].x, pts[i + 1].x, t), y = lerp(pts[i].y, pts[i + 1].y, t);
+      T.set(mass, 'transform', `scaleX(${(1 - x / w).toFixed(4)})`); T.set(mark, 'left', (x / w * 100).toFixed(2) + '%'); T.set(mark, 'top', (y / 240 * 100).toFixed(2) + '%'); }); });
+  $$('.yes').forEach((y, i) => T.add(y.parentElement, s => T.set(y, 'transform', `scale(${Math.max(.15, s.map(1 - (i % 3) * .05, .55 - (i % 3) * .05)).toFixed(3)})`)));
+  $$('.guides img').forEach((g, i) => T.add(g, s => T.set(g, 'transform', s.calm ? '' : `rotate(${((1 - s.map(1 - i * .06, .42 - i * .06)) * (i % 2 ? 20 : -20)).toFixed(2)}deg)`)));
+  const run = $('.goer-run'), goer = $('.goer'); T.add($('.street'), s => { const p = s.map(.85, .2), far = run.clientWidth - 84; T.set(run, 'transform', `translate3d(${(p * far).toFixed(1)}px,${(s.calm || p === 1 || !p ? 0 : -Math.abs(Math.sin(p * 40)) * 4).toFixed(1)}px,0)`); });
+  // the map: four panels share one fold angle, so their edges stay joined while it opens
+  const map = $('.map'), panels = $$('.panel'), shades = $$('.shade');
+  T.add(map, s => { const p = T.ease(s.map(.97, .32)), across = s.vw >= 1100 && !s.phone;
+    panels.forEach((el, i) => { if (!across || p === 1) { T.set(el, 'transform', ''); T.set(shades[i], 'opacity', '0'); return; }
+      const a = (1 - p) * 1.12, c = Math.cos(a), k = Math.tan(a * .13) , w = map.clientWidth / 4, odd = i % 2;
+      T.set(el, 'transform', `translate3d(${(-i * w * (1 - c)).toFixed(1)}px,${(odd ? w * c * k : 0).toFixed(1)}px,0) skewY(${((odd ? -1 : 1) * a * .13).toFixed(4)}rad) scaleX(${c.toFixed(4)})`); T.set(shades[i], 'opacity', ((1 - p) * (odd ? .34 : .06)).toFixed(3)); }); });
+  // a walk's own button chooses it on the map
+  $$('[data-walk]').forEach(b => b.addEventListener('click', () => { $('#w-' + b.dataset.walk).checked = true; }));
+})();
+</script>
+</body>
+</html>

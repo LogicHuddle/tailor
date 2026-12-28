@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-copy="site.title">Tidewell Cleaning, Adelaide. Ten things every time, two you choose</title>
+<meta data-copy-content="site.description" name="description" content="An Adelaide house cleaning service with a twelve-line list: ten lines that never change and two that are up to you. $58 an hour, weekly or fortnightly.">
+<meta name="theme-color" content="#F1F5F6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23DDE6E9'/%3E%3Cpath d='M0 9h32v8H0z' fill='%23fff'/%3E%3Cpath d='M8 7h4v12H8z' fill='%231F2C33'/%3E%3Cpath d='M0 11h8v4H0z' fill='%231B6E86'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=Livvic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/room.webp" media="(min-width: 768px)"><link rel="preload" as="image" href="assets/room-phone.webp" media="(max-width: 767px)">
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+<style>
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{
+  --ground:#F1F5F6;--surface:#FFFFFF;--ink:#1F2C33;--ink-2:#4A5A63;--accent:#1B6E86;--on-accent:#FFFFFF;
+  --wall:#EBF0F2;--steam:#DDE6E9;--rule:#C9D4D8;--step:#E4EBED;--on-deep-2:#B9C6CC;
+  --display:"Livvic",system-ui,sans-serif;--body:"Livvic",system-ui,sans-serif;--hand:"Covered By Your Grace","Segoe Print",cursive;
+  --bar:68px;--pad:clamp(20px,4.4vw,72px);--gap:clamp(88px,11vw,168px);--soft:cubic-bezier(.22,.8,.3,1);
+  --steam-img:url(assets/steam.webp)}
+html{background:var(--ground);scroll-padding-top:var(--bar)}
+body{font:400 18px/1.55 var(--body);color:var(--ink);background:var(--ground)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,76px)}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.01em}
+p{text-wrap:pretty}
+.hand{font-family:var(--hand);font-weight:400;letter-spacing:0}
+.note{font-size:15px;color:var(--ink-2)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;font-weight:600;font-size:18px;text-decoration:none;cursor:pointer;transition:background-color .2s,transform .2s var(--soft)}
+.btn:active{transform:scale(.98)}
+.more{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--accent)}
+@media(hover:hover){.btn:hover{background:var(--ink)}.more:hover{color:var(--accent)}}
+
+/* bar */
+.top{position:sticky;top:0;z-index:40;height:var(--bar);display:flex;align-items:center;gap:20px;padding:0 var(--pad);background:var(--ground);border-bottom:1px solid var(--rule)}
+.name{margin-right:auto;display:flex;align-items:center;min-height:44px;font-weight:700;font-size:20px;line-height:1.1;letter-spacing:-.02em;text-decoration:none}
+#menu{display:flex;align-items:center;gap:4px}
+#menu a:not(.btn){display:flex;align-items:center;min-height:44px;padding:0 13px;font-weight:500;font-size:17px;text-decoration:none}
+#menu a[aria-current]{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px;text-decoration-color:var(--accent)}
+.top .btn{min-height:46px;padding:0 20px;font-size:17px}
+#menu .btn{margin-left:10px}
+[data-menu-btn]{align-items:center;min-height:46px;padding:0 14px;background:none;border:1px solid var(--ink);border-radius:8px;font-weight:600;font-size:16px}
+.short{display:none}
+@media(max-width:999px){#menu{display:none}.js #menu{display:flex;flex-direction:column;align-items:stretch;gap:0;background:var(--ground);padding:10px var(--pad) 32px}
+  #menu a:not(.btn){min-height:62px;padding:0;font-size:26px;font-weight:600;border-bottom:1px solid var(--rule)}#menu .btn{display:none}.short{display:inline-flex;white-space:nowrap}}
+@media(max-width:480px){.top{gap:8px}.name{font-size:18px;min-width:0;overflow-wrap:anywhere}.top .btn{padding:0 13px;font-size:15px}[data-menu-btn]{padding:0 12px;font-size:15px}}
+
+/* hero: a steamed pane */
+.hero{background:var(--wall)}
+.open{position:relative;overflow:hidden;min-height:calc(100svh - var(--bar));background:var(--wall)}
+.pane{position:absolute;inset:0}
+.room{position:absolute;right:0;top:0;width:60%;height:100%}
+.room img{transform-origin:45% 60%;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.room::after{content:"";position:absolute;left:-1px;top:0;bottom:0;width:34%;background:linear-gradient(90deg,#EBF0F2,rgba(235,240,242,0))}
+@media(min-width:768px) and (max-width:1279px){.room img{object-position:12% 40%}.room{width:58%}}
+@media(max-width:767px){.room::after{content:none}}
+.bars,.lines{display:grid;grid-template-rows:1.25fr repeat(10,1fr) 1.4fr 1.4fr}
+.bars{position:absolute;inset:0;--row:0}
+.bar{position:relative;overflow:hidden;transform:translate3d(calc(var(--w)*-1%),0,0);margin-bottom:-1px}
+.bar i{position:absolute;inset:0;background:var(--steam-img) 0 0/512px;transform:translate3d(calc(var(--w)*1%),0,0)}
+.bar b{position:absolute;right:0;top:0;bottom:0;width:5px;background:linear-gradient(90deg,rgba(74,90,99,0),rgba(74,90,99,.22) 60%,rgba(255,255,255,.8));opacity:var(--edge,1)}
+.bar:first-child,.bar:nth-child(n+12){--w:0;--edge:0}.bar:nth-child(12){grid-row:12/14}.bar:nth-child(13){display:none}
+.bar:nth-child(2){--w:49;--i:0}.bar:nth-child(3){--w:52;--i:1}.bar:nth-child(4){--w:50.5;--i:2}.bar:nth-child(5){--w:53;--i:3}.bar:nth-child(6){--w:49.5;--i:4}.bar:nth-child(7){--w:51.5;--i:5}.bar:nth-child(8){--w:50;--i:6}.bar:nth-child(9){--w:52.5;--i:7}.bar:nth-child(10){--w:51;--i:8}.bar:nth-child(11){--w:50;--i:9}
+@media(max-width:767px){.bar:nth-child(2){--w:78}.bar:nth-child(3){--w:86}.bar:nth-child(4){--w:81}.bar:nth-child(5){--w:90}.bar:nth-child(6){--w:84}.bar:nth-child(7){--w:88}.bar:nth-child(8){--w:80}.bar:nth-child(9){--w:87}.bar:nth-child(10){--w:83}.bar:nth-child(11){--w:88}}
+@keyframes sweep{from{translate:56vw 0}}
+.js .hero.moved .bar.bar,.js .hero.moved .bar.bar i,.hero.moved .squeegee{animation:none!important}
+@keyframes wipe-phone{from{transform:scaleX(calc(100/(100 - var(--w))))}}
+@keyframes wipe{from{transform:none}}
+.js:not(.calm) .bar:nth-child(n+2):nth-child(-n+11),.js:not(.calm) .bar:nth-child(n+2):nth-child(-n+11) i{animation:wipe .62s cubic-bezier(.5,.1,.3,1) calc(.25s + var(--i)*.13s) backwards}
+.intro{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - var(--bar));width:47%;padding:24px 0 24px var(--pad)}
+h1{font-size:clamp(52px,min(7.4vw,13.4vh),124px);line-height:.9;letter-spacing:-.045em}
+h1 span{display:block}
+h1 .hand{margin-top:.24em;font-size:.72em;white-space:nowrap;line-height:.95;letter-spacing:-.005em;transform:rotate(-2deg);transform-origin:0 100%}
+.intro .lead{margin-top:clamp(18px,3.4vh,34px);max-width:33em;font-size:19px;line-height:1.5}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:clamp(16px,2.8vh,28px)}
+.rate{margin-top:14px;font-size:16px;color:var(--ink-2)}
+.squeegee{display:none}
+.lines{padding-block:28px}
+.line{position:relative;display:flex;align-items:center;gap:18px;min-height:58px;padding:8px var(--pad);font-size:clamp(18px,min(2vw,3.5vh),31px);font-weight:500;line-height:1.15;letter-spacing:-.012em}
+.lines h2{align-self:center;padding:14px var(--pad);font-size:clamp(28px,min(2.7vw,4.6vh),42px)}
+.box{flex:none;width:1.05em;height:1.05em;border:2px solid var(--ink);border-radius:5px;position:relative;background:var(--surface)}
+.box svg{position:absolute;left:-1px;bottom:0;width:1.35em;height:1.2em;overflow:visible;fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.line .s{display:none}
+.own{display:flex;align-items:center;gap:20px;padding:8px var(--pad);background:var(--steam-img) 0 0/512px var(--steam);font-size:clamp(34px,min(4vw,7.2vh),62px);line-height:1}
+.own h3{flex:none;width:8.6em;font-size:19px;font-weight:600}
+.own .w{position:relative;display:inline-block;overflow:hidden;padding:.06em .1em .06em 0}
+.own .w span{display:block}
+
+@media(min-width:768px) and (min-height:560px){
+  .js:not(.calm) .hero{height:calc(430vh)}
+  .js:not(.calm) .stage{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));overflow:hidden}
+  .js:not(.calm) .open,.js:not(.calm) .intro{height:100%;min-height:0}
+  .js:not(.calm) .lines{position:absolute;inset:0;padding:0;z-index:2;pointer-events:none}
+  .js:not(.calm) .line,.js:not(.calm) .own,.js:not(.calm) .lines h2{min-height:0;padding-block:0;opacity:0}
+  .js:not(.calm) .own{background:none}
+  .js:not(.calm) .squeegee{display:block;position:absolute;z-index:4;right:0;top:0;width:168px;pointer-events:none;animation:sweep .62s cubic-bezier(.5,.1,.3,1) 1.42s backwards}
+  @media(max-width:1199px){.js:not(.calm) .squeegee,.js:not(.calm) .squeegee svg{width:124px}}
+  .js:not(.calm) .squeegee svg{width:100%!important;height:100%;overflow:visible}
+}
+#list{position:absolute;left:0;top:0;width:1px;height:1px}
+@media(min-width:768px) and (min-height:560px){.js:not(.calm) #list{top:72vh;height:270vh}}
+@media(min-width:768px){html:not(.js) .lines,.calm .lines{display:block;padding-block:48px 0}html:not(.js) .ten,.calm .ten{display:grid!important;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);margin:14px 0 40px}}
+@media(min-width:768px) and (max-height:559px){html .lines{display:block;padding-block:48px 0}html .ten{display:grid!important;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);margin:14px 0 40px}}
+@media(max-width:767px){
+  .intro{width:auto;min-height:0;padding:30px var(--pad) 0;justify-content:flex-start}
+  h1{font-size:clamp(46px,14.6vw,64px)}h1 .hand{font-size:.74em}
+  .intro .lead{font-size:18px;margin-top:16px;line-height:1.42}.go{margin-top:16px;gap:4px 20px}.rate{margin-top:6px}
+  .open{display:flex;flex-direction:column;background:var(--steam-img) 0 0/512px var(--steam)}
+  .pane{position:relative;inset:auto;order:2;flex:1 0 220px;margin-top:14px;background:var(--wall)}
+  .room{width:100%}.room img{object-position:50% 26%}
+  .bars{grid-template-rows:.7fr repeat(10,1fr) 1fr 1fr}
+  .js .bar.bar{transform:none;width:calc(100% - var(--w)*1%);transform-origin:0 50%}.js .bar.bar i{transform:none;animation:none!important}
+  .js:not(.calm) .bar.bar{animation-name:wipe-phone!important}
+  .line{min-height:62px;font-size:20px;background:var(--wall);overflow:hidden;border-bottom:1px solid var(--rule)}
+  .lines{display:block;padding:0}.lines h2{padding:44px var(--pad) 20px;font-size:32px}
+  .own{flex-direction:column;align-items:flex-start;gap:6px;padding-block:18px;font-size:38px}.own h3{width:auto}
+  .own:last-child{padding-block:10px 34px}
+}
+
+/* prices: a rug, one vacuum stripe an hour */
+.wrap{padding:var(--gap) var(--pad)}
+.prices .wrap{padding-bottom:calc(var(--gap)*.9)}
+.prices h2{max-width:13em}
+.rates{margin-top:clamp(36px,5vw,72px)}
+.rate-row{display:grid;grid-template-columns:minmax(190px,18vw) 1fr minmax(210px,17vw);align-items:center;gap:0 clamp(20px,2.6vw,44px)}
+.rate-row dt{font-weight:600;font-size:22px;line-height:1.2}
+.rate-row dt span{display:block;font-weight:400;font-size:18px;color:var(--ink-2)}
+.rate-row dd.cost{font-weight:600;font-size:clamp(36px,4.2vw,64px);line-height:1;letter-spacing:-.035em;text-align:right}
+.rate-row dd.cost span{font-size:18px;font-weight:400;letter-spacing:0;color:var(--ink-2)}
+.rug{position:relative;height:clamp(92px,8.6vw,132px);overflow:hidden;background:var(--pile),#DCE3E5;--pile:url(assets/pile.webp) 0 0/256px}
+.rate-row:first-child .rug{border-radius:10px 10px 0 0}.rate-row:last-child .rug{border-radius:0 0 10px 10px}
+.run{position:absolute;left:0;top:0;bottom:0;width:calc(var(--h)*25%)}.laid,.ride{position:absolute;inset:0}
+.laid{overflow:hidden}
+.laid i{position:absolute;inset:0;background:var(--pile),repeating-linear-gradient(90deg,#F8FAFA 0 calc(100%/var(--h)/2),#C6D1D5 calc(100%/var(--h)/2) calc(100%/var(--h)))}
+.one .laid i{background:var(--pile),linear-gradient(90deg,#F8FAFA 50%,#C6D1D5 50%)}
+.ride svg{position:absolute;right:-34px;top:50%;height:92%;width:auto;translate:0 -50%;overflow:visible}
+.one .rug{background:var(--pile),#E6ECEE}
+@media(max-width:767px){.rate-row{grid-template-columns:1fr auto;gap:0;padding-top:20px}.rug{grid-column:1/-1;grid-row:2;height:76px;margin-top:10px;border-radius:8px!important}.rate-row dd.cost{font-size:38px;grid-column:2;grid-row:1}.one dt{grid-column:1}}
+
+/* your cleaner */
+.cleaner{background:var(--surface)}
+.who{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:clamp(32px,6vw,104px);align-items:start}
+.tap{margin:0;margin-left:calc(var(--pad)*-1);position:sticky;top:calc(var(--bar) + 4vh)}
+.tap div{overflow:hidden;height:min(74vh,720px);border-radius:0 10px 10px 0}
+.tap img{width:100%;height:116%;object-fit:cover;object-position:30% 50%}
+.away{margin-top:26px;padding-left:20px;border-left:4px solid var(--accent);font-size:20px;max-width:32em}
+.steps{margin-top:clamp(40px,5vw,72px);counter-reset:n}
+.steps li{display:grid;grid-template-columns:52px 1fr;gap:0 16px;padding:24px 0;border-top:1px solid var(--rule);font-size:clamp(20px,1.75vw,25px);line-height:1.35;font-weight:500}
+.steps li:last-child{border-bottom:1px solid var(--rule)}
+.steps .box{width:30px;height:30px;margin-top:1px}.steps .box svg{width:36px;height:32px}
+.team{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(28px,4vw,64px);margin-top:clamp(72px,9vw,130px);align-items:start}
+.team p{max-width:24em}.team strong{display:block;font-weight:600;font-size:22px;line-height:1.25;margin-bottom:4px}
+.keys{display:grid;grid-template-columns:1fr minmax(0,1.1fr);gap:clamp(24px,5vw,88px);align-items:center;margin-top:clamp(56px,7vw,110px);border-top:1px solid var(--rule)}
+.keys .hook{height:300px;position:relative}
+.keys svg{position:absolute;left:50%;top:-6px;width:230px;height:300px;margin-left:-115px;overflow:visible;transform-origin:50% 14px}
+.keys h3{font-size:clamp(28px,3.2vw,46px);line-height:1.05;letter-spacing:-.025em}
+.keys p{margin-top:14px;font-size:20px;max-width:28em}
+@media(max-width:767px){.who,.team,.keys{grid-template-columns:1fr}.tap{position:static;margin-right:calc(var(--pad)*-1)}.tap div{height:300px;border-radius:0}.who{margin-top:calc(var(--gap)*-1)}.team{align-items:start}.keys{gap:0;padding-bottom:0}.keys .hook{height:264px}.keys svg{width:200px;height:260px;margin-left:-100px}.steps li{grid-template-columns:34px 1fr}}
+
+/* extras: four things to open */
+.extras{background:var(--step)}
+.extras .wrap{padding-bottom:0}
+.kit{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.6vw,44px);align-items:end;margin-top:clamp(32px,4vw,60px)}
+.kit li{display:flex;flex-direction:column}
+.kit h3{font-size:clamp(20px,1.7vw,25px)}
+.nb{white-space:nowrap}
+.kit .price{font-size:clamp(40px,4.6vw,70px);font-weight:600;line-height:1.05;letter-spacing:-.04em}
+.thing{position:relative;margin-top:26px;height:clamp(250px,25vw,370px);perspective:900px}
+.thing svg{position:absolute;left:0;bottom:0;width:100%;height:100%;overflow:visible}
+.floor{height:26px;background:linear-gradient(#B9C6CB,#D3DCDF);margin:0 calc(var(--pad)*-1)}
+@media(max-width:767px){.kit{grid-template-columns:1fr 1fr;gap:44px 20px}.kit h3{font-size:18px}.thing{height:210px;margin-top:14px;border-bottom:8px solid #B9C6CB}.floor{display:none}.extras .wrap{padding-bottom:var(--gap)}}
+
+/* words, on the dark */
+.words{background:var(--ink);color:#fff}
+.words .in{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);min-height:100vh}
+.bed{margin:0;position:relative;overflow:hidden;min-height:100%}
+.bed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.fogclip{position:absolute;inset:0;overflow:hidden;transform:translate(0,-101%)}
+.fogclip i{position:absolute;inset:0;background:var(--steam-img) 0 0/512px;opacity:.96;transform:translate(0,101%)}
+.said{padding:var(--gap) var(--pad) var(--gap) clamp(28px,6vw,110px);display:flex;flex-direction:column;justify-content:center;gap:clamp(40px,5.4vw,84px)}
+.said blockquote{margin:0}
+.said p{font-weight:500;font-size:clamp(22px,2vw,30px);line-height:1.3;letter-spacing:-.012em;max-width:24em}
+.said .big p{font-weight:600;font-size:clamp(34px,4.1vw,64px);line-height:1.06;letter-spacing:-.03em;max-width:14em}
+.said footer{margin-top:14px;color:var(--on-deep-2)}
+.said .in2{margin-left:clamp(0px,7vw,130px)}
+.said .stand{font-size:15px;font-weight:400;letter-spacing:0;margin-top:20px;color:var(--on-deep-2)}
+@media(max-width:767px){.words .in{display:block;min-height:0}.bed{min-height:0;height:340px}.said{padding-block:56px 72px}.said .in2{margin-left:0}}
+
+/* rules: the bench and the pile */
+.rules .wrap{padding-top:clamp(72px,8vw,120px)}
+.rules h2 span{display:block}
+.bench{position:relative;height:clamp(190px,20vw,290px);margin:clamp(24px,3vw,40px) calc(var(--pad)*-1) 0;overflow:hidden}
+.top-edge{position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(#fff,#D9E1E4 40%,#C9D4D8)}
+.dust{position:absolute;left:0;right:0;bottom:30px;height:22px;overflow:hidden}
+.dust svg{position:absolute;inset:0;width:100%;height:100%}
+.cloth{position:absolute;bottom:26px;left:0;width:clamp(130px,14vw,210px);z-index:1}
+.cloth svg{width:100%;height:auto;overflow:visible}
+.pile{position:absolute;bottom:32px;left:55%;width:clamp(170px,19vw,280px);z-index:2}
+.pile svg{width:100%;height:auto;overflow:visible}
+.know{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(36px,4vw,60px) clamp(28px,4vw,64px);margin-top:clamp(44px,5vw,76px)}
+.know p{max-width:27em}
+.know h3+p{margin-top:8px}
+.know .k{font-weight:500;font-size:21px;line-height:1.4}
+@media(max-width:767px){.know{grid-template-columns:1fr;gap:26px}.pile{left:46%}}
+
+/* start: the clean pane, two rows still steamed */
+.start{background:var(--ground)}
+.glass{position:relative;overflow:hidden;background:var(--wall)}
+.glass .room{width:56%}
+.glass .room img{object-position:60% 30%}
+.glass .txt{position:relative;padding:clamp(72px,9vw,130px) var(--pad) clamp(56px,7vw,110px);width:54%}
+.glass .txt h2{font-size:clamp(46px,7vw,112px);line-height:.92;letter-spacing:-.045em}
+.glass .txt p{margin-top:22px;font-size:20px;max-width:26em}
+.yours{position:relative;padding:30px var(--pad) 34px;background:var(--steam-img) 0 0/512px;display:grid;grid-template-columns:minmax(200px,22vw) 1fr;gap:12px clamp(20px,3vw,48px)}
+.yours label{display:block;font-weight:600;font-size:22px;line-height:1.2}
+.yours .note{margin-top:6px;color:var(--ink)}
+.yours textarea{display:block;width:100%;height:calc(2*1.22em + 12px);padding:4px 6px;border:0;border-radius:6px;background:repeating-linear-gradient(transparent 0 calc(1.22em - 2px),rgba(31,44,51,.28) calc(1.22em - 2px) 1.22em) 0 4px;font:400 clamp(34px,4.6vw,68px)/1.22 var(--hand);resize:none;overflow:hidden;color:var(--ink)}
+.eg{grid-column:2;display:flex;flex-wrap:wrap;gap:8px}
+.eg button{min-height:44px;padding:0 15px;border:1px solid var(--ink-2);border-radius:8px;background:#F4F7F8;font-size:16px;font-weight:500;cursor:pointer;transition:background-color .2s}
+.eg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.drips{position:absolute;left:0;right:0;top:100%;height:0}
+.drip{position:absolute;top:0;width:3px;height:100%;border-radius:3px;background:linear-gradient(rgba(74,90,99,0),rgba(74,90,99,.34));transform-origin:50% 0}
+.write{position:relative}.yours .drips{top:calc(50% + 4px);height:100%;pointer-events:none}.eg{position:relative}
+.fields{display:grid;grid-template-columns:repeat(6,1fr);gap:26px clamp(20px,2.4vw,40px);padding:clamp(36px,4vw,56px) var(--pad) 0}
+.f{grid-column:span 2}.f.half{grid-column:span 3}
+.f label{display:block;font-weight:600;font-size:17px}
+.f input,.f select{display:block;width:100%;height:54px;padding:0 2px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;font-size:20px;appearance:none}
+.f select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none' stroke='%231F2C33' stroke-width='2'%3E%3Cpath d='M2 2l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 6px center}
+[aria-invalid=true]{border-color:#9B2C1F!important}.err{color:#9B2C1F;font-size:16px;min-height:1.5em}
+.send{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.send [role=status]{font-weight:500}
+.reach{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:28px;padding:clamp(56px,6vw,90px) var(--pad) 40px}
+.reach a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:clamp(22px,2.1vw,30px);letter-spacing:-.02em;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--accent)}
+.reach p{max-width:24em}
+.foot{padding:22px var(--pad) 34px;border-top:1px solid var(--rule);font-size:15px;color:var(--ink-2)}
+@media(max-width:767px){.glass{display:flex;flex-direction:column}.glass .txt{width:auto;padding:64px var(--pad) 26px}.glass .room{position:relative;order:1;width:100%;height:270px}.yours{order:2}
+  .yours{grid-template-columns:1fr;padding-block:24px 28px}.eg{grid-column:1}.yours textarea{font-size:36px;height:calc(3*1.22em + 12px)}
+  .fields{grid-template-columns:1fr;gap:14px}.f,.f.half{grid-column:1}.reach{grid-template-columns:1fr;gap:16px}.send .btn{width:100%}}
+
+/* phones: the browser runs these from the scroll, no script */
+@keyframes off{from{transform:none}}
+@keyframes ride{from{transform:translate3d(calc(-100% - 40px),0,0)}}
+@keyframes pan{from{transform:translate3d(0,-13%,0)}to{transform:none}}
+@keyframes swing{0%{transform:rotate(13deg)}30%{transform:rotate(-9deg)}60%{transform:rotate(5deg)}85%{transform:rotate(-2deg)}to{transform:none}}
+@keyframes fogup{from{transform:none}}
+@keyframes cl{from{transform:translate3d(-60vw,0,0)}to{transform:translate3d(100vw,0,0)}}
+@keyframes d1{from{transform:none}to{transform:translate3d(100%,0,0)}}
+@keyframes d2{from{transform:none}to{transform:translate3d(-100%,0,0)}}
+@keyframes shut{from{transform:none}}
+@keyframes drip{from{transform:scaleY(.1)}}
+.native .line .s{display:block;transform:translate(-103%);position:absolute;inset:0;background:var(--steam-img) 0 0/512px var(--steam);border-right:5px solid var(--accent);animation:off linear backwards;animation-timeline:view();animation-range:entry 90% cover 42%}
+.native .run{animation:ride linear backwards;animation-timeline:--rug;animation-range:entry 60% cover 52%}
+.native .rug{view-timeline:--rug;}
+.native .line{view-timeline:--ln}
+.native .line .s{animation-timeline:--ln}
+.native .tap div{view-timeline:--tap}.native .tap img{animation:pan linear backwards;animation-timeline:--tap}
+.native .hook{view-timeline:--hook}.native .hook svg{animation:swing linear backwards;animation-timeline:--hook;animation-range:entry 20% cover 70%}
+.native .bed{view-timeline:--bed}
+.native .fogclip{animation:fogup linear backwards;animation-timeline:--bed;animation-range:entry 50% cover 55%}
+.native .fogclip i{animation:fogup linear backwards;animation-timeline:--bed;animation-range:entry 50% cover 55%}
+.native .thing{view-timeline:--thing}.native .door{animation:shut linear backwards;animation-timeline:--thing;animation-range:entry 80% cover 55%}
+.native .bench{view-timeline:--bench}
+.native .cloth{transform:translate(110vw);animation:cl linear backwards;animation-timeline:--bench;animation-range:entry 60% cover 72%}
+.native .dust{animation:d1 linear backwards;animation-timeline:--bench;animation-range:entry 97% cover 72%}
+.native .dust svg{animation:d2 linear backwards;animation-timeline:--bench;animation-range:entry 97% cover 72%}
+.native .yours{view-timeline:--yours}.native .drip{animation:drip linear backwards;animation-timeline:--yours;animation-range:entry 20% cover 60%}
+/* finished states, for reduced motion and no script */
+.dust{transform:translate(100%)}.dust svg{transform:translate(-100%)}
+.cloth{transform:translate(14vw)}
+.d-oven{transform:rotateX(-74deg)}.d-left{transform:rotateY(-68deg)}.d-sash{transform:translate(0,-33%)}
+</style>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <a data-copy="site.link_2" class="name" href="#main">Tidewell Cleaning</a>
+  <a data-copy="site.button" class="btn short" href="#start">Get a start date</a>
+  <button data-copy="site.button_2" type="button" data-menu-btn aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav data-copy-aria-label="site.nav_aria_label" id="menu" data-nav aria-label="Main">
+    <a data-copy="site.link_3" href="#list">The list</a><a data-copy="site.link_4" href="#prices">Prices</a><a data-copy="site.link_5" href="#cleaner">Your cleaner</a><a data-copy="site.link_6" href="#extras">Extras</a><a data-copy="site.button_3" class="btn" href="#start">Get a start date</a>
+  </nav>
+</header>
+<main id="main">
+
+<!-- section:hero -->
+<section class="hero" data-section="hero" data-signature>
+  <div id="list"></div>
+  <div class="stage">
+    <div class="open">
+      <div class="pane" aria-hidden="true">
+        <div class="room"><picture><source media="(max-width: 767px)" srcset="assets/room-phone.webp"><img src="assets/room.webp" width="1700" height="1594" alt="" fetchpriority="high"></picture></div>
+        <div class="bars"><div class="bar" data-d="0"><i></i><b></b></div><div class="bar" data-d="49"><i></i><b></b></div><div class="bar" data-d="52"><i></i><b></b></div><div class="bar" data-d="50.5"><i></i><b></b></div><div class="bar" data-d="53"><i></i><b></b></div><div class="bar" data-d="49.5"><i></i><b></b></div><div class="bar" data-d="51.5"><i></i><b></b></div><div class="bar" data-d="50"><i></i><b></b></div><div class="bar" data-d="52.5"><i></i><b></b></div><div class="bar" data-d="51"><i></i><b></b></div><div class="bar" data-d="50"><i></i><b></b></div><div class="bar" data-d="0"><i></i><b></b></div><div class="bar" data-d="0"><i></i><b></b></div></div>
+      </div>
+      <div class="intro">
+        <h1><span data-copy="hero.span">Ten things every time.</span> <span data-copy="hero.span_2" class="hand">Two things you choose.</span></h1>
+        <p data-copy="hero.lede" class="lead">An Adelaide house cleaning service that sends the same cleaner each visit with a twelve-line list: ten lines that never change and two that are up to you.</p>
+        <div class="go"><a data-copy="hero.button" class="btn" data-action="primary" href="#start">Get a start date</a><a data-copy="hero.link" class="more" href="#list">See the list</a></div>
+      </div>
+    </div>
+    <div class="lines">
+      <h2 data-copy="hero.title">The ten lines we always do</h2>
+      <ul class="ten" style="display:contents">
+        <li class="line"><span class="box" aria-hidden="true"><svg viewBox="0 0 34 30"><path pathLength="1" stroke-dasharray="1" d="M6 16l8 9L31 3"/></svg></span><span data-copy="hero.span_3" class="t">Kitchen benches and splashback</span><i class="s" aria-hidden="true"></i></li>
+        <li class="line"><span class="box" aria-hidden="true"><svg viewBox="0 0 34 30"><path pathLength="1" stroke-dasharray="1" d="M6 16l8 9L31 3"/></svg></span><span data-copy="hero.span_4" class="t">Stovetop and the outside of the oven</span><i class="s" aria-hidden="true"></i></li>
+        <li class="line"><span class="box" aria-hidden="true"><svg viewBox="0 0 34 30"><path pathLength="1" stroke-dasharray="1" d="M6 16l8 9L31 3"/></svg></span><span data-copy="hero.span_5" class="t">Kitchen sink and taps</span><i class="s" aria-hidden="true"></i></li>
+        <li class="line"><span class="box" aria-hidden="true"><svg viewBox="0 0 34 30"><path pathLength="1" stroke-dasharray="1" d="M6 16l8 9L31 3"/></svg></span><span data-copy="hero.span_6" class="t">Shower, bath and screen</span><i class="s" aria-hidden="true"></i></li>
+        <li class="line"><span class="box" aria-hidden="true"><svg viewBox="0 0 34 30"><path pathLength="1" stroke-dasharray="1" d="M6 16l8 9L31 3"/></svg></span><span data-copy="hero.span_7" class="t">Toilets, all of it, including behind</span><i class="s" aria-hidden="true"></i></li>
+        <li class="line"><span class="box" aria-hidden="true"><svg viewBox="0 0 34 30"><path pathLength="1" stroke-dasharray="1" d="M6 16l8 9L31 3"/></svg></span><span data-copy="hero.span_8" class="t">Bathroom basins and mirrors</span><i class="s" aria-hidden="true"></i></li>
+        <li class="line"><span class="box" aria-hidden="true"><svg viewBox="0 0 34 30"><path pathLength="1" stroke-dasharray="1" d="M6 16l8 9L31 3"/></svg></span><span data-copy="hero.span_9" class="t">Dust everything we can reach from a step stool</span><i class="s" aria-hidden="true"></i></li>
+        <li class="line"><span class="box" aria-hidden="true"><svg viewBox="0 0 34 30"><path pathLength="1" stroke-dasharray="1" d="M6 16l8 9L31 3"/></svg></span><span data-copy="hero.span_10" class="t">Vacuum floors, rugs and stairs</span><i class="s" aria-hidden="true"></i></li>
+        <li class="line"><span class="box" aria-hidden="true"><svg viewBox="0 0 34 30"><path pathLength="1" stroke-dasharray="1" d="M6 16l8 9L31 3"/></svg></span><span data-copy="hero.span_11" class="t">Mop hard floors</span><i class="s" aria-hidden="true"></i></li>
+        <li class="line"><span class="box" aria-hidden="true"><svg viewBox="0 0 34 30"><path pathLength="1" stroke-dasharray="1" d="M6 16l8 9L31 3"/></svg></span><span data-copy="hero.span_12" class="t">Empty the bins and put in new liners</span><i class="s" aria-hidden="true"></i></li>
+      </ul>
+      <div class="own"><h3 data-copy="hero.heading">Two lines you choose, for example</h3><p class="hand w"><span data-copy="hero.span_13">Inside the microwave</span></p></div>
+      <div class="own"><h3 aria-hidden="true"></h3><p class="hand w"><span data-copy="hero.span_14">The windowsill with all the plants</span></p></div>
+    </div>
+    <div class="squeegee" aria-hidden="true"><svg viewBox="0 0 168 70" preserveAspectRatio="none"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B8AA1"/><stop offset=".35" stop-color="#1B6E86"/><stop offset="1" stop-color="#124D5E"/></linearGradient><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E9DA4"/><stop offset=".4" stop-color="#F3F6F7"/><stop offset="1" stop-color="#74858D"/></linearGradient></defs>
+      <path d="M12 41h122v7H16z" fill="#1F2C33" opacity=".12"/><path d="M8 26h100q14 0 24-4h10v26h-10q-10-4-24-4H8q-8 0-8-9t8-9z" fill="url(#hg)"/><path d="M10 29h96" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="35" r="3.4" fill="#DDE6E9"/><rect x="140" y="0" width="14" height="70" rx="3" fill="url(#sg)"/><rect x="153" y="-1" width="7" height="72" rx="2" fill="#1F2C33"/></svg></div>
+  </div>
+</section>
+<!-- /section:hero -->
+
+<!-- section:prices -->
+<section class="prices" id="prices" data-section="prices">
+  <div class="wrap">
+    <h2 data-copy="prices.title">Regular cleaning, weekly or fortnightly, $58 an hour</h2>
+    <dl class="rates">
+      <div class="rate-row"><dt><b data-copy="prices.b" style="font-weight:600">One or two bedrooms</b> <span data-copy="prices.span">2 hours</span></dt><dd class="rug" aria-hidden="true" style="--h:2"><div class="run"><div class="laid"><i></i></div><div class="ride"><svg viewBox="0 0 70 100" aria-hidden="true"><path d="M34 40h-60v20h60z" fill="#8E9DA4"/><rect x="20" y="2" width="46" height="96" rx="12" fill="#1F2C33"/><rect x="27" y="10" width="13" height="80" rx="6" fill="#4A5A63"/><rect x="56" y="8" width="6" height="84" rx="3" fill="#1B6E86"/></svg></div></div></dd><dd data-copy="prices.detail" class="cost">$116 <span>a visit</span></dd></div>
+      <div class="rate-row"><dt><b data-copy="prices.b_2" style="font-weight:600">Three bedrooms</b> <span data-copy="prices.span_2">3 hours</span></dt><dd class="rug" aria-hidden="true" style="--h:3"><div class="run"><div class="laid"><i></i></div><div class="ride"><svg viewBox="0 0 70 100" aria-hidden="true"><path d="M34 40h-60v20h60z" fill="#8E9DA4"/><rect x="20" y="2" width="46" height="96" rx="12" fill="#1F2C33"/><rect x="27" y="10" width="13" height="80" rx="6" fill="#4A5A63"/><rect x="56" y="8" width="6" height="84" rx="3" fill="#1B6E86"/></svg></div></div></dd><dd data-copy="prices.detail_2" class="cost">$174 <span>a visit</span></dd></div>
+      <div class="rate-row"><dt><b data-copy="prices.b_3" style="font-weight:600">Four bedrooms</b> <span data-copy="prices.span_3">4 hours</span></dt><dd class="rug" aria-hidden="true" style="--h:4"><div class="run"><div class="laid"><i></i></div><div class="ride"><svg viewBox="0 0 70 100" aria-hidden="true"><path d="M34 40h-60v20h60z" fill="#8E9DA4"/><rect x="20" y="2" width="46" height="96" rx="12" fill="#1F2C33"/><rect x="27" y="10" width="13" height="80" rx="6" fill="#4A5A63"/><rect x="56" y="8" width="6" height="84" rx="3" fill="#1B6E86"/></svg></div></div></dd><dd data-copy="prices.detail_3" class="cost">$232 <span>a visit</span></dd></div>
+      <div class="rate-row one"><dt><b data-copy="prices.b_4" style="font-weight:600">The first visit runs one hour longer</b></dt><dd class="rug" aria-hidden="true" style="--h:1"><div class="run"><div class="laid"><i></i></div><div class="ride"><svg viewBox="0 0 70 100" aria-hidden="true"><path d="M34 40h-60v20h60z" fill="#8E9DA4"/><rect x="20" y="2" width="46" height="96" rx="12" fill="#1F2C33"/><rect x="27" y="10" width="13" height="80" rx="6" fill="#4A5A63"/><rect x="56" y="8" width="6" height="84" rx="3" fill="#1B6E86"/></svg></div></div></dd><dd data-copy="prices.detail_4" class="cost">$58 <span>extra</span></dd></div>
+    </dl>
+  </div>
+</section>
+<!-- /section:prices -->
+
+<!-- section:cleaner -->
+<section class="cleaner" id="cleaner" data-section="cleaner">
+  <div class="wrap">
+    <div class="who">
+      <figure class="tap"><div><picture><source media="(max-width: 767px)" srcset="assets/basin-phone.webp"><img data-copy-alt="cleaner.img_alt" src="assets/basin.webp" width="1080" height="860" loading="lazy" alt="Water running from a chrome tap into a white basin"></picture></div></figure>
+      <div>
+        <h2 data-copy="cleaner.title">The same person, the same day, the same ten things. Then the two that were bothering you.</h2>
+        <p data-copy="cleaner.text" class="away">If your cleaner is away we ring you first. You can have someone else or skip the visit at no charge.</p>
+        <ol class="steps">
+          <li><span class="box" aria-hidden="true"><svg viewBox="0 0 34 30"><path pathLength="1" stroke-dasharray="1" d="M6 16l8 9L31 3"/></svg></span><span data-copy="cleaner.span">Tell us your bedrooms, your suburb and the days that suit.</span></li>
+          <li><span class="box" aria-hidden="true"><svg viewBox="0 0 34 30"><path pathLength="1" stroke-dasharray="1" d="M6 16l8 9L31 3"/></svg></span><span data-copy="cleaner.span_2">Meet your cleaner for 15 minutes before the first visit. Walk them round and show them the tricky tap.</span></li>
+          <li><span class="box" aria-hidden="true"><svg viewBox="0 0 34 30"><path pathLength="1" stroke-dasharray="1" d="M6 16l8 9L31 3"/></svg></span><span data-copy="cleaner.span_3">Leave your two lines on the fridge or send them by 6pm the day before.</span></li>
+          <li><span class="box" aria-hidden="true"><svg viewBox="0 0 34 30"><path pathLength="1" stroke-dasharray="1" d="M6 16l8 9L31 3"/></svg></span><span data-copy="cleaner.span_4">Your cleaner ticks the list and leaves it on the bench.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="team">
+      <p><strong data-copy="cleaner.strong">Yvette Sandoval, owner.</strong> <span data-copy="cleaner.span_5">Cleaned houses for eight years before she ran the diary.</span></p>
+      <p><strong data-copy="cleaner.strong_2">Fourteen cleaners, all employed by us,</strong> <span data-copy="cleaner.span_6">with paid leave and paid travel between homes.</span></p>
+      <p><strong data-copy="cleaner.strong_3">Marcus Dunne,</strong> <span data-copy="cleaner.span_7">plans the rounds and answers the phone.</span></p>
+    </div>
+    <div class="keys">
+      <div class="hook" aria-hidden="true"><svg viewBox="0 0 230 300"><path d="M115 6v24" stroke="#4A5A63" stroke-width="5" stroke-linecap="round"/><circle cx="115" cy="52" r="24" fill="none" stroke="#74858D" stroke-width="6"/><circle cx="115" cy="52" r="24" fill="none" stroke="#DCE4E7" stroke-width="1.6"/>
+        <g transform="rotate(16 105 72)"><path d="M88 84a24 24 0 1 1 34 0v18l-8 7v106l-9 11-9-9v-12l7-6-7-7v-13l6-6-6-7v-54l-8-10z" fill="#B7C3C8" stroke="#74858D" stroke-width="2"/><circle cx="105" cy="66" r="7" fill="#fff" stroke="#74858D" stroke-width="2"/><path d="M108 108v104" stroke="#8E9DA4" stroke-width="3"/></g>
+        <g transform="rotate(-19 126 74)"><path d="M126 74v22" stroke="#4A5A63" stroke-width="2.5"/><path d="M104 112l14-16h16l14 16v96a7 7 0 0 1-7 7h-30a7 7 0 0 1-7-7z" fill="#1B6E86"/><circle cx="126" cy="110" r="5" fill="#fff"/><path d="M114 134h24v64h-24z" fill="#fff"/><path d="M126 146v34M120 150l6-5" stroke="#1F2C33" stroke-width="0"/></g></svg></div>
+      <div><h3 data-copy="cleaner.heading">Do I have to be home?</h3><p data-copy="cleaner.text_2">No. Most people leave a key with us. Keys are tagged with a number and never an address.</p></div>
+    </div>
+  </div>
+</section>
+<!-- /section:cleaner -->
+
+<div class="pair">
+<!-- section:extras -->
+<section class="extras hold" id="extras" data-section="extras">
+  <div>
+  <div class="wrap">
+    <h2 data-copy="extras.title">Extras</h2>
+    <ul class="kit">
+      <li><h3 data-copy="extras.heading">Inside the oven</h3><p data-copy="extras.text" class="price">$65</p>
+        <div class="thing" aria-hidden="true"><svg viewBox="0 0 260 340" preserveAspectRatio="xMidYMax meet"><rect x="14" y="60" width="232" height="280" rx="8" fill="#F6F9FA" stroke="#8E9DA4" stroke-width="2"/><path d="M14 112h232" stroke="#8E9DA4" stroke-width="2"/><g fill="#1F2C33"><circle cx="48" cy="86" r="11"/><circle cx="84" cy="86" r="11"/><circle cx="176" cy="86" r="11"/><circle cx="212" cy="86" r="11"/></g><rect x="34" y="128" width="192" height="150" rx="6" fill="#33434B"/><path d="M34 278l26-24h140l26 24z" fill="#4A5A63"/><path d="M60 142h140v112H60z" fill="#24333A"/><path d="M42 176h176M42 220h176" stroke="#B7C3C8" stroke-width="3"/><path d="M62 176v5M84 176v5M106 176v5M130 176v5M154 176v5M176 176v5M198 176v5" stroke="#B7C3C8" stroke-width="2"/><path d="M14 296h232" stroke="#C9D4D8" stroke-width="2"/></svg>
+        <svg viewBox="0 0 260 340" preserveAspectRatio="xMidYMax meet" class="door d-oven" style="transform-origin:50% 83%"><rect x="26" y="120" width="208" height="164" rx="7" fill="#E4EBED" stroke="#8E9DA4" stroke-width="2"/><rect x="50" y="158" width="160" height="104" rx="5" fill="#5B6C75"/><path d="M62 250l70-84h26l-70 84z" fill="#fff" opacity=".16"/><rect x="52" y="134" width="156" height="9" rx="4.5" fill="#74858D"/></svg></div></li>
+      <li><h3 data-copy="extras.heading_2">Inside the fridge</h3><p data-copy="extras.text_2" class="price">$35</p>
+        <div class="thing" aria-hidden="true"><svg viewBox="0 0 260 340" preserveAspectRatio="xMidYMax meet"><rect x="38" y="4" width="184" height="336" rx="10" fill="#F6F9FA" stroke="#8E9DA4" stroke-width="2"/><rect x="50" y="118" width="160" height="208" rx="5" fill="#fff" stroke="#C9D4D8" stroke-width="2"/><path d="M50 172h160M50 226h160" stroke="#9FB0B7" stroke-width="3"/><rect x="58" y="268" width="68" height="50" rx="5" fill="#E4EBED" stroke="#B7C3C8" stroke-width="2"/><rect x="134" y="268" width="68" height="50" rx="5" fill="#E4EBED" stroke="#B7C3C8" stroke-width="2"/><rect x="76" y="136" width="22" height="35" rx="4" fill="#DDE6E9" stroke="#9FB0B7" stroke-width="2"/><rect x="80" y="129" width="14" height="8" rx="2" fill="#1B6E86"/><path d="M142 212h46l-6 13h-34z" fill="#B7C3C8"/><path d="M38 104h184" stroke="#8E9DA4" stroke-width="2"/><rect x="52" y="52" width="7" height="40" rx="3.5" fill="#74858D"/></svg>
+        <svg viewBox="0 0 260 340" preserveAspectRatio="xMidYMax meet" class="door d-left" style="transform-origin:85% 50%;--r:1"><rect x="38" y="104" width="184" height="234" rx="9" fill="#EDF2F3" stroke="#8E9DA4" stroke-width="2"/><rect x="52" y="122" width="7" height="72" rx="3.5" fill="#74858D"/><rect x="118" y="138" width="56" height="68" fill="#fff" stroke="#C9D4D8"/><path d="M126 152h38M126 164h38M126 176h38M126 188h26" stroke="#9FB0B7" stroke-width="2"/><rect x="139" y="132" width="14" height="10" rx="3" fill="#1B6E86"/></svg></div></li>
+      <li><h3 data-copy="extras.heading_3">Inside windows, whole house</h3><p data-copy="extras.text_3" class="price">$45</p>
+        <div class="thing" aria-hidden="true"><svg viewBox="0 0 260 340" preserveAspectRatio="xMidYMax meet"><rect x="24" y="20" width="212" height="262" fill="#F6F9FA" stroke="#8E9DA4" stroke-width="2"/><rect x="42" y="38" width="176" height="226" fill="#F4F8F9"/><path d="M42 264v-70q26-34 58-20 20-36 54-16 34-14 64 26v80z" fill="#C3CFD2"/><path d="M42 264v-34q44-26 90-10t86-8v52z" fill="#A9B9BD"/><path d="M130 38v112M42 150h176" stroke="#F6F9FA" stroke-width="7"/><rect x="42" y="38" width="176" height="226" fill="none" stroke="#8E9DA4" stroke-width="2"/><rect x="12" y="282" width="236" height="15" rx="3" fill="#fff" stroke="#8E9DA4" stroke-width="2"/></svg>
+        <svg viewBox="0 0 260 340" preserveAspectRatio="xMidYMax meet" class="door d-sash"><rect x="46" y="152" width="168" height="108" fill="#DDE6E9" fill-opacity=".82" stroke="#F6F9FA" stroke-width="8"/><path d="M130 152v108" stroke="#F6F9FA" stroke-width="6"/><rect x="42" y="148" width="176" height="116" fill="none" stroke="#8E9DA4" stroke-width="2"/><rect x="112" y="252" width="36" height="6" rx="3" fill="#74858D"/></svg></div></li>
+      <li><h3 data-copy="extras.heading_4"><span class="nb">End-of-lease</span> clean, three bedrooms</h3><p data-copy="extras.text_4" class="price">$420</p>
+        <div class="thing" aria-hidden="true"><svg viewBox="0 0 260 340" preserveAspectRatio="xMidYMax meet"><rect x="42" y="4" width="176" height="336" fill="#F6F9FA" stroke="#8E9DA4" stroke-width="2"/><rect x="58" y="20" width="144" height="320" fill="#fff"/><path d="M58 20h30v244L58 340z" fill="#E4EBED"/><path d="M88 264h114v76H58z" fill="#B9C6CB"/><path d="M106 264L88 340M136 264l-10 76M166 264v76" stroke="#A4B3B9" stroke-width="2"/><rect x="124" y="86" width="54" height="78" fill="#EDF2F3" stroke="#B7C3C8" stroke-width="3"/><path d="M151 86v78M124 125h54" stroke="#B7C3C8" stroke-width="3"/><path d="M88 254h114" stroke="#C9D4D8" stroke-width="3"/></svg>
+        <svg viewBox="0 0 260 340" preserveAspectRatio="xMidYMax meet" class="door d-left" style="transform-origin:22% 50%"><rect x="58" y="20" width="144" height="320" fill="#33434B"/><g fill="none" stroke="#4A5A63" stroke-width="3"><rect x="76" y="42" width="46" height="112"/><rect x="138" y="42" width="46" height="112"/><rect x="76" y="198" width="46" height="112"/><rect x="138" y="198" width="46" height="112"/></g><circle cx="188" cy="178" r="7" fill="#DCE4E7"/><rect x="108" y="170" width="44" height="9" rx="2" fill="#B7C3C8"/></svg></div></li>
+    </ul>
+  </div>
+  <div class="floor" style="margin:0"></div>
+  </div><i class="dim" aria-hidden="true"></i>
+</section>
+<!-- /section:extras -->
+
+<!-- section:words -->
+<section data-copy-aria-label="words.section_aria_label" class="words over" data-section="words" aria-label="Reviews">
+  <div class="in">
+    <figure class="bed"><picture><source media="(max-width: 767px)" srcset="assets/bedroom-phone.webp"><img data-copy-alt="words.img_alt" src="assets/bedroom.webp" width="870" height="1066" loading="lazy" alt="A made bed beside a tall window with the curtains open"></picture><div class="fogclip" aria-hidden="true"><i></i></div></figure>
+    <div class="said">
+      <h2 data-copy="words.title" class="sr">Reviews</h2>
+      <blockquote class="big"><p data-copy="words.text">"Denise knows which cupboard door bites. I have never had to say it twice."</p><footer data-copy="words.footer">Harriet W.</footer></blockquote>
+      <blockquote class="in2"><p data-copy="words.text_2">"My two lines have been 'the high chair' and 'the floor under the high chair' since April."</p><footer data-copy="words.footer_2">Minh T.</footer></blockquote>
+      <blockquote><p data-copy="words.text_3">"Mum looks forward to Tuesdays. The house is clean as well."</p><footer data-copy="words.footer_3">Con P.</footer></blockquote>
+      <p data-copy="words.text_4" class="stand">The rooms in these photos are stand-ins, not our customers' homes.</p>
+    </div>
+  </div>
+</section>
+<!-- /section:words -->
+</div>
+
+<!-- section:rules -->
+<section class="rules" data-section="rules">
+  <div class="wrap">
+    <h2 data-copy="rules.title"><span>We've seen worse.</span> <span>We've seen worse today.</span></h2>
+    <div class="bench" aria-hidden="true">
+      <div class="top-edge"></div>
+      <div class="dust"><svg viewBox="0 0 1440 22" preserveAspectRatio="none"><g fill="#74858D"><circle cx="0" cy="9.3" r="1.3"/><circle cx="956" cy="15.7" r="1.5"/><circle cx="571" cy="8.0" r="1.8"/><circle cx="223" cy="15.4" r="1.9"/><circle cx="512" cy="15.5" r="1.4"/><circle cx="126" cy="10.7" r="1.9"/><circle cx="332" cy="12.2" r="1.3"/><circle cx="115" cy="12.4" r="2.2"/><circle cx="450" cy="13.9" r="1.9"/><circle cx="235" cy="6.3" r="2.2"/><circle cx="339" cy="8.7" r="2.1"/><circle cx="371" cy="15.3" r="1.5"/><circle cx="524" cy="14.0" r="1.5"/><circle cx="272" cy="12.1" r="2.2"/><circle cx="623" cy="12.5" r="1.3"/><circle cx="754" cy="12.0" r="1.8"/><circle cx="1344" cy="14.0" r="1.6"/><circle cx="1064" cy="13.6" r="2.4"/><circle cx="555" cy="11.2" r="1.3"/><circle cx="1015" cy="13.4" r="2.2"/><circle cx="200" cy="15.4" r="1.6"/><circle cx="491" cy="14.7" r="1.9"/><circle cx="1436" cy="15.0" r="1.7"/><circle cx="1087" cy="9.0" r="1.2"/><circle cx="87" cy="15.1" r="0.9"/><circle cx="989" cy="14.1" r="2.3"/><circle cx="1107" cy="15.9" r="1.1"/><circle cx="968" cy="11.0" r="2.1"/><circle cx="1113" cy="15.3" r="1.2"/><circle cx="1150" cy="15.5" r="1.9"/><circle cx="655" cy="15.9" r="0.9"/><circle cx="194" cy="11.1" r="1.1"/><circle cx="1302" cy="12.7" r="1.2"/><circle cx="1082" cy="11.1" r="2.4"/><circle cx="718" cy="7.0" r="1.2"/><circle cx="1369" cy="8.1" r="2.1"/><circle cx="1320" cy="15.6" r="2.2"/><circle cx="375" cy="14.2" r="2.2"/><circle cx="907" cy="8.3" r="1.0"/><circle cx="912" cy="15.6" r="0.8"/><circle cx="344" cy="11.3" r="0.8"/><circle cx="204" cy="15.1" r="2.0"/><circle cx="1062" cy="15.6" r="1.5"/><circle cx="664" cy="12.3" r="2.2"/><circle cx="382" cy="8.0" r="1.3"/><circle cx="1077" cy="15.8" r="1.9"/><circle cx="372" cy="15.6" r="1.7"/><circle cx="361" cy="14.6" r="1.7"/><circle cx="3" cy="15.1" r="1.3"/><circle cx="1090" cy="15.6" r="1.0"/><circle cx="641" cy="9.8" r="2.1"/><circle cx="369" cy="12.0" r="1.8"/><circle cx="745" cy="15.2" r="1.5"/><circle cx="288" cy="13.1" r="1.8"/><circle cx="5" cy="11.1" r="1.0"/><circle cx="619" cy="13.4" r="1.4"/><circle cx="817" cy="14.0" r="1.5"/><circle cx="1437" cy="13.5" r="1.6"/><circle cx="1036" cy="13.7" r="2.4"/><circle cx="112" cy="14.3" r="1.8"/><circle cx="587" cy="15.1" r="0.9"/><circle cx="1189" cy="15.3" r="2.1"/><circle cx="220" cy="16.0" r="0.8"/><circle cx="1248" cy="11.1" r="1.0"/><circle cx="594" cy="15.9" r="1.1"/><circle cx="784" cy="15.1" r="1.5"/><circle cx="1181" cy="15.9" r="0.9"/><circle cx="584" cy="6.7" r="2.1"/><circle cx="1367" cy="13.9" r="1.5"/><circle cx="1273" cy="14.7" r="1.5"/><circle cx="1397" cy="15.3" r="2.4"/><circle cx="317" cy="15.1" r="2.5"/><circle cx="7" cy="14.4" r="2.1"/><circle cx="1353" cy="15.4" r="1.7"/><circle cx="140" cy="14.9" r="2.5"/><circle cx="693" cy="12.5" r="1.1"/><circle cx="406" cy="14.3" r="1.8"/><circle cx="719" cy="9.8" r="1.9"/><circle cx="1108" cy="8.1" r="1.7"/><circle cx="1030" cy="11.5" r="1.3"/><circle cx="96" cy="8.9" r="1.8"/><circle cx="974" cy="11.4" r="2.4"/><circle cx="850" cy="15.4" r="2.2"/><circle cx="1390" cy="14.8" r="2.4"/><circle cx="571" cy="11.7" r="1.3"/><circle cx="517" cy="13.2" r="1.9"/><circle cx="870" cy="13.1" r="2.0"/><circle cx="875" cy="13.7" r="1.3"/><circle cx="13" cy="15.7" r="2.1"/><circle cx="505" cy="9.4" r="1.8"/><circle cx="211" cy="15.6" r="1.2"/><circle cx="1052" cy="13.4" r="2.2"/><circle cx="336" cy="14.7" r="1.3"/><circle cx="123" cy="14.8" r="1.7"/><circle cx="776" cy="13.8" r="2.1"/><circle cx="1379" cy="13.5" r="2.1"/><circle cx="1232" cy="15.9" r="1.5"/><circle cx="1174" cy="9.9" r="2.0"/><circle cx="262" cy="15.6" r="1.8"/><circle cx="481" cy="7.1" r="0.9"/><circle cx="1338" cy="15.5" r="1.7"/><circle cx="998" cy="15.6" r="2.3"/><circle cx="620" cy="15.7" r="1.7"/><circle cx="871" cy="14.8" r="1.3"/><circle cx="509" cy="9.6" r="1.6"/><circle cx="364" cy="14.6" r="1.8"/><circle cx="335" cy="11.8" r="1.1"/><circle cx="689" cy="11.3" r="1.9"/><circle cx="414" cy="7.4" r="0.8"/><circle cx="405" cy="14.3" r="1.6"/><circle cx="1268" cy="12.4" r="2.0"/><circle cx="256" cy="9.1" r="2.4"/><circle cx="1089" cy="16.0" r="1.9"/><circle cx="1101" cy="8.1" r="1.1"/><circle cx="1255" cy="15.0" r="1.0"/><circle cx="94" cy="14.6" r="2.2"/><circle cx="683" cy="14.9" r="1.4"/><circle cx="839" cy="15.6" r="2.0"/><circle cx="44" cy="4.6" r="1.1"/><circle cx="594" cy="11.0" r="1.1"/><circle cx="890" cy="14.3" r="1.5"/><circle cx="679" cy="8.6" r="1.2"/><circle cx="1150" cy="10.5" r="2.1"/><circle cx="518" cy="11.8" r="1.1"/><circle cx="220" cy="14.9" r="1.2"/><circle cx="120" cy="14.6" r="1.1"/><circle cx="382" cy="8.2" r="2.2"/><circle cx="343" cy="13.5" r="2.1"/><circle cx="606" cy="15.2" r="1.0"/><circle cx="1394" cy="12.2" r="1.3"/><circle cx="300" cy="9.3" r="1.4"/><circle cx="308" cy="12.1" r="1.9"/><circle cx="331" cy="15.8" r="2.3"/><circle cx="1242" cy="8.5" r="1.3"/><circle cx="506" cy="10.9" r="2.2"/><circle cx="847" cy="14.6" r="2.2"/><circle cx="172" cy="11.3" r="2.3"/><circle cx="518" cy="14.1" r="1.6"/><circle cx="1361" cy="15.8" r="2.2"/><circle cx="1004" cy="16.0" r="1.1"/><circle cx="598" cy="15.5" r="1.6"/><circle cx="756" cy="16.0" r="1.9"/><circle cx="496" cy="15.1" r="1.7"/><circle cx="458" cy="11.2" r="1.3"/><circle cx="237" cy="10.2" r="0.8"/><circle cx="476" cy="15.5" r="2.4"/><circle cx="1177" cy="7.5" r="2.0"/><circle cx="1232" cy="15.9" r="2.1"/><circle cx="666" cy="15.1" r="1.1"/><circle cx="910" cy="15.9" r="1.1"/></g></svg></div>
+      <div class="cloth"><svg viewBox="0 0 210 74"><path d="M6 70q-8-20 14-30 26-4 38-20 14-16 34-10 20-12 40 2 26-4 36 16 26 6 34 22 8 14-4 20z" fill="#FDFEFE" stroke="#9FB0B7" stroke-width="2"/><path d="M58 22q10 22-8 47M94 12q-2 30 10 57M132 14q-14 24 2 55M168 30q-8 18 4 39" fill="none" stroke="#C9D4D8" stroke-width="3" stroke-linecap="round"/><path d="M20 58q80-14 178 2" fill="none" stroke="#1B6E86" stroke-width="4"/></svg></div>
+      <div class="pile"><svg viewBox="0 0 280 210"><path d="M14 206h236" stroke="#1F2C33" stroke-opacity=".18" stroke-width="7" stroke-linecap="round"/><rect x="20" y="170" width="214" height="34" rx="3" fill="#33434B"/><path d="M228 175h-200v24h200" fill="#F4F8F9"/><path d="M34 181h192M34 187h192M34 193h192" stroke="#C9D4D8" stroke-width="1.5"/><rect x="34" y="140" width="188" height="30" rx="3" fill="#8E9DA4"/><path d="M52 140v30M206 140v30" stroke="#74858D" stroke-width="3"/><g transform="rotate(-3 130 126)"><rect x="26" y="114" width="204" height="24" rx="2" fill="#F6F9FA" stroke="#9FB0B7" stroke-width="2"/><path d="M34 126h188" stroke="#C9D4D8" stroke-width="2"/></g><g transform="rotate(5 130 100)"><rect x="46" y="94" width="150" height="12" fill="#fff" stroke="#9FB0B7" stroke-width="2"/><rect x="58" y="84" width="140" height="10" fill="#DDE6E9" stroke="#9FB0B7" stroke-width="2"/></g><path d="M86 34h60v44q0 8-8 8h-44q-8 0-8-8z" fill="#1B6E86"/><path d="M146 44h12q12 0 12 13t-12 13h-12" fill="none" stroke="#1B6E86" stroke-width="7"/><path d="M96 40v34" stroke="#fff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/><ellipse cx="116" cy="34" rx="30" ry="5" fill="#124D5E"/></svg></div>
+    </div>
+    <div class="know">
+      <div><h3 data-copy="rules.heading">Do I need to tidy first?</h3><p data-copy="rules.text">Clear the floors if you can. We clean surfaces and leave your piles as piles.</p></div>
+      <div><h3 data-copy="rules.heading_2">Is there a contract?</h3><p data-copy="rules.text_2">No. Stop whenever you like with a week's notice.</p></div>
+      <div><h3 data-copy="rules.heading_3">Which suburbs do you cover?</h3><p data-copy="rules.text_3">Anywhere within 15 km of the city centre.</p></div>
+      <p data-copy="rules.text_4" class="k">We bring fragrance-free products and our own vacuum. If you'd like us to use yours, leave them out.</p>
+      <p data-copy="rules.text_5" class="k">Change or cancel by noon the day before. After that the visit is half price.</p>
+      <p data-copy="rules.text_6" class="k">If a line was missed, tell us within two days and we come back to do it free.</p>
+    </div>
+  </div>
+</section>
+<!-- /section:rules -->
+
+<!-- section:start -->
+<section class="start" id="start" data-section="start">
+  <form data-mail action="mailto:hello@tidewell.example">
+    <div class="glass">
+      <div class="room" aria-hidden="true"><picture><source media="(max-width: 767px)" srcset="assets/room-phone.webp"><img src="assets/room.webp" width="1700" height="1594" alt="" loading="lazy"></picture></div>
+      <div class="txt"><h2 data-copy="start.title">Get a start date</h2></div>
+      <div class="yours">
+        <div><label data-copy="start.label" for="lines">Your two lines</label><p data-copy="start.text" class="note">Write them on the glass, or tap an example.</p></div>
+        <div class="write"><div class="drips" aria-hidden="true"><i class="drip" style="left:31%;height:34%"></i><i class="drip" style="left:47.5%;height:52%"></i><i class="drip" style="left:66%;height:30%"></i><i class="drip" style="left:83%;height:42%"></i></div><textarea id="lines" name="lines" rows="2" autocomplete="off" spellcheck="false" aria-describedby="lines-error"></textarea><p class="err" id="lines-error" hidden></p></div>
+        <div data-copy-aria-label="start.div_aria_label" class="eg" role="group" aria-label="Examples">
+          <button data-copy="start.button" type="button" aria-pressed="false">Change the beds, if clean sheets are left out</button><button data-copy="start.button_2" type="button" aria-pressed="false">Inside the microwave</button><button data-copy="start.button_3" type="button" aria-pressed="false">Skirting boards in one room</button><button data-copy="start.button_4" type="button" aria-pressed="false">Fold what's in the dryer</button><button data-copy="start.button_5" type="button" aria-pressed="false">The windowsill with all the plants</button>
+        </div>
+      </div>
+    </div>
+    <div class="fields">
+      <div class="f half"><label data-copy="start.label_2" for="name">Name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error"></p></div>
+      <div class="f half"><label data-copy="start.label_3" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="err" id="email-error"></p></div>
+      <div class="f"><label data-copy="start.label_4" for="beds">Bedrooms</label><select id="beds" name="beds" autocomplete="off"><option data-copy="start.option">One or two</option><option data-copy="start.option_2" selected>Three</option><option data-copy="start.option_3">Four</option></select></div>
+      <div class="f"><label data-copy="start.label_5" for="suburb">Suburb</label><input id="suburb" name="suburb" autocomplete="address-level2" required aria-describedby="suburb-error"><p class="err" id="suburb-error"></p></div>
+      <div class="f"><label data-copy="start.label_6" for="days">Days that suit</label><input id="days" name="days" autocomplete="off" aria-describedby="days-error"><p class="err" id="days-error"></p></div>
+      <div class="send"><button data-copy="start.button_6" class="btn" type="submit">Get a start date</button><span data-copy="start.span" class="note">Opens your mail app.</span><span role="status"></span></div>
+    </div>
+    <script type="application/json" data-copy-json="start.form">{"name":"Tell us your name.","email":"Add an email address we can reply to.","suburb":"Tell us your suburb.","fix":"Please check the lines marked above.","ready":"Your mail app should open with the details filled in. Press send there.","subject":"A start date, please"}</script>
+  </form>
+  <div class="reach">
+    <p><a data-copy="start.link" href="tel:0855504430">(08) 5550 4430</a><br><a data-copy="start.link_2" href="mailto:hello@tidewell.example">hello@tidewell.example</a></p>
+    <p data-copy="start.text_2">27 Pegbasket Lane, Adelaide</p>
+    <p data-copy="start.text_3">Cleaning Monday to Friday, 8am to 5pm. The office answers from 7.30am to 5.30pm.</p>
+  </div>
+</section>
+<!-- /section:start -->
+</main>
+<footer class="foot"><p data-copy="site.text">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></footer>
+<script>
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim()).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+</script>
+<script>
+(() => { // two lines on the glass: an example goes on the first empty line, and comes off when pressed again
+  const box = document.getElementById('lines'), eg = [...document.querySelectorAll('.eg button')];
+  const get = () => box.value.split('\n').map(x => x.trim()).filter(Boolean);
+  const mark = () => { const l = get(); eg.forEach(b => b.setAttribute('aria-pressed', l.includes(b.textContent))); box.style.height = ''; if (box.scrollHeight > box.clientHeight + 2) box.style.height = box.scrollHeight + 'px'; };
+  eg.forEach(b => b.addEventListener('click', () => { const t = b.textContent; let l = get(); l = l.includes(t) ? l.filter(x => x !== t) : [...l.slice(-1), t]; box.value = l.join('\n'); mark(); }));
+  box.addEventListener('input', mark);
+})();
+(() => { const T = Tailor, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const X = (el, v) => T.set(el, 'transform', `translate3d(${v.toFixed(2)}%,0,0)`), part = T.part;
+  // hero: ten strokes
+  const hero = $('.hero'), bars = $$('.bar'), rows = $$('.line'), own = $$('.own'), sq = $('.squeegee'), intro = $('.intro'), head = $('.lines h2'), photo = $('.pane .room img');
+  const starts = bars.map(b => +b.dataset.d), ticks = rows.map(r => $('path', r));
+  let W = 1, H = 1, geo = [], plain = false, moved = false;
+  T.measured(() => { W = hero.clientWidth; geo = bars.map(b => [b.offsetTop, b.offsetHeight]); H = $('.stage').offsetHeight; });
+  const setW = (b, w) => { X(b, -w); X(b.firstElementChild, w); };
+  const A = .17, STEP = .062, wipeAt = (p, i) => part(p, A + i * STEP, A + (i + .8) * STEP);
+  T.add(hero, s => {
+    if (s.calm || s.phone || innerHeight < 560) { if (plain) return; plain = true; sq.style.display = ''; [intro, head, photo, ...rows, ...own].forEach(e => e.removeAttribute('style')); bars.forEach(b => { b.removeAttribute('style'); b.firstElementChild.removeAttribute('style'); }); seen(); return; }
+    plain = false; if (!moved && s.y > 4) { moved = true; hero.classList.add('moved'); } const p = s.pin, e = part(p, 0, .15);
+    T.set(intro, 'transform', e ? `translate3d(0,${(-e * H * .62).toFixed(1)}px,0)` : '');
+    T.set(intro, 'opacity', (1 - part(e, .45, .95)).toFixed(3)); T.set(intro, 'visibility', e > .96 ? 'hidden' : 'visible');
+    T.set(head, 'opacity', part(p, .15, .185).toFixed(3));
+    T.set(photo, 'transform', `scale(${(1 + p * .09).toFixed(4)})`);
+    for (let i = 0; i < 10; i++) { const k = wipeAt(p, i), q = k * k * (3 - 2 * k), b = bars[i + 1], from = starts[i + 1];
+      setW(b, from + (101 - from) * q);
+      T.set(rows[i], 'opacity', part(k, .62, .95).toFixed(3));
+      T.set(ticks[i], 'strokeDashoffset', (1 - part(p, A + (i + .78) * STEP, A + (i + 1.15) * STEP)).toFixed(3)); }
+    // the squeegee: on the edge of the stroke being made, then over to the next one
+    let i = Math.max(0, Math.min(9, Math.floor((p - A) / STEP))), x, y, h;
+    const k = wipeAt(p, i), q = k * k * (3 - 2 * k), edge = j => W * (1 - starts[j + 1] / 100), over = part(p, A + (i + .8) * STEP, A + (i + 1) * STEP);
+    const r = geo[i + 1]; x = edge(i) * (1 - q); y = r[0]; h = r[1];
+    if (p < A) { const back = part(p, .02, A); const r9 = geo[10]; x = edge(9) + (edge(0) - edge(9)) * back; y = r9[0] + (r[0] - r9[0]) * back; h = r9[1]; }
+    else if (over && i < 9) { const n = geo[i + 2]; x = edge(i + 1) * over; y = r[0] + (n[0] - r[0]) * part(over, 0, .4); }
+    const gone = i === 9 ? over : 0;
+    T.set(sq, 'height', (h + 6).toFixed(0) + 'px'); T.set(sq, 'transform', `translate3d(${(x - W + 8 - gone * 200).toFixed(1)}px,${(y - 3).toFixed(1)}px,0)`);
+    own.forEach((o, j) => { const k = part(p, .81 + j * .075, .875 + j * .075), w = $('.w', o);
+      T.set(o, 'opacity', part(k, 0, .06).toFixed(3)); T.set(w, 'transform', `translate3d(${((k - 1) * 101).toFixed(2)}%,0,0)`); T.set(w.firstElementChild, 'transform', `translate3d(${((1 - k) * 101).toFixed(2)}%,0,0)`); });
+  }, { pad: .1 });
+  const seen = () => ticks.forEach(t => t.removeAttribute('style'));
+  // prices: the vacuum lays the hours
+  $$('.rug').forEach(r => { const l = $('.laid', r), i = l.firstElementChild, d = $('.ride', r);
+    T.add(r, s => { const p = s.map(.98, .6); X(l, (p - 1) * 101); X(i, (1 - p) * 101); T.set(d, 'transform', `translate3d(calc(${((p - 1) * 100).toFixed(2)}% - ${((1 - p) * 40).toFixed(1)}px),0,0)`); }); });
+  // cleaner
+  const tap = $('.tap img'); T.add($('.who'), s => { const p = s.calm ? 1 : T.clamp((s.y + s.vh - s.top) / (s.h + s.vh * .4)); T.set(tap, 'transform', `translate3d(0,${((p - 1) * 13).toFixed(2)}%,0)`); });
+  $$('.steps li').forEach(li => { const t = $('path', li); T.add(li, s => T.set(t, 'strokeDashoffset', s.phone ? 0 : (1 - s.map(.78, .6)).toFixed(3))); });
+  const key = $('.hook svg'); T.add($('.hook'), s => { const p = s.map(1, .15); T.set(key, 'transform', s.calm ? '' : `rotate(${(Math.sin(p * 11) * 15 * (1 - p)).toFixed(2)}deg)`); });
+  // extras: open the doors
+  const doors = [['.d-oven', p => `rotateX(${-74 * p}deg)`], ['.d-left', (p, r) => `rotateY(${(r ? 68 : -68) * p}deg)`], ['.d-sash', p => `translate3d(0,${-33 * p}%,0)`]];
+  $$('.thing').forEach((t, n) => { const d = $('.door', t), f = doors.find(x => d.matches(x[0]))[1], r = d.style.getPropertyValue('--r');
+    T.add(t, s => T.set(d, 'transform', f(+T.ease(s.map(.86 - n * .05, .4 - n * .05)).toFixed(4), r))); });
+  // words: the steam comes off the window
+  const fog = $('.fogclip'); T.add($('.bed'), s => { const p = s.map(.75, .02); T.set(fog, 'transform', `translate3d(0,${(-101 * p).toFixed(2)}%,0)`); T.set(fog.firstElementChild, 'transform', `translate3d(0,${(101 * p).toFixed(2)}%,0)`); });
+  const bed = $('.bed img'), quotes = $$('.said blockquote'); T.add($('.words'), s => { const p = s.calm || s.phone ? 0 : 1 - s.map(1, -.6); T.set(bed, 'transform', p ? `scale(${(1.02 + p * .16).toFixed(4)})` : ''); quotes.forEach((q, i) => T.set(q, 'transform', p ? `translate3d(0,${(p * [20, 60, 100][i]).toFixed(1)}px,0)` : '')); });
+  // rules: round the pile
+  const cloth = $('.cloth'), dust = $('.dust'); let cw = 200; T.measured(() => cw = cloth.offsetWidth);
+  T.add($('.bench'), s => { if (s.calm) { [cloth, dust, dust.firstElementChild].forEach(e => T.set(e, 'transform', '')); return; } const p = s.map(.92, .16), x = -cw + p * (s.vw + cw); T.set(cloth, 'transform', `translate3d(${x.toFixed(1)}px,0,0)`); const c = T.clamp((x + cw / 2) / s.vw) * 100; X(dust, c); X(dust.firstElementChild, -c); });
+  // start: drips
+  const dr = $$('.drip'); T.add($('.yours'), s => dr.forEach((d, i) => T.set(d, 'transform', `scaleY(${(.08 + .92 * s.map(.95 - i * .05, .4 - i * .06)).toFixed(3)})`)));
+  T.rise($('.prices')); T.rise($('.cleaner'), .1); T.rise($('.extras')); T.rise($('.rules')); T.rise($('.start')); T.cover($('.extras'), $('.words'));
+})();
+</script>
+</body>
+</html>

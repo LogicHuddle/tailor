@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-copy="site.title">Bugbear Code Club</title>
+<meta data-copy-content="site.description" name="description" content="A Saturday coding club in Pittsburgh where kids aged 8 to 13 learn by hunting the bugs in games we broke on purpose.">
+<meta name="theme-color" content="#171A21">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Lexend:wght@400;600&family=Red+Hat+Mono:wght@500&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--ground:#171A21;--deep:#11141A;--surface:#232833;--raise:#303747;--edge:#0C0E13;--rule:#363D4B;--ink:#ECEEF2;--ink-2:#B4BBC8;--accent:#7BD36A;--accent-edge:#4C8F40;--on-accent:#171A21;
+ --day:#ECEEF2;--day-ink:#171A21;--day-ink-2:#454C5B;--day-rule:#C6CBD6;--fur:#B9774A;--fur-2:#93592F;--fur-3:#D09A70;
+ --display:"Bagel Fat One",system-ui,sans-serif;--body:"Lexend",system-ui,sans-serif;--code:"Red Hat Mono",ui-monospace,monospace;
+ --bar:72px;--pad:clamp(20px,4.2vw,64px);--ease:cubic-bezier(.2,.9,.25,1)}
+html{background:var(--ground);scroll-padding-top:var(--bar)}
+body{background:var(--ground);color:var(--ink);font:400 18px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.005em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(34px,4.7vw,68px)}h3{font-size:clamp(26px,2.4vw,34px)}
+section[id]{scroll-margin-top:var(--bar)}
+.wrap{max-width:1400px;margin:0 auto;padding:clamp(72px,9vw,136px) var(--pad)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:8px}
+.skip{background:var(--ink);color:var(--ground);border-radius:10px}
+.soft{color:var(--ink-2)}
+/* bar */
+.bar{position:sticky;top:0;z-index:30;height:var(--bar);background:var(--ground);border-bottom:1px solid var(--rule)}
+.bar nav{max-width:1400px;height:100%;margin:0 auto;padding:0 var(--pad);display:flex;align-items:center;gap:14px}
+.name{font-family:var(--display);font-size:23px;line-height:1.05;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
+#menu{display:flex;align-items:center;gap:2px}
+#menu a{display:flex;align-items:center;min-height:44px;padding:0 13px;font-size:16px;text-decoration:none;border-radius:9px}
+#menu a:hover{background:var(--surface)}#menu a[aria-current]{box-shadow:inset 0 -3px 0 var(--accent);border-radius:9px 9px 3px 3px}
+[data-menu-btn]{align-items:center;justify-content:center;width:46px;height:46px;flex:none;border:0;border-radius:11px;background:var(--raise);box-shadow:0 4px 0 var(--edge)}
+[data-menu-btn] i{width:20px;height:14px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+/* a key: a button that goes down by the depth of its edge */
+.key{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 24px;border:0;border-radius:13px;background:var(--accent);color:var(--on-accent);box-shadow:0 5px 0 var(--accent-edge);font:600 18px/1.2 var(--body);text-decoration:none;text-align:center;cursor:pointer;transition:transform .1s,box-shadow .1s}
+.key:active{transform:translateY(5px);box-shadow:0 0 0 var(--accent-edge)}
+.bar .key{min-height:46px;font-size:16px;padding:6px 18px;box-shadow:0 4px 0 var(--accent-edge);margin-bottom:4px}
+.link{display:inline-flex;align-items:center;min-height:48px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;font-weight:600}
+/* a block: a tab under it, a notch in its top */
+.blk{position:relative;display:block;width:fit-content;max-width:100%;background:var(--b,var(--raise));color:var(--bi,var(--ink));border-radius:12px;box-shadow:0 5px 0 var(--be,var(--edge))}
+.tab{z-index:1}
+.tab::after{content:"";position:absolute;left:34px;bottom:-15px;width:46px;height:16px;background:var(--b,var(--raise));clip-path:polygon(0 0,100% 0,84% 100%,16% 100%)}
+.notch::before{content:"";position:absolute;left:32px;top:-1px;width:50px;height:12px;background:var(--under,var(--ground));clip-path:polygon(0 0,100% 0,84% 100%,16% 100%)}
+.prog .blk{padding:14px 20px 15px;font-weight:600;font-size:19px;line-height:1.3}
+.swap{display:flex;align-items:center;gap:16px;width:fit-content;max-width:100%;margin-top:5px;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.two{display:grid;min-width:0}.two>*{grid-area:1/1;align-self:start}
+.bad,.good{transition:transform .45s var(--ease),opacity .25s}
+.good{--b:var(--accent);--bi:var(--on-accent);--be:var(--accent-edge);opacity:0;transform:translate(70px,18px) rotate(6deg)}
+.bad{padding-right:56px!important}.bad svg{position:absolute;right:12px;top:-8px;width:36px;height:36px;transition:transform .6s var(--ease)}
+.swap:hover .bad svg{transform:rotate(-14deg) translateY(-4px)}
+.fixed .bad{opacity:0;transform:translate(-14px,60px) rotate(-9deg)}.fixed .good{opacity:1;transform:none}
+.pill{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:11px;border:2px solid var(--accent);color:var(--ink);font-weight:600;font-size:16px;background:var(--ground)}
+.pill .undo,.fixed .pill .do{display:none}.fixed .pill .undo{display:inline}.fixed .pill{border-color:var(--ink-2)}
+.swap:active .pill{transform:translateY(3px)}
+html:not(.js) .pill{display:none}
+/* hero */
+#hero,#how{overflow:clip}
+.stage{position:relative;padding:28px var(--pad) 48px}
+h1{position:relative;z-index:3;font-size:clamp(26px,8.5vw,44px)}
+h1 .blk{padding:.2em .42em .26em;border-radius:.2em}
+h1 .tab::after{left:.5em;width:.68em}h1 .notch::before{left:.46em;width:.76em}
+h1 .blk+.blk{margin-top:5px;--b:var(--accent);--bi:var(--on-accent);--be:var(--accent-edge)}
+.lead{position:relative;z-index:3;margin-top:24px}.lead p{max-width:30em}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:20px}
+.game{margin-top:30px;position:relative}
+.scene{position:relative;aspect-ratio:1;max-width:460px;container-type:size;--gw:44cqw;--feet:25.6cqw;--up:calc(96cqh - var(--feet) - var(--gw)*.9)}
+.win{position:absolute;inset:0;border-radius:20px;overflow:hidden;background-color:var(--deep);border:2px solid var(--rule);}
+.win img{width:100%;height:100%;object-fit:cover}.goat{will-change:transform}
+.goat{position:absolute;width:var(--gw);left:calc(67cqw - var(--gw)*.52);bottom:calc(var(--feet) - var(--gw)*.09);transform:translate3d(0,calc(var(--up)*-1),0)}
+.goat svg,.stand svg{width:100%;height:auto;overflow:visible}
+.lg{transition:rotate .35s var(--ease);transform-box:fill-box;transform-origin:50% 6%;rotate:calc(var(--k,0)*var(--r))}.l1{--r:34deg}.l2{--r:14deg}.l3{--r:-32deg}.l4{--r:-12deg}
+.goat{--k:1}.landed .goat{--k:0}
+.landed .goat{transform:none}
+.goat{transition:transform .9s cubic-bezier(.6,0,.85,.5)}.scrub .goat{transition:none}
+.prog .moon{--b:var(--deep);font:400 24px/1.2 var(--display);z-index:2;padding:12px 20px 13px;margin-bottom:5px}
+.game .prog{margin-top:-46px;position:relative;z-index:2;padding-left:14px}
+.ozzie{margin-top:26px;max-width:26em}
+blockquote{margin:0}blockquote footer{color:var(--ink-2);font-size:16px;margin-top:6px}
+.ozzie p{font-weight:600;font-size:20px;line-height:1.35}
+@media(prefers-reduced-motion:no-preference){
+ .js .jump{animation:jump 1.25s .35s backwards cubic-bezier(.2,.8,.3,1),bob 2.6s 1.7s 3 ease-in-out}
+ .js .landed .jump{animation:thud .42s var(--ease)}
+ .js h1 .blk+.blk{animation:snapin .7s .1s backwards var(--ease)}
+}
+@keyframes jump{0%{transform:translateY(var(--up))}14%{transform:translateY(calc(var(--up) + 9px)) scale(1.05,.9)}100%{transform:none}}
+@keyframes bob{50%{transform:translateY(12px) rotate(-3deg)}}
+@keyframes thud{0%{transform:scale(1.1,.84)}55%{transform:scale(.97,1.04)}100%{transform:none}}
+@keyframes snapin{0%{transform:translate(9%,42px) rotate(4deg)}60%{transform:translate(0,-3px)}100%{transform:none}}
+@media(min-width:960px) and (min-height:560px) and (min-aspect-ratio:1/1){
+ #hero{height:calc(100svh - var(--bar))}.js:not(.calm) #hero{height:290svh}
+ .stage{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));max-width:1400px;margin:0 auto;padding:0 var(--pad)}
+ h1{padding-top:clamp(28px,8svh,76px);font-size:min(5.5vw,80px)}
+ .lead{width:36%;margin-top:clamp(24px,5svh,52px)}
+ .lead p{font-size:clamp(17px,1.4vw,20px)}
+ .acts{margin-top:clamp(18px,3.4svh,34px)}
+ .game{position:absolute;margin:0;left:43%;right:var(--pad);top:26px;bottom:34px}
+ .scene{height:100%;max-width:none;aspect-ratio:auto;--gw:31cqw;--feet:calc(31.4cqw - 40px);--up:calc(94cqh - var(--feet) - var(--gw)*.9)}
+ .win{background-image:radial-gradient(circle,#ECEEF2 1.4px,transparent 2px),radial-gradient(circle,#B4BBC8 1px,transparent 1.6px),radial-gradient(circle,#B4BBC8 1px,transparent 1.6px);background-size:211px 173px,137px 119px,89px 157px;background-position:30px 40px,70px 12px,14px 80px}.win img{position:absolute;width:140cqw;height:auto;max-width:none;left:-21.8cqw;bottom:-40px}.goat{left:calc(72.5cqw - var(--gw)*.52)}
+ .game .prog{position:absolute;left:-76px;bottom:44px;margin:0;padding:0}
+ .game .prog .blk{font-size:21px;padding:16px 24px 17px}.game .prog .moon{font-size:27px;padding:12px 24px 13px}.game .bad{padding-right:62px!important}
+ .ozzie{position:absolute;right:26px;bottom:26px;margin:0;width:41%;background:var(--surface);border-radius:14px;padding:16px 20px;box-shadow:0 5px 0 var(--edge)}
+ .js:not(.calm) .ozzie{opacity:0;transform:translateY(24px);transition:opacity .3s,transform .5s var(--ease)}.js .landed .ozzie.ozzie{opacity:1;transform:none}
+}
+@media(min-width:960px) and (max-width:1099px) and (min-aspect-ratio:1/1){.game .ozzie{width:36%;right:14px;bottom:14px;padding:12px 14px}.ozzie p{font-size:17px}.game .prog{left:-88px}.game .prog .blk{font-size:18px;padding:13px 18px 14px}.game .prog .bad{padding-right:52px!important}}
+@media(min-width:1000px) and (max-width:1199px){#menu a{padding:0 8px;font-size:15px;white-space:nowrap}.bar .key{font-size:15px;padding:6px 13px;white-space:nowrap}.name{font-size:20px}}
+/* how */
+.how{display:grid;gap:44px}
+.steps{display:grid;gap:5px}
+.steps li{display:flex;align-items:center;gap:20px;padding:20px 24px 21px;font-size:clamp(20px,1.9vw,27px);line-height:1.3;font-weight:600;width:100%}
+.steps li:nth-child(2){--b:#39415320;--b:#394153}.steps li:nth-child(3){--b:#434C60}
+.cap{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:11px;background:var(--ground);font:400 26px/1 var(--display);color:var(--ink)}
+.weeks{margin-top:clamp(56px,7vw,104px);display:grid;gap:30px}
+.row8{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(5px,1vw,16px)}
+.wk{aspect-ratio:1/1.02;border-radius:clamp(8px,1.2vw,18px);background:var(--raise);box-shadow:0 clamp(4px,.8vw,11px) 0 var(--edge);display:grid;place-items:center;font:400 clamp(20px,4.4vw,64px)/1 var(--display);color:var(--ink-2)}
+.wk:last-child{background:var(--accent);color:var(--on-accent);box-shadow:0 clamp(4px,.8vw,11px) 0 var(--accent-edge)}
+.weeks p.big{font-size:clamp(20px,1.9vw,27px);line-height:1.38;font-weight:600;max-width:27em}
+/* games */
+.games{display:grid;gap:22px;margin-top:44px}
+.g{background:var(--surface);--under:var(--surface);border-radius:22px;padding:14px 14px 26px;display:flex;flex-direction:column;min-width:0}
+.g>svg{width:100%;height:auto;background:var(--deep);border-radius:13px}
+.g h3{margin:22px 8px 16px}.g .prog{margin:auto 8px 0;padding-top:0}.g .pill{background:var(--surface)}
+.pf{display:none}.fixed .pf{display:block}.fixed .pb{display:none}
+.no{display:none}.fixed .no{display:block}.fixed .sorry{display:none}
+.walker{offset-path:path("M20 170H620");offset-rotate:0deg;offset-distance:46%}
+.fixed .walker{offset-path:path("M20 170H80V45H200V295H320V45H440V295H560V170H620")}
+.trail2{display:none}.fixed .trail2{display:block}.fixed .trail1{display:none}
+.gate{transform-box:fill-box;transform-origin:50% 0;transform:rotate(var(--open,0deg))}.fixed .gate{animation:none!important;transform:none}
+.dk{transform:translateX(var(--to))}.fixed .dk.r{--to:var(--rto)}.dk .face{transform-box:fill-box;transform-origin:50% 50%}.fixed .dk.r .face{transform:scaleX(-1)}
+/* levels */
+.lvh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:40px}
+.lv{display:grid;gap:14px;padding:28px 0;border-top:2px solid var(--rule)}
+.lv:last-child{border-bottom:2px solid var(--rule)}
+.at{font:400 clamp(34px,3.6vw,52px)/1 var(--display)}
+.ages{font-weight:600;margin-top:6px}
+.spec{display:grid;gap:4px;font:500 17px/1.4 var(--code);background:var(--deep);border-radius:14px;padding:18px 20px 20px;--under:var(--deep);align-content:center;min-height:132px}
+.spec .blk{padding:8px 16px 9px;font:600 16px/1.3 var(--body)}.spec .tab::after{left:16px;width:34px;bottom:-13px;height:14px}.spec .notch::before{left:14px;width:38px;height:10px}
+.spec .ty{white-space:pre;padding:3px 0}.spec b{font-weight:500;color:var(--accent)}
+/* camp */
+#camp{background:#1D222B}
+.camph{display:grid;gap:14px}
+.camph p{font-size:clamp(20px,1.9vw,26px);font-weight:600}
+.days{display:grid;gap:18px;margin-top:40px}
+.day svg{width:100%;height:auto;border-radius:16px;background:var(--deep)}
+.day p{margin-top:16px;font:400 clamp(24px,2.2vw,32px)/1.15 var(--display)}
+.day.off{display:none}
+/* parents: the lights go on */
+#parents{background:var(--day);color:var(--day-ink)}#parents :focus-visible{outline-color:var(--day-ink)}
+.ph{display:grid;gap:36px}
+.tens{display:flex;align-items:flex-end;gap:clamp(4px,.7vw,11px);margin-top:46px}
+.tens i{flex:1;max-width:46px;aspect-ratio:1;border-radius:24%;background:var(--raise);box-shadow:0 5px 0 #A9B0BE}.tens i.m{flex:1.9;max-width:86px;background:var(--day-ink)}.tens i.m1{margin-left:clamp(6px,1.4vw,22px)}
+figure{margin:0}figure img{width:100%;height:auto;aspect-ratio:15/9.8;object-fit:cover;border-radius:20px}
+figcaption{margin-top:16px;font-weight:600;font-size:20px;line-height:1.4}
+.pol{display:grid;gap:22px;margin-top:48px;font-size:19px}
+.pol li{border-top:3px solid var(--day-ink);padding-top:16px}
+.faq{margin-top:56px;display:grid;gap:0 56px}
+.faq div{padding:20px 0;border-top:1px solid var(--day-rule)}.faq dt{font-weight:600;font-size:21px}.faq dd{color:var(--day-ink-2);margin-top:4px}
+/* people */
+#people{overflow:clip}#people .wrap{padding-bottom:0}
+.pp{display:grid;gap:12px;margin-top:clamp(36px,4.4vw,64px)}
+.pp li{padding:18px 0;border-top:2px solid var(--rule)}
+.pp h3{font-size:clamp(28px,3vw,42px)}.pp p{margin-top:6px;max-width:33em}
+.tanya{margin-top:20px;padding:20px 0 40px}.tanya p{font-size:clamp(21px,2vw,28px);font-weight:600;line-height:1.35}
+.beast svg{width:min(100%,560px);height:auto;margin:0 auto;overflow:visible}
+/* sign up */
+#signup{background:var(--deep);--under:var(--deep);overflow:clip}
+#signup h2{margin-bottom:12px}
+form{margin-top:36px;position:relative}
+.f{padding:20px 22px 24px;width:100%;margin-bottom:5px}
+.f label,.f legend{display:block;font-weight:600;padding:0;margin-bottom:10px}
+.f input:not([type=radio]),.f textarea{width:100%;min-height:54px;padding:12px 16px;border:2px solid #78829A;border-radius:10px;background:var(--ground);color:var(--ink);font-size:18px}
+.f textarea{min-height:104px;resize:vertical;display:block}
+fieldset{border:0;min-inline-size:0}
+.lvs{display:grid;gap:10px}.lvs label{position:relative;display:flex;align-items:center;gap:14px;margin:0;min-height:60px;padding:10px 16px;border-radius:10px;border:2px solid #78829A;background:var(--ground);line-height:1.35;cursor:pointer}
+.lvs input{appearance:none;width:44px;height:44px;margin:-4px -8px -4px -12px;flex:none;border-radius:50%;background:radial-gradient(circle,transparent 8.5px,#A5AEC0 9px 11px,transparent 11.5px);cursor:pointer}.lvs input:checked{background:radial-gradient(circle,var(--accent) 6px,transparent 6.5px 8.5px,var(--accent) 9px 11px,transparent 11.5px)}.lvs label:has(:checked){border-color:var(--accent)}
+.lvs span span{display:block;font-weight:400;color:var(--ink-2);font-size:16px}
+.err{color:var(--ink);font-weight:600;font-size:16px}.err:not(:empty){margin-top:8px}.err:not(:empty)::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-right:9px}
+.hint{color:var(--ink-2);font-size:16px;margin-top:8px}
+.stand{width:150px;margin:64px 24px -14px auto;position:relative;z-index:2;pointer-events:none}
+.space{width:100%;min-height:84px;font:400 clamp(24px,2.7vw,38px)/1.1 var(--display);border-radius:16px;box-shadow:0 9px 0 var(--accent-edge)}.space:active{transform:translateY(9px)}
+.status{min-height:1.6em;margin-top:26px;font-weight:600}
+.reach{display:grid;gap:18px;margin-top:20px}.reach a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px;overflow-wrap:anywhere}
+.reach dt{color:var(--ink-2);font-size:16px}.reach dd{font-weight:600;font-size:20px}
+.foot{padding:22px var(--pad) 34px;background:var(--deep);color:var(--ink-2);font-size:16px}.foot p{max-width:1272px;margin:0 auto;border-top:1px solid var(--rule);padding-top:22px}
+/* moments: the browser ties each to the scroll */
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+ .js .vt{view-timeline:--v block;view-timeline-inset:0px}
+ .js .mv{animation:linear both;animation-timeline:--v}
+ .js .m-snap{animation-name:m-snap;animation-range:cover calc(6% + var(--i)*5%) cover calc(26% + var(--i)*6%)}
+ .js .m-press{animation-name:m-press;animation-range:cover calc(14% + var(--i)*7%) cover calc(28% + var(--i)*7%)}
+ .js .m-eat{animation-name:m-eat;animation-range:cover calc(26% + var(--i)*9%) cover calc(34% + var(--i)*9%)}
+ .js .m-get{animation-name:m-get;animation-range:cover calc(26% + var(--i)*9%) cover calc(34% + var(--i)*9%)}
+ .js .m-walk{animation-name:m-walk;animation-range:cover 18% cover 84%}
+ .js .m-gate{animation-name:m-gate;animation-range:cover calc(27% + var(--i)*12%) cover calc(41% + var(--i)*12%)}
+ .js .m-duck{animation-name:m-duck;animation-range:cover 12% cover 74%}
+ .js .m-type{animation-name:m-type;animation-range:cover calc(6% + var(--i)*7%) cover calc(24% + var(--i)*7%)}
+ .js .m-part{animation-name:m-part;animation-range:cover calc(8% + var(--i)*6%) cover calc(34% + var(--i)*6%)}
+ .js .m-tip{animation-name:m-tip;animation-range:cover 26% cover 58%}
+ .js .m-lit{animation-name:m-lit;animation-range:cover calc(26% + var(--i)*5%) cover calc(34% + var(--i)*5%)}
+ .js .m-set{animation-name:m-set;animation-range:cover calc(6% + var(--i)*2.4%) cover calc(22% + var(--i)*2.4%)}
+ .js .m-up{animation-name:m-up;animation-range:cover 4% cover 46%}
+ .js .m-land{animation-name:m-land;animation-range:cover 0% cover 32%}
+ .native .m-float{animation:m-float linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 70%}
+}}
+@keyframes m-snap{from{transform:translate(calc(var(--d)*1px),calc(var(--i)*12px)) rotate(calc(var(--d)*.02deg))}}
+@keyframes m-press{0%,100%{transform:none}50%{transform:translateY(clamp(4px,.7vw,10px))}}
+@keyframes m-eat{to{opacity:0;transform:scale(.3)}}
+@keyframes m-get{from{opacity:0;transform:scale(.3)}}
+@keyframes m-walk{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes m-gate{0%,100%{transform:none}35%,60%{transform:rotate(-82deg)}}
+@keyframes m-duck{from{transform:translateX(var(--from))}to{transform:translateX(var(--to))}}
+@keyframes m-type{from{transform:translateX(calc(30px + var(--i)*18px));opacity:.25}}
+@keyframes m-part{from{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px)) rotate(calc(var(--x)*.12deg))}}
+@keyframes m-tip{from{transform:none}}
+@keyframes m-lit{from{opacity:.18}}
+@keyframes m-set{from{transform:translateY(-22px)}}
+@keyframes m-up{from{transform:translateY(62%)}}
+@keyframes m-land{from{transform:translateY(-460px)}}
+@keyframes m-hop{0%{transform:translateY(-52px)}70%{transform:none}84%{transform:scale(1.07,.9)}}
+@media(max-width:999px){.js .m-land.m-land{animation-name:m-hop;animation-range:cover 8% cover 52%}}
+@keyframes m-float{to{transform:translateY(-70px)}}
+.tilt{transform:rotate(-7deg) translateY(6px)}
+.up{transform-box:fill-box;transform-origin:50% 50%}
+@media(max-width:999px){
+ #menu{background:var(--ground);flex-direction:column;align-items:stretch;gap:0;padding:12px var(--pad) 40px;z-index:29}
+ #menu a{min-height:60px;font:400 26px/1.1 var(--display);border-bottom:1px solid var(--rule);border-radius:0;padding:0}#menu a[aria-current]{box-shadow:none}}
+@media(max-width:767px){.js .jump{animation:jump 1.25s .35s backwards cubic-bezier(.2,.8,.3,1)}.native .steps .m-snap{animation-name:m-slide}}
+@keyframes m-slide{from{transform:translateX(calc(var(--d)*.4px))}}
+@media(max-width:560px){:root{--bar:66px}.name{font-size:19px;max-width:7.2em}.bar .key{padding:6px 13px;font-size:15px}.bar nav{gap:10px}
+ body{font-size:17px}.prog .blk{font-size:17px;padding:12px 15px 13px}.bad{padding-right:46px!important}.bad svg{width:30px;height:30px;right:9px}.swap{gap:10px}.pill{padding:0 12px}.maze text{display:none}
+ .steps li{gap:14px;padding:16px 16px 18px}}
+@media(min-width:700px){.row8{gap:14px}.lvs{grid-template-columns:repeat(3,1fr)}.pol{grid-template-columns:repeat(3,1fr);gap:34px}.faq{grid-template-columns:1fr 1fr}
+ .days{grid-template-columns:5fr 5fr 5fr}}
+@media(min-width:1000px){
+ .how{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:64px}
+ .weeks{grid-template-columns:7fr 4fr;gap:44px 72px}.row8{grid-column:1/-1}
+ .games{grid-template-columns:repeat(12,1fr)}.g1{grid-column:span 5}.g2{grid-column:span 7}.g3{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 430px;align-items:center;padding:14px;gap:0 34px}.g3>svg{grid-row:1/3}.g3 h3{margin:0;align-self:end;margin-bottom:18px}.g3 .prog{margin:0;align-self:start}
+ .lv{grid-template-columns:190px minmax(0,1fr) minmax(0,1fr) 340px;align-items:center;gap:32px;padding:26px 0}
+ .camph{grid-template-columns:1fr auto;align-items:end}
+ .days{grid-template-columns:5fr 1.3fr 1.3fr 5fr 5fr}.day.off{display:block}
+ .ph{grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:64px;align-items:center}
+ .ppl{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:end}
+ .two-f{display:grid;grid-template-columns:1fr 1fr;gap:5px}.f{padding:24px 28px 28px}
+ .fields{width:72%}.stand{position:absolute;right:5%;bottom:calc(100% - 15px);width:min(21%,270px);margin:0}.last{position:relative}
+ .reach{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:32px}
+}
+</style>
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav data-copy-aria-label="site.nav_aria_label" data-nav aria-label="Main">
+<a data-copy="site.link_2" class="name" href="#main">Bugbear Code Club</a>
+<ul id="menu"><li><a data-copy="site.link_3" href="#how">How it works</a></li><li><a data-copy="site.link_4" href="#levels">Levels</a></li><li><a data-copy="site.link_5" href="#camp">Summer camp</a></li><li><a data-copy="site.link_6" href="#parents">For parents</a></li><li><a data-copy="site.link_7" href="#signup">Sign up</a></li></ul>
+<a data-copy="site.link_8" class="key" href="#signup" data-action="primary">Save a Saturday spot</a>
+<button data-copy-aria-label="site.button_aria_label" type="button" data-menu-btn aria-controls="menu" aria-expanded="false" aria-label="Menu"><i aria-hidden="true"></i></button>
+</nav></header>
+<main id="main">
+<!-- section:hero -->
+<section id="hero" data-section="hero" data-signature>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="bug" viewBox="0 0 40 40"><g stroke="#7BD36A" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M8 13l6 4M5 22h8M8 32l6-4M32 13l-6 4M35 22h-8M32 32l-6-4M16 6l2 4M24 6l-2 4"/></g><ellipse cx="20" cy="24" rx="9" ry="11" fill="#7BD36A"/><path fill="#7BD36A" d="M13 13a7 6.500 0 0114 0z"/><path d="M20 15v19M12 14.500h16" stroke="#171A21" stroke-width="2"/><circle cx="17" cy="10.500" r="1.300" fill="#171A21"/><circle cx="23" cy="10.500" r="1.300" fill="#171A21"/></symbol>
+<symbol id="goat" viewBox="0 0 260 250" overflow="visible">
+<g fill="#99A1B0"><g class="lg l2"><path d="M101 150c-2 18-5 34-4 58l17 0c0-22 5-36 9-52z"/><path fill="#5D6577" d="M96 206h19l2 15c0 3-22 3-24 0z"/></g><g class="lg l4"><path d="M181 146c3 18 8 32 6 62l17 0c2-26 0-46-3-66z"/><path fill="#5D6577" d="M186 206h19l2 15c0 3-22 3-24 0z"/></g></g>
+<path fill="#ECEEF2" d="M206 98c10-6 14-18 24-22 3 8 1 26-14 36z"/>
+<path fill="#ECEEF2" d="M84 104c14-10 34-10 56-9 26 1 52-4 70 6 14 9 16 32 6 46-10 13-30 16-56 16-28 0-52 2-66-8-16-12-24-40-10-51z"/><path fill="#C6CBD6" d="M88 146c18 10 44 9 72 8 24-1 44-3 58-12-4 14-22 20-58 21-28 1-54 3-66-7-3-3-5-6-6-10z"/>
+<g fill="#ECEEF2"><g class="lg l1"><path d="M84 138c0 22-4 42-3 72h19c0-26 7-42 13-64z"/><path fill="#7A8396" d="M79 207h21l2 16c0 4-25 4-26 0z"/></g><g class="lg l3"><path d="M190 134c12 22 18 44 15 76h19c3-30-2-62-8-84z"/><path fill="#7A8396" d="M206 207h21l2 16c0 4-25 4-26 0z"/></g></g>
+<path fill="#ECEEF2" d="M74 66c8-10 28-8 36 6 5 9 12 18 20 26l-28 44c-14-6-26-18-30-36-2-12-4-28 2-40z"/><path fill="#C6CBD6" d="M74 92c6 6 12 6 18 2-1 14 4 30 16 40l-6 8c-14-6-26-18-29-36z"/>
+<path fill="#6E7689" d="M80 44c2-20 16-34 36-34-10 8-16 20-18 36z"/>
+<path fill="#ECEEF2" d="M36 70c-8 2-16 8-16 16 0 9 10 12 20 11 16-1 34 2 48-6 14-9 18-26 10-38-7-11-24-14-36-6-9 6-14 19-26 23z"/><path fill="#C6CBD6" d="M20 86c0 9 10 12 20 11 12-1 24 1 36-2-14-2-26-2-34-4-8-1-16-1-22-5z"/>
+<path fill="none" stroke="#5D6577" stroke-width="2.400" stroke-linecap="round" d="M25 91c8 2 14 1 20-3"/><path fill="#5D6577" d="M24 77c3-2 6-2 8 0-2 3-6 4-8 0z"/>
+<path fill="#ECEEF2" d="M42 96c2 12 0 20-6 30 14-4 24-14 26-30z"/>
+<path fill="#8B93A5" d="M74 47c2-22 20-40 46-38-14 8-24 20-26 40z"/><path fill="none" stroke="#6E7689" stroke-width="2.600" d="M77 37l19 6M83 27l17 8M92 18l14 8"/>
+<path fill="#C6CBD6" d="M88 54c10-4 24 0 32 10-10 6-26 4-33-2z"/><path fill="#99A1B0" d="M94 57c8-1 14 1 19 6-7 2-14 1-19-2z"/>
+<ellipse cx="62" cy="65" rx="9" ry="8.400" fill="#fff"/><path fill="#171A21" d="M55 62.500h13a2.600 2.600 0 010 5.400H55a2.600 2.600 0 010-5.400z"/><path fill="none" stroke="#5D6577" stroke-width="2.600" stroke-linecap="round" d="M53 55c5-4 11-4 16-1"/>
+</symbol></defs></svg>
+<div class="stage">
+<h1><span data-copy="hero.span" class="blk tab">We break the games.</span> <span data-copy="hero.span_2" class="blk notch">Your kid fixes them.</span></h1>
+<div class="lead"><p data-copy="hero.text">A Saturday coding club in Pittsburgh where kids aged 8 to 13 learn by hunting the bugs in games we broke on purpose.</p>
+<div class="acts"><a data-copy="hero.link" class="key" href="#signup" data-action="primary">Save a Saturday spot</a><a data-copy="hero.link_2" class="link" href="#week" data-play>See this week's broken game</a></div></div>
+<div class="game" id="week">
+<div class="scene"><div class="win"><picture><source media="(max-width:959px), (max-height:559px), (max-aspect-ratio:999/1000)" srcset="assets/keys-phone.webp"><img data-copy-alt="hero.img_alt" src="assets/keys.webp" width="1800" height="816" alt="A laptop keyboard in the dark, its keys lit from below" fetchpriority="high"></picture></div>
+<div class="goat"><div class="m-float"><div class="jump"><svg data-copy-aria-label="hero.svg_aria_label" viewBox="0 0 260 250" role="img" aria-label="A white goat hanging in the air above the keyboard"><use href="#goat"/></svg></div></div></div></div>
+<div class="prog"><p data-copy="hero.text_2" class="blk tab moon">Moon Goat</p><span data-copy="hero.span_3" class="blk tab notch">the goat jumps once</span><button type="button" class="swap" aria-pressed="false"><span class="two"><span class="blk notch bad"><span data-copy="hero.span_7">and never comes down</span><svg aria-hidden="true"><use href="#bug"/></svg></span><span data-copy="hero.span_4" class="blk notch good" aria-hidden="true">and comes down</span></span><span class="pill"><span data-copy="hero.span_5" class="do">Fix it</span><span data-copy="hero.span_6" class="undo">Break it</span></span></button></div>
+<blockquote class="ozzie"><p data-copy="hero.text_3">"The goat went to SPACE and I got it back."</p><footer data-copy="hero.footer">Ozzie, age 9</footer></blockquote>
+</div>
+</div>
+</section>
+<!-- /section:hero -->
+<!-- section:how -->
+<section id="how" data-section="how"><div class="wrap">
+<div class="how vt"><h2 data-copy="how.title">Something is wrong with this game. Good. That's your job now.</h2>
+<ol class="steps"><li class="blk tab mv m-snap" style="--i:0;--d:-90;z-index:3"><span data-copy="how.span" class="cap" aria-hidden="true">1</span><span data-copy="how.span_2">Play the broken game. Laugh at it.</span></li><li class="blk tab notch mv m-snap" style="--i:1;--d:110;z-index:2"><span data-copy="how.span_3" class="cap" aria-hidden="true">2</span><span data-copy="how.span_4">Find the three bugs hiding in the code.</span></li><li class="blk notch mv m-snap" style="--i:2;--d:-60"><span data-copy="how.span_5" class="cap" aria-hidden="true">3</span><span data-copy="how.span_6">Fix them, one at a time, and explain what went wrong.</span></li></ol></div>
+<div class="weeks vt"><div class="row8" aria-hidden="true"><i data-copy="how.i" class="wk mv m-press" style="--i:0">1</i><i data-copy="how.i_2" class="wk mv m-press" style="--i:1">2</i><i data-copy="how.i_3" class="wk mv m-press" style="--i:2">3</i><i data-copy="how.i_4" class="wk mv m-press" style="--i:3">4</i><i data-copy="how.i_5" class="wk mv m-press" style="--i:4">5</i><i data-copy="how.i_6" class="wk mv m-press" style="--i:5">6</i><i data-copy="how.i_7" class="wk mv m-press" style="--i:6">7</i><i data-copy="how.i_8" class="wk mv m-press" style="--i:7">8</i></div>
+<p data-copy="how.text" class="big">Weeks one to seven, we break the games. In week eight, the kids break one and the grown-ups have to fix it.</p>
+<blockquote><p data-copy="how.text_2">"I spent week eight stuck on bug two while my daughter ate a granola bar at me."</p><footer data-copy="how.footer">Curtis B., parent</footer></blockquote></div>
+</div></section>
+<!-- /section:how -->
+<!-- section:games -->
+<section id="games" data-section="games"><div class="wrap" style="padding-top:0"><h2 data-copy="games.title">Games we have broken</h2>
+<div class="games">
+<article class="g g1 vt"><svg viewBox="0 0 460 330" aria-hidden="true">
+<g class="pb"><g fill="none" stroke="#363D4B" stroke-width="3"><rect x="34" y="34" width="30" height="30" rx="7"/><rect x="74" y="34" width="30" height="30" rx="7"/><rect x="114" y="34" width="30" height="30" rx="7"/><rect x="154" y="34" width="30" height="30" rx="7"/><rect x="194" y="34" width="30" height="30" rx="7"/></g>
+<g fill="#ECEEF2"><rect class="up mv m-eat" style="--i:4" x="34" y="34" width="30" height="30" rx="7"/><rect class="up mv m-eat" style="--i:3" x="74" y="34" width="30" height="30" rx="7"/><rect class="up mv m-eat" style="--i:2" x="114" y="34" width="30" height="30" rx="7"/><rect class="up mv m-eat" style="--i:1" x="154" y="34" width="30" height="30" rx="7"/><rect class="up mv m-eat" style="--i:0" x="194" y="34" width="30" height="30" rx="7"/></g></g>
+<g class="pf" fill="#7BD36A"><rect class="up mv m-get" style="--i:0" x="34" y="34" width="30" height="30" rx="7"/><rect class="up mv m-get" style="--i:1" x="74" y="34" width="30" height="30" rx="7"/><rect class="up mv m-get" style="--i:2" x="114" y="34" width="30" height="30" rx="7"/><rect class="up mv m-get" style="--i:3" x="154" y="34" width="30" height="30" rx="7"/><rect class="up mv m-get" style="--i:4" x="194" y="34" width="30" height="30" rx="7"/></g>
+<path fill="#303747" d="M20 262h420v16H20z"/><path fill="#232833" d="M20 278h420v10H20z"/>
+<g class="up mv m-eat" style="--i:0"><circle cx="70" cy="222" r="40" fill="#C08A5B"/><path fill="none" stroke="#93592F" stroke-width="3" d="M38 236a36 36 0 0062 4"/><g fill="#5C3A22"><circle cx="56" cy="208" r="6"/><circle cx="82" cy="204" r="5"/><circle cx="74" cy="228" r="7"/><circle cx="50" cy="232" r="4"/><circle cx="94" cy="224" r="4"/></g></g>
+<g class="up mv m-eat" style="--i:1"><path fill="none" stroke="#B9774A" stroke-width="13" stroke-linecap="round" d="M136 254c-22-24-20-62 4-66 22-4 26 28 12 46M178 254c22-24 20-62-4-66-22-4-26 28-12 46M136 252l40-36M178 252l-40-36"/><g fill="#ECEEF2"><circle cx="126" cy="210" r="2.500"/><circle cx="188" cy="212" r="2.500"/><circle cx="142" cy="190" r="2.500"/><circle cx="172" cy="190" r="2.500"/><circle cx="157" cy="234" r="2.500"/></g></g>
+<g class="up mv m-eat" style="--i:2"><path fill="#B4BBC8" d="M206 176h62v86h-62z"/><path fill="#8B93A5" d="M254 176h14v86h-14z"/><path fill="#ECEEF2" d="M206 204h48v34h-48z"/><circle cx="230" cy="221" r="11" fill="#C08A5B"/><path fill="none" stroke="#ECEEF2" stroke-width="5" stroke-linecap="round" d="M244 176v-22l16-10"/></g>
+<g class="up mv m-eat" style="--i:3"><path fill="#C08A5B" d="M286 188l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6v80h-72z"/><g fill="#93592F"><circle cx="304" cy="208" r="4"/><circle cx="326" cy="208" r="4"/><circle cx="348" cy="208" r="4"/><circle cx="304" cy="230" r="4"/><circle cx="326" cy="230" r="4"/><circle cx="348" cy="230" r="4"/></g></g>
+<g class="up mv m-eat" style="--i:4"><path fill="#8B93A5" d="M400 186c-6-16-14-22-20-26 14-2 22 2 26 12 4-12 12-18 24-18-8 6-12 16-16 32z"/><path fill="#C27C48" d="M388 188c10-8 28-8 36 0 2 26-6 56-18 74-12-18-20-48-18-74z"/><path stroke="#93592F" stroke-width="3" stroke-linecap="round" d="M390 206h12M422 218h-12M396 234h10"/></g>
+</svg><h3 data-copy="games.heading">Snack Heist</h3><div class="prog"><span data-copy="games.span" class="blk tab">every snack is worth</span><button type="button" class="swap" aria-pressed="false"><span class="two"><span class="blk notch bad"><span data-copy="games.span_13">minus one</span><svg aria-hidden="true"><use href="#bug"/></svg></span><span data-copy="games.span_2" class="blk notch good" aria-hidden="true">one</span></span><span class="pill"><span data-copy="games.span_3" class="do">Fix it</span><span data-copy="games.span_4" class="undo">Break it</span></span></button></div></article>
+<article class="g g2 vt"><svg class="maze" viewBox="0 0 640 340" aria-hidden="true">
+<path class="trail1" d="M20 170H620" fill="none" stroke="#363D4B" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/><path class="trail2" d="M20 170H80V45H200V295H320V45H440V295H560V170H620" fill="none" stroke="#7BD36A" stroke-opacity=".6" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
+<g fill="none" stroke="#5D6577" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M20 130V18H620V130M20 210V322H620V210"/><path d="M140 80V126M140 214V322M260 18V126M260 214V262M380 80V126M380 214V322M500 18V126M500 214V262"/></g>
+<g fill="#B4BBC8"><rect class="gate mv m-gate" style="--i:0;--open:-82deg" x="134" y="126" width="12" height="88" rx="6"/><rect class="gate mv m-gate" style="--i:1;--open:-82deg" x="254" y="126" width="12" height="88" rx="6"/><rect class="gate mv m-gate" style="--i:2" x="374" y="126" width="12" height="88" rx="6"/><rect class="gate mv m-gate" style="--i:3" x="494" y="126" width="12" height="88" rx="6"/></g>
+<g font-family="Lexend,sans-serif" font-size="17" fill="#ECEEF2"><g class="sorry"><text data-copy="games.drawing_label" x="152" y="246">sorry</text><text data-copy="games.drawing_label_2" x="272" y="246">sorry</text><text data-copy="games.drawing_label_3" x="392" y="246">sorry</text><text data-copy="games.drawing_label_4" x="512" y="246">sorry</text></g><g class="no"><text data-copy="games.drawing_label_5" x="152" y="246">no</text><text data-copy="games.drawing_label_6" x="272" y="246">no</text><text data-copy="games.drawing_label_7" x="392" y="246">no</text><text data-copy="games.drawing_label_8" x="512" y="246">no</text></g></g>
+<g class="walker mv m-walk"><circle r="19" fill="#ECEEF2"/><circle cx="-1" cy="-4" r="4" fill="#171A21"/><circle cx="11" cy="-4" r="4" fill="#171A21"/><path d="M0 7h9" stroke="#171A21" stroke-width="3" stroke-linecap="round"/></g>
+</svg><h3 data-copy="games.heading_2">The Polite Maze</h3><div class="prog"><span data-copy="games.span_5" class="blk tab">all the walls say sorry</span><button type="button" class="swap" aria-pressed="false"><span class="two"><span class="blk notch bad"><span data-copy="games.span_14">and let you through</span><svg aria-hidden="true"><use href="#bug"/></svg></span><span data-copy="games.span_6" class="blk notch good" aria-hidden="true">and stay shut</span></span><span class="pill"><span data-copy="games.span_7" class="do">Fix it</span><span data-copy="games.span_8" class="undo">Break it</span></span></button></div></article>
+<article class="g g3 vt"><svg viewBox="0 0 880 300" aria-hidden="true"><defs><g id="duck"><path fill="#ECEEF2" d="M-4 34c-4-20 14-26 28-24 16 2 26-8 38-12 4 22-4 48-34 48-18 0-30-2-32-12z"/><path fill="#C6CBD6" d="M14 24c12-4 24-2 34-10 0 14-10 22-22 22-8 0-14-4-12-12z"/><circle cx="4" cy="4" r="17" fill="#ECEEF2"/><path fill="#C27C48" d="M-10 2c-8-2-18 0-22 6 8 6 18 6 24 2z"/><circle cx="-1" cy="0" r="2.800" fill="#171A21"/><path stroke="#C27C48" stroke-width="4" stroke-linecap="round" fill="none" d="M18 45v13h-7M34 45v13h-7"/></g></defs>
+<path fill="#232833" d="M0 214h880v86H0z"/><path stroke="#5D6577" stroke-width="5" stroke-dasharray="34 26" d="M0 258h880"/>
+<path fill="#5D6577" d="M434 80h12v134h-12z"/><path fill="#B4BBC8" d="M400 78h-60l-22 21 22 21h60zM480 78h60l22 21-22 21h-60z"/><path stroke="#171A21" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M382 99h-36l9-9M346 99l9 9M498 99h36l-9-9M534 99l-9 9"/>
+<g class="dk mv m-duck" style="--from:300px;--to:42px"><g transform="translate(0 154)"><g class="face"><use href="#duck"/></g></g></g>
+<g class="dk r mv m-duck" style="--from:420px;--to:96px;--rto:560px"><g transform="translate(0 154)"><g class="face"><use href="#duck"/></g></g></g>
+<g class="dk mv m-duck" style="--from:540px;--to:150px"><g transform="translate(0 154)"><g class="face"><use href="#duck"/></g></g></g>
+<g class="dk r mv m-duck" style="--from:660px;--to:204px;--rto:680px"><g transform="translate(0 154)"><g class="face"><use href="#duck"/></g></g></g>
+<g class="dk r mv m-duck" style="--from:780px;--to:258px;--rto:800px"><g transform="translate(0 154)"><g class="face"><use href="#duck"/></g></g></g>
+</svg><h3 data-copy="games.heading_3">Duck Traffic</h3><div class="prog"><span data-copy="games.span_9" class="blk tab">the ducks</span><button type="button" class="swap" aria-pressed="false"><span class="two"><span class="blk notch bad"><span data-copy="games.span_15">only turn left</span><svg aria-hidden="true"><use href="#bug"/></svg></span><span data-copy="games.span_10" class="blk notch good" aria-hidden="true">turn both ways</span></span><span class="pill"><span data-copy="games.span_11" class="do">Fix it</span><span data-copy="games.span_12" class="undo">Break it</span></span></button></div></article>
+</div></div>
+<script>
+(() => { const T = Tailor, hero = document.getElementById('hero'), goat = hero.querySelector('.goat'), WIDE = matchMedia('(min-width:960px) and (min-height:560px) and (min-aspect-ratio:1/1)');
+  // Each game: the block and the game change together.
+  const put = (box, on) => { const b = box.querySelector('.swap'); if (box.classList.contains('fixed') === on) return; box.classList.toggle('fixed', on); b.setAttribute('aria-pressed', on);
+    b.querySelector('.bad').toggleAttribute('aria-hidden', on); if (on) b.querySelector('.bad').setAttribute('aria-hidden', 'true'); on ? b.querySelector('.good').removeAttribute('aria-hidden') : b.querySelector('.good').setAttribute('aria-hidden', 'true'); };
+  document.querySelectorAll('.g').forEach(g => g.querySelector('.swap').addEventListener('click', () => put(g, !g.classList.contains('fixed'))));
+  // Moon Goat: the scroll carries it off the screen and back; a tap does the same at once.
+  let p = 0, hand = null;
+  const free = () => WIDE.matches && !T.calm;
+  function draw() { const q = hand === null ? p : hand; if (hand === 1 && p > .8 || hand === 0 && p < .1) hand = null;
+    const up = T.part(q, .03, .36), down = T.part(q, .54, .72), k = q < .5 ? 1 + 1.7 * up * up : 2.7 * (1 - down * down);
+    hero.classList.toggle('scrub', hand === null); put(hero, q > .44); hero.classList.toggle('landed', q >= .72);
+    T.set(goat, 'transform', `translate3d(0,calc(var(--up) * ${(-k).toFixed(3)}),0)`); }
+  T.add(hero, s => { if (!free()) { T.set(goat, 'transform', ''); hero.classList.remove('scrub'); return; } p = s.pin; draw(); });
+  hero.querySelector('.swap').addEventListener('click', () => { const on = !hero.classList.contains('fixed');
+    if (free()) { hand = on ? 1 : 0; draw(); } else { put(hero, on); hero.classList.toggle('landed', on); } });
+  hero.querySelector('[data-play]').addEventListener('click', e => { if (!free()) return; e.preventDefault(); scrollTo({ top: hero.offsetTop + (hero.offsetHeight - innerHeight) * .92, behavior: 'smooth' }); });
+  T.rise(document.getElementById('how')); T.rise(document.getElementById('games'), .14);
+})();
+</script>
+</section>
+<!-- /section:games -->
+<!-- section:levels -->
+<section id="levels" data-section="levels"><div class="wrap" style="padding-top:0">
+<div class="lvh"><h2 data-copy="levels.title">Levels, eight Saturdays, $200</h2><p data-copy="levels.text" class="soft">Each session lasts 90 minutes.</p></div>
+<ul>
+<li class="lv vt"><p data-copy="levels.text_2" class="at">9.30am</p><div><h3 data-copy="levels.heading">Hatchlings</h3><p data-copy="levels.text_3" class="ages">ages 8 and 9</p></div><p data-copy="levels.text_4">drag-and-snap code blocks</p><div class="spec" aria-hidden="true" data-check-skip><span class="blk tab mv m-type" style="--i:0">jump</span><span class="blk notch mv m-type" style="--i:1;--b:var(--accent);--bi:var(--on-accent);--be:var(--accent-edge)">land</span></div></li>
+<li class="lv vt"><p data-copy="levels.text_5" class="at">11.30am</p><div><h3 data-copy="levels.heading_2">Snarlers</h3><p data-copy="levels.text_6" class="ages">ages 10 and 11</p></div><p data-copy="levels.text_7">from blocks to typing real code</p><div class="spec" aria-hidden="true" data-check-skip><span class="blk mv m-type" style="--i:0;margin-bottom:6px">jump</span><span class="ty mv m-type" style="--i:1">goat.<b>land</b>()</span></div></li>
+<li class="lv vt"><p data-copy="levels.text_8" class="at">1.30pm</p><div><h3 data-copy="levels.heading_3">Full Bugbears</h3><p data-copy="levels.text_9" class="ages">ages 12 and 13</p></div><p data-copy="levels.text_10">typed code, bigger games, nastier bugs</p><div class="spec" aria-hidden="true" data-check-skip><span class="ty mv m-type" style="--i:0">goat.jump()</span><span class="ty mv m-type" style="--i:1">while goat.is_up():</span><span class="ty mv m-type" style="--i:2">    goat.<b>fall</b>()</span></div></li>
+</ul></div>
+<script>Tailor.rise(document.getElementById('levels'), .14);</script>
+</section>
+<!-- /section:levels -->
+<div class="pair">
+<!-- section:camp -->
+<section id="camp" class="hold" data-section="camp"><div class="wrap">
+<div class="camph"><h2 data-copy="camp.title">Summer camp</h2><p data-copy="camp.text">Five mornings, 9am to noon, ages 8 to 13, $240</p></div>
+<div class="days vt">
+<div class="day"><svg viewBox="0 0 400 300" aria-hidden="true"><g fill="#5D6577"><circle cx="60" cy="50" r="3"/><circle cx="330" cy="40" r="3"/><circle cx="190" cy="76" r="2.500"/><circle cx="286" cy="110" r="2.500"/></g>
+<path class="mv m-part" style="--i:0;--x:-70;--y:60" fill="#303747" d="M0 238c60-14 140-14 200-14v76H0z"/><path class="mv m-part" style="--i:1;--x:80;--y:50" fill="#394153" d="M200 224c60 0 140 2 200 14v62H200z"/>
+<g class="mv m-part" style="--i:2;--x:-60;--y:-90"><circle cx="80" cy="92" r="32" fill="#B4BBC8"/><circle cx="70" cy="84" r="6" fill="#8B93A5"/><circle cx="90" cy="102" r="8" fill="#8B93A5"/></g>
+<g class="mv m-part" style="--i:3;--x:90;--y:-70"><use href="#goat" x="170" y="98" width="148" height="142"/></g></svg><p data-copy="camp.text_2">Design a game on Monday,</p></div>
+<div class="day off" aria-hidden="true"><svg viewBox="0 0 104 300" preserveAspectRatio="xMidYMid slice"><g fill="#303747"><rect class="mv m-part" style="--i:3;--x:0;--y:-80" x="18" y="180" width="68" height="26" rx="7"/><rect class="mv m-part" style="--i:2;--x:0;--y:-50" x="18" y="212" width="50" height="26" rx="7"/><rect class="mv m-part" style="--i:1;--x:0;--y:-30" x="18" y="244" width="60" height="26" rx="7"/></g></svg></div>
+<div class="day off" aria-hidden="true"><svg viewBox="0 0 104 300" preserveAspectRatio="xMidYMid slice"><g fill="#303747"><rect class="mv m-part" style="--i:4;--x:0;--y:-90" x="18" y="116" width="56" height="26" rx="7"/><rect class="mv m-part" style="--i:4;--x:0;--y:-60" x="18" y="148" width="68" height="26" rx="7"/><rect x="18" y="180" width="68" height="26" rx="7"/><rect x="18" y="212" width="50" height="26" rx="7"/><rect x="18" y="244" width="60" height="26" rx="7"/></g></svg></div>
+<div class="day"><svg viewBox="0 0 400 300" aria-hidden="true"><g fill="#5D6577"><circle cx="60" cy="50" r="3"/><circle cx="330" cy="40" r="3"/><circle cx="190" cy="76" r="2.500"/></g>
+<path fill="#303747" d="M0 238c60-14 140-14 200-14v76H0z"/><g class="up mv m-tip" style="transform:translateY(24px) rotate(7deg)"><path fill="#394153" d="M206 224c60 0 134 2 194 14v62H206z"/></g>
+<g class="up mv m-tip" style="transform:translate(-14px,62px)"><circle cx="80" cy="92" r="32" fill="#B4BBC8"/><circle cx="70" cy="84" r="6" fill="#8B93A5"/><circle cx="90" cy="102" r="8" fill="#8B93A5"/></g>
+<g class="up mv m-tip" style="transform:translate(4px,-22px) rotate(180deg)"><use href="#goat" x="170" y="98" width="148" height="142"/></g><use href="#bug" x="318" y="162" width="56" height="56"/></svg><p data-copy="camp.text_3">break a friend's on Thursday,</p></div>
+<div class="day"><svg viewBox="0 0 400 300" aria-hidden="true"><g fill="#ECEEF2"><circle class="mv m-lit" style="--i:0" cx="30" cy="28" r="7"/><circle class="mv m-lit" style="--i:1" cx="87" cy="36" r="7"/><circle class="mv m-lit" style="--i:2" cx="144" cy="41" r="7"/><circle class="mv m-lit" style="--i:3" cx="200" cy="43" r="7"/><circle class="mv m-lit" style="--i:4" cx="256" cy="41" r="7"/><circle class="mv m-lit" style="--i:5" cx="313" cy="36" r="7"/><circle class="mv m-lit" style="--i:6" cx="370" cy="28" r="7"/></g><path fill="none" stroke="#5D6577" stroke-width="2.500" d="M0 14c130 30 270 30 400 0"/>
+<path fill="#303747" d="M0 238c60-14 140-14 200-14v76H0z"/><path fill="#394153" d="M200 224c60 0 140 2 200 14v62H200z"/><circle cx="80" cy="112" r="32" fill="#B4BBC8"/><circle cx="70" cy="104" r="6" fill="#8B93A5"/><circle cx="90" cy="122" r="8" fill="#8B93A5"/><use href="#goat" x="170" y="98" width="148" height="142"/></svg><p data-copy="camp.text_4">show it on Friday</p></div>
+</div></div><i class="dim" aria-hidden="true"></i></section>
+<!-- /section:camp -->
+<!-- section:parents -->
+<section id="parents" class="over" data-section="parents"><div class="wrap">
+<div class="ph vt"><div><h2 data-copy="parents.title">Ten kids in each group, with two adult mentors in the room the whole time.</h2>
+<div class="tens" aria-hidden="true"><i class="mv m-set" style="--i:0"></i><i class="mv m-set" style="--i:1"></i><i class="mv m-set" style="--i:2"></i><i class="mv m-set" style="--i:3"></i><i class="mv m-set" style="--i:4"></i><i class="mv m-set" style="--i:5"></i><i class="mv m-set" style="--i:6"></i><i class="mv m-set" style="--i:7"></i><i class="mv m-set" style="--i:8"></i><i class="mv m-set" style="--i:9"></i><i class="m m1 mv m-set" style="--i:11"></i><i class="m mv m-set" style="--i:12"></i></div></div>
+<figure><picture><source media="(max-width:767px)" srcset="assets/hand-phone.webp"><img data-copy-alt="parents.img_alt" src="assets/hand.webp" width="1300" height="849" loading="lazy" alt="An adult's hand on a laptop keyboard"></picture><figcaption data-copy="parents.caption">Laptops are provided. A second child from the same family pays $180.</figcaption></figure></div>
+<ul class="pol"><li data-copy="parents.item">Every mentor has a background check before their first session. Kids leave only with an adult named on the sign-up form.</li><li data-copy="parents.item_2">We don't post photos of the kids. They use first names or a monster name on screen, and there is no chat with strangers.</li><li data-copy="parents.item_3">Four free places every season. Ask by email and we won't ask you to prove anything.</li></ul>
+<dl class="faq"><div><dt data-copy="parents.term">Does my kid need experience?</dt><dd data-copy="parents.detail">No. Pick the level by age. If it's too easy or too hard after week one, we move them.</dd></div><div><dt data-copy="parents.term_2">Isn't this more screen time?</dt><dd data-copy="parents.detail_2">It is 90 minutes on a screen, with breaks, arguing with a goat. They do the thinking.</dd></div><div><dt data-copy="parents.term_3">What if we miss a week?</dt><dd data-copy="parents.detail_3">We send the broken game home so they can catch up. We can't refund single sessions.</dd></div><div><dt data-copy="parents.term_4">Can parents stay?</dt><dd data-copy="parents.detail_4">Yes. There is a bench and coffee at the back. No helping.</dd></div></dl>
+</div>
+<script>Tailor.cover(document.getElementById('camp'), document.getElementById('parents'));</script>
+</section>
+<!-- /section:parents -->
+</div>
+<!-- section:people -->
+<section id="people" data-section="people"><div class="wrap">
+<h2 data-copy="people.title">Kids are told all week not to break things. On Saturday, we'd like them to look closely at how things break.</h2>
+<div class="ppl vt"><div><ul class="pp"><li><h3 data-copy="people.heading">Renata Kowalczyk</h3><p data-copy="people.text">founder. Fixed software for a living for 14 years, so she knows where bugs live.</p></li><li><h3 data-copy="people.heading_2">Devonte Ames</h3><p data-copy="people.text_2">lead mentor for Snarlers and Full Bugbears.</p></li><li><h3 data-copy="people.heading_3">Pilar Ostrander</h3><p data-copy="people.text_3">lead mentor for Hatchlings. Former third-grade teacher.</p></li><li><h3 data-copy="people.heading_4">The Bugbear</h3><p data-copy="people.text_4">large, orange and responsible for everything.</p></li></ul>
+<blockquote class="tanya"><p data-copy="people.text_5">"He told me my email had a logic error. He was right."</p><footer data-copy="people.footer">Tanya W., parent</footer></blockquote></div>
+<div class="beast mv m-up"><svg data-copy-aria-label="people.svg_aria_label" viewBox="0 0 520 480" role="img" aria-label="The Bugbear, a large orange monster with small horns">
+<path fill="#99A1B0" d="M132 172c-40-14-62-62-48-116 14 40 42 60 88 68zM388 172c40-14 62-62 48-116-14 40-42 60-88 68z"/><path stroke="#6E7689" stroke-width="4" stroke-linecap="round" d="M94 104l14-10M108 130l16-14M426 104l-14-10M412 130l-16-14"/>
+<path fill="#B9774A" stroke="#B9774A" stroke-width="7" stroke-linejoin="round" d="M39 480L39 441 52 404 31 368 57 355 45 324 66 317 45 275 65 271 64 247 79 242 71 206 96 217 95 189 116 198 109 154 137 183 138 149 155 152 161 121 183 145 195 126 215 143 231 107 260 145 288 121 304 151 328 112 338 141 355 135 364 156 387 136 386 175 405 167 404 198 432 178 420 224 442 216 443 239 464 238 453 274 467 283 459 312 484 318 463 355 480 372 463 406 490 440L490 480z"/><path fill="none" stroke="#93592F" stroke-width="5" stroke-linecap="round" d="M236 140l8 16 10-14 8 16 10-16M96 300l12 12 2-18 14 10M400 304l12-14 4 18 12-10M84 366l14 8 0-18 14 8M412 368l12-12 4 18 12-10"/>
+<path fill="#D09A70" d="M150 480c-6-90 40-150 110-150s116 60 110 150z"/><path fill="#B9774A" d="M150 480c-2-40 6-74 22-100l10 30 14-44 14 32 18-44 16 34 16-40 16 40 16-34 18 44 14-32 14 44 10-30c16 26 24 60 22 100-8-70-50-104-110-104s-102 34-110 104z"/>
+<g><circle cx="200" cy="204" r="50" fill="#ECEEF2"/><circle cx="320" cy="204" r="50" fill="#ECEEF2"/><circle cx="190" cy="214" r="19" fill="#171A21"/><circle cx="310" cy="214" r="19" fill="#171A21"/><circle cx="184" cy="207" r="6" fill="#ECEEF2"/><circle cx="304" cy="207" r="6" fill="#ECEEF2"/><path fill="#93592F" d="M146 196c4-34 28-48 54-48s50 14 54 48c-34-10-74-10-108 0zM266 196c4-34 28-48 54-48s50 14 54 48c-34-10-74-10-108 0z"/></g>
+<path fill="#5C3A22" d="M244 252c8-6 24-6 32 0 0 12-8 18-16 18s-16-6-16-18z"/>
+<path fill="#5C3A22" d="M176 290c50 24 118 24 168 0-6 40-42 62-84 62s-78-22-84-62z"/><path fill="#ECEEF2" d="M200 300l14 26 14-20zM320 300l-14 26-14-20z"/>
+<g><path fill="#7BD36A" d="M132 396h256a12 12 0 0112 12v52a12 12 0 01-12 12H224l-7 14h-34l-7-14h-44a12 12 0 01-12-12v-52a12 12 0 0112-12z"/><path fill="#4C8F40" d="M120 456v14a12 12 0 0012 12h50l-6-10h-44a12 12 0 01-12-16zM400 456v14a12 12 0 01-12 12H218l6-10h164a12 12 0 0012-16z"/></g>
+<g fill="#C4835A" stroke="#93592F" stroke-width="4"><path d="M60 430c10-34 46-46 74-34 14 6 20 18 18 34-2 20-14 34-34 38-26 4-52-8-58-38z"/><path d="M460 430c-10-34-46-46-74-34-14 6-20 18-18 34 2 20 14 34 34 38 26 4 52-8 58-38z"/></g><g stroke="#93592F" stroke-width="4" stroke-linecap="round"><path d="M136 412l14 6M134 428l17 2M130 444l15-2M384 412l-14 6M386 428l-17 2M390 444l-15-2"/></g>
+</svg></div></div>
+</div>
+<script>Tailor.rise(document.getElementById('people'), .14);</script>
+</section>
+<!-- /section:people -->
+<!-- section:signup -->
+<section id="signup" data-section="signup"><div class="wrap">
+<h2 data-copy="signup.title">Save a Saturday spot</h2><p data-copy="signup.text" class="soft">This form opens your own mail app with your answers filled in.</p>
+<form data-mail action="mailto:growl@bugbear.example"><div class="fields">
+<div class="two-f"><div class="f blk tab"><label data-copy="signup.label" for="name">Your name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error"></p></div>
+<div class="f blk tab"><label data-copy="signup.label_2" for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="err" id="email-error"></p></div></div>
+<fieldset class="f blk tab notch"><legend data-copy="signup.legend" class="sr">Level</legend><div class="lvs">
+<label for="l1"><input type="radio" id="l1" name="level" value="Hatchlings, 9.30am" checked><span data-copy="signup.span">Hatchlings<span>8 and 9, at 9.30am</span></span></label><label for="l2"><input type="radio" id="l2" name="level" value="Snarlers, 11.30am"><span data-copy="signup.span_2">Snarlers<span>10 and 11, at 11.30am</span></span></label><label for="l3"><input type="radio" id="l3" name="level" value="Full Bugbears, 1.30pm"><span data-copy="signup.span_3">Full Bugbears<span>12 and 13, at 1.30pm</span></span></label></div></fieldset>
+<div class="f blk tab notch"><label data-copy="signup.label_3" for="message">Your message</label><textarea id="message" name="message" required aria-describedby="message-hint message-error"></textarea><p data-copy="signup.text_2" class="hint" id="message-hint">A first name or a monster name is enough for your kid.</p><p class="err" id="message-error"></p></div></div>
+<div class="last vt"><div class="stand mv m-land" aria-hidden="true"><svg viewBox="0 0 260 250"><use href="#goat"/></svg></div>
+<button data-copy="signup.button" class="key space" type="submit">Save a Saturday spot</button></div>
+<p class="status" role="status"></p></form>
+<dl class="reach"><div><dt data-copy="signup.term">Phone</dt><dd><a data-copy="signup.link" href="tel:4125550127">(412) 555-0127</a></dd></div><div><dt data-copy="signup.term_2">Email</dt><dd><a data-copy="signup.link_2" href="mailto:growl@bugbear.example">growl@bugbear.example</a></dd></div><div><dt data-copy="signup.term_3">Sign up online</dt><dd><a data-copy="signup.link_3" href="https://bugbear.example/join">bugbear.example/join</a></dd></div><div><dt data-copy="signup.term_4">Address</dt><dd data-copy="signup.detail">518 Tinker's Hollow Way, Pittsburgh, PA</dd></div></dl>
+</div>
+<script>Tailor.rise(document.getElementById('signup'), .14);</script>
+<script type="application/json" data-copy-json="signup.form">{"name":"Please add your name.","email":"Please add an email address we can answer.","message":"Please write a line or two.","fix":"Something is missing. Look for the green dot.","ready":"Your mail app is opening. Press send there to finish.","subject":"Save a Saturday spot"}</script>
+<script>(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim() && (f.checked || !/^(radio|checkbox)$/.test(f.type))).map(f => `${(f.type === 'radio' && f.closest('fieldset')?.querySelector('legend') || form.querySelector(`label[for="${f.id}"]`)).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();</script>
+</section>
+<!-- /section:signup -->
+</main>
+<footer class="foot"><p data-copy="site.text">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></footer>
+</body></html>

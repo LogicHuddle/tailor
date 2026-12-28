@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title data-copy="site.title">Unjam Partners, operations consultancy in Rotterdam</title>
+<meta data-copy-content="site.description" name="description" content="A three-partner operations consultancy in Rotterdam that walks a single order through your company for ten working days and shows you where it gets stuck.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F2F3F4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23191D22'/%3E%3Crect x='18' y='10' width='12' height='12' fill='%23C93B12'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..700&display=swap">
+<link rel="preload" as="image" href="assets/floor.webp" media="(min-width:768px)"><link rel="preload" as="image" href="assets/floor-phone.webp" media="(max-width:767px)">
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+<style>
+:root{--ground:#F2F3F4;--surface:#FFFFFF;--ink:#191D22;--ink-2:#4C545E;--rule:#C9CDD2;--accent:#C93B12;--on-accent:#FFFFFF;--dim:#B4BAC2;
+ --display:"Funnel Display",sans-serif;--body:"Funnel Sans",sans-serif;
+ --photo:url(assets/floor.webp);--bar:72px;--edge:clamp(20px,4.45vw,88px);--out:cubic-bezier(.22,.8,.24,1);
+ --t1:clamp(46px,6.3vw,104px);--t2:clamp(38px,4.6vw,72px);--t3:clamp(25px,2.35vw,36px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{background:var(--ground);color:var(--ink);font:400 18px/1.5 var(--body)}
+h1,h2,h3,.big,.t3{font-family:var(--display);font-weight:500;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+h1{font-size:var(--t1);line-height:.96}h2{font-size:var(--t1)}.big{font-size:var(--t2);line-height:1.04}
+h3,.t3{font-size:var(--t3);line-height:1.16;letter-spacing:-.018em}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{background:var(--ink);color:var(--ground)}
+section{padding:clamp(88px,11vw,168px) var(--edge)}
+#days,#results,#prices,#partners,#contact{scroll-margin-top:var(--bar)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 24px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:transform .18s var(--out)}
+.btn:active{transform:scale(.97)}
+.link{display:inline-flex;align-items:center;min-height:48px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px}
+@media(hover:hover){.btn:hover{transform:translateX(5px)}.link:hover{text-decoration-color:var(--accent)}}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:20;height:var(--bar);display:flex;align-items:center;gap:32px;padding:0 var(--edge);background:var(--ground)}
+.name{font:600 22px/1 var(--display);letter-spacing:-.02em;text-decoration:none;min-height:44px;display:flex;align-items:center;gap:11px;margin-right:auto}
+.name::before{content:"";width:15px;height:15px;background:var(--accent);flex:none}
+#menu ul{display:flex;gap:30px}#menu a{text-decoration:none;min-height:44px;display:flex;align-items:center;font-weight:500}
+#menu a[aria-current]{box-shadow:inset 0 -3px var(--accent)}
+.bar .btn{min-height:46px;padding:8px 18px}
+[data-menu-btn]{width:48px;height:48px;border:0;background:none;padding:0;align-items:center;justify-content:center}
+[data-menu-btn] i{position:absolute;width:26px;height:3px;background:var(--ink);transform:translateY(-5px);transition:transform .2s}[data-menu-btn] i+i{transform:translateY(5px)}
+.menu-open [data-menu-btn] i{transform:rotate(45deg)}.menu-open [data-menu-btn] i+i{transform:rotate(-45deg)}
+@media(max-width:999px){#menu{background:var(--ground);padding:24px var(--edge)}#menu ul{display:block}#menu a{font:500 38px/1.1 var(--display);letter-spacing:-.03em;padding:14px 0}#menu a[aria-current]{box-shadow:none}.bar{gap:12px}}
+
+/* moves: --p is 0 to 1 through the section (1 when nothing runs), --a says when a part starts */
+.m{--q:clamp(0,(var(--p,1) - var(--a,0))*var(--k,4),1)}
+.growx{transform:scaleX(var(--q));transform-origin:0 50%}
+.drop{transform:translateY(calc((1 - var(--q))*-60px));opacity:var(--q)}
+.lit{opacity:var(--q)}
+.queue{transform:translateX(calc((1 - var(--q))*-90px));opacity:var(--q)}
+.gone{transform:translateY(calc(var(--q)*18px)) scale(calc(1 - var(--q)*.3));opacity:calc(1 - var(--q)*.8)}
+.land{transform:translate(-50%,-50%) scale(var(--q))}
+.slide{transform:translateX(calc((1 - var(--q))*var(--by,110px)))}
+
+/* hero: flows by default; on wide screens with motion it is held and acted out */
+#hero{padding:16px 0 0}
+.strip{position:relative;margin:0 var(--edge);height:clamp(190px,34vh,420px)}
+.strip>picture img{width:100%;height:100%;object-fit:cover;object-position:0 50%}
+.strip>picture::after,.fig::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/31 - 2px),var(--ground) calc(100%/31 - 2px) calc(100%/31))}
+.days i{position:absolute;top:0;bottom:0;left:0;background-image:var(--photo);background-repeat:no-repeat;transform-origin:0 50%;transition:translate .35s var(--out)}
+@media(hover:hover){.days i:hover{translate:0 -14px}}
+.track{position:relative;margin:14px var(--edge) 0;height:24px;overflow:clip}
+.track::before,.trace{content:"";position:absolute;left:0;right:0;top:10px;height:4px;background:var(--rule)}
+.trace{background:var(--accent);transform-origin:0 50%;transform:scaleX(.42)}
+.order{position:absolute;inset:0;transform:translateX(42%)}.order::before{content:"";position:absolute;left:-24px;top:0;width:24px;height:24px;background:var(--accent)}
+.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,390px);gap:24px clamp(32px,6vw,110px);padding:26px var(--edge) 0;align-items:start}
+.open .do{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;margin-top:18px}.open .walk{margin-top:12px;font-weight:600}
+.case{padding:80px var(--edge) 0;display:grid;gap:56px}
+.case>p{font-size:22px;line-height:1.3}.case strong{display:block;font:500 clamp(54px,6.6vw,104px)/1 var(--display);letter-spacing:-.04em;white-space:nowrap;margin-top:6px}
+.fig{display:block;position:relative;height:150px;margin-bottom:18px;overflow:hidden;background:url(assets/floor-phone.webp) 0 50%/cover}
+.fig .veil{position:absolute;inset:0;opacity:.86;background:linear-gradient(90deg,var(--ground) 12.9%,transparent 0 16.13%,var(--ground) 0 41.94%,transparent 0 45.16%,var(--ground) 0 61.29%,transparent 0 64.52%,var(--ground) 0 90.32%,transparent 0 93.55%,var(--ground) 0)}
+.three .fig .veil{background:linear-gradient(90deg,var(--ground) 6.45%,transparent 0 9.68%,var(--ground) 0 22.58%,transparent 0 25.81%,var(--ground) 0 35.48%,transparent 0 38.71%,var(--ground) 0 51.61%,transparent 0 54.84%,var(--ground) 0)}
+ .fig .cut{position:absolute;inset:0 0 0 61.29%;background:var(--ground);z-index:2}
+.fig .cut::before{content:"";position:absolute;left:0;top:50%;width:18px;height:18px;margin-top:-9px;background:var(--accent)}
+.note{color:var(--ink-2)}.tray{max-width:20em}
+@media(min-width:768px){
+ .js:not(.calm) #hero{height:430vh}
+ .js:not(.calm) .stage{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));overflow:clip;padding-top:14px}
+ .js:not(.calm) .strip{height:calc(100svh - var(--bar) - 440px);min-height:200px}
+ .js:not(.calm) .strip>picture{display:none}
+ .js:not(.calm) .case{position:absolute;left:0;right:0;top:calc(max(200px,100svh - var(--bar) - 440px) + 92px);padding-top:0;grid-template-columns:auto auto auto 1fr;column-gap:clamp(36px,5vw,90px);row-gap:34px}
+ .js:not(.calm) .case>p{align-self:end}
+ .js:not(.calm) .fig{display:none}
+ .js:not(.calm) .case .note{grid-column:1/-1}
+ .js:not(.calm) .case .one{max-width:21em}
+ .js:not(.calm) .case .tray{position:absolute;right:var(--edge);width:calc((100% - 2*var(--edge))*.34);bottom:calc(100% + 72px);font-size:min(clamp(28px,3vw,46px),4.8svh);line-height:1.08;letter-spacing:-.03em}
+ .js:not(.calm) .days i{animation:arrive .7s var(--out) calc(var(--i)*24ms) backwards}
+ .calm .case{grid-template-columns:repeat(3,1fr)}.calm .case strong{font-size:4.6vw}.calm .case .note{grid-column:1/3}
+}
+.js:not(.calm) .trace>i,.js:not(.calm) .order>i{display:none}
+@keyframes arrive{from{translate:0 -46px;opacity:0}}
+@media(max-width:767px){
+ .strip{height:min(27svh,210px)}h1{font-size:clamp(40px,11.6vw,50px)}.open p{font-size:17px;line-height:1.42}@media(max-height:800px){.strip{height:19svh}}.open{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:16px}.track{margin-top:10px}
+ .js:not(.calm) .strip{animation:edge .8s var(--out) backwards}
+}
+@keyframes edge{from{transform:translateX(-24px)}}
+
+/* jams */
+#jams{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:32px clamp(24px,4vw,72px);padding-right:0}
+#jams h2{position:sticky;top:calc(var(--bar) + 40px);align-self:start;font-size:var(--t2)}
+.jam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);align-items:center;gap:20px 48px;background:var(--surface);padding:36px var(--edge) 36px clamp(24px,3.2vw,52px);min-height:226px}
+.jam+.jam{margin-top:10px}
+.toy{position:relative;height:136px}.toy i,.toy b{position:absolute}
+.sign{border-bottom:3px solid var(--ink)}.sign i{width:58%;height:9px;background:var(--rule);outline:1px solid var(--ink-2)}
+.sign svg{position:absolute;right:4%;bottom:6px;width:26%;overflow:visible}
+.toy .bar{all:unset;position:absolute;height:14px;background:var(--ground)}.lists .growx{height:14px;background:var(--ink)}
+.urgent .sq{width:7.6%;aspect-ratio:1;top:52px;background:var(--rule)}.urgent .lit{inset:0;background:var(--accent)}
+.press .mach{right:0;bottom:0;width:24%;height:124px;background:var(--ink)}.press .mach::before{content:"";position:absolute;left:0;bottom:14px;width:45%;height:34px;background:var(--surface)}
+.press .queue{width:8.6%;height:30px;background:var(--accent)}
+.press .queue:nth-of-type(n+2){background:var(--dim)}
+.ask{grid-column:1/-1;padding:clamp(72px,9vw,140px) var(--edge) 0 0;max-width:19em;font-size:var(--t1)}
+.ask .mark{position:relative;display:inline-block}.ask .growx{position:absolute;left:0;right:0;bottom:-.06em;height:.07em;background:var(--accent)}
+
+/* ten days */
+#days{padding-top:0}
+#days h2{margin-bottom:clamp(36px,4.5vw,72px)}
+.stairs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));row-gap:44px;position:relative}
+.step{display:contents}
+.step .run{height:54px;background:var(--rule);position:relative;overflow:hidden}
+.step .run i{position:absolute;inset:0;background:var(--ink)}.step .run::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--n) - 3px),var(--ground) 0 calc(100%/var(--n)))}
+.step .run+div{margin-top:-24px;padding-right:12px}.step p{font-size:20px;line-height:1.4;margin-top:8px;color:var(--ink-2)}
+@media(min-width:768px){
+ .s1 .run{grid-area:1/1/2/4}.s1 .run+div{grid-area:2/1/3/5}
+ .s2 .run{grid-area:3/4/4/8}.s2 .run+div{grid-area:4/4/5/8}
+ .s3 .run{grid-area:5/8/6/10}.s3 .run+div{grid-area:6/8/7/11}
+ .s4 .run{grid-area:7/10/8/11}.s4 .run+div{grid-area:8/7/9/11;text-align:right;padding:0;justify-self:end;max-width:23em}
+ .line{grid-area:5/1/9/7;margin-right:12%}
+}
+.s4 .run i{background:var(--accent)}
+.line{overflow:hidden;min-height:300px;position:relative}.line img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* the drawing */
+#drawing{padding-top:0}
+#drawing h2{font-size:var(--t2);max-width:12em}
+.paper{position:relative;background:var(--surface);margin:44px 0 40px;padding:clamp(14px,2vw,30px);box-shadow:0 1px 0 var(--rule),0 18px 34px -26px rgb(25 29 34/.5)}
+.paper::before,.paper::after{content:"";position:absolute;top:12px;width:13px;height:13px;border-radius:50%;background:var(--ink);z-index:2}.paper::before{left:12px}.paper::after{right:12px}
+.plan{position:relative}.plan svg{width:100%;height:auto}.plan .walls{fill:none;stroke:var(--ink);stroke-width:5}.plan .things{fill:var(--ground);stroke:var(--ink-2);stroke-width:2}
+.route{fill:none;stroke:var(--accent);stroke-width:7;stroke-dasharray:1;stroke-dashoffset:calc(1 - clamp(0,var(--p,1)*1.35,1))}
+.land{position:absolute;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ink) var(--pc),var(--surface) 0);border:3px solid var(--ink)}
+.land.big{background:conic-gradient(var(--accent) var(--pc),var(--surface) 0);border:4px solid var(--accent)}
+.keep{display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(24px,4vw,64px)}
+
+/* results */
+#results{background:var(--ink);color:var(--ground)}
+.res{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,110px);align-items:center;margin-top:clamp(48px,6vw,88px)}
+.trays,.late{display:grid;gap:12px}.trays{grid-template-columns:repeat(6,1fr)}.trays i{height:84px;border:4px solid var(--ground);border-top:0;position:relative}
+.trays i::before{content:"";position:absolute;left:12%;right:12%;bottom:8px;height:22px;background:var(--ground)}
+.late{grid-template-columns:repeat(11,1fr)}.late i{aspect-ratio:1;background:var(--ground)}
+.said{margin-top:clamp(80px,10vw,150px)}.said blockquote{font-size:var(--t1);line-height:1}.said figcaption{margin-top:28px}
+.quiet{color:var(--dim)}.said .quiet{margin-top:36px;max-width:34em}
+
+/* prices */
+.price{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 32px;align-items:end;margin-top:clamp(48px,5vw,76px)}
+.price .sum{font:500 var(--t1)/.9 var(--display);letter-spacing:-.04em}.price .sum.word{font-size:var(--t3);letter-spacing:-.018em;line-height:1.2}
+.price p{grid-column:1;color:var(--ink-2);font-size:20px}.price h3{font-size:var(--t2);letter-spacing:-.03em}.price .sum{grid-area:1/2/3/3}
+.price .run{grid-column:1/-1;height:30px;margin-top:14px;width:var(--w)}.price .run i{display:block;height:100%;background:var(--ink)}
+.terms{display:grid;grid-template-columns:1fr 1fr auto;gap:24px clamp(32px,5vw,90px);margin-top:72px;align-items:start}
+
+/* partners */
+#partners{background:var(--surface)}
+#partners h2{font-size:var(--t2);max-width:14em}
+.who{margin-top:clamp(56px,7vw,110px)}
+.who li{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:8px clamp(24px,4vw,64px);align-items:end;padding:18px 0}
+.who h3{font-size:var(--t1);letter-spacing:-.04em;line-height:1}.who p{font-size:20px;padding-bottom:8px}
+
+/* questions */
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,80px) clamp(32px,7vw,120px);margin-top:clamp(44px,5vw,76px)}
+.qa p{margin-top:12px;font-size:20px;color:var(--ink-2);max-width:32em}
+
+/* contact */
+#contact{padding-top:0;padding-bottom:0;overflow-x:clip}
+.how{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px clamp(32px,5vw,90px);margin:36px 0 56px}.how address{font-style:normal}
+form{position:relative}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:4px 24px;padding:14px 0 14px;border-bottom:3px solid var(--ink)}
+.row label{font:500 var(--t3)/1.2 var(--display);letter-spacing:-.018em;padding:14px 0 14px 46px}
+.row input,.row textarea{width:100%;border:0;background:none;font:400 var(--t3)/1.3 var(--body);padding:12px 8px;min-height:64px;border-radius:0;resize:vertical}
+.row :focus-visible{outline-offset:-3px}
+.err{grid-column:2;color:var(--accent);font-weight:600;padding:0 8px}.err:empty{display:none}
+.here{position:absolute;left:0;top:0;width:24px;height:24px;background:var(--accent);transform:translateY(34px);transition:transform .45s var(--out)}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:30px 0 0}.send .btn{min-height:68px;padding:12px 34px;font-size:20px}
+.send [role=status]{font-weight:600}
+.off.edge{position:absolute;left:0;right:0;bottom:-12px;margin:0;z-index:3}.off.edge::before{display:none}
+.off{position:relative;height:24px;margin:clamp(72px,9vw,130px) calc(var(--edge)*-1) 0;overflow:clip}
+.off::before{content:"";position:absolute;left:0;right:0;top:10px;height:4px;background:var(--rule)}
+.off .m{position:absolute;inset:0}.off .t::before{content:"";position:absolute;left:0;right:0;top:10px;height:4px;background:var(--accent)}
+.off .t{transform:translateX(calc((var(--q) - 1)*100%))}.off .t::after{content:"";position:absolute;right:0;top:0;width:24px;height:24px;background:var(--accent)}
+footer{display:flex;flex-wrap:wrap;gap:12px 48px;justify-content:space-between;padding:40px var(--edge) 48px}
+footer a{display:inline-block;padding:10px 0}footer p{max-width:44em;padding:10px 0}
+
+@media(max-width:767px){
+ :root{--bar:64px}.bar .btn{display:none}
+ .name{font-size:20px}
+ .case{padding-top:72px;gap:60px}.case strong{font-size:clamp(50px,15.6vw,64px)}
+ #jams{display:block;padding-right:var(--edge)}#jams h2{position:static;margin-bottom:28px}.jam{grid-template-columns:minmax(0,1fr);margin:0 calc(var(--edge)*-1);padding:30px var(--edge)}
+ .ask{padding-right:0}
+ .stairs{display:block}.step{display:block;margin-bottom:46px}.step .run{height:40px;width:calc(var(--n)*10%);margin-left:calc((var(--f) - 1)*10%)}.step .run+div{margin-top:14px;padding:0}
+ .line{min-height:0;aspect-ratio:3/2;margin:0 calc(var(--edge)*-1)}
+ .paper{margin:32px 0;padding:0;overflow:hidden;height:calc((100vw - 2*var(--edge))*1.875)}
+ .plan{position:absolute;left:100%;top:0;width:calc((100vw - 2*var(--edge))*1.875);transform:rotate(90deg);transform-origin:0 0}
+ .paper::before,.paper::after{top:9px}
+ .keep,.res,.qa,.terms,.how{grid-template-columns:minmax(0,1fr)}
+ .late{gap:8px}.trays{gap:9px}.trays i{height:56px}
+ .price{grid-template-columns:minmax(0,1fr)}.price .sum{grid-area:auto;margin:4px 0}
+ .who li{grid-template-columns:minmax(0,1fr);padding:22px 0}
+ .row{grid-template-columns:minmax(0,1fr);gap:0}.err{grid-column:1}.row label{padding:12px 0 0 38px}.row input,.row textarea{padding:8px 4px}.here{transform:translateY(26px)}
+ .send .btn{width:100%}
+ .slide{--by:44px}
+ /* scroll-linked moves run by the browser itself */
+ .native [data-m]{view-timeline:--v block;view-timeline-inset:0px}
+ .native :where(.m){animation:var(--name) linear both;animation-timeline:--v;animation-range:cover calc(12% + var(--a,0)*34%) cover calc(24% + var(--a,0)*34%)}
+ .native .growx{--name:n-grow}.native .drop{--name:n-drop}.native .lit{--name:n-lit}.native .queue{--name:n-queue}.native .gone{--name:n-gone}.native .land{--name:n-land}.native .slide{--name:n-slide}
+ .native .off .t{--name:n-off;animation-range:cover 0% cover 40%}
+ .native .veil{animation:n-veil linear both;animation-timeline:view();animation-range:cover 30% cover 48%}
+ .native .cut{animation:n-cut linear both;animation-timeline:view();animation-range:cover 30% cover 55%}
+}
+@keyframes n-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes n-drop{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes n-lit{from{opacity:0}to{opacity:1}}
+@keyframes n-queue{from{transform:translateX(-90px);opacity:0}to{transform:none;opacity:1}}
+@keyframes n-gone{from{transform:none;opacity:1}to{transform:translateY(12px) scale(.7);opacity:.2}}
+@keyframes n-land{from{transform:translate(-50%,-50%) scale(0)}to{transform:translate(-50%,-50%) scale(1)}}
+@keyframes n-slide{from{transform:translateX(var(--by))}to{transform:none}}
+@keyframes n-off{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes n-veil{from{opacity:0}to{opacity:.86}}
+@keyframes n-cut{from{transform:translateX(100%)}to{transform:none}}
+</style>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+ <a data-copy="site.link_2" class="name" href="#hero">Unjam Partners</a>
+ <nav data-copy-aria-label="site.nav_aria_label" id="menu" data-nav aria-label="Main"><ul>
+  <li><a data-copy="site.link_3" href="#days">The ten days</a></li><li><a data-copy="site.link_4" href="#results">Results</a></li><li><a data-copy="site.link_5" href="#prices">Prices</a></li><li><a data-copy="site.link_6" href="#partners">Partners</a></li><li><a data-copy="site.link_7" href="#contact">Contact</a></li>
+ </ul></nav>
+ <a data-copy="site.button" class="btn" href="#contact">Tell us what's stuck</a>
+ <button data-copy-aria-label="site.button_aria_label" type="button" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+</header>
+<main id="main">
+<!-- section:hero -->
+<section id="hero" data-section="hero" data-signature>
+ <div class="stage">
+  <div class="strip"><picture><source media="(max-width:767px)" srcset="assets/floor-phone.webp"><img data-copy-alt="hero.img_alt" src="assets/floor.webp" width="2010" height="690" alt="A stack of flat cardboard waiting on a roller line beside a clear factory floor" fetchpriority="high"></picture><div class="days" aria-hidden="true"></div></div>
+  <div class="track" aria-hidden="true"><div class="trace"></div><div class="order"></div></div>
+  <div class="open">
+   <h1 data-copy="hero.title">We follow one order until we find where it waits.</h1>
+   <div><p data-copy="hero.text">A three-partner operations consultancy in Rotterdam that walks a single order through your company for ten working days and shows you where it gets stuck.</p>
+    <p data-copy="hero.text_2" class="walk">The Walk: ten working days, €9,500</p>
+    <div class="do"><a data-copy="hero.button" class="btn" data-action="primary" href="#contact">Tell us what's stuck</a><a data-copy="hero.link" class="link" href="#days">See the ten days</a></div></div>
+  </div>
+  <div class="case">
+   <p class="one"><span class="fig" aria-hidden="true"></span><span data-copy="hero.span">Furniture maker, 85 staff: a custom order took</span> <strong data-copy="hero.strong">31 days,</strong></p>
+   <p class="two"><span class="fig" aria-hidden="true"><span class="veil"></span></span><span data-copy="hero.span_2">of which</span> <strong data-copy="hero.strong_2">4 were work.</strong></p>
+   <p class="three"><span class="fig" aria-hidden="true"><span class="veil" style="opacity:.86;animation:none"></span><span class="cut"></span></span><span data-copy="hero.span_3">After the Fix it took</span> <strong data-copy="hero.strong_3">19.</strong></p>
+   <p data-copy="hero.text_3" class="note">Each strip is one day. Which days were work is drawn as an example. The floors in these photos are stand-ins.</p>
+   <p data-copy="hero.text_4" class="tray t3">Most late orders are finished work sitting in a tray. We go and find the tray.</p>
+  </div>
+ </div>
+</section>
+<!-- /section:hero -->
+<!-- section:jams -->
+<section id="jams" data-section="jams">
+ <h2 data-copy="jams.title">Jams we see most</h2>
+ <ul>
+  <li class="jam" data-m><p data-copy="jams.text" class="t3">Work waiting for one person's signature</p><div class="toy sign" aria-hidden="true"><i class="m drop" style="--a:0.00;bottom:26px;left:38px"></i><i class="m drop" style="--a:0.09;bottom:39px;left:40px"></i><i class="m drop" style="--a:0.18;bottom:52px;left:52px"></i><i class="m drop" style="--a:0.27;bottom:65px;left:33px"></i><i class="m drop" style="--a:0.36;bottom:78px;left:45px"></i><i class="m drop" style="--a:0.45;bottom:91px;left:47px"></i><i class="m drop" style="--a:0.54;bottom:104px;left:38px"></i><svg viewBox="0 0 90 40"><path d="M4 30C14 2 22 2 20 22S34 34 38 18 50 12 52 24 66 30 86 14" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/></svg></div></li>
+  <li class="jam" data-m><p data-copy="jams.text_2" class="t3">Three teams keeping three versions of the same list</p><div class="toy lists" aria-hidden="true"><i class="bar" style="left:0%;top:14px;width:26%"></i><i class="m growx" style="--a:0.10;left:0%;top:14px;width:23.9%"></i><i class="bar" style="left:0%;top:44px;width:26%"></i><i class="m growx" style="--a:0.15;left:0%;top:44px;width:18.2%"></i><i class="bar" style="left:0%;top:74px;width:26%"></i><i class="m growx" style="--a:0.20;left:0%;top:74px;width:21.8%"></i><i class="bar" style="left:0%;top:104px;width:26%"></i><i class="m growx" style="--a:0.25;left:0%;top:104px;width:15.1%"></i><i class="bar" style="left:36%;top:14px;width:26%"></i><i class="m growx" style="--a:0.25;left:36%;top:14px;width:23.9%"></i><i class="bar" style="left:36%;top:44px;width:26%"></i><i class="m growx" style="--a:0.30;left:36%;top:44px;width:12.0%"></i><i class="bar" style="left:36%;top:74px;width:26%"></i><i class="m growx" style="--a:0.35;left:36%;top:74px;width:21.8%"></i><i class="bar" style="left:36%;top:104px;width:26%"></i><i class="m growx" style="--a:0.40;left:36%;top:104px;width:22.9%"></i><i class="bar" style="left:72%;top:14px;width:26%"></i><i class="m growx" style="--a:0.40;left:72%;top:14px;width:15.6%"></i><i class="bar" style="left:72%;top:44px;width:26%"></i><i class="m growx" style="--a:0.45;left:72%;top:44px;width:18.2%"></i><i class="bar" style="left:72%;top:74px;width:26%"></i><i class="m growx" style="--a:0.50;left:72%;top:74px;width:8.8%"></i><i class="bar" style="left:72%;top:104px;width:26%"></i><i class="m growx" style="--a:0.55;left:72%;top:104px;width:15.1%"></i></div></li>
+  <li class="jam" data-m><p data-copy="jams.text_3" class="t3">Urgent jobs pushing ahead until every job is urgent</p><div class="toy urgent" aria-hidden="true"><i class="sq" style="left:0%"><i class="m lit" style="--a:0.67;"></i></i><i class="sq" style="left:10%"><i class="m lit" style="--a:0.60;"></i></i><i class="sq" style="left:20%"><i class="m lit" style="--a:0.53;"></i></i><i class="sq" style="left:30%"><i class="m lit" style="--a:0.45;"></i></i><i class="sq" style="left:40%"><i class="m lit" style="--a:0.38;"></i></i><i class="sq" style="left:50%"><i class="m lit" style="--a:0.30;"></i></i><i class="sq" style="left:60%"><i class="m lit" style="--a:0.22;"></i></i><i class="sq" style="left:70%"><i class="m lit" style="--a:0.15;"></i></i><i class="sq" style="left:80%"><i class="m lit" style="--a:0.07;"></i></i><i class="sq" style="left:90%"><i class="m lit" style="--a:0.00;"></i></i></div></li>
+  <li class="jam" data-m><p data-copy="jams.text_4" class="t3">A machine that everyone queues for and nobody schedules</p><div class="toy press" aria-hidden="true"><b class="mach"></b><i class="m queue" style="--a:0.00;right:27.0%;bottom:14px"></i><i class="m queue" style="--a:0.10;right:38.5%;bottom:14px"></i><i class="m queue" style="--a:0.20;right:50.0%;bottom:14px"></i><i class="m queue" style="--a:0.30;right:61.5%;bottom:14px"></i><i class="m queue" style="--a:0.40;right:73.0%;bottom:14px"></i><i class="m queue" style="--a:0.50;right:84.5%;bottom:14px"></i><i class="m queue" style="--a:0.60;right:27.0%;bottom:58px"></i><i class="m queue" style="--a:0.70;right:38.5%;bottom:58px"></i><i class="m queue" style="--a:0.80;right:50.0%;bottom:58px"></i></div></li>
+ </ul>
+ <p data-copy="jams.text_5" class="big ask" data-m>Ask the person at the desk. They have known for years. They were waiting for somebody to <span class="mark">write it down.<i class="m growx" style="--a:.55;--k:3" aria-hidden="true"></i></span></p>
+</section>
+<!-- /section:jams -->
+<!-- section:days -->
+<section id="days" data-section="days">
+ <h2 data-copy="days.title">The ten days</h2>
+ <div class="stairs">
+  <div class="step s1" style="--n:3;--f:1"><div class="run" data-m aria-hidden="true"><i class="m growx" style="--a:.2;--k:2.2"></i></div><div><h3 data-copy="days.heading">Days 1 to 3</h3><p data-copy="days.text">We pick a normal order with you and follow it by hand, desk by desk.</p></div></div>
+  <div class="step s2" style="--n:4;--f:4"><div class="run" data-m aria-hidden="true"><i class="m growx" style="--a:.2;--k:2.2"></i></div><div><h3 data-copy="days.heading_2">Days 4 to 7</h3><p data-copy="days.text_2">We time every stop and ask the people there what they are waiting for.</p></div></div>
+  <div class="step s3" style="--n:2;--f:8"><div class="run" data-m aria-hidden="true"><i class="m growx" style="--a:.2;--k:2.2"></i></div><div><h3 data-copy="days.heading_3">Days 8 and 9</h3><p data-copy="days.text_3">We try one change with the team that suggested it.</p></div></div>
+  <div class="step s4" style="--n:1;--f:10"><div class="run" data-m aria-hidden="true"><i class="m growx" style="--a:.2;--k:2.2"></i></div><div><h3 data-copy="days.heading_4">Day 10</h3><p data-copy="days.text_4">We pin the drawing to the wall and walk everyone through it, including the night shift.</p></div></div>
+  <div class="line"><picture><source media="(max-width:767px)" srcset="assets/line-phone.webp"><img data-copy-alt="days.img_alt" src="assets/line.webp" width="1400" height="860" loading="lazy" alt="An empty roller conveyor curving round to a sloping belt"></picture></div>
+ </div>
+</section>
+<!-- /section:days -->
+<div class="pair">
+<!-- section:drawing -->
+<section id="drawing" class="hold" data-section="drawing">
+ <div>
+  <h2 data-copy="drawing.title">What you get from the Walk</h2>
+  <div class="paper" data-m aria-hidden="true"><div class="plan"><svg viewBox="0 0 1200 640" aria-hidden="true"><g class="walls"><path d="M20 20H1180V620H20Z M20 250H330M430 250H520M520 20V150M520 230V250M760 20V170M760 250V380H1180M760 380H700M520 620V470M520 400V380H600"/><path d="M1050 620a70 70 0 0 1 70-70v70M330 250a60 60 0 0 1 60-52M20 330h26v70H20"/></g><g class="things"><rect x="60" y="56" width="92" height="46"/><circle cx="106" cy="122" r="11"/><rect x="190" y="56" width="92" height="46"/><circle cx="236" cy="122" r="11"/><rect x="320" y="56" width="92" height="46"/><circle cx="366" cy="122" r="11"/><rect x="60" y="150" width="92" height="46"/><circle cx="106" cy="216" r="11"/><rect x="1010" y="66" width="92" height="46"/><circle cx="1056" cy="132" r="11"/><rect x="1010" y="200" width="92" height="46"/><circle cx="1056" cy="266" r="11"/><rect x="60" y="430" width="34" height="150"/><rect x="130" y="430" width="34" height="150"/><rect x="200" y="430" width="34" height="150"/><rect x="270" y="430" width="34" height="150"/><rect x="340" y="430" width="34" height="150"/><rect x="410" y="430" width="34" height="150"/><rect x="580" y="60" width="130" height="90"/><rect x="600" y="80" width="50" height="50"/><rect x="800" y="440" width="190" height="110"/><circle cx="850" cy="495" r="30"/><rect x="910" y="465" width="56" height="60"/></g><path class="route" pathLength="1" d="M46 365H280Q300 365 300 345V240Q300 220 280 220H236Q216 220 216 200V146Q216 126 236 126H440Q460 126 460 146V295Q460 315 480 315H625Q645 315 645 295V205Q645 185 665 185H890Q910 185 910 165V130Q910 110 930 110H975Q995 110 995 130V310Q995 330 975 330H680Q660 330 660 350V565Q660 585 680 585H1045Q1065 585 1065 605V620"/></svg><i class="m land" style="--a:0.12;left:14.17%;top:57.03%;width:2.83%;--pc:20%"></i><i class="m land big" style="--a:0.62;left:18.00%;top:26.56%;width:8.00%;--pc:70%"></i><i class="m land" style="--a:0.30;left:38.33%;top:34.38%;width:2.83%;--pc:25%"></i><i class="m land big" style="--a:0.70;left:53.75%;top:39.06%;width:10.67%;--pc:85%"></i><i class="m land" style="--a:0.42;left:75.83%;top:23.44%;width:2.83%;--pc:15%"></i><i class="m land" style="--a:0.50;left:82.92%;top:37.50%;width:2.83%;--pc:30%"></i><i class="m land" style="--a:0.60;left:68.33%;top:51.56%;width:2.83%;--pc:20%"></i><i class="m land big" style="--a:0.78;left:55.00%;top:73.44%;width:8.67%;--pc:60%"></i></div></div>
+  <ul class="keep t3"><li data-copy="drawing.item">One wall-sized drawing of the order's route, with every wait timed</li><li data-copy="drawing.item_2">The three waits that cost you most days</li><li data-copy="drawing.item_3">One change tried out on the floor before we leave</li></ul>
+ </div><i class="dim" aria-hidden="true"></i>
+</section>
+<!-- /section:drawing -->
+<!-- section:results -->
+<section id="results" class="over" data-section="results">
+ <h2 data-copy="results.title">Results</h2>
+ <div class="res" data-m><p data-copy="results.text" class="t3">Parts distributor, 140 staff: a quote passed through 6 inboxes. It now passes through 2.</p><div class="trays" aria-hidden="true"><i></i><i></i><i class="m gone" style="--a:0.10;"></i><i class="m gone" style="--a:0.22;"></i><i class="m gone" style="--a:0.34;"></i><i class="m gone" style="--a:0.46;"></i></div></div>
+ <div class="res" data-m><p data-copy="results.text_2" class="t3">Regional food supplier, 210 staff: late deliveries went from 22 a week to 6 during the eight weeks.</p><div class="late" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="m gone" style="--a:0.05;"></i><i class="m gone" style="--a:0.09;"></i><i class="m gone" style="--a:0.12;"></i><i class="m gone" style="--a:0.16;"></i><i class="m gone" style="--a:0.19;"></i><i class="m gone" style="--a:0.23;"></i><i class="m gone" style="--a:0.26;"></i><i class="m gone" style="--a:0.30;"></i><i class="m gone" style="--a:0.33;"></i><i class="m gone" style="--a:0.37;"></i><i class="m gone" style="--a:0.40;"></i><i class="m gone" style="--a:0.43;"></i><i class="m gone" style="--a:0.47;"></i><i class="m gone" style="--a:0.51;"></i><i class="m gone" style="--a:0.54;"></i><i class="m gone" style="--a:0.58;"></i></div></div>
+ <div class="said" data-m><figure style="margin:0"><blockquote class="big" style="margin:0"><span data-copy="results.span" class="m slide" style="--a:.02;--k:2.4;display:block;--by:90px">“They spent a morning sitting next to my printer.</span> <span data-copy="results.span_2" class="m slide" style="--a:.22;--k:2.4;display:block;--by:220px">It turned out to be the printer.”</span></blockquote><figcaption data-copy="results.caption" class="t3">Operations manager, packaging company</figcaption></figure>
+ <p data-copy="results.text_3" class="quiet">We describe past clients by type and size only. Yours will be described the same way, and only if you agree.</p></div>
+<div class="off edge" data-m aria-hidden="true"><i class="m t" style="--k:1"></i></div>
+</section>
+<!-- /section:results -->
+</div>
+<div class="pair">
+<!-- section:prices -->
+<section id="prices" class="hold" data-section="prices">
+ <div>
+ <h2 data-copy="prices.title">Prices</h2>
+ <div class="price" data-m><h3 data-copy="prices.heading">The Walk</h3><p data-copy="prices.text">Ten working days on site, one order followed end to end</p><div data-copy="prices.div" class="sum">€9,500</div><div class="run" style="--w:25%" aria-hidden="true"><i class="m growx" style="--a:.15;--k:2.4"></i></div></div>
+ <div class="price" data-m><h3 data-copy="prices.heading_2">The Fix</h3><p data-copy="prices.text_2">Eight weeks working beside your team on what the Walk found</p><div data-copy="prices.div_2" class="sum">€32,000</div><div class="run" style="--w:100%" aria-hidden="true"><i class="m growx" style="--a:.15;--k:2"></i></div></div>
+ <div class="price" data-m><h3 data-copy="prices.heading_3">The Look Back</h3><p data-copy="prices.text_3">Two days on site three months later</p><div data-copy="prices.div_3" class="sum word">Included with the Fix</div><div class="run" style="--w:5%" aria-hidden="true"><i class="m growx" style="--a:.15;--k:2.4"></i></div></div>
+ <div class="terms"><p data-copy="prices.text_4">Prices exclude VAT and include travel within the Netherlands and Belgium.</p><p data-copy="prices.text_5">We take two projects at a time, so the usual wait for a start date is four to six weeks.</p><a data-copy="prices.button" class="btn" href="#contact">Tell us what's stuck</a></div>
+ </div><i class="dim" aria-hidden="true"></i>
+</section>
+<!-- /section:prices -->
+<!-- section:partners -->
+<section id="partners" class="over" data-section="partners">
+ <h2 data-copy="partners.title">The partner you meet first is the partner who comes. We have no junior staff.</h2>
+ <ul class="who">
+  <li data-m><h3 data-copy="partners.heading" class="m slide" style="--a:.05;--k:2.2;--by:100px">Femke Dijkgraaf</h3><p data-copy="partners.text">Partner. Ran a container depot for eleven years.</p></li>
+  <li data-m><h3 data-copy="partners.heading_2" class="m slide" style="--a:.05;--k:2.2;--by:100px">Tomasz Rell</h3><p data-copy="partners.text_2">Partner. Former production planner, times everything, including lunch.</p></li>
+  <li data-m><h3 data-copy="partners.heading_3" class="m slide" style="--a:.05;--k:2.2;--by:100px">Anouk Verlinde</h3><p data-copy="partners.text_3">Partner. Trained as a nurse and still asks “where does it hurt” first.</p></li>
+ </ul>
+</section>
+<!-- /section:partners -->
+</div>
+<!-- section:questions -->
+<section id="questions" data-section="questions">
+ <div data-m><h2 data-copy="questions.title"><span class="m slide" style="display:block;--k:1.2;--by:240px">Questions</span></h2></div>
+ <div class="qa">
+  <div data-m><h3 data-copy="questions.heading">Is this about cutting jobs?</h3><p data-copy="questions.text" class="m slide" style="--k:1.4;--by:64px">No. We look at waiting time, and we turn down projects where a list of names is the goal.</p></div>
+  <div data-m><h3 data-copy="questions.heading_2">What if the Walk finds nothing?</h3><p data-copy="questions.text_2" class="m slide" style="--k:1.4;--by:64px">You still get the drawing and the timings, and we'll say plainly that we'd leave things alone.</p></div>
+  <div data-m><h3 data-copy="questions.heading_3">Do we have to buy the Fix?</h3><p data-copy="questions.text_3" class="m slide" style="--k:1.4;--by:64px">No. The Walk stands on its own, and some clients take the drawing and do the rest themselves.</p></div>
+  <div data-m><h3 data-copy="questions.heading_4">Which language do you work in?</h3><p data-copy="questions.text_4" class="m slide" style="--k:1.4;--by:64px">Dutch, English and Polish.</p></div>
+ </div>
+</section>
+<!-- /section:questions -->
+<!-- section:contact -->
+<section id="contact" data-section="contact">
+ <div data-m><h2 data-copy="contact.title"><span class="m slide" style="display:block;--k:1.2;--by:240px">Tell us what's stuck</span></h2></div>
+ <div class="how"><p data-copy="contact.text">Monday to Friday, 8.30am to 5.30pm. During a project we keep your shifts, including nights.</p><address data-copy="contact.address">Kabelgat 22, Rotterdam</address><a data-copy="contact.link" class="link" href="mailto:stuck@unjam.example" style="margin-top:-10px">stuck@unjam.example</a></div>
+ <form data-mail action="mailto:stuck@unjam.example" method="post" enctype="text/plain">
+  <i class="here" aria-hidden="true"></i>
+  <div class="row"><label data-copy="contact.label" for="name">Your name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error"></p></div>
+  <div class="row"><label data-copy="contact.label_2" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="err" id="email-error"></p></div>
+  <div class="row"><label data-copy="contact.label_3" for="message">What's stuck?</label><textarea id="message" name="message" rows="2" required aria-describedby="message-error"></textarea><p class="err" id="message-error"></p></div>
+  <div class="send"><button data-copy="contact.button" class="btn" type="submit">Write the email</button><p data-copy="contact.text_2">Opens your mail app. Nothing is sent until you send it.</p><p role="status"></p></div>
+ </form>
+ <script type="application/json" data-copy-json="contact.form">{"name":"Please add your name.","email":"Please add an email address we can answer.","message":"Please say what is stuck.","fix":"Something is missing above.","ready":"Your mail app should open with the message in it.","subject":"What's stuck"}</script>
+ <script>
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim()).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+(() => { // the order mark sits beside the row in use
+  const mark = document.querySelector('.here'), form = mark.parentElement;
+  form.addEventListener('focusin', e => { const r = e.target.closest('.row'); if (r) { const l = r.querySelector('label'); mark.style.transform = `translateY(${l.offsetTop + (innerWidth < 768 ? 14 : 20)}px)`; } });
+})();
+ </script>
+ <div class="off" data-m aria-hidden="true"><i class="m t" style="--k:1.4"></i></div>
+</section>
+<!-- /section:contact -->
+</main>
+<footer><p data-copy="site.text">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md" style="padding:0">PHOTO-CREDITS.md</a>.</p><a data-copy="site.link_8" href="#hero">Unjam Partners</a></footer>
+<script>
+(() => {
+  const T = Tailor, $ = s => document.querySelector(s), part = T.part, ease = T.ease;
+  const pv = new WeakMap(), setP = (el, v) => { v = v.toFixed(3); if (pv.get(el) !== v) { pv.set(el, v); el.style.setProperty('--p', v); } };
+  document.querySelectorAll('[data-m]').forEach(el => T.add(el, s => setP(el, s.calm ? 1 : el.classList.contains('edge') ? s.map(.95, .15) : el.classList.contains('off') ? s.map(1, .8) : el.classList.contains('paper') ? s.map(.8, .06) : s.map(.95, .3))));
+  T.cover($('#drawing'), $('#results')); T.cover($('#prices'), $('#partners'), .3);
+  for (const [q, by] of [['#jams ul', .16], ['#drawing > div', .16], ['#prices > div', .12], ['#contact form', .2]]) { const el = $(q); T.add(el, s => { const k = s.phone || s.calm ? 1 : s.map(1.05, .4); T.set(el, 'transform', k === 1 ? '' : `translate3d(0,${((1 - k) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 }); }
+
+  /* the signature: one photo cut into days. WORK: days with work in them. SHUT: the waits the Fix removes. */
+  const DAYS = 31, WORK = [4, 13, 19, 28], SHUT = [1, 2, 6, 8, 10, 12, 15, 17, 21, 23, 25, 29], START = 13;
+  const box = $('.days'), strip = $('.strip'), open = $('.open'), trace = $('.trace'), order = $('.order'), kase = $('.case'), days = [];
+  const [one, two, three, note, tray] = ['.one', '.two', '.three', '.note', '.tray'].map(q => kase.querySelector(q));
+  const RATIO = 2010 / 690; let w = 0, W = 0;
+  const build = () => { for (let i = 0; i < DAYS; i++) { const d = document.createElement('i'); d.style.setProperty('--i', i); box.append(d); days.push(d); } };
+  T.measured(() => { const wide = innerWidth >= 768 && !T.calm; box.hidden = !wide; if (!wide) return; if (!days.length) build();
+    W = strip.clientWidth; w = W / DAYS; const H = strip.clientHeight, bw = Math.max(W, H * RATIO), bh = bw / RATIO;
+    days.forEach((d, i) => { d.style.width = (w - 3).toFixed(2) + 'px'; d.style.backgroundSize = `${bw}px ${bh}px`; d.style.backgroundPosition = `${-i * w}px ${(H - bh) / 2}px`; }); });
+  const show = (el, p, by = 40) => { T.set(el, 'opacity', p.toFixed(3)); T.set(el, 'transform', p === 1 ? '' : `translate3d(0,${((1 - p) * by).toFixed(1)}px,0)`); T.set(el, 'visibility', p ? '' : 'hidden'); };
+  T.add($('#hero'), s => {
+    if (s.phone || s.calm) { for (const el of [open, one, two, three, note, tray, trace, order]) { T.set(el, 'opacity', ''); T.set(el, 'transform', ''); T.set(el, 'visibility', ''); } return; }
+    const p = s.pin, at = START + (DAYS - START) * part(p, .06, .34), away = part(p, .07, .14);
+    show(open, 1 - away, -50); show(one, ease(part(p, .15, .21))); show(note, ease(part(p, .17, .23))); show(two, ease(part(p, .37, .43))); show(three, ease(part(p, .58, .64))); show(tray, ease(part(p, .82, .88)), 24);
+    let shift = 0;
+    days.forEach((d, i) => { const k = SHUT.indexOf(i), near = Math.max(0, 1 - Math.abs(i + .5 - at) / 1.6) * (p < .36 ? 1 : 0),
+        fade = WORK.includes(i) ? 0 : part(p, .37 + i * .004, .41 + i * .004), shut = k < 0 ? 0 : ease(part(p, .6 + k * .012, .66 + k * .012));
+      T.set(d, 'transform', `translate3d(${(i * w - shift).toFixed(1)}px,${(-near * 12).toFixed(1)}px,0) scaleX(${(1 - shut).toFixed(3)})`);
+      T.set(d, 'opacity', ((1 - fade * .82) * (1 - shut)).toFixed(3)); shift += shut * w; });
+    const end = Math.min(at * w, W - shift - 3) / W;
+    T.set(trace, 'transform', `scaleX(${end.toFixed(4)})`); T.set(order, 'transform', `translate3d(${(end * W).toFixed(1)}px,0,0)`);
+  });
+})();
+</script>
+</body>
+</html>

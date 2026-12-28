@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-copy="site.title">Pennymolar Dental, family dentist in Halifax</title>
+<meta data-copy-content="site.description" name="description" content="A family dental practice in Halifax that writes the price of every treatment on a card and hands it to you before anything starts.">
+<meta name="theme-color" content="#F3F6EF">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;700&family=Darker+Grotesque:wght@600;700;800;900&family=Nanum+Pen+Script&display=swap">
+<link rel="preload" as="image" href="assets/chair.jpg" imagesrcset="assets/chair-small.jpg 900w, assets/chair.jpg 1800w" imagesizes="(max-width: 767px) 100vw, 62vw">
+<style>
+:root{
+  --ground:#F3F6EF; --surface:#FFFFFF; --surface-2:#E4EAE0; --rule:#C9D3C6;
+  --ink:#1F3029; --ink-2:#4E5F56; --accent:#2C7A34; --accent-deep:#23652B; --on-accent:#FFFFFF;
+  --display:"Darker Grotesque","Arial Narrow",sans-serif; --body:"Red Hat Text",Verdana,sans-serif; --hand:"Nanum Pen Script","Bradley Hand",cursive;
+  --bar:72px; --gut:clamp(20px,3.4vw,56px); --pad:clamp(76px,8vw,124px); --r:6px;
+  --out:cubic-bezier(.16,1,.3,1); --ui:cubic-bezier(.23,1,.32,1);
+  --paper:0 1px 2px rgba(31,48,41,.14),0 22px 44px -14px rgba(31,48,41,.30);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{background:var(--ground);scroll-padding-top:var(--bar)}
+body{font-family:var(--body);font-size:18px;line-height:1.55;color:var(--ink);background:var(--ground);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1480px;margin:0 auto;padding-inline:var(--gut)}
+section{padding-block:var(--pad)}
+section[id]{scroll-margin-top:var(--bar)}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.025em;line-height:.84;text-wrap:balance}
+h2{font-size:clamp(54px,7.4vw,116px)}
+.lead{font-size:clamp(19px,1.55vw,23px);line-height:1.5;max-width:34em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:3px}
+.onink :focus-visible,.onacc>:not(.sheet) :focus-visible{outline-color:#fff}
+::selection{background:var(--accent);color:#fff}
+.skip{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px 12px;border:0;border-radius:var(--r);background:var(--accent);color:var(--on-accent);font:800 24px/1 var(--display);letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:background .18s var(--ui),transform .18s var(--ui)}
+.btn:active{transform:scale(.97)}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--accent)}
+@media(hover:hover){.btn:hover{background:var(--accent-deep)}.link:hover{text-decoration-thickness:4px}}
+.pen{font-family:var(--hand);color:var(--accent);font-weight:400;letter-spacing:-.01em}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:30;height:var(--bar);background:var(--ground)}
+.bar .wrap{height:100%;display:flex;align-items:center;gap:20px}
+.name{display:flex;align-items:center;min-height:44px;font:900 30px/.9 var(--display);letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+#menu{display:flex;align-items:center;gap:30px}
+#menu a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-size:17px;text-decoration:none;text-underline-offset:7px;text-decoration-thickness:2px}
+#menu a[aria-current]{text-decoration-line:underline;text-decoration-color:var(--accent)}
+@media(hover:hover){#menu a:hover{text-decoration-line:underline}}
+.bar .btn{min-height:46px;padding:6px 20px 9px;font-size:22px}
+[data-menu-btn]{align-items:center;justify-content:center;width:48px;height:48px;border:0;background:none;cursor:pointer;margin-right:-10px}
+[data-menu-btn] i{display:block;width:24px;height:12px;border-block:2.5px solid var(--ink);transition:transform .2s var(--ui)}
+.menu-open [data-menu-btn] i{transform:scaleY(.2)}
+@media(max-width:999px){#menu{background:var(--ground);flex-direction:column;align-items:stretch;gap:0;padding:12px var(--gut) 40px;z-index:29}
+  #menu a{font:800 44px/1 var(--display);letter-spacing:-.02em;min-height:76px;justify-content:flex-start;border-bottom:1px solid var(--rule)}
+  html:not(.js) #menu{display:none}}
+
+/* price card, used at three sizes */
+.card{background:var(--surface);border-radius:var(--r);box-shadow:var(--paper);color:var(--ink)}
+.card .top,.card .foot{font-family:var(--display);font-weight:800;line-height:1;letter-spacing:-.01em}
+.card .pen{display:block;line-height:.95}
+
+/* hero */
+.hero{padding:0;height:235vh}
+.scene{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));min-height:560px;display:flex;flex-direction:column;padding-block:4px 30px}
+.hero h1{font-size:min(8.9vw,16.6vh);font-weight:900;letter-spacing:-.035em;line-height:.78;padding-bottom:.27em}
+.hero h1 span{display:block}
+.hero h1 .two{text-align:right}
+.stage{flex:1;min-height:0;display:flex;justify-content:space-between;gap:40px}
+.say{align-self:flex-end;width:min(25vw,390px)}
+.say .lead{margin-bottom:26px}
+.say .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.frame{position:relative;height:100%;aspect-ratio:3/2;max-width:66vw;container-type:inline-size}
+.pic{position:absolute;inset:0;overflow:hidden;border-radius:var(--r);background:var(--surface-2)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.bigcard{position:absolute;left:6%;top:12%;width:76%;height:76%;padding:3.6cqw 4.6cqw 3.4cqw;display:flex;flex-direction:column;transform-origin:0 0;transform:translate3d(63%,-9%,0) rotate(2deg) scale(.56)}
+.js:not(.calm) .bigcard{transform:rotate(-2.2deg)}
+.bigcard .top{font-size:4.2cqw;padding-bottom:1.5cqw;border-bottom:.35cqw solid var(--ink)}
+.bigcard .what{font-size:5.25cqw;padding-top:2.4cqw}
+.bigcard .sum{font-size:26cqw;line-height:.72;margin-block:auto;letter-spacing:-.03em}
+.bigcard .foot{font-size:4.2cqw}
+@keyframes write{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% 0 -10% 0)}}
+@keyframes lay{from{transform:translate3d(0,26%,0) rotate(5deg)}}
+.js:not(.calm) .bigcard{animation:lay .8s var(--out) backwards}
+.js:not(.calm) .bigcard .what{animation:write .55s .35s linear backwards}
+.js:not(.calm) .bigcard .sum{animation:write .6s .85s cubic-bezier(.4,.1,.5,1) backwards}
+.calm .hero{height:auto}.calm .scene{position:relative;top:0}
+
+/* prices */
+.prices .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4.4fr);column-gap:clamp(40px,7vw,120px)}
+.prices header{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4.4fr);column-gap:inherit;align-items:end;padding-bottom:clamp(44px,5vw,80px)}
+.prices h3{font-size:30px;line-height:1;color:var(--accent);padding-bottom:14px}
+.list+h3{padding-top:52px}
+.list li{position:relative}
+.list li::before,.rowline{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--rule);transform-origin:0 0}
+.row{width:100%;display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:baseline;text-align:left;border:0;background:none;padding:15px 0 19px;cursor:pointer}
+.row b{font:800 clamp(30px,2.7vw,40px)/.95 var(--display);letter-spacing:-.02em}
+.row .num{font-variant-numeric:lining-nums tabular-nums}
+.row small{grid-column:1;font-size:17px;color:var(--ink-2);padding-top:5px}
+.row b:first-child{transition:transform .35s var(--ui)}
+.row[aria-pressed=true] .num{color:var(--accent)}
+.row[aria-pressed=true] b:first-child{transform:translateX(12px)}
+.row[aria-pressed=true] small{color:var(--ink)}
+.side .stick{position:sticky;top:calc(var(--bar) + 5vh)}
+.pcard{padding:26px 30px 28px;min-height:min(500px,68vh);display:flex;flex-direction:column}
+.pcard .top{font-size:28px;padding-bottom:14px;border-bottom:3px solid var(--ink)}
+.pcard .what{font-size:44px;padding-top:18px}
+.pcard .more{font-size:32px;color:var(--ink-2);padding-top:6px;min-height:2em}
+.pcard .sum{font-size:clamp(120px,12vw,184px);line-height:.72;margin-block:auto;white-space:nowrap}
+.pcard .foot{font-size:24px}
+.side .btn{margin-top:26px}
+.plans{grid-column:1/-1;max-width:33em;padding-top:52px}
+
+/* family */
+.family{background:var(--surface);overflow:clip}
+.family .head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px clamp(40px,7vw,120px);align-items:end}
+.rooms{margin-block:clamp(40px,4.6vw,72px) clamp(34px,3.6vw,56px)}
+.rooms svg{width:100%;height:auto}
+.deal{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:20px clamp(30px,5vw,84px);align-items:center}
+.deal .sum{font:900 clamp(96px,10vw,160px)/.7 var(--display);letter-spacing:-.04em;padding-bottom:.12em}
+.deal p{max-width:22em}
+
+/* first visit */
+.visit{background:var(--ink);color:var(--ground)}
+.visit .lane{position:relative;height:250px;margin-top:clamp(30px,4vw,60px)}
+.lane .mover{position:absolute;inset:0 auto 0 0;width:158px;pointer-events:none}
+.mini{position:absolute;left:0;top:14px;width:158px;height:210px;padding:14px 14px 12px;color:var(--ink);box-shadow:0 20px 40px -10px rgba(0,0,0,.5)}
+.mini svg{width:100%;height:100%;overflow:visible}
+.track{position:absolute;left:0;right:0;bottom:0;height:3px;background:#4E5F56}
+.track i{position:absolute;inset:0;background:var(--ground);transform-origin:0 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,2.6vw,44px);padding-top:26px}
+.steps b{display:block;font:900 44px/1 var(--display);padding-bottom:10px}
+.steps p{max-width:19em}
+.js:not(.calm) .mini .s2,.js:not(.calm) .mini .s3,.js:not(.calm) .mini .s4{opacity:0}
+
+/* fridge */
+.proof{background:var(--ground)}
+.fridge{position:relative;background:var(--surface-2);border-radius:44px;padding:clamp(56px,6vw,92px) clamp(22px,5vw,80px) clamp(64px,7vw,110px) clamp(70px,9vw,150px);box-shadow:inset 0 0 0 1px var(--rule),inset 0 2px 0 1px #fff}
+.fridge::before{content:"";position:absolute;left:clamp(22px,3.2vw,52px);top:14%;height:46%;width:16px;border-radius:8px;background:linear-gradient(90deg,#fff,var(--rule));box-shadow:0 10px 18px -6px rgba(31,48,41,.4)}
+.notes{display:grid;grid-template-columns:1.35fr 1fr;gap:56px clamp(30px,5vw,84px);padding-top:clamp(50px,5vw,80px);align-items:start}
+.note{position:relative;padding:56px 32px 30px;transform-origin:50% 24px}
+.note:nth-child(1){grid-row:span 2;margin-top:34px;padding:84px 44px 40px;rotate:-1.6deg}
+.note:nth-child(2){rotate:1.4deg}.note:nth-child(3){rotate:-.8deg;margin-right:12%}
+.note blockquote p{font:800 clamp(29px,2.5vw,37px)/.98 var(--display);letter-spacing:-.02em}
+.note:nth-child(1) blockquote p{font-size:clamp(40px,4.7vw,72px);line-height:.88}
+.note figcaption{padding-top:20px;color:var(--ink-2)}
+.mag{position:absolute;left:50%;top:-20px;width:58px;height:62px;margin-left:-29px}
+.note:nth-child(n+2) .mag{width:42px;height:42px;margin-left:-21px;top:-10px}
+
+/* people */
+.people{background:var(--surface)}
+.team{margin-top:clamp(44px,5vw,80px)}
+.team li{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px clamp(30px,6vw,100px);align-items:center;padding-block:26px 32px}
+.team .rowline{background:var(--ink)}
+.team h3{font-size:clamp(42px,5.4vw,84px);overflow:hidden;padding-block:.06em .16em;margin-bottom:-.16em}
+.team h3 span{display:block}
+.team p{max-width:28em}
+
+/* questions */
+.qa .in{display:grid;grid-template-columns:minmax(0,4.4fr) minmax(0,7fr);gap:clamp(40px,7vw,120px);align-items:start}
+.am{position:sticky;top:calc(var(--bar) + 4vh)}
+.am .pic{position:relative;inset:auto;aspect-ratio:4/5;max-height:62vh;width:100%}
+.am .pic img{object-position:60% 70%}
+.am .night{position:absolute;inset:0 -2%;background:var(--ink);opacity:.72;transform:translateX(-104%)}
+.am p{font:800 clamp(27px,2.2vw,33px)/1 var(--display);letter-spacing:-.015em;padding-top:22px;max-width:15em}
+.asks{padding-top:clamp(36px,4vw,64px)}
+.asks>div{padding-bottom:36px}
+.asks dt{font:800 clamp(30px,2.7vw,40px)/.95 var(--display);letter-spacing:-.02em;padding-bottom:12px}
+.asks dd{max-width:34em}
+.know{border-top:3px solid var(--ink);padding-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}
+
+/* book */
+.book{background:var(--accent);color:var(--on-accent);padding-block:clamp(64px,6.4vw,100px)}
+.book .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center}
+.week{margin-top:38px;max-width:580px}
+.week li{display:grid;grid-template-columns:112px 112px 1fr;align-items:center;gap:12px;padding-block:5px}
+.week .t{display:contents}
+.week .t i{order:3;height:16px;width:var(--w);background:#fff;border-radius:3px;transform-origin:0 50%}
+.week .t span{font-weight:700}
+.shut{padding-top:10px}
+.where{display:flex;flex-wrap:wrap;gap:0 34px;padding-top:24px}
+.where>*{display:flex;align-items:center;min-height:44px;font-weight:700}
+.where a{text-underline-offset:5px}
+.sheet{background:var(--surface);color:var(--ink);border-radius:var(--r);padding:clamp(24px,2.8vw,44px);box-shadow:0 30px 60px -24px rgba(12,34,16,.55)}
+.sheet h3{font-size:32px;line-height:1;padding-bottom:16px;border-bottom:3px solid var(--ink);margin-bottom:20px}
+.sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.sheet label{display:block;font-weight:700;padding-bottom:5px}
+.sheet input,.sheet select,.sheet textarea{width:100%;min-height:50px;padding:10px 12px;border:1.5px solid #75857B;border-radius:4px;background:var(--surface);font-size:18px}
+.sheet textarea{min-height:104px;resize:vertical;display:block}
+.sheet [aria-invalid]{border:2px solid var(--ink)}
+.err{min-height:24px;font-size:16px;font-weight:700;line-height:1.5}
+.hint{font-size:16px;color:var(--ink-2);padding-block:10px 18px}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+[role=status]{font-weight:700;padding-top:12px}[role=status]:empty{padding:0}
+
+footer{background:var(--ink);color:var(--ground);padding-block:52px 44px}
+footer .wrap{display:grid;grid-template-columns:1fr auto;gap:26px 60px;align-items:end}
+footer strong{font:900 clamp(40px,4.4vw,66px)/.84 var(--display);letter-spacing:-.03em}
+footer ul{display:flex;flex-wrap:wrap;gap:0 26px}
+footer li a{display:flex;align-items:center;min-height:44px;text-underline-offset:5px}
+footer .small{grid-column:1/-1;font-size:16px;color:var(--rule);max-width:52em}
+footer .small a{display:inline-block;padding-block:10px;margin-block:-10px}
+
+@media(max-width:1100px) and (min-width:768px){.deal{grid-template-columns:auto 1fr}.say{width:27vw}.say .lead{font-size:17px}}
+
+@media(max-width:767px){
+  :root{--bar:64px;--pad:76px;--paper:0 2px 5px rgba(31,48,41,.22)}
+  .bigcard,.side .stick,.mover{will-change:transform}
+  body{font-size:17px}
+  h2{font-size:clamp(50px,15.4vw,68px)}
+  .bar .wrap{gap:6px}
+  .name{font-size:26px;min-width:0;overflow-wrap:anywhere}
+  .bar .btn{font-size:20px;padding:4px 14px 7px;min-height:44px;flex:none}
+  [data-menu-btn]{flex:none}
+  .hero{height:auto}
+  .scene{position:relative;top:0;height:auto;min-height:0;padding-block:0 28px}
+  .hero h1{font-size:min(15.6vw,8.3svh);line-height:.8}
+  .hero h1 .two{text-align:left}
+  .stage{flex-direction:column-reverse;justify-content:flex-end;gap:22px}
+  .frame{width:100%;height:auto;max-width:none;aspect-ratio:350/290;flex:none}
+  .pic img{object-position:30% 50%}
+  .say{width:auto;align-self:stretch}
+  .say .lead{font-size:17px;line-height:1.42;margin-bottom:16px}
+  .say .acts{gap:4px 20px}
+  .bigcard{left:5%;top:8%;width:86%;height:82%;padding:5cqw 5.4cqw 4.6cqw;transform:translate3d(48%,-8%,0) rotate(2deg) scale(.64)}
+  .bigcard .top,.bigcard .foot{font-size:6.4cqw}
+  .bigcard .what{font-size:7.6cqw}
+  .bigcard .sum{font-size:27cqw}
+  @media(min-height:700px){.native .hero{height:175svh}.native .scene{position:sticky;top:var(--bar);height:calc(100svh - var(--bar))}}
+  .native .hero{view-timeline:--hero block}
+  .prices .in,.prices header,.family .head,.qa .in,.book .in,.notes,.team li,.know{grid-template-columns:minmax(0,1fr)}
+  .prices header{gap:22px;padding-bottom:26px}
+  .side{display:contents}
+  .side .stick{position:sticky;top:var(--bar);z-index:3;order:-1;background:var(--ground);padding-block:10px 14px;margin-bottom:22px}
+  .prices header{order:-2}
+  .pcard{min-height:0;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;padding:12px 16px 14px;box-shadow:0 1px 2px rgba(31,48,41,.14)}
+  .pcard .top,.pcard .foot{display:none}
+  .pcard .what{font-size:29px;padding:0;grid-column:1;line-height:.9}.pcard .more{font-size:23px;min-height:0;grid-column:1;padding-top:2px}
+  .pcard .sum{font-size:64px;grid-column:2;grid-row:1/3;margin:0;line-height:.9}
+  .side .btn{display:none}
+  .row b:first-child{font-size:30px}
+  .plans{padding-top:34px}
+  .rooms{margin-inline:calc(var(--gut)*-1)}
+  .rooms svg{width:800px;transform:translate3d(-18px,0,0)}
+  .deal{grid-template-columns:1fr;gap:18px}
+  .visit .in{position:relative}
+  .visit .lane{position:absolute;left:0;top:auto;bottom:0;width:78px;height:var(--steps,auto);margin:0}
+  .vis{position:relative;margin-top:36px}
+  .visit .lane{top:0;height:100%}
+  .mini{box-shadow:none;width:76px;height:102px;padding:7px;top:0}
+  .track{display:none}
+  .steps{grid-template-columns:1fr;gap:34px;padding:0 0 0 104px}
+  .steps li{min-height:104px}
+  .fridge{border-radius:28px;padding:44px 18px 48px 44px;margin-inline:-6px}
+  .fridge::before{left:14px;width:12px;top:8%;height:26%}
+  .notes{gap:46px;padding-top:54px}
+  .note:nth-child(1){margin-top:0;padding:62px 24px 28px}
+  .note{padding:46px 22px 26px}.note:nth-child(3){margin-right:0}
+  .team li{padding-block:20px 26px}
+  .am{position:relative;top:0}
+  .am .pic{max-height:none;aspect-ratio:1/1}
+  .qa .words{order:-1}
+  .week li{grid-template-columns:100px 100px 1fr}
+  .sheet .two{grid-template-columns:1fr}
+  .send .btn{width:100%}
+  footer .wrap{grid-template-columns:1fr}
+}
+/* phones: the browser runs these from the scroll, no script */
+@media(max-width:767px){
+  @keyframes offchair{from{transform:rotate(-2.2deg)}}
+  .js.native .hero .bigcard{animation:offchair linear both;animation-timeline:--hero;animation-range:contain 6% contain 78%;transform:translate3d(48%,-8%,0) rotate(2deg) scale(.64)}
+  @media(max-height:699px){.js.native .hero .bigcard{animation-range:exit 2% exit 46%}}
+  @keyframes draw{from{transform:scaleX(0)}}
+  .native .list li::before,.native .team .rowline{animation:draw linear both;animation-timeline:view();animation-range:entry 10% cover 38%}
+  .native .week i{animation:draw linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+  .native .rooms{view-timeline:--rooms block}
+  @keyframes drift{from{transform:translate3d(-8px,0,0)}to{transform:translate3d(calc(100vw - 792px),0,0)}}
+  .native .rooms svg{animation:drift linear both;animation-timeline:--rooms;animation-range:cover 26% cover 72%}
+  @keyframes door{from{transform:scaleX(.04)}}
+  .native #door{animation:door linear both;animation-timeline:--rooms;animation-range:cover 18% cover 34%}
+  @keyframes kid{from{transform:translate(-330px,125px)}}@keyframes grown{from{transform:translate(-655px,0)}}
+  .native #kid{animation:kid linear both;animation-timeline:--rooms;animation-range:cover 32% cover 56%}
+  .native #grown{animation:grown linear both;animation-timeline:--rooms;animation-range:cover 30% cover 66%}
+  .native .vis{view-timeline:--vis block}
+  @keyframes down{to{transform:translate3d(0,calc(100% - 104px),0)}}
+  .native .mover{animation:down linear both;animation-timeline:--vis;animation-range:cover 30% cover 72%}
+  @keyframes show{from{opacity:0}to{opacity:1}}
+  .js.native:not(.calm) .mini :is(.s2,.s3,.s4){animation:show linear both;animation-timeline:--vis}
+  .js.native:not(.calm) .mini .s2{animation-range:cover 38% cover 42%}.js.native:not(.calm) .mini .s3{animation-range:cover 50% cover 55%}.js.native:not(.calm) .mini .s4{animation-range:cover 64% cover 69%}
+  @keyframes swing{0%{transform:rotate(7deg)}45%{transform:rotate(-4deg)}75%{transform:rotate(2deg)}100%{transform:none}}
+  .native .note{animation:swing linear both;animation-timeline:view();animation-range:entry 0% cover 46%}
+  @keyframes dawn{from{transform:translateX(0)}}
+  .native .night{animation:dawn linear both;animation-timeline:view();animation-range:entry 40% cover 58%}
+}
+</style>
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+  <a data-copy="site.link_2" class="name" href="#main">Pennymolar Dental</a>
+  <nav data-copy-aria-label="site.nav_aria_label" data-nav aria-label="Main"><ul id="menu">
+    <li><a data-copy="site.link_3" href="#prices">Prices</a></li><li><a data-copy="site.link_4" href="#family">Family Block</a></li><li><a data-copy="site.link_5" href="#visit">Your first visit</a></li><li><a data-copy="site.link_6" href="#book">Book</a></li>
+  </ul></nav>
+  <a data-copy="site.button" class="btn" href="#book" data-action="primary">Book a visit</a>
+  <button data-copy-aria-label="site.button_aria_label" type="button" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i></button>
+</div></header>
+<main id="main">
+
+<!-- section:hero -->
+<section class="hero" data-section="hero" data-signature>
+  <div class="scene wrap">
+    <h1><span data-copy="hero.span" class="one">You see the price </span><span data-copy="hero.span_2" class="two">before you see the chair.</span></h1>
+    <div class="stage">
+      <div class="say">
+        <p data-copy="hero.lede" class="lead">A family dental practice in Halifax that writes the price of every treatment on a card and hands it to you before anything starts.</p>
+        <div class="acts"><a data-copy="hero.button" class="btn" href="#book" data-action="primary">Book a visit</a><a data-copy="hero.link" class="link" href="#prices">See the price list</a></div>
+      </div>
+      <div class="frame">
+        <div class="pic"><img data-copy-alt="hero.img_alt" src="assets/chair.jpg" srcset="assets/chair-small.jpg 900w, assets/chair.jpg 1800w" sizes="(max-width: 767px) 100vw, 62vw" width="1800" height="1200" alt="A dentist's chair by a white cabinet in a bright room" fetchpriority="high"></div>
+        <div class="card bigcard"><p data-copy="hero.text" class="top">Price card</p><p data-copy="hero.text_2" class="pen what">White filling, two or three surfaces</p><p data-copy="hero.text_3" class="pen sum">$245</p><p data-copy="hero.text_4" class="foot">Holds for 90 days</p></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (() => { const T = Tailor, hero = document.querySelector('.hero'), card = hero.querySelector('.bigcard'), img = hero.querySelector('.pic img'), two = hero.querySelector('.two');
+    T.add(hero, s => { if (s.calm) { for (const [e, k] of [[card, 'transform'], [img, 'transform'], [two, 'opacity']]) T.set(e, k, ''); return; }
+      const r = s.phone ? s.map(0, -.5) : T.part(s.pin, .06, .74), p = r * r * (3 - 2 * r), end = s.phone ? [48, -8, .64] : [63, -9, .56];
+      T.set(card, 'transform', `translate3d(${(end[0] * p).toFixed(2)}%,${(end[1] * p).toFixed(2)}%,0) rotate(${(-2.2 + 4.2 * p).toFixed(2)}deg) scale(${(1 - (1 - end[2]) * p).toFixed(4)})`);
+      T.set(img, 'transform', s.phone ? '' : `scale(${(1.07 - .07 * p).toFixed(4)})`);
+      T.set(two, 'opacity', s.phone ? '' : (.68 + .32 * p).toFixed(3)); });
+  })();
+  </script>
+</section>
+<!-- /section:hero -->
+
+<!-- section:prices -->
+<section class="prices" id="prices" data-section="prices">
+  <div class="wrap in">
+    <header><h2 data-copy="prices.title">Nobody likes a surprise at the front desk</h2><p data-copy="prices.lede" class="lead">So we moved the price to the start. It goes on a card, in pen, and you hold on to it.</p></header>
+    <div class="menu-list">
+      <h3 data-copy="prices.heading">Check-ups</h3>
+      <ul class="list">
+        <li><button type="button" class="row" aria-pressed="false"><b data-copy="prices.b">Adult visit, 13 and over</b><b data-copy="prices.b_2" class="num">$210</b><small data-copy="prices.small">Exam, x-rays and cleaning, 60 minutes</small></button></li>
+        <li><button type="button" class="row" aria-pressed="false"><b data-copy="prices.b_3">Child visit, ages 3 to 12</b><b data-copy="prices.b_4" class="num">$95</b><small data-copy="prices.small_2">Exam and cleaning, 30 minutes</small></button></li>
+        <li><button type="button" class="row" aria-pressed="false"><b data-copy="prices.b_5">First look, under 3</b><b data-copy="prices.b_6" class="num">Free</b><small data-copy="prices.small_3">A ride in the chair and a count of the teeth, 15 minutes</small></button></li>
+      </ul>
+      <h3 data-copy="prices.heading_2">Treatment</h3>
+      <ul class="list">
+        <li><button type="button" class="row" aria-pressed="false"><b data-copy="prices.b_7">White filling</b><b data-copy="prices.b_8" class="num">$185</b><small data-copy="prices.small_4">One surface</small></button></li>
+        <li><button type="button" class="row" aria-pressed="true"><b data-copy="prices.b_9">White filling</b><b data-copy="prices.b_10" class="num">$245</b><small data-copy="prices.small_5">Two or three surfaces</small></button></li>
+        <li><button type="button" class="row" aria-pressed="false"><b data-copy="prices.b_11">Simple extraction</b><b data-copy="prices.b_12" class="num">$190</b></button></li>
+        <li><button type="button" class="row" aria-pressed="false"><b data-copy="prices.b_13">Crown</b><b data-copy="prices.b_14" class="num">$1,250</b><small data-copy="prices.small_6">Two visits</small></button></li>
+        <li><button type="button" class="row" aria-pressed="false"><b data-copy="prices.b_15">Night guard</b><b data-copy="prices.b_16" class="num">$480</b><small data-copy="prices.small_7">Fitted</small></button></li>
+      </ul>
+    </div>
+    <div class="side"><div class="stick">
+      <div class="card pcard" aria-hidden="true"><p data-copy="prices.text" class="top">Price card</p><p data-copy="prices.text_2" class="pen what">White filling</p><p data-copy="prices.text_3" class="pen more">Two or three surfaces</p><p data-copy="prices.text_4" class="pen sum">$245</p><p data-copy="prices.text_5" class="foot">Holds for 90 days</p></div>
+      <a data-copy="prices.button" class="btn" href="#book">Book a visit</a>
+    </div></div>
+    <p data-copy="prices.text_6" class="plans">We can send claims to most dental plans for you. You pay whatever your plan doesn't.</p>
+  </div>
+  <script>
+  (() => { const T = Tailor, sec = document.querySelector('.prices'), rows = [...sec.querySelectorAll('.row')], card = sec.querySelector('.pcard'), [what, more, sum] = ['.what', '.more', '.sum'].map(q => card.querySelector(q));
+    let on = 4, mids = [], heldAt = -1e9;
+    // The card takes its words from the row, so a changed price needs changing in one place only.
+    const pick = i => { if (i === on) return; rows[on].setAttribute('aria-pressed', 'false'); on = i; const r = rows[i]; r.setAttribute('aria-pressed', 'true');
+      what.textContent = r.children[0].textContent; sum.textContent = r.children[1].textContent; more.textContent = r.children[2]?.textContent ?? '';
+      if (!T.calm) [what, more, sum].forEach((e, n) => e.animate([{ clipPath: 'inset(-10% 100% -10% 0)' }, { clipPath: 'inset(-10% 0 -10% 0)' }], { duration: 300, delay: n * 90, fill: 'backwards', easing: 'ease-out' })); };
+    rows.forEach((r, i) => r.addEventListener('click', () => { heldAt = scrollY; pick(i); }));
+    T.measured(() => { mids = rows.map(r => { const b = r.getBoundingClientRect(); return b.top + scrollY + b.height / 2; }); });
+    T.add(sec, s => { if (s.phone || s.calm || Math.abs(s.y - heldAt) < 160) return; const line = s.y + s.vh * .5; let n = 0; mids.forEach((m, i) => { if (m < line + 40) n = i; }); if (line > mids[0] - s.vh * .3) pick(n); });
+    T.rise(sec, .12);
+  })();
+  </script>
+</section>
+<!-- /section:prices -->
+
+<!-- section:family -->
+<section class="family" id="family" data-section="family">
+  <div class="wrap">
+    <div class="head"><h2 data-copy="family.title">Bring everyone at once</h2><p data-copy="family.lede" class="lead">We have two rooms, a door between them, and a lot of small sunglasses.</p></div>
+    <div class="rooms"><svg viewBox="0 0 1400 440" aria-hidden="true">
+      <defs>
+        <g id="dchair"><path d="M150 384h110l-22-54h-62z" fill="#C9D3C6"/><path d="M40 176 84 296q8 18 32 14 70-30 120-6l96 44" fill="none" stroke="#1F3029" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 128l14 24" stroke="#1F3029" stroke-width="30" stroke-linecap="round"/><path d="M112 384h190" stroke="#1F3029" stroke-width="10" stroke-linecap="round"/></g>
+        <g id="schair" fill="none" stroke="#1F3029" stroke-linecap="round" stroke-linejoin="round"><path d="M10 384V306h92v78" stroke-width="8"/><path d="M12 300h88" stroke-width="22"/><path d="M106 210v84" stroke-width="16"/></g>
+        <g id="lamp"><path d="M0 24v52h70" fill="none" stroke="#75857B" stroke-width="6" stroke-linejoin="round"/><path d="M62 62h74l-10 30H72z" fill="#fff" stroke="#1F3029" stroke-width="5" stroke-linejoin="round"/></g>
+        <g id="gl"><path d="M-46-14q22-8 42 0-2 32-22 32t-20-32zM4-14q22-8 42 0-2 32-20 32T4-14z"/><path d="M-6-11q6-6 12 0" fill="none" stroke="currentColor" stroke-width="5"/><path d="M-38-6l10-4M12-6l10-4" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+      </defs>
+      <rect x="4" y="24" width="1392" height="366" fill="#F3F6EF"/>
+      <path d="M4 390V24h1392v366" fill="none" stroke="#1F3029" stroke-width="8"/><path d="M0 390h1400" stroke="#1F3029" stroke-width="8"/>
+      <path d="M700 24v96" stroke="#1F3029" stroke-width="14"/>
+      <g id="door"><path d="M700 122l104 18v258l-104-8z" fill="#fff" stroke="#1F3029" stroke-width="6" stroke-linejoin="round"/><circle cx="782" cy="272" r="7" fill="#1F3029"/></g>
+      <use href="#lamp" x="150"/><use href="#lamp" x="1010"/>
+      <use href="#dchair" x="60"/><use href="#schair" x="450"/>
+      <use href="#dchair" x="900"/><use href="#schair" x="1262"/>
+      <g fill="#2C7A34" color="#2C7A34"><use href="#gl" transform="translate(146 128) rotate(-24) scale(.72)"/><g id="kid"><use href="#gl" transform="translate(986 128) rotate(-24) scale(.72)"/></g></g>
+      <g fill="#1F3029" color="#1F3029"><use href="#gl" transform="translate(500 186)"/><g id="grown"><use href="#gl" transform="translate(1312 186)"/></g></g>
+    </svg></div>
+    <div class="deal"><p data-copy="family.text" class="sum">$610</p><p data-copy="family.text_2">Two adults and two children seen together in two rooms side by side, 90 minutes.</p><p data-copy="family.text_3">Offered on Tuesdays from 4pm and Friday mornings.</p><a data-copy="family.button" class="btn" href="#book">Book a visit</a></div>
+  </div>
+  <script>
+  (() => { const T = Tailor, sec = document.querySelector('.family'), rooms = sec.querySelector('.rooms'), svg = rooms.firstElementChild, [door, kid, grown] = ['#door', '#kid', '#grown'].map(q => sec.querySelector(q));
+    door.style.transformOrigin = '700px 0'; T.rise(sec);
+    const deal = sec.querySelector('.deal'), bits = [...deal.children];
+    T.add(deal, s => bits.forEach((b, i) => { const p = T.part(s.map(1, .42), i * .16, .52 + i * .16); T.set(b, 'transform', p === 1 || s.phone ? '' : `translate3d(0,${(90 * (1 - T.ease(p))).toFixed(1)}px,0)`); }));
+    T.add(rooms, s => { const p = s.map(.74, .06), a = T.ease(T.part(p, 0, .3)), k = T.part(p, .22, .72), g = T.part(p, .34, .95), io = v => v * v * (3 - 2 * v);
+      T.set(door, 'transform', a === 1 ? '' : `scaleX(${(.04 + .96 * a).toFixed(3)})`);
+      T.set(kid, 'transform', k === 1 ? '' : `translate(${(-330 * (1 - io(k))).toFixed(1)}px,${(125 * (1 - io(k))).toFixed(1)}px)`);
+      T.set(grown, 'transform', g === 1 ? '' : `translate(${(-655 * (1 - io(g))).toFixed(1)}px,0px)`);
+      T.set(svg, 'transform', !s.phone ? '' : s.calm ? '' : `translate3d(${(-8 - (784 - s.vw) * T.part(p, .1, .9)).toFixed(1)}px,0,0)`); });
+  })();
+  </script>
+</section>
+<!-- /section:family -->
+
+<div class="pair">
+<!-- section:visit -->
+<section class="visit onink hold" id="visit" data-section="visit">
+  <div class="wrap in">
+    <h2 data-copy="visit.title">Your first visit</h2>
+    <div class="vis">
+      <div class="lane" aria-hidden="true"><div class="track"><i></i></div><div class="mover"><div class="card mini"><svg viewBox="0 0 130 184" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 8h52" stroke="#1F3029" stroke-width="8"/><path d="M2 24h126" stroke="#1F3029" stroke-width="3"/>
+        <path class="s1" d="M4 48c8-12 10 8 18-2s10 8 18-1 12 6 20-2M4 66c10-10 12 8 20-1s12 7 22-2" stroke="#2C7A34" stroke-width="4"/>
+        <path class="s2" d="M98 52l8 9 16-22" stroke="#2C7A34" stroke-width="6"/>
+        <path class="s3" d="M30 96c-10-8-24-2-20 8s22 6 20 17-18 12-24 3M19 84v52M46 100c6-12 24-8 18 6-4 9-12 14-20 22h24M92 88 76 116h26M94 104v28M124 90h-14l-2 18c10-6 20 0 18 10s-14 12-20 6" stroke="#2C7A34" stroke-width="6"/>
+        <path class="s4" d="M4 172c14-22 20-20 16-6s14-10 20-8 2 12 12 4 16-12 22-4 16 6 28-4" stroke="#1F3029" stroke-width="4"/></svg></div></div></div>
+      <ol class="steps">
+        <li><b data-copy="visit.b">1</b><p data-copy="visit.text">Book online and tell us who is coming. Mention nerves if there are any.</p></li>
+        <li><b data-copy="visit.b_2">2</b><p data-copy="visit.text_2">The dentist looks, takes x-rays if they are needed, and shows you what they see on the screen.</p></li>
+        <li><b data-copy="visit.b_3">3</b><p data-copy="visit.text_3">If you need treatment, you get a price card. Take it home if you like. The price holds for 90 days.</p></li>
+        <li><b data-copy="visit.b_4">4</b><p data-copy="visit.text_4">Work starts when you hand the card back.</p></li>
+      </ol>
+    </div>
+  </div>
+  <i class="dim" aria-hidden="true"></i>
+  <script>
+  Tailor.rise(document.querySelector('.visit'));
+  (() => { const T = Tailor, sec = document.querySelector('.visit'), vis = sec.querySelector('.vis'), mover = vis.querySelector('.mover'), line = vis.querySelector('.track i'), parts = ['.s2', '.s3', '.s4'].map(q => vis.querySelector(q)), cols = [...vis.querySelectorAll('.steps li')];
+    let way = 0, down = 0; T.measured(() => { way = cols[3].offsetLeft - cols[0].offsetLeft; down = mover.offsetHeight - 104; });
+    T.add(vis, s => { const p = s.map(.72, .14), at = p * 3, q = Math.min(3, Math.floor(at) + (v => v * v * (3 - 2 * v))(T.part(at % 1, .25, .85))), x = p === 1 ? 3 : q;
+      T.set(mover, 'transform', s.phone ? `translate3d(0,${(down * x / 3).toFixed(1)}px,0)` : `translate3d(${(way * x / 3).toFixed(1)}px,0,0)`);
+      T.set(line, 'transform', `scaleX(${Math.max(.04, .11 + .89 * x / 3).toFixed(3)})`);
+      parts.forEach((e, i) => T.set(e, 'opacity', T.part(x, i + .55, i + .95).toFixed(2))); });
+  })();
+  </script>
+</section>
+<!-- /section:visit -->
+
+<!-- section:proof -->
+<section class="proof over" data-section="proof">
+  <div class="wrap"><div class="fridge">
+    <h2 data-copy="proof.title">Still on the fridge</h2>
+    <div class="notes">
+      <figure class="card note"><svg class="mag" viewBox="0 0 58 62" aria-hidden="true"><path d="M29 18c-9-7-25-3-25 15 0 14 10 26 18 26 4 0 5-2 7-2s3 2 7 2c8 0 18-12 18-26 0-18-16-22-25-15z" fill="#2C7A34"/><path d="M29 17c0-7 2-11 7-14" fill="none" stroke="#1F3029" stroke-width="4" stroke-linecap="round"/><path d="M13 31c0-5 3-8 7-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg><blockquote><p data-copy="proof.text">“I still have the card on my fridge. $245, and that is exactly what I paid.”</p></blockquote><figcaption data-copy="proof.caption">Denise A., Halifax</figcaption></figure>
+      <figure class="card note"><svg class="mag" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="19" fill="#1F3029"/><path d="M11 19c1-5 4-8 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg><blockquote><p data-copy="proof.text_2">“Four of us in and out in an hour and a half, on a Tuesday, after school.”</p></blockquote><figcaption data-copy="proof.caption_2">Colin and Amira F.</figcaption></figure>
+      <figure class="card note"><svg class="mag" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="19" fill="#1F3029"/><path d="M11 19c1-5 4-8 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg><blockquote><p data-copy="proof.text_3">“My daughter counted the dentist's teeth back. He let her.”</p></blockquote><figcaption data-copy="proof.caption_3">Yusuf K.</figcaption></figure>
+    </div>
+  </div></div>
+  <script>
+  (() => { const T = Tailor; document.querySelectorAll('.note').forEach((n, i) => T.add(n, s => { const p = s.map(1, .3); T.set(n, 'transform', p === 1 ? '' : `rotate(${((i % 2 ? -1 : 1) * 8 * (1 - p) * Math.cos(p * 9)).toFixed(2)}deg)`); }));
+    T.cover(document.querySelector('.visit'), document.querySelector('.proof')); })();
+  </script>
+</section>
+<!-- /section:proof -->
+</div>
+
+<!-- section:people -->
+<section class="people" data-section="people">
+  <div class="wrap">
+    <h2 data-copy="people.title">Who you'll meet</h2>
+    <ul class="team">
+      <li><i class="rowline" aria-hidden="true"></i><h3><span data-copy="people.span">Dr. Orla Pennock</span></h3><p data-copy="people.text">Dentist and owner. The price card was her idea, after a surprise bill from a garage.</p></li>
+      <li><i class="rowline" aria-hidden="true"></i><h3><span data-copy="people.span_2">Dr. Samir Doucet</span></h3><p data-copy="people.text_2">Dentist. Sees most of the under-12s.</p></li>
+      <li><i class="rowline" aria-hidden="true"></i><h3><span data-copy="people.span_3">Bev Cormier and Luca Haines</span></h3><p data-copy="people.text_3">Dental hygienists.</p></li>
+      <li><i class="rowline" aria-hidden="true"></i><h3><span data-copy="people.span_4">Tasha Whynot</span></h3><p data-copy="people.text_4">Front desk. She can tell you what your visit will cost over the phone.</p></li>
+    </ul>
+  </div>
+  <script>
+  (() => { const T = Tailor, sec = document.querySelector('.people'); T.rise(sec);
+    sec.querySelectorAll('li').forEach(li => { const line = li.querySelector('.rowline'), n = li.querySelector('h3 span'); T.add(li, s => { const p = s.map(.96, .56), e = T.ease(p);
+      T.set(line, 'transform', p === 1 ? '' : `scaleX(${e.toFixed(3)})`); T.set(n, 'transform', p === 1 || s.phone ? '' : `translate3d(0,${(70 * (1 - e)).toFixed(1)}%,0)`); }); }); })();
+  </script>
+</section>
+<!-- /section:people -->
+
+<!-- section:questions -->
+<section class="qa" data-section="questions">
+  <div class="wrap in">
+    <div class="am"><div class="pic"><img data-copy-alt="questions.img_alt" src="assets/morning.jpg" width="850" height="1230" loading="lazy" alt="A toothbrush standing in a glass of water in window light"><i class="night" aria-hidden="true"></i></div>
+      <p data-copy="questions.text">We keep two short appointments free each weekday morning for toothache.</p><a data-copy="questions.link" class="link" href="tel:9025550117">(902) 555-0117</a></div>
+    <div class="words"><h2 data-copy="questions.title">Fair questions</h2>
+      <dl class="asks">
+        <div><dt data-copy="questions.term">What if the work turns out to be bigger than the card says?</dt><dd data-copy="questions.detail">We stop, show you, and write a new card. You decide from there.</dd></div>
+        <div><dt data-copy="questions.term_2">I haven't been for years. Will I get a lecture?</dt><dd data-copy="questions.detail_2">No. We'll ask what kept you away so we can make this visit easier.</dd></div>
+        <div><dt data-copy="questions.term_3">Can I stay with my child?</dt><dd data-copy="questions.detail_3">Yes, the whole time. There is a chair for you beside theirs.</dd></div>
+        <div><dt data-copy="questions.term_4">Can I pay in parts?</dt><dd data-copy="questions.detail_4">Yes. Anything over $500 can be split into three monthly payments with no interest.</dd></div>
+      </dl>
+      <div class="know"><p data-copy="questions.text_2">Move or cancel for free up to 24 hours before. After that there is a $40 charge.</p><p data-copy="questions.text_3">Ground floor, step-free, with room for a stroller in both family rooms.</p></div>
+    </div>
+  </div>
+  <script>
+  (() => { const T = Tailor, sec = document.querySelector('.qa'), n = sec.querySelector('.night'); T.rise(sec);
+    T.add(sec, s => { const p = s.phone ? 1 : s.map(.72, -.25); T.set(n, 'transform', p === 1 ? '' : `translateX(${(-104 * p).toFixed(2)}%)`); }); })();
+  </script>
+</section>
+<!-- /section:questions -->
+
+<!-- section:book -->
+<section class="book onacc" id="book" data-section="book">
+  <div class="wrap in">
+    <div><h2 data-copy="book.title">Book a visit</h2>
+      <ul class="week">
+        <li><span data-copy="book.span">Monday</span><span class="t"><i style="--w:75%"></i><span data-copy="book.span_2">8am to 5pm</span></span></li>
+        <li><span data-copy="book.span_3">Tuesday</span><span class="t"><i style="--w:100%"></i><span data-copy="book.span_4">8am to 8pm</span></span></li>
+        <li><span data-copy="book.span_5">Wednesday</span><span class="t"><i style="--w:75%"></i><span data-copy="book.span_6">8am to 5pm</span></span></li>
+        <li><span data-copy="book.span_7">Thursday</span><span class="t"><i style="--w:75%"></i><span data-copy="book.span_8">8am to 5pm</span></span></li>
+        <li><span data-copy="book.span_9">Friday</span><span class="t"><i style="--w:50%"></i><span data-copy="book.span_10">8am to 2pm</span></span></li>
+      </ul>
+      <p data-copy="book.text" class="shut">Closed at weekends.</p>
+      <div class="where"><span data-copy="book.span_11">57 Capstan Street, Halifax, NS</span><a data-copy="book.link" href="tel:9025550117">(902) 555-0117</a><a data-copy="book.link_2" href="mailto:hello@pennymolar.example">hello@pennymolar.example</a></div>
+    </div>
+    <form class="sheet" data-mail action="mailto:hello@pennymolar.example" method="post" enctype="text/plain">
+      <h3 data-copy="book.heading">Tell us who is coming</h3>
+      <div class="two">
+        <div><label data-copy="book.label" for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-error"><p class="err" id="f-name-error"></p></div>
+        <div><label data-copy="book.label_2" for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-error"><p class="err" id="f-email-error"></p></div>
+      </div>
+      <label data-copy="book.label_3" for="f-why">What is it for?</label>
+      <select id="f-why" name="why" autocomplete="off"><option data-copy="book.option">Check-up</option><option data-copy="book.option_2">Family Block</option><option data-copy="book.option_3">Treatment</option><option data-copy="book.option_4">Toothache</option></select><p class="err" id="f-why-error"></p>
+      <label data-copy="book.label_4" for="f-msg">Who is coming, and which days suit you?</label>
+      <textarea id="f-msg" name="message" autocomplete="off" required aria-describedby="f-msg-error f-hint"></textarea><p class="err" id="f-msg-error"></p>
+      <p data-copy="book.text_2" class="hint" id="f-hint">Opens your mail app. Please don't send medical details by email.</p>
+      <div class="send"><button data-copy="book.button" class="btn" type="submit">Book a visit</button><a data-copy="book.link_3" class="link" href="https://pennymolar.example/book">Use the booking page</a></div>
+      <p role="status"></p>
+    </form>
+  </div>
+  <script type="application/json" data-copy-json="book.form">{"name":"Please add your name.","email":"Please add an email like name@example.com.","message":"Please tell us who is coming.","fix":"One or two things are missing above.","ready":"Your mail app should open now. Press send there to reach us.","subject":"Book a visit"}</script>
+  <script>
+  (() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim()).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+  </script>
+  <script>
+  (() => { const T = Tailor, sec = document.querySelector('.book'); T.rise(sec, .1);
+    sec.querySelectorAll('.week li').forEach(li => { const b = li.querySelector('i'); T.add(li, s => { const p = T.ease(s.map(1, .5)); T.set(b, 'transform', p >= .999 ? '' : `scaleX(${p.toFixed(3)})`); }); }); })();
+  </script>
+</section>
+<!-- /section:book -->
+</main>
+<footer class="onink"><div class="wrap">
+  <strong data-copy="site.strong">Pennymolar Dental</strong>
+  <ul><li><a data-copy="site.link_7" href="#prices">Prices</a></li><li><a data-copy="site.link_8" href="#family">Family Block</a></li><li><a data-copy="site.link_9" href="#visit">Your first visit</a></li></ul>
+  <p data-copy="site.text" class="small">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>. The room in the photo is a stand-in.</p>
+</div></footer>
+</body>
+</html>

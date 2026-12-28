@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title data-copy="site.title">Ridgewren Roofing, Duluth: see your roof before you pay for one</title>
+<meta data-copy-content="site.description" name="description" content="A Duluth roofing company that photographs your whole roof and gives you the pictures before it gives you a price. The roof check is free within 25 miles.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#EDF1F5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 21 16 9l13 12' fill='none' stroke='%231D2A38' stroke-width='4'/%3E%3Ccircle cx='24' cy='7' r='4' fill='%23BE2F1E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@500..800&family=Public+Sans:wght@400..700&display=swap">
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+<style>
+:root{
+  --ground:#EDF1F5; --surface:#FFFFFF; --surface-2:#E0E7EE; --ink:#1D2A38; --ink-2:#4A5A6B; --on-ink-2:#B4C2D0;
+  --rule:#C6D1DC; --accent:#BE2F1E; --on-accent:#FFFFFF;
+  /* the two other photo marks, used only as small dots */
+  --mark-green:#3E7A5C; --mark-amber:#B87A1C;
+  --display:"National Park",system-ui,sans-serif; --body:"Public Sans",system-ui,sans-serif;
+  --bar:72px; --pad:clamp(20px,3.4vw,56px); --wide:1440px; --gap:clamp(80px,9.4vw,144px); --out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:var(--bar)}
+body{font:400 17px/1.55 var(--body);color:var(--ink);background:var(--ground)}
+h1,h2,h3,.big{font-family:var(--display);font-weight:760;letter-spacing:-.028em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(38px,4.9vw,76px)}
+h3{font-size:24px;letter-spacing:-.015em;line-height:1.15}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skip{background:var(--ink);color:var(--ground)}
+.wrap{max-width:var(--wide);margin-inline:auto;padding-inline:var(--pad)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:12px 24px;background:var(--ink);color:var(--ground);font-weight:640;text-decoration:none;border:0;cursor:pointer;transition:background .2s}
+.btn::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--surface);flex:none;transition:transform .25s var(--out)}
+.btn:hover{background:#2C3D50}.btn:hover::before{transform:scale(1.35)}.btn:active{transform:scale(.98)}
+.line{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.line:hover{text-decoration-thickness:3px}
+.dot{display:inline-block;width:.62em;height:.62em;border-radius:50%;background:var(--c);flex:none}
+.g{--c:var(--mark-green)}.a{--c:var(--mark-amber)}.r{--c:var(--accent)}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--ground);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;align-items:center;gap:18px;min-height:calc(var(--bar) - 1px)}
+.logo{display:flex;align-items:center;gap:11px;min-height:44px;margin-right:auto;font:760 21px/1.05 var(--display);letter-spacing:-.02em;text-decoration:none}
+.logo svg{width:32px;height:28px;flex:none}
+#menu ul{display:flex;gap:clamp(14px,1.9vw,30px)}
+#menu a{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-size:15.5px;font-weight:560;text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+#menu a:hover,#menu a[aria-current]{border-color:var(--ink)}
+.bar .btn{min-height:46px;padding:8px 18px;font-size:15.5px;white-space:nowrap}
+[data-menu-btn]{width:48px;height:48px;align-items:center;justify-content:center;background:none;border:1px solid var(--ink-2);cursor:pointer;flex:none}
+[data-menu-btn] i{display:block;width:20px;height:2px;background:var(--ink);box-shadow:0 7px 0 var(--ink);transform:translateY(-3.5px);transition:transform .2s}
+.menu-open [data-menu-btn] i{transform:rotate(90deg) translateX(0)}
+@media(max-width:999px){#menu{background:var(--ground);padding:18px var(--pad) 40px}#menu ul{display:block}
+  #menu a{justify-content:flex-start;font:700 32px/1.1 var(--display);letter-spacing:-.02em;min-height:66px;border-bottom:1px solid var(--rule)}}
+@media(max-width:999px) and (min-width:560px){.bar .btn{margin-left:auto}.logo{margin-right:0}}
+@media(max-width:559px){:root{--bar:64px}.bar .btn{display:none}.logo{font-size:20px;overflow-wrap:anywhere}}
+
+/* 1. the roof check. Without motion: words, the marked roof, then the three lists, one under the other. */
+#hero{background:var(--ground)}
+.stage{position:relative;overflow:clip;padding:clamp(28px,5vw,64px) max(var(--pad),calc((100vw - var(--wide))/2 + var(--pad))) var(--gap)}
+.lists{margin-top:clamp(56px,7vw,100px)}
+h1{font-size:clamp(45px,6.15vw,98px);line-height:.95;letter-spacing:-.036em;font-weight:790}
+.lede{font-size:clamp(17px,1.35vw,21px);line-height:1.45;max-width:27em;margin-top:20px;font-weight:480}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:22px}
+.near{margin-top:14px;font-size:16px;font-weight:480}.near a{font-weight:680;display:inline-block;padding:11px 0;margin:-11px 0;text-underline-offset:4px;white-space:nowrap}
+.house{position:relative;aspect-ratio:1920/1507;width:min(100%,1100px);margin:32px auto}
+.house img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.mk,.mki{position:absolute;inset:0}
+.first{display:none}
+.cap .big{font-size:clamp(30px,3.4vw,54px);max-width:13em}
+.cap ul{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:16px;font-weight:600}
+.cap p+p,.cap .each{margin-top:12px;font-size:18px;font-weight:520}
+.lists h2{max-width:13em}
+.trio{display:grid;gap:36px clamp(24px,3.4vw,56px);margin-top:clamp(28px,3.4vw,48px)}
+.trio img{width:100%;height:auto}
+.trio .name{display:flex;align-items:center;gap:.4em;font:760 clamp(26px,2.5vw,38px)/1.1 var(--display);letter-spacing:-.025em;margin-top:18px}
+.trio p.what{margin-top:4px}
+.trio .fix img{max-width:300px}.trio .watch img{max-width:360px}
+.stand{margin-top:30px;font-size:16px;color:var(--ink-2)}
+.fly{display:none}
+@media(min-width:768px){.trio{grid-template-columns:min(21vw,300px) min(23vw,330px) 1fr;align-items:end}}
+
+/* with motion, on a screen tall enough: one held stage */
+@media(min-height:560px){
+ .js:not(.calm) .pin{height:470vh;height:470svh}
+ .js:not(.calm) .stage{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));padding:0}
+ .js:not(.calm) .stage>*{position:absolute}
+ .js:not(.calm) .cap,.js:not(.calm) .lists{opacity:0}
+ .js:not(.calm) .cap{top:clamp(20px,5vh,52px);left:var(--edge);--edge:max(var(--pad),calc((100vw - var(--wide))/2 + var(--pad)))}
+ .js:not(.calm) .lists{inset:0;margin:0;display:flex;flex-direction:column;justify-content:center;padding-inline:max(var(--pad),calc((100vw - var(--wide))/2 + var(--pad)))}
+}
+@media(min-width:768px) and (min-height:560px){
+ .js:not(.calm) .stage{--edge:max(var(--pad),calc((100vw - var(--wide))/2 + var(--pad)));--hw:min(82vw,150vh)}
+ .js:not(.calm) .house{width:var(--hw);margin:0;right:min(calc(var(--edge) - 7vw),-4vw);top:0;transform-origin:0 0}
+ .js:not(.calm) .say .acts{flex-wrap:nowrap;white-space:nowrap;column-gap:20px}
+ .js:not(.calm) .say .lede{margin-top:0}
+ .js:not(.calm) .hl{left:var(--edge);top:clamp(24px,7vh,72px);z-index:2}
+ .js:not(.calm) .say{right:var(--edge);bottom:clamp(20px,4vh,44px);width:clamp(392px,27.5vw,430px);z-index:2}
+ .js:not(.calm) .mk{display:none}
+ .js:not(.calm) .fly{display:block;inset:0;pointer-events:none;z-index:3}
+ .js:not(.calm) .trio img{opacity:0}
+ .tile{position:absolute;left:0;top:0;width:153px;height:153px;transform-origin:0 0;opacity:0;border:6px solid #fff;background-origin:border-box;background-repeat:no-repeat;background-image:url(assets/house-colour.webp);background-size:1920px 1507px;box-shadow:0 6px 18px rgb(29 42 56/.18)}
+ .tile::after{content:"";position:absolute;right:7px;top:7px;width:22px;height:22px;border-radius:50%;background:var(--c);border:5px solid #fff;box-sizing:content-box;margin:-5px}
+}
+@media(min-width:1500px) and (min-height:560px){.js:not(.calm) .say{right:calc(var(--edge)*.4)}}
+@media(min-width:768px) and (max-width:1099px) and (min-aspect-ratio:1/1) and (min-height:560px){.js:not(.calm) .lede{margin-top:0}}
+/* the garden's foot stays above the words, whatever the height */
+@media(min-width:768px) and (min-aspect-ratio:1/1) and (min-height:560px){.js:not(.calm) .stage{--up:clamp(-8vh,calc(100vh - 900px),0px);--hw:min(82vw,150vh,calc((100vh - 336px - var(--up))*2.03))}.js:not(.calm) .house{top:var(--up)}}
+@media(min-width:768px) and (max-width:1199px) and (min-height:560px){.js:not(.calm) .say{width:384px}.js:not(.calm) .say .lede{font-size:17px}.js:not(.calm) .say .acts{column-gap:18px;flex-wrap:nowrap;white-space:nowrap}}
+@media(min-width:768px) and (max-aspect-ratio:1/1) and (min-height:560px){.js:not(.calm) .stage{--hw:116vw}.js:not(.calm) .house{right:-10vw;top:23%}h1{font-size:8.4vw}}
+@media(min-width:768px) and (max-aspect-ratio:1/1){.trio{grid-template-columns:.8fr 1.2fr}.trio .leave{grid-column:1/-1}}
+@media(max-width:767px) and (min-height:560px){
+ .js:not(.calm) .pin{height:360vh;height:360svh}
+ .js:not(.calm) .hl{top:26px;left:var(--pad);right:var(--pad);z-index:2}
+ .js:not(.calm) .say{top:calc(26px + 3*.95*clamp(45px,12.4vw,54px) + 4px);left:var(--pad);right:var(--pad);z-index:2}
+ .js:not(.calm) .house{width:150vw;left:-24vw;bottom:var(--sink,-25vw);margin:0}
+ .js:not(.calm) .first{display:block;position:absolute;left:59.5%;top:29.9%;width:8%;animation:snap .5s .5s var(--out) backwards}
+ .js:not(.calm) .first img{position:static;width:100%;height:auto}
+ .js:not(.calm) .cap{right:var(--pad);top:30px}.js:not(.calm) .cap .big{font-size:clamp(26px,7.5vw,34px)}
+ .js:not(.calm) .lists{justify-content:center}
+ .js:not(.calm) .trio{grid-template-columns:.85fr 1.15fr;gap:20px 18px;margin-top:20px;align-items:end}
+ .js:not(.calm) .trio .leave{grid-column:1/-1}
+ .js:not(.calm) .trio .name{margin-top:10px;font-size:24px}
+ .js:not(.calm) .stand{margin-top:16px;font-size:15px;line-height:1.4}
+ .js:not(.calm) .lists h2{font-size:clamp(28px,8vw,34px)}
+ h1{font-size:clamp(45px,12.4vw,54px)}
+}
+@media(max-width:767px) and (max-height:700px) and (min-height:560px){.js:not(.calm) .stage{--sink:-60vw}.js:not(.calm) .lede{font-size:16px;margin-top:12px}.js:not(.calm) .acts{margin-top:12px}.js:not(.calm) .hl{top:16px}.js:not(.calm) .say{top:calc(20px + 3*.95*clamp(45px,12.4vw,54px))}.js:not(.calm) .trio .fix img{max-width:120px}.js:not(.calm) .trio{gap:12px 18px;margin-top:12px}}
+@keyframes snap{from{opacity:0;transform:scale(1.9)}}
+@media(min-height:560px){
+ .native .pin{view-timeline:--hero block}
+ .native .hl,.native .say,.native .house,.native .mk,.native .mki,.native .cap,.native .lists,.native .roof{animation-timeline:--hero;animation-timing-function:linear;animation-fill-mode:both}
+ .native .hl,.native .say{animation-name:up;animation-range:contain 3% contain 14%}
+ .native .house{animation-name:housep;animation-range:contain 0% contain 100%}
+ .native .mk{animation-name:mk;animation-range:contain 16% contain 46%;overflow:hidden}
+ .native .mki{animation-name:mki;animation-range:contain 16% contain 46%}
+ .native .cap{animation-name:cap;animation-range:contain 12% contain 60%}
+ .native .lists{animation-name:lists;animation-range:contain 53% contain 67%}
+ @keyframes up{to{opacity:0;transform:translateY(-90px);visibility:hidden}}
+ @keyframes housep{0%{transform:none;opacity:1}16%,46%{transform:translateY(-27svh);opacity:1}57%{transform:translateY(-34svh) scale(.9);opacity:0}100%{transform:translateY(-34svh) scale(.9);opacity:0}}
+ @keyframes mk{from{transform:translateY(100%)}to{transform:none}}
+ @keyframes mki{from{transform:translateY(-100%)}to{transform:none}}
+ @keyframes cap{0%{opacity:0;transform:translateY(24px)}14%,76%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-24px)}}
+ @keyframes lists{from{opacity:0;transform:translateY(12svh)}to{opacity:1;transform:none}}
+}
+
+/* 2. the steps: a ladder carried in flat, its rungs parting the steps */
+#steps{background:var(--surface);padding:var(--gap) 0}
+.top2{display:grid;gap:20px clamp(28px,6vw,110px)}
+.top2 p{font-size:clamp(19px,1.6vw,23px);line-height:1.45;max-width:30em}
+@media(min-width:900px){.top2{grid-template-columns:1.25fr 1fr;align-items:end}}
+.ladder{position:relative;margin-top:clamp(40px,5vw,76px)}
+.rails{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sec{position:absolute;inset:0}
+.sec::before,.sec::after{content:"";position:absolute;left:0;right:0;height:15px;background:linear-gradient(#F4F7FA,#B7C3CF 30%,#9BA9B7 62%,#6F7F8F);}
+.sec::before{top:0}.sec::after{bottom:0}
+.sec i{position:absolute;top:15px;bottom:15px;width:12px;margin-left:-6px;background:linear-gradient(90deg,#8796A5,#E3EAF0 38%,#A9B6C3 70%,#7A8998)}
+.sec i:first-of-type{margin-left:0}.sec i:last-of-type{margin-left:-12px}
+.ladder ol{position:relative;display:grid;grid-template-columns:repeat(5,1fr);padding:15px 0}
+.ladder li{padding:34px 22px 40px 30px}
+.ladder .n{display:block;font:760 clamp(44px,4.4vw,68px)/1 var(--display);letter-spacing:-.03em}
+.ladder li p{margin-top:18px;font-size:16.5px}
+.nosign{margin-top:32px;font-weight:600;font-size:18px}
+@media(max-width:899px){.ladder ol{display:block;padding:14px 0 14px 78px}.ladder li{padding:20px 0 30px}.ladder li p{margin-top:8px;font-size:17px;max-width:32em}
+ .ladder .n{font-size:40px}
+ .rails{width:54px;right:auto}
+ .sec::before,.sec::after{top:0;bottom:0;right:auto;width:9px;height:auto;background:linear-gradient(90deg,#F4F7FA,#B7C3CF 30%,#9BA9B7 62%,#6F7F8F)}
+ .sec::after{left:45px}
+ .sec i,.sec i:first-of-type,.sec i:last-of-type{left:9px!important;top:var(--at);bottom:auto;width:36px;height:9px;margin:0;background:linear-gradient(#8796A5,#E3EAF0 38%,#A9B6C3 70%,#7A8998)}}
+
+/* 3. repairs */
+#repairs{background:var(--ground);padding:var(--gap) 0}
+.rep{display:grid;gap:36px}
+.field{position:relative;overflow:hidden;aspect-ratio:1440/1012}
+.field>img,.field picture img{width:100%;height:100%;object-fit:cover}
+.six{position:absolute;width:11.111%;height:9.091%;background:url(assets/six-shingles.webp) 0 0/600% 100%;box-shadow:0 2px 0 rgb(0 0 0/.12)}
+#repairs h2{font-size:clamp(36px,4.1vw,64px)}
+.prices{margin-top:clamp(24px,2.6vw,40px);border-top:2px solid var(--ink)}
+.prices div{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--rule)}
+.prices dt{font-weight:520}.prices dt small{display:block;font-size:15px;color:var(--ink-2);font-weight:400}
+.prices dd{font:740 26px/1.1 var(--display);letter-spacing:-.02em;white-space:nowrap;text-align:right}
+.prices dd small{font:500 15px/1.2 var(--body);letter-spacing:0;color:var(--ink-2)}
+.after{margin-top:20px;color:var(--ink-2)}
+@media(min-width:900px){.rep{grid-template-columns:minmax(0,1.32fr) minmax(360px,1fr);gap:clamp(32px,4.5vw,76px);align-items:center}
+ .field{margin-left:calc(-1*max(var(--pad),calc((100vw - var(--wide))/2 + var(--pad))));aspect-ratio:auto;height:min(780px,calc(100vh - var(--bar) - 60px));min-height:560px}
+ .plate{position:absolute;right:-16%;top:50%;height:100%;aspect-ratio:1440/1012;transform:translateY(-50%)}
+ .plate{min-width:118%;height:auto;min-height:100%}}
+@media(max-width:899px){.field{margin-inline:calc(-1*var(--pad));aspect-ratio:1/.86}.plate{position:absolute;top:50%;left:50%;width:150%;aspect-ratio:1440/1012;transform:translate(-51%,-47%)}}
+
+/* 4. new roofs */
+#new-roofs{background:var(--surface);padding:var(--gap) 0}
+.two{display:grid;gap:48px clamp(20px,2.4vw,40px);margin-top:clamp(36px,4.4vw,68px)}
+@media(min-width:768px){.two{grid-template-columns:1fr 1fr}}
+.bay{position:relative;aspect-ratio:700/520;overflow:hidden;background:url(assets/roof-deck.webp) 50% 100%/cover}
+.lay,.layi{position:absolute;inset:0}
+.lay{overflow:hidden}.layi{background:url(assets/roof-asphalt.webp) 50% 100%/cover}
+.pan{position:absolute;top:0;bottom:0;width:20.05%;background:url(assets/roof-metal-panel.webp) 0 0/100% 100%}
+.gut{height:16px;background:linear-gradient(#FFFFFF,#D5DEE6 40%,#A9B7C4);border-bottom:2px solid #7D8D9C}
+.days{position:relative;height:8px;margin-top:18px;background:linear-gradient(90deg,transparent calc(100% - 2px),var(--surface) 0) 0 0/20% 100%,var(--surface-2);overflow:hidden}
+.days b{position:absolute;inset:0;width:var(--d);background:var(--ink);transform-origin:0 0}
+.days::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(100% - 3px),var(--surface) 0) 0 0/20% 100%}
+.kind{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px;margin-top:16px}
+.kind .big{font-size:clamp(42px,5vw,76px)}
+.kind p{width:100%;color:var(--ink-2)}
+.terms{display:grid;gap:18px clamp(24px,3.4vw,56px);margin-top:clamp(36px,4vw,60px);padding-top:26px;border-top:2px solid var(--ink)}
+@media(min-width:900px){.terms{grid-template-columns:repeat(4,1fr)}}
+
+/* 5. the crew */
+#crew{background:var(--ground);padding:var(--gap) 0 0;overflow:clip}
+.karen{font:740 clamp(33px,5vw,80px)/1.02 var(--display);letter-spacing:-.032em;text-wrap:balance;max-width:16em;margin-top:clamp(28px,3vw,44px)}
+.by{display:block;margin-top:16px;font:560 17px/1.4 var(--body);letter-spacing:0;color:var(--ink-2)}
+#crew h2{font-size:clamp(30px,3vw,46px)}
+.who{display:grid;gap:44px clamp(32px,6vw,104px);margin-top:clamp(56px,7vw,112px)}
+.shot{position:relative}
+.shot .fr{overflow:hidden;aspect-ratio:5/4;border:10px solid #fff;box-shadow:0 14px 40px rgb(29 42 56/.14)}
+.shot .fr img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.shot blockquote{font:680 clamp(22px,2vw,30px)/1.2 var(--display);letter-spacing:-.018em;margin-top:22px;max-width:20em}
+.shot .sm{font-size:15px;color:var(--ink-2);margin-top:12px}
+.people li{padding:24px 0;border-top:1px solid var(--rule)}.people li:first-child{border-top:2px solid var(--ink);margin-top:22px}
+.people h3{font-size:clamp(28px,2.9vw,44px);letter-spacing:-.026em}
+.people p{margin-top:8px;max-width:30em}
+@media(min-width:900px){.who{grid-template-columns:1fr 1.02fr;align-items:center}}
+.yard{margin-top:clamp(56px,7vw,110px);background:var(--surface-2);position:relative;overflow:hidden}
+.yard blockquote{padding:clamp(32px,4vw,56px) 0 0;font:700 clamp(26px,3vw,46px)/1.1 var(--display);letter-spacing:-.025em}
+.lawn{position:relative;height:190px;margin-top:8px}
+.nb,.ni{position:absolute;inset:0}.nb{overflow:hidden}
+.ni svg{position:absolute;bottom:14px;left:0;width:100%;min-width:900px;height:70px}
+.mag{position:absolute;left:0;right:0;bottom:12px;height:170px;pointer-events:none}
+.mag svg{position:absolute;right:max(var(--pad),calc((100vw - var(--wide))/2 + var(--pad)));bottom:0;width:190px;height:170px}
+
+/* 6. questions */
+#questions{background:var(--surface);padding:var(--gap) 0}
+.qa{display:grid;gap:36px clamp(32px,6vw,104px)}
+@media(min-width:900px){.qa{grid-template-columns:1fr 1.9fr}}
+.qa dl>div{display:grid;grid-template-columns:44px 1fr;padding:28px 0;border-top:1px solid var(--rule)}
+.qa dl>div:first-child{border-top:2px solid var(--ink)}
+.qa dt{font:720 clamp(23px,2.1vw,31px)/1.15 var(--display);letter-spacing:-.02em}
+.qa dd{grid-column:2;margin-top:10px;font-size:18px;max-width:34em}
+.ring{width:22px;height:22px;margin-top:5px;border:2px solid var(--ink-2);border-radius:50%;grid-row:1/3;display:grid;place-items:center}
+.ring b{width:12px;height:12px;border-radius:50%;background:var(--mark-green)}
+
+/* 7. contact */
+#contact{overflow-x:clip;background:var(--ink);color:var(--ground);padding:var(--gap) 0}
+#contact :focus-visible{outline-color:var(--ground)}
+.book{display:grid;gap:52px clamp(40px,7vw,120px)}
+@media(min-width:900px){.book{grid-template-columns:1fr 1.05fr;align-items:start}}
+.tel{display:inline-flex;align-items:center;min-height:56px;font:760 clamp(36px,4.2vw,62px)/1 var(--display);letter-spacing:-.03em;text-decoration:none;margin-top:26px;white-space:nowrap}
+.tel:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.tel+p{margin-top:8px}
+.info{margin-top:26px;display:grid;gap:16px}
+.info dt{color:var(--on-ink-2);font-size:15.5px}
+.info a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.view{position:relative;padding:22px}
+.view>i{position:absolute;width:40px;height:40px;border:solid var(--ground);border-width:4px 0 0 4px}
+.view>i:nth-of-type(1){left:0;top:0}.view>i:nth-of-type(2){right:0;top:0;rotate:90deg}
+.view>i:nth-of-type(3){right:0;bottom:0;rotate:180deg}.view>i:nth-of-type(4){left:0;bottom:0;rotate:270deg}
+form{background:var(--surface);color:var(--ink);padding:clamp(22px,2.6vw,40px)}
+#contact form :focus-visible{outline-color:var(--ink)}
+label{display:block;font-weight:620;margin-top:18px}label:first-child{margin-top:0}
+input,select,textarea{display:block;width:100%;min-height:50px;margin-top:7px;padding:11px 13px;background:var(--surface);border:1.5px solid var(--ink-2);border-radius:0;font-size:17px}
+textarea{min-height:120px;resize:vertical}
+[aria-invalid]{border-color:var(--accent);border-width:2px}
+.err{color:var(--accent);font-weight:560;font-size:15.5px;min-height:0}
+form .btn{margin-top:22px;width:100%;justify-content:center}
+.hint{margin-top:12px;font-size:15.5px;color:var(--ink-2)}
+[role=status]{margin-top:10px;font-weight:600}
+footer{background:var(--ink);color:var(--on-ink-2);font-size:15.5px}
+footer .wrap{border-top:1px solid #41526380;padding-block:28px 40px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
+footer a{display:inline-block;padding:10px 0;margin:-10px 0}
+
+/* phones run these from the scroll themselves */
+.native .sec,.native .six,.native .lay,.native .layi,.native .pan,.native .days b,.native .fr img,.native .nb,.native .ni,.native .mag,.native .cling,.native .ring b,.native .view>i{animation:linear both;animation-timeline:view()}
+.native .ladder{view-timeline:--lad block}.native .sec{animation-name:ext;animation-timeline:--lad;animation-range:entry 20% exit 5%}
+@keyframes ext{from{transform:translateY(-82%)}to{transform:none}}
+.native .field{view-timeline:--six block}.native .six{animation-name:six;animation-timeline:--six;animation-range:cover calc(26% + var(--i)*5%) cover calc(38% + var(--i)*5%)}
+@keyframes six{from{transform:translate(75vw,-30vw) rotate(24deg)}to{transform:none}}
+.native .bay{view-timeline:--bay block}.native .lay,.native .layi,.native .pan{animation-timeline:--bay}
+.native .lay{animation-name:mk;animation-range:cover 26% cover 50%}.native .layi{animation-name:mki;animation-range:cover 26% cover 50%}
+.native .pan{animation-name:pan;animation-range:cover calc(22% + var(--i)*7%) cover calc(30% + var(--i)*7%)}
+@keyframes pan{from{transform:translateY(-101%)}to{transform:none}}
+.native .days b{animation-name:gx;animation-range:entry 0% cover 45%}
+@keyframes gx{from{transform:scaleX(0)}to{transform:none}}
+.native .fr{view-timeline:--ch block}.native .fr img{animation-name:ch;animation-timeline:--ch;animation-range:cover 0% cover 100%}
+@keyframes ch{from{transform:scale(1.32) translateY(-5%)}to{transform:scale(1.02) translateY(0)}}
+.native .lawn{view-timeline:--yd block}.native .nb,.native .ni,.native .mag,.native .cling{animation-timeline:--yd;animation-range:entry 60% cover 78%}
+.native .nb{animation-name:nb}.native .ni{animation-name:ni}.native .mag{animation-name:mg}.native .cling{animation-name:cl}
+@keyframes nb{from{transform:none}to{transform:translateX(100%)}}@keyframes ni{from{transform:none}to{transform:translateX(-100%)}}
+@keyframes mg{from{transform:translateX(calc(-100% + 90px))}to{transform:none}}@keyframes cl{from{opacity:0}40%{opacity:1}to{opacity:1}}
+.native .ring b{animation-name:fill;animation-range:cover 18% cover 38%}@keyframes fill{from{transform:scale(0)}to{transform:none}}
+.native .view{view-timeline:--vw block}.native .view>i{animation-name:cor;animation-timeline:--vw;animation-range:cover 4% cover 30%}@keyframes cor{from{transform:translate(-14px,-14px);opacity:0}to{transform:none;opacity:1}}
+.nb{transform:translateX(100%)}.ni{transform:translateX(-100%)}
+</style>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the page</a>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="#hero"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M2 25 17 11l15 14" fill="none" stroke="#1D2A38" stroke-width="4.5"/><circle cx="26" cy="6" r="4.5" fill="#BE2F1E"/></svg><span data-copy="site.span">Ridgewren Roofing</span></a>
+  <nav data-copy-aria-label="site.nav_aria_label" id="menu" data-nav aria-label="Main"><ul>
+    <li><a data-copy="site.link_2" href="#steps">The roof check</a></li><li><a data-copy="site.link_3" href="#repairs">Repairs</a></li><li><a data-copy="site.link_4" href="#new-roofs">New roofs</a></li><li><a data-copy="site.link_5" href="#crew">Crew</a></li><li><a data-copy="site.link_6" href="#contact">Contact</a></li>
+  </ul></nav>
+  <a data-copy="site.button" class="btn" href="#contact">Book a roof check</a>
+  <button data-copy-aria-label="site.button_aria_label" data-menu-btn type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i></button>
+</div></header>
+<main id="main">
+
+<!-- section:hero -->
+<section id="hero" data-section="hero" data-signature>
+<div class="pin"><div class="stage">
+  <div class="hl"><h1 data-copy="hero.title_2">See your roof<br>before you pay<br>for one.</h1></div>
+  <div class="say">
+    <p data-copy="hero.lede" class="lede">A Duluth roofing company that photographs your whole roof and gives you the pictures before it gives you a price.</p>
+    <div class="acts"><a data-copy="hero.button" class="btn" data-action="primary" href="#contact">Book a roof check</a><a data-copy="hero.link" class="line" href="#new-roofs">See example prices</a></div>
+    <p data-copy="hero.text" class="near">Free within 25 miles. A leak? Call <a href="tel:2185550119">(218) 555-0119</a></p>
+  </div>
+  <div class="house">
+    <div class="roof"><picture><source media="(max-width:767px)" srcset="assets/house-slate-phone.webp"><img data-copy-alt="hero.img_alt" src="assets/house-slate.webp" width="1920" height="1507" alt="A house seen from above in winter-pale grey, its whole roof in view: two long slopes, a lower roof and three vents" fetchpriority="high"></picture></div>
+    <div class="first"><img src="assets/photo-fix.webp" width="420" height="420" alt=""></div>
+    <div class="mk"><div class="mki"><img data-copy-alt="hero.img_alt_2" src="assets/house-marked.webp" width="1300" height="1020" alt="The same roof covered by a grid of small photos, each with a green, amber or red mark"></div></div>
+  </div>
+  <div class="cap"><p data-copy="hero.text_2" class="big">About 40 photos, taken from ladder and roof</p><p data-copy="hero.text_3" class="each">Each one marked green, amber or red</p></div>
+  <div class="fly" aria-hidden="true"></div>
+  <div class="lists">
+    <h2 data-copy="hero.title">A plain list, yours to keep, whoever does the work</h2>
+    <div class="trio">
+      <div class="fix"><img data-copy-alt="hero.img_alt_3" src="assets/photo-fix.webp" width="420" height="420" alt="One roof photo with a red mark: a vent pipe where it meets the shingles"><p class="name"><i class="dot r"></i><span data-copy="hero.span_4">Fix now</span></p></div>
+      <div class="watch"><img data-copy-alt="hero.img_alt_4" src="assets/photos-watch.webp" width="628" height="200" alt="Three roof photos with amber marks"><p class="name"><i class="dot a"></i><span data-copy="hero.span_5">Watch</span></p></div>
+      <div class="leave"><img data-copy-alt="hero.img_alt_5" src="assets/photos-leave.webp" width="1000" height="440" alt="Thirty-six roof photos with green marks"><p class="name"><i class="dot g"></i><span data-copy="hero.span_6">Leave alone</span></p></div>
+    </div>
+    <p data-copy="hero.text_4" class="stand">An example. The house in the photo is a stand-in, not one of our jobs.</p>
+  </div>
+</div></div>
+<script>
+(() => { const T = Tailor, $ = s => document.querySelector('#hero ' + s), stage = $('.stage'), fly = $('.fly'), house = $('.house');
+  // [x, y, mark] of each photo on the 1920 by 1507 picture, gutter first
+  const P = 153, D = [[378,1215,"g"],[225,1062,"g"],[72,909,"g"],[378,1062,"g"],[225,909,"g"],[72,756,"g"],[531,1062,"g"],[378,909,"g"],[225,756,"g"],[531,909,"g"],[378,756,"g"],[225,603,"g"],[684,909,"g"],[531,756,"g"],[378,603,"g"],[837,909,"g"],[684,756,"g"],[531,603,"g"],[837,756,"g"],[684,603,"g"],[990,756,"g"],[837,603,"g"],[684,450,"g"],[990,603,"g"],[837,450,"a"],[1143,603,"g"],[990,450,"g"],[837,297,"g"],[1143,450,"r"],[990,297,"g"],[1296,450,"g"],[1143,297,"g"],[990,144,"g"],[1296,297,"g"],[1143,144,"g"],[1449,297,"a"],[1296,144,"g"],[1449,144,"a"],[1602,144,"g"],[1755,144,"g"]];
+  const hl = $('.hl'), say = $('.say'), cap = $('.cap'), lists = $('.lists'), mk = $('.mk'), mki = $('.mki'), pin = $('.pin');
+  const slots = { r: [$('.fix img'), 1, 420, 0], a: [$('.watch img'), 3, 200, 14], g: [$('.leave img'), 9, 104, 8] }, seen = { r: 0, a: 0, g: 0 };
+  const red = D.findIndex(d => d[2] === 'r'); let tiles = null, geo = null, intro = 0, last = null;
+  const make = () => { tiles = D.map(([x, y, m], i) => { const e = document.createElement('div'); e.className = 'tile ' + m; e.style.backgroundPosition = `${-x}px ${-y}px`; if (m === 'r') e.style.zIndex = 3;
+    fly.append(e); return { e, x, y, m, i, n: seen[m]++ }; }); };
+  const live = () => !T.calm && innerHeight >= 560;
+  T.measured(() => { geo = null; if (!live() || T.phone) return; if (!tiles) make();
+    const box = el => { let x = 0, y = 0; for (let e = el; e && e !== stage; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return { x, y, w: el.offsetWidth }; };
+    const h = box(house); geo = { h, w: stage.offsetWidth, sh: stage.offsetHeight };
+    for (const t of tiles) { const [img, cols, S, gap] = slots[t.m], b = box(img), k = b.w / (cols * S + (cols - 1) * gap); t.sx = b.x + (t.n % cols) * (S + gap) * k; t.sy = b.y + Math.floor(t.n / cols) * (S + gap) * k; t.sk = S * k / P; } });
+  const fade = (el, o, y) => { T.set(el, 'opacity', o.toFixed(3)); T.set(el, 'transform', y ? `translate3d(0,${y.toFixed(1)}px,0)` : 'none'); T.set(el, 'visibility', o < .01 ? 'hidden' : 'visible'); };
+  const clear = () => [hl, say, cap, lists, house, mk, mki].forEach(e => ['opacity', 'transform', 'visibility'].forEach(p => T.set(e, p, '')));
+  function draw(s) { last = s; if (!live()) return clear(); const p = s.pin, q = T.part(p, .02, .09), sort = T.part(p, .47, .78), vh = s.vh;
+    fade(hl, 1 - q, -q * 24); fade(say, 1 - q, -q * 24);
+    const c = T.part(p, .11, .17) * (1 - T.part(p, .45, .5)); fade(cap, c, (1 - T.part(p, .11, .17)) * 30 - T.part(p, .45, .5) * 30);
+    const l = T.part(p, .66, .8); fade(lists, l, (1 - T.ease(l)) * 0);
+    const gone = T.part(p, .5, .68);
+    if (s.phone) { T.set(mk, 'overflow', 'hidden'); const m = T.part(p, .16, .46); T.set(mk, 'transform', `translate3d(0,${(100 - m * 100).toFixed(2)}%,0)`); T.set(mki, 'transform', `translate3d(0,${(m * 100 - 100).toFixed(2)}%,0)`);
+      T.set(house, 'transform', `translate3d(0,${(-.27 * T.part(p, 0, .16) * vh).toFixed(1)}px,0)`); T.set(house, 'opacity', (1 - gone).toFixed(3)); return; }
+    if (!geo) return; T.set(mk, 'transform', '');
+    // the house steps to the middle, a little smaller, while it is photographed
+    const g = geo, w = T.part(p, .06, .24), e = w * w * (3 - 2 * w), hh = g.h.w * 1507 / 1920, k1 = Math.min(1, (g.sh * 1.0) / hh), sc = 1 + (k1 - 1) * e, dx = ((g.w - g.h.w * k1) * .62 - g.h.x) * e, dy = ((g.sh - hh * k1) * .8 - g.h.y) * e;
+    T.set(house, 'transform', `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) scale(${sc.toFixed(4)})`); T.set(house, 'opacity', (1 - gone).toFixed(3));
+    const u = g.h.w / 1920 * sc, X = g.h.x + dx, Y = g.h.y + dy, sweep = T.part(p, .1, .43) * (D.length + 3);
+    for (const t of tiles) { const early = t.i === red ? 0 : t.i < 5 ? t.i : 99, r = Math.max(T.clamp((sweep - t.i) / 3), T.clamp(intro * 8 - early)), z = T.ease(r);
+      const at = t.m === 'g' ? t.n / 36 * .55 : t.m === 'a' ? .6 + t.n * .05 : .78, raw = T.clamp((sort - at * .7) / .42), f = raw * raw * (3 - 2 * raw);
+      const hk = u * .965 * (1 + (1 - z) * .7), hx = X + (t.x + P / 2) * u - P * hk / 2, hy = Y + (t.y + P / 2) * u - P * hk / 2, k = hk + (t.sk - hk) * f;
+      T.set(t.e, 'opacity', Math.min(1, r * 2).toFixed(2));
+      T.set(t.e, 'transform', `translate3d(${(hx + (t.sx - hx) * f).toFixed(1)}px,${(hy + (t.sy - hy) * f - Math.sin(f * Math.PI) * 40).toFixed(1)}px,0) scale(${k.toFixed(4)})`); } }
+  T.add(pin, draw);
+  let wait = .2; T.tick(pin, dt => { if (intro >= 1 || T.phone || !last) return; if ((wait -= dt) > 0) return; intro = Math.min(1, intro + dt / 1.5); draw(last); });
+})();
+</script>
+</section>
+<!-- /section:hero -->
+
+<!-- section:steps -->
+<section id="steps" data-section="steps"><div>
+<div class="wrap">
+  <div class="top2"><h2 data-copy="steps.title">We’re up there for about an hour</h2><p data-copy="steps.text">You can’t see your roof from the driveway. We can fix that part for free.</p></div>
+  <div class="ladder">
+    <div class="rails" aria-hidden="true"><div class="sec"><i style="left:0%;--at:3%"></i><i style="left:20%;--at:21.5%"></i><i style="left:40%;--at:40%"></i><i style="left:60%;--at:58.5%"></i><i style="left:80%;--at:77%"></i><i style="left:100%;--at:95%"></i></div></div>
+    <ol>
+      <li><span data-copy="steps.span" class="n">1</span><p data-copy="steps.text_2">Book a check. We come within a week, sooner if it is leaking.</p></li>
+      <li><span data-copy="steps.span_2" class="n">2</span><p data-copy="steps.text_3">We climb. You can stay inside with your coffee.</p></li>
+      <li><span data-copy="steps.span_3" class="n">3</span><p data-copy="steps.text_4">The marked photos reach you within two working days, with a written price if anything is red.</p></li>
+      <li><span data-copy="steps.span_4" class="n">4</span><p data-copy="steps.text_5">You choose. The price holds for 30 days.</p></li>
+      <li><span data-copy="steps.span_5" class="n">5</span><p data-copy="steps.text_6">On the day, one crew works on your roof until it is finished, and sweeps the yard with a magnet for nails.</p></li>
+    </ol>
+  </div>
+  <p data-copy="steps.text_7" class="nosign">We won’t ask you to sign anything on the day of the check.</p>
+</div></div>
+<script>
+(() => { const T = Tailor, l = document.querySelector('#steps .ladder'), s1 = l.querySelector('.sec'); T.rise(document.getElementById('steps'));
+  T.add(l, s => { const p = T.ease(s.map(1, .32)), side = s.vw >= 900; T.set(s1, 'transform', s.calm || p === 1 ? '' : side ? `translate3d(${(-(1 - p) * 88).toFixed(2)}%,0,0)` : `translate3d(0,${(-(1 - s.map(.9, -.2)) * 82).toFixed(2)}%,0)`); }); })();
+</script>
+</section>
+<!-- /section:steps -->
+
+<div class="pair">
+<!-- section:repairs -->
+<section id="repairs" class="hold" data-section="repairs"><div>
+<div class="wrap rep">
+  <div class="field"><div class="plate"><picture><source media="(max-width:767px)" srcset="assets/shingles-six-missing-phone.webp"><img data-copy-alt="repairs.img_alt" src="assets/shingles-six-missing.webp" width="1440" height="1012" loading="lazy" alt="Rows of slate-grey shingles, where six new ones fill six gaps"></picture>
+    <i class="six" style="--i:0;left:39.097%;top:27.273%;background-position:0% 0"></i><i class="six" style="--i:1;left:50.208%;top:27.273%;background-position:20% 0"></i><i class="six" style="--i:2;left:55.625%;top:36.364%;background-position:40% 0"></i><i class="six" style="--i:3;left:27.569%;top:45.455%;background-position:60% 0"></i><i class="six" style="--i:4;left:66.667%;top:54.545%;background-position:80% 0"></i><i class="six" style="--i:5;left:38.819%;top:63.636%;background-position:100% 0"></i>
+  </div></div>
+  <div>
+    <h2 data-copy="repairs.title">If all you need is six shingles, you’ll get a price for six shingles.</h2>
+    <dl class="prices">
+      <div><dt data-copy="repairs.term">Missing or lifted shingles</dt><dd data-copy="repairs.detail"><small>from</small> $380</dd></div>
+      <div><dt data-copy="repairs.term_2">Chimney or vent flashing</dt><dd data-copy="repairs.detail_2"><small>from</small> $650</dd></div>
+      <div><dt data-copy="repairs.term_3">Emergency tarp over a leak<small>Taken off the price of the repair</small></dt><dd data-copy="repairs.detail_3">$350</dd></div>
+      <div><dt data-copy="repairs.term_4">Roof snow clearing</dt><dd data-copy="repairs.detail_4">$290 <small>a visit</small></dd></div>
+    </dl>
+    <p data-copy="repairs.text" class="after">Repairs carry on all year when the roof is safe to stand on.</p>
+  </div>
+</div></div><i class="dim" aria-hidden="true"></i>
+<script>
+(() => { const T = Tailor, f = document.querySelector('#repairs .field'), six = [...f.querySelectorAll('.six')]; T.rise(document.getElementById('repairs'));
+  T.add(f, s => { const p = s.map(.72, .12); six.forEach((e, i) => { const q = T.ease(T.part(p, i * .13, i * .13 + .35)); T.set(e, 'transform', s.calm || q === 1 ? '' : `translate3d(${((1 - q) * (62 + i * 4) * s.vw / 100).toFixed(1)}px,${(-(1 - q) * (18 + i * 6)).toFixed(1)}vh,0) rotate(${((1 - q) * (i % 2 ? -22 : 26)).toFixed(1)}deg) scale(${(1 + (1 - q) * .25).toFixed(3)})`); }); }); })();
+</script>
+</section>
+<!-- /section:repairs -->
+
+<!-- section:new-roofs -->
+<section id="new-roofs" class="over" data-section="new-roofs"><div>
+<div class="wrap">
+  <div class="top2"><h2 data-copy="new-roofs.title">New roofs, example prices for 1,800 square feet</h2><p data-copy="new-roofs.text">Both include removing one old layer, ice barrier at the eaves and cleanup.</p></div>
+  <div class="two">
+    <div class="opt"><div data-copy-aria-label="new-roofs.div_aria_label" class="bay asph" role="img" aria-label="Asphalt shingles laid over bare boards, from the eaves up"><div class="lay"><div class="layi"></div></div></div><div class="gut"></div><div class="days" style="--d:40%"><b></b></div>
+      <div class="kind"><h3 data-copy="new-roofs.heading">Asphalt shingle</h3><span data-copy="new-roofs.span" class="big">$14,800</span><p data-copy="new-roofs.text_2">About two days</p></div></div>
+    <div class="opt"><div data-copy-aria-label="new-roofs.div_aria_label_2" class="bay metal" role="img" aria-label="Standing-seam metal panels laid over bare boards, side by side"><i class="pan" style="--i:0;left:0"></i><i class="pan" style="--i:1;left:20%"></i><i class="pan" style="--i:2;left:40%"></i><i class="pan" style="--i:3;left:60%"></i><i class="pan" style="--i:4;left:80%"></i></div><div class="gut"></div><div class="days" style="--d:100%"><b></b></div>
+      <div class="kind"><h3 data-copy="new-roofs.heading_2">Standing-seam metal</h3><span data-copy="new-roofs.span_2" class="big">$27,500</span><p data-copy="new-roofs.text_3">About five days</p></div></div>
+  </div>
+  <div class="terms">
+    <p data-copy="new-roofs.text_4">Full replacements run from May to October.</p>
+    <p data-copy="new-roofs.text_5">We take a 20 percent deposit when you book a new roof and the rest when you have walked around it with us.</p>
+    <p data-copy="new-roofs.text_6">Our workmanship is covered in writing for 10 years.</p>
+    <p data-copy="new-roofs.text_7">Shingles and metal carry the maker’s own cover.</p>
+  </div>
+</div></div>
+<script>
+(() => { const T = Tailor, sec = document.getElementById('new-roofs'); T.cover(document.getElementById('repairs'), sec, .3);
+  const one = (bay, fn) => { const b = bay.parentElement.querySelector('.days b'); T.add(bay, s => fn(s.calm ? 1 : s.map(.78, .1), b)); };
+  const lay = sec.querySelector('.lay'), layi = sec.querySelector('.layi'), pans = [...sec.querySelectorAll('.pan')];
+  one(sec.querySelector('.asph'), (p, b) => { const q = Math.round(T.part(p, 0, .4) * 50) / 50; T.set(lay, 'transform', q === 1 ? '' : `translate3d(0,${(100 - q * 100).toFixed(1)}%,0)`); T.set(layi, 'transform', q === 1 ? '' : `translate3d(0,${(q * 100 - 100).toFixed(1)}%,0)`); T.set(b, 'transform', `scaleX(${q})`); });
+  one(sec.querySelector('.metal'), (p, b) => { pans.forEach((e, i) => { const q = T.ease(T.part(p, i * .2, i * .2 + .2)); T.set(e, 'transform', q === 1 ? '' : `translate3d(0,${(-(1 - q) * 101).toFixed(1)}%,0)`); }); T.set(b, 'transform', `scaleX(${p.toFixed(3)})`); }); })();
+</script>
+</section>
+<!-- /section:new-roofs -->
+</div>
+
+<!-- section:crew -->
+<section id="crew" data-section="crew"><div>
+<div class="wrap">
+  <blockquote data-copy="crew.quote" class="karen">“Forty-one photos and one red dot. It was a $380 fix. I’d been quoted a new roof.”<cite class="by" style="font-style:normal">Karen H.</cite></blockquote>
+  <div class="who">
+    <div><h2 data-copy="crew.title">The people on your roof</h2>
+      <ul class="people">
+        <li><h3 data-copy="crew.heading">Carl Ridgewren</h3><p data-copy="crew.text">Owner. On roofs since 1998, on ladders with more caution every year.</p></li>
+        <li><h3 data-copy="crew.heading_2">Maya Stenberg</h3><p data-copy="crew.text_2">Runs the roof checks and takes the photos.</p></li>
+        <li><h3 data-copy="crew.heading_3">Hector Ruiz and Annie Kallio</h3><p data-copy="crew.text_3">Lead our two crews of four.</p></li>
+      </ul></div>
+    <figure class="shot"><div class="fr"><img data-copy-alt="crew.img_alt" src="assets/chimney.webp" width="900" height="673" loading="lazy" alt="Three clay chimney pots on a brick chimney against a clear sky"></div>
+      <blockquote data-copy="crew.quote_2">“My husband has looked at the chimney picture more than our wedding pictures.”<cite class="by" style="font-style:normal">Deb S.</cite></blockquote>
+      <figcaption data-copy="crew.caption" class="sm">A stand-in photo, not Deb’s chimney.</figcaption></figure>
+  </div>
+</div>
+<div class="yard"><div class="wrap"><blockquote data-copy="crew.quote_3">“They found every nail. My dog and my tires thank them.”<cite class="by" style="font-style:normal">Leon A.</cite></blockquote></div>
+  <div class="lawn" aria-hidden="true"><div class="nb"><div class="ni"><svg viewBox="0 0 1200 70" preserveAspectRatio="xMinYMax slice"><g stroke="#4A5A6B" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M12 25L19 38M16 39l6 -3M49 23L56 37M53 38l6 -2M114 49L97 58M95 55l4 6M125 40L139 51M137 53l5 -5M162 27L179 36M177 39l4 -6M232 51L214 59M212 55l3 7M253 28L266 40M263 42l5 -5M305 48L285 55M284 51l3 7M342 24L335 37M332 36l6 3M365 40L383 48M382 51l3 -7M420 29L399 32M398 28l1 8M449 40L462 51M460 54l5 -5M506 44L485 49M484 45l2 7M530 38L536 51M533 52l6 -2M558 38L577 45M576 49l3 -7M591 53L612 55M612 59l1 -8M629 43L643 53M641 56l5 -5M678 37L689 49M686 51l5 -4M728 28L734 41M731 42l6 -2M749 43L763 54M760 56l5 -5M792 46L803 58M801 60l5 -4M830 55L851 59M850 63l2 -8M878 31L862 40M860 37l4 6M914 30L925 42M922 44l5 -4M939 42L961 44M961 48l1 -8M1009 56L988 58M987 54l1 8M1027 58L1049 59M1049 63l0 -8M1078 54L1061 63M1059 60l4 6M1114 52L1106 65M1104 63l6 3M1148 33L1166 41M1164 45l3 -7"/></g></svg></div></div>
+  <div class="mag"><svg viewBox="0 0 190 170"><path d="M95 118 L20 6" stroke="#4A5A6B" stroke-width="7" stroke-linecap="round"/><path d="M8 12 30 0" stroke="#1D2A38" stroke-width="10" stroke-linecap="round"/><rect x="22" y="112" width="146" height="30" fill="#1D2A38"/><rect x="22" y="112" width="146" height="6" fill="#5F7081"/><g class="cling" stroke="#4A5A6B" stroke-width="2.6" stroke-linecap="round"><path d="M38 143v15M33 158h9M56 143l4 16M55 160l9-2M74 143v13M70 156h9M92 143l-4 17M84 159l9 3M108 143v15M103 158h10M126 143l3 14M124 158l9-2M146 143v16M141 159h10"/></g><g fill="#EDF1F5" stroke="#1D2A38" stroke-width="7"><circle cx="17" cy="149" r="15"/><circle cx="173" cy="149" r="15"/></g></svg></div></div>
+</div></div>
+<script>
+(() => { const T = Tailor, c = document.getElementById('crew'), q = s => c.querySelector(s), im = q('.fr img'), nb = q('.nb'), ni = q('.ni'), mag = q('.mag'), cl = q('.cling'); T.rise(c, .1);
+  T.add(q('.fr'), s => { const p = s.map(1, -.2); T.set(im, 'transform', s.calm ? '' : `translate3d(0,${(-(1 - p) * 5).toFixed(2)}%,0) scale(${(1.32 - .3 * p).toFixed(4)})`); });
+  T.add(q('.lawn'), s => { const p = s.calm ? 1 : s.map(.92, .3), w = s.vw, edge = w - 190 - parseFloat(getComputedStyle(q('.wrap')).paddingLeft) - Math.max(0, (w - 1440) / 2), x = -120 + (edge + 120) * p;
+    T.set(nb, 'transform', `translate3d(${(x + 100).toFixed(1)}px,0,0)`); T.set(ni, 'transform', `translate3d(${(-x - 100).toFixed(1)}px,0,0)`); T.set(mag, 'transform', `translate3d(${(x - edge).toFixed(1)}px,0,0)`); T.set(cl, 'opacity', Math.min(1, p * 3).toFixed(2)); }); })();
+</script>
+</section>
+<!-- /section:crew -->
+
+<div class="pair">
+<!-- section:questions -->
+<section id="questions" class="hold" data-section="questions"><div>
+<div class="wrap qa"><h2 data-copy="questions.title">Questions we get on the phone</h2>
+  <dl>
+    <div><i class="ring" aria-hidden="true"><b></b></i><dt data-copy="questions.term">Will you tell me if I don’t need a new roof?</dt><dd data-copy="questions.detail">Yes. That is what the photos are for.</dd></div>
+    <div><i class="ring" aria-hidden="true"><b></b></i><dt data-copy="questions.term_2">Can you deal with my insurer?</dt><dd data-copy="questions.detail_2">You can send them our photos and written price. We don’t make claims for you or predict what they will pay.</dd></div>
+    <div><i class="ring" aria-hidden="true"><b></b></i><dt data-copy="questions.term_3">Do I need to be home?</dt><dd data-copy="questions.detail_3">Not for the check, if we can reach the house and any dog is indoors.</dd></div>
+    <div><i class="ring" aria-hidden="true"><b></b></i><dt data-copy="questions.term_4">Do you put new shingles over old ones?</dt><dd data-copy="questions.detail_4">No. We take the old layer off so we can see the wood.</dd></div>
+  </dl></div>
+</div><i class="dim" aria-hidden="true"></i>
+<script>
+(() => { const T = Tailor; T.rise(document.getElementById('questions')); document.querySelectorAll('#questions .ring').forEach(r => T.add(r, s => T.set(r.firstElementChild, 'transform', s.calm ? '' : `scale(${T.ease(s.map(.86, .56)).toFixed(3)})`))); })();
+</script>
+</section>
+<!-- /section:questions -->
+
+<!-- section:contact -->
+<section id="contact" class="over" data-section="contact"><div>
+<div class="wrap book">
+  <div><h2 data-copy="contact.title">Book a roof check</h2>
+    <a data-copy="contact.link" class="tel" href="tel:2185550119">(218) 555-0119</a>
+    <p data-copy="contact.text">Leak calls are answered every day until 9pm.</p>
+    <dl class="info">
+      <div><dt data-copy="contact.term">Office hours</dt><dd data-copy="contact.detail">Monday to Friday, 7am to 5pm. Saturday, 8am to noon.</dd></div>
+      <div><dt data-copy="contact.term_2">Address</dt><dd data-copy="contact.detail_2">640 Gullwing Avenue, Duluth, MN</dd></div>
+      <div><dt data-copy="contact.term_3">Email</dt><dd><a data-copy="contact.link_2" href="mailto:roof@ridgewren.example">roof@ridgewren.example</a></dd></div>
+      <div><dt data-copy="contact.term_4">Book online</dt><dd><a data-copy="contact.link_3" href="https://ridgewren.example/roof-check">ridgewren.example/roof-check</a></dd></div>
+    </dl></div>
+  <div class="view"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+    <form data-mail action="mailto:roof@ridgewren.example">
+      <label data-copy="contact.label" for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-error"><p class="err" id="f-name-error"></p>
+      <label data-copy="contact.label_2" for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-error"><p class="err" id="f-email-error"></p>
+      <label data-copy="contact.label_3" for="f-reason">What it’s about</label><select id="f-reason" name="reason"><option data-copy="contact.option">A roof check</option><option data-copy="contact.option_2">A leak</option><option data-copy="contact.option_3">A repair</option><option data-copy="contact.option_4">A new roof</option></select>
+      <label data-copy="contact.label_4" for="f-message">Your address and what you’ve noticed</label><textarea id="f-message" name="message" required aria-describedby="f-message-error"></textarea><p class="err" id="f-message-error"></p>
+      <button data-copy="contact.button" class="btn" type="submit">Book a roof check</button>
+      <p data-copy="contact.text_2" class="hint">Opens your mail app with the message ready to send.</p>
+      <p role="status"></p>
+    </form></div>
+</div></div>
+<script type="application/json" data-copy-json="contact.form">{"name":"Enter your name so we know who to ask for.","email":"Enter an email so we can reply, like name@example.com.","message":"Tell us the address and what you’ve noticed.","fix":"Fix the marked fields, then try again.","ready":"Your mail app should open with the message. Press send there.","subject":"Book a roof check"}</script>
+<script>
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim()).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+</script>
+<script>
+(() => { const T = Tailor, v = document.querySelector('#contact .view'), c = [...v.querySelectorAll(':scope>i')]; T.cover(document.getElementById('questions'), document.getElementById('contact'), .3);
+  T.add(v, s => { const p = s.calm ? 1 : T.ease(s.map(.95, .3)); c.forEach(e => T.set(e, 'transform', p === 1 ? '' : `translate3d(${(-(1 - p) * 90).toFixed(1)}px,${(-(1 - p) * 90).toFixed(1)}px,0)`)); }); })();
+</script>
+</section>
+<!-- /section:contact -->
+</div>
+</main>
+<footer><div class="wrap"><p data-copy="site.text">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></div></footer>
+</body>
+</html>

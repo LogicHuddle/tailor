@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-copy="site.title">Goodfit &amp; Rowe, recruitment for workshops, warehouses and trades in Newcastle</title>
+<meta data-copy-content="site.description" name="description" content="A Newcastle recruitment firm for workshops, warehouses and trades that puts the pay, the hours and the hardest part of the job in every listing.">
+<meta name="theme-color" content="#EFF1F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231F262D'/%3E%3Cg stroke-linecap='round' stroke-width='5' fill='none'%3E%3Cpath d='M7 8h18L7 16' stroke='%23fff'/%3E%3Cpath d='M7 16l18 9' stroke='%236E9BD6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/lathe-phone.webp" media="(max-width:767px)"><link rel="preload" as="image" href="assets/lathe.webp" media="(min-width:768px)">
+<style>
+:root{--ground:#EFF1F2;--surface:#FFFFFF;--ink:#1F262D;--ink-2:#4E5862;--rule:#C3C9CE;--accent:#285A9E;--on-accent:#FFFFFF;--on-ink-2:#BCC5CD;
+  --display:"Zilla Slab",Rockwell,"Roboto Slab",Georgia,serif;--body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+  --bar:68px;--m:clamp(16px,4.17vw,72px);--leaf:calc((100vw - 2*var(--m))/3);--lh:calc(var(--leaf)*.235);--out:cubic-bezier(.16,1,.3,1);--ui:cubic-bezier(.23,1,.32,1);
+  /* the marks of a rule, drawn from its lower edge */
+  --marks:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 10%) 0 100%/100% 16px no-repeat,repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 2%) 0 100%/100% 8px no-repeat}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{background:var(--ground);scroll-padding-top:var(--bar)}
+body{font:400 17px/1.55 var(--body);color:var(--ink);background:var(--ground)}
+h1,h2,h3,.d{font-family:var(--display);font-weight:700;line-height:1.04;letter-spacing:-.018em;text-wrap:balance}
+h1,h2,h3,.d,dd,b,.steps p,.name,.q1,.ans,.blk{font-variant-numeric:lining-nums}h2{font-size:clamp(34px,4.6vw,72px)}p{text-wrap:pretty}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:3px}
+main,footer{overflow-x:clip}.wrap{padding:0 var(--m)}.skip{background:var(--ink);color:var(--surface)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none;border:0;border-radius:4px;cursor:pointer;transition:background-color .16s var(--ui),transform .16s var(--ui)}
+.btn:active{transform:scale(.97)}
+.lk{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px;transition:text-decoration-color .16s,color .16s}
+@media(hover:hover){.btn:hover{background:#1F4A85}.lk:hover,#menu a:not(.btn):hover{color:var(--accent)}}
+.note{font-size:16px;color:var(--ink-2)}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:30;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--ground)}
+.logo{font:700 24px/1 var(--display);letter-spacing:-.015em;text-decoration:none;display:flex;align-items:center;min-height:44px;min-width:0}
+#menu{display:flex;align-items:center;gap:28px}#menu a:not(.btn){font-size:16px;text-decoration:none;min-height:44px;display:flex;align-items:center;transition:color .16s}
+#menu a[aria-current]:not(.btn){color:var(--accent);text-decoration:underline;text-underline-offset:7px}#menu .btn{min-height:44px;padding:8px 18px;font-size:16px}
+.mb{width:48px;height:48px;flex:none;align-items:center;justify-content:center;background:none;border:0;cursor:pointer}
+.mb i,.mb i::after{display:block;width:26px;height:3px;background:var(--ink);transition:transform .2s var(--ui)}.mb i::after{content:"";transform:translateY(9px)}
+.mb i{transform:translateY(-4px)}.menu-open .mb i{transform:rotate(45deg)}.menu-open .mb i::after{transform:rotate(-90deg)}
+
+/* the rule */
+.ruler{position:sticky;top:var(--bar);z-index:6;height:calc(var(--lh) + 24px);padding:12px var(--m);background:var(--ground)}
+.ruler h1{position:relative;width:33.333%;height:var(--lh);font-size:calc(var(--leaf)*.104);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.leaf{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;padding:0 0 10px 11%;color:var(--ink);background:var(--marks),var(--surface);box-shadow:inset 0 0 0 1px var(--rule);border-radius:6px}
+.leaf .leaf{left:100%;transform-origin:0 50%}
+.leaf .leaf::before{content:"";position:absolute;left:-13px;top:calc(50% - 13px);width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--ink-2) 0 3px,#D5DADE 3.5px 9px,#98A2AA 9.5px 100%);z-index:2}
+.hard{color:var(--on-accent);background:var(--marks),var(--accent);box-shadow:none}
+.js:not(.calm) .hard{rotate:28deg}
+.js:not(.calm) .hours{animation:open2 1.1s var(--out) backwards}.js:not(.calm) .hard{animation:open3 1.35s var(--out) backwards}
+@keyframes open2{from{transform:rotate(70deg)}}@keyframes open3{from{transform:rotate(120deg)}}
+
+.first{display:grid;grid-template-columns:repeat(3,1fr);padding:6px var(--m) 0;min-height:calc(100svh - var(--bar) - var(--lh) - 30px)}
+.plate{grid-column:1/3;position:relative;overflow:hidden;min-height:420px;max-height:900px;background:#30363c}.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 45%}
+.lead{align-self:end;padding:calc(var(--leaf)*.72) 0 0 32px}.lead p{font-size:clamp(17px,1.4vw,21px);line-height:1.5}.lead .go{display:flex;flex-wrap:wrap;gap:6px 24px;margin:20px 0 14px}.calm .lead,html:not(.js) .lead{align-self:start;padding-top:30px}:is(.calm,html:not(.js)) .lead p{font:600 clamp(24px,2.4vw,36px)/1.25 var(--display)}
+
+/* jobs, read off the rule */
+.jobs{padding:clamp(64px,9vw,136px) var(--m) clamp(48px,6vw,96px);scroll-margin-top:calc(var(--lh) + 10px)}
+.jh{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;margin-bottom:clamp(28px,4vw,56px)}.jh h2{grid-column:1/3}.jh p{padding-left:32px}
+.job{border-top:2px solid var(--ink);padding:20px 0 clamp(36px,4vw,60px)}.job:last-child{border-bottom:2px solid var(--ink)}
+.jt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;margin-bottom:18px}.jt h3{font-size:clamp(28px,2.7vw,40px)}.jt p{color:var(--ink-2)}.jt .lk{margin-left:auto}
+.job dl{display:grid;grid-template-columns:repeat(3,1fr)}.job dt{position:absolute;opacity:0;pointer-events:none}
+.job dd{font-size:clamp(19px,1.6vw,23px);line-height:1.35;padding-right:28px}.job .pay dd{font:700 clamp(26px,2.45vw,36px)/1.1 var(--display);letter-spacing:-.015em;font-variant-numeric:lining-nums tabular-nums}
+.job .hp{position:relative;transform-origin:0 0;padding:14px 0 0 32px;margin-top:-14px}.job .hp dd{font-weight:600;color:var(--accent)}
+.job .hp::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;color:var(--accent);background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 2%);border-top:3px solid var(--accent)}
+.jf{padding-top:26px;font-size:clamp(20px,1.7vw,25px);max-width:44ch;line-height:1.4}
+
+/* work: a day, as a rule */
+.work,.contact{background:var(--ground)}
+.pad{padding-top:clamp(72px,8.5vw,136px);padding-bottom:clamp(72px,8.5vw,136px)}
+.work{border-top:2px solid var(--ink)}.work .top{display:grid;grid-template-columns:2fr 1fr;align-items:end;gap:28px 32px}
+.pick{border:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin:clamp(28px,3.4vw,48px) 0 16px;align-items:center}.pick legend{font-weight:600;padding:0 0 10px}
+.pick label{position:relative;display:flex;cursor:pointer}.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.pick span{min-height:46px;display:flex;align-items:center;padding:8px 18px;border:1px solid var(--ink-2);border-radius:4px;background:var(--surface);transition:background-color .16s,color .16s}
+.pick input:checked+span{background:var(--ink);color:var(--surface);border-color:var(--ink)}.pick input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+.day{position:relative;height:clamp(104px,10vw,148px);overflow:hidden;border-radius:6px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--rule)}
+.day::after{content:"";position:absolute;inset:auto 0 0;height:26px;color:var(--ink);background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px calc(100%/24)) 0 100%/100% 26px,repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px calc(100%/96)) 0 100%/100% 11px no-repeat}
+.lay{position:absolute;inset:0 0 34px;pointer-events:none}
+.blk{position:absolute;top:0;bottom:0;transition:left .5s var(--out),width .5s var(--out)}
+.shift .blk{left:calc(var(--a)*100%/24);width:calc((var(--b) - var(--a))*100%/24);background:var(--ink);color:var(--surface);display:flex;align-items:center;justify-content:center;font:700 clamp(17px,2vw,30px)/1 var(--display);white-space:nowrap}
+.call .blk{left:calc(var(--c)*100%/24);width:calc((var(--d) - var(--c))*100%/24);background:var(--accent)}
+.day{--a:5;--b:13;--c:13;--d:17}
+.key{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:14px;align-items:center}.key b{font-weight:400;display:flex;align-items:center;gap:10px}.key b::before{content:"";width:16px;height:16px;background:var(--ink)}.key b+b::before{background:var(--accent)}
+.key output{font-weight:600;margin-left:auto;font-size:clamp(17px,1.5vw,21px)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 32px;margin-top:clamp(40px,5vw,76px)}.four li{font-size:clamp(18px,1.5vw,21px);line-height:1.42;border-top:2px solid var(--ink);padding-top:14px}
+.also{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 32px;margin-top:34px;color:var(--ink-2)}.also p{grid-column:span 2;max-width:48ch}
+
+/* hire */
+.hire{background:var(--surface);border-top:2px solid var(--ink)}
+.walk{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,6vw,100px);align-items:start}
+.view{position:sticky;top:calc(var(--bar) + 24px)}.floor{position:relative;overflow:hidden;height:calc(100svh - var(--bar) - 110px);min-height:300px;max-height:820px;background:#30363c}
+.floor img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%;transform-origin:44% 18%}.view .note{margin-top:10px}
+.steps{margin-top:clamp(36px,5vw,80px)}.steps li{display:grid;grid-template-columns:64px 1fr;padding:26px 0 clamp(48px,7vw,112px);border-top:1px solid var(--rule)}
+.steps li:last-child{padding-bottom:30px}.steps b{font:700 34px/1 var(--display);color:var(--ink-2)}.steps p{font:600 clamp(23px,2.15vw,32px)/1.24 var(--display);letter-spacing:-.01em}
+.weeks{grid-column:1/-1;margin-top:34px}.wk{position:relative;height:44px;color:var(--ink);border-bottom:2px solid var(--ink);background:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),currentColor calc(100%/12 - 1px) calc(100%/12)) 0 100%/100% 14px no-repeat;overflow:hidden}
+.wk i{position:absolute;bottom:0;width:calc(100%/12);height:30px;background:var(--accent);transform-origin:50% 100%}.wk i:nth-child(1){left:0}.wk i:nth-child(2){left:calc(500%/12)}.wk i:nth-child(3){left:calc(1100%/12)}
+.wl{position:relative;height:28px;margin-top:8px;font-size:16px}.wl span{position:absolute}.wl span:nth-child(2){left:calc(500%/12)}.wl span:nth-child(3){right:0}
+.fee{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px clamp(28px,4vw,64px);align-items:end;margin-top:clamp(64px,8vw,120px);border-top:2px solid var(--ink);padding-top:28px}
+.fee .big{font:700 clamp(72px,8.4vw,140px)/.9 var(--display);letter-spacing:-.04em;display:block;white-space:nowrap}.fee p{font-size:clamp(18px,1.45vw,21px);line-height:1.42}.fee .big+span{display:block;margin-top:18px}
+.fee .go{grid-column:1/-1}
+
+/* proof */
+.proof{background:var(--ink);color:var(--surface)}.proof :focus-visible{outline-color:var(--surface)}
+.q1{font:700 clamp(38px,5.7vw,94px)/1.04 var(--display);letter-spacing:-.025em;max-width:16em}.q1 span{display:block;text-wrap:balance}.q1 .good{transform-origin:0 0}
+.proof cite,.by{font-style:normal;color:var(--on-ink-2);display:block;margin-top:18px}
+.pf{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:44px clamp(28px,4vw,64px);margin-top:clamp(56px,7vw,110px);align-items:end}
+.pf p{font-size:clamp(18px,1.45vw,21px);line-height:1.45}.pf>*{border-top:1px solid var(--on-ink-2);padding-top:22px;align-self:stretch}
+.hats{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-bottom:26px}.hats svg{width:100%;height:auto;overflow:visible}
+.hats path{fill:none;stroke:var(--on-ink-2);stroke-width:1.6;stroke-linejoin:round}.hats .in path{fill:var(--surface);stroke:var(--surface)}.hats .full{fill:var(--surface)!important;stroke:none!important}
+
+/* who */
+.who{background:var(--ground);border-top:2px solid var(--ink)}
+.name{position:relative;font:700 clamp(50px,12.9vw,214px)/1 var(--display);letter-spacing:-.045em;white-space:nowrap;margin-top:clamp(26px,3.4vw,52px);width:max-content}
+.gf{position:relative;display:inline-block;color:var(--ground);-webkit-text-stroke:clamp(1.5px,.16vw,2.5px) var(--ink-2);paint-order:stroke fill}.gf i{position:absolute;left:0;top:0;font-style:normal;color:var(--ink);-webkit-text-stroke:0;opacity:0}
+.name u{display:block;height:18px;margin-top:10px;text-decoration:none;color:var(--ink);background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 1%);border-top:2px solid var(--ink);transform-origin:0 0}
+.ans{font-size:clamp(22px,2.2vw,32px);line-height:1.3;margin-top:26px;font-family:var(--display);font-weight:600}
+.ppl{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:32px clamp(28px,4vw,64px);margin-top:clamp(52px,6.4vw,100px)}.ppl li{border-top:2px solid var(--ink);padding-top:16px}.ppl h3{font-size:clamp(26px,2.3vw,34px);margin-bottom:8px}.ppl p{font-size:18px;max-width:36ch}
+.qs{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:32px clamp(28px,4vw,64px);margin-top:clamp(48px,5.6vw,84px)}.qs dt{font-weight:600;margin-bottom:6px}.qs dd{color:var(--ink-2);max-width:40ch}
+
+/* contact */
+form{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 0;margin-top:clamp(28px,3.6vw,56px)}
+.f{display:flex;flex-direction:column}.f label{font-weight:600;margin-bottom:8px}.f input,.f textarea{width:100%;min-height:76px;padding:12px 18px 24px;font-size:19px;border:1px solid var(--ink-2);border-radius:6px;background:var(--marks),var(--surface);color:var(--ink);transition:border-color .16s}
+.f+.f input,.msg textarea{margin-left:0}.f textarea{min-height:178px;resize:vertical;line-height:1.5}.f input:focus,.f textarea:focus{border-color:var(--accent)}
+.f{padding-right:14px}.f.last{padding-right:0}.msg{grid-column:1/3}.err{color:var(--ink);font-weight:600;font-size:16px;min-height:0}.err:not(:empty){margin-top:8px;border-left:4px solid var(--accent);padding-left:10px}[aria-invalid]{border-width:2px!important;border-color:var(--ink)!important}
+.send{display:flex;flex-direction:column;gap:12px;padding:33px 0 0 18px;align-items:flex-start}.send [role=status]:not(:empty){font-weight:600}
+.where{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(44px,5vw,76px);gap:20px 0;font-size:18px}.where>*{padding-right:28px}.where a{display:flex;align-items:center;min-height:44px;width:max-content;max-width:100%;overflow-wrap:anywhere;font-weight:600;text-underline-offset:5px}
+footer{padding:0 var(--m) 40px;background:var(--ground)}
+.shut{position:relative;height:var(--lh);perspective:1800px;margin-bottom:30px}
+.shut .lf{position:absolute;top:0;left:0;width:33.333%;height:100%;border-radius:6px;transform-style:preserve-3d;transform-origin:0 50%;color:var(--ink);background:var(--marks),var(--surface);box-shadow:inset 0 0 0 1px var(--rule)}
+.shut .lf .lf{left:100%;width:100%}.shut .lf .lf::before{content:"";position:absolute;left:-13px;top:calc(50% - 13px);width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--ink-2) 0 3px,#D5DADE 3.5px 9px,#98A2AA 9.5px 100%);transform:translateZ(1px)}
+.shut .l3{color:var(--on-accent)!important;background:var(--marks),var(--accent)!important}
+.shut .l2{transform:rotateY(-180deg) translateZ(-1px)}.shut .l3{transform:rotateY(180deg) translateZ(2px)}
+.ft{display:grid;grid-template-columns:1fr 2fr;gap:12px 0;align-items:end}.ft .d{font-size:clamp(28px,2.6vw,40px)}.ft .note a{color:inherit}
+
+@media(max-width:999px){#menu{z-index:29;flex-direction:column;align-items:stretch;gap:0;padding:12px var(--m) 32px;background:var(--ground)}#menu a:not(.btn){font:700 30px/1.1 var(--display);min-height:64px;border-bottom:1px solid var(--rule)}#menu .btn{margin-top:22px;min-height:54px}
+  .four{grid-template-columns:1fr 1fr}.also p{grid-column:span 2}}
+@media(min-width:768px) and (max-width:999px){.lead{padding-left:22px}.jt .lk{margin-left:0}.ruler{position:relative;top:0}.jobs{scroll-margin-top:0}.job dt{position:static;opacity:1;font-size:16px;color:var(--ink-2)}}
+
+@media(max-width:767px){
+  :root{--bar:60px;--leaf:calc(100vw - 2*var(--m));--lh:58px;--marks:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 10%) 0 100%/100% 11px no-repeat,repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 2.5%) 0 100%/100% 6px no-repeat}
+  .logo{font-size:23px;line-height:1.05}
+  /* the rule stands in a zigzag, a leaf to a line */
+  .ruler{position:relative;top:0;height:calc(var(--leaf)*.55 + 76px);padding-top:14px;z-index:4}
+  .ruler h1{width:100%;height:var(--lh);font-size:calc(var(--leaf)*.098)}
+  .leaf{transform-origin:0 50%;transform:rotate(10.5deg);padding-bottom:5px}
+  .leaf .leaf{left:0}.leaf .hours{transform-origin:100% 50%;transform:rotate(-21deg);justify-content:flex-end;padding:0 13% 5px 0}.leaf .hours::before{left:auto;right:-11px}.leaf .hard{transform-origin:0 50%;transform:rotate(21deg)}
+  .leaf .leaf::before{width:22px;height:22px;top:calc(50% - 11px)}.leaf .hard::before{left:-11px}
+  @keyframes open2{from{transform:rotate(0deg)}}@keyframes open3{from{transform:rotate(0deg)}}
+  .js:not(.calm) .hard{rotate:9deg}
+  .first{display:flex;flex-direction:column;min-height:0;padding-top:0}.plate{order:0;min-height:0;height:clamp(150px,30svh,300px)}.plate img{object-position:40% 40%}
+  .lead,.calm .lead,html:not(.js) .lead{align-self:stretch;padding:18px 0 0}:is(.calm,html:not(.js)) .lead p{font-size:21px}.lead .go{margin:14px 0 6px}.lead .go .btn{width:100%}
+  .jobs{padding-top:72px;scroll-margin-top:0}.jh{display:block}.jh p{padding:14px 0 0}
+  .jt{display:block}.jt h3{margin-bottom:4px}.job dl{display:block}.job dl>div{display:grid;grid-template-columns:92px 1fr;gap:0;padding:12px 0;border-top:1px solid var(--rule);align-items:baseline}
+  .job dt{position:static;opacity:1;font-size:16px;color:var(--ink-2)}.job dd{padding-right:0;font-size:19px}.job .hp{margin:0;padding:22px 0 8px;border-top:0}.job .hp dt{color:var(--accent)}
+  .job{padding-bottom:22px}.jt .lk{margin:0}
+  .work .top,.walk,.fee,.pf,.ppl,.qs,.where,.ft{grid-template-columns:1fr}.key output{margin-left:0;width:100%}
+  .pick span{padding:8px 13px}.also p{grid-column:1/-1}
+  .view{position:relative;top:0}.floor{height:300px}.steps li{grid-template-columns:48px 1fr;padding:20px 0 34px}.steps{margin-top:32px}.walk{gap:36px}
+  .hats{gap:5px}.pf{gap:40px}
+  form{grid-template-columns:1fr;gap:20px}.f,.f.last{padding-right:0}.msg{grid-column:auto}.send{padding:0}.send .btn{width:100%}.where>*{padding-right:0}
+  .shut{height:44px}
+  .native .leaf .hard{rotate:none}
+}
+@media(max-width:767px) and (max-height:700px){.plate{height:116px}.lead{padding-top:12px}}
+/* phones: the browser runs these from the scroll, with no script */
+@media(max-width:767px) and (prefers-reduced-motion:no-preference){
+  .native .hard{animation:open3 1.2s var(--out) backwards,lift linear both!important;animation-timeline:auto,scroll(root)!important;animation-range:normal,0px 230px!important}
+  .native :where(.job .hp){animation:sw linear both;animation-timeline:view();animation-range:entry 20% cover 32%}
+  .native :where(.day){view-timeline:--day block;view-timeline-inset:0}.native :where(.shift){animation:shi linear both;animation-timeline:--day;animation-range:entry 0% cover 45%}.native :where(.call){animation:cal linear both;animation-timeline:--day;animation-range:entry 0% cover 45%}
+  .native :where(.floor img){animation:walk linear both;animation-timeline:view();animation-range:cover 10% cover 90%}
+  .native :where(.wk i){animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 32%}.native :where(.wk i:nth-child(2)){animation-range:cover 12% cover 38%}.native :where(.wk i:nth-child(3)){animation-range:cover 20% cover 46%}
+  .native :where(.q1 .good){animation:sw linear both;animation-timeline:view();animation-range:entry 20% cover 40%}
+  .native :where(.hats .full){animation:out linear both;animation-timeline:view();animation-range:cover 25% cover 50%}
+  .native :where(.gf i){animation:out linear both;animation-timeline:view();animation-range:cover 25% cover 52%}
+  .native :where(.shut .l2){animation:f2 linear both;animation-timeline:scroll(root);animation-range:calc(100% - 210px) calc(100% - 20px)}.native :where(.shut .l3){animation:f3 linear both;animation-timeline:scroll(root);animation-range:calc(100% - 320px) calc(100% - 160px)}
+}
+@keyframes lift{from{rotate:9deg}to{rotate:0deg}}@keyframes sw{from{rotate:9deg}to{rotate:0deg}}@keyframes shi{from{transform:translateX(-54%)}to{transform:none}}@keyframes cal{from{transform:translateX(-40%)}to{transform:none}}
+@keyframes walk{from{transform:scale(1)}to{transform:scale(1.3)}}@keyframes up{from{transform:scaleY(0)}to{transform:none}}@keyframes out{from{opacity:1}to{opacity:0}}
+@keyframes f2{from{transform:rotateY(0) translateZ(0)}}@keyframes f3{from{transform:rotateY(0) translateZ(0)}}
+</style>
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the page</a>
+<header class="bar wrap">
+  <a data-copy="site.link_2" class="logo" href="#top" translate="no">Goodfit &amp; Rowe</a>
+  <button data-copy-aria-label="site.button_aria_label" class="mb" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Menu"><i aria-hidden="true"></i></button>
+  <nav data-copy-aria-label="site.nav_aria_label" id="menu" data-nav aria-label="Main">
+    <a data-copy="site.link_3" href="#jobs">Jobs</a><a data-copy="site.link_4" href="#work">Looking for work</a><a data-copy="site.link_5" href="#hire">Hiring</a><a data-copy="site.link_6" href="#who">Who we are</a><a data-copy="site.link_7" href="#contact">Contact</a>
+    <a data-copy="site.button" class="btn" href="#jobs">See this week’s jobs</a>
+  </nav>
+</header>
+<main id="main">
+<!-- section:hero -->
+<section class="hero" id="top" data-section="hero" data-signature>
+  <div class="ruler"><h1><span class="leaf"><span data-copy="hero.span">The pay, </span><span class="leaf hours"><span data-copy="hero.span_2">the hours </span><span class="leaf hard"><span data-copy="hero.span_3">and the hard part.</span></span></span></span></h1></div>
+  <div class="first">
+    <div class="plate"><picture><source media="(max-width:767px)" srcset="assets/lathe-phone.webp"><img data-copy-alt="hero.img_alt" src="assets/lathe.webp" width="1800" height="1344" alt="A machinist in a dark work shirt leaning over a turret lathe in a factory" fetchpriority="high"></picture></div>
+    <div class="lead">
+      <p data-copy="hero.text">A Newcastle recruitment firm for workshops, warehouses and trades that puts the pay, the hours and the hardest part of the job in every listing.</p>
+      <div class="go"><a data-copy="hero.button" class="btn" href="#jobs" data-action="primary">See this week’s jobs</a><a data-copy="hero.link" class="lk" href="#hire">Hire someone</a></div>
+    </div>
+  </div>
+  <div class="jobs" id="jobs">
+    <div class="jh"><h2 data-copy="hero.title">Every job has a bad bit.</h2><p data-copy="hero.text_2">You’ll find out on day three or you can find out here. These are example listings, not real vacancies.</p></div>
+    <ul>
+      <li class="job"><div class="jt"><h3 data-copy="hero.heading">Maintenance fitter</h3><p data-copy="hero.text_3">Newcastle, permanent</p><a data-copy="hero.link_2" class="lk" href="#contact" data-job="Maintenance fitter, Newcastle">Ask about the fitter job</a></div>
+        <dl><div class="pay"><dt data-copy="hero.term">Pay</dt><dd data-copy="hero.detail">$48 to $54 an hour</dd></div><div><dt data-copy="hero.term_2">Hours</dt><dd data-copy="hero.detail_2">Four ten-hour days</dd></div><div class="hp"><dt data-copy="hero.term_3">Hard part</dt><dd data-copy="hero.detail_3">On call one weekend in four.</dd></div></dl></li>
+      <li class="job"><div class="jt"><h3 data-copy="hero.heading_2">Cabinetmaker</h3><p data-copy="hero.text_4">Maitland, permanent</p><a data-copy="hero.link_3" class="lk" href="#contact" data-job="Cabinetmaker, Maitland">Ask about the cabinetmaker job</a></div>
+        <dl><div class="pay"><dt data-copy="hero.term_4">Pay</dt><dd data-copy="hero.detail_4">$42 to $47 an hour</dd></div><div><dt data-copy="hero.term_5">Hours</dt><dd data-copy="hero.detail_5">7am to 3.30pm</dd></div><div class="hp"><dt data-copy="hero.term_6">Hard part</dt><dd data-copy="hero.detail_6">The first month is all kitchens.</dd></div></dl></li>
+      <li class="job"><div class="jt"><h3 data-copy="hero.heading_3">Warehouse team leader</h3><p data-copy="hero.text_5">Beresfield, permanent</p><a data-copy="hero.link_4" class="lk" href="#contact" data-job="Warehouse team leader, Beresfield">Ask about the team leader job</a></div>
+        <dl><div class="pay"><dt data-copy="hero.term_7">Pay</dt><dd data-copy="hero.detail_7">$86,000 a year</dd></div><div><dt data-copy="hero.term_8">Hours</dt><dd data-copy="hero.detail_8">5am to 1pm</dd></div><div class="hp"><dt data-copy="hero.term_9">Hard part</dt><dd data-copy="hero.detail_9">5am.</dd></div></dl></li>
+      <li class="job"><div class="jt"><h3 data-copy="hero.heading_4">Forklift driver</h3><p data-copy="hero.text_6">Beresfield, six-month contract</p><a data-copy="hero.link_5" class="lk" href="#contact" data-job="Forklift driver, Beresfield">Ask about the forklift job</a></div>
+        <dl><div class="pay"><dt data-copy="hero.term_10">Pay</dt><dd data-copy="hero.detail_10">$36 an hour</dd></div><div><dt data-copy="hero.term_11">Hours</dt><dd data-copy="hero.detail_11">Afternoons, 2pm to 10pm</dd></div><div class="hp"><dt data-copy="hero.term_12">Hard part</dt><dd data-copy="hero.detail_12">The yard floods with trucks at six.</dd></div></dl></li>
+      <li class="job"><div class="jt"><h3 data-copy="hero.heading_5">Workshop administrator</h3><p data-copy="hero.text_7">Cardiff, part-time</p><a data-copy="hero.link_6" class="lk" href="#contact" data-job="Workshop administrator, Cardiff">Ask about the administrator job</a></div>
+        <dl><div class="pay"><dt data-copy="hero.term_13">Pay</dt><dd data-copy="hero.detail_13">$38 an hour</dd></div><div><dt data-copy="hero.term_14">Hours</dt><dd data-copy="hero.detail_14">24 hours over three days</dd></div><div class="hp"><dt data-copy="hero.term_15">Hard part</dt><dd data-copy="hero.detail_15">The phone and the counter both think they come first.</dd></div></dl></li>
+    </ul>
+    <p data-copy="hero.text_8" class="jf d">We don’t list a job without its pay.</p>
+  </div>
+</section>
+<!-- /section:hero -->
+<div class="pair">
+<!-- section:work -->
+<section class="work hold" id="work" data-section="work">
+  <div class="wrap pad">
+    <div class="top"><h2 data-copy="work.title">Tell us your shift and we’ll ring around it.</h2><p data-copy="work.text">Monday to Friday, 7am to 5pm. Calls for people on shift until 7pm on Wednesday.</p></div>
+    <fieldset class="pick"><legend data-copy="work.legend">Your shift</legend>
+      <label><input type="radio" name="shiftpick" value="0" checked autocomplete="off"><span data-copy="work.span">5am to 1pm</span></label>
+      <label><input type="radio" name="shiftpick" value="1" autocomplete="off"><span data-copy="work.span_2">7am to 3.30pm</span></label>
+      <label><input type="radio" name="shiftpick" value="2" autocomplete="off"><span data-copy="work.span_3">2pm to 10pm</span></label>
+    </fieldset>
+    <div class="day" aria-hidden="true"><div class="lay shift"><div class="blk"><span data-copy="work.span_4" id="sw">5am to 1pm</span></div></div><div class="lay call"><div class="blk"></div></div></div>
+    <div class="key"><b data-copy="work.b">You’re at work</b><b data-copy="work.b_2">We can ring</b><output data-copy="work.output" id="ring">We’d ring between 1pm and 5pm.</output></div>
+    <script type="application/json" data-copy-json="work.shifts">[{"a":5,"b":13,"c":13,"d":17,"shift":"5am to 1pm","ring":"We’d ring between 1pm and 5pm."},{"a":7,"b":15.5,"c":15.5,"d":17,"shift":"7am to 3.30pm","ring":"We’d ring between 3.30pm and 5pm."},{"a":14,"b":22,"c":7,"d":14,"shift":"2pm to 10pm","ring":"We’d ring between 7am and 2pm."}]</script>
+    <ul class="four">
+      <li data-copy="work.item">A 20-minute call, at a time that suits your shift</li>
+      <li data-copy="work.item_2">The employer’s name before we send your details anywhere</li>
+      <li data-copy="work.item_3">An answer after every interview, within two working days</li>
+      <li data-copy="work.item_4">It costs you nothing</li>
+    </ul>
+    <div class="also"><p data-copy="work.text_2">We never send your details to an employer without asking you first.</p><p data-copy="work.text_3">If you need an adjustment for an interview or a trial shift, tell us and we’ll arrange it.</p></div>
+  </div>
+  <i class="dim" aria-hidden="true"></i>
+</section>
+<!-- /section:work -->
+<!-- section:hire -->
+<section class="hire over" id="hire" data-section="hire">
+  <div class="wrap pad">
+    <div class="walk">
+      <div class="view"><div class="floor"><picture><source media="(max-width:767px)" srcset="assets/floor-phone.webp"><img data-copy-alt="hire.img_alt" src="assets/floor.webp" width="1800" height="1344" loading="lazy" alt="A long factory floor with people assembling parts at a central bench"></picture></div><p data-copy="hire.text" class="note">Photos on this page are old stock pictures, not our clients’ workplaces.</p></div>
+      <div><h2 data-copy="hire.title">A visit to the workplace before we write the listing</h2>
+        <ol class="steps">
+          <li><b data-copy="hire.b">1</b><p data-copy="hire.text_2">We walk the floor with the manager and ask what made the last person leave.</p></li>
+          <li><b data-copy="hire.b_2">2</b><p data-copy="hire.text_3">We write the listing with the pay, the hours and the hard part. The manager signs it off.</p></li>
+          <li><b data-copy="hire.b_3">3</b><p data-copy="hire.text_4">We talk to everyone who applies, and send three.</p></li>
+          <li><b data-copy="hire.b_4">4</b><p data-copy="hire.text_5">They meet. Both sides hear from us within two working days.</p></li>
+          <li><b data-copy="hire.b_5">5</b><p data-copy="hire.text_6">We ring both of them at week one, week six and week twelve.</p><div class="weeks" aria-hidden="true"><div class="wk"><i></i><i></i><i></i></div><div class="wl"><span data-copy="hire.span">Week one</span><span data-copy="hire.span_2">Week six</span><span data-copy="hire.span_3">Week twelve</span></div></div></li>
+        </ol></div>
+    </div>
+    <div class="fee"><p><b data-copy="hire.b_6" class="big">14 percent</b><span data-copy="hire.span_4">of first-year base pay, invoiced on the day they start</span></p><p data-copy="hire.text_7">Three people to meet within ten working days</p><p data-copy="hire.text_8">If they leave within 12 weeks, we search again at no charge</p>
+      <div class="go"><a data-copy="hire.button" class="btn" href="#contact" data-side="hire">Hire someone</a></div></div>
+  </div>
+</section>
+<!-- /section:hire -->
+</div>
+<div class="pair">
+<!-- section:proof -->
+<section class="proof hold" id="proof" data-section="proof">
+  <div class="wrap pad">
+    <h2 data-copy="proof.title" class="sr">What people say after</h2>
+    <blockquote><p class="q1"><span data-copy="proof.span">“First ad I’ve read that told me the bad bit.</span> <span data-copy="proof.span_2" class="good">So I believed the good bit.”</span></p><cite data-copy="proof.cite">Jarrah, fitter</cite></blockquote>
+    <div class="pf">
+      <div><div class="hats" id="hats" aria-hidden="true"></div><p data-copy="proof.text">Cold-storage depot, 120 staff: we listed “it is four degrees” first. Nine people applied and the manager hired two.</p></div>
+      <p data-copy="proof.text_2">Joinery workshop, 40 staff: hired three cabinetmakers in seven weeks. All three were there a year later.</p>
+      <blockquote><p data-copy="proof.text_3">“I wanted to leave out the 5am start. Marnie wouldn’t list it.”</p><cite data-copy="proof.cite_2">Depot manager</cite></blockquote>
+    </div>
+  </div>
+  <i class="dim" aria-hidden="true"></i>
+</section>
+<!-- /section:proof -->
+<!-- section:who -->
+<section class="who over" id="who" data-section="who">
+  <div class="wrap pad">
+    <h2 data-copy="who.title">Who is Goodfit?</h2>
+    <div class="name" aria-hidden="true"><span class="gf"><span data-copy="who.span">Goodfit</span><i data-copy="who.i">Goodfit</i></span><span data-copy="who.span_2"> &amp; Rowe</span><u></u></div>
+    <p data-copy="who.text" class="ans">Nobody. It’s what we’re looking for. Rowe is real.</p>
+    <ul class="ppl">
+      <li><h3 data-copy="who.heading">Marnie Rowe</h3><p data-copy="who.text_2">Founder. Managed a fabrication workshop for nine years and hired badly for the first two.</p></li>
+      <li><h3 data-copy="who.heading_2">Kofi Lund</h3><p data-copy="who.text_3">Workshops and trades.</p></li>
+      <li><h3 data-copy="who.heading_3">Tess Arcano</h3><p data-copy="who.text_4">Warehouses and transport.</p></li>
+    </ul>
+    <dl class="qs">
+      <div><dt data-copy="who.term">What if the hard part puts people off?</dt><dd data-copy="who.detail">It does. You meet fewer people and they know what they came for.</dd></div>
+      <div><dt data-copy="who.term_2">I don’t have a resume. Can I apply?</dt><dd data-copy="who.detail_2">Yes. We’ll write one with you on the call.</dd></div>
+      <div><dt data-copy="who.term_3">Do you do labour hire?</dt><dd data-copy="who.detail_3">No. Permanent, part-time and fixed contract, all employed by you.</dd></div>
+    </dl>
+  </div>
+</section>
+<!-- /section:who -->
+</div>
+<!-- section:contact -->
+<section class="contact" id="contact" data-section="contact">
+  <div class="wrap pad" style="padding-top:clamp(24px,3vw,48px);padding-bottom:clamp(48px,5vw,80px)">
+    <h2 data-copy="contact.title">Looking for work, or hiring?</h2>
+    <form data-mail action="mailto:jobs@goodfitrowe.example">
+      <div class="f"><label data-copy="contact.label" for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error"></p></div>
+      <div class="f"><label data-copy="contact.label_2" for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="err" id="email-error"></p></div>
+      <div class="f last"><label data-copy="contact.label_3" for="shift">Your shift, if you’re on one</label><input id="shift" name="shift" type="text" autocomplete="off" aria-describedby="shift-error"><p class="err" id="shift-error"></p></div>
+      <div class="f msg"><label data-copy="contact.label_4" for="message">The job you want, or the person you need</label><textarea id="message" name="message" autocomplete="off" required aria-describedby="message-error"></textarea><p class="err" id="message-error"></p></div>
+      <div class="send"><button data-copy="contact.button" class="btn" type="submit">Write the email</button><p data-copy="contact.text" class="note">Opens your mail app with this filled in. Nothing is sent until you send it.</p><p role="status"></p></div>
+    </form>
+    <script type="application/json" data-copy-json="contact.form">{"name":"Add your name.","email":"Add an email address we can answer, like name@example.com.","message":"Tell us the job, or who you need.","fix":"One or more fields need a look.","ready":"Your mail app should open now. If it doesn’t, write to jobs@goodfitrowe.example.","subject":"From the website"}</script>
+    <div class="where"><p data-copy="contact.text_2">9 Rivetline Street, Newcastle NSW</p><p><a data-copy="contact.link" href="tel:0255507316">(02) 5550 7316</a></p><p><a data-copy="contact.link_2" href="mailto:jobs@goodfitrowe.example">jobs@goodfitrowe.example</a></p></div>
+  </div>
+</section>
+<!-- /section:contact -->
+</main>
+<footer>
+  <div class="shut" aria-hidden="true"><div class="lf l1"><div class="lf l2"><div class="lf l3"></div></div></div></div>
+  <div class="ft"><p data-copy="site.text" class="d" translate="no">Goodfit &amp; Rowe</p><p data-copy="site.text_2" class="note">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></div>
+</footer>
+<script>
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim()).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+</script>
+<script>
+(() => {
+  const T = Tailor, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  // nine hats: two stay solid, seven empty out
+  const dome = 'M4 22a16 16 0 0 1 11-14.6V13M25 13V7.4A16 16 0 0 1 36 22M15 7.4C15 5 16 4 18 4h4c2 0 3 1 3 3.4M1.5 22h37a1.5 1.5 0 0 1 0 5h-37a1.5 1.5 0 0 1 0-5Z', solid = 'M4 22a16 16 0 0 1 11-14.6C15 5 16 4 18 4h4c2 0 3 1 3 3.4A16 16 0 0 1 36 22h2.5a1.5 1.5 0 0 1 0 5h-37a1.5 1.5 0 0 1 0-5Z';
+  $('#hats').innerHTML = Array.from({ length: 9 }, (_, i) => i === 3 || i === 6 ? `<svg class="in" viewBox="0 0 40 30"><path d="${solid}"/></svg>` : `<svg viewBox="0 0 40 30"><path d="${dome}"/><path class="full" d="${solid}"/></svg>`).join('');
+  // the loose leaf rests on the words under it: as they rise with the scroll, they push it level
+  const hard = $('.hard'), ruler = $('.ruler'), lead = $('.lead p'), hero = $('.hero'); let W = 1;
+  let base = 0, rh = 0, bar = 0;
+  T.measured(() => { W = hard.offsetWidth; base = lead.getBoundingClientRect().top + scrollY; rh = ruler.offsetHeight; bar = $('.bar').offsetHeight; });
+  T.add(hero, s => { if (s.calm) return T.set(hard, 'rotate', '0deg');
+    if (s.phone) return T.set(hard, 'rotate', (9 * (1 - T.clamp(s.y / 230))).toFixed(2) + 'deg');
+    const room = base - s.y - bar - rh - 26, a = Math.min(28, Math.asin(T.clamp(room / (W * .98))) * 57.2958); T.set(hard, 'rotate', a.toFixed(2) + 'deg'); });
+  // each job's hard part swings into line under the rule
+  const swing = (el, from, a, b) => T.add(el, s => T.set(el, 'rotate', (from * (1 - T.ease(s.map(a, b)))).toFixed(2) + 'deg'));
+  $$('.job .hp').forEach(h => swing(h, 11, .98, .55));
+  swing($('.q1 .good'), 7, .95, .5);
+  // the shift slides in and pushes our call to its free side
+  const sh = $('.shift'), ca = $('.call');
+  T.add($('.day'), s => { const p = T.ease(s.map(1, .42)); T.set(sh, 'transform', `translateX(${(-54 * (1 - p)).toFixed(2)}%)`); T.set(ca, 'transform', `translateX(${(-54 * (1 - T.clamp(p * 1.08))).toFixed(2)}%)`); });
+  const S = JSON.parse($('script[data-copy-json="work.shifts"]').textContent), day = $('.day');
+  $$('[name="shiftpick"]').forEach(r => r.addEventListener('change', () => { const v = S[r.value]; for (const k of 'abcd') day.style.setProperty('--' + k, v[k]); $('#sw').textContent = v.shift; $('#ring').textContent = v.ring; }));
+  // walking the floor
+  const im = $('.floor img'); T.add($('.walk'), s => { const p = s.calm ? 0 : T.clamp((s.y - s.top + s.vh * .8) / (s.h)); T.set(im, 'transform', `scale(${(1 + p * .42).toFixed(4)})`); });
+  $$('.wk i').forEach((el, i) => T.add(el.parentElement, s => T.set(el, 'transform', `scaleY(${T.ease(s.map(.96 - i * .1, .8 - i * .1)).toFixed(3)})`)));
+  const full = $$('.hats .full'); T.add($('.hats'), s => { const p = s.map(.86, .5); full.forEach((f, i) => T.set(f, 'opacity', (1 - T.part(p, i * .11, i * .11 + .3)).toFixed(3))); });
+  const gi = $('.gf i'), u = $('.name u'); T.add($('.name'), s => { T.set(gi, 'opacity', (1 - s.map(.68, .36)).toFixed(3)); T.set(u, 'transform', `scaleX(${T.ease(s.map(1, .5)).toFixed(4)})`); });
+  // the rule folds shut at the foot of the page
+  const l2 = $('.l2'), l3 = $('.l3'); T.add($('.shut'), s => { const p = s.calm ? 1 : T.clamp(1 - (document.documentElement.scrollHeight - s.y - s.vh) / (s.vh * .42)), a = T.part(p, 0, .5), b = T.part(p, .4, .98);
+    T.set(l3, 'transform', `rotateY(${(180 * a).toFixed(1)}deg) translateZ(${(2 * a).toFixed(2)}px)`); T.set(l2, 'transform', `rotateY(${(-180 * b).toFixed(1)}deg) translateZ(${(-b).toFixed(2)}px)`); });
+  $$('[data-job]').forEach(a => a.addEventListener('click', () => { const m = $('#message'); if (!m.value.trim() || m.dataset.auto === m.value) m.dataset.auto = m.value = a.dataset.job; }));
+  // joins
+  T.rise($('.work')); T.rise($('.proof')); T.rise($('.contact'));
+  T.cover($('.work'), $('.hire')); T.cover($('.proof'), $('.who'), .35);
+})();
+</script>
+</body>
+</html>

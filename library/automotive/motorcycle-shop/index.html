@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-copy="site.title">Kickstand Union, a member-owned motorcycle shop in Brisbane</title>
+<meta data-copy-content="site.description" name="description" content="A member-owned motorcycle shop in Brisbane with six workshop bays to use, honest used bikes and people who'll show you how.">
+<meta name="theme-color" content="#1B1C1D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231B1C1D'/%3E%3Cpath d='M16 3l11.3 6.5v13L16 29 4.700 22.500v-13z' fill='%23EE5A44'/%3E%3Ccircle cx='16' cy='16' r='5.500' fill='%231B1C1D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&family=Truculenta:opsz,wdth,wght@12..72,75..125,900&display=swap" rel="stylesheet">
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+<style>
+:root{--ground:#1B1C1D;--surface:#282A2B;--ink:#EFEDE8;--ink-2:#B9B8B3;--rule:#45484A;--accent:#EE5A44;--on-accent:#1B1C1D;--paper:#EFEDE8;--on-paper:#1B1C1D;--on-paper-2:#55585A;--paper-rule:#1B1C1D;
+--display:"Truculenta","Arial Narrow",sans-serif;--body:"Chivo",Arial,sans-serif;--bar:64px;--pad:clamp(20px,3.4vw,52px);--out:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{background:var(--ground);scroll-padding-top:var(--bar)}
+body{background:var(--ground);color:var(--ink);font:400 18px/1.5 var(--body)}
+h1,h2,h3,.big{font-family:var(--display);font-weight:900;font-stretch:108%;line-height:.92;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(46px,6.4vw,98px)}
+h3{font-size:clamp(30px,2.9vw,44px);line-height:1}
+p{text-wrap:pretty}
+.soft{color:var(--ink-2)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{background:var(--accent);color:var(--on-accent);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;border:0;cursor:pointer;transition:background-color .16s var(--out),transform .16s var(--out)}
+.btn:active{transform:translateY(2px)}
+@media(hover:hover){.btn:hover{background:var(--ink)}}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:6px}
+/* bar */
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:24px;min-height:var(--bar);padding:0 0 0 var(--pad);background:var(--ground);border-bottom:2px solid var(--rule)}
+.name{font-family:var(--display);font-weight:900;font-stretch:108%;font-size:26px;line-height:1;text-decoration:none;display:flex;align-items:center;min-height:44px;margin-right:auto}
+#menu ul{display:flex;gap:4px}
+#menu a{display:flex;align-items:center;min-height:44px;padding:0 13px;font-size:16px;text-decoration:none}
+#menu a:hover,#menu a[aria-current]{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:8px}
+.bar .btn{align-self:stretch;min-height:62px}
+.mb{align-items:center;justify-content:center;width:60px;min-height:62px;background:none;border:0;border-left:2px solid var(--rule);cursor:pointer}
+.mb i,.mb i::before{display:block;width:24px;height:3px;background:var(--ink);transition:transform .18s var(--out)}
+.mb i::before{content:"";transform:translateY(8px)}
+.menu-open .mb i{transform:translateY(4px) rotate(45deg)}.menu-open .mb i::before{transform:rotate(-90deg)}
+/* a tool on its painted outline */
+.spot{position:relative;aspect-ratio:var(--r);flex:none}
+.spot .line,.spot .tool,.spot img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.line{overflow:visible;fill:none;stroke:var(--accent);stroke-width:5px;stroke-linejoin:round}
+.line path,symbol path{vector-effect:non-scaling-stroke}
+.spot img{transform-origin:50% 5%}
+/* the wall */
+.wallrun{height:178vh}
+.wall{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));min-height:560px;display:grid;grid-template-columns:56.5% 1fr 1fr;grid-template-rows:minmax(0,1fr) 27%;border-bottom:2px solid var(--rule)}
+.cell{position:relative;overflow:clip;border-left:2px solid var(--rule);display:flex;align-items:center;justify-content:center}
+.say{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2.6vh,26px);padding:20px var(--pad)}
+h1{font-size:clamp(66px,min(9.5vw,16.6vh),168px);line-height:.86}
+h1 span{display:block}
+.say p{max-width:35em;font-size:clamp(18px,1.4vw,21px)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.c1{grid-area:1/2/3/3}.c1 .spot{height:min(88%,calc(20vw*3.2))}
+.c2{grid-area:1/3/2/4}.c2 .spot{height:min(90%,calc(18vw*3.6));rotate:9deg}
+.c3{grid-area:2/3/3/4;border-top:2px solid var(--rule)}.c3 .spot{height:min(24vh,17vw);rotate:58deg}
+.c4{grid-area:2/1/3/2;border-left:0;border-top:2px solid var(--rule)}.c4 .spot{height:min(48vw,80vh);rotate:90deg}
+@keyframes hang{0%{transform:rotate(var(--sw,9deg))}28%{transform:rotate(calc(var(--sw,9deg)*-.55))}52%{transform:rotate(calc(var(--sw,9deg)*.3))}74%{transform:rotate(calc(var(--sw,9deg)*-.13))}100%{transform:none}}
+.cell .tool img{animation:hang 1.9s cubic-bezier(.4,0,.5,1) backwards}
+.c2 .tool img{--sw:-8deg;animation-delay:.12s}.c3 .tool img{--sw:12deg;animation-delay:.22s}.c4 .tool img{--sw:2.4deg;animation-delay:.05s}
+.calm .wallrun{height:auto}.calm .wall{position:relative;top:0}
+.calm .c1 .tool,.calm .c2 .tool{transform:translate(14%,-5%) rotate(3deg)}
+/* bays */
+.bays .in{display:grid;grid-template-columns:1fr 1fr;background:var(--ground)}
+.turnbox{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));background:var(--surface);overflow:clip;border-right:2px solid var(--rule)}
+.gauge{position:absolute;left:50%;top:50%;height:min(92%,46vw);aspect-ratio:1;transform:translate(-50%,-50%)}
+.gr{fill:none;stroke:var(--rule);stroke-width:4}.zero{stroke:var(--ink-2);stroke-width:12}.tk{stroke:var(--accent);stroke-width:16;opacity:0}
+.gauge .tk{opacity:.0}
+.turn{position:absolute;height:min(118vh,64vw);aspect-ratio:403/1588;left:50%;top:50%;translate:-56.6% -91.7%;transform-origin:56.6% 91.7%}
+.turn img,.turn svg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.say2{padding:clamp(72px,11vh,130px) var(--pad) 90px clamp(24px,4.4vw,72px)}
+.say2 h2{margin-bottom:22px}
+.steps{margin-top:8vh}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,2vw,34px);align-items:start;border-top:2px solid var(--rule);padding:30px 0 13vh}
+.steps .no{font-family:var(--display);font-weight:900;font-size:clamp(90px,10vw,150px);line-height:.74;color:var(--ink);min-width:.62em}
+.steps p{font-size:clamp(21px,1.75vw,26px);line-height:1.35;max-width:20em}
+.kit{border-top:2px solid var(--rule);padding-top:30px;display:grid;gap:26px}
+.kit .big{font-size:clamp(30px,3vw,44px);line-height:1.02}
+/* bikes */
+.bikes{background:var(--paper);color:var(--on-paper)}
+.bikes .top{display:grid;grid-template-columns:7fr 5fr;gap:24px 48px;align-items:end;padding:clamp(80px,12vh,140px) var(--pad) 52px}
+.sheets{display:grid;grid-template-columns:1.25fr 1fr .8fr;border-top:2px solid var(--paper-rule);border-bottom:2px solid var(--paper-rule)}
+.sheet{display:flex;flex-direction:column}.sheet+.sheet{border-left:2px solid var(--paper-rule)}
+.shot{position:relative;overflow:clip;border-bottom:2px solid var(--paper-rule)}
+.shot img{width:100%;height:100%;object-fit:cover;scale:1.08}
+.s1 .shot{height:min(40vw,640px)}.s2 .shot{height:min(32vw,512px)}.s3 .shot{height:min(24vw,384px)}
+.ring{position:absolute;fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round;overflow:visible;width:var(--d);aspect-ratio:1;left:var(--x);top:var(--y);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2)}
+.r1{--d:30%;--x:59%;--y:46%}.r2{--d:46%;--x:73%;--y:42%}.r3{--d:27%;--x:50%;--y:50%}
+.js:not(.calm):not(.native) .ring{opacity:0}.calm .r3{display:none}
+.data{padding:26px clamp(20px,2vw,32px) 34px}
+.sheet:first-child .data{padding-left:var(--pad)}
+.data h3{margin-bottom:14px}
+.data dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;border-top:2px solid var(--paper-rule);padding-top:14px}
+.data dt{color:var(--on-paper-2)}.data dd{font-weight:700}
+.price{font-family:var(--display);font-weight:900;font-size:clamp(44px,4vw,62px);line-height:1;margin:0 0 12px}
+.under{display:grid;grid-template-columns:1.25fr 1.8fr;gap:0}
+.under>div{padding:44px var(--pad) clamp(80px,12vh,130px)}
+.under blockquote .big{font-size:clamp(34px,3.6vw,56px);line-height:1}
+.under footer,.q footer{margin-top:14px}
+.under .soft{color:var(--on-paper-2)}
+.note{font-size:16px}
+/* classes */
+.six{display:grid;grid-template-columns:6fr 6fr;gap:40px;align-items:end;padding:clamp(80px,13vh,150px) var(--pad) 64px}
+.seats{display:flex;justify-content:space-between;height:min(44vh,400px)}
+.seats .spot{height:100%;flex:none}
+.seats .line{stroke-width:4px}
+.klass{display:grid;grid-template-columns:5fr 4fr 3fr;gap:24px 48px;align-items:start;padding:38px var(--pad) 44px;border-top:2px solid var(--rule)}
+.klass h3{font-size:clamp(40px,4.6vw,70px);line-height:.92}
+.klass .cost{font-family:var(--display);font-weight:900;font-size:clamp(40px,4.6vw,70px);line-height:.92}
+.q{border-top:2px solid var(--rule);padding:44px var(--pad) clamp(80px,12vh,130px)}
+.q .big{font-size:clamp(32px,3.6vw,54px);line-height:1.02;max-width:23em}
+/* join */
+.join{background:var(--surface);border-top:2px solid var(--rule)}
+.own{display:grid;grid-template-columns:5fr 7fr;gap:32px 64px;padding:clamp(80px,12vh,140px) var(--pad) 60px;align-items:center}
+.nuts{display:grid;grid-template-columns:1fr 1fr;gap:14px 0}
+.chunk{position:relative;aspect-ratio:10}.chunk svg{position:absolute;inset:0;width:100%;height:100%}
+.empty{fill:none;stroke:#6A6D6F;stroke-width:1.500}.full{fill:#A9AAA7}.mine{fill:var(--accent)}
+.deal{display:grid;grid-template-columns:7fr 5fr;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule)}
+.deal>div,.crew li{overflow:clip}.deal>div{padding:42px var(--pad) 48px}.deal>div+div{border-left:2px solid var(--rule);padding-left:clamp(24px,3vw,48px)}
+.fee{margin:clamp(34px,3.6vw,56px) 0 clamp(40px,3.8vw,58px);display:flex;align-items:flex-end;gap:16px;font-size:24px;line-height:1.1}
+.fee .big{font-size:clamp(120px,17vw,260px);line-height:.74;letter-spacing:-.02em}
+.list li{border-top:2px solid var(--rule);padding:13px 0}
+.list{margin:34px 0 30px}
+.deal h3{margin-bottom:26px}
+.crew{display:grid;grid-template-columns:repeat(3,1fr)}
+.crew li{padding:34px clamp(20px,2.400vw,36px) 48px}.crew li:first-child{padding-left:var(--pad)}.crew li+li{border-left:2px solid var(--rule)}
+.crew h3{margin-bottom:10px;font-size:clamp(26px,2.400vw,36px)}
+/* questions */
+.ask{display:grid;grid-template-columns:5fr 7fr;border-top:2px solid var(--rule)}
+.pic{position:relative;overflow:clip;min-height:640px;border-right:2px solid var(--rule)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+.ans{padding:clamp(72px,11vh,130px) var(--pad) clamp(64px,10vh,110px) clamp(24px,4.4vw,72px)}
+.ans h2{font-size:clamp(44px,5.4vw,84px)}
+.ans>p{margin-top:22px;font-size:21px}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px;margin:52px 0}
+.faq dt{font-weight:700;margin-bottom:6px}
+.rules{border-top:2px solid var(--rule);padding-top:22px}
+/* visit */
+.visit{border-top:2px solid var(--rule)}
+.addr{padding:clamp(80px,13vh,150px) var(--pad) 48px}
+.addr h2{font-size:clamp(50px,8.700vw,150px)}
+.facts{display:grid;grid-template-columns:6fr 3fr 3fr;gap:24px 48px;padding:0 var(--pad) 56px}
+.facts a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;overflow-wrap:anywhere}
+.job{border-top:2px solid var(--rule);display:grid;grid-template-columns:repeat(12,1fr)}
+.fld{padding:20px clamp(20px,2vw,30px) 14px;border-bottom:2px solid var(--rule);display:flex;flex-direction:column;gap:4px;min-width:0;border-left:0}
+.fld.why{grid-column:1/13;border-inline:0;border-top:0;margin:0;display:block;padding-inline:var(--pad)}
+.fld.n{grid-column:1/7;padding-left:var(--pad)}.fld.e{grid-column:7/13;border-left:2px solid var(--rule)}
+.fld.m{grid-column:1/9;padding-left:var(--pad)}.send{grid-column:9/13;border-left:2px solid var(--rule);border-bottom:2px solid var(--rule);padding:24px clamp(20px,2vw,30px);display:flex;flex-direction:column;gap:12px;align-items:flex-start;justify-content:center}
+.fld label,.why legend{font-weight:700}
+.why legend{padding:22px 0 0}
+.fld input:not([type=radio]),.fld textarea{width:100%;background:none;border:0;border-bottom:2px solid var(--ink-2);min-height:54px;padding:8px 0;font-size:22px;border-radius:0}
+.fld textarea{min-height:120px;resize:vertical;line-height:1.35}
+.fld [aria-invalid=true]{border-color:var(--accent)}
+.err{min-height:1.5em;font-size:16px}
+.picks{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;padding-bottom:10px}
+.picks label{position:relative;display:flex;align-items:center;min-height:48px;padding:6px 18px;border:2px solid var(--ink-2);font-weight:400;cursor:pointer}
+.picks input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.picks label:has(:checked){background:var(--ink);color:var(--ground);border-color:var(--ink);font-weight:700}
+.picks label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.home{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:2px solid var(--rule)}
+.home div.slot{height:min(74vh,660px);display:flex;align-items:center;justify-content:center;overflow:clip;padding:0 8px}
+.home .slot+.slot{border-left:2px solid var(--rule)}
+.home .spot{height:min(86%,calc(14vw*3.1))}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px;padding:24px var(--pad) 32px;font-size:16px;color:var(--ink-2)}
+.foot a{display:inline-block;padding:10px 0}
+.x{display:none}
+@media(max-width:999px){
+ .js #menu{background:var(--ground);padding:20px var(--pad)}
+ #menu ul{flex-direction:column;gap:0}#menu a{font-family:var(--display);font-weight:900;font-size:44px;min-height:76px;padding:0;border-bottom:2px solid var(--rule)}
+ .bar{gap:0}.bar .btn{padding:8px 16px;font-size:16px;text-align:center;line-height:1.15}
+ .faq{grid-template-columns:1fr}
+}
+@media(max-width:767px){
+ body{font-size:17px}
+ .wallrun{height:auto}
+ .wall{position:relative;top:0;height:auto;min-height:0;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto}
+ .say{grid-area:1/1/2/3;padding:26px 20px 24px;gap:16px}
+ h1{font-size:clamp(58px,19.4vw,84px)}
+ .c4{grid-area:2/1/3/3;height:148px}.c4 .spot{height:min(88vw,420px)}
+ .c1{grid-area:3/1/4/2;height:430px;border-left:0;border-top:2px solid var(--rule)}.c1 .spot{height:390px}
+ .c2{grid-area:3/2/4/3;height:430px;border-top:2px solid var(--rule)}.c2 .spot{height:380px;rotate:7deg}
+ .c3{display:none}
+ .bays .in{grid-template-columns:1fr}
+ .turnbox{position:relative;top:0;height:370px;border-right:0;border-bottom:2px solid var(--rule)}.gauge{height:350px}.turn{height:440px}
+ .say2{padding:48px 20px 60px}.steps{margin-top:36px}.steps li{padding:22px 0 34px;grid-template-columns:62px 1fr}.steps .no{font-size:92px}
+ .bikes .top,.six,.own,.under,.klass,.facts{grid-template-columns:1fr}
+ .bikes .top{padding:64px 20px 34px}
+ .sheets{grid-template-columns:1fr}.sheet+.sheet{border-left:0;border-top:2px solid var(--paper-rule)}
+ .s1 .shot,.s2 .shot,.s3 .shot{height:78vw}.data,.sheet:first-child .data{padding:22px 20px 34px}
+ .r1{--d:32%}.r2{--d:44%}
+ .under>div{padding:38px 20px 0}.under>div:last-child{padding-bottom:64px}
+ .six{padding:64px 20px 40px}.seats{height:170px}
+ .klass{padding:28px 20px 32px;gap:12px}.q{padding:34px 20px 64px}
+ .own{padding:64px 20px 44px}.nuts{grid-template-columns:1fr;gap:6px}
+ .deal,.crew,.ask{grid-template-columns:1fr}.deal>div,.deal>div+div{padding:34px 20px 38px}.deal>div+div,.crew li+li{border-left:0;border-top:2px solid var(--rule)}
+ .crew li,.crew li:first-child{padding:26px 20px 30px}
+ .pic{min-height:0;height:104vw;border-right:0;border-bottom:2px solid var(--rule)}
+ .ans{padding:48px 20px 60px}.faq{gap:26px;margin:38px 0}
+ .addr{padding:64px 20px 28px}.facts{padding:0 20px 40px;gap:14px}
+ .fld,.fld.n,.fld.e,.fld.m,.send{grid-column:1/13;border-left:0;padding-inline:20px}
+ .home div.slot{height:270px;padding:0}.home .spot{height:min(66vw,240px)}
+ .line,.seats .line{stroke-width:3px}.foot{padding:22px 20px 34px}
+}
+@media(max-height:700px) and (min-width:768px){h1{font-size:clamp(56px,15vh,110px)}}
+/* phones: the browser runs every move itself */
+@keyframes offUp{to{transform:translate3d(0,-118%,0) rotate(-5deg)}}
+@keyframes offDown{to{transform:translate3d(0,118%,0) rotate(4deg)}}
+@keyframes backUp{from{transform:translate3d(0,118%,0) rotate(5deg)}}
+@keyframes backDown{from{transform:translate3d(0,-118%,0) rotate(-5deg)}}
+@keyframes turnP{from{transform:rotate(-70deg)}to{transform:rotate(50deg)}}
+@keyframes close{from{transform:scale(2.1) rotate(-50deg);opacity:0}50%{opacity:1}}
+@keyframes look{0%{transform:translate(-120%,-100%);opacity:0}12%{opacity:1}36%{transform:translate(70%,-60%)}64%{transform:translate(-60%,70%)}86%{opacity:1}100%{transform:translate(90%,60%);opacity:0}}
+@keyframes lit{from{opacity:0}}
+@keyframes drift{from{transform:scale(1.14)}}
+@media(max-width:767px){
+ .native .cell{view-timeline:--c block;view-timeline-inset:0}
+ .native .cell .tool{animation:offUp linear both;animation-timeline:--c;animation-range:cover 52% cover 88%}
+ .native .c4 .tool{animation-range:cover 40% cover 84%}.native .c2 .tool{animation-name:offDown}
+ .native .turnbox{view-timeline:--t block;view-timeline-inset:0}
+ .native .turn{animation:turnP linear both;animation-timeline:--t;animation-range:entry 60% exit 30%}
+ .native .shot{view-timeline:--s block;view-timeline-inset:0}
+ .native .ring{animation:close linear both;animation-timeline:--s;animation-range:cover 34% cover 56%}
+ .native .r3{animation-name:look;animation-range:cover 26% cover 76%}
+ .native .seats{view-timeline:--six block;view-timeline-inset:0}
+ .native .seats .tool{animation:backUp linear both;animation-timeline:--six;animation-range:cover calc(16% + var(--i)*5%) cover calc(30% + var(--i)*5%)}
+ .native .full{animation:lit linear both;animation-timeline:view();animation-range:cover 12% cover 32%}
+ .native .pic{view-timeline:--p block;view-timeline-inset:0}
+ .native .pic img{animation:drift linear both;animation-timeline:--p;animation-range:cover 0% cover 70%}
+ .native .home{view-timeline:--h block;view-timeline-inset:0}
+ .native .home .tool{animation:backUp linear both;animation-timeline:--h;animation-range:entry calc(20% + var(--i)*9%) entry calc(58% + var(--i)*9%)}
+ .native .home .slot:nth-child(even) .tool{animation-name:backDown}
+}
+.seats .spot{overflow:clip;overflow-clip-margin:4px}
+</style>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the main part</a>
+<svg class="x" aria-hidden="true"><symbol id="o-large" viewBox="0 0 475 1588"><path d="M238 32L254 31L270 36L286 44L298 54L310 74L326 122L326 182L330 214L330 314L326 342L328 366L326 390L329 426L326 450L326 574L323 602L326 626L322 650L317 898L314 926L314 978L319 1014L324 1038L332 1058L365 1126L386 1158L414 1176L424 1186L441 1218L445 1234L440 1266L426 1298L426 1346L414 1418L399 1462L380 1494L370 1505L346 1524L338 1526L326 1521L317 1510L312 1498L275 1394L270 1374L274 1347L269 1344L262 1345L218 1357L209 1363L207 1374L236 1482L240 1518L232 1534L222 1544L206 1554L190 1559L170 1553L134 1529L104 1501L84 1478L64 1450L53 1430L37 1386L30 1354L35 1322L39 1310L63 1262L119 1166L132 1138L145 1102L161 1026L164 938L162 810L159 786L162 758L158 726L158 618L155 594L158 558L154 530L154 474L151 454L154 422L151 394L154 366L150 330L150 138L157 102L179 66L206 44Z"/></symbol><symbol id="o-forged" viewBox="0 0 469 1588"><path d="M222 32L238 30L254 32L270 37L286 47L301 62L312 78L321 110L322 290L318 326L318 490L314 526L314 642L310 674L310 714L314 746L310 786L308 866L310 1018L319 1066L333 1110L381 1214L419 1278L433 1314L442 1362L437 1406L432 1422L412 1462L394 1488L374 1507L338 1533L290 1555L258 1562L246 1561L234 1556L224 1546L219 1534L221 1522L253 1418L253 1398L246 1382L226 1360L210 1349L199 1346L192 1354L168 1418L157 1438L146 1448L126 1459L114 1461L102 1456L93 1446L84 1426L64 1362L55 1326L50 1254L36 1226L35 1218L44 1190L34 1162L38 1146L50 1133L62 1128L86 1123L99 1110L118 1082L132 1050L144 1014L149 986L152 962L150 626L146 590L146 446L143 418L142 218L138 186L138 154L148 102L161 78L182 53Z"/></symbol><symbol id="o-short" viewBox="0 0 523 1588"><path d="M242 32L258 30L274 32L310 44L326 53L343 70L356 98L361 114L362 150L358 182L358 262L354 294L354 478L350 506L350 610L346 638L346 738L342 770L342 950L353 1010L372 1070L427 1182L481 1274L489 1294L494 1318L494 1370L491 1386L475 1426L449 1466L426 1492L386 1523L342 1547L314 1557L294 1562L282 1560L270 1554L260 1545L255 1534L257 1514L272 1474L295 1422L298 1410L295 1398L276 1370L254 1349L218 1327L207 1328L193 1354L173 1406L154 1434L138 1445L122 1449L106 1444L97 1434L80 1398L66 1354L55 1302L53 1230L60 1206L61 1194L56 1182L37 1158L33 1146L34 1138L40 1126L50 1115L62 1108L86 1102L114 1108L124 1102L159 1042L176 982L182 938L182 830L178 798L178 702L174 670L174 562L170 530L170 362L166 326L166 122L173 98L191 68L214 47Z"/></symbol><symbol id="o-open-end" viewBox="0 0 403 1588"><path d="M222 32L238 31L250 36L274 55L298 78L317 102L332 126L346 162L346 202L340 230L326 266L303 302L293 326L283 406L290 482L290 554L286 582L286 642L282 674L286 722L286 882L282 918L282 962L286 990L283 1014L286 1038L286 1126L290 1154L291 1210L313 1270L348 1310L367 1342L373 1366L374 1394L363 1450L348 1498L337 1517L326 1523L314 1520L300 1502L293 1486L274 1422L268 1410L262 1405L242 1398L198 1398L186 1400L170 1409L159 1422L156 1434L175 1498L177 1522L172 1538L165 1550L154 1558L146 1559L134 1555L122 1546L62 1478L39 1438L30 1406L31 1390L37 1354L56 1314L96 1254L104 1226L106 1210L106 422L101 374L91 338L80 314L48 266L39 238L34 206L39 166L53 110L64 86L74 76L82 72L90 72L97 76L107 90L116 118L132 178L139 192L154 198L178 197L202 189L218 178L227 166L228 154L205 70L203 58L209 42Z"/></symbol><symbol id="o-socket" viewBox="0 0 528 1588"><path d="M330 33L358 37L390 50L428 82L452 118L464 146L476 182L478 210L472 246L465 270L452 294L426 326L406 343L378 359L366 364L334 369L329 374L326 382L326 422L322 454L322 610L319 638L321 682L318 710L318 858L320 886L318 962L320 986L319 1018L322 1046L322 1126L327 1135L350 1141L386 1160L422 1187L439 1206L461 1238L491 1302L496 1322L502 1362L495 1406L481 1450L472 1466L456 1486L434 1508L398 1522L342 1516L242 1554L222 1559L206 1559L186 1555L154 1542L130 1525L104 1502L89 1482L65 1438L44 1390L34 1358L33 1330L37 1294L54 1250L72 1223L94 1200L126 1184L142 1182L182 1188L190 1187L197 1178L198 1166L198 918L194 854L196 826L194 746L198 714L198 670L195 630L195 442L205 386L203 379L198 375L162 367L134 353L116 337L92 307L75 290L59 262L49 234L46 218L46 190L53 154L69 118L90 94L110 79L150 60L182 50L298 34Z"/></symbol></svg>
+<header class="bar">
+<a data-copy="site.link_2" class="name" href="#top">Kickstand Union</a>
+<nav data-copy-aria-label="site.nav_aria_label" id="menu" data-nav aria-label="Main"><ul><li><a data-copy="site.link_3" href="#bays">Bays</a></li><li><a data-copy="site.link_4" href="#bikes">Used bikes</a></li><li><a data-copy="site.link_5" href="#classes">Classes</a></li><li><a data-copy="site.link_6" href="#join">Join</a></li><li><a data-copy="site.link_7" href="#visit">Visit</a></li></ul></nav>
+<a data-copy="site.button" class="btn" href="#form">Join the Union</a>
+<button data-copy-aria-label="site.button_aria_label" class="mb" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Menu"><i aria-hidden="true"></i></button>
+</header>
+<main id="main">
+<!-- section:hero -->
+<section id="top" class="wallrun" data-section="hero" data-signature>
+<div class="wall">
+<div class="say">
+<h1><span data-copy="hero.span">Your bike.</span> <span data-copy="hero.span_2">Our tools.</span> <span data-copy="hero.span_3">Get in here.</span></h1>
+<p data-copy="hero.text">A member-owned motorcycle shop in Brisbane with six workshop bays to use, honest used bikes and people who'll show you how.</p>
+<div class="acts"><a data-copy="hero.button" class="btn" data-action="primary" href="#form">Join the Union</a><a data-copy="hero.link" class="link" href="#bikes">See the used bikes</a></div>
+</div>
+<div class="cell c1" data-out="up"><div class="spot " style="--r:469/1588"><svg class="line" viewBox="0 0 469 1588" aria-hidden="true"><use href="#o-forged"/></svg><div class="tool"><img src="assets/spanner-forged.webp" srcset="assets/spanner-forged-phone.webp 183w, assets/spanner-forged.webp 384w" sizes="(max-width:767px) 150px, 400px" width="469" height="1588" alt="" decoding="async"></div></div></div>
+<div class="cell c2" data-out="down"><div class="spot " style="--r:403/1588"><svg class="line" viewBox="0 0 403 1588" aria-hidden="true"><use href="#o-open-end"/></svg><div class="tool"><img src="assets/spanner-open-end.webp" srcset="assets/spanner-open-end-phone.webp 157w, assets/spanner-open-end.webp 330w" sizes="(max-width:767px) 150px, 400px" width="403" height="1588" alt="" decoding="async"></div></div></div>
+<div class="cell c3" data-out="up"><div class="spot " style="--r:528/1588"><svg class="line" viewBox="0 0 528 1588" aria-hidden="true"><use href="#o-socket"/></svg><div class="tool"><img src="assets/spanner-socket.webp" srcset="assets/spanner-socket-phone.webp 206w, assets/spanner-socket.webp 432w" sizes="(max-width:767px) 150px, 400px" width="528" height="1588" alt="" decoding="async"></div></div></div>
+<div class="cell c4" data-out="up"><div class="spot " style="--r:475/1588"><svg class="line" viewBox="0 0 475 1588" aria-hidden="true"><use href="#o-large"/></svg><div class="tool"><img src="assets/spanner-large.webp" srcset="assets/spanner-large-phone.webp 185w, assets/spanner-large.webp 389w" sizes="(max-width:767px) 150px, 400px" width="475" height="1588" alt="" decoding="async"></div></div></div>
+</div>
+</section>
+<!-- /section:hero -->
+<div class="pair">
+<!-- section:bays -->
+<section id="bays" class="bays hold" data-section="bays">
+<div class="in">
+<div class="turnbox"><svg class="gauge" viewBox="-500 -500 1000 1000" aria-hidden="true"><circle r="402" class="gr"/><circle r="150" fill="#3A3D3F"/><circle r="150" fill="none" stroke="#55585A" stroke-width="5"/><circle r="126" fill="#45484A"/><circle r="126" fill="none" stroke="#6E7170" stroke-width="4"/><line x1="0" y1="-430" x2="0" y2="-372" class="zero"/><line class="tk t0" x1="0" y1="-430" x2="0" y2="-372" transform="rotate(60)"/><line class="tk t1" x1="0" y1="-430" x2="0" y2="-372" transform="rotate(120)"/><line class="tk t2" x1="0" y1="-430" x2="0" y2="-372" transform="rotate(180)"/><line class="tk t3" x1="0" y1="-430" x2="0" y2="-372" transform="rotate(240)"/></svg><div class="turn"><svg class="bolt" viewBox="0 0 403 1588" aria-hidden="true"><path d="M308.0 1478.2L248.8 1536.4L168.8 1514.2L148.0 1433.8L207.2 1375.6L287.2 1397.8Z" fill="#A4A6A3"/><path d="M300.3 1476.0L246.8 1528.6L174.5 1508.6L155.7 1436.0L209.2 1383.4L281.5 1403.4Z" fill="#C6C7C2"/><circle cx="228" cy="1456" r="57" fill="#DAD9D3"/><circle cx="228" cy="1456" r="60" fill="none" stroke="#7B7D7C" stroke-width="3"/><path d="M200 1440l56 32M204 1478l48-44" stroke="#8C8E8D" stroke-width="5"/></svg><img data-copy-alt="bays.img_alt" src="assets/spanner-open-end.webp" srcset="assets/spanner-open-end-phone.webp 157w, assets/spanner-open-end.webp 330w" sizes="(max-width:767px) 112px, 330px" width="403" height="1588" alt="An open-ended spanner on a bolt" loading="lazy" decoding="async"></div></div>
+<div class="say2">
+<h2 data-copy="bays.title">Six bays, and every tool on the wall.</h2>
+<p data-copy="bays.text" class="soft">A staff mechanic is on the floor whenever the bays are open.</p>
+<ol class="steps">
+<li><span data-copy="bays.span" class="no" aria-hidden="true">1</span><p data-copy="bays.text_2">Do the one-hour induction. It's free, and nobody uses a lift without it.</p></li>
+<li><span data-copy="bays.span_2" class="no" aria-hidden="true">2</span><p data-copy="bays.text_3">Book a bay and roll in.</p></li>
+<li><span data-copy="bays.span_3" class="no" aria-hidden="true">3</span><p data-copy="bays.text_4">Get stuck. Ask. Someone will wander over whether you ask or not.</p></li>
+<li><span data-copy="bays.span_4" class="no" aria-hidden="true">4</span><p data-copy="bays.text_5">Wipe the tools, put them back on their outlines, ride home.</p></li>
+</ol>
+<div class="kit"><p data-copy="bays.text_6" class="big">You can fix more than you think. You can also strip a thread. We've got a kit for that.</p></div>
+</div>
+</div>
+<i class="dim" aria-hidden="true"></i>
+</section>
+<!-- /section:bays -->
+<!-- section:bikes -->
+<section id="bikes" class="bikes over" data-section="bikes">
+<div class="top"><h2 data-copy="bikes.title">Honest used bikes, faults first.</h2><p data-copy="bikes.text">Every used bike comes with a written fault sheet and a three-month guarantee on engine and gearbox.</p></div>
+<div class="sheets">
+<article class="sheet s1"><div class="shot"><img data-copy-alt="bikes.img_alt" src="assets/bike-twin.webp" srcset="assets/bike-twin-phone.webp 640w, assets/bike-twin.webp 950w" sizes="(max-width:767px) 92vw, 460px" width="950" height="950" alt="Close view of an air-cooled twin engine" loading="lazy" decoding="async"><svg class="ring r1" viewBox="0 0 200 200" aria-hidden="true"><path d="M104 12C52 8 10 48 12 102c2 50 44 88 94 86 50-2 84-44 82-92C186 50 150 14 92 20"/></svg></div><div class="data"><p data-copy="bikes.text_2" class="price">$6,900</p><h3 data-copy="bikes.heading">1980s air-cooled twin</h3><dl><dt data-copy="bikes.term">Engine</dt><dd data-copy="bikes.detail">650 cc</dd><dt data-copy="bikes.term_2">Faults</dt><dd data-copy="bikes.detail_2">Weeps a little oil, seat <span style="white-space:nowrap">re-covered</span>.</dd></dl></div></article>
+<article class="sheet s2"><div class="shot"><img data-copy-alt="bikes.img_alt_2" src="assets/bike-tourer.webp" srcset="assets/bike-tourer-phone.webp 640w, assets/bike-tourer.webp 860w" sizes="(max-width:767px) 92vw, 460px" width="860" height="860" alt="The left pannier and seat of a touring motorcycle" loading="lazy" decoding="async"><svg class="ring r2" viewBox="0 0 200 200" aria-hidden="true"><path d="M104 12C52 8 10 48 12 102c2 50 44 88 94 86 50-2 84-44 82-92C186 50 150 14 92 20"/></svg></div><div class="data"><p data-copy="bikes.text_3" class="price">$5,400</p><h3 data-copy="bikes.heading_2">1990s tourer</h3><dl><dt data-copy="bikes.term_3">Engine</dt><dd data-copy="bikes.detail_3">900 cc</dd><dt data-copy="bikes.term_4">Faults</dt><dd data-copy="bikes.detail_4">Scratched left pannier, heavy clutch.</dd></dl></div></article>
+<article class="sheet s3"><div class="shot"><img data-copy-alt="bikes.img_alt_3" src="assets/bike-single.webp" srcset="assets/bike-single-phone.webp 640w, assets/bike-single.webp 700w" sizes="(max-width:767px) 92vw, 460px" width="700" height="700" alt="A motorcycle leaning on its kickstand" loading="lazy" decoding="async"><svg class="ring r3" viewBox="0 0 200 200" aria-hidden="true"><path d="M104 12C52 8 10 48 12 102c2 50 44 88 94 86 50-2 84-44 82-92C186 50 150 14 92 20"/></svg></div><div class="data"><p data-copy="bikes.text_4" class="price">$4,200</p><h3 data-copy="bikes.heading_3">2010s learner-friendly single</h3><dl><dt data-copy="bikes.term_5">Engine</dt><dd data-copy="bikes.detail_5">300 cc</dd><dt data-copy="bikes.term_6">Faults</dt><dd data-copy="bikes.detail_6">None we can find. We looked.</dd></dl></div></article>
+</div>
+<div class="under"><div><p data-copy="bikes.text_5" class="note soft">The bikes in these photos are stand-ins, not the ones for sale. The rings show where we'd look.</p></div><div><blockquote><p data-copy="bikes.text_6" class="big">"The sheet listed more faults than I'd found. So I bought it."</p><footer data-copy="bikes.footer" class="soft">Nikhil V.</footer></blockquote></div></div>
+</section>
+<!-- /section:bikes -->
+</div>
+<!-- section:classes -->
+<section id="classes" class="classes" data-section="classes">
+<div class="in2">
+<div class="six"><h2 data-copy="classes.title">Two classes. Six people in each.</h2><div class="seats" aria-hidden="true"><div class="spot"  style="--i:0;--r:523/1588"><svg class="line" viewBox="0 0 523 1588" aria-hidden="true"><use href="#o-short"/></svg><div class="tool"><img src="assets/spanner-short.webp" srcset="assets/spanner-short-phone.webp 204w, assets/spanner-short.webp 428w" sizes="(max-width:767px) 150px, 400px" width="523" height="1588" alt="" loading=lazy decoding="async"></div></div><div class="spot"  style="--i:1;--r:523/1588"><svg class="line" viewBox="0 0 523 1588" aria-hidden="true"><use href="#o-short"/></svg><div class="tool"><img src="assets/spanner-short.webp" srcset="assets/spanner-short-phone.webp 204w, assets/spanner-short.webp 428w" sizes="(max-width:767px) 150px, 400px" width="523" height="1588" alt="" loading=lazy decoding="async"></div></div><div class="spot"  style="--i:2;--r:523/1588"><svg class="line" viewBox="0 0 523 1588" aria-hidden="true"><use href="#o-short"/></svg><div class="tool"><img src="assets/spanner-short.webp" srcset="assets/spanner-short-phone.webp 204w, assets/spanner-short.webp 428w" sizes="(max-width:767px) 150px, 400px" width="523" height="1588" alt="" loading=lazy decoding="async"></div></div><div class="spot"  style="--i:3;--r:523/1588"><svg class="line" viewBox="0 0 523 1588" aria-hidden="true"><use href="#o-short"/></svg><div class="tool"><img src="assets/spanner-short.webp" srcset="assets/spanner-short-phone.webp 204w, assets/spanner-short.webp 428w" sizes="(max-width:767px) 150px, 400px" width="523" height="1588" alt="" loading=lazy decoding="async"></div></div><div class="spot"  style="--i:4;--r:523/1588"><svg class="line" viewBox="0 0 523 1588" aria-hidden="true"><use href="#o-short"/></svg><div class="tool"><img src="assets/spanner-short.webp" srcset="assets/spanner-short-phone.webp 204w, assets/spanner-short.webp 428w" sizes="(max-width:767px) 150px, 400px" width="523" height="1588" alt="" loading=lazy decoding="async"></div></div><div class="spot"  style="--i:5;--r:523/1588"><svg class="line" viewBox="0 0 523 1588" aria-hidden="true"><use href="#o-short"/></svg><div class="tool"><img src="assets/spanner-short.webp" srcset="assets/spanner-short-phone.webp 204w, assets/spanner-short.webp 428w" sizes="(max-width:767px) 150px, 400px" width="523" height="1588" alt="" loading=lazy decoding="async"></div></div></div></div>
+<article class="klass"><h3 data-copy="classes.heading">First Service</h3><div><p data-copy="classes.text">Oil, chain, brakes and tyres.</p><p data-copy="classes.text_2" class="soft">First Sunday of the month, 9am to noon. Taught by Tavita Leota.</p></div><div><p data-copy="classes.text_3" class="cost">$95</p><p data-copy="classes.text_4">Members $70</p></div></article>
+<article class="klass"><h3 data-copy="classes.heading_2">Buying Used</h3><div><p data-copy="classes.text_5">How to look at a bike without being charmed.</p><p data-copy="classes.text_6" class="soft">Third Sunday of the month, 9am to 11am.</p></div><div><p data-copy="classes.text_7" class="cost">$40</p><p data-copy="classes.text_8">Members free</p></div></article>
+<blockquote class="q"><p data-copy="classes.text_9" class="big">"First bike, first oil change, first time anyone in a bike shop asked what I thought."</p><footer data-copy="classes.footer" class="soft">Tess O.</footer></blockquote>
+</div>
+</section>
+<!-- /section:classes -->
+<!-- section:join -->
+<section id="join" class="join" data-section="join">
+<div class="in2">
+<div class="own"><h2 data-copy="join.title">118 members own the place.</h2><div class="nuts" aria-hidden="true"><div class="chunk"><svg viewBox="0 0 400 40" class="empty"><path d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5Z"/></svg><svg viewBox="0 0 400 40" class="full"><path fill-rule="evenodd" d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM27 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM67 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM107 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM147 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM187 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM227 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM267 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM307 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM347 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5ZM387 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0Z"/></svg></div><div class="chunk"><svg viewBox="0 0 400 40" class="empty"><path d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5Z"/></svg><svg viewBox="0 0 400 40" class="full"><path fill-rule="evenodd" d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM27 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM67 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM107 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM147 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM187 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM227 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM267 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM307 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM347 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5ZM387 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0Z"/></svg></div><div class="chunk"><svg viewBox="0 0 400 40" class="empty"><path d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5Z"/></svg><svg viewBox="0 0 400 40" class="full"><path fill-rule="evenodd" d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM27 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM67 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM107 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM147 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM187 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM227 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM267 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM307 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM347 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5ZM387 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0Z"/></svg></div><div class="chunk"><svg viewBox="0 0 400 40" class="empty"><path d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5Z"/></svg><svg viewBox="0 0 400 40" class="full"><path fill-rule="evenodd" d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM27 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM67 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM107 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM147 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM187 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM227 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM267 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM307 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM347 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5ZM387 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0Z"/></svg></div><div class="chunk"><svg viewBox="0 0 400 40" class="empty"><path d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5Z"/></svg><svg viewBox="0 0 400 40" class="full"><path fill-rule="evenodd" d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM27 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM67 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM107 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM147 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM187 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM227 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM267 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM307 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM347 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5ZM387 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0Z"/></svg></div><div class="chunk"><svg viewBox="0 0 400 40" class="empty"><path d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5Z"/></svg><svg viewBox="0 0 400 40" class="full"><path fill-rule="evenodd" d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM27 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM67 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM107 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM147 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM187 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM227 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM267 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM307 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM347 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5ZM387 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0Z"/></svg></div><div class="chunk"><svg viewBox="0 0 400 40" class="empty"><path d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5Z"/></svg><svg viewBox="0 0 400 40" class="full"><path fill-rule="evenodd" d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM27 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM67 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM107 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM147 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM187 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM227 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM267 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM307 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM347 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5ZM387 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0Z"/></svg></div><div class="chunk"><svg viewBox="0 0 400 40" class="empty"><path d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5Z"/></svg><svg viewBox="0 0 400 40" class="full"><path fill-rule="evenodd" d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM27 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM67 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM107 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM147 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM187 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM227 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM307 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM347 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5ZM387 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0Z"/><path class="mine" d="M273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM267 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0Z"/></svg></div><div class="chunk"><svg viewBox="0 0 400 40" class="empty"><path d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5Z"/></svg><svg viewBox="0 0 400 40" class="full"><path fill-rule="evenodd" d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM27 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM67 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM107 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM147 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM187 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM227 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM267 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM307 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM347 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5ZM387 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0Z"/></svg></div><div class="chunk"><svg viewBox="0 0 400 40" class="empty"><path d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5Z"/></svg><svg viewBox="0 0 400 40" class="full"><path fill-rule="evenodd" d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM27 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM67 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM107 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM147 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM187 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM227 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM267 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM307 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM347 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5ZM387 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0Z"/></svg></div><div class="chunk"><svg viewBox="0 0 400 40" class="empty"><path d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5Z"/></svg><svg viewBox="0 0 400 40" class="full"><path fill-rule="evenodd" d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM27 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM67 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM107 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM147 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM187 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM227 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM267 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM307 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM353.0 27.5L340.0 35.0L327.0 27.5L327.0 12.5L340.0 5.0L353.0 12.5ZM347 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM393.0 27.5L380.0 35.0L367.0 27.5L367.0 12.5L380.0 5.0L393.0 12.5ZM387 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0Z"/></svg></div><div class="chunk"><svg viewBox="0 0 400 40" class="empty"><path d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5Z"/></svg><svg viewBox="0 0 400 40" class="full"><path fill-rule="evenodd" d="M33.0 27.5L20.0 35.0L7.0 27.5L7.0 12.5L20.0 5.0L33.0 12.5ZM27 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM73.0 27.5L60.0 35.0L47.0 27.5L47.0 12.5L60.0 5.0L73.0 12.5ZM67 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM113.0 27.5L100.0 35.0L87.0 27.5L87.0 12.5L100.0 5.0L113.0 12.5ZM107 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM153.0 27.5L140.0 35.0L127.0 27.5L127.0 12.5L140.0 5.0L153.0 12.5ZM147 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM193.0 27.5L180.0 35.0L167.0 27.5L167.0 12.5L180.0 5.0L193.0 12.5ZM187 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM233.0 27.5L220.0 35.0L207.0 27.5L207.0 12.5L220.0 5.0L233.0 12.5ZM227 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM273.0 27.5L260.0 35.0L247.0 27.5L247.0 12.5L260.0 5.0L273.0 12.5ZM267 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0ZM313.0 27.5L300.0 35.0L287.0 27.5L287.0 12.5L300.0 5.0L313.0 12.5ZM307 20a7 7 0 1 0-14 0a7 7 0 1 0 14 0Z"/></svg></div></div></div>
+<div class="deal"><div><h3 data-copy="join.heading">Membership</h3><p class="fee"><span data-copy="join.span" class="big">$45</span><span data-copy="join.span_2">a month</span></p><ul class="list"><li data-copy="join.item">Two bay sessions a month, three hours each</li><li data-copy="join.item_2">Extra sessions, $25</li><li data-copy="join.item_3">Every tool on the wall</li><li data-copy="join.item_4">One vote, same as everyone else</li></ul><a data-copy="join.button" class="btn" href="#form">Join the Union</a><p data-copy="join.text" class="soft" style="margin-top:22px">Leave the membership any month. No fee, no phone call.</p></div>
+<div><h3 data-copy="join.heading_2">Not a member</h3><ul class="list"><li data-copy="join.item_5">One bay session, three hours, $50</li><li data-copy="join.item_6">We do the work: $110 an hour, quoted first</li></ul><p data-copy="join.text_2" class="soft">Members meet twice a year to vote on prices, tools and what to do with any surplus.</p><blockquote style="margin-top:44px"><p data-copy="join.text_3" class="big" style="font-size:clamp(28px,2.6vw,40px);line-height:1.04">"Walked in to buy a chain. Now I'm on the biscuit committee."</p><footer data-copy="join.footer" class="soft" style="margin-top:14px">Shaz D.</footer></blockquote></div></div>
+<ul class="crew"><li><h3 data-copy="join.heading_3">Bernadette "Bernie" Kovac</h3><p data-copy="join.text_4" class="soft">Workshop manager. Started the Union with eleven mates and one lift.</p></li><li><h3 data-copy="join.heading_4">Tavita Leota</h3><p data-copy="join.text_5" class="soft">Mechanic. Teaches First Service.</p></li><li><h3 data-copy="join.heading_5">Jules Arkwright</h3><p data-copy="join.text_6" class="soft">Finds, fixes and sells the used bikes.</p></li></ul>
+</div>
+</section>
+<!-- /section:join -->
+<!-- section:questions -->
+<section id="questions" class="ask" data-section="questions">
+<div class="pic"><img data-copy-alt="questions.img_alt" src="assets/rider.webp" srcset="assets/rider-phone.webp 640w, assets/rider.webp 1300w" sizes="(max-width:767px) 100vw, 600px" width="1300" height="1333" alt="A rider seen from the side in an open-face helmet with a mirrored visor" loading="lazy" decoding="async"></div>
+<div class="ans"><h2 data-copy="questions.title">Wash your hands before you touch the biscuits.</h2><p data-copy="questions.text">No bouncers, no leather test, no quiz about your first bike.</p>
+<dl class="faq"><div><dt data-copy="questions.term">I know nothing. Is that all right?</dt><dd data-copy="questions.detail" class="soft">Yes. Start with First Service. Half the people in the shop started there.</dd></div><div><dt data-copy="questions.term_2">Can I test ride a bike?</dt><dd data-copy="questions.detail_2" class="soft">Yes, with the right licence for it, proper gear and a signed form.</dd></div><div><dt data-copy="questions.term_3">Do you sell new bikes?</dt><dd data-copy="questions.detail_3" class="soft">No. Used only, usually about ten on the floor.</dd></div><div><dt data-copy="questions.term_4">Can I leave my bike mid-job?</dt><dd data-copy="questions.detail_4" class="soft">For up to seven days, $5 a day. After that it starts to look like ours.</dd></div></dl>
+<p data-copy="questions.text_2" class="rules">Eye protection and closed shoes in the workshop. No drinking before or during a session.</p></div>
+</section>
+<!-- /section:questions -->
+<!-- section:visit -->
+<section id="visit" class="visit" data-section="visit">
+<div class="in2">
+<div class="addr"><h2 data-copy="visit.title">63 Sprocket Street, Brisbane</h2></div>
+<div class="facts"><p data-copy="visit.text">Wednesday to Friday, 10am to 8pm. Saturday and Sunday, 8am to 4pm. Closed Monday and Tuesday.</p><p><a data-copy="visit.link" href="tel:0755504419">(07) 5550 4419</a></p><p><a data-copy="visit.link_2" href="mailto:oi@kickstandunion.example">oi@kickstandunion.example</a></p></div>
+<form id="form" class="job" data-mail action="mailto:oi@kickstandunion.example">
+<fieldset class="fld why"><legend data-copy="visit.legend">What are you after?</legend><div class="picks"><label for="w1"><input type="radio" id="w1" name="reason" value="Join the Union" checked><span data-copy="visit.span">Join the Union</span></label><label for="w2"><input type="radio" id="w2" name="reason" value="Book a bay"><span data-copy="visit.span_2">Book a bay</span></label><label for="w3"><input type="radio" id="w3" name="reason" value="A used bike"><span data-copy="visit.span_3">A used bike</span></label><label for="w4"><input type="radio" id="w4" name="reason" value="A class"><span data-copy="visit.span_4">A class</span></label></div></fieldset>
+<div class="fld n"><label data-copy="visit.label" for="name">Name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error"></p></div>
+<div class="fld e"><label data-copy="visit.label_2" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="err" id="email-error"></p></div>
+<div class="fld m"><label data-copy="visit.label_3" for="message">Your bike, and what it needs</label><textarea id="message" name="message" rows="3" required aria-describedby="message-error"></textarea><p class="err" id="message-error"></p></div>
+<div class="send"><button data-copy="visit.button" class="btn" type="submit">Write the email</button><p data-copy="visit.text_2" class="note soft">Opens your mail app. Nothing is sent until you send it.</p><p class="note" role="status"></p><p data-copy="visit.text_3" class="note">Or <a href="https://kickstandunion.example/join">join online</a>.</p></div>
+</form>
+<script type="application/json" data-copy-json="visit.form">{"name":"Tell us your name.","email":"We need an email address that works.","message":"Tell us a little about the bike. No bike yet? Say that.","fix":"One more thing to fix above.","ready":"Your mail app should be open. If not, write to the address above.","subject":"Kickstand Union"}</script>
+<div class="home" aria-hidden="true"><div class="slot" style="--i:0"><div class="spot " style="--r:403/1588"><svg class="line" viewBox="0 0 403 1588" aria-hidden="true"><use href="#o-open-end"/></svg><div class="tool"><img src="assets/spanner-open-end.webp" srcset="assets/spanner-open-end-phone.webp 157w, assets/spanner-open-end.webp 330w" sizes="(max-width:767px) 150px, 400px" width="403" height="1588" alt="" loading=lazy decoding="async"></div></div></div><div class="slot" style="--i:1"><div class="spot " style="--r:475/1588"><svg class="line" viewBox="0 0 475 1588" aria-hidden="true"><use href="#o-large"/></svg><div class="tool"><img src="assets/spanner-large.webp" srcset="assets/spanner-large-phone.webp 185w, assets/spanner-large.webp 389w" sizes="(max-width:767px) 150px, 400px" width="475" height="1588" alt="" loading=lazy decoding="async"></div></div></div><div class="slot" style="--i:2"><div class="spot " style="--r:528/1588"><svg class="line" viewBox="0 0 528 1588" aria-hidden="true"><use href="#o-socket"/></svg><div class="tool"><img src="assets/spanner-socket.webp" srcset="assets/spanner-socket-phone.webp 206w, assets/spanner-socket.webp 432w" sizes="(max-width:767px) 150px, 400px" width="528" height="1588" alt="" loading=lazy decoding="async"></div></div></div><div class="slot" style="--i:3"><div class="spot " style="--r:469/1588"><svg class="line" viewBox="0 0 469 1588" aria-hidden="true"><use href="#o-forged"/></svg><div class="tool"><img src="assets/spanner-forged.webp" srcset="assets/spanner-forged-phone.webp 183w, assets/spanner-forged.webp 384w" sizes="(max-width:767px) 150px, 400px" width="469" height="1588" alt="" loading=lazy decoding="async"></div></div></div><div class="slot" style="--i:4"><div class="spot " style="--r:523/1588"><svg class="line" viewBox="0 0 523 1588" aria-hidden="true"><use href="#o-short"/></svg><div class="tool"><img src="assets/spanner-short.webp" srcset="assets/spanner-short-phone.webp 204w, assets/spanner-short.webp 428w" sizes="(max-width:767px) 150px, 400px" width="523" height="1588" alt="" loading=lazy decoding="async"></div></div></div></div>
+</div>
+</section>
+<!-- /section:visit -->
+</main>
+<footer class="foot"><p data-copy="site.text">Kickstand Union</p><p data-copy="site.text_2">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>.</p></footer>
+<script>
+(() => {
+  const T = Tailor, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const io = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const tf = (el, v) => T.set(el, 'transform', v);
+  // signature: each tool lifts off its hook and leaves its outline behind
+  const cells = $$('.cell').map(c => ({ c, t: $('.tool', c), img: $('img', c), up: c.dataset.out === 'up' ? -1 : 1, a: 0, v: 0, target: 0 }));
+  const order = [1, 0, 3, 2];
+  T.add($('.wallrun'), s => { if (s.calm) { cells.forEach(o => tf(o.t, '')); return; }
+    const q = s.phone ? 0 : s.pin;
+    cells.forEach((o, i) => { const k = order.indexOf(i), p = io(T.part(q, .06 + k * .16, .44 + k * .16));
+      tf(o.t, p ? `translate3d(${(Math.sin(p * Math.PI) * 5).toFixed(2)}%,${(o.up * p * 128).toFixed(2)}%,0) rotate(${(o.up * -1 * Math.sin(p * 2.6) * 7).toFixed(2)}deg)` : ''); }); });
+  // the pointer sets a tool swinging on its hook
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    cells.forEach(o => o.c.addEventListener('pointermove', e => { o.v += Math.max(-40, Math.min(40, e.movementX)) * -.9; }));
+    T.tick($('.wallrun'), dt => cells.forEach(o => { if (!o.v && !o.a) return; o.v += (-90 * o.a - 3.2 * o.v) * dt; o.a = Math.max(-13, Math.min(13, o.a + o.v * dt)); if (Math.abs(o.v) < .05 && Math.abs(o.a) < .02) o.v = o.a = 0; T.set(o.img, 'rotate', o.a ? o.a.toFixed(2) + 'deg' : ''); }));
+  }
+  // one flat of the bolt for each step
+  const turn = $('.turn'), lis = $$('.steps li'), tk = $$('.tk'); let at = [];
+  T.measured(() => { const top = $('#bays').offsetTop + ($('.pair').offsetTop || 0); at = lis.map(l => { let y = 0; for (let e = l; e; e = e.offsetParent) y += e.offsetTop; return y; }); });
+  T.add($('#bays'), s => { let deg = 0; at.forEach((y, i) => { const p = s.calm ? 1 : T.part(s.y + s.vh * .74, y, y + s.vh * .34); deg += 60 * io(p); T.set(tk[i], 'opacity', p >= 1 ? '1' : '0'); }); tf(turn, `rotate(${(deg - 74).toFixed(2)}deg)`); });
+  // rings close on the faults; the third looks around and gives up
+  const seek = [[-1.3, -1.1], [.9, -.7], [-.8, .8], [1.1, .7]];
+  $$('.shot').forEach((el, n) => { const r = $('.ring', el), im = $('img', el);
+    T.add(el, s => { if (s.calm) { T.set(r, 'opacity', '1'); return; } const m = s.map(1, -.2);
+      tf(im, `translate3d(0,${((m - .5) * -6).toFixed(2)}%,0)`);
+      if (n < 2) { const p = T.ease(T.part(m, .3, .56)); T.set(r, 'opacity', Math.min(1, p * 2).toFixed(3)); tf(r, `scale(${(2 - p).toFixed(3)}) rotate(${((1 - p) * -60).toFixed(1)}deg)`); }
+      else { const p = T.part(m, .26, .84), k = Math.min(2.999, p * 3), i = k | 0, f = io(k - i), a = seek[i], b = seek[i + 1]; T.set(r, 'opacity', Math.min(1, p * 9, (1 - p) * 7).toFixed(3)); tf(r, `translate(${((a[0] + (b[0] - a[0]) * f) * 100).toFixed(1)}%,${((a[1] + (b[1] - a[1]) * f) * 100).toFixed(1)}%)`); } }); });
+  // tools go back on their outlines
+  const back = (box, tools, a, b, step) => T.add(box, s => { const m = s.map(a, b); tools.forEach((t, i) => { const n = tools.length, p = T.ease(T.part(m, i * step, 1 - (n - 1 - i) * step)); const d = i % 2 ? -1 : 1;
+    tf(t, s.calm || p === 1 ? '' : `translate3d(0,${((1 - p) * 116 * d).toFixed(2)}%,0) rotate(${((1 - p) * 6 * d).toFixed(2)}deg)`); }); });
+  back($('.seats'), $$('.seats .tool'), .98, .34, .12);
+  back($('.home'), $$('.home .tool'), .92, .26, .12);
+  // the nuts fill, row by row
+  const full = $$('.full');
+  T.add($('.nuts'), s => { const m = s.map(.95, .3) * 12; full.forEach((f, i) => { const p = T.clamp(m - i); T.set(f, 'clipPath', p === 1 ? 'none' : `inset(0 ${(100 - p * 100).toFixed(1)}% 0 0)`); }); });
+  T.add($('.pic'), s => { const p = s.map(1, -.2); tf($('.pic img'), s.calm ? '' : `translate3d(0,${((p - .5) * -7).toFixed(2)}%,0) scale(${(1.24 - p * .1).toFixed(4)})`); });
+  // the price rolls in along its rule, then the three people step up
+  const fee = $('.fee'), crew = $$('.crew li > *');
+  T.add($('.deal'), s => { const p = T.ease(s.map(1, .3)); tf(fee, s.phone || s.calm || p === 1 ? '' : `translate3d(${((1 - p) * 46).toFixed(2)}%,0,0)`); });
+  T.add($('.crew'), s => { const m = s.map(1.05, .5); crew.forEach((c, i) => { const p = T.ease(T.part(m, (i >> 1) * .2, .6 + (i >> 1) * .2)); tf(c, s.phone || s.calm || p === 1 ? '' : `translate3d(0,${((1 - p) * 90).toFixed(1)}px,0)`); }); });
+  T.cover($('#bays'), $('#bikes'));
+  T.rise($('#classes')); T.rise($('#join'), .1); T.rise($('#visit'), .1);
+})();
+(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim() && (f.checked || !/^(radio|checkbox)$/.test(f.type))).map(f => `${(f.type === 'radio' && f.closest('fieldset')?.querySelector('legend') || form.querySelector(`label[for="${f.id}"]`)).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();
+</script>
+</body>
+</html>

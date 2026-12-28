@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-copy="site.title">Cowlick Corner, walk-in barber shop in Pittsburgh</title>
+<meta data-copy-content="site.description" name="description" content="A three-chair, walk-in barber shop in Pittsburgh that finds out which way your hair grows before anyone picks up the clippers.">
+<meta name="theme-color" content="#F2F4F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230A6C6B'/%3E%3Cpath d='M16 16c0-3 5-3 5 1s-7 6-10 1 2-12 9-11' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400..700&family=Sansita:wght@700;800&display=swap">
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // On phones the browser runs the scroll-linked moves itself (CSS animation-timeline, class "native" on <html>), so no
+  // script runs while scrolling. The loop then wakes only near an item added with { js: true }, or a tick. A phone
+  // without animation-timeline, and every desktop, uses the loop for everything.
+  const CAN = CSS.supports('animation-timeline: view()'), NARROW = matchMedia('(max-width: 767px)');
+  const items = [], ticks = [], onMeasure = [], seen = new WeakMap();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const T = window.Tailor = { calm: RM.matches, y: 0, vh: innerHeight, vw: innerWidth, phone: innerWidth < 768, clamp,
+    ease: t => 1 - Math.pow(1 - clamp(t), 3),
+    part: (p, a, b) => clamp((p - a) / (b - a)),
+    // add: fn(s) runs only while el is near the screen and the page moved. s.map(a, b) is 0 to 1 while el's top goes
+    // from a to b (1 = foot of the screen, 0 = top); s.pin is 0 to 1 through a tall section with a sticky child.
+    add(el, fn, o = {}) { if (el) { items.push({ el, fn, js: !!o.js, pad: o.pad ?? .3, park: o.park ?? 1, was: true }); dirty = true; } },
+    tick(el, fn) { ticks.push({ el, fn }); dirty = true; },
+    measured(fn) { onMeasure.push(fn); dirty = true; },
+    set(el, prop, v) { let m = seen.get(el); if (!m) seen.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } },
+    remeasure() { dirty = true; } };
+  let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  let dirty = true, lastY = -1, last = performance.now(), force = false;
+  root.classList.add('js'); root.classList.toggle('calm', T.calm);
+  const topOf = el => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  function measure() {
+    dirty = false; T.vh = innerHeight; T.vw = innerWidth; T.phone = T.vw < 768;
+    const holds = document.querySelectorAll('.hold'); holds.forEach(h => h.style.position = 'static');
+    for (const i of [...items, ...ticks]) { i.top = topOf(i.el); i.h = i.el.offsetHeight; }
+    onMeasure.forEach(f => f()); holds.forEach(h => h.style.position = ''); force = true;
+  }
+  const g = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { g.cur = g.target = g.wrote = scrollY; g.moving = false; };
+  const mode = () => { T.calm = RM.matches; root.classList.toggle('calm', T.calm); g.on = FINE.matches && !T.calm; T.native = CAN && NARROW.matches && !T.calm; root.classList.toggle('native', T.native); follow(); wake(); removeEventListener('wheel', wheel); if (g.on) addEventListener('wheel', wheel, { passive: false }); dirty = true; };
+  RM.addEventListener('change', mode); FINE.addEventListener('change', mode); NARROW.addEventListener('change', mode); mode();
+  const own = e => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; if (n.tagName === 'DIALOG') return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return root.classList.contains('menu-open'); };
+  function wheel(e) { if (!g.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e)) return;
+    e.preventDefault(); if (!g.moving) follow(); g.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); g.moving = true; }
+  addEventListener('scroll', () => { if (!running && (T.calm || !T.native || jsNear())) wake(); if (Math.abs(scrollY - g.wrote) > 1) follow(); }, { passive: true });
+  const jsNear = () => { const y = scrollY, vh = innerHeight; return [...items.filter(i => i.js), ...ticks].some(i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y); };
+  function loop(now) {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
+    if (dirty) measure();
+    if (gap > 250) follow();
+    if (g.moving) { g.target = clamp(g.target, 0, root.scrollHeight - innerHeight); g.cur += (g.target - g.cur) * (1 - Math.exp(-7 * dt));
+      if (Math.abs(g.target - g.cur) < .5) { g.cur = g.target; g.moving = false; } scrollTo(0, g.cur); g.wrote = g.cur; }
+    const real = scrollY; let y = T.y;
+    y = g.on || T.calm || Math.abs(real - y) > T.vh * 2 ? real : y + (real - y) * (1 - Math.exp(-16 * dt)); if (Math.abs(real - y) < .4) y = real;
+    T.y = y; const vh = T.vh;
+    if (y !== lastY || force) { for (const i of items) { if (T.native && !i.js) { continue; } const on = i.top - i.pad * vh < y + vh && i.top + i.h + i.pad * vh > y;
+        if (on || i.was || force) i.fn({ el: i.el, top: i.top, h: i.h, y, vh, vw: T.vw, phone: T.phone, calm: T.calm,
+          map: (a, b) => T.calm ? 1 : clamp((a * vh - (i.top - y)) / ((a - b) * vh)), pin: T.calm ? i.park : clamp((y - i.top) / Math.max(1, i.h - vh)) });
+        i.was = on; } lastY = y; force = false; }
+    if (!T.calm) for (const t of ticks) if (t.top < y + vh && t.top + t.h > y) t.fn(dt, now);
+    const near = i => i.top - .5 * vh < y + vh && i.top + i.h + .5 * vh > y;
+    if (T.native && !dirty && y === real && !items.some(i => i.js && near(i)) && !(ticks.some(near))) { running = false; return; }
+    if (T.calm && !dirty && y === real) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  const again = () => { dirty = true; wake(); }; T.remeasure = again;
+  addEventListener('resize', again); addEventListener('load', again); document.fonts?.ready.then(again);
+  addEventListener('DOMContentLoaded', () => { again(); new ResizeObserver(again).observe(document.body);
+    const btn = document.querySelector('[data-menu-btn]'), menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && menu) { const open = v => { btn.setAttribute('aria-expanded', v); root.classList.toggle('menu-open', v); if (v) menu.querySelector('a,button')?.focus({ preventScroll: true }); };
+      btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { open(false); btn.focus(); } });
+      document.addEventListener('focusin', e => { if (root.classList.contains('menu-open') && !menu.contains(e.target) && e.target !== btn) open(false); });
+      matchMedia('(min-width: 1000px)').addEventListener('change', () => open(false)); }
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
+    let tops = []; T.measured(() => { tops = links.map(a => { const t = document.getElementById(a.hash.slice(1)); return t ? [topOf(t), t.offsetHeight] : [1e9, 0]; }); });
+    if (links.length) T.add(document.body, s => { if (s.phone) return; let cur; links.forEach((a, i) => { const at = s.y + s.vh * .4; if (tops[i][0] < at && at < tops[i][0] + tops[i][1]) cur = a.hash; });
+      for (const a of links) { const on = a.hash === cur; if (on !== a.hasAttribute('aria-current')) on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } });
+  });
+  wake();
+})();
+/* rise and cover, read from the scroll and reversible; wide screens only */
+(() => { const T = Tailor;
+  T.rise = (el, by = .14) => T.add(el, s => { const p = s.map(1, .5); T.set(el.firstElementChild, 'transform', s.calm || s.phone || p === 1 ? '' : `translate3d(0,${((1 - p) * by * s.vh).toFixed(1)}px,0)`); }, { pad: .5 });
+  T.cover = (held, over, dark = .45) => { const dim = held.querySelector('.dim'), inner = held.firstElementChild;
+    T.measured(() => held.style.setProperty('--hold', Math.min(0, innerHeight - held.offsetHeight) + 'px'));
+    T.add(over, s => { const p = s.phone || s.calm ? 0 : s.map(1, 0); T.set(dim, 'opacity', (p * dark).toFixed(3)); T.set(inner, 'scale', p ? (1 - p * .05).toFixed(4) : ''); }); };
+})();
+</script>
+<style>
+:root{--ground:#F2F4F2;--surface:#FFFFFF;--shade:#E3E8E5;--ink:#1C2526;--ink-2:#4A5658;--rule:#C6CFCC;--accent:#0A6C6B;--accent-deep:#075655;--on-accent:#FFFFFF;
+--display:"Sansita",Georgia,serif;--body:"Rethink Sans",system-ui,sans-serif;--bar:72px;--pad:clamp(20px,4.4vw,72px);--out:cubic-bezier(.22,.7,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}ul,ol{list-style:none;padding:0}dd{margin:0}
+section{position:relative}
+button,input,textarea,select{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-90px;padding:12px 18px;z-index:60}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a covered block holds by its foot while the next one slides over it, on wide screens only */
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}.over{position:relative;z-index:2}
+@media(min-width:768px){.js:not(.calm) .hold{position:sticky;top:var(--hold,0px)}}
+/* the phone menu opens under the bar; its look is the site's own */
+[data-menu-btn]{display:none}
+@media(max-width:999px){[data-menu-btn]{display:flex}
+  .js #menu{position:fixed;inset:var(--bar) 0 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility 0s .18s;overflow:auto}
+  .js.menu-open #menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  html:not(.js) [data-menu-btn]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:var(--bar);background:var(--ground)}
+body{font:400 18px/1.5 var(--body);color:var(--ink);background:var(--ground)}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing:-.015em;text-wrap:balance}p,dd{text-wrap:pretty}
+h2{font-size:clamp(44px,6vw,92px)}h3{font-size:clamp(28px,2.6vw,38px)}
+.wrap{padding-inline:var(--pad);max-width:1560px;margin-inline:auto}
+.skip{background:var(--ink);color:var(--ground)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:14px;background:var(--accent);color:var(--on-accent);font-weight:650;font-size:18px;text-decoration:none;white-space:nowrap;transition:background .16s,transform .16s var(--out)}
+.btn:hover{background:var(--accent-deep)}.btn:active{transform:scale(.97)}
+.txt{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px}
+.bar{position:sticky;top:0;z-index:50;height:var(--bar);background:var(--ground);display:flex;align-items:center;gap:24px;padding-inline:var(--pad);border-bottom:1px solid var(--rule)}
+.name{font:800 26px/44px var(--display);text-decoration:none;margin-right:auto;min-width:0}
+.bar ul{display:flex;gap:30px;align-items:center}.bar li a{display:flex;align-items:center;min-height:44px;font-weight:550;font-size:16px;text-decoration:none;border-bottom:2px solid transparent;border-top:2px solid transparent}.bar li a:hover,.bar li a[aria-current]{border-bottom-color:var(--accent)}
+.bar .btn{min-height:44px;padding:0 20px;font-size:16px;border-radius:12px}
+[data-menu-btn]{width:46px;height:46px;border:0;background:none;align-items:center;justify-content:center;flex:none;padding:0}[data-menu-btn] svg{width:28px;height:28px}
+/* hero: a screen of hair, clipped where there is something to read */
+.hero{min-height:max(1010px,calc(124vh - var(--bar)));overflow:clip}
+#field{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;z-index:2;padding:clamp(76px,11.5vh,124px) var(--pad) 0}
+h1{font-size:clamp(48px,7.35vw,122px);line-height:1.13}h1 span{display:block;width:fit-content;max-width:66vw}
+.say{width:fit-content;max-width:520px;margin-top:clamp(20px,3.4vh,38px)}.say p{font-size:20px;line-height:1.45}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-top:22px}
+.voice{position:absolute;left:var(--pad);bottom:70px;width:min(600px,40vw);font:700 clamp(26px,2.5vw,38px)/1.18 var(--display)}
+.hand{position:absolute;right:-46px;top:clamp(300px,42vh,430px);width:min(47vw,760px);pointer-events:none;will-change:transform}.hand img{width:100%;height:auto}
+.clipper{position:absolute;left:0;top:0;width:210px;height:88px;opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+.js .hand img{animation:reach .9s var(--out) .95s backwards}@keyframes reach{from{transform:translate3d(70%,6%,0) rotate(6deg)}}
+.js h1 span,.js .say{animation:clip .42s linear .15s backwards}.js h1 span+span{animation-delay:.52s}.js .say{animation-delay:.9s;animation-duration:.36s}@keyframes clip{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% 0 -10% 0)}}}
+/* the line */
+.line{padding-block:clamp(56px,6vw,90px) clamp(70px,8vw,120px)}
+.head{display:grid;grid-template-columns:1.1fr 1fr;gap:24px 60px;align-items:end}.head p{font-size:21px;max-width:32em}
+.rows{margin-top:clamp(36px,5vw,72px)}
+.rows li{display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,1.7fr);gap:40px;align-items:center;border-top:1px solid var(--rule);min-height:150px}.rows li:last-child{border-bottom:1px solid var(--rule)}
+.rows p{display:grid;grid-template-columns:54px 1fr;align-items:baseline;font-size:20px;line-height:1.35;padding:18px 0}.rows b{font:800 40px/1 var(--display);color:var(--accent)}
+.track{overflow:clip;height:150px}.run{display:flex;align-items:center;gap:18px;height:100%;padding-left:10px}
+.h{flex:none;width:112px;height:112px;border-radius:50%;display:grid;place-items:center}.h img{width:150px;max-width:none;height:150px;margin:-19px}
+.you{box-shadow:0 0 0 5px var(--accent)}
+.seat{flex:none;width:136px;height:128px;border-radius:26px 26px 40px 40px;background:var(--shade);box-shadow:inset 0 0 0 2px var(--ink);display:grid;place-items:center;margin-right:26px;position:relative}
+.seat::before,.seat::after{content:"";position:absolute;top:26px;width:16px;height:70px;border-radius:8px;background:var(--ink);left:-7px}.seat::after{left:auto;right:-7px}
+.key{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center;margin-top:26px;color:var(--ink-2)}.key i{display:inline-block;width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 3px var(--accent);margin:0 12px -3px 3px}
+/* prices: a comb with a tooth for every price */
+.prices{padding-block:clamp(70px,8vw,120px);overflow:clip}
+.combing{display:grid;grid-template-columns:repeat(12,1fr);margin-top:clamp(36px,4.5vw,64px)}
+.comb{grid-column:1/9;grid-row:1;z-index:2;background:linear-gradient(90deg,var(--accent) 34px,transparent 34px);margin-left:calc(var(--pad)*-1);border-radius:0;padding-left:34px;display:grid;gap:14px;align-content:space-between;filter:drop-shadow(6px 12px 14px #1c25262e)}
+.comb::before,.comb::after{content:"";height:16px;background:var(--accent);margin-left:-1px}.comb::before{border-radius:0 40px 0 0}.comb::after{border-radius:0 0 40px 0}
+.comb li{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px;padding:8px 44px 8px calc(var(--pad) - 34px);margin-left:-1px;background:var(--accent);color:var(--on-accent);border-radius:0 44px 44px 0;font:700 clamp(26px,2.6vw,38px)/1.05 var(--display)}
+.comb li:nth-of-type(even){margin-right:0}.comb b{font-weight:800;white-space:nowrap}
+.under{grid-column:8/13;grid-row:1}.under img{width:100%;height:100%;object-fit:cover;border-radius:22px}
+.pay{display:flex;flex-wrap:wrap;gap:20px 44px;align-items:center;justify-content:space-between;margin-top:34px}.pay p{font-size:20px}
+/* know your swirl */
+.swirl{overflow:clip;padding-block:clamp(70px,8vw,120px) 0;background:var(--surface)}
+.two{display:grid;grid-template-columns:1fr}
+.stage{display:none}
+.sw{display:grid;grid-template-columns:minmax(260px,1fr) 1.15fr;gap:20px clamp(30px,6vw,100px);align-items:center;padding-block:30px}
+.sw h3{font-size:clamp(50px,7vw,112px);line-height:.95}.sw .big{font-size:clamp(22px,2vw,28px);line-height:1.3;margin-top:22px;font-weight:600;max-width:20em}.sw .big+p{font-size:21px;margin-top:8px;color:var(--ink-2)}
+.own,.top,.stage>div{position:relative;aspect-ratio:1}.own img,.top img{width:100%;height:100%;position:relative}
+.skull{position:absolute;inset:0;width:100%;height:100%}
+@media(min-width:768px){.js:not(.calm) .two{grid-template-columns:1fr 1.1fr;gap:clamp(30px,5vw,90px)}
+.js:not(.calm) .stage{display:block;position:sticky;top:calc(var(--bar) + (100vh - var(--bar) - min(46vw,82vh))/2);width:min(46vw,82vh);height:min(46vw,82vh);justify-self:center;margin-block:0 9vh}
+.js:not(.calm) .stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.js:not(.calm) .own{display:none}.js:not(.calm) .sw{display:flex;min-height:72vh;padding:0}}
+/* barbers */
+.crew{padding-block:clamp(90px,11vw,160px) clamp(70px,8vw,120px)}
+.crew ul{display:grid;grid-template-columns:repeat(3,1fr);gap:40px clamp(28px,5vw,80px);margin-top:clamp(20px,3vw,44px)}
+.crew li:nth-child(2){margin-top:70px}.crew li:nth-child(3){margin-top:140px}
+.top{width:min(100%,400px);margin:0 auto 6px -5%}.role{color:var(--accent);font-weight:650;margin-top:8px}
+.crew blockquote{margin-top:22px;padding-top:18px;border-top:1px solid var(--rule);font-size:20px;line-height:1.4}footer.by,.crew blockquote footer{font-size:17px;color:var(--ink-2);margin-top:8px}
+/* questions */
+.ask{padding-block:clamp(90px,11vw,160px);background:var(--shade)}
+.ray p{font:800 clamp(38px,6.1vw,96px)/1.06 var(--display);letter-spacing:-.015em;max-width:16.5em}.ray footer{font-size:20px;margin-top:22px;color:var(--ink-2)}
+.ltr{display:inline-block;transform-origin:50% 88%}
+.know{display:grid;grid-template-columns:5fr 7fr;gap:clamp(36px,6vw,100px);margin-top:clamp(60px,8vw,120px);align-items:start}
+.know figure img{width:100%;height:auto;border-radius:22px}
+.know h2{font-size:clamp(40px,4.4vw,64px)}.fix{font:700 clamp(26px,2.4vw,36px)/1.2 var(--display);margin-top:26px;max-width:21em}
+.qa{margin-top:40px;border-top:1px solid #a9b5b1}.qa div{display:grid;grid-template-columns:1fr 1.35fr;gap:8px 32px;padding:22px 0;border-bottom:1px solid #a9b5b1}.qa dt{font-weight:700;font-size:20px;line-height:1.3}
+/* find us: the form is the shop's mirror */
+.find{padding-top:clamp(90px,11vw,160px);overflow:clip}
+.find h2{max-width:13em;font-size:clamp(44px,6.6vw,104px)}
+.info{display:grid;grid-template-columns:1.2fr 1.9fr 1.2fr;gap:24px 48px;margin-top:44px;font-size:20px}.info a{display:inline-flex;align-items:center;min-height:44px;text-decoration-color:var(--accent);text-underline-offset:5px}
+.room{position:relative;margin-top:clamp(44px,5vw,76px)}
+.room picture img{width:100%;height:auto;min-height:420px;object-fit:cover;object-position:70% 100%}
+.mirror{position:relative;z-index:2;margin:0 var(--pad) -56px;background:var(--surface);border:12px solid var(--ink);border-radius:30px;padding:clamp(24px,3.4vw,52px);box-shadow:0 26px 40px -16px #1c252680}
+.mirror h3{font-size:clamp(32px,3.2vw,48px)}
+.mirror form{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:18px 28px;margin-top:22px}
+.f{display:flex;flex-direction:column}.f label{font-weight:650;margin-bottom:6px}.f input,.f textarea{border:2px solid #6c7a7b;border-radius:12px;background:var(--ground);min-height:54px;padding:12px 14px;width:100%}.f textarea{min-height:54px;height:96px;resize:vertical}.f [aria-invalid]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.err{font-size:16px;font-weight:600;min-height:24px;margin-top:4px}.end{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}.end p{color:var(--ink-2)}
+.foot{background:var(--ink);color:var(--ground);padding:36px var(--pad);display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;font-size:16px}.foot b{font:800 24px/1 var(--display)}.foot p{max-width:46em}.foot a{display:inline-block;padding-block:10px;margin-block:-10px}
+@media(max-width:1199px){.bar ul{gap:20px}}
+@media(max-width:999px){.bar{gap:10px}.bar #menu{background:var(--ground);padding:26px var(--pad)}.bar #menu ul{display:block}.bar #menu li a{font:800 36px/1 var(--display);min-height:68px;border-bottom:1px solid var(--rule)}
+.rows li{grid-template-columns:minmax(0,1fr);gap:0;padding:18px 0 6px}.rows p{padding:4px 0}.info{grid-template-columns:1fr 1fr}.mirror form{grid-template-columns:1fr 1fr}.mirror form .f:nth-of-type(3){grid-column:1/-1}.know{grid-template-columns:1fr}.know figure{max-width:560px}}
+@media(max-width:767px){:root{--bar:64px}body{font-size:17px}
+.name{font-size:22px;line-height:1.05;padding-block:12px}.bar .btn{padding:0 14px}
+.hero{min-height:0;padding-bottom:44px}.hero .in{padding-top:42px}h1{font-size:clamp(42px,13.4vw,62px);line-height:1.1}h1 span{max-width:min(8.4em,100%)}
+.say{margin-top:12px;max-width:none}.say p{font-size:18px}.go{margin-top:14px;gap:6px 20px}.go .btn{min-height:50px}
+.hand{position:relative;top:auto;right:auto;width:112vw;margin:clamp(50px,16vw,90px) 0 0 6vw}
+.voice{position:relative;left:auto;bottom:auto;width:auto;padding:0 var(--pad);margin-top:118px;font-size:27px}
+.head{grid-template-columns:1fr}.head p{font-size:19px}
+.track{height:100px}.run{gap:8px;padding-left:6px}.h{width:52px;height:52px}.h img{width:72px;height:72px;margin:-10px}.you{box-shadow:0 0 0 4px var(--accent)}.seat{width:82px;height:78px;border-radius:16px 16px 26px 26px;margin-right:10px}.seat::before,.seat::after{top:16px;width:10px;height:42px;left:-4px}.seat::after{right:-4px;left:auto}.rows p{font-size:19px;grid-template-columns:42px 1fr}
+.combing{display:block}.comb{margin-right:0;filter:none;gap:9px}.comb li{min-height:62px;padding-right:26px}.under{margin:-34px 0 0 22%}.under img{height:auto;aspect-ratio:7/8}.comb{position:relative}
+.sw{grid-template-columns:1fr;gap:0;padding-block:26px 34px}.own{width:min(86%,340px);margin-inline:auto}.sw h3{font-size:52px}.sw .big{margin-top:12px}.sw .big+p{font-size:19px}
+.crew ul{grid-template-columns:1fr}.crew li:nth-child(n){margin-top:0}.top{width:78%;margin-inline:auto}
+.qa div{grid-template-columns:1fr}.info{grid-template-columns:1fr;font-size:19px;gap:18px}.mirror{margin-inline:12px;border-width:9px;border-radius:24px;padding:22px 18px}.mirror form{grid-template-columns:1fr;gap:8px}.f textarea{height:110px}.end .btn{width:100%}
+/* phones: the browser runs these with the scroll, no script */
+
+.hand{will-change:auto}.native .hand{animation:feel linear both;animation-timeline:view();animation-range:exit-crossing 0% exit 60%;animation-range:cover 30% cover 100%}@keyframes feel{to{transform:translate3d(-6%,-7%,0) rotate(-2.5deg)}}
+.native .run{animation:shuffle linear both;animation-timeline:view();animation-range:cover 5% cover 45%}@keyframes shuffle{from{transform:translate3d(80px,0,0)}}
+.native .comb li{animation:tooth linear both;animation-timeline:view();animation-range:cover 0% cover 20%}@keyframes tooth{from{transform:translate3d(-34%,0,0)}}
+.native .own,.native .top{animation:turn linear both;animation-timeline:view();animation-range:cover 0% cover 60%}@keyframes turn{from{transform:rotate(-26deg)}}
+.native .ltr{animation:lie linear both;animation-timeline:view();animation-range:cover 10% cover 55%}@keyframes lie{from{transform:translate3d(0,-.12em,0) rotate(var(--r))}}
+.native .mirror{animation:hang linear both;animation-timeline:view();animation-range:entry 0% entry 45%}@keyframes hang{from{transform:rotate(-1.6deg)}}
+}
+@media(max-width:374px){.bar .btn{padding:0 11px;font-size:15px}.name{font-size:20px}}
+</style>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="skull" viewBox="0 0 100 100"><g fill="#E3E8E5" stroke="#1C2526" stroke-width=".9" stroke-linejoin="round"><path d="M46.4 14.5c.6-4 1.6-6.6 3.6-6.600s3 2.6 3.6 6.600z"/><path d="M20 42c-4.5-3-8-.5-7.6 5 .4 6 3.6 11.5 7.6 11z"/><path d="M80 42c4.5-3 8-.5 7.6 5-.4 6-3.6 11.5-7.6 11z"/><ellipse cx="50" cy="50" rx="31" ry="37"/></g></symbol></svg>
+<header class="bar">
+<a data-copy="site.link_2" class="name" href="#top">Cowlick Corner</a>
+<nav data-copy-aria-label="site.nav_aria_label" id="menu" data-nav aria-label="Main"><ul><li><a data-copy="site.link_3" href="#line">The line</a></li><li><a data-copy="site.link_4" href="#prices">Prices</a></li><li><a data-copy="site.link_5" href="#swirl">Know your swirl</a></li><li><a data-copy="site.link_6" href="#barbers">Barbers</a></li><li><a data-copy="site.link_7" href="#find">Find us</a></li></ul></nav>
+<a data-copy="site.button" class="btn " href="https://cowlickcorner.example/line" data-action="primary">Get in line</a>
+<button data-copy-aria-label="site.button_aria_label" type="button" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9h20M4 19h20"/></svg></button>
+</header>
+<main id="main">
+<!-- section:hero -->
+<section class="hero" id="top" data-section="hero" data-signature>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="in"><h1><span data-copy="hero.span" data-clip>Haircuts for hair </span><span data-copy="hero.span_2" data-clip>with its own ideas.</span></h1>
+<div class="say" data-clip><p data-copy="hero.text">A three-chair, walk-in barber shop in Pittsburgh that finds out which way your hair grows before anyone picks up the clippers.</p>
+<div class="go"><a data-copy="hero.button" class="btn " href="https://cowlickcorner.example/line" data-action="primary">Get in line</a><a data-copy="hero.link" class="txt" href="#prices">See the prices</a></div></div></div>
+<svg class="clipper" viewBox="0 0 210 88" aria-hidden="true"><path d="M150 12h-92C24 12 6 26 6 44s18 32 52 32h92z" fill="#1C2526"/><path d="M58 30h52a14 14 0 0 1 0 28H58a14 14 0 0 1 0-28z" fill="#33403f"/><circle cx="98" cy="44" r="8" fill="#0A6C6B"/><path d="M150 4h26v80h-26z" fill="#9aa5a2"/><path d="M176 4h20l0 7h-14v6h14v7h-14v6h14v7h-14v6h14v7h-14v6h14v7h-14v6h14v7h-14v3h14v7h-20z" fill="#6f7c79"/></svg>
+<picture class="hand"><source media="(max-width:767px)" srcset="assets/hand-phone.webp"><img data-copy-alt="hero.img_alt" src="assets/hand.webp" alt="A barber's hand, holding scissors, feeling which way the hair grows at a crown" width="1200" height="560"></picture>
+<p data-copy="hero.text_2" class="voice">You can't win an argument with a cowlick. We've tried. So we ask it nicely and cut around it.</p>
+</section>
+<!-- /section:hero -->
+<!-- section:line -->
+<section class="line" id="line" data-section="line"><div class="wrap">
+<div class="head"><h2 data-copy="line.title">Walk-ins only.</h2><p data-copy="line.text">You can join the line from your phone and wait wherever you like.</p></div>
+<ol class="rows"><li><p><b data-copy="line.b">1</b><span data-copy="line.span">Get in line on your phone or at the door. The board shows how many are ahead of you.</span></p><div class="track" aria-hidden="true"><div class="run"><span class="seat on"><span class="h"><img src="assets/q3.webp" alt="" width="200" height="200" loading="lazy"></span></span><span class="h"><img src="assets/q2.webp" alt="" width="200" height="200" loading="lazy"></span><span class="h"><img src="assets/q1.webp" alt="" width="200" height="200" loading="lazy"></span><span class="h"><img src="assets/q2.webp" alt="" width="200" height="200" loading="lazy"></span><span class="h you"><img src="assets/q4.webp" alt="" width="200" height="200" loading="lazy"></span></div></div></li><li><p><b data-copy="line.b_2">2</b><span data-copy="line.span_2">We text when you're next but one.</span></p><div class="track" aria-hidden="true"><div class="run"><span class="seat on"><span class="h"><img src="assets/q3.webp" alt="" width="200" height="200" loading="lazy"></span></span><span class="h"><img src="assets/q2.webp" alt="" width="200" height="200" loading="lazy"></span><span class="h you"><img src="assets/q4.webp" alt="" width="200" height="200" loading="lazy"></span></div></div></li><li><p><b data-copy="line.b_3">3</b><span data-copy="line.span_3">Sit down. We comb it dry, find the swirl and say what we'd do.</span></p><div class="track" aria-hidden="true"><div class="run"><span class="seat on"><span class="h you"><img src="assets/q4.webp" alt="" width="200" height="200" loading="lazy"></span></span></div></div></li><li><p><b data-copy="line.b_4">4</b><span data-copy="line.span_4">About 30 minutes later you look like you, on a good day.</span></p><div class="track" aria-hidden="true"><div class="run"><span class="seat"></span><span class="h you out"><img src="assets/q5.webp" alt="" width="200" height="200" loading="lazy"></span></div></div></li></ol>
+<div class="key"><p><i aria-hidden="true"></i><span data-copy="line.span_5">An example line. The ringed head is you.</span></p><a data-copy="line.button" class="btn " href="https://cowlickcorner.example/line" data-action="primary">Get in line</a></div>
+</div></section>
+<!-- /section:line -->
+<!-- section:prices -->
+<section class="prices" id="prices" data-section="prices"><div class="wrap">
+<div class="head"><h2 data-copy="prices.title">Same chairs, same prices.</h2><p data-copy="prices.text">Do you cut women's hair? Yes.</p></div>
+<div class="combing"><ul class="comb"><li><span data-copy="prices.span">Haircut</span><b data-copy="prices.b">$30</b></li><li><span data-copy="prices.span_2">Fade</span><b data-copy="prices.b_2">$35</b></li><li><span data-copy="prices.span_3">Cut and beard</span><b data-copy="prices.b_3">$45</b></li><li><span data-copy="prices.span_4">Beard trim</span><b data-copy="prices.b_4">$18</b></li><li><span data-copy="prices.span_5">Line-up</span><b data-copy="prices.b_5">$15</b></li><li><span data-copy="prices.span_6">Kids under 12</span><b data-copy="prices.b_6">$22</b></li><li><span data-copy="prices.span_7">Hot towel shave</span><b data-copy="prices.b_7">$38</b></li></ul><div class="under"><img data-copy-alt="prices.img_alt" src="assets/comb.webp" alt="A black comb and scissors working through short gray hair" width="700" height="850" loading="lazy"></div></div>
+<div class="pay"><p data-copy="prices.text_2">Card or cash. Tips go to the barber who cut you.</p><a data-copy="prices.button" class="btn " href="https://cowlickcorner.example/line" data-action="primary">Get in line</a></div>
+</div></section>
+<!-- /section:prices -->
+<!-- section:swirl -->
+<section class="swirl" id="swirl" data-section="swirl"><div class="wrap">
+<h2 data-copy="swirl.title">Know your swirl</h2>
+<div class="two"><div class="stage" aria-hidden="true"><div><svg class="skull" viewBox="0 0 100 100" aria-hidden="true"><use href="#skull"/></svg><canvas></canvas></div></div><div class="list"><article class="sw"><div class="own"><svg class="skull" viewBox="0 0 100 100" aria-hidden="true"><use href="#skull"/></svg><picture><source media="(max-width:767px)" srcset="assets/rooster-phone.webp"><img data-copy-alt="swirl.img_alt" src="assets/rooster.webp" alt="A head from above: a tuft at the front hairline stands up past the forehead" width="760" height="760" loading="lazy" decoding="async"></picture></div><div><h3 data-copy="swirl.heading">The Rooster</h3><p data-copy="swirl.text" class="big">Front hairline, sticks straight up.</p><p data-copy="swirl.text_2">We leave it some length or take it very short.</p></div></article><article class="sw"><div class="own"><svg class="skull" viewBox="0 0 100 100" aria-hidden="true"><use href="#skull"/></svg><picture><source media="(max-width:767px)" srcset="assets/crowns-phone.webp"><img data-copy-alt="swirl.img_alt_2" src="assets/crowns.webp" alt="A head from above: two swirls at the back turn in opposite directions" width="760" height="760" loading="lazy" decoding="async"></picture></div><div><h3 data-copy="swirl.heading_2">The Double Crown</h3><p data-copy="swirl.text_3" class="big">Two swirls at the back that disagree.</p><p data-copy="swirl.text_4">We cut with both.</p></div></article><article class="sw"><div class="own"><svg class="skull" viewBox="0 0 100 100" aria-hidden="true"><use href="#skull"/></svg><picture><source media="(max-width:767px)" srcset="assets/riptide-phone.webp"><img data-copy-alt="swirl.img_alt_3" src="assets/riptide.webp" alt="A head from above: the hair at the neck sweeps to one side" width="760" height="760" loading="lazy" decoding="async"></picture></div><div><h3 data-copy="swirl.heading_3">The Riptide</h3><p data-copy="swirl.text_5" class="big">A neckline that grows sideways.</p><p data-copy="swirl.text_6">We taper it so it fades out clean.</p></div></article><article class="sw"><div class="own"><svg class="skull" viewBox="0 0 100 100" aria-hidden="true"><use href="#skull"/></svg><picture><source media="(max-width:767px)" srcset="assets/spring-phone.webp"><img data-copy-alt="swirl.img_alt_4" src="assets/spring.webp" alt="A head from above, covered in small round coils" width="760" height="760" loading="lazy" decoding="async"></picture></div><div><h3 data-copy="swirl.heading_4">The Spring</h3><p data-copy="swirl.text_7" class="big">Coils and tight curls that shrink as they dry.</p><p data-copy="swirl.text_8">We cut to the dry length.</p></div></article><article class="sw"><div class="own"><svg class="skull" viewBox="0 0 100 100" aria-hidden="true"><use href="#skull"/></svg><picture><source media="(max-width:767px)" srcset="assets/calm-phone.webp"><img data-copy-alt="swirl.img_alt_5" src="assets/calm.webp" alt="A head from above: all the hair lies in one direction" width="760" height="760" loading="lazy" decoding="async"></picture></div><div><h3 data-copy="swirl.heading_5">The Calm Sea</h3><p data-copy="swirl.text_9" class="big">Grows one way, does as it's told.</p><p data-copy="swirl.text_10">We're a little jealous.</p></div></article></div></div>
+</div></section>
+<!-- /section:swirl -->
+<!-- section:barbers -->
+<section class="crew" id="barbers" data-section="barbers"><div class="wrap">
+<div class="head"><h2 data-copy="barbers.title">Every chair cuts every texture.</h2><p data-copy="barbers.text">You don't have to wait for one particular barber.</p></div>
+<ul><li><div class="top"><svg class="skull" viewBox="0 0 100 100" aria-hidden="true"><use href="#skull"/></svg><picture><source media="(max-width:767px)" srcset="assets/crowns-phone.webp"><img data-copy-alt="barbers.img_alt" src="assets/crowns.webp" alt="A head from above with two swirls" width="760" height="760" loading="lazy" decoding="async"></picture></div><h3 data-copy="barbers.heading">Walt Dombrowa</h3><p data-copy="barbers.text_2" class="role">Owner, first chair</p><p data-copy="barbers.text_3">Has a double crown and no regrets.</p></li><li><div class="top"><svg class="skull" viewBox="0 0 100 100" aria-hidden="true"><use href="#skull"/></svg><picture><source media="(max-width:767px)" srcset="assets/fade-phone.webp"><img data-copy-alt="barbers.img_alt_2" src="assets/fade.webp" alt="A head from above, cut shorter and shorter toward the edges" width="760" height="760" loading="lazy" decoding="async"></picture></div><h3 data-copy="barbers.heading_2">Dre Simmons</h3><p data-copy="barbers.text_4" class="role">Second chair</p><p data-copy="barbers.text_5">Fades, line-ups and designs.</p><blockquote><p data-copy="barbers.text_6">“My son's first fade. Dre let him hold the comb.”</p><footer data-copy="barbers.footer">Tanisha W.</footer></blockquote></li><li><div class="top"><svg class="skull" viewBox="0 0 100 100" aria-hidden="true"><use href="#skull"/></svg><picture><source media="(max-width:767px)" srcset="assets/long-phone.webp"><img data-copy-alt="barbers.img_alt_3" src="assets/long.webp" alt="A head from above with long hair combed back" width="760" height="760" loading="lazy" decoding="async"></picture></div><h3 data-copy="barbers.heading_3">Luz Pereira</h3><p data-copy="barbers.text_7" class="role">Third chair</p><p data-copy="barbers.text_8">Long hair, scissors and shaves.</p><blockquote><p data-copy="barbers.text_9">“I asked for what I had in college. Luz talked me out of it. Thank you, Luz.”</p><footer data-copy="barbers.footer_2">Greg P.</footer></blockquote></li></ul></div></section>
+<!-- /section:barbers -->
+<!-- section:questions -->
+<section class="ask" id="questions" data-section="questions"><div class="wrap">
+<blockquote class="ray"><p data-copy="questions.text">“Thirty-four years I've been wetting <span data-stick>that thing</span> down. He cut it shorter and it quit.”</p><footer data-copy="questions.footer">Ray M.</footer></blockquote>
+<div class="know"><figure><img data-copy-alt="questions.img_alt" src="assets/crown.webp" alt="The back of a head of short gray hair, sticking up at the crown, while a hand trims beside it" width="1250" height="1133" loading="lazy"></figure>
+<div><h2 data-copy="questions.title">Good to know</h2><p data-copy="questions.text_2" class="fix">If it isn't sitting right within 7 days, come back and we'll fix it free.</p>
+<dl class="qa"><div><dt data-copy="questions.term">How long is the wait?</dt><dd data-copy="questions.detail">Check the board. Saturday before ten is the busiest, Wednesday afternoon the quietest.</dd></div>
+<div><dt data-copy="questions.term_2">Can I ask for Dre?</dt><dd data-copy="questions.detail_2">Sure. Tell the board and it'll show you his line.</dd></div>
+<div><dt data-copy="questions.term_3">My kid won't sit still. Is that OK?</dt><dd data-copy="questions.detail_3">We've cut hair on a moving target before. Come on a Wednesday.</dd></div></dl></div></div>
+</div></section>
+<!-- /section:questions -->
+<!-- section:find -->
+<section class="find" id="find" data-section="find"><div class="wrap">
+<h2 data-copy="find.title">Come in, sit down, take the hat off. We've all got one.</h2>
+<div class="info"><p data-copy="find.text">302 Whistlepig Street, Pittsburgh, PA</p><p data-copy="find.text_2">Tuesday to Friday, 9am to 6pm. Saturday, 8am to 3pm. Closed Sunday and Monday. The line closes 45 minutes before we do.</p><p><a data-copy="find.link" href="tel:4125550187">(412) 555-0187</a><br><a data-copy="find.link_2" href="mailto:chair@cowlickcorner.example">chair@cowlickcorner.example</a></p></div></div>
+<div class="room"><div class="mirror"><h3 data-copy="find.heading">Ask before you walk in</h3>
+<form data-mail action="mailto:chair@cowlickcorner.example">
+<div class="f"><label data-copy="find.label" for="name">Your name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error"></p></div>
+<div class="f"><label data-copy="find.label_2" for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="err" id="email-error"></p></div>
+<div class="f"><label data-copy="find.label_3" for="message">Your question</label><textarea id="message" name="message" required aria-describedby="message-error"></textarea><p class="err" id="message-error"></p></div>
+<div class="end"><button data-copy="find.button" class="btn" type="submit">Write the email</button><p data-copy="find.text_3">Opens your mail app. This doesn't hold a place in line.</p><p role="status"></p></div>
+</form>
+<script type="application/json" data-copy-json="find.form">{"name":"Please add your name.","email":"Please add an email we can answer, like name@example.com.","message":"Please write your question.","fix":"Something is missing. See the notes above.","ready":"Your mail app should open with the message ready to send.","subject":"A question for the shop"}</script>
+<script>(() => {
+  // Checks the fields, then hands the message to the visitor's own mail app. It never says "sent".
+  const form = document.querySelector('form[data-mail]'), w = JSON.parse(document.querySelector('script[data-copy-json$=".form"]').textContent);
+  const status = form.querySelector('[role="status"]'), fields = [...form.querySelectorAll('input,textarea,select')];
+  form.noValidate = true;
+  const check = f => { const bad = f.required && !f.value.trim() ? w[f.name] : f.type === 'email' && f.value && !/^\S+@\S+\.\S+$/.test(f.value) ? w.email : '';
+    const out = document.getElementById(f.id + '-error'); if (out) out.textContent = bad || ''; bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !bad; };
+  fields.forEach(f => f.addEventListener('blur', () => f.getAttribute('aria-invalid') && check(f)));
+  form.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filter(f => !check(f)); if (bad.length) { status.textContent = w.fix; bad[0].focus(); return; }
+    const body = fields.filter(f => f.value.trim() && (f.checked || !/^(radio|checkbox)$/.test(f.type))).map(f => `${form.querySelector(`label[for="${f.id}"]`).textContent.trim()}: ${f.value.trim()}`).join('\n');
+    status.textContent = w.ready; location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(body)}`; });
+})();</script></div>
+<picture><source media="(max-width:767px)" srcset="assets/chairs-phone.webp"><img data-copy-alt="find.img_alt" src="assets/chairs.webp" alt="Two empty barber chairs in front of a long counter, on a checkered floor" width="2200" height="740" loading="lazy"></picture></div>
+</section>
+<!-- /section:find -->
+</main>
+<footer class="foot"><b data-copy="site.b">Cowlick Corner</b><p data-copy="site.text">A fictional business, made for a Tailor demo. Photos are free stock, credited in <a href="PHOTO-CREDITS.md">PHOTO-CREDITS.md</a>. The shop and the people in them are stand-ins.</p></footer>
+<script>
+/* Hair seen from above. Each strand follows a growth direction; its tone follows the light, so a swirl shows as a sheen. */
+const Hair = (() => {
+  const TAU = Math.PI * 2, TONES = ['#141b1c', '#202a2b', '#303c3d', '#4d5b5b', '#82908c'];
+  const rnd = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const spin = (x, y, cx, cy, k) => { const a = Math.atan2(y - cy, x - cx) + k; return [Math.cos(a), Math.sin(a)]; };
+  /* Growth on a head: u runs across it, v from the front (-1) to the neck (1). Gives a direction, a length and a curl. */
+  const GROW = {
+    rooster: (u, v) => { const f = v < -.38 && Math.abs(u + .08) < .36, d = spin(u, v, .08, .3, .75);
+      return f ? [(u + .08) * 1.5, -1, 1.75, (u + .08) * .3] : [d[0], d[1], v < -.38 ? .7 : 1, .05]; },
+    crowns: (u, v) => { const w = 1 / (1 + Math.exp(-(u - .02) * 16)), a = spin(u, v, -.36, .22, 1.15), b = spin(u, v, .38, .26, -1.15); return [a[0] * (1 - w) + b[0] * w, a[1] * (1 - w) + b[1] * w, .95, 0]; },
+    riptide: (u, v) => { const t = Math.min(1, Math.max(0, (v + .05) / .7)), d = spin(u, v, -.06, -.12, .5); return [d[0] * (1 - t) + 1.6 * t, d[1] * (1 - t) + (.1 - .25 * u) * t, 1 + .7 * t, -.13 * t]; },
+    spring: (u, v) => { const d = spin(u, v, 0, .1, 0); return [d[0], d[1], 1.9, .78]; },
+    calm: (u, v) => [.28 + .16 * Math.sin(v * 3.2), -1, 1.25, .02],
+    fade: (u, v) => { const d = spin(u, v, .05, .3, .8), r = Math.hypot(u, v); return [d[0], d[1], Math.max(.12, 1.1 - Math.max(0, r - .45) * 1.9), .04]; },
+    long: (u, v) => { const t = Math.min(1, Math.max(0, (v + .75) / .7)); return [u * (1.5 - t) + .22 * Math.sin(v * 5 + u * 3), .35 + t, 1.45, .07 * Math.sin(u * 9)]; } };
+  function draw(x, list, o) {
+    const tones = o.tones || TONES, paths = Array.from({ length: 15 }, () => []);
+    for (const s of list) { if (s.cut) continue; let c = o.dir(s); if (!c) continue; let [dx, dy, len, curl] = c; const m = Math.hypot(dx, dy) || 1; let a = Math.atan2(dy, dx) + s.j;
+      const sheen = Math.abs(Math.sin(a - 2.2)), t = Math.min(4, Math.max(0, Math.floor(sheen * 3.1 + s.t * 1.9 - .4))); paths[s.layer * 5 + (s.layer ? t : Math.min(1, t))].push(s.x, s.y, a, len * s.len * Math.min(1, m), curl); }
+    x.lineCap = 'round'; x.lineJoin = 'round';
+    paths.forEach((p, i) => { if (!p.length) return; x.beginPath(); for (let k = 0; k < p.length; k += 5) { let px = p[k], py = p[k + 1], a = p[k + 2]; const cu = p[k + 4], n = Math.abs(cu) > .4 ? 11 : o.steps || 5, st = p[k + 3] / n; x.moveTo(px, py); for (let q = 0; q < n; q++) { px += Math.cos(a) * st; py += Math.sin(a) * st; a += cu; x.lineTo(px, py); } }
+      x.strokeStyle = tones[i % 5]; x.lineWidth = o.width * (i < 5 ? o.base || 2.4 : i < 10 ? 1.25 : .8); x.stroke(); });
+  }
+  const strand = (r, x, y, len) => { const q = r(); return { x, y, layer: q < .34 ? 0 : q < .72 ? 1 : 2, j: (r() - .5) * .34, t: r(), len: len * (.7 + r() * .6) }; };
+  /* A head of hair in a box of the given size, ready to draw with any pattern in GROW. */
+  function head(size, count, seed = 7) { const r = rnd(seed), R = size * .36, list = []; while (list.length < count) { const u = r() * 2 - 1, v = r() * 2 - 1, d = Math.hypot(u, v); if (d > .97) continue; const s = strand(r, size / 2 + u * R * .84, size / 2 + v * R, size * .085); s.u = u; s.v = v; list.push(s); }
+    return list.sort((a, b) => b.layer === a.layer ? 0 : a.layer - b.layer); }
+  return { rnd, spin, GROW, draw, strand, head };
+})();
+(() => {
+  const T = Tailor, $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)], still = T.calm;
+  /* Comb: where the pointer has passed, hair leans with it, then springs back. */
+  function comb(el) { const C = 30, f = { m: new Map(), live: false, at(x, y) { return f.live ? f.m.get(((x / C) | 0) + ((y / C) | 0) * 999) : null; },
+      fade(dt) { if (!f.live) return; const k = Math.exp(-2.6 * dt); for (const [i, v] of f.m) { v[0] *= k; v[1] *= k; if (Math.abs(v[0]) + Math.abs(v[1]) < .04) f.m.delete(i); } f.live = f.m.size > 0; } }; let lx, ly;
+    el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || T.calm) return; const r = (f.over || el).getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, dx = x - lx, dy = y - ly, d = Math.hypot(dx, dy); lx = x; ly = y; if (!(d > 1 && d < 200)) return;
+      const R = 3; for (let i = -R; i <= R; i++) for (let j = -R; j <= R; j++) { const q = Math.hypot(i, j); if (q > R) continue; const k = ((x / C | 0) + i) + ((y / C | 0) + j) * 999, v = f.m.get(k) || [0, 0], w = (1 - q / (R + 1)) * .9; v[0] = v[0] * .7 + dx / d * w * 1.7; v[1] = v[1] * .7 + dy / d * w * 1.7; f.m.set(k, v); } f.live = true; });
+    return f; }
+  const fit = (c, w, h, cap) => { const d = Math.min(devicePixelRatio || 1, cap); c.width = Math.round(w * d); c.height = Math.round(h * d); const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); return x; };
+
+  /* Hero: strips are measured from the words, so longer words get a longer strip. */
+  const hero = $('.hero'), cv = $('#field'), hand = $('.hand'), tool = $('.clipper'), voice = $('.voice'), press = comb(hero); let H = null, intro = T.calm ? 9 : 0, prog = -1, lastSize = '';
+  const box = el => { let x = 0, y = 0; for (let e = el; e && e !== hero; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
+  const WHEN = [[.15, .42], [.52, .42], [.9, .36]];
+  function plant() {
+    const w = hero.clientWidth, h = hero.clientHeight, phone = w < 768, size = w + 'x' + h + T.calm; if (size === lastSize) return; lastSize = size;
+    const x = fit(cv, w, h, phone ? 1.75 : 1.5), b = box(hand), c = { x: b.x + b.w * .035, y: b.y + b.h * .8 }, keep = phone ? 0 : Math.min(250, w * .165), r = Hair.rnd(21);
+    const strips = $$('[data-clip]', hero).map((el, i) => { const q = box(el), px = phone ? 18 : 30, tall = phone ? 8 : i === 1 ? 0 : 22; return { y0: q.y - tall, y1: q.y + q.h + (phone ? 14 : i === 1 ? 24 : i ? 44 : 0), x1: q.x + q.w + px + (phone ? 8 : 34), when: WHEN[i] }; });
+    strips.forEach((s, i) => { if (i && s.y0 - strips[i - 1].y1 < 46) s.y0 = strips[i - 1].y1; });
+    if (phone) { const q = box(voice); strips.push({ y0: q.y - 26, y1: h + 99, x1: w + 99, when: [-9, .01] }); }
+    const bands = phone ? 1 : Math.max(4, Math.round(h / 150)), bh = h / bands, gap = phone ? 5.6 : 8.4, len = phone ? 34 : 56, list = [];
+    for (let gy = -20; gy < h + 24; gy += gap) for (let gx = -20; gx < w + 24; gx += gap) { const X = gx + (r() - .5) * gap * 1.9, Y = gy + (r() - .5) * gap * 1.9, s = Hair.strand(r, X, Y, len), dx = X - c.x, dy = Y - c.y, d = Math.hypot(dx, dy) || 1;
+      const a = Math.atan2(dy, dx) + 1.12 + .34 * Math.sin(X * .0052 + Y * .0031) * Math.min(1, d / 420); s.ax = Math.cos(a); s.ay = Math.sin(a); s.near = d < 26 ? .55 : 1;
+      const hit = (px, py) => strips.find(q => py > q.y0 && py < q.y1 && px < q.x1), at = hit(X, Y), tip = at || hit(X + s.ax * s.len, Y + s.ay * s.len);
+      s.t0 = at ? at.when[0] + at.when[1] * Math.max(0, X / at.x1) : 99; s.trim = !at && tip ? .3 : 1; s.trimAt = tip ? tip.when[0] + tip.when[1] : 99;
+      const k = Math.min(bands - 1, Math.max(0, Y / bh | 0)); s.p0 = phone || Math.hypot(dx, dy * 1.04) < keep + 7 * Math.sin(a * 5) ? 9 : (k + (k % 2 ? 1 - X / w : X / w)) / bands; list.push(s); }
+    H = { x, w, h, list, strips, bands, bh, phone }; prog = -1; }
+  function paint(p) { const { x, w, h, list } = H; x.clearRect(0, 0, w, h); x.beginPath(); x.strokeStyle = '#d3dad7'; x.lineWidth = 1.5; x.lineCap = 'round';
+    for (const s of list) { s.cut = intro > s.t0 || p > s.p0; if (s.cut && s.layer === 2 && s.t < .6 && s.t0 > 90) { x.moveTo(s.x, s.y); x.lineTo(s.x + s.ax * 4, s.y + s.ay * 4); } } x.stroke();
+    Hair.draw(x, list, { width: H.phone ? 1.05 : 1.4, base: 3.3, steps: 3, dir: s => { const v = press.at(s.x, s.y); return [s.ax + (v ? v[0] * 1.5 : 0), s.ay + (v ? v[1] * 1.5 : 0), s.near * (intro > s.trimAt ? s.trim : 1), .075]; } }); }
+  const place = (x, y, back, on) => { T.set(tool, 'opacity', on ? 1 : 0); if (on) T.set(tool, 'transform', `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)${back ? ' scaleX(-1)' : ''}`); };
+  const cutAt = s => T.calm ? 1 : T.clamp((s.y - 8) / (.54 * s.vh));
+  T.measured(() => { plant(); if (T.calm || T.native || intro > 2) paintNow(); });
+  let cur = T.calm ? 1 : 0; const paintNow = () => { if (H && cv.isConnected) paint(H.phone ? 0 : cur); prog = cur; };
+  T.add(hero, s => { if (s.phone || !H) return; cur = cutAt(s) * 1.02; T.set(voice, 'opacity', s.calm ? 1 : T.part(cur, .95, 1.015).toFixed(3));
+    T.set(hand, 'transform', s.calm ? '' : `translate3d(${(-26 * cur).toFixed(1)}px,${(20 * Math.sin(cur * 5)).toFixed(1)}px,0) rotate(${(-3.5 * Math.sin(cur * 4)).toFixed(2)}deg)`);
+    if (intro > 1.5 && cur !== prog) { paintNow(); const k = Math.min(H.bands - 1, cur * H.bands | 0), f = cur * H.bands - k, back = k % 2; place(back ? H.w * (1 - f) - 20 : H.w * f - 190, H.bh * (k + .5) - 44, back, cur > .002 && cur < 1 && !H.strips.some(q => { const cx = back ? H.w * (1 - f) - 20 : H.w * f - 190, cy = H.bh * (k + .5); return cx < q.x1 && cy + 50 > q.y0 && cy - 50 < q.y1; })); } });
+  T.measured(() => { if (T.phone) T.set(voice, 'opacity', 1); });
+  /* Phones: once the opening is over, the drawing is swapped for one flat picture, which costs less to scroll. */
+  const flat = () => { if (!H?.phone) return; cv.toBlob(b => { const i = new Image(); i.alt = ''; i.id = 'field'; i.src = URL.createObjectURL(b); i.decode().then(() => { if (cv.isConnected && T.phone) { cv.replaceWith(i); cv.width = cv.height = 1; } }); }); };
+  if (!T.calm) { let t0 = 0; const run = now => { if (H) { t0 ||= now; intro = Math.min(9, (now - t0) / 1000 + .1); if (intro > 1.45) { intro = 9; paintNow(); flat(); place(0, 0, 0, false); return; }
+      paint(H.phone ? 0 : cur); const k = H.strips.findIndex(q => intro > q.when[0] && intro < q.when[0] + q.when[1]); if (k >= 0) { const q = H.strips[k]; place(q.x1 * (intro - q.when[0]) / q.when[1] - 190, (q.y0 + q.y1) / 2 - 44, 0, true); } } requestAnimationFrame(run); }; addEventListener('DOMContentLoaded', () => document.fonts.ready.then(() => requestAnimationFrame(run))); }
+  if (!T.native) T.tick(hero, dt => { if (T.phone || intro < 2 || !press.live) return; press.fade(dt); paintNow(); });
+
+  /* Know your swirl: one head, five ways to grow. The hair turns as each name reaches the middle of the screen. */
+  const stage = $('.stage'), sc = $('canvas', stage), arts = $$('.sw'), five = ['rooster', 'crowns', 'riptide', 'spring', 'calm'].map(k => Hair.GROW[k]), sp = comb(stage); let G = null, tops = [], at = 0, drawn = -1;
+  T.measured(() => { const z = sc.clientWidth; if (!z || T.calm || T.phone) { G = null; return; } tops = arts.map(a => { let t = 0; for (let e = a; e; e = e.offsetParent) t += e.offsetTop; return t + a.offsetHeight / 2; }); if (G && G.z === z) return;
+    const list = Hair.head(z, 4600, 7); for (const s of list) s.g = five.map(f => { const d = f(s.u, s.v), m = Math.hypot(d[0], d[1]) || 1; return [d[0] / m, d[1] / m, d[2], d[3]]; }); G = { z, x: fit(sc, z, z, 1.5), list }; drawn = -1; });
+  const comb5 = () => { const i = Math.min(3, at | 0), f = at - i, k = f * f * (3 - 2 * f); G.x.clearRect(0, 0, G.z, G.z); Hair.draw(G.x, G.list, { width: G.z / 430, dir: s => { const a = s.g[i], b = s.g[i + 1], v = sp.at(s.x, s.y); let x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k; const m = Math.hypot(x, y) || 1; x /= m; y /= m; return [x + (v ? v[0] * 1.5 : 0), y + (v ? v[1] * 1.5 : 0), a[2] + (b[2] - a[2]) * k, a[3] + (b[3] - a[3]) * k]; } }); drawn = at; };
+  T.add($('.two'), s => { if (!G) return; const y = s.y + s.vh * .54; let v = 0; for (let i = 0; i < 4; i++) v += T.part((y - tops[i]) / (tops[i + 1] - tops[i]), .24, .78); at = Math.round(v * 250) / 250;
+    T.set(stage.firstElementChild, 'transform', `rotate(${(Math.sin(v * 1.7) * 5).toFixed(2)}deg)`); if (at !== drawn) comb5(); });
+  if (!T.native) T.tick(stage, dt => { if (G && sp.live) { sp.fade(dt); comb5(); } });
+
+  /* The line, the comb, the heads, the letters and the mirror */
+  $$('.rows li').forEach((li, i) => T.add(li, s => { const p = T.ease(s.map(1, .5)); T.set($('.run', li), 'transform', p === 1 ? '' : `translate3d(${((1 - p) * (s.phone ? 80 : 230 + i * 40)).toFixed(1)}px,0,0)`); }));
+  $$('.comb li').forEach((li, i) => T.add($('.combing'), s => { const p = T.ease(T.part(s.map(1, .42), i * .06, .55 + i * .06)); T.set(li, 'transform', p === 1 ? '' : `translate3d(${((p - 1) * 46).toFixed(2)}%,0,0)`); }));
+  T.add($('.under'), s => T.set($('.under img'), 'transform', s.phone || s.calm ? '' : `translate3d(0,${((1 - s.map(1, -.6)) * 60 - 20).toFixed(1)}px,0)`));
+  $$('.crew .top').forEach((el, i) => T.add(el, s => T.set(el, 'transform', s.calm ? '' : `rotate(${((s.map(1, .1) - 1) * (i % 2 ? -60 : 60)).toFixed(2)}deg)`)));
+  const stick = $('[data-stick]'), R = [-20, 13, -15, -13, 17, -12, 11, -10, 20], letters = []; stick.innerHTML = stick.textContent.split(' ').map(w => `<span style="white-space:nowrap">${[...w].map(c => `<span class="ltr">${c}</span>`).join('')}</span>`).join(' ');
+  $$('.ltr', stick).forEach((l, i) => { l.style.setProperty('--r', R[i % 9] + 'deg'); letters.push(l); });
+  T.add($('.ray'), s => letters.forEach((l, i) => { const p = T.part(s.map(.8, .16), i * .03, .72 + i * .03), k = 1 - p; T.set(l, 'transform', k ? `translate3d(0,${(-.16 * k).toFixed(3)}em,0) rotate(${(R[i % 9] * k).toFixed(2)}deg)` : ''); }));
+  T.add($('.know figure'), s => T.set($('.know figure img'), 'transform', s.phone || s.calm ? '' : `translate3d(0,${((1 - s.map(1, -.4)) * 70 - 24).toFixed(1)}px,0)`));
+  const mirror = $('.mirror'); T.add($('.room'), s => { const p = T.ease(s.map(1, .5)); T.set(mirror, 'transform', p === 1 ? '' : `translate3d(0,${((1 - p) * 60).toFixed(1)}px,0) rotate(${((p - 1) * 2.4).toFixed(2)}deg)`); });
+  for (const q of ['.line', '.prices', '.swirl', '.crew', '.ask']) Tailor.rise($(q));
+})();
+</script>
+</body>
+</html>
