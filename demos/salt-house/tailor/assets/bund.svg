@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="64" viewBox="0 0 1440 64">
+<defs>
+<linearGradient id="e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B0927A"/><stop offset=".5" stop-color="#947865"/><stop offset="1" stop-color="#735846"/></linearGradient>
+<filter id="m" x="0" y="0" width="1440" height="64" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".035 .11" numOctaves="4" seed="9" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .13  0 0 0 0 .1  1.9 0 0 0 -.72"/></filter>
+<filter id="g" x="0" y="0" width="1440" height="64" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="4" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .88  0 1.8 0 0 -.95"/></filter>
+<path id="b" d="M0 11C38 7 61 13 97 9S171 4 214 10s71 3 118-2 83 7 131 4 66-9 121-5 74 8 126 3 92-6 141 1 63 6 117 0 87-6 133 1 81 6 124-1 88-5 121 1 65 3 94-1V52c-42 5-70-2-112 3s-79 5-121-1-90-3-134 3-71 4-119-2-85-4-131 3-83 2-127-3-81-3-126 3-77 5-129-1-83-5-127 2-75 4-118-1-69-3-97 1S41 50 0 52z"/>
+<clipPath id="c"><use href="#b"/></clipPath>
+</defs>
+<use href="#b" fill="url(#e)"/>
+<g clip-path="url(#c)"><rect width="1440" height="64" filter="url(#m)" opacity=".55"/><rect width="1440" height="64" filter="url(#g)" opacity=".5"/>
+<use href="#b" fill="none" stroke="#FFE9CE" stroke-opacity=".5" stroke-width="5" transform="translate(-14 2) scale(1.02 1)"/>
+<path d="M0 50c42-2 75 3 118 2s71-5 119-2 85 3 127-2 83-4 129 1 81 1 126-3 77-3 129 2 83 4 127-3 75-5 118 0 69 4 121 0 78-5 112-1 70 4 114-2 60 2 100 2v14H0z" fill="#2E1E1A" opacity=".34"/></g>
+</svg>

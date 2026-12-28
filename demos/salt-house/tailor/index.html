@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uppalam Salt House, a five-room guesthouse on a working salt pan</title>
+<meta name="description" data-copy-content="site.description" content="A five-room guesthouse on a working salt pan, run by the family that has farmed it for four generations.">
+<meta name="theme-color" content="#FAFBFA">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..700&family=Hind+Madurai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#EDF1F1;--salt:#FAFBFA;--ink:#1B2B33;--ink-2:#44565F;--accent:#A8264F;--on-accent:#FFFFFF;--slate:#33525C;--slate-deep:#24414B;--on-slate:#F4F8F8;--brine-pale:#EFC4C0;--brine-wash:#F3D9D6;--dusk:#5A2438;--on-dusk:#FBEDE8;
+--rule:#C9D2D4;--earth:#947865;--heap-orange:#F2A65A; /* heap-orange is for drawing only: lit heaps and the evening ground, never text or a control */
+--display:"Anek Latin",system-ui,sans-serif;--body:"Hind Madurai",system-ui,sans-serif;
+--t-h2:clamp(34px,4.6vw,68px);--t-h3:clamp(24px,2.4vw,34px);--t-lead:21px;--t-body:18px;--t-small:16px;
+--nav-h:64px;--margin:5.5vw;--col:34em;--radius:4px;--space:clamp(64px,8.5vw,128px);
+--join-inset:72px;--join-radius:20px;--join-pin:42svh;--rise:14svh;--rise-foot:calc(16svh + 40px);--bar-h:0px;--ease:cubic-bezier(.65,0,.35,1);--ease-ui:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;scroll-padding-top:var(--nav-h);-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--ink);font:400 var(--t-body)/1.55 var(--body)}
+::selection{background:var(--accent);color:var(--on-accent)}
+h2,.h2{font:600 var(--t-h2)/1 var(--display);font-stretch:88%;letter-spacing:-.022em;text-wrap:balance}
+h3,.h3{font:600 var(--t-h3)/1.08 var(--display);font-stretch:92%;letter-spacing:-.012em;text-wrap:balance}
+.lead{font-size:var(--t-lead);line-height:1.45}.small{font-size:var(--t-small);line-height:1.5}.col{max-width:var(--col)}.dim{color:var(--ink-2)}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--accent);text-underline-offset:5px;text-decoration-thickness:2px;touch-action:manipulation}.on-dark .link,.foot a{color:inherit}
+[data-section]{position:relative}
+a{color:inherit}ul,ol{list-style:none;padding:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;box-shadow:0 0 0 3px var(--salt)}
+[data-section][tabindex="-1"]:focus-visible,.terms[tabindex="-1"]:focus-visible,form[tabindex="-1"]:focus-visible{outline-color:transparent;box-shadow:none} /* a place landed on, not a control */
+.skip{position:fixed;left:16px;top:8px;z-index:30;padding:12px 18px;background:var(--ink);color:var(--salt);border-radius:var(--radius);transform:translateY(-80px)}
+.skip:focus{transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--radius);background:var(--accent);color:var(--on-accent);font:600 17px/1 var(--body);text-decoration:none;white-space:nowrap;touch-action:manipulation;transition:transform 160ms var(--ease-ui),background-color 150ms ease}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--dusk)}.links a:not(.btn):hover,.foot a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}.link:hover{text-decoration-thickness:3px}}
+.links a[aria-current]{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:6px;text-decoration-thickness:3px}
+.bar{position:fixed;inset:0 0 auto;z-index:20;height:var(--nav-h);padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:28px;background:var(--salt)}
+.name{font:600 21px/44px var(--display);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.links ul{display:flex;align-items:center;gap:28px}
+.links a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:500;font-size:16px;text-decoration:none;white-space:nowrap}
+.links .btn{min-height:44px;padding:0 18px;font-size:16px}
+.menu{display:none;min-height:44px;min-width:64px;padding:0 10px;margin-right:-10px;background:none;border:0;font:600 16px var(--body);color:var(--ink);touch-action:manipulation}
+@media (max-width:1023px){
+  :root{--nav-h:58px;--join-inset:16px}.bar{padding:0 18px}
+  .js .menu{display:block}
+  .links{position:absolute;inset:100% 0 auto;height:calc(100dvh - var(--nav-h));overflow:auto;overscroll-behavior:contain;background:var(--salt);padding:6px 18px 22px;border-top:1px solid var(--ground)}
+  html:not(.js) .links{position:static;height:auto;overflow:visible;padding:0;border:0}html:not(.js) .links li:not(:last-child){display:none}
+  .js .links{transition:opacity 180ms var(--ease-ui),transform 180ms var(--ease-ui)}
+  .js .links:not(.is-open){opacity:0;transform:translateY(-8px);visibility:hidden;transition:opacity 120ms var(--ease-ui),transform 120ms var(--ease-ui),visibility 0s 120ms}
+  .links ul{display:block}.links a:not(.btn){display:flex;min-height:52px;font-size:19px;border-bottom:1px solid var(--ground)}
+  .js .links .btn{width:100%;margin-top:18px;min-height:50px;font-size:17px}
+}
+@media (max-height:500px){:root{--nav-h:52px}.js .links a:not(.btn){min-height:44px;font-size:16px}}
+.foot{position:relative;background:var(--slate-deep);color:var(--on-slate);padding:56px var(--margin) 40px;font-size:var(--t-small)}
+.foot .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 64px}
+.foot .who{font:600 30px/1.1 var(--display);font-stretch:92%;letter-spacing:-.012em}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.foot .mail{text-decoration:underline;text-underline-offset:5px}
+.foot ul{display:flex;flex-wrap:wrap;gap:0 28px}.foot .print{margin-top:32px;display:flex;flex-wrap:wrap;gap:4px 40px}
+/* the block moves. Every rule here needs .motion, so with no script and under reduced motion each join is its still join. */
+.pair{position:relative;isolation:isolate}
+.bund{display:block;height:64px;background:url(assets/bund.svg) center/1440px 64px repeat-x;pointer-events:none}
+.bund.top{position:absolute;left:0;right:0;top:-32px;z-index:1}
+#day{margin-top:calc(var(--join-radius) * -1)} /* its rounded corners lie on the seasons, never on bare ground */
+.motion [data-join="rise"]{margin-top:calc(var(--rise) * -1)}
+@media (min-height:501px),(max-aspect-ratio:1/1){.motion [data-join="widen"]{margin-top:calc(var(--join-pin) * -1)}}
+@media (min-width:768px) and (min-height:501px){.motion #seasons,.motion #people{position:sticky;top:var(--hold,0px);transform-origin:50% 100%}.motion .pair.is-covering{background:var(--cover-ground,var(--ground))}}
+@media (max-width:767px),(max-aspect-ratio:1/1){:root{--join-pin:35svh}}
+@media (max-width:767px),(max-height:500px){:root{--rise:11svh;--rise-foot:calc(13svh + 40px)}}
+@media (max-width:767px){:root{--t-lead:19px;--t-body:17px}}
+/* the phone's booking bar */
+.book-bar{display:none}
+@media (max-width:767px),(max-height:500px) and (max-width:1023px){
+  .js .book-bar{display:block;position:fixed;z-index:15;inset:auto 0 0;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));background:var(--salt);border-top:1px solid var(--rule);transition:transform 200ms var(--ease-ui),opacity 160ms ease}
+  .js .book-bar:not(.is-on){transform:translateY(100%);opacity:0;visibility:hidden;transition:transform 160ms var(--ease-ui),opacity 120ms ease,visibility 0s 160ms}
+  .book-bar .btn{display:flex;min-height:46px}
+}
+@media (max-width:767px) and (min-height:501px){:root{--bar-h:63px}}
+@media (max-height:500px) and (max-width:1023px){.js .book-bar{z-index:21;inset:4px 92px auto auto;padding:0;background:none;border:0}.js .book-bar:not(.is-on){transform:none}.book-bar .btn{min-height:44px;font-size:16px}.js:has(.links.is-open) .book-bar{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.btn:active,.links,.links:not(.is-open){transform:none!important}}
+</style>
+<script>
+/* The shell: one loop, one hook, the scroll glide, the block-move helper. */
+(() => {
+  const root = document.documentElement; root.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)'), fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k;
+  const step = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+  const state = { scroll: scrollY, scrollT: scrollY, t: 0, dt: 0, woke: 0 }, queue = [];
+  const T = window.Tailor = { state, calm: reduce.matches, clamp, mix, step, JOIN: { widen: .45, rise: [1.10, .55], cover: .95 }, add(m) { queue.push(m); return m; } };
+  const wake = () => { state.woke = state.t; };
+  // the glide: the window's own scroll stays the truth
+  const G = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { G.cur = G.target = G.wrote = scrollY; G.moving = false; };
+  const modes = () => { T.calm = reduce.matches; root.classList.toggle('motion', !T.calm); G.on = fine.matches && !T.calm; follow(); };
+  reduce.addEventListener('change', modes); fine.addEventListener('change', modes); modes();
+  addEventListener('scroll', () => { state.scrollT = scrollY; wake(); if (!G.moving || Math.abs(scrollY - G.wrote) > 1.5) follow(); }, { passive: true });
+  addEventListener('pointermove', wake, { passive: true });
+  addEventListener('wheel', e => {
+    if (!G.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault(); if (!G.moving) follow();
+    G.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); G.moving = true;
+  }, { passive: false });
+  // the block moves: one progress each, read from position, eased by the set's one curve, run back with the scroll
+  const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(2 - 2 * k, 3) / 2, wide = matchMedia('(min-width:768px) and (min-height:501px)'), body = new Map();
+  const put = (el, part) => { const b = Object.assign(body.get(el) || body.set(el, { y: 0, s: 1, o: 1 }).get(el), part); // rise and cover may share one block
+    el.style.transform = b.y || b.s < 1 ? `translateY(${b.y.toFixed(1)}px) scale(${b.s.toFixed(4)})` : ''; el.style.opacity = b.o < 1 ? b.o.toFixed(3) : ''; };
+  T.ease = ease;
+  T.join = (el, move, opt = {}) => { let k = 1, was = -1;
+    if (move === 'widen') T.add({ read() { k = T.calm ? 1 : ease(clamp((innerHeight - el.getBoundingClientRect().top) / (innerHeight * T.JOIN.widen))); },
+      write() { if (k === was) return; was = k; const q = (1 - k).toFixed(4), c = `calc(var(--join-radius) * ${q})`; el.style.clipPath = k >= 1 ? '' : `inset(0 calc(var(--join-inset) * ${q}) 0 calc(var(--join-inset) * ${q}) round ${c} ${c} 0 0)`; } });
+    if (move === 'rise') { let far = 0, y = 0; const [a, b] = T.JOIN.rise;
+      T.add({ read() { far = T.calm ? 0 : -parseFloat(getComputedStyle(el).marginTop) || 0; k = far ? ease(clamp((a - (el.getBoundingClientRect().top - y) / innerHeight) / (a - b))) : 1; },
+        write() { const n = far * (1 - k); if (Math.abs(n - y) < .05 && was >= 0) return; was = 1; y = n < .05 ? 0 : n; put(el, { y }); } }); }
+    if (move === 'cover') { const pair = el.closest('.pair'), up = pair.querySelector('[data-section]'), dim = opt.dim || .7; let hold = 0, held = null;
+      T.add({ read() { const on = !T.calm && wide.matches; hold = on ? Math.min(0, innerHeight - up.offsetHeight) : 0; k = on ? ease(clamp(1 - el.getBoundingClientRect().top / innerHeight)) : 0; },
+        write() { if (hold !== held) { held = hold; up.style.setProperty('--hold', hold + 'px'); } if (k === was) return; was = k; pair.classList.toggle('is-covering', k > 0); put(up, { s: mix(1, T.JOIN.cover, k), o: mix(1, dim, k) }); } }); } };
+  // first builds are dear: they wait here, one part a frame, nearest first, while the page rests or runs easily. Until then each canvas shows its flat ground.
+  const jobs = [], pace = { gap: 30, moved: -1e4, rest: 0, worked: false }; T.pace = pace; // pace.worked: a canvas was built in the last frame
+  addEventListener('scroll', () => { pace.moved = performance.now(); }, { passive: true });
+  T.density = (w, h, max = 3.2e6) => Math.min(Math.min(innerWidth, innerHeight) < 600 ? 1.5 : 2, devicePixelRatio || 1, Math.sqrt(max / (w * h)));
+  T.job = (el, parts) => { const old = jobs.findIndex(j => j.el === el); if (old >= 0) jobs.splice(old, 1); jobs.push({ el, parts: [...parts], far: 0, seen: 0 }); };
+  const work = now => { pace.worked = false; if (!jobs.length || now < pace.rest) return;
+    for (const j of jobs) { const r = j.el.getBoundingClientRect(); j.far = Math.max(0, r.top - innerHeight, -r.bottom); j.seen = j.far ? 0 : j.seen || now; }
+    jobs.sort((a, b) => a.far - b.far); const j = jobs[0]; if (j.far > innerHeight * 1.6) return;
+    if (now - pace.moved < 140 && !fine.matches && pace.gap > 24 && !(j.seen && now - j.seen > 250)) return; // a slow phone that is scrolling: wait, but never long for one on the screen
+    const t = performance.now(); do j.parts.shift()(); while (j.parts.length > 1 && performance.now() - t < 4); if (!j.parts.length) jobs.splice(0, 1); pace.worked = true; pace.rest = now - pace.moved < 140 ? performance.now() + Math.min(120, performance.now() - t) : 0; }; // room for the scroll between two parts
+  // one canvas in a section: built once as a job (prepare: optional list of parts), then drawn only near the screen and only when its progress changed; finished under reduced motion
+  T.canvas = (cv, { draw, progress, prepare, steps = 240 }) => { const c = cv.getContext('2d'); let p = 1, was = -1, on = false, near = false, w = 0, h = 0, W = 0, H = 0, d = 1, asked = '';
+    const paint = () => { was = p; c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h); draw(c, w, h, p, d); };
+    T.add({ read() { const r = cv.getBoundingClientRect(), vh = innerHeight; near = r.width > 0 && r.bottom > -vh * .9 && r.top < vh * 2.5; on = near && r.bottom > -120 && r.top < vh + 120; if (!near) return; W = cv.clientWidth; H = cv.clientHeight;
+        p = T.calm ? 1 : Math.round(clamp(progress ? progress(r, innerHeight) : (innerHeight * .9 - r.top) / (innerHeight * .45 + r.height / 2)) * steps) / steps; },
+      write() { if (!near) return; const id = W + 'x' + H; if (id !== asked) { asked = id; const nw = W, nh = H, nd = T.density(nw, nh);
+          T.job(cv, [...(prepare ? prepare(nw, nh, nd) : []), () => { w = nw; h = nh; d = nd; cv.width = Math.round(w * d); cv.height = Math.round(h * d); paint(); }]); }
+        if (on && w === W && h === H && p !== was) paint(); } }); };
+  let last = performance.now();
+  const frame = now => {
+    const gap = now - last, dt = Math.min(.05, gap / 1000); last = now; state.t += dt; state.dt = dt;
+    if (G.moving) { // real time, not the capped dt: a slow machine still arrives, and never loses a wheel push
+      G.target = clamp(G.target, 0, root.scrollHeight - innerHeight); G.cur += (G.target - G.cur) * (gap > 250 ? 1 : 1 - Math.exp(-7 * gap / 1000));
+      if (Math.abs(G.target - G.cur) < .5) { G.cur = G.target; G.moving = false; }
+      scrollTo(0, G.cur); G.wrote = scrollY; state.scrollT = scrollY; }
+    state.scroll = G.on || gap > 250 ? state.scrollT : mix(state.scroll, state.scrollT, 1 - Math.exp(-10 * dt));
+    if (Math.abs(state.scroll - state.scrollT) < .1) state.scroll = state.scrollT;
+    for (const m of queue) m.read && m.read(state); for (const m of queue) m.write && m.write(state);
+    if (!pace.worked) pace.gap = mix(pace.gap, Math.min(gap, 200), .15); work(now);
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+  // links inside the page: aim at where the target rests. A sticky block measures wrong from below, a rising one from above, so no live position is read:
+  // offsetTop leaves the moves out, and the first block of a pair rests at the pair's own top.
+  const restTop = el => { let y = 0; for (let n = el; n; n = n.offsetParent) if (!(n.matches('.pair > [data-section]') && n === n.parentElement.querySelector('[data-section]'))) y += n.offsetTop; return y; };
+  const land = el => { const s = getComputedStyle(el); scrollTo(0, Math.max(0, restTop(el) - (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) - (parseFloat(s.scrollMarginTop) || 0))); follow(); };
+  const target = hash => hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+  addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), el = a && target(a.hash); if (!el || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+    if (el.tabIndex < 0 && !el.hasAttribute('tabindex')) { el.tabIndex = -1; el.addEventListener('blur', () => el.removeAttribute('tabindex'), { once: true }); }
+    el.focus({ preventScroll: true }); land(el); });
+  if (location.hash && (performance.getEntriesByType('navigation')[0] || {}).type !== 'reload') { let own = false; // opened at a hash: hold it while fonts settle, until the visitor moves
+    for (const t of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(t, () => { own = true; }, { passive: true, once: true });
+    const go = () => requestAnimationFrame(() => { const el = !own && target(location.hash); if (el) land(el); });
+    addEventListener('DOMContentLoaded', go); addEventListener('load', () => { go(); setTimeout(go, 120); document.fonts && document.fonts.ready.then(go); }); }
+  // the phone menu, the booking bar and the section in view
+  const $ = q => document.querySelector(q), menu = open => { const b = $('.menu'); b.setAttribute('aria-expanded', open); $('#links').classList.toggle('is-open', open); };
+  const isOpen = () => $('.menu') && $('.menu').getAttribute('aria-expanded') === 'true';
+  addEventListener('click', e => { if (e.target.closest('.menu')) menu(!isOpen()); else if (isOpen() && (!e.target.closest('#links') || e.target.closest('#links a'))) menu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { menu(false); $('.menu').focus(); } });
+  addEventListener('focusin', e => { if (isOpen() && !e.target.closest('.bar')) menu(false); });
+  const chrome = () => { const secs = [...document.querySelectorAll('[data-section]')], links = [...document.querySelectorAll('#links a[href^="#"]')], bar = $('.book-bar'), hero = $('[data-action="primary"]'), book = document.getElementById('book'); let now = '', shown = null, on = false, cur = '';
+    T.add({ read() { cur = ''; for (const s of secs) if (s.getBoundingClientRect().top <= innerHeight * .5) cur = s.id; on = !!hero && (hero.style.visibility === 'hidden' || hero.getBoundingClientRect().bottom < 60) && !(book && book.getBoundingClientRect().top < innerHeight) && $('.foot').getBoundingClientRect().top > innerHeight; },
+      write() { if (cur !== now) { now = cur; for (const a of links) a.hash === '#' + cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } if (on !== shown) { shown = on; bar.classList.toggle('is-on', on); } } }); };
+  document.readyState !== 'loading' ? chrome() : addEventListener('DOMContentLoaded', chrome);
+})();
+</script>
+<script>
+/* The field, drawn from above: one hand for every section. Tailor.field; light comes low from the upper right. */
+(() => {
+const { clamp, mix } = Tailor;
+const seed = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+// smooth value noise tile, drawn small and scaled up: the scaling is the blur
+function noise(w, h, cell, sd, lo, hi, rgb) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), im = x.createImageData(w, h);
+  const at = (i, j) => seed(i * 57.3 + j * 131.7 + sd * 17.1);
+  const net = []; for (let o = 0, cl = cell; o < 4; o++) { const nx = Math.floor((w - 1) / cl) + 2, ny = Math.floor((h - 1) / cl) + 2, v = new Float64Array(nx * ny); for (let b = 0; b < ny; b++) for (let a = 0; a < nx; a++) v[b * nx + a] = at(a, b + o * 91); net.push([v, nx]); cl = Math.max(1, cl / 2.1); } // each corner worked out once
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    let s = 0, amp = .55, cl = cell;
+    for (let o = 0; o < 4; o++) { const u = i / cl, v = j / cl, a = Math.floor(u), b = Math.floor(v), fu = u - a, fv = v - b, su = fu * fu * (3 - 2 * fu), sv = fv * fv * (3 - 2 * fv);
+      const [q, nx] = net[o], z = b * nx + a; s += amp * mix(mix(q[z], q[z + 1], su), mix(q[z + nx], q[z + nx + 1], su), sv); amp *= .5; cl = Math.max(1, cl / 2.1); }
+    const k = Math.min(1, Math.max(0, (s - lo) / (hi - lo))), q = (j * w + i) * 4;
+    im.data[q] = rgb[0]; im.data[q + 1] = rgb[1]; im.data[q + 2] = rgb[2]; im.data[q + 3] = k * 255; }
+  x.putImageData(im, 0, 0); return c;
+}
+const TILE = { bloom: [260, 180, 46, 3, .46, .72, [255, 255, 255]], dark: [260, 180, 60, 8, .42, .78, [14, 34, 42]], rose: [340, 240, 58, 5, .40, .74, [198, 62, 88]], vein: [340, 240, 15, 31, .44, .8, [255, 236, 230]], mud: [300, 220, 9, 11, .3, .8, [58, 40, 30]], grit: [300, 220, 3, 21, .35, .75, [255, 244, 228]] };
+const N = {}, made = {}; for (const k in TILE) Object.defineProperty(N, k, { enumerable: true, get: () => made[k] || (made[k] = noise(...TILE[k])) }); // drawn on first use
+const KIND = { s: [['#33525C', '#2A4650'], ['#3E5F66', '#30525B'], ['#2D4C58', '#243F4A']],
+  e: [['#D9A59C', '#C98E8A'], ['#E3A9A2', '#D58D8E'], ['#C98A86', '#B97379'], ['#DB8386', '#C5616F'], ['#CF6B78', '#B44861'], ['#B94F67', '#9C3551']],
+  c: [['#F1F3F2', '#E2E8E9'], ['#F6EFEE', '#E9DEDF']], f: [['#A9C1C8', '#6F909B']] }; // f: flooded, a pan full of sky
+const PALE = { s: ['#64858B', '#38555F'], e: ['#EED6CD', '#E2BFB6'], c: ['#CDB6A6', '#BBA08F'] }; // the route before the brine comes: shallow, thin, bare
+function poly(c, x, y, w, h, sd) { // hand-cut corners, slightly bowed sides
+  const j = (k, a) => (seed(sd * 9.7 + k) - .5) * a, r = Math.min(9, w * .08, h * .12), a = Math.min(8, w * .05);
+  const p = [[x + j(1, a), y + j(2, a)], [x + w + j(3, a), y + j(4, a)], [x + w + j(5, a), y + h + j(6, a)], [x + j(7, a), y + h + j(8, a)]];
+  c.beginPath();
+  for (let i = 0; i < 4; i++) { const A = p[i], B = p[(i + 1) % 4], Z = p[(i + 3) % 4], la = Math.hypot(B[0] - A[0], B[1] - A[1]), lz = Math.hypot(Z[0] - A[0], Z[1] - A[1]);
+    const s = [A[0] + (Z[0] - A[0]) * r / lz, A[1] + (Z[1] - A[1]) * r / lz], e = [A[0] + (B[0] - A[0]) * r / la, A[1] + (B[1] - A[1]) * r / la];
+    i ? c.lineTo(s[0], s[1]) : c.moveTo(s[0], s[1]); c.quadraticCurveTo(A[0], A[1], e[0], e[1]); }
+  c.closePath();
+}
+const SUN = [-.82, .57]; // shadows fall this way: low light from the upper right
+const hex = (a, b, t) => t <= 0 ? a : '#' + [1, 3, 5].map(i => Math.round(mix(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), t)).toString(16).padStart(2, '0')).join('');
+function heap(c, x, y, r, tint = 0) { // tint 0 is white salt by day, 1 is orange at 6.30pm
+  const L = r * 4.6; c.save(); c.translate(x, y); c.rotate(Math.atan2(SUN[1], SUN[0]));
+  const s = c.createLinearGradient(0, 0, L, 0); s.addColorStop(0, 'rgba(52,62,84,.62)'); s.addColorStop(.6, 'rgba(52,62,84,.34)'); s.addColorStop(1, 'rgba(52,62,84,0)');
+  c.fillStyle = s; c.beginPath(); c.moveTo(0, -r * .98); c.quadraticCurveTo(L * .7, -r * .42, L, 0); c.quadraticCurveTo(L * .7, r * .42, 0, r * .98); c.fill(); c.restore();
+  const b = c.createRadialGradient(x + r * .32, y - r * .26, r * .05, x, y, r); b.addColorStop(0, hex('#FFFFFF', '#FFE2B8', tint)); b.addColorStop(.42, hex('#FBF7F4', '#F2A65A', tint)); b.addColorStop(.72, hex('#DDE0E6', '#D07B4A', tint)); b.addColorStop(1, hex('#AEB8C6', '#8A5262', tint));
+  c.fillStyle = b; c.beginPath(); for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283, q = r * (.94 + .1 * seed(x + i * 3.1)); c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } c.closePath(); c.fill();
+  c.fillStyle = 'rgba(92,106,130,.30)'; c.beginPath(); c.moveTo(x + r * .06, y - r * .05); c.lineTo(x - r * .3, y - r * .9); c.quadraticCurveTo(x - r * 1.12, y - r * .1, x - r * .52, y + r * .8); c.closePath(); c.fill();
+  c.fillStyle = tint ? `rgba(255,${Math.round(255 - 45 * tint)},${Math.round(255 - 110 * tint)},${.85 - .25 * tint})` : 'rgba(255,255,255,.85)'; c.beginPath(); c.moveTo(x + r * .04, y - r * .04); c.lineTo(x + r * .28, y - r * .86); c.quadraticCurveTo(x + r * .98, y - r * .3, x + r * .74, y + r * .34); c.closePath(); c.fill();
+}
+function heapsOf([x, y, w, h, , t], sd, two) { // [x, y, r, order along the bund]
+  const r = Math.min(9.5, w * .062), n = Math.floor((w - 14) / (r * 2.5)), out = [];
+  for (let q = n - 1; q >= 0; q--) out.push([x + 14 + r + q * r * 2.5 + (seed(q + sd) - .5) * 3, y + h - r - 9 + (seed(q * 3 + sd) - .5) * 3, r * (.86 + .28 * seed(q * 7 + sd)), q]);
+  if (two || (h > 120 && t)) for (let q = n - 1; q >= 0; q--) out.push([x + 14 + r + q * r * 2.5, y + h - r * 4.6 - 9, r * (.7 + .25 * seed(q * 5 + sd)), n + q]);
+  return out;
+}
+function pan(c, P, i, pale, bare) {
+  const [x, y, w, h, k, t] = P, sd = i + 1, col = pale ? PALE[k] : KIND[k][t];
+  c.save(); poly(c, x - 5, y - 5, w + 10, h + 10, sd); c.fillStyle = 'rgba(255,238,214,.20)'; c.fill(); // lit shoulder of the bund
+  poly(c, x, y, w, h, sd); c.clip();
+  const s = k === 's' || k === 'f', f = pale && s ? c.createLinearGradient(x, y, x, y + h * .3) : c.createLinearGradient(x + w, y, x, y + h); f.addColorStop(0, col[0]); f.addColorStop(1, col[1]); c.fillStyle = f; c.fillRect(x - 9, y - 9, w + 18, h + 18);
+  const o = seed(sd * 3.3) * 60, tile = (n, a, z) => { c.globalAlpha = a; c.drawImage(n, o, o * .6, n.width * .7, n.height * .62, x - 9, y - 9, Math.max(w, h * 1.3) * z + 18, Math.max(h, w * .7) * z + 18); c.globalAlpha = 1; };
+  if (s) { tile(N.dark, k === 'f' ? .2 : pale ? .22 : .5, 1); tile(N.bloom, k === 'f' ? .5 : pale ? .05 : .10, 1.3);
+    for (let n = 0; n < h / 7; n++) { const yy = y + n * 7 + seed(n * 7 + sd) * 6, xx = x + seed(n * 3.7 + sd) * w, l = 20 + seed(n * 5.1 + sd) * 70; c.strokeStyle = `rgba(214,232,236,${(.05 + .07 * seed(n + sd)) * (pale ? .5 : 1)})`; c.lineWidth = 1; c.beginPath(); c.moveTo(xx, yy); c.quadraticCurveTo(xx + l / 2, yy + 2, xx + l, yy); c.stroke(); } }
+  if (k === 'e') { tile(N.rose, pale ? .10 : .6, 1.1); tile(N.vein, .42, 1.5); tile(N.bloom, .16, 1.15); }
+  if (k === 'c') { tile(N.grit, pale ? .3 : .5, 1.2); if (pale) tile(N.mud, .22, 1.4); else tile(N.rose, .10, 1);
+    c.strokeStyle = pale ? 'rgba(96,72,58,.16)' : 'rgba(120,136,152,.24)'; c.lineWidth = .8; for (let n = 0; n < w / 4.2; n++) { const xx = x + 3 + n * 4.2; c.beginPath(); c.moveTo(xx, y + 12 + seed(n + sd) * 8); c.quadraticCurveTo(xx + (seed(n * 2 + sd) - .5) * 5, y + h * .4, xx, y + h * .72); c.stroke(); } }
+  // salt crust at the waterline, then the bund's shade on the sunward side
+  poly(c, x, y, w, h, sd); c.lineWidth = s ? 3 : 9; c.strokeStyle = s ? 'rgba(226,234,232,.28)' : pale && k === 'c' ? 'rgba(255,250,246,.2)' : 'rgba(255,250,246,.55)'; c.stroke();
+  c.lineWidth = s ? 1.2 : 3; c.strokeStyle = s ? 'rgba(240,244,242,.5)' : 'rgba(255,253,250,.8)'; c.stroke();
+  let sh = c.createLinearGradient(0, y, 0, y + 9); sh.addColorStop(0, 'rgba(40,26,24,.5)'); sh.addColorStop(1, 'rgba(40,26,24,0)'); c.fillStyle = sh; c.fillRect(x - 9, y - 9, w + 18, 20);
+  sh = c.createLinearGradient(x + w, 0, x + w - 11, 0); sh.addColorStop(0, 'rgba(40,26,24,.5)'); sh.addColorStop(1, 'rgba(40,26,24,0)'); c.fillStyle = sh; c.fillRect(x + w - 13, y - 9, 24, h + 18);
+  if (k === 'c' && !bare) for (const [hx, hy, r] of heapsOf(P, sd)) heap(c, hx, hy, r);
+  c.restore();
+}
+function store(c, [x, y, w, h]) { // the old salt store from above: a hipped, lime-washed roof
+  c.save(); c.fillStyle = 'rgba(38,30,40,.5)'; c.beginPath(); c.moveTo(x, y); c.lineTo(x + w, y + h); c.lineTo(x + w - 78, y + h + 54); c.lineTo(x - 78, y + h + 54); c.lineTo(x - 78, y + 54); c.closePath(); c.fill();
+  const m = x + w / 2, a = y + w / 2 * .9, b = y + h - w / 2 * .9, face = (p, f) => { c.fillStyle = f; c.beginPath(); p.forEach(q => c.lineTo(q[0], q[1])); c.closePath(); c.fill(); };
+  face([[x + w, y], [x + w, y + h], [m, b], [m, a]], '#FBF8F1'); face([[x, y], [x + w, y], [m, a]], '#EDEBE6'); face([[x, y], [m, a], [m, b], [x, y + h]], '#BFC4CB'); face([[x, y + h], [m, b], [x + w, y + h]], '#A9B0BB');
+  c.lineWidth = .8; for (let i = 1; i < h / 6; i++) { const yy = y + i * 6; c.strokeStyle = 'rgba(90,84,80,.16)'; const d = Math.min(yy - y, y + h - yy) / .9; c.beginPath(); c.moveTo(x + w, yy); c.lineTo(Math.max(m, x + w - Math.min(w / 2, d)), yy); c.moveTo(x, yy); c.lineTo(Math.min(m, x + Math.min(w / 2, d)), yy); c.stroke(); }
+  c.strokeStyle = '#FFFDF8'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(x + w, y); c.lineTo(m, a); c.lineTo(m, b); c.lineTo(x + w, y + h); c.stroke(); c.strokeStyle = 'rgba(255,253,248,.6)'; c.beginPath(); c.moveTo(x, y); c.lineTo(m, a); c.moveTo(x, y + h); c.lineTo(m, b); c.stroke(); c.restore();
+}
+function boat(c, [x, y, z]) {
+  c.save(); c.translate(x, y); c.scale(z, z); c.rotate(.12); c.fillStyle = 'rgba(10,28,34,.45)'; c.beginPath(); c.ellipse(-7, 6, 12, 52, 0, 0, 7); c.fill(); c.fillStyle = '#5B3F2E'; c.beginPath(); c.moveTo(0, -56); c.quadraticCurveTo(15, -18, 11, 40); c.quadraticCurveTo(0, 54, -11, 40); c.quadraticCurveTo(-15, -18, 0, -56); c.fill(); c.fillStyle = '#8A6549'; c.beginPath(); c.moveTo(0, -46); c.quadraticCurveTo(10, -14, 7, 36); c.lineTo(-7, 36); c.quadraticCurveTo(-10, -14, 0, -46); c.fill(); c.fillStyle = '#5B3F2E'; for (const q of [-18, 4, 24]) c.fillRect(-10, q, 20, 4); c.restore();
+}
+function gate(c, [x, y, z], k) { // the wooden sluice: the board draws up its slot and the channel fills
+  c.save(); c.translate(x, y); c.scale(z, z);
+  c.fillStyle = '#5E4A3C'; c.fillRect(-4, 17, 44, 28); c.fillStyle = '#2F5A60'; c.fillRect(-30, 18, 28, 26); // dry channel, water waiting behind the board
+  if (k > 0) { c.globalAlpha = clamp(k * 1.6); c.fillStyle = '#4C7F84'; c.fillRect(-4, 18, 46, 26); c.fillStyle = 'rgba(226,244,244,.75)'; for (let i = 0; i < 6; i++) c.fillRect(-2 + (i * 11 + k * 40) % 32, 21 + i * 4, 14, 1.5); c.globalAlpha = 1; }
+  c.fillStyle = `rgba(30,20,20,${.45 - .12 * k})`; c.fillRect(-14 - 6 * k, 14 - 34 * k + 6 * k, 14, 38);
+  c.fillStyle = '#B98F66'; c.fillRect(-5, 10 - 34 * k, 11, 42); c.fillStyle = '#E2BE92'; c.fillRect(2, 12 - 34 * k, 3, 38);
+  c.fillStyle = '#7C5738'; c.fillRect(-9, 5, 18, 9); c.fillRect(-9, 48, 18, 9); c.restore();
+}
+function earth(c, x, y, w, h) { // the bund's own mud, lit from the upper right
+  const e = c.createLinearGradient(x + w, y, x, y + h); e.addColorStop(0, '#A98B73'); e.addColorStop(1, '#7E6352'); c.fillStyle = e; c.fillRect(x, y, w, h);
+  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); for (let i = 0; i < w; i += 600) for (let j = 0; j < h; j += 440) { c.globalAlpha = .5; c.drawImage(N.mud, x + i, y + j, 600, 440); c.globalAlpha = .16; c.drawImage(N.grit, x + i, y + j, 600, 440); } c.restore();
+}
+function glow(c, x, y, w, h) { const l = c.createLinearGradient(x + w, y, x + w * .2, y + h); l.addColorStop(0, 'rgba(255,206,150,.26)'); l.addColorStop(.5, 'rgba(255,220,190,.05)'); l.addColorStop(1, 'rgba(30,50,84,.20)'); c.fillStyle = l; c.fillRect(x, y, w, h); }
+const TYPE = { storage: 's', evaporating: 'e', crystal: 'c' };
+Tailor.field = { N, KIND, PALE, SUN, seed, noise, poly, heap, heapsOf, store, boat, gate, earth, light: glow, rawPan: pan,
+  // rect [x, y, w, h]; kind storage | evaporating | crystal; state full | pale | bare | flooded; opt { tone, seed, heaps }
+  pan(c, [x, y, w, h], kind = 'crystal', state = 'full', { tone = 0, seed: n = 1, heaps = false } = {}) {
+    const k = state === 'flooded' ? 'f' : state === 'bare' ? 'c' : TYPE[kind]; pan(c, [x, y, w, h, k, tone % KIND[k].length], n, state === 'bare' || state === 'pale', !heaps || state !== 'full'); },
+  layer(w, h, d, draw) { const v = document.createElement('canvas'), c = v.getContext('2d'); v.width = Math.max(1, Math.ceil(w * d)); v.height = Math.max(1, Math.ceil(h * d)); c.setTransform(d, 0, 0, d, 0, 0); draw(c, w, h); return v; } };
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#rooms" data-copy="site.skip">Skip to the rooms</a>
+<header class="bar"><a class="name" href="#pans" translate="no" data-copy="site.name">Uppalam Salt House</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="links" data-copy="site.menu">Menu</button>
+<nav class="links" id="links" data-nav aria-label="Main" data-copy-aria-label="site.nav_label"><ul>
+<li><a href="#pans" data-copy="site.nav.pans">The pans</a></li><li><a href="#rooms" data-copy="site.nav.rooms">Rooms</a></li><li><a href="#seasons" data-copy="site.nav.seasons">Seasons</a></li><li><a href="#day" data-copy="site.nav.day">A day here</a></li><li><a href="#getting" data-copy="site.nav.getting">Getting here</a></li>
+<li><a class="btn" href="https://uppalamsalthouse.example/book" data-copy="site.nav.book">Check dates and book</a></li></ul></nav></header>
+<main id="main" tabindex="-1">
+<!-- section:pans -->
+<style>
+/* --u is one unit of the drawing on screen; --x0 is how much of it is cut at the left. The script reads the same two rules. */
+.pans{--u:max(calc(100vw / 1440),calc(100svh / 900));--x0:min(calc(1440 * var(--u) - 100vw),calc(150 * var(--u)));position:relative;background:var(--slate)}
+.pans .view{position:relative;height:100svh;overflow:hidden}
+.pans canvas,.pans .flat,.pans .dawn{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pans .flat{object-fit:cover;object-position:calc(-1 * var(--x0)) 100%}
+.pans .dawn{background:linear-gradient(215deg,rgba(255,196,140,.10),rgba(26,44,78,.34));opacity:0;pointer-events:none}
+.motion .pans .dawn{animation:pans-dawn 4.6s cubic-bezier(.4,0,.3,1) both}
+@keyframes pans-dawn{from{opacity:1}to{opacity:0}}
+.pans .copy{position:absolute;left:max(24px,calc(225 * var(--u) - var(--x0)));width:calc(556 * var(--u));bottom:8svh;color:var(--on-slate)}
+.pans h1{font:600 clamp(28px,calc(70.5 * var(--u)),92px)/.98 var(--display);font-stretch:88%;letter-spacing:-.025em;text-wrap:balance}
+.pans .copy p{margin:20px 0 26px;font-size:19px;line-height:1.5;max-width:28em}
+.pans .caps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding:48px var(--margin) 56px;background:var(--ground)}
+.pans .caps li{font-size:21px;line-height:1.42}
+.pans .caps blockquote{font:600 26px/1.12 var(--display);font-stretch:92%;letter-spacing:-.012em}
+.pans .caps cite{display:block;margin-top:10px;font:500 16px/1.4 var(--body);color:var(--ink-2)}
+.pans .note{position:absolute;right:16px;bottom:14px;padding:3px 10px;font-size:14px;line-height:1.5;color:var(--ink);background:var(--salt);border-radius:var(--radius)}
+@media (max-aspect-ratio:1/1){
+  .pans{--u:max(calc(100vw / 390),calc(100svh / 844));--x0:calc(390 * var(--u) - 100vw)}
+  .pans .copy{left:max(18px,calc(54 * var(--u) - var(--x0)));right:16px;width:auto;bottom:24px}
+  .pans h1{font-size:clamp(32px,10.26vw,84px)}.pans .copy p{font-size:17px;margin:14px 0 18px}
+  .pans .caps{grid-template-columns:1fr;gap:22px;padding:36px 22px 44px}.pans .caps li{font-size:19px}
+  .pans .note{bottom:auto;top:calc(var(--nav-h) + 8px);right:auto;left:8px;font-size:13px;padding:2px 8px}
+}
+/* an upright tablet has its own field, 860 units wide, sized by its height: the store and the heaps stay above the words */
+@media (max-aspect-ratio:1/1) and (min-aspect-ratio:3/5) and (min-width:600px) and (min-height:700px){
+  .pans{--u:max(calc(100vw / 860),calc(100svh / 844));--x0:calc(860 * var(--u) - 100vw)}
+  .pans .copy{left:max(40px,calc(78 * var(--u) - var(--x0)));right:40px;max-width:700px;bottom:44px}
+  .pans h1{font-size:clamp(32px,min(10.26vw,7.6svh),84px)}.pans .copy p{font-size:19px;margin:18px 0 24px}
+}
+@media (max-aspect-ratio:1/1) and (max-width:600px){.pans .copy .btn{width:100%}}
+@media (max-height:500px) and (min-aspect-ratio:1/1){
+  .pans .note{bottom:auto;top:calc(var(--nav-h) + 8px)}
+  .pans .copy{bottom:14px}.pans .copy p{font-size:15px;line-height:1.35;margin:8px 0 10px}.pans .copy .btn{min-height:44px;font-size:15px;padding:0 16px}
+  .pans .caps{gap:18px;padding:28px 24px}.pans .caps li{font-size:16px;line-height:1.35}.pans .caps blockquote{font-size:19px}.pans .caps cite{font-size:14px;margin-top:6px}
+  .pans .caps{grid-template-columns:repeat(2,1fr)}
+}
+/* the pin: pinned scroll 4.2 screens (upright 3.2) plus the screen the stage fills. BEATS in the script adds up to the same. */
+@media (min-height:501px),(max-aspect-ratio:1/1){
+  .motion .pans{height:520svh}
+  .motion .pans .stage{position:sticky;top:0;height:100svh;overflow:hidden}
+  .motion .pans .caps{display:block;position:absolute;inset:auto auto 36px 36px;width:min(440px,38vw);padding:0;background:none}
+  .motion .pans .caps li{position:absolute;left:0;bottom:0;width:100%;padding:24px 26px 22px;background:var(--salt);border-radius:var(--radius);opacity:0}
+}
+@media (max-aspect-ratio:1/1){
+  .motion .pans{height:420svh}
+  .motion .pans .caps{inset:auto 14px calc(14px + var(--bar-h));width:auto;max-width:440px}.motion .pans .caps li{padding:18px 18px 16px}
+}
+</style>
+<section class="pans" id="pans" data-section="pans" data-signature>
+<div class="stage">
+  <div class="view">
+    <picture>
+      <source media="(max-aspect-ratio:1/1) and (min-aspect-ratio:3/5) and (min-width:600px) and (min-height:700px)" srcset="assets/pans-tablet.webp" width="1376" height="1350">
+      <source media="(max-aspect-ratio:1/1)" srcset="assets/pans-phone.webp" width="780" height="1688">
+      <img class="flat" src="assets/pans-wide.webp" width="1920" height="1200" alt="" decoding="async">
+    </picture>
+    <canvas id="field" aria-hidden="true"></canvas><div class="dawn"></div>
+    <div class="copy"><h1 data-copy="pans.title">Sleep in the salt store. Wake up to the rake.</h1>
+    <p data-copy="pans.lede">A five-room guesthouse on a working salt pan, run by the family that has farmed it for four generations.</p>
+    <a class="btn" data-action="primary" href="https://uppalamsalthouse.example/book" data-copy="pans.book">Check dates and book</a></div>
+    <p class="note" data-copy="pans.note">A drawing, not a map.</p>
+  </div>
+  <ol class="caps">
+    <li data-copy="pans.sluice">14 acres of pans, fed by seawater from the backwater through a wooden sluice.</li>
+    <li data-copy="pans.pink">Deep “storage” pans, then shallow “evaporating” pans that turn pink as the brine thickens.</li>
+    <li data-copy="pans.crystal">The flat “crystal” pans, where the salt forms. The brine moves through all three over about three weeks.</li>
+    <li><blockquote data-copy="pans.store_quote">“My grandfather built the store. I put beds in it.”</blockquote><cite data-copy="pans.store_by">Meenakshi Rajendran, runs the house</cite></li>
+  </ol>
+</div>
+</section>
+<script>
+(() => {
+const { clamp, mix, step } = Tailor, { N, seed, poly, heap, heapsOf, rawPan: pan, store, boat, gate } = Tailor.field;
+const sec = document.getElementById('pans'), stage = sec.querySelector('.stage'), view = sec.querySelector('.view'), cv = document.getElementById('field'), g = cv.getContext('2d', { alpha: false });
+const copy = sec.querySelector('.copy'), book = copy.querySelector('.btn'), caps = [...sec.querySelectorAll('.caps li')];
+const upright = matchMedia('(max-aspect-ratio:1/1)'), tablet = matchMedia('(max-aspect-ratio:1/1) and (min-aspect-ratio:3/5) and (min-width:600px) and (min-height:700px)'), pinned = matchMedia('(min-height:501px), (max-aspect-ratio:1/1)'), note = sec.querySelector('.note');
+const still = () => Tailor.calm || !pinned.matches; // reduced motion, or a phone on its side: the finished field, no pin
+/* pan: [x, y, w, h, kind, tone]; s storage, e evaporating, c crystal.
+   route: the three pans the new brine passes, each with the point it enters by; cuts: the gaps opened in the bunds between them.
+   cams: [focus x, focus y, zoom], one per rest; at: where on the screen the focus sits. */
+const WIDE = { w: 1440, h: 900, bank: 150, top: -100, boat: [70, 610, 1], pans: [
+  [196, -90, 270, 215, 's', 0], [486, -90, 168, 215, 's', 1], [196, 146, 168, 170, 's', 1], [384, 146, 270, 170, 's', 2],
+  [196, 338, 600, 640, 's', 0],
+  [676, -90, 190, 262, 'e', 0], [886, -90, 172, 170, 'e', 1], [676, 192, 190, 124, 'e', 2], [886, 100, 172, 216, 'e', 3],
+  [818, 338, 240, 262, 'e', 5], [818, 620, 240, 170, 'e', 4], [818, 810, 240, 180, 'e', 5],
+  [1080, -90, 170, 160, 'c', 0], [1268, -90, 170, 160, 'c', 1], [1456, -90, 180, 160, 'c', 0],
+  [1080, 88, 170, 150, 'c', 1], [1268, 88, 170, 150, 'c', 0], [1456, 88, 180, 150, 'c', 1],
+  [1080, 256, 170, 150, 'c', 0], [1268, 256, 170, 150, 'c', 1], [1456, 256, 180, 150, 'c', 0],
+  [1080, 424, 170, 150, 'c', 1], [1268, 424, 170, 150, 'c', 0], [1456, 424, 180, 150, 'c', 1],
+  [1080, 592, 116, 176, 'c', 0], [1080, 786, 116, 200, 'c', 1] ], store: [1246, 640, 150, 196], gate: [172, 362, 1],
+  route: [[4, 200, 393], [9, 822, 478], [21, 1084, 498]], cuts: [[790, 478, 824, 478, 15], [1052, 498, 1086, 498, 13]],
+  cams: [[500, 500, 1.28], [900, 470, 1.62], [1130, 510, 1.78], [1220, 690, 1.6]], at: [.56, .47] };
+const TALL = { w: 390, h: 844, bank: 22, top: 440, boat: [7, 640, .62], pans: [
+  [-40, -60, 118, 150, 'c', 0], [90, -60, 112, 150, 'c', 1], [-40, 102, 118, 96, 'c', 1], [90, 102, 112, 96, 'c', 0], [-40, 210, 118, 84, 'c', 0], [90, 210, 112, 84, 'c', 1], [214, 246, 96, 48, 'c', 0], [322, 246, 120, 48, 'c', 1],
+  [-40, 308, 154, 104, 'e', 4], [126, 308, 128, 104, 'e', 5], [266, 308, 170, 104, 'e', 1],
+  [40, 426, 410, 520, 's', 0] ], store: [246, 84, 98, 132], gate: [31, 456, .62],
+  route: [[11, 44, 475], [9, 190, 410], [5, 162, 292]], cuts: [[190, 431, 190, 406, 9], [162, 313, 162, 288, 8]],
+  cams: [[170, 500, 1.42], [185, 380, 1.7], [170, 265, 1.8], [222, 200, 1.4]], at: [.5, .38] };
+// TALL moved 470 to the right, with the field carried on to the left
+const TABLET = { w: 860, h: 844, bank: 40, top: 440, boat: [16, 640, .7], pans: [
+  [-60, -60, 112, 150, 'e', 0], [64, -60, 236, 150, 'e', 3], [-60, 102, 236, 192, 'e', 2], [188, 102, 112, 192, 'e', 0],
+  [312, -60, 112, 150, 'c', 1], [436, -60, 112, 150, 'c', 0], [560, -60, 112, 150, 'c', 1], [312, 102, 112, 96, 'c', 0], [436, 102, 112, 96, 'c', 1], [560, 102, 112, 96, 'c', 0], [312, 210, 112, 84, 'c', 1], [436, 210, 112, 84, 'c', 0], [560, 210, 112, 84, 'c', 1], [684, 246, 96, 48, 'c', 0], [792, 246, 120, 48, 'c', 1],
+  [-60, 308, 170, 104, 'e', 1], [122, 308, 142, 104, 'e', 3], [276, 308, 142, 104, 'e', 2], [430, 308, 154, 104, 'e', 4], [596, 308, 128, 104, 'e', 5], [736, 308, 170, 104, 'e', 1],
+  [58, 426, 862, 520, 's', 0] ], store: [716, 84, 98, 132], gate: [49, 456, .62],
+  route: [[21, 62, 475], [19, 660, 410], [12, 632, 292]], cuts: [[660, 431, 660, 406, 9], [632, 313, 632, 288, 8]],
+  cams: [[230, 500, 1.3], [640, 380, 1.6], [620, 265, 1.75], [715, 200, 1.45]], at: [.5, .38] };
+function world(c, F, end) { // everything that never moves; `end` draws the route pans as the brine leaves them
+  const X = -400, Y = -300, WW = F.w + 800, HH = F.h + 600, route = F.route.map(r => r[0]);
+  const e = c.createLinearGradient(F.w, 0, 0, F.h); e.addColorStop(0, '#A98B73'); e.addColorStop(1, '#7E6352'); c.fillStyle = e; c.fillRect(X, Y, WW, HH);
+  c.globalAlpha = .5; c.drawImage(N.mud, X, Y, WW, HH); c.globalAlpha = .16; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) c.drawImage(N.grit, X + i * WW / 4, Y + j * HH / 4, WW / 4, HH / 4); c.globalAlpha = 1;
+  const z = F.bank / 150, B = F.bank; // backwater
+  c.save(); c.beginPath(); c.moveTo(-400, F.top); for (let y = F.top; y <= F.h + 200; y += 30) c.lineTo(B * (F.top > 0 ? Math.min(1, .3 + (y - F.top) / 60) : 1) + (Math.sin(y * .011) * 12 + Math.sin(y * .031) * 5) * Math.max(.2, z), y); c.lineTo(-400, F.h + 200); c.closePath(); c.lineWidth = 12 * Math.max(.6, z); c.strokeStyle = 'rgba(86,66,50,.7)'; c.stroke(); c.clip();
+  const b = c.createLinearGradient(B, 0, B - 210, 0); b.addColorStop(0, '#4E7470'); b.addColorStop(.35, '#2F5A60'); b.addColorStop(1, '#1E434E'); c.fillStyle = b; c.fillRect(-400, -100, 800, F.h + 300); c.globalAlpha = .5; c.drawImage(N.dark, -400, -100, 620, F.h + 300); c.globalAlpha = 1;
+  for (let i = 0; i < 150; i++) { const y = -60 + i * 6.8, x = B - 180 + seed(i) * 170, l = 8 + seed(i * 3) * 30; c.strokeStyle = `rgba(206,232,230,${.06 + .14 * seed(i * 5)})`; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + l / 2, y - 2.5, x + l, y); c.stroke(); }
+  c.restore();
+  F.pans.forEach((P, i) => { const on = route.includes(i); pan(c, P, i, on && !end, on); });
+  store(c, F.store);
+  const l = c.createLinearGradient(F.w, 0, F.w * .2, F.h); l.addColorStop(0, 'rgba(255,206,150,.26)'); l.addColorStop(.5, 'rgba(255,220,190,.05)'); l.addColorStop(1, 'rgba(30,50,84,.20)'); c.fillStyle = l; c.fillRect(X, Y, WW, HH); // low light
+}
+let F, W, H, d, u, R, home, lite, before, base, bctx, baked, sprites, wet, heaps, glints, sizeW = 0, sizeH = 0, wasUp = null, wasTab = null;
+const layer = (w, h) => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); return c; };
+function build() { // sizes, then the still layers, drawn once
+  W = Math.max(1, view.clientWidth); H = Math.max(1, view.clientHeight); sizeW = W; sizeH = H; wasUp = upright.matches; wasTab = tablet.matches; F = wasTab ? TABLET : wasUp ? TALL : WIDE;
+  const small = lite = Math.min(W, H) < 600; d = Math.min(small ? 1.5 : 2, devicePixelRatio || 1, Math.sqrt(3.2e6 / (W * H)));
+  cv.width = Math.round(W * d); cv.height = Math.round(H * d); u = Math.max(W / F.w, H / F.h);
+  R = Math.min(u * d * 1.7, Math.sqrt((small ? 2.6e6 : 6.4e6) / (F.w * F.h)));
+  const x0 = F.w - W / u; home = [wasUp ? x0 : Math.min(x0, 150), F.h - H / u, 1];
+  let after; [before, after] = [false, true].map(end => { const c = layer(F.w * R, F.h * R), x = c.getContext('2d', { alpha: false }); x.setTransform(R, 0, 0, R, 0, 0); world(x, F, end); return c; });
+  base = layer(before.width, before.height); bctx = base.getContext('2d', { alpha: false }); bctx.drawImage(before, 0, 0); baked = 0;
+  sprites = F.route.map(([i]) => { const [x, y, w, h] = F.pans[i], a = Math.max(x - 4, 0), b = Math.max(y - 4, 0), e = Math.min(x + w + 4, F.w), f = Math.min(y + h + 4, F.h); // each finished pan, cut out once
+    const s = layer((e - a) * R, (f - b) * R), c = s.getContext('2d'); c.setTransform(R, 0, 0, R, -a * R, -b * R); poly(c, x, y, w, h, i + 1); c.clip(); c.drawImage(after, 0, 0, F.w, F.h); return { s, a, b, e, f }; });
+  after.width = after.height = 1; g.setTransform(1, 0, 0, 1, 0, 0);
+  wet = F.cuts.map(([x1, y1, x2, y2], n) => { const q = g.createLinearGradient(x1, y1, x2, y2); q.addColorStop(0, WET[n]); q.addColorStop(1, WET[n + 1]); return q; });
+  const [i] = F.route[2], P = F.pans[i];
+  heaps = heapsOf(P, i + 1, true).map(([x, y, r, q]) => { const s = layer(r * 6.4 * R, r * 5.2 * R), c = s.getContext('2d'); c.setTransform(R, 0, 0, R, 5 * r * R, 1.3 * r * R); heap(c, 0, 0, r); return { x, y, r, q, s }; });
+  const m = small ? 7 : 26, S = F.pans[F.route[0][0]]; glints = [];
+  for (let i = 0; i < m; i++) glints.push([seed(i * 2.3) * (F.bank - 26) , Math.max(F.top + 40, 70) + seed(i * 7.7) * (F.h - Math.max(F.top + 40, 70)), 10 + seed(i * 3) * 26 * Math.max(.4, F.bank / 150), i, .5]);
+  for (let i = 0; i < m; i++) glints.push([S[0] + 16 + seed(i * 5.3 + 2) * (Math.min(F.w, S[0] + S[2]) - S[0] - 110), S[1] + 20 + seed(i * 9.1 + 4) * (F.h - S[1] - 30), 26 + seed(i * 4) * 60, i + 40, .12]);
+}
+function camera(p) { // [left, top, zoom] in drawing units; the view never leaves the drawing
+  const fit = ([x, y, z]) => { const w = W / u / z, h = H / u / z; return [clamp(x, 0, F.w - w), clamp(y, 0, F.h - h), z]; };
+  const keys = [home, ...F.cams.map(([x, y, z]) => fit([x - F.at[0] * W / u / z, y - F.at[1] * H / u / z, z]))], go = [[.09, .25], [.35, .48], [.57, .69], [.79, .92]];
+  let c = keys[0]; go.forEach(([a, b], i) => { const k = step(a, b, p); if (k > 0) { const n = keys[i + 1], z = c[2] * Math.pow(n[2] / c[2], k), q = c[2] === n[2] ? k : (1 / c[2] - 1 / z) / (1 / c[2] - 1 / n[2]); c = [mix(c[0], n[0], q), mix(c[1], n[1], q), z]; } });
+  return fit(c);
+}
+const FILL = [[.14, .41], [.40, .60], [.60, .76]], LIT = ['214,240,240', '255,232,224', '255,255,255'], WET = ['#4C7F84', '#C76A7A', '#EADFDC'];
+function front(c, ox, oy, r, ph) { c.beginPath(); for (let i = 0; i <= 132; i++) { const a = i / 132 * 6.2832, q = r * (1 + .055 * Math.sin(a * 5 + ph) + .035 * Math.sin(a * 9 - ph * 1.7) + .02 * Math.sin(a * 17 + ph)); c.lineTo(ox + Math.cos(a) * q, oy + Math.sin(a) * q); } c.closePath(); }
+function bake(p) { // finished pans go into the ground picture, so a frame only draws the one that is changing
+  const want = FILL.reduce((m, f, n) => m | (p >= f[1] ? 1 << n : 0), 0) | (p >= .905 ? 8 : 0); if (want === baked) return;
+  if (baked & ~want) { bctx.setTransform(1, 0, 0, 1, 0, 0); bctx.drawImage(before, 0, 0); baked = 0; }
+  bctx.setTransform(R, 0, 0, R, 0, 0); sprites.forEach((o, n) => { if ((want & ~baked) >> n & 1) bctx.drawImage(o.s, o.a, o.b, o.e - o.a, o.f - o.b); });
+  if (want & ~baked & 8) { const [i] = F.route[2], P = F.pans[i]; bctx.save(); poly(bctx, P[0], P[1], P[2], P[3], i + 1); bctx.clip(); for (const o of heaps) bctx.drawImage(o.s, o.x - 5 * o.r, o.y - 1.3 * o.r, 6.4 * o.r, 5.2 * o.r); bctx.restore(); }
+  baked = want;
+}
+function draw(p, cam, life) {
+  bake(p);
+  const [vx, vy, z] = cam, k = u * z * d, w = W / u / z, h = H / u / z;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingQuality = 'low';
+  g.drawImage(base, vx * R, vy * R, w * R, h * R, 0, 0, cv.width, cv.height);
+  g.setTransform(k, 0, 0, k, -vx * k, -vy * k);
+  F.route.forEach(([i, ox, oy], n) => { // each pan on the way takes its colour behind one lit edge
+    const t = clamp((p - FILL[n][0]) / (FILL[n][1] - FILL[n][0])); if (t <= 0 || (t >= 1 && (n < 2 || baked & 8))) return;
+    const [x, y, pw, ph] = F.pans[i], a = Math.max(x - 4, vx), b = Math.max(y - 4, vy), e = Math.min(x + pw + 4, vx + w, F.w), f = Math.min(y + ph + 4, vy + h, F.h); if (e <= a || f <= b) return;
+    const far = Math.hypot(Math.max(ox - x, Math.min(x + pw, F.w) - ox), Math.max(oy - y, Math.min(y + ph, F.h) - oy)) * 1.13, r = far * Math.pow(t, .85), turn = 2 + t * 3;
+    if (t < 1) { const o = sprites[n], fade = 1 - step(.8, 1, t);
+      g.save(); front(g, ox, oy, r, turn); g.clip(); g.globalAlpha = n ? mix(.45, 1, step(.1, 1, t)) : mix(.8, 1, t);
+      g.drawImage(o.s, (a - o.a) * R, (b - o.b) * R, (e - a) * R, (f - b) * R, a, b, e - a, f - b); g.globalAlpha = 1;
+      if (!lite) { const band = Math.min(r, far * .24), q = g.createRadialGradient(ox, oy, Math.max(0, r - band), ox, oy, r); q.addColorStop(0, `rgba(${LIT[n]},0)`); q.addColorStop(1, `rgba(${LIT[n]},${.42 * fade})`); poly(g, x, y, pw, ph, i + 1); g.clip(); g.fillStyle = q; g.fillRect(a, b, e - a, f - b); }
+      g.restore(); g.save(); poly(g, x, y, pw, ph, i + 1); g.clip();
+      const m = Math.min(1, far / 420); front(g, ox, oy, r, turn); for (const [lw, al] of lite ? [[17, .18], [2.6, .9]] : [[30, .07], [17, .11], [8, .2], [2.2, .85]]) { g.lineWidth = lw * mix(.6, 1, m); g.strokeStyle = `rgba(${LIT[n]},${al * fade})`; g.stroke(); }
+    } else { g.save(); poly(g, x, y, pw, ph, i + 1); g.clip(); }
+    if (n === 2) for (const o of heaps) { const s = step(0, 1, (p - .70 - o.q / heaps.length * .15) / .05); if (s > 0) g.drawImage(o.s, o.x - 5 * o.r * s, o.y - 1.3 * o.r * s, 6.4 * o.r * s, 5.2 * o.r * s); }
+    g.restore(); });
+  F.cuts.forEach(([x1, y1, x2, y2, half], n) => { const s = step(FILL[n + 1][0] - .035, FILL[n + 1][0] + .015, p); if (s <= 0) return; // the bund is cut and the brine goes through
+    g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineWidth = (half * 2 + 4) * s; g.strokeStyle = 'rgba(70,48,38,.55)'; g.stroke(); g.lineWidth = half * 2 * s; g.strokeStyle = wet[n]; g.stroke();
+    const L = Math.hypot(x2 - x1, y2 - y1), dx = (x2 - x1) / L, dy = (y2 - y1) / L; g.lineWidth = .9; g.strokeStyle = `rgba(255,255,255,${.5 * s})`; g.beginPath(); // ripples running through
+    for (let j = 0; j < 5; j++) { const o = (j - 2) * half * .36 * s, t = ((j * .37 + p * 9) % 1) * (L - 9); g.moveTo(x1 + dx * t - dy * o, y1 + dy * t + dx * o); g.lineTo(x1 + dx * (t + 9) - dy * o, y1 + dy * (t + 9) + dx * o); } g.stroke(); });
+  gate(g, F.gate, step(.09, .17, p));
+  for (const [x, y, l, i, al] of glints) { const s = Math.sin(life * 1.15 + i * 2.4); if (s <= .05 || y < vy || y > vy + h) continue; const xx = x + Math.sin(life * .5 + i) * 5; g.lineWidth = 1.3; g.strokeStyle = `rgba(226,244,244,${s * al})`; g.beginPath(); g.moveTo(xx, y); g.quadraticCurveTo(xx + l / 2, y - 2, xx + l, y); g.stroke(); }
+  if (vx < 90) boat(g, [F.boat[0] + Math.sin(life * .6) * 3 * F.boat[2], F.boat[1] + Math.sin(life * .42) * 7 * F.boat[2], F.boat[2]]);
+}
+/* the beats, in screens of pinned scroll: [screens so far, the scene's own progress there]. The last beat is the join, when `rooms` rises over the held field. */
+const BEATS = { wide: [[0, 0], [.3, .05], [.7, .22], [1.2, .34], [1.55, .46], [2.05, .55], [2.4, .67], [2.9, .77], [3.25, .91], [3.78, 1], [4.2, 1]],
+  tall: [[0, 0], [.2, .05], [.5, .22], [.9, .34], [1.15, .46], [1.55, .55], [1.8, .67], [2.2, .77], [2.45, .91], [2.85, 1], [3.2, 1]] };
+const beat = sc => { const B = wasUp ? BEATS.tall : BEATS.wide; let i = 1; while (i < B.length - 1 && sc > B[i][0]) i++; const [a, x] = B[i - 1], [b, y] = B[i]; return mix(x, y, clamp((sc - a) / (b - a))); };
+const REST = [[.17, .22, .34, .38], [.41, .46, .55, .59], [.62, .67, .77, .81], [.86, .91, 2, 3]];
+/* the slow-phone path: one still per caption, changed by scroll. A phone is judged on the frame after each drawn one, the idle water at the top of the page included:
+   over 55 ms scores 1, over 250 ms scores 2, and 3 within four drawn frames switches. A frame in which the shell built another canvas is left out. Larger screens switch when drawn frames average over 55 ms. */
+const STILL = [[.15, 0], [.40, .30], [.61, .56], [.84, .80], [2, 1]];
+let recent = [], slow = false, ema = 16, drawn = 0, lastAt = 0, drew = false, words = 0, leave = 0, calm = false;
+let p = 0, seen = true, life = 0, env = 1, last = '', gone = null, shown = -1, capNow = [];
+const goSlow = () => { slow = true; sec.classList.add('is-slow'); };
+Tailor.add({
+  read(s) { const top = sec.getBoundingClientRect(); seen = top.bottom > 0 && top.top < innerHeight;
+    if (view.clientWidth !== sizeW || Math.abs(view.clientHeight - sizeH) > 140 || wasUp !== upright.matches || wasTab !== tablet.matches) { build(); last = ''; shown = -1; }
+    calm = still(); const vh = stage.clientHeight, from = top.top + scrollY, raw = (s.scrollT - from) / vh, end = wasUp ? BEATS.tall : BEATS.wide; // the words follow the hand, the picture glides
+    p = calm ? 1 : beat((s.scroll - from) / vh); words = calm ? 1 : beat(raw); leave = calm ? 0 : step(end[9][0], end[9][0] + .12, raw); },
+  write(s) { const now = performance.now(), gap = now - lastAt, was = drew; lastAt = now; drew = false; if (!seen) return;
+    if (lite && was && !calm && !slow && now > 1200 && !(Tailor.pace && Tailor.pace.worked)) { recent = [...recent.slice(-3), gap > 250 ? 2 : gap > 55 ? 1 : 0]; if (recent.reduce((a, b) => a + b) >= 3) goSlow(); }
+    const awake = !calm && !slow && s.t - s.woke < (s.woke ? 2.4 : 3.6); // wakes on scroll or pointer, then rests
+    env = calm ? 0 : env + ((awake ? 1 : 0) - env) * (1 - Math.exp(-1.8 * s.dt)); if (env < .02) env = 0; life += s.dt * env;
+    const beatLife = lite ? Math.floor(life * 12) / 12 : life, key = p.toFixed(5) + '|' + (slow ? 0 : beatLife.toFixed(3)) + '|' + words.toFixed(4) + '|' + leave.toFixed(3) + calm; if (key === last) return; last = key; drew = true;
+    if (!lite && was && !calm && !slow && now > 1200) { ema += (Math.min(gap, 120) - ema) * .15; // only frames drawn back to back count
+      if (++drawn > 5 && ema > 55) goSlow(); }
+    const q = slow ? STILL.find(o => p < o[0])[1] : p; if (!slow || calm || q !== shown) draw(q, calm ? home : camera(q), beatLife); shown = calm ? -1 : slow ? q : -1;
+    const off = calm ? 0 : step(.05, .13, words); copy.style.opacity = 1 - off; copy.style.transform = off ? `translateY(${(-48 * off).toFixed(1)}px)` : ''; if (gone !== off >= 1) { gone = off >= 1; book.style.visibility = gone ? 'hidden' : ''; }
+    caps.forEach((c, i) => { const [a, b, e, f] = REST[i], o = calm ? '' : (step(a, b, words) * (1 - step(e, f, words)) * (i === 3 ? 1 - leave : 1)).toFixed(3); if (capNow[i] === o) return; capNow[i] = o; c.style.opacity = o; c.style.transform = calm ? '' : `translateY(${(18 * (1 - step(a, b, words))).toFixed(1)}px)`; });
+    note.style.opacity = leave ? 1 - leave : ''; }
+});
+build(); draw(still() ? 1 : 0, home, 0); // the picture is there before the first frame
+})();
+</script>
+<!-- /section:pans -->
+<!-- section:rooms --><style>
+#rooms{background:var(--salt);padding:clamp(72px,8vw,120px) var(--margin) var(--rise-foot)}
+#rooms .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px 48px;margin-bottom:clamp(28px,3.4vw,52px)}
+#rooms .room{display:flex;align-items:center;gap:clamp(24px,3.6vw,56px);padding-block:clamp(28px,3.4vw,52px);border-top:1px solid var(--rule)}
+#rooms .room.lead-room{padding-top:0;border-top:0;align-items:stretch}
+#rooms .art{position:relative;flex:none;overflow:hidden;border-radius:var(--radius);background:var(--earth)}
+#rooms .art canvas,#rooms .art svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+#rooms .art-store{width:60%;aspect-ratio:4/3}
+#rooms .art-sluice{width:42%;aspect-ratio:3/2}
+#rooms .art-bund{width:51%;aspect-ratio:2.1/1}
+#rooms .art-roof{width:36%;aspect-ratio:1/1.06}
+#rooms .say{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px clamp(20px,2.6vw,40px);align-items:baseline;align-content:center}
+#rooms .say h3{font-size:clamp(28px,3.1vw,46px);line-height:1}
+#rooms .say .words{grid-column:1;max-width:23em;text-wrap:balance;font-size:var(--t-lead);line-height:1.45}
+#rooms .price{font:600 clamp(28px,3.1vw,46px)/1 var(--display);font-stretch:92%;letter-spacing:-.012em;font-variant-numeric:tabular-nums lining-nums;text-align:right;white-space:nowrap;grid-row:span 2}
+#rooms .price .each{display:block;margin-top:6px;font:400 var(--t-body)/1.3 var(--body);letter-spacing:0;color:var(--ink-2)}
+#rooms .lead-room .say{align-content:start;grid-template-rows:auto auto 1fr}
+#rooms .lead-room h3,#rooms .lead-room .price{font-size:clamp(34px,4vw,60px)}
+#rooms .lead-room .price,#rooms .whole .price{grid-row:auto}
+#rooms .lead-room .words{grid-column:1/-1;font-size:var(--t-lead);line-height:1.45}
+#rooms .quote{grid-column:1/-1;align-self:end}
+#rooms .quote blockquote{font:500 clamp(23px,2.7vw,40px)/1.16 var(--display);font-stretch:92%;letter-spacing:-.01em;text-wrap:pretty}
+#rooms .quote figcaption{margin-top:12px;color:var(--ink-2)}
+#rooms .room.whole{align-items:baseline;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding-block:clamp(26px,2.8vw,42px)}
+#rooms .whole .say{grid-template-columns:auto minmax(0,1fr) auto}
+#rooms .whole h3,#rooms .whole .price{font-size:var(--t-h2);font-stretch:88%;letter-spacing:-.022em}
+#rooms .whole .words{grid-column:auto;font-size:var(--t-lead)}
+#rooms .more{display:grid;grid-template-columns:5fr 7fr;gap:20px clamp(24px,5vw,80px);padding-top:clamp(32px,3.6vw,54px)}
+#rooms .go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;margin-top:clamp(32px,3.6vw,52px)}
+#rooms .go .btn{min-height:56px;padding-inline:30px;font-size:19px}
+@media (max-width:767px){
+  #rooms .room{display:block;padding-block:26px 30px}#rooms .room.lead-room{margin-inline:calc(var(--margin) * -1)}#rooms .lead-room .say{padding-inline:var(--margin)}
+  #rooms .art{width:100%;margin-bottom:18px}#rooms .lead-room .art{border-radius:0}
+  #rooms .art-store{aspect-ratio:1.12/1}#rooms .art-bund{aspect-ratio:1.7/1}#rooms .art-roof{aspect-ratio:1/1}
+  #rooms .say{gap:8px 18px}#rooms .say .words{grid-column:1/-1;max-width:none}#rooms .quote{margin-top:14px}
+  #rooms .price{grid-row:auto}#rooms .price .each{display:inline;margin-left:4px}
+  #rooms .whole{padding-block:24px}#rooms .whole .say{grid-template-columns:minmax(0,1fr) auto}#rooms .whole .words{grid-row:2}
+  #rooms .more{grid-template-columns:1fr}#rooms .go{gap:8px 28px}#rooms .go .btn{width:100%;margin-bottom:6px}#rooms .go>*{flex:0 0 auto}
+}
+@media (min-width:768px) and (max-height:500px){#rooms{padding-top:44px}#rooms .art-store{width:54%;aspect-ratio:1.42/1}#rooms .art-roof{width:34%}#rooms .say h3,#rooms .price{font-size:27px}}
+</style>
+<section id="rooms" data-section="rooms" data-join="widen">
+  <div class="head"><h2 data-copy="rooms.title">Five rooms, from ₹4,600 a&nbsp;night</h2><p class="lead dim" data-copy="rooms.intro">Per night, breakfast included, two people.</p></div>
+  <ul>
+    <li class="room lead-room">
+      <div class="art art-store" role="img" data-copy-aria-label="rooms.store.art" aria-label="Drawing: two deep windows in a thick lime wall, with white salt heaps and pink pans outside.">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#E6DED2" d="M0 0h400v300H0z"/><path fill="#B4BABB" d="M28 36h154v228H28zM218 36h154v228H218z"/><path fill="#E7CDBD" d="M76 65h106v165H76zM218 65h106v165H218z"/><path fill="#CF6B78" d="M76 141h106v26H76zM218 141h106v26H218z"/><path fill="#F1F3F2" d="M76 176h106v54H76zM218 176h106v54H218z"/></svg>
+        <canvas data-room="store"></canvas></div>
+      <div class="say"><h3 data-copy="rooms.store.name">Store Room</h3><p class="price" data-copy="rooms.store.price">₹6,800</p>
+        <p class="words" data-copy="rooms.store.words">The old salt store: thick lime walls, two windows on the pans</p>
+        <figure class="quote"><blockquote data-copy="rooms.store.quote">“The Store Room is cool even in May. The walls are a metre thick.”</blockquote><figcaption data-copy="rooms.store.by">Arun P., Chennai</figcaption></figure></div>
+    </li>
+    <li class="room">
+      <div class="art art-sluice" role="img" data-copy-aria-label="rooms.sluice.art" aria-label="Drawing: the wooden sluice gate in its bund, with the backwater behind it.">
+        <svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#D9C9C2" d="M0 0h300v66H0z"/><path fill="#3E5F66" d="M0 66h300v60H0z"/><path fill="#947865" d="M0 118h300v82H0z"/><path fill="#2F5A60" d="M138 146h54l40 54H60z"/><path fill="#7C5738" d="M130 36h10v124h-10zM190 36h10v124h-10zM124 40h82v9h-82z"/><path fill="#B98F66" d="M140 78h50v48h-50z"/></svg>
+        <canvas data-room="sluice"></canvas></div>
+      <div class="say"><h3 data-copy="rooms.sluice.name">Sluice Room</h3><p class="price" data-copy="rooms.sluice.price">₹6,200</p>
+        <p class="words" data-copy="rooms.sluice.words">Faces the backwater and the wooden sluice gate</p></div>
+    </li>
+    <li class="room">
+      <div class="art art-bund" role="img" data-copy-aria-label="rooms.bund.art" aria-label="Drawing: a shaded verandah with timber posts, open to the bund and the pans.">
+        <svg viewBox="0 0 420 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#D9C9C2" d="M0 0h420v70H0z"/><path fill="#CF6B78" d="M0 70h420v24H0z"/><path fill="#F1F3F2" d="M0 98h420v28H0z"/><path fill="#947865" d="M0 124h420v24H0z"/><path fill="#6B6462" d="M0 146h420v54H0z"/><path fill="#5B3F2E" d="M0 0h420v24H0zM26 20h12v134H26zM146 20h12v134h-12zM266 20h12v134h-12zM386 20h12v134h-12z"/></svg>
+        <canvas data-room="bund"></canvas></div>
+      <div class="say"><h3 data-copy="rooms.bund.name">Bund Rooms 1&nbsp;&amp;&nbsp;2</h3><p class="price" data-copy="rooms.bund.price">₹5,400 <span class="each">each</span></p>
+        <p class="words" data-copy="rooms.bund.words">Twin or double, open to a shared verandah on the bund</p></div>
+    </li>
+    <li class="room">
+      <div class="art art-roof" role="img" data-copy-aria-label="rooms.roof.art" aria-label="Drawing: the top of a ladder at the edge of a small terrace, with the sun rising over the pans.">
+        <svg viewBox="0 0 200 250" preserveAspectRatio="none" aria-hidden="true"><path fill="#E9C6AE" d="M0 0h200v100H0z"/><circle cx="144" cy="70" r="13" fill="#FFF1D6"/><path fill="#CF6B78" d="M0 100h200v40H0z"/><path fill="#E9DEDF" d="M0 140h200v40H0z"/><path fill="#7C5738" d="M42 116h6v70h-6zM80 116h6v70h-6zM42 130h44v5H42zM42 154h44v5H42z"/><path fill="#CFCBC6" d="M0 180h200v70H0z"/></svg>
+        <canvas data-room="roof"></canvas></div>
+      <div class="say"><h3 data-copy="rooms.roof.name">Rooftop Room</h3><p class="price" data-copy="rooms.roof.price">₹4,600</p>
+        <p class="words" data-copy="rooms.roof.words">Small, a ladder, a terrace for sunrise. Not for children under&nbsp;10</p></div>
+    </li>
+    <li class="room whole"><div class="say"><h3 data-copy="rooms.whole.name">Whole house</h3><p class="words" data-copy="rooms.whole.words">5&nbsp;rooms, up to 12&nbsp;people</p><p class="price" data-copy="rooms.whole.price">₹27,000</p></div></li>
+  </ul>
+  <div class="more"><p class="h3" data-copy="rooms.extras">Extra mattress ₹900. Children under&nbsp;6 free.</p>
+    <p class="lead" data-copy="rooms.amenities">All rooms: fan and air-conditioning, mosquito nets, hot water by solar heater, filtered drinking water in steel bottles (no plastic). Wi-Fi in the common room only.</p></div>
+  <div class="go"><a class="btn" data-copy="rooms.book" href="https://uppalamsalthouse.example/book">Check dates and book</a><a class="link" data-copy="rooms.cancel" href="#terms">Free cancellation up to 7&nbsp;days before</a><p data-copy="rooms.rating">4.9 average from 318 guest reviews</p></div>
+</section>
+<script>
+(() => {
+const el = document.getElementById('rooms'), F = Tailor.field, { clamp, mix } = Tailor, N = F.N, S = F.seed;
+Tailor.join(el, 'widen');
+// The field again, from standing height: same earth, salt, pink and slate, same low light from the right.
+const grad = (c, x0, y0, x1, y1, ...s) => { const g = c.createLinearGradient(x0, y0, x1, y1); s.forEach((v, i) => Array.isArray(v) ? g.addColorStop(v[0], v[1]) : g.addColorStop(i / (s.length - 1), v)); return g; };
+const shape = (c, p, f) => { c.beginPath(); for (const q of p) c.lineTo(q[0], q[1]); c.closePath(); if (f) { c.fillStyle = f; c.fill(); } };
+const tile = (c, n, a, x, y, w, h, mode) => { c.save(); c.globalAlpha = a; if (mode) c.globalCompositeOperation = mode; c.drawImage(n, 0, 0, n.width, n.height, x, y, w, h); c.restore(); };
+const clip = (c, p, f) => { c.save(); shape(c, p); c.clip(); f(); c.restore(); };
+const at = (a, b, k) => [mix(a[0], b[0], k), mix(a[1], b[1], k)];
+function sky(c, w, hz, warm = 0) {
+  c.fillStyle = grad(c, 0, 0, 0, hz, warm ? '#8C9DAE' : '#86A3AF', warm ? '#CDB6B4' : '#BCC5C6', warm ? '#F3C6A0' : '#EFD8C6'); c.fillRect(0, 0, w, hz + 2);
+  c.save(); c.beginPath(); c.rect(0, 0, w, hz + 2); c.clip(); tile(c, N.bloom, .4, -w * .1, -hz * .2, w * 1.5, hz * 1.3); tile(c, N.bloom, .26, -w * .9, -hz * .9, w * 2.4, hz * 2); tile(c, N.rose, warm ? .2 : .09, -w * .3, -hz * .1, w * 1.6, hz * 1.2); c.restore();
+  const g = c.createRadialGradient(w * .95, hz, 0, w * .95, hz, w * .7); g.addColorStop(0, 'rgba(255,224,178,.7)'); g.addColorStop(1, 'rgba(255,224,178,0)'); c.fillStyle = g; c.fillRect(0, 0, w, hz + 2);
+}
+function shore(c, w, hz, t) { // far land, hazy
+  c.beginPath(); c.moveTo(0, hz + 2); for (let x = 0; x <= w; x += 3) c.lineTo(x, hz - t * (.35 + .5 * S(Math.floor(x / 26)) * (x % 26) / 26 + .5 * S(Math.floor(x / 26) - 1) * (1 - (x % 26) / 26) + .22 * S(x))); c.lineTo(w, hz + 2); c.closePath(); c.fillStyle = grad(c, 0, 0, w, 0, '#5F7478', '#A08F86'); c.fill();
+}
+function streaks(c, x, y, w, h, n, sd, a) { // light lying on water: short and close far off, long and wide near
+  c.lineCap = 'round'; for (let i = 0; i < n; i++) { const t = Math.pow((i + S(i + sd)) / n, 1.5), yy = y + h * t, l = (8 + 90 * t) * (.4 + S(i * 3 + sd)) * w / 600, xx = x + S(i * 7.3 + sd) * w;
+    c.strokeStyle = `rgba(232,240,238,${a * (.4 + .6 * S(i * 5 + sd))})`; c.lineWidth = .6 + 1.3 * t; c.beginPath(); c.moveTo(xx, yy); c.quadraticCurveTo(xx + l / 2, yy + 1.6 * t + .4, xx + l, yy); c.stroke(); }
+}
+function water(c, x, y, w, h, a, b, sd = 1) {
+  c.fillStyle = grad(c, 0, y, 0, y + h, a, b); c.fillRect(x, y, w, h); tile(c, N.dark, .42, x - w * .1, y, w * 1.3, h); tile(c, N.bloom, .14, x, y, w * 1.4, h * .8);
+  c.fillStyle = grad(c, x + w, 0, x + w * .25, 0, 'rgba(255,222,186,.42)', 'rgba(255,222,186,0)'); c.fillRect(x, y, w, h); streaks(c, x, y + 1, w, h, Math.round(h * .55), sd, .34);
+}
+function mud(c, x, y, w, h) { c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.fillStyle = grad(c, x + w, y, x, y + h, '#B09178', '#7A5F4E'); c.fillRect(x, y, w, h); tile(c, N.mud, .55, x, y, w, h); tile(c, N.mud, .3, x - w * .2, y - h * .1, w * 1.5, h * 2.2); for (let i = 0; i < w; i += 300) for (let j = 0; j < h; j += 150) { tile(c, N.mud, .3, x + i, y + j, 300, 150); tile(c, N.grit, .22, x + i, y + j, 300, 150); } c.restore(); }
+function cone(c, x, y, r) { // a salt heap from the side: right face lit, left face cool, one long shadow
+  const H = r * .98; shape(c, [[x + r * .8, y + r * .06], [x - r * .2, y - r * .16], [x - r * 3.9, y + r * .62], [x - r * 3.7, y + r * .74], [x + r * .1, y + r * .26]], grad(c, x, y, x - r * 3.9, y + r * .7, 'rgba(52,60,84,.6)', 'rgba(52,60,84,.32)', 'rgba(52,60,84,0)'));
+  const body = () => { c.beginPath(); c.moveTo(x - r, y); c.bezierCurveTo(x - r * .62, y - H * .2, x - r * .34, y - H * .84, x - r * .07, y - H * .98); c.quadraticCurveTo(x + r * .02, y - H * 1.03, x + r * .11, y - H * .95); c.bezierCurveTo(x + r * .4, y - H * .76, x + r * .66, y - H * .18, x + r, y + r * .02); c.quadraticCurveTo(x + r * .1, y + r * .34, x - r, y); c.closePath(); };
+  body(); c.fillStyle = grad(c, x - r, y, x + r, y - r * .25, [0, '#8E9CB0'], [.3, '#B9C2CE'], [.47, '#DDE0E4'], [.6, '#FBF8F4'], [.85, '#FFFFFF'], [1, '#FFEBD3']); c.fill();
+  if (r > 7) { c.save(); body(); c.clip(); shape(c, [[x - r, y + r * .3], [x - r, y - H], [x + r * .02, y - H * 1.02], [x - r * .07, y - H * .6], [x + r * .06, y - H * .3], [x - r * .04, y + r * .3]], 'rgba(84,100,128,.2)'); tile(c, N.mud, .13, x - r, y - H, r * 3, r * 2.4); tile(c, N.grit, .5, x - r * .2, y - H, r * 2, r * 1.6);
+    c.fillStyle = grad(c, 0, y - r * .22, 0, y + r * .2, 'rgba(230,150,150,0)', 'rgba(214,140,140,.24)'); c.fillRect(x - r, y - r * .3, r * 2, r * .6); c.restore(); }
+}
+// flat ground seen in depth. V = {hz, cx, f}: a point X to the side and z away lands at cx + X f / z, hz + f / z
+const go = (V, X, z) => [V.cx + X * V.f / z, V.hz + V.f / z];
+function flat(c, V, w, k, t, X0, X1, z0, z1, sd, heaps) { // one pan between bunds, z0 near, z1 far
+  const j = n => (S(sd * 7.7 + n) - .5) * .07, p = [go(V, X0 + j(1), z0), go(V, X1 + j(2), z0), go(V, X1 + j(3), z1), go(V, X0 + j(4), z1)], y0 = p[2][1], y1 = p[0][1], H = y1 - y0; if (y1 < y0 + 1) return;
+  const x0 = Math.min(p[0][0], p[3][0]), x1 = Math.max(p[1][0], p[2][0]); if (x1 < 0 || x0 > w) return; const L = x1 - x0, col = F.KIND[k][t % F.KIND[k].length], near = V.f / z0 * .035;
+  c.lineJoin = 'round'; shape(c, p); c.lineWidth = near * 2.4 + 1; c.strokeStyle = 'rgba(255,232,204,.34)'; c.stroke(); shape(c, p, grad(c, x1, y0, x0, y1, col[0], col[1]));
+  clip(c, p, () => {
+    if (k === 'e') { tile(c, N.rose, .5, x0, y0, L * 1.1, H * 1.3); tile(c, N.vein, .4, x0, y0, L, H); streaks(c, x0, y0, L, H, Math.round(H * .3), sd, .26); }
+    if (k === 's') { tile(c, N.dark, .5, x0, y0, L, H); streaks(c, x0, y0, L, H, Math.round(H * .5), sd, .3); }
+    if (k === 'c') { tile(c, N.rose, .13, x0, y0, L, H); tile(c, N.grit, .5, x0, y0, L, H); c.strokeStyle = 'rgba(112,128,148,.26)'; c.lineWidth = .8; const n = Math.round((X1 - X0) * 9); for (let i = 1; i < n; i++) { const X = mix(X0, X1, i / n), a = go(V, X, z0), b = go(V, X, z1); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); } }
+    c.fillStyle = grad(c, 0, y0, 0, y0 + H * .6, 'rgba(255,226,196,.34)', 'rgba(255,226,196,0)'); c.fillRect(x0, y0, L, H);
+    shape(c, [p[1], p[2], [p[2][0] - near * 2.2, p[2][1]], [p[1][0] - near * 5, p[1][1]]], 'rgba(48,34,40,.28)'); // shade of the sunward bund
+    shape(c, p); c.lineWidth = Math.max(1, near * .9); c.strokeStyle = k === 's' ? 'rgba(226,234,232,.4)' : 'rgba(255,250,246,.8)'; c.stroke(); });
+  if (heaps) for (const [X, z, r] of heaps) { const q = go(V, X, z); cone(c, q[0], q[1], r * V.f / z); }
+}
+function pansOut(c, w, h, V) { // earth, then pans far to near: slate, pink, salt
+  mud(c, 0, V.hz, w, h - V.hz); c.fillStyle = grad(c, 0, V.hz, 0, V.hz + V.f * .3, 'rgba(240,214,190,.55)', 'rgba(240,214,190,0)'); c.fillRect(0, V.hz, w, V.f * .3);
+  [['s', 15, 60, 7], ['s', 9, 14, 3.4], ['e', 5.6, 8.4, 2.6], ['e', 3.7, 5.2, 1.9], ['c', 2.35, 3.45, 1.7], ['c', 1.35, 2.18, 1.35]].forEach(([k, a, b, s], n) => { const N0 = Math.ceil(w / V.f * b / s / 2) + 1; for (let i = -N0; i <= N0; i++) { const X = (i + (n % 2 ? .5 : .1)) * s; let hp = null;
+      if (k === 'c') { hp = []; const m = Math.floor((s - .2) / .4); for (let q = m - 1; q >= 0; q--) hp.push([X + .3 + q * .4 + S(q + i * 5 + n) * .06, mix(a, b, .34), .158 * (.85 + .3 * S(q * 3 + i + n))]); }
+      flat(c, V, w, k, n + i + 20, X, X + s - .13, a, b, n * 31 + i + 60, hp); } });
+}
+function timber(c, x, y, w, h, across) { // a post, or a beam with across
+  c.fillStyle = across ? grad(c, 0, y, 0, y + h, '#A87F58', '#7C5738', '#4B3426') : grad(c, x, 0, x + w, 0, [0, '#3F2C22'], [.45, '#6F4E35'], [.78, '#B08457'], [1, '#EBC795']); c.fillRect(x, y, w, h);
+  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.strokeStyle = 'rgba(40,24,18,.26)'; c.lineWidth = Math.max(.7, Math.min(w, h) * .035); for (let i = 0; i < 6; i++) { const k = S(i * 3 + x + y); c.beginPath(); across ? (c.moveTo(x, y + h * k), c.bezierCurveTo(x + w * .3, y + h * (k + .1), x + w * .6, y + h * (k - .1), x + w, y + h * k)) : (c.moveTo(x + w * k, y), c.bezierCurveTo(x + w * (k + .12), y + h * .3, x + w * (k - .1), y + h * .7, x + w * k, y + h)); c.stroke(); } tile(c, N.mud, .3, x, y, Math.max(w, 40), Math.max(h, 40)); c.restore();
+}
+const kept = {}, once = (id, w, h, d, f) => { const k = `${w}/${h}/${d}`, e = kept[id]; if (e && e.k === k) return e.v; const v = F.layer(w, h, d, f); kept[id] = { k, v }; return v; };
+const lay = (c, v, w, h) => c.drawImage(v, 0, 0, w, h);
+
+const DRAW = {
+  store(c, w, h, p, d) { // from inside: a wall as deep as an arm span, two windows, the light walks in along the reveals
+    const hz = h * .43, vx = w * .5, s = .7, q = ([x, y]) => [vx + (x - vx) * s, hz + (y - hz) * s], T = h * .11, B = h * .87;
+    const wins = [[w * .06, w * .455], [w * .545, w * .94]].map(([a, b]) => { const i = [[a, T], [b, T], [b, B], [a, B]], o = i.map(q); return { i, o }; });
+    lay(c, once('store', w, h, d, c => {
+      c.fillStyle = grad(c, w, 0, 0, h, '#FFFBF2', '#EAE2D6'); c.fillRect(0, 0, w, h); tile(c, N.bloom, .12, 0, 0, w * 1.2, h * 1.1); tile(c, N.mud, .03, -w * .2, 0, w * 1.4, h * 1.2);
+      const lime = a => { for (let i = 0; i < w; i += 260) for (let j = 0; j < h; j += 200) { tile(c, N.mud, a, i, j, 260, 200); tile(c, N.grit, a * 1.5, i, j, 260, 200); } }; lime(.03);
+      c.fillStyle = grad(c, 0, h * .7, 0, h, 'rgba(96,78,66,0)', 'rgba(96,78,66,.16)'); c.fillRect(0, 0, w, h);
+      const out = F.layer(w, h, d, c => { sky(c, w, hz); shore(c, w, hz, h * .02); pansOut(c, w, h, { hz, cx: w * .5, f: h * .52 }); F.light(c, 0, 0, w, h); });
+      for (const { i, o } of wins) clip(c, i, () => {
+        const left = i[0][0] < vx, jo = left ? [i[0], o[0], o[3], i[3]] : [i[1], o[1], o[2], i[2]];
+        shape(c, [i[0], i[1], o[1], o[0]], grad(c, 0, i[0][1], 0, o[0][1], '#7C888E', '#98A1A4')); shape(c, [i[3], i[2], o[2], o[3]], grad(c, 0, o[3][1], 0, i[3][1], '#DAD7D1', '#A6ADB0'));
+        shape(c, jo, grad(c, jo[1][0], 0, jo[0][0], 0, left ? '#DCD8D2' : '#A9B0B3', left ? '#A3ABAE' : '#7F8B91')); tile(c, N.bloom, .3, i[0][0], T, w * .5, h); lime(.06);
+        for (const [lw, al] of [[9, .05], [5, .08], [2, .1]]) { c.lineWidth = lw; c.strokeStyle = `rgba(58,70,80,${al})`; for (let e = 0; e < 4; e++) { c.beginPath(); c.moveTo(...i[e]); c.lineTo(...o[e]); c.stroke(); } }
+        clip(c, o, () => lay(c, out, w, h)); shape(c, o); c.lineJoin = 'round'; c.lineWidth = Math.max(3, w * .009); c.strokeStyle = 'rgba(255,246,232,.3)'; c.stroke(); c.lineWidth = 1.4; c.strokeStyle = 'rgba(255,248,236,.55)'; c.stroke(); });
+      for (const { i } of wins) for (const [lw, al] of [[w * .016, .07], [w * .009, .1], [w * .004, .16]]) { shape(c, i); c.lineJoin = 'round'; c.lineWidth = lw; c.strokeStyle = `rgba(255,250,240,${al * 1.1})`; c.stroke(); }
+    }), w, h);
+    c.fillStyle = `rgba(62,52,56,${.36 * (1 - p)})`; c.fillRect(0, 0, w, h); // the room is dimmer before the light arrives
+    const k = mix(.12, 1, p), sun = (x0, y0, x1, y1) => grad(c, x0, y0, x1, y1, 'rgba(255,240,214,.3)', 'rgba(255,220,176,.17)');
+    wins.forEach(({ i, o }, n) => clip(c, i, () => {
+      const [, , r, l] = o, R = i[2], L = i[3], Z = (u, t) => at(at(l, r, u), at(L, R, u), t); // the sill, u along it and t into the room
+      const J = (v, t) => at(at(o[0], o[3], v), at(i[0], i[3], v), t);
+      for (let e = 0; e < 5; e++) { const K = k * (.9 + e * .045), m = e * .012; // five thin washes: a soft edge, and the lime still shows through
+        shape(c, [Z(0, 0), Z(1, 0), Z(1 - .62 * k + m, K), Z(0, K)], sun(0, l[1], 0, L[1])); // on the sill, slanting left
+        if (!n) shape(c, [J(.05 - m, 0), J(1, 0), J(1, K), J(.06 + .46 * k - m, K)], sun(o[0][0], 0, i[0][0], 0)); }
+    }));
+    wins.forEach(({ i }) => { const g = c.createRadialGradient((i[0][0] + i[1][0]) / 2 - w * .04, h * .7, 0, (i[0][0] + i[1][0]) / 2 - w * .04, h * .7, w * .36); g.addColorStop(0, `rgba(255,228,190,${.04 + .3 * p})`); g.addColorStop(1, 'rgba(255,228,190,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
+  },
+  sluice(c, w, h, p, d) { // the board draws up between its posts and the backwater comes through
+    const hz = h * .3, gx = w * .55, gw = w * .2, a = gx - gw / 2, b = gx + gw / 2, top = h * .53, foot = h * .74, chan = [[a, foot - h * .04], [b, foot - h * .04], [w * .84, h + 2], [w * .12, h + 2]];
+    lay(c, once('sluice', w, h, d, c => {
+      sky(c, w, hz); water(c, 0, hz, w, h * .4, '#A9B9B9', '#2C4D57', 4); shore(c, w, hz, h * .035);
+      c.fillStyle = 'rgba(16,34,40,.35)'; c.beginPath(); c.ellipse(w * .185, h * .418, w * .062, h * .012, 0, 0, 7); c.fill(); c.fillStyle = grad(c, w * .12, 0, w * .26, 0, '#3F2C22', '#8A6549'); c.beginPath(); c.moveTo(w * .115, h * .375); c.quadraticCurveTo(w * .19, h * .405, w * .268, h * .365); c.quadraticCurveTo(w * .245, h * .425, w * .19, h * .425); c.quadraticCurveTo(w * .135, h * .425, w * .115, h * .375); c.fill(); // the country boat
+      const bank = [[0, h * .57], [w * .2, h * .555], [w * .42, h * .54], [w * .7, h * .535], [w, h * .55], [w, h + 2], [0, h + 2]]; clip(c, bank, () => { mud(c, 0, h * .5, w, h * .52); c.fillStyle = grad(c, 0, h * .53, 0, h * .6, 'rgba(255,226,190,.5)', 'rgba(255,226,190,0)'); c.fillRect(0, h * .5, w, h * .12);
+        shape(c, [[0, h * .66], [a, h * .64], [a, h * .75], [0, h * .84]], 'rgba(58,38,34,.2)'); shape(c, [[b, h * .64], [w, h * .67], [w, h * .82], [b, h * .75]], 'rgba(58,38,34,.12)'); });
+      shape(c, [[a - 3, h * .53], [b + 3, h * .53], [b + 3, foot], [a - 3, foot]], grad(c, 0, h * .53, 0, foot, '#4F7276', '#1F3A43')); // the cut in the bund
+      clip(c, chan, () => { c.fillStyle = grad(c, 0, foot, 0, h, '#2B4A54', '#35535A'); c.fillRect(0, h * .6, w, h * .5); tile(c, N.dark, .5, 0, foot, w, h * .3); });
+      c.lineWidth = w * .008; c.strokeStyle = 'rgba(66,44,36,.55)'; c.beginPath(); c.moveTo(...chan[0]); c.lineTo(...chan[3]); c.stroke(); c.strokeStyle = 'rgba(255,226,190,.4)'; c.lineWidth = w * .004; c.beginPath(); c.moveTo(...chan[1]); c.lineTo(...chan[2]); c.stroke();
+      shape(c, [[a, foot], [a + gw * .3, foot], [w * .1, h * .93], [0, h * .93], [0, h * .87]], grad(c, a, 0, 0, 0, 'rgba(40,28,34,.5)', 'rgba(40,28,34,.05)')); F.light(c, 0, 0, w, h);
+    }), w, h);
+    const lift = h * .22 * p, by = foot - lift; // the board's foot
+    if (p > 0) { c.fillStyle = grad(c, 0, by, 0, foot, '#5F8D90', '#BFD9D6'); c.fillRect(a, by, gw, lift);
+      clip(c, chan, () => { c.globalAlpha = clamp(p * 1.3); c.fillStyle = grad(c, 0, foot - h * .04, 0, h, '#A9CBC9', '#4C7F84', '#3E6B73'); c.fillRect(0, h * .6, w, h * .5); tile(c, N.bloom, .34, w * .1, h * .62, w * .8, h * .5); tile(c, N.dark, .4, 0, h * .6, w * .9, h * .5);
+        for (let i = 0; i < 120; i++) { const u = S(i * 3.1), t = (S(i * 5.7) + p * .8) % 1, e = Math.min(1, t + .1 + .12 * t), A = at(at(chan[0], chan[1], u), at(chan[3], chan[2], u), t * t), Z = at(at(chan[0], chan[1], u), at(chan[3], chan[2], u), e * e); c.strokeStyle = `rgba(240,250,248,${.08 + .3 * S(i) * (1 - .4 * t)})`; c.lineWidth = .6 + 1.5 * t * S(i * 11); c.lineCap = 'round'; c.beginPath(); c.moveTo(...A); c.quadraticCurveTo((A[0] + Z[0]) / 2 + (S(i * 13) - .5) * 14 * t, (A[1] + Z[1]) / 2, ...Z); c.stroke(); }
+        for (let i = 0; i < 70; i++) { const x = a + gw * S(i * 2.3), r = h * (.004 + .013 * S(i * 4.1)); c.fillStyle = `rgba(250,253,252,${.12 + .3 * S(i * 9)})`; c.beginPath(); c.ellipse(x, foot + (S(i * 6.1) - .35) * h * .06, r * 1.9, r * .7, 0, 0, 7); c.fill(); } c.globalAlpha = 1; }); }
+    const n = 5, bw = gw / n, bh = h * .27; for (let i = 0; i < n; i++) { c.fillStyle = grad(c, a + i * bw, 0, a + (i + 1) * bw, 0, '#7F5B3E', '#A87E57', '#CDA377'); c.fillRect(a + i * bw, by - bh, bw - 1, bh); } tile(c, N.mud, .4, a, by - bh, gw, bh); c.fillStyle = grad(c, 0, by - bh * .3, 0, by, 'rgba(26,34,36,0)', 'rgba(26,34,36,.55)'); c.fillRect(a, by - bh * .3, gw, bh * .3);
+    timber(c, a, by - bh * .84, gw, h * .032, 1); timber(c, a, by - bh * .32, gw, h * .032, 1); timber(c, gx - w * .011, h * .13, w * .022, by - bh * .3 - h * .13);
+    const pw = w * .032; timber(c, a - pw, h * .14, pw, h * .64); timber(c, b, h * .14, pw, h * .64); timber(c, a - pw * 1.9, h * .19, gw + pw * 3.8, h * .055, 1);
+    c.fillStyle = 'rgba(30,18,20,.32)'; c.fillRect(a - pw, h * .245, gw + pw * 2, h * .014);
+  },
+  bund(c, w, h, p, d) { // from the verandah: the shade draws back across the floor
+    const hz = h * .35, fy = h * .7, posts = [.045, .315, .62, .925], pw = Math.max(9, w * .024);
+    lay(c, once('bund', w, h, d, c => {
+      sky(c, w, hz); shore(c, w, hz, h * .035); pansOut(c, w, h, { hz, cx: w * .52, f: h * .5 }); clip(c, [[0, h * .6], [w * .4, h * .59], [w, h * .605], [w, fy + 2], [0, fy + 2]], () => { mud(c, 0, h * .58, w, h * .16); c.fillStyle = 'rgba(255,226,190,.3)'; c.fillRect(0, h * .58, w, h * .035); }); F.light(c, 0, 0, w, h);
+      c.fillStyle = grad(c, 0, fy, 0, h, '#7B7272', '#4E4A50'); c.fillRect(0, fy, w, h - fy); tile(c, N.dark, .3, 0, fy, w, h - fy); tile(c, N.grit, .14, 0, fy, w, h - fy);
+    }), w, h);
+    const k = mix(.16, .9, p), D = h - fy, y1 = fy + D * k, wob = x => y1 + Math.sin(x * 9) * D * .02;
+    c.save(); shape(c, [[0, fy], [w, fy], [w, wob(1)], [w * .7, wob(.7)], [w * .35, wob(.35)], [0, wob(0)]]); c.clip(); c.fillStyle = grad(c, w, fy, 0, h, '#F1D3AC', '#C9A287'); c.fillRect(0, fy, w, D); tile(c, N.mud, .24, 0, fy, w, D); tile(c, N.grit, .4, 0, fy, w, D);
+    for (const x of [...posts, 1.2]) { const X = x * w; shape(c, [[X, fy], [X + pw, fy], [X + pw * 1.6 - w * .2, h], [X - pw * .2 - w * .2, h]], 'rgba(70,56,66,.62)'); } c.restore();
+    c.fillStyle = grad(c, 0, y1 - D * .04, 0, y1 + D * .16, 'rgba(255,220,180,0)', 'rgba(255,220,180,.16)', 'rgba(255,220,180,0)'); c.fillRect(0, y1 - D * .04, w, D * .2);
+    c.fillStyle = 'rgba(255,240,214,.8)'; c.fillRect(0, fy - 1.5, w, 2.5);
+    lay(c, once('posts', w, h, d, c => { for (const x of posts) timber(c, x * w, h * .08, pw, fy - h * .08 + 4); c.fillStyle = grad(c, 0, 0, 0, h * .1, '#2E2320', '#4B3528'); c.fillRect(0, 0, w, h * .1); for (let i = 0; i < 22; i++) { c.fillStyle = 'rgba(20,12,12,.35)'; c.fillRect(w * i / 22, 0, w * .012, h * .075); } timber(c, 0, h * .085, w, h * .06, 1); c.fillStyle = grad(c, 0, h * .145, 0, h * .19, 'rgba(30,20,24,.4)', 'rgba(30,20,24,0)'); for (const x of posts) c.fillRect(x * w, h * .145, pw, h * .045); }), w, h);
+  },
+  roof(c, w, h, p, d) { // the sun clears the pans; the ladder's shadow comes across the terrace
+    const hz = h * .4, sx = w * .7, r = Math.min(w, h) * .062, sy = mix(hz + r * .35, hz - r * 3, p), ed = h * .76;
+    lay(c, once('sky', w, h, d, c => sky(c, w, hz, 1)), w, h);
+    const g = c.createRadialGradient(sx, sy, r * .4, sx, sy, w * .75); g.addColorStop(0, `rgba(255,236,196,${.75 + .2 * p})`); g.addColorStop(.25, `rgba(255,206,146,${.3 + .2 * p})`); g.addColorStop(1, 'rgba(255,196,140,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h * .5);
+    const s = c.createRadialGradient(sx, sy, 0, sx, sy, r); s.addColorStop(0, '#FFFDF4'); s.addColorStop(.8, '#FFF1D0'); s.addColorStop(1, '#FFDFA6'); c.fillStyle = s; c.beginPath(); c.arc(sx, sy, r, 0, 7); c.fill();
+    lay(c, once('land', w, h, d, c => { c.beginPath(); c.rect(0, hz - h * .03, w, h); c.clip(); shore(c, w, hz, h * .018); pansOut(c, w, h, { hz, cx: w * .46, f: h * .56 }); c.fillStyle = grad(c, 0, hz, 0, ed, 'rgba(255,190,130,.2)', 'rgba(66,52,84,.24)'); c.fillRect(0, hz, w, h); }), w, h);
+    c.save(); c.globalCompositeOperation = 'soft-light'; const l = c.createRadialGradient(sx, hz, 0, sx, hz, w * .9); l.addColorStop(0, `rgba(255,226,170,${.95 * p})`); l.addColorStop(1, 'rgba(255,226,170,0)'); c.fillStyle = l; c.fillRect(0, hz, w, h); c.restore();
+    for (let i = 0; i < 34; i++) { const t = (i + S(i)) / 34, W = w * (.02 + .07 * t) * (.5 + S(i * 3)); c.fillStyle = `rgba(255,240,206,${(.75 - .5 * t) * p})`; c.fillRect(sx - W / 2 + (S(i * 7) - .5) * w * .07 * (t + .3), hz + 2 + t * h * .2, W, .8 + 1.8 * t); }
+    lay(c, once('terrace', w, h, d, c => {
+      const lx = w * .15, rx = w * .4, y0 = h * .47; for (let i = 0; i < 3; i++) timber(c, lx, y0 + h * (.055 + i * .085), rx - lx, h * .02, 1); timber(c, lx - w * .018, y0, w * .036, h * .34); timber(c, rx - w * .018, y0, w * .036, h * .34);
+      c.fillStyle = grad(c, w, 0, 0, 0, '#F4E6D4', '#BDB9BA'); c.fillRect(0, ed, w, h * .035); tile(c, N.grit, .5, 0, ed, w, h * .035); c.fillStyle = grad(c, 0, ed + h * .035, 0, ed + h * .085, '#777A86', '#8E8C92'); c.fillRect(0, ed + h * .035, w, h * .05);
+      c.fillStyle = grad(c, w, ed, 0, h, '#D9C5B4', '#8B8A93'); c.fillRect(0, ed + h * .08, w, h * .2); tile(c, N.bloom, .3, 0, ed + h * .08, w * 1.2, h * .2); tile(c, N.mud, .22, 0, ed + h * .08, w, h * .2); c.fillStyle = 'rgba(255,246,228,.9)'; c.fillRect(0, ed, w, 1.6); }), w, h);
+    c.fillStyle = `rgba(58,62,92,${.36 * (1 - p)})`; c.fillRect(0, hz, w, h - hz); // before sunrise the ground is still blue
+    const f0 = ed + h * .08, len = h - f0; c.save(); c.beginPath(); c.rect(0, f0, w, len); c.clip(); c.fillStyle = grad(c, w, f0, 0, h, `rgba(255,214,158,${.6 * p})`, `rgba(255,214,158,${.12 * p})`); c.fillRect(0, f0, w, len);
+    c.fillStyle = `rgba(62,52,78,${.4 * p})`; for (const x of [.15, .4]) shape(c, [[w * x, f0], [w * (x + .045), f0], [w * (x - .12), h], [w * (x - .18), h]], c.fillStyle); shape(c, [[w * .1, f0 + len * .42], [w * .37, f0 + len * .42], [w * .345, f0 + len * .58], [w * .07, f0 + len * .58]], c.fillStyle); c.restore();
+  }
+};
+// one change per picture, read from where its row stands: begins as it comes in, done as it nears the bar, runs back
+for (const cv of el.querySelectorAll('canvas[data-room]')) Tailor.canvas(cv, { draw: DRAW[cv.dataset.room], prepare: () => Object.keys(N).map(k => () => N[k]), progress: (r, vh) => (vh * .95 - (r.top + r.height / 2)) / (vh * .8), steps: 160 });
+})();
+</script>
+<!-- /section:rooms -->
+<div class="pair">
+<!-- section:seasons --><style>
+/* --m is one month of the drawn year: the bands are five, three and three of them deep. */
+.seasons{--m:clamp(50px,5.84vw,112px);--side:clamp(14px,1.6vw,30px);background:var(--brine-wash);padding:calc(var(--space) + 32px) 0 var(--space)}
+.seasons h2{padding-inline:var(--margin);font-size:clamp(38px,6.1vw,112px);line-height:.98;letter-spacing:-.028em;text-wrap:wrap}
+.seasons h2 span{display:block}
+.year{position:relative;margin-top:clamp(28px,4vw,60px);padding:clamp(26px,2.4vw,38px) var(--side) clamp(96px,10vw,170px)}
+.year canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.year ol{display:grid;gap:clamp(12px,1.2vw,20px);grid-template-rows:minmax(calc(5 * var(--m)),auto) repeat(2,minmax(calc(3 * var(--m)),auto))}
+.year li{display:grid;background:#E9ECEC;border-radius:6px} /* flat grounds for a page with no script; the canvas covers them */
+.year li:nth-child(2){background:#C4AB9A}.year li:nth-child(3){background:#B9CDD3}
+.year .say{position:relative;display:grid;grid-template-columns:minmax(0,59fr) minmax(0,41fr);align-items:center;padding:calc(var(--m) * .3) calc(var(--margin) - var(--side))}
+.year li:first-child .say{align-self:start}
+.year li:not(:last-child) .say{align-items:baseline;align-content:center}
+.year h3{font-size:clamp(35px,6.1vw,116px);line-height:.95;font-stretch:84%;letter-spacing:-.03em;white-space:nowrap}
+.year p{font:500 clamp(19px,2.2vw,38px)/1.18 var(--display);letter-spacing:-.008em;text-wrap:balance}
+.year .off{margin-top:.28em;font-size:clamp(27px,3.4vw,60px);font-weight:600;font-stretch:88%;line-height:1;letter-spacing:-.02em}
+.seasons .come{display:grid;grid-template-columns:minmax(0,59fr) minmax(0,41fr);align-items:start;padding-inline:var(--margin)}
+.seasons .come>p{font:600 clamp(29px,3.75vw,66px)/1.08 var(--display);font-stretch:90%;letter-spacing:-.02em;padding-right:1.1em}
+.seasons blockquote{font-size:clamp(20px,1.65vw,26px);line-height:1.45;max-width:25em;padding-top:.3em}
+.seasons cite{display:block;margin-top:14px;font-style:normal;font-size:17px;color:var(--ink-2)}
+.seasons .ask{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .4em;padding-inline:var(--margin);margin-top:clamp(40px,5vw,76px);font:500 clamp(22px,2vw,32px)/1.3 var(--display)}
+.seasons .ask .link{font-weight:600}
+@media (max-width:767px){
+  .seasons{--m:80px;--side:10px}
+  .seasons h2{font-size:clamp(38px,11.4vw,76px);text-wrap:balance}.seasons h2 span+span{margin-top:.12em}
+  .year .say,.seasons .come{grid-template-columns:1fr}
+  .year .say{align-self:start;row-gap:8px;padding-block:22px 16px}
+  .year h3{font-size:clamp(33px,9.7vw,68px)}
+  .seasons .come{row-gap:32px}.seasons .come>p{padding-right:0}
+}
+</style>
+<section class="seasons" id="seasons" data-section="seasons" data-join="rise">
+<div class="bund top" aria-hidden="true"></div>
+<h2><span data-copy="seasons.title_house">The house is open all year.</span> <span data-copy="seasons.title_salt">The salt is not.</span></h2>
+<div class="year">
+  <canvas id="seasons-year" aria-hidden="true"></canvas>
+  <ol>
+    <li><div class="say"><h3 data-copy="seasons.salt.months">February to June</h3><p data-copy="seasons.salt.what">The salt season</p></div></li>
+    <li><div class="say"><h3 data-copy="seasons.dry.months">July to September</h3><p data-copy="seasons.dry.what">Drying and repairs</p></div></li>
+    <li><div class="say"><h3 data-copy="seasons.rain.months">October to December</h3><div><p data-copy="seasons.rain.what">The monsoon: the pans flood and no salt is made</p><p class="off" data-copy="seasons.rain.rate">30%&nbsp;off all rooms</p></div></div></li>
+  </ol>
+</div>
+<div class="come">
+  <p data-copy="seasons.come">People ask if they should still come. Come. You’ll see the pans full of sky and herons, and you’ll understand why we wait.</p>
+  <blockquote><p data-copy="seasons.lucie.quote">“Came in November, no salt, flooded pans, herons everywhere. Went back in March for the harvest. Both were worth it.”</p><cite data-copy="seasons.lucie.name">Lucie D., Lyon</cite></blockquote>
+</div>
+<p class="ask"><span data-copy="seasons.january">January, or anything else:</span> <a class="link" href="#ask" data-copy="seasons.ask">Ask Meenakshi a question</a></p>
+</section>
+<script>
+/* One pan from above through the year. Each band has its own progress, read from where it stands on the screen. */
+(() => {
+  const root = document.getElementById('seasons'), cv = document.getElementById('seasons-year'), items = [...root.querySelectorAll('.year li')];
+  const F = Tailor.field, { clamp, mix, step } = Tailor, rnd = F.seed, SPAN = [.58, .5, .85]; // screens of scroll each band's change takes
+  let ks = [1, 1, 1], B = [], base, dry, raked, sky, live = [], was = [], z = 1, phone = false;
+  const PAD = 12;
+  // a drawing the size of one band plus its bund, kept in page units
+  const sheet = (b, w, d, draw) => F.layer(w, b.h + PAD * 2, d, c => { c.translate(0, PAD - b.y); draw(c); });
+  const lay = (c, img, b, w) => c.drawImage(img, 0, b.y - PAD, w, b.h + PAD * 2);
+
+  function earthBase(c, w, h) { // the ground the pan is cut into: ragged top edge, worn away to nothing after December
+    const end = B[2].y + B[2].h, top = x => 9 + 5 * Math.sin(x / 47) + 4 * Math.sin(x / 19 + 2) + 2 * rnd(Math.round(x / 9));
+    c.save(); c.beginPath(); c.moveTo(-20, h); for (let x = -20; x <= w + 20; x += 9) c.lineTo(x, top(x)); c.lineTo(w + 20, h); c.closePath(); c.save(); c.clip();
+    const g0 = c.createLinearGradient(w, 0, w * .4, h); g0.addColorStop(0, '#A98B73'); g0.addColorStop(1, '#7E6352'); c.fillStyle = g0; c.fillRect(0, 0, w, h);
+    for (const [img, a] of [[F.N.mud, .5], [F.N.grit, .16]]) for (let i = 0; i * 600 < w; i++) for (let j = 0; j * 440 < h; j++) { c.save(); c.globalAlpha = a; c.translate((i + i % 2) * 600, (j + j % 2) * 440); c.scale(i % 2 ? -1 : 1, j % 2 ? -1 : 1); c.drawImage(img, 0, 0, 600, 440); c.restore(); } // mirrored, so no seam shows
+    c.restore();
+    c.globalCompositeOperation = 'source-atop'; c.strokeStyle = 'rgba(255,232,204,.35)'; c.lineWidth = 7; c.stroke(); c.restore();
+    c.save(); c.globalCompositeOperation = 'destination-out';
+    const g = c.createLinearGradient(0, end + 14, 0, h); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.45, 'rgba(0,0,0,.42)'); g.addColorStop(.92, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,1)');
+    c.fillStyle = g; c.fillRect(0, end + 14, w, h - end); 
+    const worn = F.noise(480, 90, 40, 27, .36, .74, [0, 0, 0]), wc = worn.getContext('2d'); wc.globalCompositeOperation = 'destination-in'; const wg = wc.createLinearGradient(0, 0, 0, 90); wg.addColorStop(0, 'rgba(0,0,0,0)'); wg.addColorStop(.5, 'rgba(0,0,0,.85)'); wg.addColorStop(1, 'rgba(0,0,0,1)'); wc.fillStyle = wg; wc.fillRect(0, 0, 480, 90);
+    c.drawImage(worn, 0, end + 14, Math.max(w, 620), h - end); c.restore();
+  }
+  const inPan = (c, b, i) => { F.poly(c, b.x, b.y, b.w, b.h, 11 + i); c.clip(); };
+  function cracks(c, b) { // the mud dries into plates
+    const s = 44 * z, at = (i, j) => [b.x + (i + (j % 2) * .5 + (rnd(i * 3.1 + j * 7.7) - .5) * .8) * s, b.y + (j + (rnd(i * 5.3 + j * 2.9) - .5) * .7) * s * .82];
+    for (const [dx, dy, col] of [[-.8, .8, 'rgba(255,240,222,.34)'], [0, 0, 'rgba(78,54,42,.30)']]) { c.strokeStyle = col; c.lineWidth = 1.1; c.beginPath();
+      for (let j = -1; j < b.h / s * 1.3 + 1; j++) for (let i = -1; i < b.w / s + 1; i++) { const a = at(i, j);
+        for (const q of [at(i + 1, j), at(i + (j & 1), j + 1)]) { if (rnd(i * 9.1 + j * 4.3 + q[0]) < .16) continue; const mx = (a[0] + q[0]) / 2 + (rnd(q[0]) - .5) * s * .3, my = (a[1] + q[1]) / 2 + (rnd(q[1]) - .5) * s * .3; c.moveTo(a[0] + dx, a[1] + dy); c.lineTo(mx + dx, my + dy); c.lineTo(q[0] + dx, q[1] + dy); } }
+      c.stroke(); }
+  }
+  const bow = (b, y, q) => 13 * z * Math.sin((y - b.y) / b.h * 3.1 + rnd(q) * .5); // every pass of the rake bends a little
+  const PASS = () => 40 * z;
+  function rakes(c, b) { const pw = PASS(), n = Math.ceil(b.w / pw) + 1;
+    for (let q = 0; q < n; q++) { const x0 = b.x + b.w - (q + 1) * pw; c.fillStyle = q % 2 ? 'rgba(255,242,226,.10)' : 'rgba(96,68,52,.07)'; c.beginPath(); for (let y = b.y - 9; y <= b.y + b.h + 9; y += 12) c.lineTo(x0 + bow(b, y, 1), y); for (let y = b.y + b.h + 9; y >= b.y - 9; y -= 12) c.lineTo(x0 + pw + bow(b, y, 1), y); c.fill();
+      for (let l = 0; l < 7; l++) for (const [o, col] of [[1.3 * z, 'rgba(255,243,228,.32)'], [0, 'rgba(88,62,48,.19)']]) { c.strokeStyle = col; c.lineWidth = 1.2 * z; c.beginPath();
+        for (let y = b.y - 6; y <= b.y + b.h + 6; y += 10) c.lineTo(x0 + (l + .5) * pw / 7 + o + bow(b, y, 1) + (rnd(l + q * 7 + Math.floor((y - b.y) / 40)) - .5) * 1.4, y); c.stroke(); } }
+  }
+  function mend(c, x, y, l, t, sd, k, up) { // fresh wet mud pressed on to a worn bund
+    if (k <= 0) return; l *= mix(.3, 1, k); t *= mix(.4, 1, k); const n = 12, edge = up ? 1 : -1, path = (dx, dy) => { c.beginPath(); c.moveTo(x + l * .1 + dx, y - edge * 7 + dy); c.lineTo(x + dx, y + dy); let px = x, py = y; for (let i = 0; i <= n; i++) { const u = i / n, nx = x + u * l, ny = y + edge * t * Math.pow(Math.sin(u * Math.PI), .75) * (.72 + .5 * rnd(sd + i)); c.quadraticCurveTo(px + dx, py + dy, (px + nx) / 2 + dx, (py + ny) / 2 + dy); px = nx; py = ny; } c.lineTo(x + l + dx, y + dy); c.lineTo(x + l * .9 + dx, y - edge * 7 + dy); c.closePath(); };
+    if (up) { c.fillStyle = 'rgba(50,34,34,.17)'; for (let s = 1; s < 5; s++) { path(F.SUN[0] * s * 4 * z, F.SUN[1] * s * 4 * z); c.fill(); } }
+    const g = c.createLinearGradient(x + l, y - t, x, y + t); g.addColorStop(0, '#9A7A63'); g.addColorStop(1, '#6E5342'); path(0, 0); c.save(); c.fillStyle = g; c.fill(); c.clip(); c.globalAlpha = .4; c.drawImage(F.N.mud, x, y - t * 2, 300, 220); c.globalAlpha = 1;
+    for (let i = 0; i < l / (8 * z); i++) { const px = x + rnd(sd + i * 7) * l, py = y + edge * t * (.05 + .8 * rnd(sd + i * 3)), q = (12 + 20 * rnd(sd + i)) * z; c.lineCap = 'round'; for (const [o, f] of [[1.6, 'rgba(48,32,24,.20)'], [0, 'rgba(236,204,174,.24)']]) { c.strokeStyle = f; c.lineWidth = 2.6 * z; c.beginPath(); c.moveTo(px, py + o); c.quadraticCurveTo(px + q / 2, py - 3 * z + o, px + q, py + o + 1); c.stroke(); } } // the flat of the spade
+    c.restore();
+  }
+  function water(c, b) { // a pan full of sky
+    c.save(); inPan(c, b, 2); const g = c.createLinearGradient(b.x + b.w, b.y, b.x + b.w * .25, b.y + b.h * 1.4); g.addColorStop(0, '#C9D9DB'); g.addColorStop(.5, '#A7C2C9'); g.addColorStop(1, '#8FB0BB'); c.fillStyle = g; c.fillRect(b.x - 9, b.y - 9, b.w + 18, b.h + 18);
+    const puff = F.noise(480, 160, 79, 14, .46, .68, [255, 253, 250]), under = F.noise(360, 120, 59, 14, .45, .72, [84, 118, 136]), W = Math.max(b.w, 760 * z), H = Math.max(b.h * 1.25, W * .3);
+    c.globalAlpha = .42; c.drawImage(under, b.x - 16 * z, b.y - H * .1 + 13 * z, W + 20, H); c.globalAlpha = .95; c.drawImage(puff, b.x, b.y - H * .1, W + 20, H);
+    c.globalAlpha = 1; const sun = c.createRadialGradient(b.x + b.w * .92, b.y - b.h * .2, 0, b.x + b.w * .92, b.y - b.h * .2, b.w * .5); sun.addColorStop(0, 'rgba(255,226,196,.55)'); sun.addColorStop(1, 'rgba(255,226,196,0)'); c.fillStyle = sun; c.fillRect(b.x - 9, b.y - 9, b.w + 18, b.h + 18);
+    for (let n = 0; n < b.w * b.h / 4200; n++) { const x = b.x + rnd(n * 3.7) * b.w, y = b.y + rnd(n * 7.1 + 2) * b.h, l = (18 + rnd(n * 5.1) * 60) * z; c.strokeStyle = n % 3 ? 'rgba(255,255,255,.34)' : 'rgba(52,88,102,.17)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + l / 2, y + 2.4, x + l, y); c.stroke(); }
+    F.poly(c, b.x, b.y, b.w, b.h, 13); c.lineWidth = 3; c.strokeStyle = 'rgba(250,252,250,.45)'; c.stroke();
+    let s = c.createLinearGradient(0, b.y, 0, b.y + 10); s.addColorStop(0, 'rgba(40,34,34,.5)'); s.addColorStop(1, 'rgba(40,34,34,0)'); c.fillStyle = s; c.fillRect(b.x - 9, b.y - 9, b.w + 18, 20);
+    s = c.createLinearGradient(b.x + b.w, 0, b.x + b.w - 12, 0); s.addColorStop(0, 'rgba(40,34,34,.5)'); s.addColorStop(1, 'rgba(40,34,34,0)'); c.fillStyle = s; c.fillRect(b.x + b.w - 14, b.y - 9, 24, b.h + 18); c.restore();
+  }
+  function wing(c, m, f) { c.fillStyle = f; c.beginPath(); c.moveTo(0, -.2); c.bezierCurveTo(m * .2, -.36, m * .42, -.44, m * .6, -.32); c.bezierCurveTo(m * .82, -.2, m * .97, .02, m, .2); c.quadraticCurveTo(m * .93, .1, m * .86, .15); c.quadraticCurveTo(m * .8, .09, m * .72, .14); c.quadraticCurveTo(m * .62, .1, m * .54, .18); c.quadraticCurveTo(m * .64, .13, m * .56, .24); c.quadraticCurveTo(m * .48, .22, m * .42, .32); c.quadraticCurveTo(m * .24, .30, m * .08, .38); c.lineTo(0, .3); c.closePath(); c.fill(); }
+  function heron(c, x, y, s, a) { // in the air over the pan, neck folded, legs behind; its shadow lies on the water
+    const legs = f => { c.strokeStyle = f; c.lineWidth = .035; c.beginPath(); c.moveTo(-.03, .3); c.lineTo(-.05, .82); c.moveTo(.03, .3); c.lineTo(.03, .84); c.stroke(); }, body = f => { c.fillStyle = f; c.beginPath(); c.moveTo(0, -.78); c.quadraticCurveTo(.05, -.55, .07, -.48); c.quadraticCurveTo(.15, -.2, .1, .1); c.quadraticCurveTo(.07, .34, 0, .44); c.quadraticCurveTo(-.07, .34, -.1, .1); c.quadraticCurveTo(-.15, -.2, -.07, -.48); c.quadraticCurveTo(-.05, -.55, 0, -.78); c.fill(); };
+    for (let i = 0; i < 3; i++) { c.save(); c.translate(x + F.SUN[0] * s * 1.7 - i, y + F.SUN[1] * s * 1.7 + i); c.rotate(a); c.scale(s * .96, s * .96); const f = 'rgba(38,62,78,.13)'; legs(f); wing(c, 1, f); wing(c, -1, f); body(f); c.restore(); }
+    c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s); legs('#6B5A4C');
+    for (const m of [1, -1]) { const lit = m * Math.cos(a) > 0; wing(c, m, lit ? '#71858F' : '#5C707B'); c.save(); c.translate(0, -.045); c.scale(.86, .74); wing(c, m, lit ? '#FBFBF8' : '#CBD5D9'); c.restore(); }
+    body('#EEF1EF'); c.fillStyle = 'rgba(92,112,126,.45)'; c.beginPath(); c.moveTo(0, -.5); c.quadraticCurveTo(-.15, -.2, -.1, .1); c.quadraticCurveTo(-.07, .34, 0, .44); c.closePath(); c.fill(); c.fillStyle = '#C9964F'; c.beginPath(); c.moveTo(0, -.84); c.lineTo(.04, -.56); c.lineTo(-.04, -.56); c.fill(); c.restore();
+  }
+  function pile(c, x, y, r, n) { // the page's heap, with the loose salt that slides off it: at this size a clean circle would look like a ball
+    const edge = i => r * (1 + .17 * (rnd(n * 3 + i % 11) - .3)); F.heap(c, x, y, r * .97); c.save();
+    const g = c.createLinearGradient(x + r * .8, y - r * .6, x - r * .8, y + r * .6); g.addColorStop(0, '#FFFFFF'); g.addColorStop(.46, '#F7F5F3'); g.addColorStop(.54, '#D5DAE1'); g.addColorStop(1, '#AAB4C3');
+    c.fillStyle = g; c.beginPath(); for (let i = 0; i <= 11; i++) { const a = i / 11 * 6.283, q = edge(i); i ? c.quadraticCurveTo(x + Math.cos(a - .28) * q * 1.04, y + Math.sin(a - .28) * q * 1.04, x + Math.cos(a) * q, y + Math.sin(a) * q) : c.moveTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } c.closePath(); c.fill(); c.clip();
+    c.lineWidth = r * .07; for (let i = 0; i < 9; i++) { const a = i * .7 + rnd(n + i) * .5, lit = Math.cos(a) * .82 - Math.sin(a) * .57 > 0; c.strokeStyle = lit ? 'rgba(150,160,178,.15)' : 'rgba(255,255,255,.16)'; c.beginPath(); c.moveTo(x + Math.cos(a) * r * .2, y + Math.sin(a) * r * .2); c.lineTo(x + Math.cos(a + .12) * r, y + Math.sin(a + .12) * r); c.stroke(); } // runs of salt sliding from the top
+    c.fillStyle = 'rgba(255,255,255,.8)'; c.beginPath(); c.arc(x + r * .1, y - r * .08, r * .22, 0, 6.3); c.fill(); c.restore();
+    c.fillStyle = '#FBFAF9'; for (let i = 0; i < 6; i++) { const a = rnd(n * 7 + i) * 6.283, q = r * (1.1 + .4 * rnd(n + i * 5)); c.fillRect(x + Math.cos(a) * q, y + Math.sin(a) * q, r * .1, r * .1); }
+  }
+  function salt(c, b, k) { // each row starts as a raked ridge; the front runs along it and leaves heaps
+    const r = (phone ? 11.5 : 15.5 * z), sp = r * (phone ? 2.9 : 3.05), rows = phone ? 4 : 3, gap = r * (phone ? 4.7 : 4.9), foot = b.y + b.h - r * 1.75;
+    for (let j = rows - 1; j >= 0; j--) { const y = foot - j * gap, xr = b.x + b.w - r * (2 + j * 1.4), xl = b.x + r * (2.2 + [0, 5, 2, 8][j] * (phone ? .6 : 2)), n = Math.floor((xr - xl) / sp) + 1, go = clamp(k * 1.42 - (rows - 1 - j) * .14) * (n + 2.6), rx = xr - (go - .6) * sp, thin = x => clamp((x - xl) / 26 + .1) * clamp((rx - x) / 22 + .15);
+      if (rx > xl) { const p = (dx, dy, t) => { c.beginPath(); for (let x = xl; x < rx + 6; x += 6) c.lineTo(x + dx, y - t * (.7 + .5 * rnd(Math.round(x / 6) + j * 40)) * thin(x) + dy); for (let x = rx; x >= xl; x -= 6) c.lineTo(x + dx, y + t * (.7 + .5 * rnd(Math.round(x / 6) * 1.7 + j * 21)) * thin(x) + dy); c.closePath(); };
+        c.fillStyle = 'rgba(52,62,84,.13)'; for (let s = 1; s < 5; s++) { p(F.SUN[0] * s * r * .32, F.SUN[1] * s * r * .32, r * .5); c.fill(); }
+        const g = c.createLinearGradient(0, y - r * .55, 0, y + r * .6); g.addColorStop(0, '#FFFFFF'); g.addColorStop(.5, '#F6F4F2'); g.addColorStop(1, '#BCC5D0'); c.fillStyle = g; p(0, 0, r * .52); c.fill(); }
+      for (let q = n - 1; q >= 0; q--) { const g = step(0, 2.4, go - q); if (g > .02) pile(c, xr - q * sp + (rnd(q + j * 31) - .5) * r * .5, y + (rnd(q * 3 + j * 17) - .5) * r * .5, r * (.84 + .3 * rnd(q * 7 + j * 13)) * g, q + j * 50); } }
+  }
+  function build(w, h, d) { // a list of parts: the page runs one a frame
+    B = items.map(li => ({ x: li.offsetLeft, y: li.offsetTop, w: li.offsetWidth, h: li.offsetHeight }));
+    phone = w < 768; z = phone ? .72 : clamp(w / 1440, .62, 1.35);
+    const crystal = () => sheet(B[0], w, d, c => { const b = B[0]; F.pan(c, [b.x, b.y, b.w, b.h], 'crystal', 'full', { seed: 10, tone: 0 }); c.save(); inPan(c, b, 0);
+      const g = c.createLinearGradient(b.x + b.w, b.y, b.x + b.w * .3, b.y + b.h); g.addColorStop(0, 'rgba(250,247,245,.80)'); g.addColorStop(1, 'rgba(232,235,238,.80)'); c.fillStyle = g; c.fillRect(b.x + 3, b.y + 12, b.w - 15, b.h - 15);
+      c.globalAlpha = .30; c.drawImage(F.N.vein, b.x, b.y + 12, b.w, Math.max(b.h, b.w * .7)); c.globalAlpha = .13; c.drawImage(F.N.rose, b.x, b.y + 12, b.w, Math.max(b.h, b.w * .5)); c.globalAlpha = 1;
+      for (let x = b.x + 8, n = 0; x < b.x + b.w - 14; x += 6.5 * z, n++) { const e = b.y + b.h * (.80 + .19 * rnd(n)), k = (rnd(n * 2.3) - .5) * 6; c.strokeStyle = `rgba(112,130,148,${.10 + .13 * rnd(n * 5.7)})`; c.lineWidth = 1; c.beginPath(); c.moveTo(x, b.y + 14 + rnd(n * 3) * 16); c.quadraticCurveTo(x + k, b.y + b.h * .45, x, e); c.stroke(); } c.restore(); });
+    const soil = (b, s) => c => { F.pan(c, [b.x, b.y, b.w, b.h], 'crystal', 'bare', { seed: s }); c.save(); inPan(c, b, s - 10); c.globalAlpha = .72; c.fillStyle = '#DECABA'; c.fillRect(b.x, b.y + 12, b.w - 12, b.h); c.restore(); };
+    dry = [];
+    return [() => { base = F.layer(w, h, d, c => earthBase(c, w, h)); }, () => { dry[0] = crystal(); }, () => { dry[1] = sheet(B[1], w, d, c => { soil(B[1], 11)(c); c.save(); inPan(c, B[1], 1); cracks(c, B[1]); c.restore(); }); }, () => { dry[2] = sheet(B[2], w, d, c => { soil(B[2], 12)(c); c.save(); inPan(c, B[2], 2); cracks(c, B[2]); c.restore(); }); }, () => { raked = sheet(B[1], w, d, c => { soil(B[1], 11)(c); c.save(); inPan(c, B[1], 1); rakes(c, B[1]); c.restore(); }); }, () => { sky = sheet(B[2], w, d, c => water(c, B[2])); }, () => { live = B.map(b => F.layer(w, b.h + PAD * 2, d, () => {})); was = [-1, -1, -1]; }];
+  }
+  const PAINT = [
+    (c, b, k, w) => { c.save(); inPan(c, b, 0); salt(c, b, k); c.restore(); },
+    (c, b, k, w) => { const pw = PASS(), n = Math.ceil(b.w / pw) + 1, at = clamp(k * 1.06) * n, q = Math.floor(at), part = at - q, x = b.x + b.w - q * pw;
+      c.save(); c.beginPath(); c.moveTo(w, b.y - PAD); for (let y = b.y - PAD; y <= b.y + b.h + PAD; y += 10) c.lineTo(x + bow(b, y, 1) - ((q % 2 ? y > b.y + b.h * (1 - part) : y < b.y + b.h * part) ? pw : 0), y); c.lineTo(w, b.y + b.h + PAD); c.closePath(); if (q > 0 || part > 0) { c.clip(); lay(c, raked, b, w); } c.restore();
+      const T = phone ? [[.62, 60, 1, 1], [.1, 74, 0, 2], [.56, 96, 0, 3]] : [[.80, 150, 1, 1], [.55, 190, 1, 2], [.24, 120, 1, 6], [.70, 230, 0, 3], [.42, 130, 0, 4], [.06, 210, 0, 5]];
+      T.forEach(([u, l, up, sd], i) => mend(c, b.x + b.w * u, up ? b.y : b.y + b.h, l * (phone ? 1 : z), (phone ? 13 : 20 * z), sd * 13, step(0, .34, k * 1.3 - i * .15), up)); },
+    (c, b, k, w) => { const L = step(0, .55, k), wob = x => (Math.sin(x / 83 / z + 1) * 22 + Math.sin(x / 31 / z) * 9 + Math.sin(x / 190 / z + 4) * 26) * z, y = x => b.y + b.h + 62 * z - L * (b.h + 134 * z) + wob(x);
+      const shore = () => { c.beginPath(); c.moveTo(-9, b.y + b.h + PAD); for (let x = -9; x <= w + 9; x += 7) c.lineTo(x, y(x)); c.lineTo(w + 9, b.y + b.h + PAD); c.closePath(); };
+      c.save(); inPan(c, b, 2); if (L > 0 && L < 1) for (const t of [34, 20, 9]) { shore(); c.strokeStyle = 'rgba(72,52,46,.15)'; c.lineWidth = t * 2 * z; c.lineJoin = 'round'; c.stroke(); }
+      if (L > 0) { c.save(); shore(); c.clip(); lay(c, sky, b, w); c.restore(); if (L < 1) { shore(); c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 1.6; c.stroke(); } }
+      const fly = 1 - Math.pow(1 - clamp((k - .2) / .8), 3), out = 1 - fly; // they come in from the lower right and are over the pan at the end
+      if (k > .2) for (const [u, v, s, a, m] of phone ? [[.80, .80, 23, -.75, 1], [.55, .87, 16, -.55, .7]] : [[.915, .30, 45, -.8, 1], [.835, .80, 34, -.62, .72], [.965, .74, 27, -.95, .85]]) heron(c, b.x + b.w * u + out * 330 * z * m, b.y + b.h * v + out * 250 * z * m, s * (phone ? 1 : z), a);
+      c.restore(); } ];
+  Tailor.canvas(cv, { steps: 900, prepare: build,
+    progress(r, vh) { items.forEach((li, i) => { const m = r.top + li.offsetTop + li.offsetHeight / 2; ks[i] = clamp((vh * .95 - m) / (vh * SPAN[i])); }); return (ks[0] + ks[1] + ks[2]) / 3; },
+    draw(c, w, h, p, d) {
+      const now = p >= 1 ? [1, 1, 1] : ks;
+      c.drawImage(base, 0, 0, w, h);
+      B.forEach((b, i) => { if (now[i] !== was[i]) { was[i] = now[i]; const l = live[i].getContext('2d'); l.setTransform(d, 0, 0, d, 0, 0); l.clearRect(0, 0, w, b.h + PAD * 2); l.translate(0, PAD - b.y); lay(l, dry[i], b, w); PAINT[i](l, b, now[i], w); } lay(c, live[i], b, w); });
+      c.save(); c.globalCompositeOperation = 'source-atop'; F.light(c, 0, 0, w, h); c.restore();
+    } });
+  Tailor.join(root, 'rise');
+})();
+</script>
+<!-- /section:seasons -->
+<!-- section:day --><section id="day" data-section="day" data-join="cover" aria-labelledby="day-title">
+<style>
+#day{--strip:38vw;--gap:clamp(32px,5vw,76px);background:var(--ground);border-top:1px solid var(--ink);border-radius:var(--join-radius) var(--join-radius) 0 0}
+#day .strip{position:absolute;left:0;top:0;bottom:0;width:var(--strip);overflow:hidden;border-top-left-radius:calc(var(--join-radius) - 1px);background:linear-gradient(#5E6C80,#8D8584 14%,#A98B73 32%,#B4957B 50%,#A98B73 66%,#B9774F 78%,#5A3A44 90%,var(--dusk))}
+html:not(.js) #day .strip{background:url(data:image/webp;base64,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) 0 0/100% 100%}
+#day .strip::after{content:"";position:absolute;inset:auto 0 0;height:50svh;background:linear-gradient(rgba(237,241,241,0),var(--ground) 24%)} /* the painting ends here, so one evening lies over one ground */
+#day .strip canvas{display:block;width:100%;height:100%}
+#day .hours{position:relative;margin:0 0 0 var(--strip);border-bottom:50svh solid transparent;padding:var(--space) var(--margin) clamp(72px,9vw,136px) var(--gap)}
+#day .season{margin-top:18px}
+#day .list{margin-top:clamp(44px,5.4vw,84px)}
+#day .hour{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);column-gap:clamp(20px,2.6vw,40px);padding:clamp(20px,1.9vw,30px) 0 clamp(64px,8.6vw,132px);border-top:1px solid var(--rule)}
+#day .hour:is([data-hour=midday],[data-hour=boat],[data-hour=orange]){padding-bottom:clamp(120px,15vw,230px)}
+#day .time{font:600 clamp(32px,3.75vw,58px)/1 var(--display);font-stretch:84%;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#day .does{font-size:var(--t-lead);line-height:1.42;margin-top:.1em}
+#day .cost{margin-top:10px;font-weight:600;font-variant-numeric:tabular-nums}
+#day .more{margin-top:18px}
+#day blockquote{margin-top:clamp(28px,3vw,44px)}
+#day blockquote p{font:600 clamp(23px,1.95vw,29px)/1.18 var(--display);font-stretch:92%;letter-spacing:-.01em;text-wrap:pretty}
+#day blockquote footer{margin-top:12px;color:var(--ink-2);font-size:var(--t-small)}
+#day .salt{border-top:1px solid var(--rule);padding-top:clamp(24px,2.4vw,36px);font:600 clamp(28px,3.1vw,46px)/1.1 var(--display);font-stretch:90%;letter-spacing:-.015em;text-wrap:balance;font-variant-numeric:tabular-nums}
+/* the light goes, over the strip and the page alike: this empty half screen is the ground change into the next section */
+#day .evening{position:absolute;left:0;right:0;bottom:0;height:50svh;background:linear-gradient(rgba(242,166,90,0) var(--e0,0%),rgba(242,166,90,.62) var(--e1,34%),var(--heap-orange) var(--e2,52%),#A65A48 var(--e3,76%),var(--dusk) var(--e4,100%))}
+@media (max-width:1023px){#day .hour{display:block}#day .does{margin-top:12px}}
+@media (max-width:767px){#day{--strip:72px;--gap:20px}#day .hours{padding-right:18px;padding-top:56px}#day .hour,#day .hour:is([data-hour=midday],[data-hour=boat],[data-hour=orange]){padding-bottom:84px}#day .time{font-size:38px}}
+@media (max-height:500px){#day{--strip:26vw}#day .time{font-size:34px}}
+</style>
+<div class="strip" role="img" data-copy-aria-label="day.strip_label" aria-label="A drawing of the bund from above in the salt season, February to June: bare at first light, white heaps along it by midday, orange at evening, lamplit at dusk."><canvas id="day-strip" aria-hidden="true"></canvas></div>
+<div class="evening" aria-hidden="true"></div>
+<div class="hours">
+<h2 id="day-title" data-copy="day.title">A day here, in the salt season</h2>
+<p class="season lead dim" data-copy="day.season">February to June</p>
+<ol class="list">
+<li class="hour" data-hour="tea"><h3 class="time" data-copy="day.tea.time">5.15am</h3><div><p class="does" data-copy="day.tea.text">Tea on the bund.</p></div></li>
+<li class="hour" data-hour="rake"><h3 class="time" data-copy="day.rake.time">5.30–8.30am</h3><div><p class="does" data-copy="day.rake.text">Walk the pans with the workers, rake if you like (in season, with gloves; you’ll be slow, everyone is).</p>
+<blockquote><p data-copy="day.ravi.quote">“Took my two kids. They raked for an hour, fell asleep on the bund, and still talk about the pink water.”</p><footer data-copy="day.ravi.name">Ravi &amp; Deepa S., Bengaluru</footer></blockquote></div></li>
+<li class="hour" data-hour="breakfast"><h3 class="time" data-copy="day.breakfast.time">9am</h3><div><p class="does" data-copy="day.breakfast.text">Breakfast: appam, coconut stew, or idli; coffee from Puducherry.</p>
+<blockquote><p data-copy="day.hannah.quote">“I’ve stayed in a lot of beautiful places. This is the first where I worked for my breakfast and it tasted better for it.”</p><footer data-copy="day.hannah.name">Hannah W., London</footer></blockquote></div></li>
+<li class="hour" data-hour="midday"><h3 class="time" data-copy="day.midday.time">Midday</h3><div><p class="does" data-copy="day.midday.text">Sleep, read; it’s hot. By noon the white heaps stand along the bunds.</p></div></li>
+<li class="hour" data-hour="boat"><h3 class="time" data-copy="day.boat.time">4pm</h3><div><p class="does" data-copy="day.boat.text">Backwater by country boat with Raman.</p><p class="cost" data-copy="day.boat.price">₹600 per person</p></div></li>
+<li class="hour" data-hour="orange"><h3 class="time" data-copy="day.orange.time">6.30pm</h3><div><p class="does" data-copy="day.orange.text">The heaps turn orange.</p></div></li>
+<li class="hour" data-hour="dinner"><h3 class="time" data-copy="day.dinner.time">8pm</h3><div><p class="does" data-copy="day.dinner.text">Dinner: fish from the morning boats, or vegetarian.</p><p class="cost" data-copy="day.dinner.price">₹750 per person</p>
+<p class="more" data-copy="day.food">Cooked by Meenakshi’s mother, Saraswathi, in the family kitchen. Fish curry with the house’s own salt, prawn fry, crab rasam in season, and a vegetarian meal every day.</p></div></li>
+</ol>
+<p class="salt" data-copy="day.salt">Our salt is coarse and grey and tastes of the sea. You can take a kilo home (₹250).</p>
+</div>
+<script>
+Tailor.join(document.getElementById('day'), 'cover');
+(() => {
+/* One painting, as tall as the list, seen from straight above. Its hours are read from the list's own rows, so the light at a row is the light of that hour. */
+const { clamp, mix, step } = Tailor, F = Tailor.field, { N, seed, SUN } = F;
+const sec = document.getElementById('day'), cv = document.getElementById('day-strip'), g = cv.getContext('2d'), rows = [...sec.querySelectorAll('.hour')], dusk = sec.querySelector('.evening');
+let W = 0, H = 0, d = 1, T = [], sig = '', base = null, items = [], light = null, beds = [], salt = null, sy = 0, top = 0, dirty = null, near = false, evening = -1, eve = 1, asked = '';
+const ANG = Math.atan2(SUN[1], SUN[0]);
+const along = (y, v) => { if (y <= T[0]) return v[0]; for (let i = 1; i < T.length; i++) if (y < T[i]) return mix(v[i - 1], v[i], (y - T[i - 1]) / (T[i] - T[i - 1])); return v[v.length - 1]; };
+const shade = y => along(y, [6.4, 5.4, 3.4, 1.7, 3, 7.4, 4.2]);           // how long a shadow is, in heap radii
+const gold = y => step(T[4] + (T[5] - T[4]) * .42, T[5] - 10, y) * (1 - .35 * step(T[6] - 60, T[6] + 120, y));
+let half, mid, wetA, wetB;
+const path = y => mid + (W < 120 ? 13 * step(wetA - 90, wetA + 30, y) * (1 - step(wetB - 30, wetB + 90, y)) : 0) + (Math.sin(y * .0042 + .6) * .032 + Math.sin(y * .0113) * .012) * W;  // the bund's middle line
+const bank = y => { const k = step(wetA, wetA + W * .2 + 20, y) * (1 - step(wetB - W * .2 - 20, wetB, y)); return path(y) - half - (1 - k) * (W * .75) + (Math.sin(y * .021) * 7 + Math.sin(y * .047) * 3) * Math.min(1, W / 400); };
+function tiled(c, n, a, w, h, W, H) { c.globalAlpha = a; for (let j = 0; j * h < H; j++) for (let i = 0; i * w < W; i++) { c.save(); c.translate(i * w + (i % 2 ? w : 0), j * h + (j % 2 ? h : 0)); c.scale(i % 2 ? -1 : 1, j % 2 ? -1 : 1); c.drawImage(n, 0, 0, w, h); c.restore(); } c.globalAlpha = 1; }
+function bed(c, [y, h], i, state) { F.pan(c, [-140, y, path(y + h / 2) - half + 140, h], 'crystal', state, { tone: i, seed: i + 3 }); } // brown and bare before the rake, white after it
+function ground(c) {
+  const e = c.createLinearGradient(W, 0, 0, 0); e.addColorStop(0, '#AA8C74'); e.addColorStop(1, '#8A6D5B'); c.fillStyle = e; c.fillRect(0, 0, W, H);
+  const z = Math.max(W, 260); tiled(c, N.mud, .5, z, z * .75, W, H); tiled(c, N.grit, .2, z * .6, z * .44, W, H);
+  // pans on both sides, their edges on the bund; every one a different length
+  const s = clamp(W / 547, .42, 1), cut = 26 * s + 8, L = path;
+  let y = -60 * s, n = 0;
+  const R = []; while (y < H) { const h = (330 + 190 * seed(n * 5 + 2)) * mix(.62, 1, s); R.push([y, h]); y += h + cut; n++; }
+  const shore = 34 * s; beds = R.flatMap(([y, h]) => [[y, Math.min(y + h, wetA - shore) - y], [Math.max(y, wetB + shore), y + h - Math.max(y, wetB + shore)]].filter((q, i) => i ? q[0] + q[1] > wetB && q[1] > 60 * s : q[1] > 60 * s && q[0] < wetA)); // pans stop at the water's shore
+  beds.forEach((b, i) => bed(c, b, i, b[1] + b[0] < wetA ? 'pale' : 'full'));
+  y = -190 * s; n = 0; while (y < H) { const h = (300 + 240 * seed(n * 3 + 9)) * mix(.62, 1, s), m = L(y + h / 2), x = m + half; F.pan(c, [x, y, W - x + 140, h], n % 4 === 0 ? 'storage' : 'evaporating', 'full', { tone: [0, 4, 3, 5, 1, 2, 5][n % 7], seed: n + 21 }); y += h + cut; n++; }
+  // the stretch of backwater at 4pm
+  c.save(); c.beginPath(); c.moveTo(-60, wetA - 60); for (let q = wetA - 60; q <= wetB + 60; q += 8) c.lineTo(bank(q), q); c.lineTo(-60, wetB + 60); c.closePath();
+  c.lineWidth = 26 * s; c.strokeStyle = 'rgba(80,58,44,.6)'; c.stroke(); c.lineWidth = 12 * s; c.strokeStyle = 'rgba(62,46,38,.5)'; c.stroke(); c.clip();
+  const b = c.createLinearGradient(mid - half, 0, 0, 0); b.addColorStop(0, '#5A7F79'); b.addColorStop(.3, '#35646A'); b.addColorStop(1, '#1E434E'); c.fillStyle = b; c.fillRect(-60, wetA - 80, W + 60, wetB - wetA + 160);
+  c.globalAlpha = .55; c.drawImage(N.dark, -60, wetA - 80, W + 60, wetB - wetA + 160); c.globalAlpha = 1;
+  for (let i = 0, m = (wetB - wetA) / 6; i < m; i++) { const q = wetA + i * 6, x = seed(i) * mid - 20, l = (8 + seed(i * 3) * 34) * mix(.5, 1, s); c.strokeStyle = `rgba(214,236,232,${.07 + .2 * seed(i * 5)})`; c.lineWidth = 1.1; c.beginPath(); c.moveTo(x, q); c.quadraticCurveTo(x + l / 2, q - 2.5, x + l, q); c.stroke(); }
+  c.restore();
+  // the trodden middle of the bund: paler, drier, with clods and loose salt at its shoulders
+  for (const [w, a] of [[1.05, .10], [.7, .12], [.4, .10]]) { c.strokeStyle = `rgba(232,206,176,${a})`; c.lineWidth = half * w; c.lineCap = 'round'; c.beginPath(); for (let q = -20; q <= H + 20; q += 16) c.lineTo(L(q) + 2 * Math.sin(q * .05), q); c.stroke(); }
+  for (let i = 0, m = H * W / 5200 + H / 7; i < m; i++) { const q = seed(i * 1.7) * H, o = seed(i * 2.9) * 2 - 1, x = L(q) + o * half * .96, r = (.7 + 2.1 * seed(i * 4.1)) * mix(.6, 1, s), salt = Math.abs(o) > .62 && seed(i * 6.3) > .35;
+    c.fillStyle = 'rgba(44,30,30,.32)'; c.beginPath(); c.ellipse(x - r * 1.1, q + r * .8, r * 1.5, r * .8, ANG, 0, 7); c.fill(); c.fillStyle = salt ? 'rgba(252,248,242,.8)' : 'rgba(196,166,138,.75)'; c.beginPath(); c.arc(x, q, r, 0, 7); c.fill(); }
+}
+function heap(c, x, y, r, L, tint, sd) { // the field's heap seen closer: grains, a soft foot, a shadow as long as its hour
+  c.save(); c.translate(x, y); c.rotate(ANG); const l = r * (1 + L), a = .5 + .12 * tint, s = c.createLinearGradient(0, 0, l, 0), ink = tint > .4 ? '62,34,62' : '46,54,76'; s.addColorStop(0, `rgba(${ink},${a})`); s.addColorStop(.55, `rgba(${ink},${a * .62})`); s.addColorStop(1, `rgba(${ink},0)`);
+  c.fillStyle = s; c.beginPath(); c.moveTo(0, -r * .97); c.quadraticCurveTo(l * .66, -r * .6, l, 0); c.quadraticCurveTo(l * .66, r * .6, 0, r * .97); c.fill(); c.restore();
+  const mixc = (p, q) => `rgb(${p.map((v, i) => Math.round(mix(v, q[i], tint))).join()})`;
+  c.fillStyle = mixc([222, 220, 222], [176, 102, 84]); for (let i = 0; i < 15; i++) { const b = seed(sd + i * 1.3) * 6.283, q = r * (.96 + .24 * seed(sd * 2 + i)); c.beginPath(); c.arc(x + Math.cos(b) * q, y + Math.sin(b) * q, r * (.035 + .06 * seed(i + sd)), 0, 7); c.fill(); } // spilled grains
+  const b = c.createRadialGradient(x + r * .34, y - r * .3, r * .04, x - r * .06, y + r * .04, r * 1.04);
+  b.addColorStop(0, mixc([255, 255, 255], [255, 236, 196])); b.addColorStop(.34, mixc([252, 249, 246], [250, 190, 116])); b.addColorStop(.62, mixc([228, 230, 235], [226, 138, 78])); b.addColorStop(.84, mixc([184, 192, 206], [160, 88, 84])); b.addColorStop(1, mixc([150, 162, 182], [112, 64, 82]));
+  c.fillStyle = b; c.beginPath(); for (let i = 0; i <= 22; i++) { const a = (i % 22) / 22 * 6.283, q = r * (.93 + .1 * seed(sd + (i % 22) * 3.1)); c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } c.closePath(); c.fill();
+  c.save(); c.clip(); c.globalAlpha = .34; c.drawImage(N.grit, seed(sd) * 160, seed(sd * 2) * 100, 90, 70, x - r * 1.1, y - r * 1.1, r * 2.2, r * 2.2); c.globalAlpha = 1;
+  if (r > 7) for (let i = 0; i < 16; i++) { const a = -2.2 + seed(sd * 3 + i) * 3, q = r * Math.sqrt(seed(sd * 5 + i * 2)) * .86; c.fillStyle = i % 3 ? mixc([255, 255, 255], [255, 226, 170]) : 'rgba(110,112,132,.45)'; c.fillRect(x + Math.cos(a) * q, y + Math.sin(a) * q, r * .07, r * .07); }
+  c.restore();
+}
+function pull(c, it, k) { // one pull of the rake toward the bund: five tines and the ridge of salt it leaves
+  const { x, y, w, z } = it, e = mix(x, x + w, k), n = 5, g = 5.2 * z, bow = 10 * z; const at = t => y - Math.sin(t * Math.PI) * bow;
+  c.lineWidth = 1.5 * z;
+  for (let i = 0; i < n; i++) for (const lit of [0, 1]) { c.strokeStyle = lit ? 'rgba(255,253,248,.85)' : 'rgba(118,96,104,.5)'; c.beginPath(); for (let q = 0; q <= 8; q++) { const t = q / 8 * k; c.lineTo(x + w * t, at(t) + i * g + lit * 1.7 * z); } c.stroke(); }
+  const ey = at(k) + (n - 1) * g / 2, r = g * 2.7; c.fillStyle = 'rgba(52,52,74,.34)'; c.beginPath(); c.ellipse(e - r * .55, ey + r * .3, r * .72, r * 1.05, .2, 0, 7); c.fill();
+  const b = c.createLinearGradient(e + r * .4, 0, e - r * .5, 0); b.addColorStop(0, '#FFFFFF'); b.addColorStop(1, '#BFC5D2'); c.fillStyle = b; c.beginPath(); for (let q = 0; q < 16; q++) { const a = q / 16 * 6.283, v = .88 + .2 * seed(it.sd + q); c.lineTo(e + Math.cos(a) * r * .4 * v, ey + Math.sin(a) * r * v); } c.closePath(); c.fill();
+}
+function rake(c, it) { const { x, y, z } = it; c.save(); c.translate(x, y); c.rotate(-1.18); c.scale(z, z); c.fillStyle = 'rgba(36,26,40,.34)'; c.beginPath(); c.moveTo(-8, 20); c.lineTo(156, 40); c.lineTo(156, 45); c.lineTo(-8, 27); c.fill(); c.fillRect(-18, -8, 14, 62);
+  c.fillStyle = '#8A6040'; c.fillRect(0, -2.6, 168, 5.2); c.fillStyle = '#D9B083'; c.fillRect(0, -2.6, 168, 2); c.fillStyle = '#6E4A30'; c.fillRect(-9, -33, 11, 66); c.fillStyle = '#B78A5E'; c.fillRect(-2, -33, 4, 66); c.restore(); }
+function tea(c, { x, y, z }) { for (const [a, b] of [[0, 0], [30, 17]]) { const X = x + a * z, Y = y + b * z, r = 10.5 * z; c.save(); c.translate(X, Y); c.rotate(ANG); const s = c.createLinearGradient(0, 0, r * 5, 0); s.addColorStop(0, 'rgba(24,26,44,.6)'); s.addColorStop(1, 'rgba(24,26,44,0)'); c.fillStyle = s; c.fillRect(0, -r * .96, r * 5, r * 1.92); c.restore();
+  const m = c.createLinearGradient(X + r, Y - r, X - r, Y + r); m.addColorStop(0, '#FFFFFF'); m.addColorStop(.5, '#B9C0C6'); m.addColorStop(1, '#6D7680'); c.fillStyle = m; c.beginPath(); c.arc(X, Y, r, 0, 7); c.fill(); const t = c.createRadialGradient(X - r * .2, Y + r * .2, 1, X, Y, r * .8); t.addColorStop(0, '#C98D5C'); t.addColorStop(1, '#7A4A2E'); c.fillStyle = t; c.beginPath(); c.arc(X, Y, r * .78, 0, 7); c.fill(); c.fillStyle = 'rgba(40,20,14,.35)'; c.beginPath(); c.arc(X, Y, r * .78, -2.4, .6); c.arc(X - r * .16, Y + r * .16, r * .74, .4, -2.2, true); c.fill(); } }
+function lamp(c, { x, y, z }) { const q = (r, f) => { c.fillStyle = f; c.fillRect(-r * z, -r * z, 2 * r * z, 2 * r * z); }; c.save(); c.translate(x, y); c.rotate(.5); q(10, '#2E2024'); q(7.6, '#7A5636'); q(6, '#F6C878'); q(2.4, '#3A2A26'); c.restore(); }
+function build() {
+  W = cv.clientWidth; H = cv.clientHeight; const s = clamp(W / 547, .42, 1);
+  d = Tailor.density(W, H, 4e6); cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+  half = W < 120 ? 26 : Math.max(18, W * .145); mid = W * (W < 120 ? .5 : .6); wetA = T[4] - (T[4] - T[3]) * .5; wetB = T[5] - 8;
+  base = F.layer(W, H, d, ground); items = []; const add = (type, x, y, o) => items.push(Object.assign({ type, x, y, k: -1, sd: items.length * 1.37 + 5 }, o));
+  const end = H - innerHeight * .12, small = W < 120, r0 = small ? 13 : clamp(W * .034, 8, 19);
+  // rake pulls across the crystal pans, from the raking hour until the water
+  for (let y = T[1] - 40 * s; y < wetA - 40 * s; y += (small ? 21 : 33) * (.98 + .1 * seed(y))) if (beds.some(([a, h]) => y - 14 * s > a + 8 && y + 34 * s < a + h - 6)) add('pull', small ? -8 : W * .03 + seed(y * 1.3) * W * .1, y, { w: path(y) - half - (small ? -14 : W * .055) - (small ? 0 : seed(y * 1.3) * W * .1) - r0 * (small ? .6 : 2.6), z: small ? .62 : mix(.6, 1.05, s) });
+  beds.forEach(([a, h]) => { const ps = items.filter(q => q.type === 'pull' && q.y > a && q.y < a + h); ps.forEach((q, i) => { q.a = i ? (ps[i - 1].y + q.y) / 2 + 6 * s : Math.min(a - 4, q.y - 20); q.b = i < ps.length - 1 ? (ps[i + 1].y + q.y) / 2 + 7 * s : a + h + 4; q.edge = path(a + h / 2) - half + 10; }); });
+  sy = Math.max(0, T[0] - 60); salt = F.layer(mid, Math.max(1, wetA - sy), d, c => { c.translate(0, -sy); beds.forEach((b, i) => { if (b[0] + b[1] > T[1] - 60 && b[0] + b[1] < wetA) { c.save(); F.poly(c, -140, b[0], path(b[0] + b[1] / 2) - half + 140, b[1], i + 4); c.clip(); bed(c, b, i, 'full'); c.restore(); } }); });
+  // heaps: a few while the raking goes on, then both shoulders of the bund by midday
+  let n = 0; for (let y = T[1] + 70 * s; y < end; n++) { const f = clamp((y - T[1]) / (T[3] - T[1])), gap = r0 * mix(small ? 6 : 5.4, 2.55, Math.pow(f, 1.1)), wet = y > wetA - 30 && y < wetB + 30;
+    if (!(wet && n % 9 > 6)) { if (small || y < T[1] + 70 || y > T[1] + 250) add('heap', path(y) + half * (small ? .34 : .66) + (seed(n * 3) - .5) * 5 * s, y, { r: r0 * (.86 + .28 * seed(n * 7)) }); if (!small && f > .16) add('heap', path(y) - half * .7 + (seed(n * 5) - .5) * 6, y + gap * .46, { r: r0 * (.8 + .3 * seed(n * 11)) }); }
+    if (!small && f > .5 && (y < wetA - 40 || y > wetB + 50)) add('heap', path(y) - half - r0 * 2.1, y + gap * .2, { r: r0 * (.62 + .2 * seed(n * 13)) });
+    y += gap; }
+  add('tea', path(T[0] + 50) - half * .3, T[0] + 46 * mix(.5, 1, s), { z: mix(.5, 1.25, s) }); if (!small) add('rake', path(T[1] + 150) - half * .1, T[1] + 185, { z: 1.05 });
+  add('boat', small ? 13 : mid * .4, (wetA + wetB) / 2, { z: small ? .5 : mix(.6, 1.45, s) });
+  add('lamp', path(T[6] + 60) - half * .1, T[6] + 76, { z: mix(.6, 1.2, s), R: Math.max(110, W * .62) }); if (H - T[6] > 760) add('lamp', path(T[6] + 560) + half * .1, T[6] + 560, { z: mix(.6, 1.2, s), R: Math.max(110, W * .55) });
+  items.sort((a, b) => (a.type === 'pull' ? -1e6 : 0) - (b.type === 'pull' ? -1e6 : 0) || a.y - b.y);
+  // one light changing down the painting's length
+  const at = y => clamp(y / H); light = g.createLinearGradient(0, 0, 0, H); [[0, '#6F87AE'], [at(T[0] + 60), '#8497B9'], [at(T[1] + 20), '#B3B4C8'], [at(mix(T[1], T[2], .55)), '#F6D3C0'], [at(T[2] + 40), '#FFF1E0'], [at(T[3]), '#FFFFFF'], [at(mix(T[3], T[4], .6)), '#FFF8EA'], [at(T[4] + 60), '#FFE9C8'], [at(T[5] - 20), '#FFC691'], [at(T[5] + 110), '#F2A37E'], [at(T[6] - 30), '#9A6A83'], [at(T[6] + 140), '#6A4A6C'], [1, '#5A2438']].forEach(([a, b]) => light.addColorStop(a, b));
+  dirty = [0, H];
+}
+const span = it => it.type === 'heap' ? [it.r * 1.4, it.r * (shade(it.y) + 1) * .62 + it.r * 1.2] : it.type === 'lamp' ? [it.R, it.R] : it.type === 'pull' ? [Math.max(30, it.y - it.a), Math.max(50, it.b - it.y)] : [210, 210];
+function paint(a, b) {
+  a = Math.max(0, a); b = Math.min(H, b); if (b <= a) return; a = Math.floor(a * d) / d; b = Math.ceil(b * d) / d;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.beginPath(); g.rect(0, a * d, cv.width, (b - a) * d); g.clip(); g.drawImage(base, 0, 0); g.setTransform(d, 0, 0, d, 0, 0);
+  g.save(); g.beginPath(); for (const it of items) if (it.type === 'pull' && it.k > .01 && it.b > a && it.a < b) { const e = mix(0, it.edge, it.k), q = Math.min(26, (it.b - it.a) / 2) * (1 - it.k); g.moveTo(-1, it.a); g.lineTo(e, it.a); g.quadraticCurveTo(e + q, (it.a + it.b) / 2, e, it.b); g.lineTo(-1, it.b); g.closePath(); }
+  g.clip(); if (salt && a < wetA) g.drawImage(salt, 0, sy, salt.width / d, salt.height / d); g.restore();
+  for (const it of items) { const [u, v] = span(it), k = it.k; if (it.y + v < a || it.y - u > b) continue;
+    if (it.type === 'pull') { if (k > .02) pull(g, it, k); }
+    else if (it.type === 'heap') { if (k > .02) heap(g, it.x, it.y, it.r * Math.sqrt(k), shade(it.y) * k, gold(it.y) * it.q, it.sd); }
+    else if (it.type === 'tea') tea(g, it); else if (it.type === 'rake') rake(g, it); else if (it.type === 'boat') F.boat(g, [it.x + (1 - k) * -8, it.y + (1 - k) * 120 * it.z, it.z]); }
+  g.globalCompositeOperation = 'multiply'; g.fillStyle = light; g.fillRect(0, a, W, b - a);
+  for (const it of items) if (it.type === 'lamp') { const { x, y, R, k } = it; if (y + R < a || y - R > b) continue; g.globalCompositeOperation = 'source-over'; lamp(g, it); if (k <= 0) continue; g.globalCompositeOperation = 'overlay'; let q = g.createRadialGradient(x, y, 2, x, y, R); q.addColorStop(0, `rgba(255,214,140,${.95 * k})`); q.addColorStop(.35, `rgba(255,170,90,${.5 * k})`); q.addColorStop(1, 'rgba(255,150,80,0)'); g.fillStyle = q; g.fillRect(x - R, y - R, 2 * R, 2 * R);
+    g.globalCompositeOperation = 'screen'; q = g.createRadialGradient(x, y, 1, x, y, R * .6); q.addColorStop(0, `rgba(255,226,160,${.95 * k})`); q.addColorStop(.07, `rgba(255,186,104,${.6 * k})`); q.addColorStop(.4, `rgba(220,110,60,${.2 * k})`); q.addColorStop(1, 'rgba(160,70,50,0)'); g.fillStyle = q; g.fillRect(x - R, y - R, 2 * R, 2 * R); }
+  g.restore(); g.globalCompositeOperation = 'source-over';
+}
+Tailor.add({
+  read() {
+    const r = cv.getBoundingClientRect(), vh = innerHeight; near = r.width > 0 && r.bottom > -vh * .9 && r.top < vh * 2.5; if (!near) return; top = r.top;
+    const t = rows.map(e => e.getBoundingClientRect().top - r.top), key = [cv.clientWidth, cv.clientHeight, ...t].map(Math.round).join(); if (key !== sig) { sig = key; T = t; W = 0; }
+    eve = Tailor.calm ? 0 : clamp(1 - dusk.getBoundingClientRect().top / vh);
+  },
+  write() {
+    if (!near) return; const calm = Tailor.calm, vh = innerHeight; if (!W) { if (asked !== sig) { asked = sig; Tailor.job(cv, [() => { build(); asked = ''; }]); } return; }
+    for (const it of items) { const y = top + it.y, still = it.type === 'tea' || it.type === 'rake', lag = it.type === 'boat' ? .5 : it.type === 'pull' ? .42 : .3; // full as it passes the middle of the screen, and back again
+      const k = calm || still ? 1 : Math.round(step(0, 1, (vh * (it.type === 'pull' ? .94 : .84) - y) / (vh * lag)) * 50) / 50, q = calm ? 1 : it.type === 'heap' && it.y > T[4] ? Math.round(step(0, 1, (vh * .66 - y) / (vh * .26)) * 30) / 30 : 1;
+      if (k === it.k && q === it.q) continue; it.k = k; it.q = q; const [u, v] = span(it); dirty = dirty ? [Math.min(dirty[0], it.y - u), Math.max(dirty[1], it.y + v)] : [it.y - u, it.y + v]; }
+    if (dirty) { paint(dirty[0] - 2, dirty[1] + 2); dirty = null; }
+    const e = Math.round(eve * 200) / 200; if (e !== evening) { evening = e; [[0, 0], [34, 12], [52, 28], [76, 54], [100, 84]].forEach(([a, b], i) => dusk.style.setProperty('--e' + i, mix(a, b, e).toFixed(1) + '%')); }
+  }
+});
+})();
+</script>
+</section>
+<!-- /section:day -->
+</div>
+<div class="pair" style="--cover-ground:color-mix(in srgb,var(--dusk) 62%,#000)">
+<!-- section:people --><section id="people" data-section="people" class="on-dark" aria-labelledby="people-title">
+<style>
+#people{background:var(--dusk);color:var(--on-dusk);padding-bottom:var(--space)}
+#people .slow{display:flex;align-items:center;padding:6svh var(--margin) 20svh}
+#people .slow p{max-width:21.5em;font:500 clamp(30px,4.15vw,68px)/1.17 var(--display);font-stretch:90%;letter-spacing:-.016em;text-wrap:pretty}
+#people .dusk-bund{display:block;width:100%;height:clamp(230px,23.6vw,400px);background:radial-gradient(circle at 60% 42%,#F6B873 0 11%,#A85F4E 24%,transparent 27%) 0 42%/66px 66px repeat-x,linear-gradient(#8C4A55 0 30%,#6E4A40 33% 66%,#B08383 69%)}
+#people h2{margin:var(--space) var(--margin) clamp(36px,4.4vw,64px)}
+#people .two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(40px,6.5vw,104px);margin-inline:var(--margin)}
+#people .rules{display:flow-root}
+#people dt{font:600 var(--t-h3)/1.1 var(--display);font-stretch:92%;letter-spacing:-.012em}
+#people dd{font-size:clamp(18px,1.45vw,21px);line-height:1.5;text-wrap:pretty}
+#people .folk>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 28px;align-items:baseline;padding:24px 0;border-top:1px solid color-mix(in srgb,var(--on-dusk) 28%,var(--dusk))}
+#people .folk>div:last-child{padding-bottom:0}
+#people .respect{border-top:1px solid color-mix(in srgb,var(--on-dusk) 28%,var(--dusk));padding-top:24px}
+#people .respect dl{margin-top:26px;display:grid;gap:24px}
+#people .respect dt{font:600 clamp(19px,1.5vw,22px)/1.4 var(--body);font-stretch:100%;letter-spacing:0}
+@media (max-width:900px){#people .two{grid-template-columns:minmax(0,1fr)}#people .respect{margin-top:40px;padding-top:36px}}
+@media (max-width:767px){#people .slow{padding-block:6svh 16svh}#people .folk>div{display:block;padding:20px 0}#people .folk dd{margin-top:6px}#people{padding-bottom:calc(var(--space) + 32px)}}
+@media (max-height:500px){#people .slow{padding-block:40px 72px}}
+</style>
+<div class="slow"><p id="people-slow" data-copy="people.slow">Salt is the slowest crop we know. The sea comes in through the sluice, the sun takes the water, and three weeks later there’s something to rake. Nothing about it can be hurried, so nothing here is hurried either.</p></div>
+<canvas class="dusk-bund" id="people-bund" aria-hidden="true"></canvas>
+<h2 id="people-title" data-copy="people.title">The family that farms it</h2>
+<div class="two">
+<dl class="folk">
+<div><dt translate="no" data-copy="people.meenakshi.name">Meenakshi Rajendran</dt><dd data-copy="people.meenakshi.role">Runs the house; left an IT job in Chennai in 2019 to come home.</dd></div>
+<div><dt translate="no" data-copy="people.rajendran.name">Rajendran</dt><dd data-copy="people.rajendran.role">Her father, salt farmer, leads the dawn walk.</dd></div>
+<div><dt translate="no" data-copy="people.saraswathi.name">Saraswathi</dt><dd data-copy="people.saraswathi.role">Her mother, cooks.</dd></div>
+<div><dt translate="no" data-copy="people.raman.name">Raman</dt><dd data-copy="people.raman.role">Boatman and the family’s oldest worker on the pans.</dd></div>
+</dl>
+<div class="respect"><h3 data-copy="people.respect.title">Respect for the work</h3>
+<dl>
+<div><dt data-copy="people.respect.time">Time with guests</dt><dd data-copy="people.respect.time_text">Workers are paid for the time they spend with guests.</dd></div>
+<div><dt data-copy="people.respect.photos">Photos</dt><dd data-copy="people.respect.photos_text">Photos of workers only with their permission; “ask, and they’ll usually say yes.”</dd></div>
+<div><dt data-copy="people.respect.fees">School fees</dt><dd data-copy="people.respect.fees_text">10% of each booking goes to a fund for the workers’ children’s school fees.</dd></div>
+</dl></div>
+</div>
+<script>
+(() => {
+const { clamp, mix, step } = Tailor, F = Tailor.field;
+// The statement: whole lines go from dim (60% ink, about 5:1 on dusk) to full ink as they near the middle.
+const p = document.getElementById('people-slow'), words = p.textContent.split(' ');
+p.textContent = ''; const spans = words.map((w, i) => { const s = document.createElement('span'); s.textContent = w; if (i) p.append(' '); p.append(s); return s; });
+let lines = [], wide = 0, top = 0, vh = 1, near = false;
+const group = () => { lines = []; let y = -99; for (const s of spans) { if (Math.abs(s.offsetTop - y) > 6) { y = s.offsetTop; lines.push({ y: y + s.offsetHeight / 2, s: [], was: -1 }); } lines[lines.length - 1].s.push(s); } const o = p.offsetTop; for (const l of lines) l.y -= o; };
+if (document.fonts) document.fonts.ready.then(() => { wide = 0; });
+Tailor.add({
+  read() { const r = p.getBoundingClientRect(); vh = innerHeight; top = r.top; near = r.bottom > -vh && r.top < vh * 2; if (near && r.width !== wide) { wide = r.width; group(); } },
+  write() { if (!near) return; for (const l of lines) { const k = Tailor.calm ? 1 : Math.round(clamp((vh * .74 - top - l.y) / (vh * .2)) * 50) / 50; if (k === l.was) continue; l.was = k; const c = k >= 1 ? '' : `color-mix(in srgb,var(--on-dusk) ${60 + 40 * k}%,var(--dusk))`; for (const s of l.s) s.style.color = c; } }
+});
+// The bund at dusk from straight above: one row of heaps, lit on the right, shadows far to the lower left.
+const A = Math.atan2(F.SUN[1], F.SUN[0]), lit = A + Math.PI;
+function shadow(c, x, y, r) { const L = r * 8.5; c.save(); c.translate(x, y); c.rotate(A); const g = c.createLinearGradient(0, 0, L, 0); g.addColorStop(0, 'rgba(48,22,48,.74)'); g.addColorStop(.5, 'rgba(48,22,48,.46)'); g.addColorStop(1, 'rgba(48,22,48,0)');
+  c.fillStyle = g; c.beginPath(); c.moveTo(0, -r * .97); c.quadraticCurveTo(L * .6, -r * .6, L, -r * .05); c.quadraticCurveTo(L * .6, r * .55, 0, r * .97); c.fill(); c.restore(); }
+function heap(c, x, y, r, n) { // a cone of coarse salt seen from its point
+  const edge = q => { c.beginPath(); for (let i = 0; i <= 30; i++) { const a = i / 30 * 6.2832, z = r * q * (.95 + .08 * F.seed(n * 31 + i % 30)); c.lineTo(x + Math.cos(a) * z, y + Math.sin(a) * z); } c.closePath(); };
+  for (let i = 0; i < 26; i++) { const a = F.seed(n * 13 + i) * 6.283, z = r * (1 + .28 * F.seed(n * 17 + i * 3)); c.fillStyle = Math.cos(a - lit) > 0 ? 'rgba(255,205,150,.6)' : 'rgba(150,100,120,.5)'; c.fillRect(x + Math.cos(a) * z, y + Math.sin(a) * z, 1.6, 1.6); }
+  c.save(); edge(1); c.clip();
+  const g = c.createConicGradient(lit, x, y); [[0, '#FFE6B8'], [.1, '#FFD08C'], [.18, '#FBB262'], [.22, '#E99257'], [.3, '#94536A'], [.38, '#6E4263'], [.5, '#5C3A60'], [.62, '#74456A'], [.7, '#8E5069'], [.78, '#F0A062'], [.85, '#FFC57C'], [1, '#FFE6B8']].forEach(s => g.addColorStop(...s));
+  c.fillStyle = g; c.fillRect(x - r * 1.1, y - r * 1.1, r * 2.2, r * 2.2);
+  c.globalAlpha = .24; c.drawImage(F.N.grit, F.seed(n) * 150, F.seed(n + 5) * 100, 90, 90, x - r * 1.1, y - r * 1.1, r * 2.2, r * 2.2); c.globalAlpha = .1; c.drawImage(F.N.mud, F.seed(n + 2) * 150, F.seed(n + 9) * 100, 70, 70, x - r * 1.1, y - r * 1.1, r * 2.2, r * 2.2); c.globalAlpha = 1;
+  const b = c.createRadialGradient(x, y, r * .72, x, y, r * 1.05); b.addColorStop(0, 'rgba(84,36,52,0)'); b.addColorStop(1, 'rgba(84,36,52,.2)'); c.fillStyle = b; c.fillRect(x - r * 1.1, y - r * 1.1, r * 2.2, r * 2.2);
+  for (let i = 0; i < 9; i++) { const a = lit + (i - 4) * .33 + F.seed(n * 7 + i) * .2, z = r * (.6 + .35 * F.seed(n * 3 + i)); c.strokeStyle = 'rgba(255,240,206,.34)'; c.lineWidth = r * .05; c.beginPath(); c.moveTo(x + Math.cos(a) * r * .08, y + Math.sin(a) * r * .08); c.lineTo(x + Math.cos(a) * z, y + Math.sin(a) * z); c.stroke(); } c.restore(); } // runnels of loose salt
+function scene(c, w, h) { const u = h / 340, e = c.createLinearGradient(w, 0, 0, h); e.addColorStop(0, '#B0907A'); e.addColorStop(1, '#8A6A5A'); c.fillStyle = e; c.fillRect(0, 0, w, h);
+  for (let i = 0; i * 600 < w; i++) { c.save(); c.translate(i % 2 ? (i + 1) * 600 : i * 600, 0); if (i % 2) c.scale(-1, 1); c.globalAlpha = .5; c.drawImage(F.N.mud, 0, 0, 600, 440); c.globalAlpha = .18; c.drawImage(F.N.grit, 0, 0, 600, 440); c.restore(); } // mirrored, so no seam
+ 
+  const row = (y, hh, x, set) => { for (let i = 0; x < w; i++) { const q = set[i % set.length], ww = q[0] * u; F.pan(c, [x, y, ww, hh], q[1], 'full', { tone: q[2], seed: q[3] }); x += ww + 22 * u; } };
+  row(-70 * u, 158 * u, -60 * u, [[330, 'evaporating', 4, 3], [410, 'evaporating', 2, 6], [250, 'evaporating', 5, 8], [470, 'evaporating', 3, 11]]);
+  row(222 * u, 190 * u, -150 * u, [[420, 'crystal', 0, 4], [300, 'crystal', 1, 7], [520, 'crystal', 0, 9], [360, 'crystal', 1, 13]]);
+  const r = 27 * u, gap = r * 2.45, H = []; for (let i = 0, x = w + r * 9; x > -r; i++, x -= gap) H.push([x + (F.seed(i * 3.3) - .5) * r * .3, 150 * u + (F.seed(i * 7.7) - .5) * r * .4, r * (.86 + .26 * F.seed(i * 5.1)), i + 1]);
+  for (const q of H) shadow(c, ...q); for (const q of H) heap(c, ...q); }
+let base = null, bw = 0, bh = 0, bd = 0;
+Tailor.canvas(document.getElementById('people-bund'), {
+  progress: (r, v) => (v - r.top) / (v + r.height),
+  draw(c, w, h, k, d) {
+    if (!base || bw !== w || bh !== h || bd !== d) { base = F.layer(w, h, d, scene); bw = w; bh = h; bd = d; }
+    c.drawImage(base, 0, 0, w, h);
+    // the last light: a slanting band that moves toward the sun as the evening goes
+    const x = mix(.12, .84, k) * w, half = Math.max(w * .42, 260), y = half * .3;
+    const g = c.createLinearGradient(x - half, y, x + half, -y), s = 'rgba(92,48,86,'; [[0, .74], [.2, .56], [.4, .08], [.5, 0], [.62, .06], [.82, .48], [1, .66]].forEach(q => g.addColorStop(q[0], s + q[1] + ')'));
+    c.globalCompositeOperation = 'multiply'; c.fillStyle = '#FBE0CC'; c.fillRect(0, 0, w, h); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    const l = c.createLinearGradient(x - half * .7, y * .7, x + half * .7, -y * .7); l.addColorStop(0, 'rgba(255,150,70,0)'); l.addColorStop(.5, 'rgba(255,170,90,.5)'); l.addColorStop(1, 'rgba(255,150,70,0)');
+    c.globalCompositeOperation = 'soft-light'; c.fillStyle = l; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-over'; }
+});
+})();
+</script>
+</section>
+<!-- /section:people -->
+<!-- section:getting --><style>
+#getting{background:var(--salt);padding:calc(var(--space) + 32px) 0 var(--rise-foot);--band:300px}
+#getting .in{padding-inline:var(--margin)}
+#getting .head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px 5vw;align-items:end}
+#getting .head h2{max-width:12em}
+#getting .trip h3{font-size:var(--t-h3);text-wrap:balance}
+#getting .trip p,#getting .scale{font-size:var(--t-lead);line-height:1.45;margin-top:6px}
+#getting .trip,#getting dd{font-variant-numeric:tabular-nums}
+#getting .far{margin-top:clamp(44px,5vw,76px)}
+#getting .roads{position:relative;height:var(--band);margin-block:4px}
+#getting .roads canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* with no script: the same two lengths, plain */
+#getting .plain{position:absolute;inset:0 var(--margin)}
+#getting .plain i{position:absolute;right:40px;height:22px;background:linear-gradient(#A98B73,#7E6352);border-radius:3px}
+#getting .plain i:nth-child(1){top:30%;width:calc(100% - 40px)}#getting .plain i:nth-child(2){top:62%;width:calc((100% - 40px)*.3)}
+#getting .plain svg{position:absolute;right:0;top:50%;width:92px;height:120px;transform:translateY(-50%)}
+.js #getting .plain{display:none}
+#getting .under{display:grid;grid-template-columns:62.5fr 37.5fr}
+#getting .scale{color:var(--ink-2)}
+#getting .terms{margin-top:clamp(72px,9vw,136px);scroll-margin-top:28px}
+#getting dl{margin-top:clamp(24px,3vw,44px)}
+#getting dl div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:4px 5vw;padding:clamp(18px,1.9vw,28px) 0;border-top:1px solid var(--rule);align-items:baseline}
+#getting dt{font-size:var(--t-lead);color:var(--ink-2)}
+#getting dd{font:500 var(--t-h3)/1.22 var(--display);letter-spacing:-.008em;text-wrap:pretty}
+@media (max-width:767px){
+  #getting{--band:190px}
+  #getting .head{grid-template-columns:1fr}
+  #getting .under{display:flex;flex-direction:column-reverse;gap:26px}
+  #getting .near{text-align:right}
+  #getting dl div{grid-template-columns:1fr}
+  #getting dt{font-size:var(--t-body)}
+}
+@media (max-height:500px){#getting{--band:200px}}
+</style>
+<section id="getting" data-section="getting" data-join="cover" aria-labelledby="getting-h">
+<div class="bund top" aria-hidden="true"></div>
+<div class="in">
+<div class="head">
+<h2 id="getting-h" data-copy="getting.title">About 45&nbsp;minutes north of Puducherry</h2>
+<p class="lead" data-copy="getting.where">Uppalam Road, a fishing-and-salt village on the East Coast Road (exact pin sent on booking).</p>
+</div>
+<div class="trip far"><h3 data-copy="getting.chennai.time">From Chennai airport: about 2.5&nbsp;hours</h3><p data-copy="getting.chennai.road">On the East Coast Road</p></div>
+</div>
+<div class="roads" aria-hidden="true">
+<div class="plain"><i></i><i></i><svg viewBox="0 0 92 120"><path d="M92 0v120L46 78V42z" fill="#FBF8F1"/><path d="M0 0h92L46 42z" fill="#EDEBE6"/><path d="M0 0l46 42v36L0 120z" fill="#BFC4CB"/><path d="M0 120l46-42 46 42z" fill="#A9B0BB"/></svg></div>
+<canvas id="getting-roads"></canvas>
+</div>
+<div class="in under">
+<p class="scale" data-copy="getting.scale">Both roads are drawn to time, not distance.</p>
+<div class="trip near"><h3 data-copy="getting.pondy.time">From Puducherry: 45&nbsp;minutes by&nbsp;taxi</h3><p data-copy="getting.pondy.fare">₹1,400 one way, we can book it</p><p data-copy="getting.pondy.train">Nearest train station: Puducherry</p></div>
+</div>
+<div class="in terms" id="terms">
+<h2 data-copy="getting.terms.title">Before you book</h2>
+<dl>
+<div><dt data-copy="getting.terms.times_label">Arriving and leaving</dt><dd data-copy="getting.terms.times">Check-in 1pm, check-out 11am</dd></div>
+<div><dt data-copy="getting.terms.cancel_label">Cancelling</dt><dd data-copy="getting.terms.cancel">Free cancellation up to 7&nbsp;days before; after that, one night charged.</dd></div>
+<div><dt data-copy="getting.terms.drinks_label">Drinks</dt><dd data-copy="getting.terms.drinks">No alcohol served; you may bring your own beer or wine to dinner.</dd></div>
+<div><dt data-copy="getting.terms.access_label">Access</dt><dd data-copy="getting.terms.access">Not wheelchair accessible (steps and bunds); the Sluice Room is on the ground floor with one step.</dd></div>
+</dl>
+</div>
+</section>
+<script>
+(() => {
+  const F = Tailor.field, { clamp, step } = Tailor, FAR = 150, NEAR = 45; // minutes: the one scale both roads share
+  Tailor.join(document.getElementById('getting'), 'cover', { dim: .5 });
+  let key = '', S = null;
+  // a road ends at the house and is walked back until it is exactly as long as its minutes
+  const route = (end, y, len, bend, sd) => { const pts = []; let x = end[0], L = 0, was = null;
+    while (L < len) { const k = step(0, bend, end[0] - x), wob = (Math.sin(x / 97 + sd) * 3.2 + Math.sin(x / 41 + sd * 3) * 1.3) * k, q = [x, end[1] + (y - end[1]) * k + wob];
+      if (was) L += Math.hypot(q[0] - was[0], q[1] - was[1]); pts.push([q[0], q[1], L]); was = q; x -= 2; }
+    for (const q of pts) q[2] = L - q[2]; return { pts: pts.reverse(), len: L }; };
+  const side = (pts, hw, rough, sd) => { const a = [], b = []; pts.forEach((q, i) => { const m = pts[Math.max(0, i - 3)], n = pts[Math.min(pts.length - 1, i + 3)], l = Math.hypot(n[0] - m[0], n[1] - m[1]) || 1, nx = -(n[1] - m[1]) / l, ny = (n[0] - m[0]) / l;
+      const r = k => rough * (Math.sin(q[0] / 23 + k + sd) * .5 + Math.sin(q[0] / 9.7 + k * 2.3 + sd) * .28 + (F.seed(Math.round(q[0] / 5) + k * 40 + sd) - .5) * .5);
+      a.push([q[0] + nx * (-hw + r(1)), q[1] + ny * (-hw + r(1))]); b.push([q[0] + nx * (hw + r(2)), q[1] + ny * (hw + r(2))]); }); return [a, b]; };
+  const line = (c, p, on) => p.forEach((q, i) => i || on ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]));
+  const shape = (c, [a, b], hw) => { c.beginPath(); line(c, a); line(c, b.slice().reverse(), 1); c.bezierCurveTo(b[0][0] - hw * 1.1, b[0][1], a[0][0] - hw * 1.1, a[0][1], a[0][0], a[0][1]); c.closePath(); };
+  const mud = (c, w, h) => { for (let i = 0; i * 600 < w; i++) { c.save(); c.translate(i % 2 ? (i + 1) * 600 : i * 600, 0); if (i % 2) c.scale(-1, 1); // every other tile is mirrored, so no seam shows
+      c.globalAlpha = .46; c.drawImage(F.N.mud, 0, 0, 600, 440); c.globalAlpha = .2; c.drawImage(F.N.grit, 0, 0, 600, 440); c.restore(); } };
+  function road(c, w, h, R, hw, sd) {
+    const e = side(R.pts, hw, hw * .13, sd), y = R.pts[0][1];
+    c.lineCap = c.lineJoin = 'round';
+    for (let i = 7; i > 0; i--) { c.save(); c.translate(F.SUN[0] * hw * .1 * i, F.SUN[1] * hw * .11 * i); c.fillStyle = 'rgba(52,62,84,.06)'; shape(c, e, hw); c.fill(); c.restore(); } // its long low shadow
+    for (let i = 0; i < 5; i++) { c.lineWidth = hw * (2.15 + i * .2); c.strokeStyle = 'rgba(148,120,101,.06)'; c.beginPath(); line(c, R.pts); c.stroke(); } // dust trodden into the salt
+    c.save(); shape(c, e, hw); c.clip(); const g = c.createLinearGradient(0, y - hw, 0, y + hw); g.addColorStop(0, '#B99C84'); g.addColorStop(1, '#A08470'); c.fillStyle = g; c.fillRect(0, 0, w, h); mud(c, w, h);
+    for (const k of [-.36, .36]) { const m = side(R.pts, Math.abs(hw * k), hw * .04, sd + 9)[k < 0 ? 0 : 1]; // wheel ruts: worn soft, shaded on the sunward wall
+      for (const [lw, a] of [[.56, .10], [.38, .13], [.2, .16]]) { c.lineWidth = hw * lw; c.strokeStyle = `rgba(66,44,36,${a})`; c.beginPath(); line(c, m); c.stroke(); }
+      c.save(); c.translate(0, hw * .17); c.lineWidth = Math.max(.7, hw * .07); c.strokeStyle = 'rgba(255,234,208,.26)'; c.beginPath(); line(c, m); c.stroke(); c.restore(); }
+    for (const [lw, a] of [[.34, .16], [.14, .36]]) { c.lineWidth = hw * lw; c.strokeStyle = `rgba(255,235,210,${a})`; c.beginPath(); line(c, e[0]); c.stroke(); }
+    for (const [lw, a] of [[.34, .10], [.14, .20]]) { c.lineWidth = hw * lw; c.strokeStyle = `rgba(58,38,32,${a})`; c.beginPath(); line(c, e[1]); c.stroke(); } c.restore();
+    const x0 = R.pts[0][0], v = c.createLinearGradient(x0 - hw * .5, 0, x0 + hw * 1.5, 0); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, '#000'); c.globalCompositeOperation = 'destination-in'; c.fillStyle = v; c.fillRect(0, 0, w, h); // it wears in from the salt
+  }
+  function yard(c, w, h, [x, y, W, H], hw) { // the trodden earth the store stands on
+    const g = hw * 1.5, cx = x + W / 2, cy = y + H / 2, p = []; for (let i = 0; i < 90; i++) { const a = i / 90 * 6.2832, ca = Math.cos(a), sa = Math.sin(a), q = Math.pow(Math.pow(Math.abs(ca), 5) + Math.pow(Math.abs(sa), 5), -.2), r = 1 + .025 * Math.sin(a * 5 + 1) + .018 * Math.sin(a * 11);
+      p.push([cx + ca * q * (W / 2 + g) * r, cy + sa * q * (H / 2 + g) * r]); }
+    const s = () => { c.beginPath(); line(c, p); c.closePath(); };
+    for (let i = 7; i > 0; i--) { c.save(); c.translate(F.SUN[0] * hw * .15 * i, F.SUN[1] * hw * .17 * i); c.fillStyle = 'rgba(52,62,84,.065)'; s(); c.fill(); c.restore(); }
+    c.save(); s(); c.clip(); const e = c.createLinearGradient(x + W, y, x, y + H); e.addColorStop(0, '#BC9E85'); e.addColorStop(1, '#8F725F'); c.fillStyle = e; c.fillRect(0, 0, w, h); mud(c, w, h);
+    c.lineWidth = hw * .4; c.strokeStyle = 'rgba(255,235,210,.28)'; s(); c.stroke(); c.restore(); }
+  function build(w, h, d) {
+    const m = parseFloat(getComputedStyle(document.querySelector('#getting .in')).paddingLeft), z = h / 300, small = w < 768, hw = small ? 9 : Math.max(13, 21 * z);
+    const H = small ? [52, 68] : [124 * z, 160 * z], hx = w - m - H[0] - hw * 1.5, cy = h * .5, hy = cy - H[1] / 2, end = [hx + 6, cy], gap = small ? 40 : 74 * z, bend = small ? 46 : 150 * z;
+    let len = end[0] - m; for (let i = 0; i < 4; i++) len += route(end, cy - gap, len, bend, 2).pts[0][0] - m; // full width exactly
+    const A = route(end, cy - gap, len, bend, 2), B = route(end, cy + gap * .8, len * NEAR / FAR, bend, 5);
+    const under = F.layer(w, h, d, c => { // the sheet itself is salt: raked, faintly pink, fading out into the page
+      c.globalAlpha = .5; c.drawImage(F.N.grit, 0, 0, w, h); c.globalAlpha = small ? .05 : .08; c.drawImage(F.N.rose, 0, 0, w, h * 1.3); c.globalAlpha = 1; c.lineWidth = .8;
+      for (let n = 0; n < w / 5; n++) { const x = n * 5; c.strokeStyle = `rgba(104,124,142,${(.06 + .13 * F.seed(n * 3.3)).toFixed(3)})`; c.beginPath(); c.moveTo(x, h * .08 * F.seed(n)); c.quadraticCurveTo(x + (F.seed(n * 2) - .5) * 7, h * .5, x + (F.seed(n * 5) - .5) * 3, h * (1 - .1 * F.seed(n * 7))); c.stroke(); }
+      c.globalCompositeOperation = 'destination-in'; const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.28, '#000'); g.addColorStop(.74, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+      c.globalCompositeOperation = 'source-over'; for (const [R, sd] of [[A, 2], [B, 5]]) for (const q of side(R.pts, hw * .36, hw * .1, sd + 9)) { c.lineWidth = hw * .2; c.strokeStyle = 'rgba(120,96,82,.26)'; c.beginPath(); line(c, q); c.stroke(); } }); // wheel marks where each road will lie
+    const ground = F.layer(w, h, d, c => yard(c, w, h, [hx, hy, H[0], H[1]], hw)), house = F.layer(w, h, d, c => { const k = H[0] / 150; c.translate(hx, hy); c.scale(k, k); F.store(c, [0, 0, 150, H[1] / k]); });
+    S = { A, B, hw, under, ground, house, a: F.layer(w, h, d, c => road(c, w, h, A, hw, 2)), b: F.layer(w, h, d, c => road(c, w, h, B, hw, 5)) };
+  }
+  const upTo = (c, R, L, hw) => { let n = R.pts.findIndex(q => q[2] >= L); if (n < 0) n = R.pts.length - 1; const p = R.pts.slice(0, n + 1); if (p.length < 4) return false;
+    const [a, b] = side(p, hw * 2.6, 0, 0), t = p[n], u = p[Math.max(0, n - 4)], an = Math.atan2(t[1] - u[1], t[0] - u[0]);
+    c.beginPath(); c.moveTo(p[0][0] - hw * 4, a[0][1]); line(c, a, 1); c.ellipse(t[0], t[1], hw * .9, hw * 1.2, an, -Math.PI / 2, Math.PI / 2); line(c, b.slice().reverse(), 1); c.lineTo(p[0][0] - hw * 4, b[0][1]); c.closePath(); c.clip(); return true; };
+  Tailor.canvas(document.getElementById('getting-roads'), { steps: 700,
+    progress: (r, vh) => (vh * .86 - r.top) / (vh * .58),
+    draw(c, w, h, p, d) {
+      const k = w + 'x' + h + 'x' + d; if (k !== key) { key = k; build(w, h, d); }
+      const put = v => c.drawImage(v, 0, 0, w, h); put(S.under); put(S.ground);
+      // one clock for both: at 45 minutes the near road is at the door, and the far one still has 105 to go
+      for (const [R, v, min] of [[S.A, S.a, FAR], [S.B, S.b, NEAR]]) { c.save(); if (upTo(c, R, R.len * clamp(p * FAR / min), S.hw)) put(v); c.restore(); }
+      put(S.house); }
+  });
+})();
+</script>
+<!-- /section:getting -->
+</div>
+<!-- section:book --><style>
+#book{background:var(--slate);color:var(--on-slate)}
+#book .rake{position:relative;top:-24px;height:264px;margin-bottom:-24px}
+#book .rake canvas{display:block;width:100%;height:100%}
+html:not(.js) #book .rake{background:url(assets/bund.svg) 0 0/1440px 64px repeat-x,url(assets/bund.svg) 300px 100%/1440px 64px repeat-x,repeating-linear-gradient(90deg,rgba(146,104,110,.3) 0 2px,rgba(255,255,255,.65) 2px 3px,transparent 3px 7px) 0 32px/100% calc(100% - 64px) no-repeat,linear-gradient(var(--brine-wash),var(--brine-wash)) 0 32px/100% calc(100% - 64px) no-repeat}
+#book .doors{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:40px clamp(40px,5vw,88px);align-items:start;padding:clamp(40px,5vw,76px) var(--margin) var(--space)}
+#book h2{font-size:clamp(44px,8.6vw,140px);line-height:.94;letter-spacing:-.028em}
+#book .go{margin-top:clamp(28px,3.4vw,52px);min-height:84px;padding:0 40px;font-size:clamp(21px,1.9vw,28px)}
+#book .card{background:var(--salt);color:var(--ink);border-radius:var(--radius);padding:clamp(24px,2.8vw,44px);scroll-margin-top:24px}
+#book .fields{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-top:22px}
+#book .f{min-width:0}#book .full{grid-column:1/-1}
+#book label{display:block;font-weight:600;font-size:17px;line-height:1.4;margin-bottom:6px}
+#book :is(input,select,textarea){display:block;width:100%;height:52px;padding:0 14px;border:1px solid var(--ink-2);border-radius:var(--radius);background-color:var(--ground);color:var(--ink);font:400 18px/1.5 var(--body)}
+#book textarea{height:132px;min-height:96px;padding:12px 14px;resize:vertical}
+#book :is(input,textarea)[aria-invalid="true"]{border:2px solid var(--accent);background-color:var(--salt)}
+#book .err{min-height:26px;padding-top:3px;font-size:16px;line-height:1.35;font-weight:500;color:var(--accent)}
+#book .f:has(select){margin-bottom:22px}
+#book .write{width:100%;margin-top:8px;min-height:54px;border:0;background:var(--ink);color:var(--salt);font-size:18px;cursor:pointer}
+#book .notes{margin-top:14px;color:var(--ink-2)}
+#book .notes a{color:var(--accent);font-weight:600;white-space:nowrap;text-underline-offset:4px;padding-block:10px}
+#book .status{min-height:3em;margin-top:10px;font-weight:600;overflow-wrap:anywhere}
+html:not(.js) #book .status{display:none}
+@media (hover:hover) and (pointer:fine){#book .write:hover{background:var(--slate-deep)}}
+@media (max-width:959px){#book .doors{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:767px){
+  #book .rake{height:166px;top:-18px;margin-bottom:-18px}
+  #book .doors{padding:30px 18px 56px;gap:36px}
+  #book h2{font-size:min(14vw,84px)}
+  #book .go{width:100%;min-height:68px;padding:0 16px;font-size:22px}
+  #book .card{padding:26px 18px 14px}
+  #book .fields{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-height:500px) and (min-width:600px){
+  #book .rake{height:146px;top:-18px;margin-bottom:-18px}
+  #book .doors{padding-top:24px;gap:28px}
+  #book .ask-first{display:flex;align-items:center;justify-content:space-between;gap:28px}
+  #book h2{font-size:44px}#book .go{margin:0;min-height:60px;padding:0 24px;font-size:20px;width:auto}
+  #book .fields{grid-template-columns:1fr 1fr}
+}
+</style>
+<section id="book" data-section="book" data-join="rise" aria-labelledby="book-title">
+<div class="rake" aria-hidden="true"><canvas id="book-pan"></canvas></div>
+<div class="doors">
+<div class="ask-first on-dark">
+<h2 id="book-title" data-copy="book.title">Five rooms on a working salt pan</h2>
+<a class="btn go" href="https://uppalamsalthouse.example/book" data-copy="book.action">Check dates and book</a>
+</div>
+<form class="card" id="ask" action="mailto:stay@uppalamsalthouse.example" method="post" enctype="text/plain" aria-labelledby="ask-title">
+<h3 id="ask-title" data-copy="book.ask_title">Ask Meenakshi a question</h3>
+<div class="fields">
+<div class="f"><label for="ask-name" data-copy="book.label_name">Name</label><input id="ask-name" name="Name" type="text" autocomplete="name" required aria-describedby="ask-name-err"><p class="err" id="ask-name-err"></p></div>
+<div class="f"><label for="ask-email" data-copy="book.label_email">Email</label><input id="ask-email" name="Email" type="email" inputmode="email" autocomplete="email" spellcheck="false" autocapitalize="none" required aria-describedby="ask-email-err"><p class="err" id="ask-email-err"></p></div>
+<div class="f full"><label for="ask-topic" data-copy="book.label_topic">What is it about?</label><select id="ask-topic" name="About"><option data-copy="book.topic_dates">Dates</option><option data-copy="book.topic_rooms">Rooms</option><option data-copy="book.topic_food">Food</option><option data-copy="book.topic_getting">Getting here</option><option data-copy="book.topic_else">Something else</option></select></div>
+<div class="f full"><label for="ask-message" data-copy="book.label_message">Message</label><textarea id="ask-message" name="Message" rows="4" required aria-describedby="ask-message-err"></textarea><p class="err" id="ask-message-err"></p></div>
+</div>
+<button class="btn write" type="submit" data-copy="book.write">Write the email</button>
+<div class="notes small"><p data-copy="book.privacy">Your details go only into the email you send.</p>
+<p data-copy="book.handoff">Opens your email app with the message written. Or write to <a href="mailto:stay@uppalamsalthouse.example">stay@uppalamsalthouse.example</a>.</p></div>
+<p class="status small" id="ask-status" role="status"></p>
+</form>
+</div>
+</section>
+<script type="application/json" data-copy-json="book.form">{"name":"Enter your name","email":"Enter your email address","email_shape":"Enter a full email address","message":"Write your question","subject":"Question for Meenakshi: {topic}","status":"Your email app should have opened. If it did not, write to stay@uppalamsalthouse.example."}</script>
+<script>
+(() => {
+const F = Tailor.field, { clamp, mix, step } = Tailor, sd = F.seed, book = document.getElementById('book'), ask = document.getElementById('ask');
+Tailor.join(book, 'rise');
+
+/* The last crystal pan, from straight above. Each pull of the rake runs down to the near bund, bares the pink wet floor in combed lines and leaves its salt as one heap. */
+let S = null; // still parts, drawn once a size
+const build = (w, h, d) => {
+  const small = h < 200, n = Math.max(6, Math.round(w / (small ? 46 : 76))), W = w / n, r = small ? 9 : 14;
+  const top = small ? 32 : 46, foot = h - (small ? 30 : 44), end = foot - r * 2;
+  const edge = (c, up) => { const m = small ? 3 : 5, s = up ? 5 : 11, y0 = up ? m + 3 : h - m - 9; // a trodden bund: never a ruled line
+    const y = x => y0 + Math.sin(x / 61 + s) * m * .55 + Math.sin(x / 23 + s * 2) * m * .32 + (sd(Math.round(x / 12) + s) - .5) * 1.6;
+    if (up) for (let x = -12; x <= w + 12; x += 12) c.lineTo(x, y(x)); else for (let x = w + 12; x >= -12; x -= 12) c.lineTo(x, y(x)); };
+  const strip = c => { c.beginPath(); edge(c, 1); edge(c, 0); c.closePath(); };
+  const tile = (c, t, a, z) => { c.globalAlpha = a; for (let x = -40, i = 0; x < w; x += 640 * z, i++) { c.save(); c.translate(x + (i % 2) * 640 * z, 0); c.scale(i % 2 ? -1 : 1, 1); c.drawImage(t, 0, top - 60, 640 * z + .5, 440 * z); c.restore(); } c.globalAlpha = 1; }; // every other tile is turned over, so none shows a seam
+  const floor = c => { c.beginPath(); const y = (x, s) => Math.sin(x / 97 + s) * 2.4 + Math.sin(x / 31 + s * 3) * 1.1; for (let x = -34; x <= w + 34; x += 17) c.lineTo(x, top + y(x, 2)); for (let x = w + 34; x >= -34; x -= 17) c.lineTo(x, foot + y(x, 6)); c.closePath(); };
+  const pulls = Array.from({ length: n }, (_, i) => ({ x: (i + .5) * W, hx: (i + .5) * W + (sd(i * 3 + 2) - .5) * W * .24, hy: end + (sd(i * 5 + 1) - .5) * r * .5, r: r * (.88 + .26 * sd(i * 7 + 4)), bow: (sd(i * 11 + 6) - .5) * W * .13, y: top + 7 + sd(i * 13) * (small ? 5 : 11), lag: (sd(i * 17 + 3) - .5) * .5 }));
+  // where the pull's edge or a tine sits: u -1..1 across, k 0..1 down; the last stretch runs under the heap
+  const at = (q, u, k) => [q.x + Math.sin(k * 3.1) * q.bow + u * W * .5, mix(q.y, foot - (small ? 4 : 6), k)];
+  const base = F.layer(w, h, d, c => {
+    c.save(); c.translate(-3, 6); strip(c); c.fillStyle = 'rgba(16,30,36,.42)'; c.fill(); c.restore();
+    c.save(); strip(c); c.clip(); let g = c.createLinearGradient(w, 0, 0, h); g.addColorStop(0, '#A98B73'); g.addColorStop(1, '#7E6352'); c.fillStyle = g; c.fillRect(0, 0, w, h); tile(c, F.N.mud, .5, .94); tile(c, F.N.grit, .16, .94);
+    g = c.createLinearGradient(0, 0, 0, top); g.addColorStop(0, 'rgba(255,233,206,.34)'); g.addColorStop(1, 'rgba(60,38,30,.12)'); c.fillStyle = g; c.fillRect(0, 0, w, top);
+    g = c.createLinearGradient(0, foot, 0, h); g.addColorStop(0, 'rgba(255,233,206,.30)'); g.addColorStop(.45, 'rgba(255,233,206,0)'); g.addColorStop(1, 'rgba(46,30,26,.55)'); c.fillStyle = g; c.fillRect(0, foot, w, h - foot);
+    c.save(); floor(c); c.lineWidth = 11; c.strokeStyle = 'rgba(255,238,214,.24)'; c.stroke(); c.clip();
+    g = c.createLinearGradient(w, top, 0, foot); g.addColorStop(0, '#FAF7F3'); g.addColorStop(.5, '#F1EDEC'); g.addColorStop(1, '#DDE1E5'); c.fillStyle = g; c.fillRect(0, top - 9, w, foot - top + 18);
+    tile(c, F.N.rose, .20, 1); tile(c, F.N.dark, .10, .8); tile(c, F.N.bloom, .5, .7); tile(c, F.N.grit, .6, .5);
+    for (let i = 0; i < w * (foot - top) / 150; i++) { const x = sd(i * 1.7) * w, y = top + sd(i * 2.9 + 4) * (foot - top), a = 1 + sd(i * 4.3) * 2.2; // the crust lies in small rafts, each with its own shade
+      c.fillStyle = 'rgba(112,112,136,.20)'; c.beginPath(); c.ellipse(x - a * .7, y + a * .5, a * 1.3, a * .8, -.5, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.75)'; c.beginPath(); c.ellipse(x, y, a, a * .65, -.5, 0, 7); c.fill(); }
+    c.restore(); c.restore(); });
+  const raked = F.layer(w, h, d, c => { c.save(); floor(c); c.clip();
+    for (const [i, q] of pulls.entries()) { const side = (u, a, b) => { for (let k = 0; k <= 12; k++) { const [x, y] = at(q, u, mix(a, b, k / 12)); c.lineTo(x + (sd(k * 3 + i * 7 + u) - .5) * 2.4, y); } };
+      c.save(); c.beginPath(); side(-1, 0, 1); side(1, 1, 0); c.closePath();
+      c.save(); c.restore();
+      c.clip(); const g = c.createLinearGradient(0, top, 0, foot); g.addColorStop(0, '#EFDAD4'); g.addColorStop(.55, '#E8CBC6'); g.addColorStop(1, '#DDB9B5'); c.fillStyle = g; c.fillRect(q.x - W, top - 9, W * 2, foot - top + 18);
+      tile(c, F.N.rose, .24, .9); tile(c, F.N.bloom, .38, .6); tile(c, F.N.grit, .35, .5);
+      const m = Math.round(W / (small ? 5.2 : 6.6));
+      for (let t = 0; t <= m; t++) { const u = (t / m) * 1.9 - .95, line = (dx, col, lw) => { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); for (let k = 0; k <= 14; k++) { const [x, y] = at(q, u, k / 14); c.lineTo(x + dx + (sd(t * 5 + k + i) - .5) * .7, y); } c.stroke(); };
+        const a = .75 + .3 * sd(t * 3 + i * 5); line(0, `rgba(122,72,84,${.40 * a})`, small ? 1.3 : 1.8); line(small ? -1.4 : -2, `rgba(255,250,247,${.72 * a})`, small ? 1.1 : 1.5); }
+      c.restore();
+      for (let j = 0; j < (foot - top) / 2; j++) { const k = sd(j * 1.9 + i * 31), [x, y] = at(q, -1, k), a = (small ? .6 : .8) * (.5 + sd(j * 4.1 + i) ** 2 * 2), o = (sd(j * 2.7 + i) - .5) * 7; // grains the rake pushed aside, a broken line between two pulls
+        c.fillStyle = 'rgba(112,88,108,.26)'; c.beginPath(); c.ellipse(x + o - a, y + a * .6, a * 1.4, a * .8, -.5, 0, 7); c.fill(); c.fillStyle = 'rgba(255,251,248,.8)'; c.beginPath(); c.ellipse(x + o, y, a, a * .75, -.5, 0, 7); c.fill(); }
+      for (let j = 0; j < 46; j++) { const an = sd(j * 2.3 + i * 17) * 6.283, z = q.r * (.8 + sd(j * 3.7 + i) ** 2 * 1.3), a = (small ? .6 : .9) * (.6 + sd(j * 5.3) * 1.3); c.fillStyle = 'rgba(255,253,250,.85)'; c.beginPath(); c.arc(q.hx + Math.cos(an) * z, q.hy + Math.sin(an) * z * .8, a, 0, 7); c.fill(); } } // spill round each heap's foot
+    c.restore(); });
+  const over = F.layer(w, h, d, c => { // crust at the waterline and the bund's shade, over salt and floor alike
+    c.save(); floor(c); c.clip(); c.lineWidth = 9; c.strokeStyle = 'rgba(255,250,246,.5)'; c.stroke(); c.lineWidth = 3; c.strokeStyle = 'rgba(255,253,250,.85)'; c.stroke();
+    const g = c.createLinearGradient(0, top, 0, top + (small ? 9 : 14)); g.addColorStop(0, 'rgba(40,26,24,.52)'); g.addColorStop(1, 'rgba(40,26,24,0)'); c.fillStyle = g; c.fillRect(0, top - 9, w, 24); c.restore();
+    c.save(); strip(c); c.clip(); F.light(c, 0, 0, w, h); c.restore(); });
+  S = { w, h, d, n, W, top, foot, pulls, at, strip, base, raked, over, small };
+};
+const draw = (c, w, h, p, d) => {
+  if (!S || S.w !== w || S.h !== h || S.d !== d) build(w, h, d);
+  const { n, W, pulls, at, strip, small } = S, put = l => c.drawImage(l, 0, 0, w, h), long = Math.min(5, n * .5);
+  const go = pulls.map((q, i) => clamp((p * (n + long + .5) - i - .25 + q.lag * (i ? 1 : 0)) / long)); // from the left, a few pulls under way at once
+  put(S.base);
+  if (go.some(k => k > 0)) { c.save(); c.beginPath(); pulls.forEach((q, i) => { if (go[i] > 0) c.rect(i * W - .5, 0, W + 1, go[i] >= 1 ? h : at(q, 0, go[i])[1]); }); c.clip(); put(S.raked); c.restore(); }
+  c.save(); strip(c); c.clip();
+  pulls.forEach((q, i) => { const k = go[i]; if (k <= 0 || k >= 1) return; // the roll of salt in front of the rake
+    const [a, y0] = at(q, -1, k), y = Math.min(y0, q.hy), [b] = at(q, 1, k), m = mix((a + b) / 2, q.hx, step(.7, 1, k)), l = ((b - a) / 2 + 1) * (1 - .8 * step(.72, .97, k)), t = (small ? 2.6 : 4.4) * (.5 + k) * (1 - step(.86, 1, k) * .5);
+    const roll = (dx, dy, f) => { c.fillStyle = f; c.beginPath(); for (let j = 0; j <= 10; j++) c.lineTo(m + dx - l + j * l / 5, y + dy - t * (.75 + .5 * sd(j + i * 9)) * Math.sin(.35 + j * .244)); for (let j = 10; j >= 0; j--) c.lineTo(m + dx - l + j * l / 5, y + dy + t * (.75 + .5 * sd(j * 3 + i * 9)) * Math.sin(.35 + j * .244)); c.closePath(); c.fill(); };
+    roll(-t * 1.7, t * 1.25, 'rgba(62,62,86,.34)'); roll(-t * .5, t * .4, '#BFC4D0'); roll(0, 0, '#FFFDFA'); });
+  for (let i = n - 1; i >= 0; i--) { const q = pulls[i], k = step(.7, 1, go[i]); if (k > .02) F.heap(c, q.hx, q.hy, q.r * Math.sqrt(k), 0); }
+  c.restore(); put(S.over);
+};
+Tailor.canvas(document.getElementById('book-pan'), { draw, steps: 400, progress: (r, vh) => (vh * .88 - r.top) / (vh * .8) });
+
+/* The question form: it writes an email and hands it to the visitor's own email app. */
+const say = JSON.parse(document.querySelector('script[data-copy-json="book.form"]').textContent), status = document.getElementById('ask-status');
+const [name, email, topic, message] = ['name', 'email', 'topic', 'message'].map(k => document.getElementById('ask-' + k)), all = [name, email, message], dirty = new Set();
+const fault = f => { const v = f.value.trim(); return f === name ? (v ? '' : say.name) : f === message ? (v ? '' : say.message) : !v ? say.email : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : say.email_shape; };
+const mark = f => { const e = fault(f); document.getElementById(f.id + '-err').textContent = e; e ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return e; };
+ask.noValidate = true;
+for (const f of all) { f.addEventListener('input', () => { dirty.add(f); if (f.hasAttribute('aria-invalid')) mark(f); }); f.addEventListener('blur', () => { if (dirty.has(f)) mark(f); }); }
+ask.addEventListener('submit', e => { e.preventDefault(); all.forEach(f => dirty.add(f)); const bad = all.filter(mark);
+  if (bad.length) { status.textContent = ''; bad[0].focus(); return; }
+  const body = [message.value.trim(), '', name.value.trim(), email.value.trim()].join('\n').replace(/\r?\n/g, '\r\n');
+  location.href = 'mailto:stay@uppalamsalthouse.example?subject=' + encodeURIComponent(say.subject.replace('{topic}', () => topic.value)) + '&body=' + encodeURIComponent(body);
+  status.textContent = ''; setTimeout(() => { status.textContent = say.status; }, 400); });
+
+/* A link to the form is measured while this block still sits low in its rise: settle on it once the rise is done. */
+const settle = () => { let n = 10; const go = () => { if (n < 9) ask.scrollIntoView(); if (n--) requestAnimationFrame(go); }; go(); };
+document.addEventListener('click', e => { if (e.target.closest('a[href="#ask"]')) settle(); });
+if (location.hash === '#ask') document.readyState === 'complete' ? settle() : addEventListener('load', settle);
+})();
+</script>
+<!-- /section:book -->
+</main>
+<div class="book-bar"><a class="btn" href="https://uppalamsalthouse.example/book" data-copy="site.bar_book">Check dates and book</a></div>
+<footer class="foot">
+<div class="top"><p class="who" translate="no" data-copy="site.foot.name">Uppalam Salt House</p>
+<p><a class="mail" href="mailto:stay@uppalamsalthouse.example" data-copy="site.foot.email">stay@uppalamsalthouse.example</a><br><span translate="no" data-copy="site.foot.instagram">@uppalamsalthouse</span></p></div>
+<ul><li><a href="#pans" data-copy="site.foot.pans">The pans</a></li><li><a href="#rooms" data-copy="site.foot.rooms">Rooms</a></li><li><a href="#seasons" data-copy="site.foot.seasons">Seasons</a></li><li><a href="#day" data-copy="site.foot.day">A day here</a></li><li><a href="#getting" data-copy="site.foot.getting">Getting here</a></li></ul>
+<div class="print"><p data-copy="site.drawings">The pictures on this page are drawings, not photographs.</p><p data-copy="site.fiction">A fictional business, made for a Tailor demo.</p></div>
+</footer>
+<script data-tailor-compare>(function(){if(parent===window)return;var lock=0,q=0;function max(){return Math.max(1,document.documentElement.scrollHeight-innerHeight)}addEventListener('message',function(e){if(e.source!==parent||!e.data||e.data.tc!=='to')return;lock=performance.now()+250;scrollTo({top:e.data.p*max(),behavior:'instant'})});addEventListener('scroll',function(){if(q)return;q=requestAnimationFrame(function(){q=0;if(performance.now()>lock)parent.postMessage({tc:'at',p:scrollY/max()},'*')})},{passive:true});function r(){parent.postMessage({tc:'ready'},'*')}document.readyState==='complete'?r():addEventListener('load',r)})()</script></body>
+</html>

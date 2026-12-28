@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-dial="slack" data-case="oak">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ebbwright: one-handed tide clocks, made in Whitstable</title>
+<meta name="description" content="One-handed wall clocks that show the tide, made in a shed behind Whitstable harbour. Three woods, three dials, from £245.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23a8743c'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23f4f5ef'/%3E%3Cpath d='M16 18V7' stroke='%2316294f' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap">
+<style>
+@property --bg{syntax:"<color>";inherits:true;initial-value:#e6ebe8}
+@property --water{syntax:"<color>";inherits:true;initial-value:#c6d5d8}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#16294f}
+@property --soft{syntax:"<color>";inherits:true;initial-value:#3a4968}
+@property --dial{syntax:"<color>";inherits:true;initial-value:#f5f6f0}
+
+:root{
+  --wood-oak:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='w' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0035 .075' numOctaves='4' seed='4'/%3E%3CfeColorMatrix values='1.9 0 0 0 -.45 1.9 0 0 0 -.45 1.9 0 0 0 -.45 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0.478 0.627 0.725 0.659 0.788 0.847'/%3E%3CfeFuncG type='table' tableValues='0.302 0.424 0.510 0.451 0.588 0.667'/%3E%3CfeFuncB type='table' tableValues='0.133 0.212 0.278 0.224 0.349 0.431'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23w)'/%3E%3C/svg%3E");
+  --wood-ash:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='w' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .05' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='1.9 0 0 0 -.45 1.9 0 0 0 -.45 1.9 0 0 0 -.45 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0.725 0.847 0.902 0.812 0.922 0.953'/%3E%3CfeFuncG type='table' tableValues='0.671 0.804 0.871 0.761 0.894 0.933'/%3E%3CfeFuncB type='table' tableValues='0.573 0.722 0.804 0.667 0.839 0.890'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23w)'/%3E%3C/svg%3E");
+  --wood-bog:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='w' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='4' seed='23'/%3E%3CfeColorMatrix values='1.9 0 0 0 -.45 1.9 0 0 0 -.45 1.9 0 0 0 -.45 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0.059 0.118 0.176 0.129 0.231 0.298'/%3E%3CfeFuncG type='table' tableValues='0.047 0.094 0.145 0.102 0.192 0.251'/%3E%3CfeFuncB type='table' tableValues='0.039 0.082 0.125 0.086 0.165 0.216'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23w)'/%3E%3C/svg%3E");
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --gutter:clamp(20px,4.5vw,72px);
+  --space:clamp(80px,11vw,168px);
+  --line:color-mix(in srgb,var(--ink) 26%,transparent);
+  scroll-behavior:smooth;
+  scroll-padding-top:88px;
+  transition:--bg .6s var(--ease),--water .6s var(--ease),--ink .6s var(--ease),--soft .6s var(--ease),--dial .6s var(--ease);
+}
+:root[data-dial=slack]{--bg:#e6ebe8;--water:#c6d5d8;--ink:#16294f;--soft:#3a4968;--dial:#f5f6f0;color-scheme:light}
+:root[data-dial=spring]{--bg:#0f4a46;--water:#0a3936;--ink:#f6ecd4;--soft:#d0d8c4;--dial:#17635b;color-scheme:dark}
+:root[data-dial=neap]{--bg:#dfc8a0;--water:#ceb183;--ink:#2b2723;--soft:#443a31;--dial:#ead7b3;color-scheme:light}
+
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.6 Cabin,"Gill Sans","Gill Sans MT",Calibri,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ol,ul,figure,blockquote,fieldset{margin:0;padding:0}
+ol,ul{list-style:none}
+fieldset{border:0;min-width:0}
+h1,h2{font-weight:600;line-height:1.06;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(2.35rem,3.7vw,3.7rem)}
+h2{font-size:clamp(2.1rem,4.2vw,3.75rem)}
+h3{font-size:1.5rem;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+svg{display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+.soft{color:var(--soft)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:6px}
+.skip:focus{top:12px}
+.wrap{padding-inline:var(--gutter);max-width:1520px;margin-inline:auto}
+.sec{padding-block:var(--space)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:54px;padding:12px 26px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;transition:transform .16s var(--ease),box-shadow .2s}
+.btn:hover{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.btn:active{transform:scale(.975)}
+.btn:focus-visible{outline-color:var(--ink);border-radius:8px}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.line:hover{box-shadow:inset 0 0 0 3px currentColor}
+.price{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:var(--bg)}
+.top .wrap{display:flex;align-items:center;gap:32px;min-height:72px}
+.logo{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;text-decoration:none;margin-right:auto;padding-block:8px}
+.nav{display:flex;gap:clamp(16px,2vw,30px)}
+.nav a{font-size:1rem;text-decoration:none;padding:12px 0;white-space:nowrap}
+.nav a:hover{text-decoration:underline}
+.bag{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;background:none;border:1.5px solid currentColor;border-radius:8px;font-size:1rem;font-weight:600;white-space:nowrap}
+.bag:hover{background:var(--ink);color:var(--bg)}
+.bag span{font-variant-numeric:tabular-nums}
+.menu{display:none}
+
+/* hero */
+.hero{position:relative;overflow:clip;isolation:isolate}
+.sea{position:absolute;inset:0;z-index:-1;background:var(--water);transform:translateY(60%);will-change:transform}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,560px) minmax(0,1fr);gap:clamp(28px,4vw,68px);align-items:center;min-height:min(calc(100dvh - 72px),860px);padding-block:24px 44px}
+.hero .lede{margin-top:22px;max-width:30ch}
+.hero .say a{display:inline-block;margin-top:20px;padding-block:8px;font-weight:600}
+
+.clock{position:relative;aspect-ratio:1;border-radius:50%;box-shadow:0 2px 3px rgb(0 0 0/.3),0 18px 28px -8px rgb(0 0 0/.34),0 50px 70px -28px rgb(0 0 0/.42)}
+.wood{position:absolute;inset:0;border-radius:50%;background-size:cover;background-position:center;opacity:0;transition:opacity .5s var(--ease)}
+.wood.oak,.sw.oak,.board.oak{background-image:var(--wood-oak)}
+.wood.ash,.sw.ash,.board.ash{background-image:var(--wood-ash)}
+.wood.bog,.sw.bog,.board.bog{background-image:var(--wood-bog)}
+[data-case=oak] .wood.oak,[data-case=ash] .wood.ash,[data-case=bog] .wood.bog{opacity:1}
+.turned{position:absolute;inset:0;border-radius:50%;
+  background:
+   radial-gradient(closest-side,transparent 78%,rgb(0 0 0/.42) 79.5%,rgb(0 0 0/.1) 83%,rgb(255 255 255/.2) 89%,rgb(255 255 255/.06) 94%,rgb(0 0 0/.3) 99.6%),
+   linear-gradient(150deg,rgb(255 255 255/.28),transparent 42%,rgb(0 0 0/.3))}
+.face,.hand{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.enamel{fill:var(--dial)}
+.marks{stroke:var(--ink);fill:var(--ink)}
+.marks text{stroke:none;font-weight:600;letter-spacing:.14em}
+.hand{will-change:transform;filter:drop-shadow(0 5px 4px rgb(0 0 0/.32))}
+
+.reading{margin:26px auto 0;max-width:430px;display:grid;grid-template-columns:52px 1fr;gap:4px 16px;align-items:center}
+.play{grid-row:1/3;width:52px;height:52px;border-radius:50%;border:1.5px solid currentColor;background:none;display:grid;place-items:center}
+.play:hover{background:var(--ink);color:var(--bg)}
+.play .b{display:none}
+.play[aria-pressed=true] .a{display:none}.play[aria-pressed=true] .b{display:block}
+.reading output{font-size:1.5rem;font-weight:600;line-height:1.2}
+.reading input{width:100%;height:28px;margin:0;accent-color:var(--ink);cursor:grab}
+.reading p{grid-column:1/-1;font-size:.95rem;line-height:1.45;margin-top:6px;text-align:center}
+
+.pick h2{font-size:1.65rem}
+.pick fieldset{margin-top:22px}
+.pick legend{font-weight:600;padding:0;margin-bottom:8px}
+.opt{position:relative;display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:14px;min-height:56px;padding:6px 14px 6px 8px;border-radius:8px;cursor:pointer;line-height:1.25}
+.opt+.opt{margin-top:4px}
+.opt:hover{box-shadow:inset 0 0 0 1.5px var(--line)}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt:has(:checked){box-shadow:inset 0 0 0 2px var(--ink)}
+.opt:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.opt b{font-weight:600;display:block}
+.opt small{font-size:.9rem;color:var(--soft);display:block}
+.sw{width:40px;height:40px;border-radius:50%;background-size:180px;box-shadow:inset 0 0 0 1px rgb(0 0 0/.3),0 0 0 1px color-mix(in srgb,var(--ink) 30%,transparent)}
+.sw i{display:block;width:3px;height:14px;margin:5px auto;border-radius:2px;background:currentColor}
+.sw.slack{background:#f5f6f0;color:#16294f}.sw.spring{background:#17635b;color:#f6ecd4}.sw.neap{background:#ead7b3;color:#2b2723}
+.buy{margin-top:24px}
+.buy .btn{width:100%;justify-content:space-between;font-size:1.15rem}
+.buy p{font-size:.95rem;line-height:1.5;margin-top:12px;color:var(--soft)}
+
+/* voice */
+.voice{display:grid;grid-template-columns:repeat(12,1fr);gap:48px 24px}
+.voice blockquote{grid-column:1/10;font-size:clamp(1.7rem,3.3vw,3rem);line-height:1.24;letter-spacing:-.018em;font-weight:500}
+.voice .fig{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px 56px;border-top:1.5px solid var(--ink);padding-top:22px}
+.voice cite{font-style:italic}
+
+/* how */
+.how{background:var(--water)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,5vw,80px);margin-top:clamp(40px,6vw,84px)}
+.steps svg{width:min(100%,250px);margin-bottom:28px}
+.steps p{margin-top:10px;max-width:34ch}
+.mini .enamel{stroke:var(--ink);stroke-width:10}
+.mini .mk{stroke:var(--ink)}
+.mini .hd{fill:var(--ink)}
+
+/* drift */
+.drift{background:var(--ink);color:var(--bg)}
+.drift .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,120px);align-items:center}
+.drift h2{font-size:clamp(3.2rem,8vw,7.4rem);letter-spacing:-.04em;line-height:.95}
+.drift .big{font-size:clamp(1.3rem,1.9vw,1.65rem);line-height:1.4;margin-top:28px}
+.drift .big+p{margin-top:20px;max-width:58ch}
+.drift .q{margin-top:32px;font-style:italic}
+.drift .q footer{font-style:normal;margin-top:4px}
+.warn{margin-top:36px;padding:20px 24px;border-radius:8px;box-shadow:inset 0 0 0 1.5px currentColor}
+
+/* wood */
+.boards{margin-top:clamp(40px,6vw,80px);display:grid;gap:clamp(36px,4vw,56px)}
+.boardrow{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:center;padding-right:var(--gutter)}
+.board{height:clamp(170px,19vw,280px);background-size:900px;border-radius:0 6px 6px 0;position:relative;overflow:hidden;box-shadow:inset 0 -10px 14px -8px rgb(0 0 0/.45),inset 0 2px 1px rgb(255 255 255/.3),0 16px 24px -14px rgb(0 0 0/.5)}
+.board::after{content:"";position:absolute;height:82%;aspect-ratio:1;top:9%;right:9%;border-radius:50%;border:2px dashed rgb(20 14 8/.7)}
+.board.bog::after{border-color:rgb(255 244 224/.6)}
+.boardrow p{margin-top:8px;max-width:40ch}
+.boardrow .btn{margin-top:18px;min-height:48px}
+.boardrow h3{display:flex;justify-content:space-between;gap:16px;font-size:1.9rem;max-width:22rem}
+.people{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,5vw,80px);margin-top:var(--space);align-items:end}
+.people blockquote{font-size:clamp(1.5rem,2.6vw,2.3rem);line-height:1.28;letter-spacing:-.015em;font-weight:500}
+.people p{margin-top:16px}
+
+/* harbour */
+.harbour{background:var(--water)}
+.harbour .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center}
+.back{max-width:540px;width:100%;margin-inline:auto}
+.plate{position:absolute;inset:11%;border-radius:50%;background:linear-gradient(140deg,#dcdedb,#b4b8b5 48%,#cfd2cf);box-shadow:inset 0 2px 5px rgb(0 0 0/.45)}
+.back svg{position:absolute;inset:0;width:100%;height:100%}
+.back text{fill:#23282a;text-anchor:middle;font-weight:600}
+.form{margin-top:32px;display:grid;gap:20px;max-width:460px}
+.field label{font-weight:600;display:block;margin-bottom:6px}
+.field input{width:100%;min-height:52px;padding:10px 14px;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg)}
+.field small{display:block;font-size:.95rem;margin-top:6px;color:var(--soft)}
+.err{font-size:.98rem;font-weight:600;margin-top:6px}
+.err:empty{display:none}
+.field input[aria-invalid=true]{border-width:3px}
+
+/* reviews */
+.rev{display:grid;grid-template-columns:repeat(12,1fr);gap:56px 24px}
+.rev .score{grid-column:1/5}
+.rev .score p{margin-top:12px}
+.rev .lead{grid-column:6/13;font-size:clamp(1.8rem,3.6vw,3.2rem);line-height:1.18;letter-spacing:-.02em;font-weight:500}
+.rev .s1{grid-column:1/6}.rev .s2{grid-column:7/13}
+.rev .s1,.rev .s2{border-top:1.5px solid var(--ink);padding-top:22px;font-size:1.3rem;line-height:1.45}
+.rev footer{font-size:1.05rem;letter-spacing:0;font-weight:400;line-height:1.5;margin-top:14px;color:var(--soft)}
+
+/* care */
+.care{border-top:1.5px solid var(--line)}
+.care .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px clamp(40px,7vw,120px)}
+.care h2{grid-column:1/-1}
+.spec div{display:grid;grid-template-columns:8.5rem 1fr;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}
+.spec dt{font-weight:600}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:600;font-size:1.2rem;padding:15px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;transition:transform .22s var(--ease)}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq details p{padding-bottom:20px;max-width:52ch}
+
+/* contact + footer */
+.foot{background:var(--ink);color:var(--bg)}
+.foot .wrap{padding-block:var(--space) 36px}
+.contact{display:grid;grid-template-columns:7fr 5fr;gap:48px clamp(24px,5vw,80px)}
+.contact .btn{background:var(--bg);color:var(--ink);margin-top:32px}
+.contact .btn:hover{box-shadow:0 0 0 3px var(--ink),0 0 0 5px var(--bg)}
+.contact .btn:focus-visible{outline-color:var(--bg)}
+.contact address{font-style:normal;display:grid;gap:18px}
+.contact address a{display:inline-block;padding-block:4px;overflow-wrap:anywhere}
+.fine{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;margin-top:clamp(64px,8vw,120px);padding-top:20px;border-top:1px solid color-mix(in srgb,var(--bg) 40%,transparent);font-size:1rem}
+
+/* basket */
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(470px,100vw);height:100dvh;max-height:none;max-width:none;background:var(--bg);color:var(--ink);overscroll-behavior:contain}
+dialog::backdrop{background:rgb(8 16 24/.55)}
+dialog[open]{animation:in .3s var(--ease)}
+@keyframes in{from{transform:translateX(48px);opacity:0}}
+.bk{min-height:100%;display:flex;flex-direction:column;padding:22px 26px 28px}
+.bk header{display:flex;justify-content:space-between;align-items:center}
+.bk h2{font-size:1.8rem}
+.x{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;border-radius:8px}
+.x:hover{background:var(--water)}
+.lines{margin-top:12px}
+.lines li{display:grid;grid-template-columns:56px 1fr auto;gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.thumb{width:56px;height:56px;border-radius:50%;background-size:180px;display:grid;place-items:center}
+.thumb .sw{width:42px;height:42px}
+.lines small{display:block;font-size:.95rem;color:var(--soft);line-height:1.45;overflow-wrap:anywhere}
+.lines .row{grid-column:2/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;font-size:1rem}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--ink);margin:0}
+.rm{background:none;border:0;text-decoration:underline;min-height:44px;padding:0}
+.bk fieldset{margin-top:20px}.bk legend{font-weight:600}
+.sum{margin-top:auto;padding-top:24px}
+.sum div{display:flex;justify-content:space-between;padding:4px 0}
+.sum .tot{font-weight:700;font-size:1.35rem;border-top:1.5px solid var(--ink);margin-top:8px;padding-top:12px}
+.sum .btn{width:100%;margin-top:18px}
+.sum p{margin-top:12px;font-size:1rem}
+.empty{padding:32px 0}
+[hidden]{display:none!important}
+
+.stick{display:none}
+
+@media (max-width:1180px){
+  .hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 48px;min-height:0;padding-block:28px 56px}
+  .hero .say{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr;gap:0 48px;align-items:end}
+  .hero .say a{justify-self:start}
+  .hero .say h1{grid-row:1/3}
+  .hero .lede{margin:0}
+}
+@media (max-width:1020px){
+  .menu{display:grid;place-items:center;width:44px;height:44px;background:none;border:0;border-radius:8px}
+  .top .wrap{gap:12px}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;gap:0;padding:4px var(--gutter) 20px;box-shadow:0 20px 24px -16px rgb(0 0 0/.4)}
+  .nav.open{display:flex}
+  .nav a{font-size:1.2rem;border-bottom:1px solid var(--line);padding:13px 0}
+}
+@media (max-width:800px){
+  body{font-size:1.0625rem}
+  .hero .wrap,.hero .say,.drift .wrap,.harbour .wrap,.care .wrap,.contact,.people{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{gap:28px;padding-block:14px 48px}
+  .hero .lede{margin-top:12px;max-width:36ch}
+  .hero .say a{margin-top:6px}
+  .clock.main{width:min(100%,440px);margin-inline:auto}
+  .steps{grid-template-columns:1fr}
+  .steps li{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:start}
+  .steps svg{margin:0}
+  .boardrow{grid-template-columns:1fr;padding-right:0}
+  .boardrow>div:last-child{padding-inline:var(--gutter)}
+  .board{margin-right:var(--gutter)}
+  .voice blockquote,.rev>*{grid-column:1/-1!important}
+  .voice,.rev{grid-template-columns:minmax(0,1fr);gap:36px}
+  .drift .ghost{max-width:300px}
+  .stick{display:flex;position:fixed;inset:auto 0 0;z-index:30;background:var(--bg);align-items:center;justify-content:space-between;gap:16px;padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 20px -8px rgb(0 0 0/.35);transform:translateY(110%);visibility:hidden;transition:transform .25s var(--ease),visibility .25s;line-height:1.3;font-size:1rem}
+  .stick.on{transform:none;visibility:visible}
+  .stick .btn{min-height:48px;padding:8px 18px;white-space:nowrap}
+  .foot .wrap{padding-bottom:110px}
+}
+@media (max-width:420px){.spec div{grid-template-columns:6.5rem 1fr;gap:14px}.logo{font-size:1.35rem}}
+@media (prefers-reduced-motion:reduce){
+  :root{scroll-behavior:auto;transition:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#8a621f"/><stop offset=".45" stop-color="#e9c777"/><stop offset=".55" stop-color="#c7983f"/><stop offset="1" stop-color="#7b5518"/></linearGradient>
+    <path id="arcR" d="M300 136A164 164 0 0 1 300 464"/>
+    <path id="arcL" d="M300 464A164 164 0 0 1 300 136"/>
+    <path id="needle" d="M294 356 296 300 291 180 300 96 309 180 304 300 306 356Z"/>
+    <g id="hachure"></g>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#main">Ebbwright</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#clock">The Clock</a>
+      <a href="#how">How it works</a>
+      <a href="#wood">The wood</a>
+      <a href="#harbour">Your harbour</a>
+      <a href="#care">Care &amp; setting</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="bag" type="button" data-basket>Basket <span id="count">0</span></button>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="clock" aria-label="The Ebbwright Tide Clock">
+  <div class="sea" id="sea" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="say">
+      <h1>A clock for people who live by the water, not the hour.</h1>
+      <p class="lede">One-handed wall clocks that show the tide, made in a shed behind Whitstable harbour.</p>
+      <a href="#how">How it reads the tide</a>
+    </div>
+
+    <div>
+      <div class="clock main" role="img" id="clockimg" aria-label="Drawing of the tide clock">
+        <div class="wood oak"></div><div class="wood ash"></div><div class="wood bog"></div>
+        <div class="turned"></div>
+        <svg class="face" viewBox="0 0 600 600" aria-hidden="true">
+          <circle class="enamel" cx="300" cy="300" r="237"/>
+          <g class="marks">
+            <use href="#hachure"/>
+            <text x="300" y="190" text-anchor="middle" font-size="30">HIGH</text>
+            <text x="300" y="484" text-anchor="middle" font-size="30">LOW</text>
+            <text font-size="19"><textPath href="#arcR" startOffset="50%" text-anchor="middle">EBBING</textPath></text>
+            <text font-size="19"><textPath href="#arcL" startOffset="50%" text-anchor="middle">FLOODING</textPath></text>
+            <text x="300" y="402" text-anchor="middle" font-size="17" style="letter-spacing:0">Ebbwright</text>
+          </g>
+          <circle cx="300" cy="300" r="237" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="5"/>
+        </svg>
+        <svg class="hand" id="hand" viewBox="0 0 600 600" aria-hidden="true">
+          <use href="#needle" fill="url(#brass)" stroke="#5d3f10" stroke-width="1.2"/>
+          <circle cx="300" cy="300" r="15" fill="#c7983f" stroke="#5d3f10" stroke-width="1.2"/><circle cx="297" cy="297" r="6" fill="#f0d595"/>
+        </svg>
+      </div>
+      <div class="reading">
+        <button class="play" type="button" id="play" aria-pressed="false" aria-label="Pause the hand">
+          <svg class="a" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg>
+          <svg class="b" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M5 2.5v15l12-7.5z"/></svg>
+        </button>
+        <output id="state" for="tide">Ebbing</output>
+        <input type="range" id="tide" min="0" max="359" value="52" aria-label="Move the hand through one tide">
+        <p class="soft">Sped up here. On your wall, once round takes 12 hours 25 minutes.</p>
+      </div>
+    </div>
+
+    <form class="pick" id="pick">
+      <h2>Choose your clock</h2>
+      <fieldset>
+        <legend>Case</legend>
+        <label class="opt"><input type="radio" name="case" value="oak" checked><span class="sw oak"></span><span><b>Oak</b><small>English oak, oiled</small></span><span class="price">£245</span></label>
+        <label class="opt"><input type="radio" name="case" value="ash"><span class="sw ash"></span><span><b>Ash</b><small>English ash, limed</small></span><span class="price">£245</span></label>
+        <label class="opt"><input type="radio" name="case" value="bog"><span class="sw bog"></span><span><b>Bog oak</b><small>4,000-year-old fen oak, waxed</small></span><span class="price">£395</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Dial</legend>
+        <label class="opt"><input type="radio" name="dial" value="slack" checked><span class="sw slack"><i></i></span><span><b>Slack</b><small>Pale chalk white, ink-blue marks</small></span></label>
+        <label class="opt"><input type="radio" name="dial" value="spring"><span class="sw spring"><i></i></span><span><b>Spring</b><small>Deep sea green, cream marks</small></span></label>
+        <label class="opt"><input type="radio" name="dial" value="neap"><span class="sw neap"><i></i></span><span><b>Neap</b><small>Warm sand, charcoal marks</small></span></label>
+      </fieldset>
+      <div class="buy">
+        <button class="btn" type="submit"><span>Add to basket</span><span class="price" data-price>£245</span></button>
+        <p><span data-delivery>UK delivery £8, EU £22.</span> Made to order, ships in 10 working days. <a href="#harbour">Engrave your harbour on the back, £30</a></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="sec wrap voice" aria-label="About Ebbwright">
+  <blockquote>We make one thing. It has one hand, and it doesn’t tell you the time. It tells you where the water is. If you swim, sail, fish or just live close enough to the sea to smell it, that’s the question you actually ask in the morning.</blockquote>
+  <div class="fig">
+    <p>3,400 clocks sent since 2019</p><p>41 countries</p><p>“a clock that tells you when, not what time” <cite>Slipway</cite>, spring issue</p>
+  </div>
+</section>
+
+<section class="sec how" id="how">
+  <div class="wrap">
+    <h2>Set it once, at high water</h2>
+    <ol class="steps">
+      <li>
+        <svg class="mini" viewBox="55 55 490 490" aria-hidden="true"><circle class="enamel" cx="300" cy="300" r="237"/><use class="mk" href="#hachure"/><use class="hd" href="#needle" transform="rotate(232 300 300)" opacity=".35"/><circle class="hd" cx="300" cy="300" r="14"/></svg>
+        <div><h3>1. Look up high water</h3><p>Find today’s high water for your harbour.</p></div>
+      </li>
+      <li>
+        <svg class="mini" viewBox="55 55 490 490" aria-hidden="true"><circle class="enamel" cx="300" cy="300" r="237"/><use class="mk" href="#hachure"/><use class="hd" href="#needle"/><circle class="hd" cx="300" cy="300" r="14"/></svg>
+        <div><h3>2. Turn the hand to the top</h3><p>Do it at high water. The top of the dial is high, the bottom is low.</p></div>
+      </li>
+      <li>
+        <svg class="mini" viewBox="55 55 490 490" aria-hidden="true"><circle class="enamel" cx="300" cy="300" r="237"/><use class="mk" href="#hachure"/><path d="M300 210A90 90 0 0 1 384 268" fill="none" stroke="var(--ink)" stroke-width="5" stroke-dasharray="2 13" stroke-linecap="round"/><use class="hd" href="#needle" transform="rotate(78 300 300)"/><circle class="hd" cx="300" cy="300" r="14"/></svg>
+        <div><h3>3. Leave it</h3><p>The hand follows the moon’s average tide, 12 h 25 min, and shows where the water is: ebbing on the right, flooding on the left.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec drift" id="drift">
+  <div class="wrap">
+    <svg class="ghost" viewBox="55 55 490 490" aria-hidden="true" fill="currentColor">
+      <circle cx="300" cy="300" r="237" fill="none" stroke="currentColor" stroke-width="3"/>
+      <g stroke="currentColor"><use href="#hachure"/></g>
+      <use href="#needle" transform="rotate(-21 300 300)" opacity=".16"/><use href="#needle" transform="rotate(-14 300 300)" opacity=".26"/><use href="#needle" transform="rotate(-7 300 300)" opacity=".42"/>
+      <use href="#needle" transform="rotate(21 300 300)" opacity=".16"/><use href="#needle" transform="rotate(14 300 300)" opacity=".26"/><use href="#needle" transform="rotate(7 300 300)" opacity=".42"/>
+      <use href="#needle"/><circle cx="300" cy="300" r="14"/>
+    </svg>
+    <div>
+      <h2>It will drift.</h2>
+      <p class="big">Tides are not as tidy as clocks. We’d rather tell you that now than have you find out at the bottom of a slipway.</p>
+      <p>Real tides are pushed around by wind, pressure and the shape of your coast. Most people nudge the hand once a fortnight, on the spring tide.</p>
+      <blockquote class="q">“It drifts a bit against the tables by the end of a month. They tell you that up front, so no complaint.”<footer>Annika S., Den Helder</footer></blockquote>
+      <p class="warn"><strong>Only for places with two tides a day.</strong> If you live somewhere with one tide a day (parts of the Gulf of Mexico, for instance), this clock will be wrong. Please don’t buy it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="wood">
+  <div class="wrap"><h2>Every case is turned from a single board</h2></div>
+  <div class="boards">
+    <div class="boardrow"><div class="board oak"></div><div><h3>Oak <span class="price">£245</span></h3><p>English oak, oiled. It comes from a sawmill twenty miles inland.</p><button class="btn line" type="button" data-see="oak">See the clock in oak</button></div></div>
+    <div class="boardrow"><div class="board ash"></div><div><h3>Ash <span class="price">£245</span></h3><p>English ash, limed. From the same sawmill as the oak.</p><button class="btn line" type="button" data-see="ash">See the clock in ash</button></div></div>
+    <div class="boardrow"><div class="board bog"></div><div><h3>Bog oak <span class="price">£395</span></h3><p>It came out of a Cambridgeshire field, where it had been lying in the peat for about four thousand years. Made in batches of 12. We number each case, because there won’t be more of them.</p><button class="btn line" type="button" data-see="bog">See the clock in bog oak</button></div></div>
+  </div>
+  <div class="wrap people">
+    <div><blockquote>“I grew up on a houseboat at Faversham Creek. We set our day by the mud.”</blockquote><p><strong>Maren Hollis</strong>, founder, turns the cases.</p></div>
+    <p><strong>Tobi Adeyemi</strong> makes and tests the movements, and sets each clock before it ships.</p>
+  </div>
+</section>
+
+<section class="sec harbour" id="harbour">
+  <div class="wrap">
+    <div class="clock back" role="img" aria-label="Drawing of the back plate with your engraving">
+      <div class="wood oak"></div><div class="wood ash"></div><div class="wood bog"></div><div class="turned"></div><div class="plate"></div>
+      <svg viewBox="0 0 600 600" aria-hidden="true">
+        <path d="M284 112h32M300 112v22" stroke="#23282a" stroke-width="7" stroke-linecap="round"/>
+        <text id="eName" x="300" y="305" font-size="58">Whitstable</text>
+        <text id="eCo" x="300" y="356" font-size="27" style="font-weight:500">51°22′N 1°02′E</text>
+      </svg>
+    </div>
+    <div>
+      <h2>Your harbour, on the back</h2>
+      <p style="margin-top:20px;max-width:46ch">We engrave the back plate with the name and coordinates of your harbour, for £30. Engraved clocks can’t be returned.</p>
+      <form class="form" id="engrave" novalidate>
+        <div class="field"><label for="hn">Harbour name</label><input id="hn" maxlength="28" autocomplete="off" aria-describedby="hnE"><p class="err" id="hnE"></p></div>
+        <div class="field"><label for="hc">Coordinates</label><input id="hc" maxlength="32" autocomplete="off" aria-describedby="hcH hcE"><small id="hcH">For example, 51°22′N 1°02′E</small><p class="err" id="hcE"></p></div>
+        <button class="btn" type="submit"><span>Add engraved clock to basket</span><span class="price" data-eprice>£275</span></button>
+        <p class="soft" style="font-size:1rem">Your choice: <span data-choice>oak case, Slack dial</span>. <a href="#clock">Change it</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap rev" aria-labelledby="revh">
+  <div class="score"><h2 id="revh">4.9 out of 5</h2><p>Average from 212 reviews</p></div>
+  <blockquote class="lead">“I swim at Tankerton every morning. I stopped checking the app.”<footer>Ruth O., Tankerton</footer></blockquote>
+  <blockquote class="s1">“Bought the bog oak one for my dad’s boatyard office. He set it once and it’s been right enough for two years.”<footer>Callum B., Brixham</footer></blockquote>
+  <blockquote class="s2">“The Neap dial is the colour of the beach at low tide in August. That’s why I bought it.”<footer>Priya M., Leigh-on-Sea</footer></blockquote>
+</section>
+
+<section class="sec care" id="care">
+  <div class="wrap">
+    <h2>Care &amp; setting</h2>
+    <dl class="spec">
+      <div><dt>Dial</dt><dd>28 cm, screen-printed by hand on enamelled steel</dd></div>
+      <div><dt>Hand</dt><dd>One, brass, with a silent sweep movement</dd></div>
+      <div><dt>Delivery</dt><dd>UK £8, free over £300. EU £22. Made to order, ships in 10 working days.</dd></div>
+      <div><dt>Guarantee</dt><dd>5 years on the movement</dd></div>
+      <div><dt>Returns</dt><dd>Within 30 days, unengraved clocks only</dd></div>
+    </dl>
+    <div class="faq">
+      <details open><summary>Does it tell the time? <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>No. Keep your other clock.</p></details>
+      <details><summary>Can I use it outdoors? <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>Indoors, or a covered porch. The case is wood.</p></details>
+      <details><summary>What battery does it take? <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>One AA. It lasts about 14 months.</p></details>
+      <details><summary>How often will I need to reset it? <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>Most people nudge it once a fortnight, on the spring tide.</p></details>
+      <details><summary>Do you gift wrap? <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>Yes, in sailcloth, £6. You can add it in the basket.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div><h2>Come and see one, or choose yours here</h2><a class="btn" href="#clock">Choose your clock</a></div>
+      <address>
+        <div><strong>Workshop</strong><br>Unit 4, Saltings Yard, Whitstable, Kent CT5 1AB<br>Visits by appointment</div>
+        <div><a href="tel:01632960418">01632 960418</a><br>Tue–Fri, 10am–4pm</div>
+        <div><a href="mailto:hello@ebbwright.example">hello@ebbwright.example</a><br>Instagram: @ebbwright</div>
+      </address>
+    </div>
+    <div class="fine"><p>A fictional business, made for a Tailor demo.</p><p>The clock is drawn, not photographed.</p></div>
+  </div>
+</footer>
+
+<div class="stick" id="stick"><div><b data-choice2>Oak, Slack dial</b><br><span class="price" data-price>£245</span></div><button class="btn" type="button" id="stickadd">Add to basket</button></div>
+
+<dialog id="basket" aria-labelledby="bkh">
+  <div class="bk">
+    <header><h2 id="bkh">Your basket</h2><button class="x" type="button" id="close" aria-label="Close basket"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
+    <div class="empty" id="empty"><p>Nothing in here yet.</p><button class="btn line" type="button" id="gochoose" style="margin-top:16px">Choose your clock</button></div>
+    <div id="full" hidden style="display:flex;flex-direction:column;flex:1">
+      <ul class="lines" id="lines"></ul>
+      <fieldset><legend>Deliver to</legend>
+        <label class="chk"><input type="radio" name="to" value="uk" checked> UK, £8 (free over £300)</label>
+        <label class="chk"><input type="radio" name="to" value="eu"> EU, £22</label>
+      </fieldset>
+      <div class="sum">
+        <div><span>Subtotal</span><span class="price" id="sub"></span></div>
+        <div><span>Delivery</span><span class="price" id="del"></span></div>
+        <div class="tot"><span>Total</span><span class="price" id="tot"></span></div>
+        <button class="btn" type="button" id="pay">Check out</button>
+        <p id="demo" role="status"></p>
+      </div>
+    </div>
+  </div>
+</dialog>
+<div class="vh" role="status" aria-atomic="true" id="live"></div>
+
+<script>
+(() => {
+const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)');
+const CASE = {oak:['Oak',245], ash:['Ash',245], bog:['Bog oak',395]};
+const DIAL = {slack:'Slack', spring:'Spring', neap:'Neap'};
+const gbp = n => '£' + n;
+
+/* printed marks: long at high water, short at low */
+const NS = 'http://www.w3.org/2000/svg', h = $('#hachure'); let d = '';
+for (let i = 0; i < 120; i++) {
+  const a = i * 3 * Math.PI / 180, r = 218, l = 5 + 42 * (1 + Math.cos(a)) / 2, s = Math.sin(a), c = -Math.cos(a);
+  d += `M${(300+s*r).toFixed(1)} ${(300+c*r).toFixed(1)}L${(300+s*(r-l)).toFixed(1)} ${(300+c*(r-l)).toFixed(1)}`;
+}
+const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('stroke-width', '2.6'); h.append(p);
+
+/* tide */
+const hand = $('#hand'), sea = $('#sea'), range = $('#tide'), out = $('#state'), play = $('#play');
+let ang = 52, on = !calm.matches, seen = true, last = 0, word = '';
+const name = a => a <= 10 || a >= 350 ? 'High water' : a < 170 ? 'Ebbing' : a <= 190 ? 'Low water' : 'Flooding';
+function draw() {
+  hand.style.transform = `rotate(${ang}deg)`;
+  sea.style.transform = `translateY(${(58 - 34 * Math.cos(ang * Math.PI / 180)).toFixed(2)}%)`;
+  const v = Math.floor(ang); if (+range.value !== v) range.value = v;
+  const w = name(ang); if (w !== word) { word = w; out.textContent = w; range.setAttribute('aria-valuetext', w); }
+}
+function tick(t) {
+  if (!on || !seen || document.hidden) { last = 0; return; }
+  if (last) ang = (ang + Math.min(t - last, 100) * 360 / 48000) % 360;
+  last = t; draw(); requestAnimationFrame(tick);
+}
+const go = () => { last = 0; requestAnimationFrame(tick); };
+function setOn(v) { if (v === on) return; on = v; sync(); if (on) go(); }
+function sync() { play.setAttribute('aria-pressed', !on); play.setAttribute('aria-label', on ? 'Pause the hand' : 'Play the hand'); }
+play.addEventListener('click', () => setOn(!on));
+range.addEventListener('input', () => { setOn(false); ang = +range.value; draw(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && on && seen) go(); });
+play.removeAttribute('aria-pressed'); sync(); draw(); if (on) go();
+new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was && on) go(); }).observe($('#clock'));
+new IntersectionObserver(([e]) => $('#stick').classList.toggle('on', !e.isIntersecting), {rootMargin:'0px 0px 100000px 0px'}).observe($('.buy'));
+
+/* choice */
+const cfg = {case:'oak', dial:'slack'};
+function apply() {
+  root.dataset.case = cfg.case; root.dataset.dial = cfg.dial;
+  const [n, c] = CASE[cfg.case], dn = DIAL[cfg.dial];
+  $$('[data-price]').forEach(e => e.textContent = gbp(c));
+  $('[data-eprice]').textContent = gbp(c + 30);
+  $('[data-delivery]').textContent = c > 300 ? 'UK delivery free, EU £22.' : 'UK delivery £8, EU £22.';
+  $('[data-choice]').textContent = `${n.toLowerCase()} case, ${dn} dial`;
+  $('[data-choice2]').textContent = `${n}, ${dn} dial`;
+  $('#clockimg').setAttribute('aria-label', `Drawing of the tide clock: ${n.toLowerCase()} case, ${dn} dial, one brass hand`);
+  $(`[name=case][value=${cfg.case}]`).checked = true; $(`[name=dial][value=${cfg.dial}]`).checked = true;
+}
+$('#pick').addEventListener('change', e => { cfg[e.target.name] = e.target.value; apply(); });
+$$('[data-see]').forEach(b => b.addEventListener('click', () => { cfg.case = b.dataset.see; apply(); $('#clock').scrollIntoView(); $(`[name=case][value=${cfg.case}]`).focus({preventScroll:true}); }));
+apply();
+
+/* engraving */
+const hn = $('#hn'), hc = $('#hc');
+function fit(el, txt, max) { el.textContent = txt; el.setAttribute('font-size', Math.min(max, 640 / Math.max(txt.length, 1))); }
+const prev = () => { fit($('#eName'), hn.value.trim() || 'Whitstable', 58); fit($('#eCo'), hc.value.trim() || (hn.value.trim() ? '' : '51°22′N 1°02′E'), 27); };
+[hn, hc].forEach(i => i.addEventListener('input', () => { prev(); if (i.value.trim()) flag(i, ''); }));
+function flag(i, m) { $('#' + i.id + 'E').textContent = m; m ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); }
+$('#engrave').addEventListener('submit', e => {
+  e.preventDefault();
+  flag(hn, hn.value.trim() ? '' : 'Enter the harbour name you want engraved.');
+  flag(hc, hc.value.trim() ? '' : 'Enter the coordinates you want engraved.');
+  const bad = [hn, hc].find(i => i.hasAttribute('aria-invalid'));
+  bad ? bad.focus() : add([hn.value.trim(), hc.value.trim()]);
+});
+
+/* basket */
+const dlg = $('#basket'), items = []; let id = 0;
+const cost = i => CASE[i.case][1] + (i.eng ? 30 : 0) + (i.gift ? 6 : 0);
+function add(eng) { items.push({id:++id, ...cfg, eng, gift:false}); render(); open(); }
+function open() { $('#demo').textContent = ''; if (!dlg.open) dlg.showModal(); }
+function render() {
+  const ul = $('#lines'); ul.replaceChildren();
+  for (const i of items) {
+    const li = document.createElement('li'), n = CASE[i.case][0];
+    li.innerHTML = `<span class="thumb sw ${i.case}"><span class="sw ${i.dial}"><i></i></span></span><div><b>${n}, ${DIAL[i.dial]} dial</b><small></small></div><span class="price">${gbp(cost(i))}</span><div class="row"><label class="chk"><input type="checkbox" ${i.gift?'checked':''}> Sailcloth gift wrap, £6</label><button class="rm" type="button" aria-label="Remove ${n}, ${DIAL[i.dial]} dial">Remove</button></div>`;
+    $('small', li).textContent = i.eng ? `Engraved: ${i.eng.join(', ')}` : 'No engraving';
+    $('input', li).addEventListener('change', e => { i.gift = e.target.checked; $('.price', li).textContent = gbp(cost(i)); totals(); });
+    $('.rm', li).addEventListener('click', () => { items.splice(items.indexOf(i), 1); render(); $('#close').focus(); });
+    ul.append(li);
+  }
+  $('#empty').hidden = items.length > 0; $('#full').hidden = !items.length;
+  $('#count').textContent = items.length;
+  $('#live').textContent = `${items.length} ${items.length === 1 ? 'clock' : 'clocks'} in basket`;
+  totals();
+}
+function totals() {
+  const s = items.reduce((a, i) => a + cost(i), 0), dl = $('[name=to]:checked').value === 'eu' ? 22 : s > 300 ? 0 : 8;
+  $('#sub').textContent = gbp(s); $('#del').textContent = dl ? gbp(dl) : 'Free'; $('#tot').textContent = gbp(s + dl);
+}
+$$('[name=to]').forEach(r => r.addEventListener('change', totals));
+$('#pick').addEventListener('submit', e => { e.preventDefault(); add(null); });
+$('#stickadd').addEventListener('click', () => add(null));
+$('[data-basket]').addEventListener('click', open);
+$('#close').addEventListener('click', () => dlg.close());
+$('#gochoose').addEventListener('click', () => { dlg.close(); $('#clock').scrollIntoView(); });
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+$('#pay').addEventListener('click', () => $('#demo').textContent = 'Ebbwright is fictional, so there is nothing to pay. This is where checkout would start.');
+
+/* menu */
+const nav = $('#nav'), mb = $('.menu');
+const menu = v => { nav.classList.toggle('open', v); mb.setAttribute('aria-expanded', v); };
+mb.addEventListener('click', () => menu(!nav.classList.contains('open')));
+nav.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); mb.focus(); } });
+})();
+</script>
+<script data-tailor-compare>(function(){if(parent===window)return;var lock=0,q=0;function max(){return Math.max(1,document.documentElement.scrollHeight-innerHeight)}addEventListener('message',function(e){if(e.source!==parent||!e.data||e.data.tc!=='to')return;lock=performance.now()+250;scrollTo({top:e.data.p*max(),behavior:'instant'})});addEventListener('scroll',function(){if(q)return;q=requestAnimationFrame(function(){q=0;if(performance.now()>lock)parent.postMessage({tc:'at',p:scrollY/max()},'*')})},{passive:true});function r(){parent.postMessage({tc:'ready'},'*')}document.readyState==='complete'?r():addEventListener('load',r)})()</script></body>
+</html>

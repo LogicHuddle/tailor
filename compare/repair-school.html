@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sprocket &amp; Solder: Claude alone, UI/UX Pro Max and Tailor compared</title><meta name="description" content="Three working websites for the same repair school, side by side, with the prompt for each."><meta name="theme-color" content="#070708">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="../assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/site.css"><link rel="canonical" href="https://logichuddle.github.io/tailor/compare/repair-school">
+</head><body>
+<a class="skip" href="#main">Skip to the page</a>
+<nav class="nav" aria-label="Main" data-nav><a class="brand" href="../">Tailor</a><button class="menu" aria-expanded="false" aria-controls="links">Menu</button><ul id="links"><li><a href="../sites">Sites</a></li><li><a href="../designs">Designs</a></li><li><a href="../how-it-works">How it works</a></li><li><a href="../compare/" aria-current="page">Compare</a></li><li><a class="btn" href="../install">Install Tailor</a></li></ul></nav>
+<main id="main"><div class="head"><h1>Sprocket &amp; Solder, made three ways</h1><p>Evening and weekend courses that teach you to fix your own bike, toaster, lamp, jacket and phone. An invented business. All three designs started from the same facts, and these are the working pages.</p></div>
+<div data-compare><div class="bar"><div class="seg mode" role="group" aria-label="View"><button data-view="all" aria-pressed="true">Side by side</button><button data-view="one" aria-pressed="false">One at a time</button></div><div class="seg who" role="group" aria-label="Design"><button data-maker="claude" aria-pressed="false">Claude alone</button><button data-maker="uiux" aria-pressed="false">UI/UX Pro Max</button><button data-maker="tailor" aria-pressed="true">Tailor</button></div><div class="seg screen" role="group" aria-label="Screen size"><button data-screen="desktop" aria-pressed="true">Desktop</button><button data-screen="phone" aria-pressed="false">Phone</button></div><label><input type="checkbox" data-together checked> Scroll together</label></div>
+<div class="stage"><section class="lane claude" data-maker="claude" aria-label="Claude alone"><h2>Claude alone</h2><div class="view"><a href="../demos/repair-school/claude/" target="_blank" rel="noopener" data-title="Sprocket &amp; Solder, made with Claude alone"><img src="../assets/poster/repair-school-claude.webp" width="1200" height="750" alt="Open the repair school page made with Claude alone"></a></div><div class="facts"><p><b>Quick, and led by Claude’s own judgement.</b></p><p>Made from a short request.</p></div><div class="do"><button class="btn" data-copy-from="p-claude" data-done="Prompt copied. Paste it into Claude.">Copy prompt</button><a class="btn" href="../demos/repair-school/claude/" target="_blank" rel="noopener">Open page</a></div></section>
+<section class="lane uiux" data-maker="uiux" aria-label="UI/UX Pro Max"><h2>UI/UX Pro Max</h2><div class="view"><a href="../demos/repair-school/uiux/" target="_blank" rel="noopener" data-title="Sprocket &amp; Solder, made with UI/UX Pro Max"><img src="../assets/poster/repair-school-uiux.webp" width="1200" height="750" alt="Open the repair school page made with UI/UX Pro Max"></a></div><div class="facts"><p><b>Quick, with styles, palettes and font pairs to look up.</b></p><p>Made from a short request.</p></div><div class="do"><button class="btn" data-copy-from="p-uiux" data-done="Prompt copied. Paste it into Claude Code with the UI/UX Pro Max skill installed.">Copy prompt</button><a class="btn" href="../demos/repair-school/uiux/" target="_blank" rel="noopener">Open page</a></div></section>
+<section class="lane tailor on" data-maker="tailor" aria-label="Tailor"><h2>Tailor</h2><div class="view"><a href="../demos/repair-school/tailor/" target="_blank" rel="noopener" data-title="Sprocket &amp; Solder, made with Tailor"><img src="../assets/poster/repair-school-tailor.webp" width="1200" height="750" alt="Open the repair school page made with Tailor"></a></div><div class="facts"><p><b>A toaster comes apart, gets fixed and makes toast.</b></p><p>Made with Tailor’s full process in 135 minutes.</p><p>Ran at 7 frames a second on a simulated slow phone, which is slow.</p></div><div class="do"><button class="btn" data-copy-from="p-tailor" data-done="Prompt copied. Paste it into Claude Code with Tailor installed.">Copy prompt</button><a class="btn" href="../demos/repair-school/tailor/" target="_blank" rel="noopener">Open page</a></div></section></div><p class="status" role="status"></p></div>
+<section class="prompts" id="prompts"><h2>Make it yourself</h2><p>Each prompt holds everything about the business, so you can paste it and run it. We wrote these from how the pages were made; they aren’t word-for-word copies of the original requests. You will get a new design each time, not this exact page.</p>
+<details style="--c:var(--claude)"><summary>Claude alone prompt</summary><pre id="p-claude" tabindex="0">Build a one-page website for this business.
+
+# Sprocket &amp; Solder: content (an invented business)
+
+## Identity
+- Name: Sprocket &amp; Solder Repair School
+- Tagline: "It's not broken. You just haven't opened it yet."
+- One line: Evening and weekend courses that teach you to fix your own bike, toaster, lamp, jacket and phone.
+- Where: 2210 SE Alder Street (the old bus garage), Portland, Oregon 97214 (fictional address)
+
+## Audience and main action
+- Audience: adults who've never held a soldering iron; parents and teens (14+ with an adult); renters and people trying to throw less away.
+- Main action: "Pick a course" → timetable. Secondary: "Come to a free Fix Night first" (first Thursday of the month).
+
+## Navigation
+Courses, Timetable, Fix Night, Tool library, Teachers, Fees &amp; help paying, Visit
+
+## Courses (each in small groups, max 8; tools and parts included unless stated)
+- **Bike Basics** (4 evenings, Tue 6:30–9pm): flats, brakes, gears, chain, wheel true. Bring your bike. $180
+- **Small Appliances** (3 Saturdays, 10am–1pm): kettles, toasters, blenders, vacuums; how to open them safely, test, replace switches, elements and cords. Bring one broken thing. $165
+- **Lamps &amp; Wiring** (2 evenings, Wed 6:30–9pm): rewire a lamp, replace plugs and switches, use a multimeter. You leave with a working lamp. $95
+- **Phone Screens &amp; Batteries** (2 evenings, Thu 6:30–9pm): open, replace a screen or battery on common models; parts at cost (typically $25–$80). $120 + parts
+- **Mending** (3 evenings, Mon 6:30–8:30pm): darning, patches, zips, hems; sewing machine basics. $110
+- **Soldering from Zero** (1 Saturday, 10am–3pm): solder, desolder, fix a broken headphone cable, build a small circuit to take home. $85
+- Next starts (Winter 2027 term): Bike Basics Jan 12; Small Appliances Jan 16; Lamps Jan 20; Phones Jan 21; Mending Jan 11; Soldering Jan 24.
+
+## Fix Night (free)
+- First Thursday of every month, 6–9pm. Bring a broken thing; a volunteer fixer sits beside you and you fix it together. "We don't fix it for you. We fix it with you."
+- Pay what you like for parts.
+
+## Tool library
+- Members borrow tools (pipe wrench to oscilloscope) for a week. $40 a year; free for anyone who's taken a course in the last year.
+
+## Results (counted, as published)
+- Fix Nights since 2021: 2,860 items brought in, 2,041 working again when they left (71%), 412 "diagnosed with a plan", the rest "beyond us, honestly".
+- 1,350 students through courses since 2021.
+- Most fixed item at Fix Night: table lamps. Most heart-breaking: espresso machines ("we're working on it").
+
+## Proof
+- "I'd thrown away three toasters in five years. The fourth one has a new element and I put it there." Marisol G., Small Appliances
+- "My daughter and I took Bike Basics together. Now she fixes my flats and charges me a dollar." Derek H.
+- "I came to Fix Night with my grandmother's radio. It took two Fix Nights and a part from eBay. It plays." Yusuf A.
+- "The teacher said 'unplug it and wait' about forty times. I'll never forget it, which I think was the point." Kim T., Lamps &amp; Wiring
+
+## Teachers
+- Rosa Delgado, founder; appliance repair tech for 15 years. Teaches Small Appliances and Soldering.
+- Theo Banks, bike mechanic; teaches Bike Basics.
+- Ngozi Eze, tailor; teaches Mending.
+- Pham Linh, phone repair; ran a repair counter in a mall for eight years; teaches Phones.
+- 30 volunteer fixers at Fix Night.
+
+## Safety
+- No mains-voltage work on anything still plugged in. No microwaves (they hold a dangerous charge) and no gas appliances. All electrical work tested on our bench before it goes home.
+
+## Fees &amp; help paying
+- Sliding scale: pay 50%, 75% or 100% of the fee, no questions. Six free places each term for people on SNAP or OHP.
+- Refund up to 7 days before a course starts.
+
+## Visit
+- 2210 SE Alder Street, Portland, OR 97214. Bus lines 15 and 20; bike parking for 40.
+- Open for classes Mon–Thu 6–9pm, Sat 10am–3pm. Tool library pickup Sat 10am–1pm.
+- Phone: (503) 555-0182
+- Email: hello@sprocketandsolder.example
+- Courses: sprocketandsolder.example/courses
+- Step-free building; accessible restroom.
+
+## Voice
+"Things are made to be opened. The screws are there for a reason. Somewhere along the way we got told that 'no user-serviceable parts inside' meant 'you're not allowed'. It mostly means nobody showed you."
+
+"You won't fix everything. About one in four things that come to Fix Night are beyond us. But you'll know why, and that's worth something too."</pre></details>
+<details style="--c:var(--uiux)"><summary>UI/UX Pro Max prompt</summary><pre id="p-uiux" tabindex="0">Use the ui-ux-pro-max skill to build a one-page website for this business.
+
+# Sprocket &amp; Solder: content (an invented business)
+
+## Identity
+- Name: Sprocket &amp; Solder Repair School
+- Tagline: "It's not broken. You just haven't opened it yet."
+- One line: Evening and weekend courses that teach you to fix your own bike, toaster, lamp, jacket and phone.
+- Where: 2210 SE Alder Street (the old bus garage), Portland, Oregon 97214 (fictional address)
+
+## Audience and main action
+- Audience: adults who've never held a soldering iron; parents and teens (14+ with an adult); renters and people trying to throw less away.
+- Main action: "Pick a course" → timetable. Secondary: "Come to a free Fix Night first" (first Thursday of the month).
+
+## Navigation
+Courses, Timetable, Fix Night, Tool library, Teachers, Fees &amp; help paying, Visit
+
+## Courses (each in small groups, max 8; tools and parts included unless stated)
+- **Bike Basics** (4 evenings, Tue 6:30–9pm): flats, brakes, gears, chain, wheel true. Bring your bike. $180
+- **Small Appliances** (3 Saturdays, 10am–1pm): kettles, toasters, blenders, vacuums; how to open them safely, test, replace switches, elements and cords. Bring one broken thing. $165
+- **Lamps &amp; Wiring** (2 evenings, Wed 6:30–9pm): rewire a lamp, replace plugs and switches, use a multimeter. You leave with a working lamp. $95
+- **Phone Screens &amp; Batteries** (2 evenings, Thu 6:30–9pm): open, replace a screen or battery on common models; parts at cost (typically $25–$80). $120 + parts
+- **Mending** (3 evenings, Mon 6:30–8:30pm): darning, patches, zips, hems; sewing machine basics. $110
+- **Soldering from Zero** (1 Saturday, 10am–3pm): solder, desolder, fix a broken headphone cable, build a small circuit to take home. $85
+- Next starts (Winter 2027 term): Bike Basics Jan 12; Small Appliances Jan 16; Lamps Jan 20; Phones Jan 21; Mending Jan 11; Soldering Jan 24.
+
+## Fix Night (free)
+- First Thursday of every month, 6–9pm. Bring a broken thing; a volunteer fixer sits beside you and you fix it together. "We don't fix it for you. We fix it with you."
+- Pay what you like for parts.
+
+## Tool library
+- Members borrow tools (pipe wrench to oscilloscope) for a week. $40 a year; free for anyone who's taken a course in the last year.
+
+## Results (counted, as published)
+- Fix Nights since 2021: 2,860 items brought in, 2,041 working again when they left (71%), 412 "diagnosed with a plan", the rest "beyond us, honestly".
+- 1,350 students through courses since 2021.
+- Most fixed item at Fix Night: table lamps. Most heart-breaking: espresso machines ("we're working on it").
+
+## Proof
+- "I'd thrown away three toasters in five years. The fourth one has a new element and I put it there." Marisol G., Small Appliances
+- "My daughter and I took Bike Basics together. Now she fixes my flats and charges me a dollar." Derek H.
+- "I came to Fix Night with my grandmother's radio. It took two Fix Nights and a part from eBay. It plays." Yusuf A.
+- "The teacher said 'unplug it and wait' about forty times. I'll never forget it, which I think was the point." Kim T., Lamps &amp; Wiring
+
+## Teachers
+- Rosa Delgado, founder; appliance repair tech for 15 years. Teaches Small Appliances and Soldering.
+- Theo Banks, bike mechanic; teaches Bike Basics.
+- Ngozi Eze, tailor; teaches Mending.
+- Pham Linh, phone repair; ran a repair counter in a mall for eight years; teaches Phones.
+- 30 volunteer fixers at Fix Night.
+
+## Safety
+- No mains-voltage work on anything still plugged in. No microwaves (they hold a dangerous charge) and no gas appliances. All electrical work tested on our bench before it goes home.
+
+## Fees &amp; help paying
+- Sliding scale: pay 50%, 75% or 100% of the fee, no questions. Six free places each term for people on SNAP or OHP.
+- Refund up to 7 days before a course starts.
+
+## Visit
+- 2210 SE Alder Street, Portland, OR 97214. Bus lines 15 and 20; bike parking for 40.
+- Open for classes Mon–Thu 6–9pm, Sat 10am–3pm. Tool library pickup Sat 10am–1pm.
+- Phone: (503) 555-0182
+- Email: hello@sprocketandsolder.example
+- Courses: sprocketandsolder.example/courses
+- Step-free building; accessible restroom.
+
+## Voice
+"Things are made to be opened. The screws are there for a reason. Somewhere along the way we got told that 'no user-serviceable parts inside' meant 'you're not allowed'. It mostly means nobody showed you."
+
+"You won't fix everything. About one in four things that come to Fix Night are beyond us. But you'll know why, and that's worth something too."</pre></details>
+<details style="--c:var(--tailor)"><summary>Tailor prompt</summary><pre id="p-tailor" tabindex="0">/tailor:studio --slug repair-school Sprocket &amp; Solder. Use the facts below as the only source.
+
+# Sprocket &amp; Solder: content (an invented business)
+
+## Identity
+- Name: Sprocket &amp; Solder Repair School
+- Tagline: "It's not broken. You just haven't opened it yet."
+- One line: Evening and weekend courses that teach you to fix your own bike, toaster, lamp, jacket and phone.
+- Where: 2210 SE Alder Street (the old bus garage), Portland, Oregon 97214 (fictional address)
+
+## Audience and main action
+- Audience: adults who've never held a soldering iron; parents and teens (14+ with an adult); renters and people trying to throw less away.
+- Main action: "Pick a course" → timetable. Secondary: "Come to a free Fix Night first" (first Thursday of the month).
+
+## Navigation
+Courses, Timetable, Fix Night, Tool library, Teachers, Fees &amp; help paying, Visit
+
+## Courses (each in small groups, max 8; tools and parts included unless stated)
+- **Bike Basics** (4 evenings, Tue 6:30–9pm): flats, brakes, gears, chain, wheel true. Bring your bike. $180
+- **Small Appliances** (3 Saturdays, 10am–1pm): kettles, toasters, blenders, vacuums; how to open them safely, test, replace switches, elements and cords. Bring one broken thing. $165
+- **Lamps &amp; Wiring** (2 evenings, Wed 6:30–9pm): rewire a lamp, replace plugs and switches, use a multimeter. You leave with a working lamp. $95
+- **Phone Screens &amp; Batteries** (2 evenings, Thu 6:30–9pm): open, replace a screen or battery on common models; parts at cost (typically $25–$80). $120 + parts
+- **Mending** (3 evenings, Mon 6:30–8:30pm): darning, patches, zips, hems; sewing machine basics. $110
+- **Soldering from Zero** (1 Saturday, 10am–3pm): solder, desolder, fix a broken headphone cable, build a small circuit to take home. $85
+- Next starts (Winter 2027 term): Bike Basics Jan 12; Small Appliances Jan 16; Lamps Jan 20; Phones Jan 21; Mending Jan 11; Soldering Jan 24.
+
+## Fix Night (free)
+- First Thursday of every month, 6–9pm. Bring a broken thing; a volunteer fixer sits beside you and you fix it together. "We don't fix it for you. We fix it with you."
+- Pay what you like for parts.
+
+## Tool library
+- Members borrow tools (pipe wrench to oscilloscope) for a week. $40 a year; free for anyone who's taken a course in the last year.
+
+## Results (counted, as published)
+- Fix Nights since 2021: 2,860 items brought in, 2,041 working again when they left (71%), 412 "diagnosed with a plan", the rest "beyond us, honestly".
+- 1,350 students through courses since 2021.
+- Most fixed item at Fix Night: table lamps. Most heart-breaking: espresso machines ("we're working on it").
+
+## Proof
+- "I'd thrown away three toasters in five years. The fourth one has a new element and I put it there." Marisol G., Small Appliances
+- "My daughter and I took Bike Basics together. Now she fixes my flats and charges me a dollar." Derek H.
+- "I came to Fix Night with my grandmother's radio. It took two Fix Nights and a part from eBay. It plays." Yusuf A.
+- "The teacher said 'unplug it and wait' about forty times. I'll never forget it, which I think was the point." Kim T., Lamps &amp; Wiring
+
+## Teachers
+- Rosa Delgado, founder; appliance repair tech for 15 years. Teaches Small Appliances and Soldering.
+- Theo Banks, bike mechanic; teaches Bike Basics.
+- Ngozi Eze, tailor; teaches Mending.
+- Pham Linh, phone repair; ran a repair counter in a mall for eight years; teaches Phones.
+- 30 volunteer fixers at Fix Night.
+
+## Safety
+- No mains-voltage work on anything still plugged in. No microwaves (they hold a dangerous charge) and no gas appliances. All electrical work tested on our bench before it goes home.
+
+## Fees &amp; help paying
+- Sliding scale: pay 50%, 75% or 100% of the fee, no questions. Six free places each term for people on SNAP or OHP.
+- Refund up to 7 days before a course starts.
+
+## Visit
+- 2210 SE Alder Street, Portland, OR 97214. Bus lines 15 and 20; bike parking for 40.
+- Open for classes Mon–Thu 6–9pm, Sat 10am–3pm. Tool library pickup Sat 10am–1pm.
+- Phone: (503) 555-0182
+- Email: hello@sprocketandsolder.example
+- Courses: sprocketandsolder.example/courses
+- Step-free building; accessible restroom.
+
+## Voice
+"Things are made to be opened. The screws are there for a reason. Somewhere along the way we got told that 'no user-serviceable parts inside' meant 'you're not allowed'. It mostly means nobody showed you."
+
+"You won't fix everything. About one in four things that come to Fix Night are beyond us. But you'll know why, and that's worth something too."</pre></details></section>
+<p style="padding-top:22px">Like the Tailor design? <a href="../designs#repair-school">Copy its theme</a> and use it for your own business.</p><div class="next"><a class="btn" href="night-kitchen">Previous: Night kitchen</a><a class="btn" href="./">All ten</a><a class="btn" href="clinic">Next: Clinic</a></div></main>
+<footer><div class="in"><p>Tailor is a Claude Code plugin that designs and builds animated one-page websites.</p><ul><li><a href="../sites">Sites</a></li><li><a href="../designs">Designs</a></li><li><a href="../how-it-works">How it works</a></li><li><a href="../compare/">Compare</a></li><li><a href="../install">Install Tailor</a></li><li><a href="../#credits">Credits</a></li><li><a href="https://github.com/LogicHuddle/tailor">Tailor on GitHub</a></li></ul><small>The businesses in the example sites are invented.</small></div></footer>
+<script src="../assets/compare.js" defer></script></body></html>

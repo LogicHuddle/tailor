@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-copy="site.title">Pocketful Seed Library, Leeds: borrow a pocketful of seeds</title>
+<meta name="description" data-copy-content="site.description" content="A free seed library for Leeds gardeners, growers and windowsill-ers, run by volunteers since 2017.">
+<meta name="theme-color" content="#F5C21A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Gabarito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Shell. PHONE scene layout: (max-width:760px) and (max-aspect-ratio:1/1), (max-aspect-ratio:3/4). Short landscape: (max-height:520px) and (min-aspect-ratio:1/1). Everything else that is phone-sized: (max-width:760px). */
+:root{
+ --ground:#F5C21A;--ink:#1C2140;--ink-2:#3A3420;--ink-soft:#434A68;--accent:#5A1E6E;--accent-hover:#481658;--on-accent:#FFF6DC;--surface:#FFFFFF;--pale:#EAF0F4;--rain:#CFDDE7;--purple:#3D1450;--cream:#FFF6DC;--lilac:#D9C6E6;--navy:#1C2140;
+ --cloth-lit:#FFD84A;--lilac-deep:#CDB4DE;--field:#FAFCFD;--thread:#9A6C00;--seam:#A67A06;--seam-dark:#8A6100;--purple-dark:#1E0A28;
+ --display:"Gabarito","Trebuchet MS",sans-serif;--body:"Atkinson Hyperlegible Next","Verdana",sans-serif;
+ --gutter:clamp(20px,5vw,72px);--nav-h:64px;--lip:28px;--rise:14svh;--foot:calc(var(--rise) + var(--lip));
+ --ease:cubic-bezier(.16,1,.3,1);--ease-ui:cubic-bezier(.23,1,.32,1)}
+@media(max-width:760px){:root{--rise:10svh;--nav-h:60px}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){:root{--rise:10svh;--nav-h:48px}}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:calc(var(--nav-h) + 12px)}
+body{background:var(--ground);color:var(--ink);font:400 18px/1.5 var(--body);-webkit-text-size-adjust:100%}
+main{display:block}
+[data-section]{position:relative;scroll-margin-top:calc(-12px - var(--nav-h))}     /* a block lands with its top at the top of the screen, under the bar */
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+[tabindex="-1"]:focus-visible{outline-color:transparent}
+.skip{position:fixed;left:12px;top:-80px;z-index:40;background:var(--surface);color:var(--ink);padding:12px 16px;border-radius:8px}.skip:focus{top:12px}
+
+/* the one button, and its quiet partner on dark ground */
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);font:700 20px/1 var(--display);padding:19px 28px 20px;border:0;border-radius:12px;text-align:center;text-decoration:none;cursor:pointer;transition:transform 160ms var(--ease-ui),background-color 150ms ease}
+.btn:focus-visible{outline-color:var(--ink);border-radius:12px}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--ground);color:var(--ink)}.btn-dark:focus-visible{outline-color:var(--cream)}
+@media(hover:hover) and (pointer:fine){.btn:hover{background-color:var(--accent-hover)}.btn-dark:hover{background-color:var(--cloth-lit)}}
+
+/* joins. Still join first; script only adds the travel */
+.lip{border-radius:var(--lip) var(--lip) 0 0;margin-top:calc(-1 * var(--lip))}
+.rise{margin-top:calc(-1 * var(--rise))}
+.rise.lip{margin-top:calc(-1 * var(--foot))}
+.moves .widen{border-radius:0}
+.cover{--under:var(--purple-dark)}.cover.is-covering{background:var(--under)}.cover-foot{--under:var(--seam-dark)}     /* what the covered block steps back onto and dims toward */
+.moves .cover>.is-covered{position:sticky;top:var(--hold,0px);transform-origin:50% 100%}
+.moves .cover>.is-covered.is-past{position:relative;top:auto}     /* fully covered: let go, so nothing stays pinned behind the lower block */
+
+/* the bar: the same element at every width. It takes the ground of the section under it, so nothing shows through it */
+.bar{--bar:var(--ground);--bar-ink:var(--ink);position:fixed;z-index:20;inset:0 0 auto;height:var(--nav-h);display:flex;align-items:center;gap:20px;padding:0 var(--gutter);background:color-mix(in srgb,var(--bar),var(--bar-under,transparent) var(--bar-dim,0%));color:var(--bar-ink);font-weight:600;font-size:17px;transition:background-color .2s,color .2s}
+.bar[data-on=pale]{--bar:var(--pale)}.bar[data-on=rain]{--bar:var(--rain)}.bar[data-on=white]{--bar:var(--surface)}
+.bar[data-on=purple]{--bar:var(--purple);--bar-ink:var(--cream)}.bar[data-on=navy]{--bar:var(--navy);--bar-ink:var(--cream)}
+.bar.is-clear{background:transparent;transition:none}
+.bar a:not(.btn){color:inherit;text-decoration:none}
+.name{font:700 23px/44px var(--display);min-width:44px}
+.links{display:flex;align-items:center;gap:8px;flex:1}
+.links a:not(.btn){padding:0 8px;line-height:44px;min-width:44px;text-align:center;text-underline-offset:6px;text-decoration-thickness:2px}
+.links a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
+@media(hover:hover){.links a:not(.btn):hover{text-decoration:underline;text-decoration-thickness:2px}}
+.hours{margin-left:auto;white-space:nowrap;transform:translateX(172px);transition:transform .45s var(--ease) .15s}.has-cta .hours{transform:none;transition-delay:0s}
+.bar .bar-cta{flex:none;width:152px;font-size:18px;padding:13px 0 13px;visibility:hidden;opacity:0;transition:opacity .2s,visibility 0s .2s,background-color .15s}
+.has-cta .bar-cta{visibility:visible;opacity:1;transition:opacity .2s,background-color .15s}
+@media(min-width:1100px){.has-cta .bar-cta{transition:opacity .2s .24s,visibility 0s .24s,background-color .15s}}     /* the hours move out of the way first */
+.bar[data-on=purple] .bar-cta,.bar[data-on=navy] .bar-cta{background:var(--ground);color:var(--ink)}
+.menu-open,.menu-close,.links .menu-cta{display:none}
+.menu-open,.menu-close{appearance:none;border:0;background:none;color:inherit;width:48px;height:48px;padding:12px;cursor:pointer}
+.menu-open svg,.menu-close svg{display:block;width:24px;height:24px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;fill:none}
+.shade{display:none}
+@media(max-width:1099px){.hours{display:none}}
+@media(max-height:520px) and (min-width:761px){.bar{font-size:16px;gap:12px}.name{font-size:21px}.links{gap:0}.bar .bar-cta{padding:12px 0 14px}}
+@media(max-width:760px){
+ .bar{gap:4px;padding:0 8px 0 20px}.name{margin-right:auto}
+ .bar .bar-cta{width:134px;font-size:17px;padding:14px 0 15px}
+ .js .menu-open{display:block;flex:none}.js .menu-close{display:block;position:absolute;top:6px;right:8px}
+ .js .links{position:fixed;z-index:2;top:0;right:0;width:min(340px,88vw);height:100vh;height:100dvh;overflow-y:auto;flex-direction:column;align-items:stretch;gap:0;padding:72px 24px 24px;background:var(--surface);color:var(--ink);transform:none;opacity:1;transition:opacity 180ms var(--ease-ui),transform 260ms var(--ease-ui)}
+ .js .links:not(.is-open){opacity:0;transform:translateY(12px);visibility:hidden;transition:opacity 120ms var(--ease-ui),transform 120ms var(--ease-ui),visibility 0s 120ms}
+ .js .links a:not(.btn){text-align:left;font:700 26px/56px var(--display);padding:0;border-bottom:1px solid rgba(28,33,64,.2)}
+ .js .hours{display:block;margin:20px 0 0;transform:none}
+ .js .links .menu-cta{display:block;margin-top:auto}
+ .js .shade{display:block;position:fixed;z-index:1;inset:0;background:rgba(28,33,64,.5);opacity:0;visibility:hidden;transition:opacity 180ms,visibility 0s 180ms}
+ .js .links.is-open+.shade{opacity:1;visibility:visible;transition:opacity 180ms}
+ html:not(.js) .bar{position:absolute;height:auto;flex-wrap:wrap}html:not(.js) .links{flex-wrap:wrap;gap:0}
+}
+@media(prefers-reduced-motion:reduce){.btn:active{transform:none}.hours,.bar{transition:none}.js .links:not(.is-open){transform:none}}
+
+/* footer */
+.foot{position:relative;z-index:1;background:var(--navy);color:var(--cream);padding:clamp(56px,7vw,96px) var(--gutter) 40px}
+.foot a:not(.btn){color:inherit;display:inline-block;min-width:44px;line-height:44px;text-underline-offset:5px;text-decoration-thickness:1px}
+@media(hover:hover){.foot a:not(.btn):hover{text-decoration-thickness:3px}}
+.foot-top{display:grid;grid-template-columns:1.5fr 1.3fr 1fr;gap:40px clamp(28px,5vw,80px);align-items:start}
+.foot-name{font:700 clamp(36px,4.6vw,66px)/1 var(--display);letter-spacing:-.02em;margin-bottom:28px}
+.foot address{font-style:normal;max-width:30ch}.foot address p{margin-bottom:6px}
+.foot ul{list-style:none;padding:0;font:600 20px/1.3 var(--display)}
+.foot ul a:not(.btn){text-decoration:none}@media(hover:hover){.foot ul a:not(.btn):hover{text-decoration:underline;text-decoration-thickness:2px}}
+.foot-small{margin-top:clamp(40px,5vw,72px);padding-top:20px;border-top:1px solid rgba(255,246,220,.3);display:flex;flex-wrap:wrap;gap:4px 32px;font-size:16px;color:var(--lilac)}
+@media(max-width:760px){.foot-top{grid-template-columns:1fr;gap:28px}.foot-top .btn{display:block}.foot-name{margin-bottom:22px}}
+</style>
+<script>
+/* the shell: one loop, the Tailor hook, the glide, the join helpers, the slow-phone switch, the bar and the form links */
+(() => {
+  const root = document.documentElement, mq = matchMedia('(prefers-reduced-motion: reduce)'), fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const queue = [], state = { t: 0, dt: 0, vh: innerHeight, vw: innerWidth, nav: 64, dim: {} };
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  let slow = false, lite = false;
+  /* join values, once. Each join reads the scroll linearly: the scroll is the easing */
+  const JOIN = { rise: .14, risePhone: .10, from: 1, to: .45, radius: 28, dim: .5, back: .95 };
+  const narrow = () => state.vw <= 760 || (state.vh <= 520 && state.vw >= state.vh);
+  const rest = () => mq.matches || slow;                       // true: every scene shows its finished frame, every join its still join
+  const mark = () => root.classList.toggle('moves', !rest());  // set before first paint
+  root.classList.add('js'); mark();
+
+  /* where a block sits in the page with no move applied, so a move never feeds back into itself */
+  const topOf = el => { let y = 0; for (let e = el.classList.contains('is-covered') ? el.parentElement : el; e; e = e.offsetParent) y += e.offsetTop; return y; };
+
+  /* recipe J: the wheel sets a target, the loop moves the real scroll toward it */
+  const glide = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { glide.cur = glide.target = glide.wrote = scrollY; glide.moving = false; };
+  const setGlide = () => { glide.on = fine.matches && !rest(); follow(); removeEventListener('wheel', onWheel); if (glide.on) addEventListener('wheel', onWheel, { passive: false }); };     // a blocking listener only where it is used
+  const scrollsItself = e => { if (menuOpen()) return true; for (let n = e.target; n && n !== document.body && n.nodeType === 1; n = n.parentElement) { if (n.matches('dialog[open]')) return true;
+    if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY) && (e.deltaY < 0 ? n.scrollTop > 0 : n.scrollTop + n.clientHeight < n.scrollHeight - 1)) return true; } return false; };
+  const onWheel = e => {
+    if (!glide.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || scrollsItself(e)) return;
+    e.preventDefault();
+    if (!glide.moving) follow();
+    glide.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); glide.moving = true;
+  };
+  addEventListener('scroll', () => { if (Math.abs(scrollY - glide.wrote) > 1) follow(); }, { passive: true });
+  const change = () => { mark(); setGlide(); };
+  mq.addEventListener('change', change); fine.addEventListener('change', setGlide);
+
+  const Tailor = window.Tailor = {
+    state, JOIN, glide, clamp, topOf, narrow,
+    get calm() { return mq.matches; }, get slow() { return slow; }, get lite() { return lite; }, get rest() { return rest(); },
+    watching: false, settled: false,                            // the pocket sets these: it is on screen; its intro has ended and its sprites are made
+    add(m) { queue.push(m); return m; },
+    /* too slow. With a mouse: only the pocket gets cheaper. On a touch screen: finished frames and still joins for the rest of the visit */
+    drop() { if (slow) return; if (fine.matches) { lite = true; return; } slow = true; root.classList.add('is-slow'); change(); document.dispatchEvent(new CustomEvent('tailor:slow')); },
+    /* fn(p) with p 0 to 1 as el's top goes from `from` to `to` (shares of the screen height, 1 is the foot). fn(1) once at rest. Runs only when p changes */
+    scrub(el, fn, { from = 1, to = .3 } = {}) {
+      let p = 0, was = null;
+      return Tailor.add({ read() { p = rest() ? 1 : clamp((from - (topOf(el) - scrollY) / state.vh) / (from - to)); }, write() { if (p !== was) { was = p; fn(p); } } });
+    },
+    /* el is the lower block (an element or a selector): rise, widen, or cover (inside a .cover wrapper of only two blocks) */
+    join(target, move) {
+      let el = null, host = null, upper = null, top = 0, size = 0, was = '';
+      const inset = () => state.vw <= 760 ? 16 : clamp(state.vw * .05, 20, 72);
+      const clear = () => { el.style.translate = el.style.clipPath = ''; if (upper) { state.dim = {}; upper.style.scale = upper.style.opacity = ''; host.classList.remove('is-covering'); } };
+      const set = {
+        rise(p) { el.style.translate = p >= 1 ? '' : `0 ${((1 - p) * (narrow() ? JOIN.risePhone : JOIN.rise) * state.vh).toFixed(1)}px`; },
+        widen(p) { const r = ((1 - p) * JOIN.radius).toFixed(1); el.style.clipPath = p >= 1 ? '' : `inset(0 ${((1 - p) * inset()).toFixed(1)}px 0 round ${r}px ${r}px 0 0)`; },
+        cover(p) { state.dim[upper.dataset.ground] = p > 0 && p < 1 ? [p * (1 - JOIN.dim), getComputedStyle(host).getPropertyValue('--under')] : null; host.classList.toggle('is-covering', p > 0); upper.style.scale = p ? (1 - p * (1 - JOIN.back)).toFixed(4) : ''; upper.style.opacity = p ? (1 - p * (1 - JOIN.dim)).toFixed(3) : ''; } }[move];
+      return Tailor.add({
+        read() {
+          if (!el) { el = typeof target === 'string' ? document.querySelector(target) : target; if (!el) return;
+            if (move === 'cover') { host = el.closest('.cover'); upper = [...host.children].find(n => n !== el && n.matches('[data-section]')); if (!upper) { el = null; return; } } }
+          top = topOf(el) - scrollY;
+          if (upper) { size = upper.offsetHeight; upper.lift = Math.min(state.vh, el.offsetHeight); }
+        },
+        write() {
+          if (!el) return;
+          const off = rest() || (move === 'cover' && narrow());
+          if (upper) upper.classList.toggle('is-covered', !off);
+          if (off) { if (was !== 'off') { clear(); was = 'off'; } return; }
+          const end = move === 'widen' && !narrow() ? state.nav / state.vh : JOIN.to;
+          const p = move === 'cover' ? clamp((state.vh - top) / upper.lift) : clamp((JOIN.from - top / state.vh) / (JOIN.from - end));
+          const key = [p.toFixed(4), state.vw, state.vh, size].join(); if (key === was) return; was = key;
+          if (upper) upper.style.setProperty('--hold', Math.min(0, state.vh - size) + 'px');
+          if (upper) upper.classList.toggle('is-past', p >= 1 && el.offsetHeight >= state.vh);
+          set(p);
+        } });
+    },
+  };
+  setGlide();
+
+  /* the bar */
+  let bar, menu, openBtn, closeBtn, grounds, hero, first, chooser, theme;
+  const menuOpen = () => !!menu && menu.classList.contains('is-open');
+  const setMenu = (on, back = true) => {
+    if (!menu || on === menuOpen()) return;
+    menu.classList.toggle('is-open', on); openBtn.setAttribute('aria-expanded', on);
+    document.getElementById('main').inert = on; bar.querySelectorAll('.name,.bar-cta').forEach(e => { e.inert = on; });
+    if (on) closeBtn.focus(); else if (back) openBtn.focus({ preventScroll: true });
+  };
+  let look = '', ink = '';
+  Tailor.add({
+    read() {
+      if (!bar) return;
+      state.nav = bar.offsetHeight;
+      const y = state.nav / 2; let on = null, id = '';
+      for (const g of grounds) { const r = g.getBoundingClientRect(); if (r.top <= y && r.bottom > y) { on = g.dataset.ground; id = g.id; } }
+      const h = hero && hero.getBoundingClientRect(), clear = h && h.bottom >= state.vh - 1 && !mq.matches && !(state.vh <= 520 && state.vw >= state.vh);
+      const c = chooser && chooser.getBoundingClientRect(), choosing = c && c.top < state.vh && c.bottom > state.nav;     // the chooser has its own button
+      const cta = !choosing && (!first || first.getBoundingClientRect().bottom < state.nav || !!first.closest('.stop.is-off'));
+      const d = state.dim[on]; look = [on || 'yellow', clear ? 1 : 0, cta ? 1 : 0, id, d ? (d[0] * 100).toFixed(1) + '%' : '0%', d ? d[1] : ''].join();     // the bar dims with the block it sits on
+    },
+    write() {
+      if (!bar || look === ink) return; ink = look;
+      const [on, clear, cta, id, dim, under] = look.split(','); bar.style.setProperty('--bar-dim', dim); if (under) bar.style.setProperty('--bar-under', under);
+      bar.dataset.on = on; bar.classList.toggle('is-clear', clear === '1'); bar.classList.toggle('has-cta', cta === '1');
+      menu.querySelectorAll('a:not(.btn)').forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+      theme.content = getComputedStyle(root).getPropertyValue({ pale: '--pale', rain: '--rain', white: '--surface', purple: '--purple', navy: '--navy' }[on] || '--ground').trim();
+    } });
+
+  /* links inside the page land on the block's resting place, and data-ask fills the form in #ask */
+  const go = (id, push) => {
+    const el = document.getElementById(id); if (!el) return false;
+    const y = id === 'main' ? 0 : topOf(el) - (el.matches('[data-section]') ? 0 : state.nav + 12);
+    if (push) history.pushState(null, '', '#' + id);
+    scrollTo(0, y); follow();
+    if (!el.matches('a,button,input,select,textarea,[tabindex]')) el.tabIndex = -1;
+    el.focus({ preventScroll: true }); return true;
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    setMenu(false, false);
+    if (!go(a.hash.slice(1), true)) return;
+    e.preventDefault();
+    if (a.dataset.ask == null) return;
+    const reason = document.getElementById('ask-reason'), text = document.getElementById('ask-message');
+    if (reason) { reason.value = a.dataset.ask; reason.dispatchEvent(new Event('change', { bubbles: true })); reason.focus({ preventScroll: true }); }
+    if (text && (!text.value || text.value === text.dataset.filled)) { text.value = text.dataset.filled = a.dataset.askMessage || ''; text.dispatchEvent(new Event('input', { bubbles: true })); }
+  });
+  const ready = () => {
+    bar = document.querySelector('.bar'); menu = document.getElementById('menu'); openBtn = bar.querySelector('.menu-open'); closeBtn = menu.querySelector('.menu-close');
+    grounds = [...document.querySelectorAll('[data-ground]')]; hero = document.querySelector('[data-signature]'); first = document.querySelector('[data-action="primary"]'); chooser = document.getElementById('borrow'); theme = document.querySelector('meta[name="theme-color"]');
+    openBtn.addEventListener('click', () => setMenu(true)); closeBtn.addEventListener('click', () => setMenu(false)); bar.querySelector('.shade').addEventListener('click', () => setMenu(false));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen()) setMenu(false); });
+    matchMedia('(max-width:760px)').addEventListener('change', () => setMenu(false, false));
+  };
+  if (document.readyState !== 'loading') ready(); else document.addEventListener('DOMContentLoaded', ready);
+  const landed = () => { if (location.hash.length > 1) go(location.hash.slice(1), false); state.loaded = performance.now(); };
+  if (document.readyState === 'complete') landed(); else addEventListener('load', landed);
+  Tailor.join('.foot', 'cover');
+
+  /* the slow switch: three windows in a row, each averaging over 40 ms a frame, while the page scrolls over the pocket. A window is 20 frames or 800 ms */
+  let last = performance.now(), n = 0, sum = 0, bad = 0, from = 0, since = 0;
+  const pace = gap => {
+    if (slow || lite || mq.matches || !Tailor.watching || !Tailor.settled || !state.loaded) { n = sum = bad = since = 0; return; }
+    since += gap; const y = scrollY, still = y === from; from = y;
+    if (since < 400 || still || gap > 250) return;              // a rest says nothing, and a gap this long is a stall or a capture, not the pace
+    sum += gap; n++;
+    if (sum > 800) { n = sum = 0; if (++bad === 3) Tailor.drop(); } else if (n === 20) n = sum = bad = 0;
+  };
+  const frame = now => {
+    const gap = now - last; last = now; state.dt = Math.min(.05, Math.max(0, gap / 1000)); state.t += state.dt; state.vh = innerHeight; state.vw = innerWidth;
+    pace(gap);
+    if (gap > 250) follow();
+    if (glide.moving) {
+      glide.target = clamp(glide.target, 0, root.scrollHeight - innerHeight);
+      glide.cur += (glide.target - glide.cur) * (1 - Math.exp(-7 * state.dt));
+      if (Math.abs(glide.target - glide.cur) < .5) { glide.cur = glide.target; glide.moving = false; }
+      scrollTo(0, glide.cur); glide.wrote = glide.cur;
+    }
+    for (const m of queue) if (m.read) m.read();
+    for (const m of queue) if (m.write) m.write();
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+})();
+</script></head><body>
+<a class="skip" href="#main" data-copy="site.skip">Skip to the content</a>
+<header class="bar" data-on="yellow">
+<a class="name" href="#main" data-copy="site.name">Pocketful</a>
+<nav class="links" id="menu" data-nav data-copy-aria-label="site.nav_label" aria-label="Main">
+<button class="menu-close" type="button" data-copy-aria-label="site.menu_close" aria-label="Close the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<a href="#leeds" data-copy="site.nav_leeds">Leeds-grown</a><a href="#return" data-copy="site.nav_return">Return</a><a href="#visit" data-copy="site.nav_visit">Visit</a><a href="#help" data-copy="site.nav_help">Help</a>
+<p class="hours" data-copy="site.nav_hours">Saturdays 10am–1pm</p>
+<a class="btn menu-cta" href="#borrow" data-copy="site.menu_action">Borrow seeds</a>
+</nav><div class="shade"></div>
+<a class="btn bar-cta" href="#borrow" data-copy="site.nav_action">Borrow seeds</a>
+<button class="menu-open" type="button" aria-controls="menu" aria-expanded="false" data-copy-aria-label="site.menu_open" aria-label="Open the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
+</header>
+<main id="main">
+<!-- section:pocket -->
+<style>
+/* no script and reduced motion: a normal-height section, the pocket beside the first words, the other stops under it */
+.pocket{position:relative;background:var(--ground)}
+.pocket canvas,.pocket .still{position:absolute;left:0;top:0;width:100%;height:min(100svh,86vw)}
+.pocket .still{object-fit:cover;object-position:72% 100%}.pocket .still.phone{display:none}.js .pocket .still{display:none}
+.pocket h1,.pocket h2{font:700 clamp(40px,min(5.3vw,9vh),82px)/.98 var(--display);letter-spacing:-.025em;text-wrap:balance}
+.pocket h1 span{display:block}.pocket h1 span+span{margin-top:.18em}
+.pocket h2{font-size:clamp(34px,min(4.4vw,8vh),66px)}
+.pocket p{margin-top:26px;font-size:clamp(18px,1.45vw,21px);max-width:33ch}.pocket .btn{margin-top:30px}
+.stops{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:56px clamp(28px,4vw,64px);padding:0 var(--gutter) 96px}
+.stop:first-child{grid-column:1/-1;width:min(39vw,570px);min-height:min(100svh,86vw);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-top:60px}
+.stop:not(:first-child) h2{font-size:clamp(28px,2.6vw,38px)}
+.steps{display:none}
+/* pinned: 2.7 screens of travel on a track of 3.7 */
+.pocket.is-live:not(.is-calm){height:370vh;height:370svh}
+.is-live:not(.is-calm) .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;will-change:transform}
+.is-live:not(.is-calm) .stops{display:block;padding:0;position:static}
+.is-live:not(.is-calm) canvas{will-change:transform}.is-live:not(.is-calm) .stop{will-change:opacity}     /* own layers: a new frame or a fade never repaints its neighbours */
+.is-live:not(.is-calm) .stop{position:absolute;z-index:1;left:var(--gutter);top:50%;transform:translateY(-50%);width:min(39vw,570px);min-height:0;padding:0;display:block}
+.is-live:not(.is-calm) .stop:not(:first-child) h2{font-size:clamp(34px,min(4.4vw,8vh),66px)}
+.moves .is-live:not(.is-calm) .stop{transition:opacity 200ms ease}.moves .is-live:not(.is-calm) .stop.is-off{transition-duration:120ms}
+.stop.is-off{pointer-events:none}     /* out of view by opacity alone, so a screen reader still reads every stop in order */
+.is-live:not(.is-calm) .steps{display:flex;position:absolute;z-index:2;left:calc(var(--gutter) - 10px);bottom:36px;gap:4px}
+.steps button{appearance:none;border:0;background:none;color:var(--ink);font:600 16px/1 var(--body);min-width:52px;height:44px;padding:0 10px;cursor:pointer;position:relative}
+.steps button::after{content:"";position:absolute;left:10px;right:10px;bottom:7px;height:3px;border-radius:2px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
+.steps button:hover::after{transform:scaleX(.35)}.steps button[aria-current]::after{transform:scaleX(1)}
+/* short landscape: the drawing starts under the bar, so nothing is ever drawn beneath it */
+@media(max-height:520px) and (min-aspect-ratio:1/1){
+ .pocket canvas,.pocket .still{top:var(--nav-h);height:calc(100svh - var(--nav-h))}
+ .pocket h1,.pocket h2,.is-live:not(.is-calm) .stop:not(:first-child) h2{font-size:30px}.pocket p{margin-top:10px;font-size:16px;line-height:1.35}.pocket .btn{margin-top:14px;padding:13px 22px 14px;font-size:18px}
+ .is-live:not(.is-calm) .stop{top:calc(50% - 8px)}.is-live:not(.is-calm) .steps{bottom:28px}
+}
+@media(max-width:760px) and (max-aspect-ratio:1/1),(max-aspect-ratio:3/4){
+ .pocket canvas,.pocket .still{top:0;height:max(56svh,88vw)}html:not(.js) .pocket .still.wide{display:none}html:not(.js) .pocket .still.phone{display:block;object-position:50% 100%}
+ .pocket h1,.pocket h2,.stop:not(:first-child) h2,.is-live:not(.is-calm) .stop:not(:first-child) h2{font-size:clamp(28px,9.4vw,64px)}.pocket h1 span+span{margin-top:.06em}
+ .pocket p{margin-top:10px;font-size:17px;line-height:1.4;max-width:44ch}.pocket .btn{margin-top:14px;padding:16px 20px 17px;text-align:center;display:block}
+ .stops{grid-template-columns:1fr;gap:44px;padding-bottom:64px}.stop:first-child{width:auto;min-height:0;display:block;padding-top:calc(max(56svh,88vw) + 6px)}
+ .is-live:not(.is-calm) .stop{top:calc(max(56svh,88vw) + 6px);transform:none;left:20px;right:20px;width:auto}
+ .is-live:not(.is-calm) .steps{left:10px;right:10px;bottom:30px;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){.steps button::after{transition:none}}
+</style>
+<section class="pocket" id="pocket" data-section="pocket" data-ground="yellow" data-signature>
+<div class="stage">
+<canvas role="img" data-copy-aria-label="pocket.canvas_label" aria-label="A drawing of a yellow raincoat pocket with seed packets standing in it. The middle one is the Harehills Purple bean, with a label for variety, year and where it was grown."></canvas>
+<img class="still wide" src="assets/pocket-wide.png" width="1440" height="900" loading="lazy" alt=""><img class="still phone" src="assets/pocket-phone.png" width="488" height="591" loading="lazy" alt="">
+<div class="stops">
+<div class="stop"><h1 data-copy="pocket.title"><span>Borrow a pocketful.</span> <span>Bring back a pocketful.</span></h1>
+<p data-copy="pocket.lead">A free seed library for Leeds gardeners, growers and windowsill-ers, run by volunteers since 2017.</p><a class="btn" href="#borrow" data-action="primary" data-copy="pocket.action">Borrow seeds</a></div>
+<div class="stop"><h2 data-copy="pocket.jamaica_title">It came from Jamaica in a pocket</h2>
+<p data-copy="pocket.jamaica_text">It came in 1962 with a grandmother who never wrote its name down. Her grandson brought 12 beans to our first swap.</p></div>
+<div class="stop"><h2 data-copy="pocket.since_title">64 households have grown it since</h2>
+<p data-copy="pocket.since_text">We call it ‘Harehills Purple’. Grown and returned by 64 households since.</p></div>
+<div class="stop"><h2 data-copy="pocket.return_title">Bring back any amount</h2>
+<p data-copy="pocket.return_text">Label it with the variety, the year and where you grew it.</p><a class="btn" href="#borrow" data-copy="pocket.return_action">Borrow seeds</a></div>
+</div>
+<div class="steps" role="group" data-copy-aria-label="pocket.steps_label" aria-label="The bean’s story"><button type="button" data-copy="pocket.step_borrow">The pocket</button><button type="button" data-copy="pocket.step_1962">1962</button><button type="button" data-copy="pocket.step_since">Since</button><button type="button" data-copy="pocket.step_return">The label</button></div>
+</div>
+</section>
+<script>
+/* tailor-kit draw v1 */
+// The drawing kit for a drawn object (playbook/motion/drawn-object.md). TailorDraw(ctx) returns K: the gallery's tuned
+// helpers bound to one canvas context. A scene draws in its own units: 0,0 is where the object stands, up is minus.
+// K.frame(t, live) sets the t that s(), land() and steam() read; K.stage(opts, draw) lays the scene out and runs draw.
+// No fonts, no palette, no words: colours come from the design's tokens through the scene.
+window.TailorDraw = function (ctx) {
+  const g = ctx;
+  let t = 0, live = 0;
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k, TAU = Math.PI * 2;
+  const ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+  const s = (a, b) => ss(a, b, t);
+  const land = (a, b) => { const x = clamp((t - a) / (b - a)); return 1 - Math.pow(1 - x, 3); };          // quick start, gentle stop
+  const rnd = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+  const n1 = x => { const i = Math.floor(x), f = x - i; return mix(rnd(i), rnd(i + 1), f * f * (3 - 2 * f)) * 2 - 1; };
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mixc = (a, b, k) => { const A = rgb(a), B = rgb(b); return '#' + A.map((v, i) => Math.round(mix(v, B[i], clamp(k))).toString(16).padStart(2, '0')).join(''); };
+  const sh = (c, f) => f > 1 ? mixc(c, '#ffffff', f - 1) : mixc('#000000', c, f);
+  const al = (c, a) => `rgba(${rgb(c)},${a})`;
+  const L = (x0, y0, x1, y1, ...c) => { const q = g.createLinearGradient(x0, y0, x1, y1); c.forEach((v, i) => Array.isArray(v) ? q.addColorStop(...v) : q.addColorStop(i / (c.length - 1), v)); return q; };
+  const Rad = (x, y, r, ...c) => { const q = g.createRadialGradient(x, y, 0, x, y, r); c.forEach((v, i) => Array.isArray(v) ? q.addColorStop(...v) : q.addColorStop(i / (c.length - 1), v)); return q; };
+  const paint = (f, st, lw = 1) => { if (f) { g.fillStyle = f; g.fill(); } if (st) { g.strokeStyle = st; g.lineWidth = lw; g.stroke(); } };
+  const P = (p, f, st, lw) => { g.beginPath(); p.forEach(q => g.lineTo(q[0], q[1])); g.closePath(); paint(f, st, lw); };
+  const Ln = (p, st, lw = 2) => { g.beginPath(); p.forEach(q => g.lineTo(q[0], q[1])); g.strokeStyle = st; g.lineWidth = lw; g.stroke(); };
+  const El = (x, y, rx, ry, f, st, lw, rot = 0) => { g.beginPath(); g.ellipse(x, y, Math.max(0, rx), Math.max(0, ry), rot, 0, TAU); paint(f, st, lw); };
+  const RR = (x, y, w, h, r, f, st, lw) => { g.beginPath(); g.roundRect(x, y, w, h, r); paint(f, st, lw); };
+  const D = (d, f, st, lw) => { const p = new Path2D(d); if (f) { g.fillStyle = f; g.fill(p); } if (st) { g.strokeStyle = st; g.lineWidth = lw || 1; g.stroke(p); } };
+  const Tx = (str, x, y, font, f, align = 'center') => { g.font = font; g.textAlign = align; g.fillStyle = f; g.fillText(str, x, y); };
+  const at = (x, y, rot, k, fn) => { g.save(); g.translate(x, y); g.rotate(rot); g.scale(k, k); fn(); g.restore(); };
+  const fade = (a, fn) => { if (a <= .003) return; g.save(); g.globalAlpha *= clamp(a); fn(); g.restore(); };
+  const soft = (x, y, rx, ry, a, c = '#000000') => { g.save(); g.translate(x, y); g.scale(1, ry / rx); El(0, 0, rx, rx, Rad(0, 0, rx, [0, al(c, a)], [.5, al(c, a * .65)], [1, al(c, 0)])); g.restore(); };
+  const glow = (x, y, r, c, a) => { if (a > 0) El(x, y, r, r, Rad(x, y, r, [0, al(c, a)], [.4, al(c, a * .35)], [1, al(c, 0)])); };
+  const steam = (x, y, a, hi = 220, c = '#ffffff') => { for (let j = 0; j < 9; j++) { const u = (live * .16 + j / 9) % 1; glow(x + (j % 3 - 1) * 42 + 46 * u * n1(live * .3 + j * 7), y - u * hi, 26 + 48 * u, c, a * .3 * Math.sin(u * Math.PI)); } };
+  // isometric solids: x runs right-down, y runs left-down, z is up
+  const I = (x, y, z = 0) => [(x - y) * .866, (x + y) * .5 - z];
+  const box = (x, y, z, w, d, h, c, a) => { const [T, Lf, Rt] = Array.isArray(c) ? c : [sh(c, 1.25), c, sh(c, .72)];
+    P([I(x, y + d, z), I(x + w, y + d, z), I(x + w, y + d, z + h), I(x, y + d, z + h)], Lf, Lf, .6);
+    P([I(x + w, y, z), I(x + w, y + d, z), I(x + w, y + d, z + h), I(x + w, y, z + h)], Rt, Rt, .6);
+    P([I(x, y, z + h), I(x + w, y, z + h), I(x + w, y + d, z + h), I(x, y + d, z + h)], T, T, .6); };
+  const faceL = (x, y, z, w, h, f, st, lw) => P([I(x, y, z), I(x + w, y, z), I(x + w, y, z + h), I(x, y, z + h)], f, st, lw);   // faces left-down
+  const faceR = (x, y, z, d, h, f, st, lw) => P([I(x, y, z), I(x, y + d, z), I(x, y + d, z + h), I(x, y, z + h)], f, st, lw);   // faces right-down
+  const floor = (x, y, w, d, f, st, lw, z = 0) => P([I(x, y, z), I(x + w, y, z), I(x + w, y + d, z), I(x, y + d, z)], f, st, lw);
+
+  // The start of every frame, as the gallery's drawScene began: t clamped, a clean transform, alpha and round joins.
+  const frame = (time, clock = 0) => { t = clamp(time); live = clock; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.lineJoin = g.lineCap = 'round'; };
+
+  // The gallery's drawScene layout, same numbers. sky and ground are colour lists (or functions that return one);
+  // bg(w, h, cx, base, S, gy) paints behind in pixels; draw({ left, right }, K) runs in object units.
+  // When sky and ground are lists (not functions of t), the wall, light and floor don't change with t: they are drawn
+  // once per size and layout to two layers and copied in each frame, with bg still painted between them every frame.
+  let held = null;
+  const layer = (w, h, fn) => { const c = g.canvas.ownerDocument.createElement('canvas'); c.width = w; c.height = Math.max(1, h); fn(c.getContext('2d')); return c; };
+  const stage = ({ w, h, phone, side = .72, flat, sky, ground, dark, bg }, draw) => {
+    const cx = phone ? w / 2 : w * side, base = h * (flat ? (phone ? .95 : .9) : (phone ? .88 : .85)), S = Math.min(h * (phone ? .00136 : .00126), w * (phone ? .94 : .46) / 660), gy = base - 62 * S;
+    const wall = (c, sk) => { c.fillStyle = L(0, 0, 0, ground ? gy : h, ...sk); c.fillRect(0, 0, w, h);
+      if (!dark) { c.fillStyle = Rad(cx, base - 300 * S, 620 * S, [0, 'rgba(255,255,255,.26)'], [1, 'rgba(255,255,255,0)']); c.fillRect(0, 0, w, h); } };
+    if (typeof sky !== 'function' && typeof ground !== 'function' && g.canvas?.ownerDocument) {
+      const key = [w, h, phone, side, flat, dark, JSON.stringify(sky), JSON.stringify(ground ?? null)].join('|'), top = Math.floor(gy);
+      if (!held || held.key !== key) held = { key, top, back: layer(w, h, c => wall(c, sky)),
+        floor: ground && layer(w, h - top, c => { c.translate(0, -top); c.fillStyle = L(0, gy, 0, h, ...ground); c.fillRect(0, gy, w, h); }) };
+      g.drawImage(held.back, 0, 0);
+      if (bg) bg(w, h, cx, base, S, gy);
+      if (held.floor) g.drawImage(held.floor, 0, held.top);
+    } else {
+      wall(g, typeof sky === 'function' ? sky() : sky);
+      if (bg) bg(w, h, cx, base, S, gy);
+      if (ground) { const gr = typeof ground === 'function' ? ground() : ground; g.fillStyle = L(0, gy, 0, h, ...gr); g.fillRect(0, gy, w, h); }
+    }
+    g.setTransform(S, 0, 0, S, cx, base); g.save(); draw({ left: -cx / S, right: (w - cx) / S }, K); g.restore();
+  };
+
+  const K = { g, clamp, mix, TAU, ss, s, land, rnd, n1, rgb, mixc, sh, al, L, Rad, paint, P, Ln, El, RR, D, Tx, at, fade, soft, glow, steam, I, box, faceL, faceR, floor, frame, stage,
+    get t() { return t; }, get live() { return live; } };
+  return K;
+};
+
+/* tailor-kit stops v1, changed for this site where a line says SITE: cheaper frames, the slow-phone stills, the packet's way home, jumps painted at once */
+// The stops driver for a drawn object: the object stays pinned and changes over n scroll stops while the words beside
+// it change. It joins the shell's one loop (Tailor.add) and never calls requestAnimationFrame itself. Needs draw.js.
+//   TailorStops({ section, canvas, stops, buttons, t, scene, side, stills })
+// scene is gallery-style: { sky, ground, flat, dark, bg, draw }. The kit's stage always paints the wall (sky), the light
+// pool (unless dark), bg and the floor (ground), and sizes and places the object; a scene with no sky gets a plain wall
+// from the background behind the canvas, a little lighter at the top. __hero.ground says whether it gave sky and ground (or sky and flat);
+// __hero.bare(t, live) paints the stage at t with no object (still.mjs measures the object against it).
+// Without script the stills show and the canvas is hidden; the driver adds is-live. Under reduced motion (read live
+// from matchMedia each frame) it adds is-calm, draws the last stop once and leaves the stops to the page's CSS.
+// SITE: there is no idle motion, so live is always 0; a frame where nothing moved is not painted again.
+// A scene gets its helpers by destructuring K at the top of draw, once per frame (t and live are read then):
+//   draw({ left, right }, K) { const { g, t, live, s, land, P, El, soft, glow, steam, box, I } = K; ... }
+window.TailorStops = function (o) {
+  const sec = o.section, cv = o.canvas, stops = [...o.stops], btn = o.buttons ? [...o.buttons] : [], T = o.t, n = stops.length;
+  const side = o.side ?? .72, sc = o.scene, K = TailorDraw(cv.getContext('2d')), mq = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = K.clamp, ss = K.ss, mix = K.mix;
+  const small = matchMedia('(max-width:760px), (max-aspect-ratio:3/4), (max-height:520px)');     // SITE
+  let on = false, shown = null, cur = -1, held = false, calm = null, drawn = '', last = 0, rect = null, ih = innerHeight;
+  let paints = 0;
+  const wall = (() => {     // the first background behind the canvas that shows, as #rrggbb (any CSS colour form)
+    const q = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    for (let e = cv.parentElement; e; e = e.parentElement) {
+      q.clearRect(0, 0, 1, 1); q.fillStyle = 'transparent'; q.fillStyle = getComputedStyle(e).backgroundColor; q.fillRect(0, 0, 1, 1);
+      const d = q.getImageData(0, 0, 1, 1).data; if (d[3] > 200) return '#' + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, '0')).join('');
+    }
+    return '#ffffff';
+  })();
+  const sky = sc.sky ?? [K.mixc(wall, '#ffffff', .1), wall];
+
+  const fit = () => { const r = cv.getBoundingClientRect(), d = Math.min(Tailor.lite ? 1 : small.matches ? 1.25 : 1.5, devicePixelRatio || 1) /* SITE */, w = Math.round(r.width * d), h = Math.round(r.height * d); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } };
+  const paint = (tt, live, draw = sc.draw) => {
+    fit(); paints++; const w = cv.width, h = cv.height, phone = w < h * 1.15; K.frame(tt, live);
+    const coat = sc.coat;     // SITE: once the wall and the coat are cached together, one copy replaces the kit's two
+    if (coat && coat.width === w && coat.height === h) { K.g.drawImage(coat, 0, 0); const [S, cx, base] = coat.at; K.g.setTransform(S, 0, 0, S, cx, base); K.g.save(); draw({ left: -cx / S, right: (w - cx) / S }, K); K.g.restore(); return; }
+    K.stage({ w, h, phone, side, flat: sc.flat, sky, ground: sc.ground, dark: sc.dark, bg: sc.bg }, draw);
+  };
+  // 0 to n-1: whole numbers are the stops. The object rests at each stop and changes between them.
+  const progress = () => clamp(-rect.top / Math.max(1, (rect.height - ih) * .95)) * (n - 1);
+  const place = v => { const i = Math.max(0, Math.min(n - 2, Math.floor(v))), f = v - i; return { i, f, t: n < 2 ? T[0] : mix(T[i], T[i + 1], ss(.26, .76, f)) }; };     // SITE: short ramps, long rests
+  const off = (el, is) => { if (is === el.classList.contains('is-off')) return; el.classList.toggle('is-off', is); el.querySelectorAll('a').forEach(a => { if (is) a.tabIndex = -1; else a.removeAttribute('tabindex'); }); };     // SITE
+  const words = v => {
+    const now = Math.round(v);
+    stops.forEach((el, k) => { const a = n < 2 || k === now ? 1 : 0; if (el.a === a) return; el.a = a; el.style.opacity = a; off(el, !a); });     // SITE: halfway through a change the words hand over in one short CSS fade, so the column is never empty and never rests on two sets
+    const c = now; if (c !== cur) { cur = c; btn.forEach((b, k) => k === c ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); }
+  };
+  const plain = () => { stops.forEach(el => { el.a = null; el.style.opacity = ''; off(el, false); }); };
+
+  sec.classList.add('is-live');
+  if (!mq.matches) { rect = sec.getBoundingClientRect(); words(progress()); }     // no frame with every stop showing
+  for (const im of [o.stills?.wide, o.stills?.phone]) if (im) im.hidden = true;
+  btn.forEach((b, k) => b.addEventListener('click', () => { const r = sec.getBoundingClientRect(); scrollTo({ top: r.top + scrollY + (r.height - innerHeight) * .95 * k / Math.max(1, n - 1), behavior: Tailor.rest ? 'auto' : 'smooth' }); }));
+
+  /* SITE: on screen is read from the position each frame, so an instant jump paints in the frame it lands */
+  const step = () => {
+      const now = performance.now(), dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+      const c = mq.matches;
+      if (c !== calm) { calm = c; sec.classList.toggle('is-calm', c); shown = null; drawn = ''; cur = -1; if (c) { plain(); btn.forEach((b, k) => k === n - 1 ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); } else words(progress()); }
+      if (held) return;
+      if (!on) { if (cv.width > 1 && (rect.bottom < -2 * ih || rect.top > 3 * ih)) { cv.width = cv.height = 1; drawn = ''; } shown = null; return; }
+      fit(); const size = cv.width + 'x' + cv.height + ':';
+      if (calm) { const key = size + 'calm'; if (key !== drawn) { sc.tuck = 0; paint(T[n - 1], 0); drawn = key; } return; }
+      const want = progress(), slow = Tailor.slow;
+      shown = slow || Tailor.lite || shown === null || Tailor.glide.moving || Math.abs(want - shown) > 1.2 || Math.abs(want - shown) < 1e-3 ? want : shown + (want - shown) * (1 - Math.exp(-9 * dt));
+      const tt = slow ? T[Math.round(shown)] : place(shown).t, tuck = slow ? (home > .5 ? 1 : 0) : home;     // slow: four still frames, each drawn once
+      const key = size + tt.toFixed(4) + ':' + tuck.toFixed(3) + ':' + sc.intro.toFixed(3);
+      if (key !== drawn) { sc.tuck = tuck; paint(tt, 0); drawn = key; }
+      words(shown);     // slow: words and picture change in the same frame
+  };
+  const look = () => {
+    rect = sec.getBoundingClientRect(); ih = innerHeight; on = rect.bottom > -.3 * ih && rect.top < 1.3 * ih; Tailor.watching = rect.bottom > 0 && rect.top < ih;
+    const gone = (ih - rect.bottom) / ih; home = small.matches ? ss(.02, .24, gone) : ss(.06, .40, gone);     // the labelled packet slides down as the pin lets go
+  };
+  let home = 0;
+  Tailor.add({ read: look, write: step });
+  look(); step();     // the first frame, before the page is painted
+
+  window.__hero = { kit: 'stops v1', stops: T, ground: !!(sc.sky && (sc.ground || sc.flat)), draw(tt) { held = true; sc.tuck = 0; paint(tt, 0); }, bare(tt) { held = true; paint(tt, 0, () => {}); }, hold(v) { held = !!v; if (!held) drawn = ''; }, get paints() { return paints; } };
+};
+/* Tailor.seeds: every bean, packet and pocket on this page. Each is drawn once per size into its own small canvas (a sprite) and stamped.
+   z is device pixels per unit. A packet is 114 units wide and 224 tall, a bean 30, a mini 32 by 46, the pocket 520 by 392. */
+const COAT = { hi: '#FFD84A', mid: '#F5C21A', lo: '#DDA60C', seam: '#B98704', ink: '#1C2140', bean: '#5A1E6E', paper: '#FFFDF6' };
+const BEAN = ['#8E4FA3', COAT.bean, '#3B1249'], GREEN = '#3F6B2C';
+Tailor.seeds = (() => {
+  /* n: the lines on the packet, c: its panel, k: the picture, x: the picture's colours */
+  const cat = {
+    purple: { n: ['Harehills', 'Purple'], c: '#D9C6E6', k: 'bean', x: BEAN },
+    okonjo: { n: ['Mrs Okonjo’s', 'Runner'], c: '#C9DCEB', k: 'runner' },
+    borlotti: { n: ['Borlotti'], c: '#E9D3C4', k: 'bean', x: ['#FFF3E4', '#EBCDB5', '#C99B83'], fleck: '#A5304A' },
+    cherry: { n: ['Chapeltown', 'Cherry'], c: '#F6C3B8', k: 'tomato' },
+    plenty: { n: ['Sub-Arctic', 'Plenty'], c: '#CFE3EC', k: 'tomato' },
+    callaloo: { n: ['Callaloo'], c: '#EBC0D6', k: 'leaf', x: ['#4D7C3A', '#A62562', '#F1C9DB'] },
+    methi: { n: ['Methi'], c: '#E4EBB8', k: 'leaf', x: ['#5F9440', '#83B457', '#E9F3C9'] },
+    kale: { n: ['Kale', '‘Leeds Red’'], c: '#E3CBD6', k: 'leaf', x: ['#6B2A4E', '#8F3F66', '#E9A9C4'] },
+    chard: { n: ['Chard'], c: '#F7DDA4', k: 'leaf', x: ['#2F6636', '#43834A', '#E8442F'] },
+    crown: { n: ['Kirkstall', 'Crown'], c: '#C8DDD0', k: 'squash' },
+    calendula: { n: ['Calendula'], c: '#CFE0EE', k: 'flower', x: ['#F0871F', '#7A3B0C'] },
+    cornflower: { n: ['Cornflower'], c: '#F6E3B0', k: 'flower', x: ['#3560C0', '#1C2F70'] },
+    phacelia: { n: ['Phacelia'], c: '#DDE9C6', k: 'flower', x: ['#8A7BCB', '#4B3C93'] },
+    roundhay: { n: ['Roundhay', 'Hot'], c: '#FBE0A0', k: 'chilli' },
+  };
+  const store = new Map();
+  const make = (name, [x0, y0, x1, y1], z, fn) => {
+    const id = name + '@' + z.toFixed(3); let c = store.get(id); if (c) return c;
+    c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil((x1 - x0) * z)); c.height = Math.max(1, Math.ceil((y1 - y0) * z));
+    const K = TailorDraw(c.getContext('2d')); K.frame(0); K.g.setTransform(z, 0, 0, z, -x0 * z, -y0 * z); fn(K);
+    c.box = [x0, y0, c.width / z, c.height / z]; if (store.size > 140) store.delete(store.keys().next().value); store.set(id, c); return c;
+  };
+  const stamp = (g, c, x = 0, y = 0, rot = 0, k = 1, a = 1) => { if (a <= .003) return; g.save(); if (a < 1) g.globalAlpha *= a; g.translate(x, y); if (rot) g.rotate(rot); if (k !== 1) g.scale(k, k); g.drawImage(c, c.box[0], c.box[1], c.box[2], c.box[3]); g.restore(); };
+
+  const beanIn = (Q, x, y, r, k, tone = BEAN, shade = '#6B4A00', fleck) => Q.at(x, y, r, k, () => {
+    if (shade) Q.soft(2, 7, 17, 9, .28, shade);
+    Q.D('M-15 2C-16-8-6-12 2-10C11-8 17-3 15 4C13 11 4 9-1 8C-7 7-14 11-15 2Z', Q.L(-10, -12, 8, 12, ...tone));
+    if (fleck) [[-9, 0, 2.4], [-2, -5, 1.8], [4, 1, 2.6], [10, -2, 1.6], [-4, 4, 1.7]].forEach(([a, b, w]) => Q.El(a, b, w, w * .6, fleck, null, 1, a));
+    Q.El(-5, -5, 4.5, 2, 'rgba(255,255,255,.42)', null, 1, -.35); Q.El(1, 6.5, 3.6, 1.3, '#F4E9D8'); });
+  const picture = (Q, p) => { const { D, El, Ln, Rad, at, sh } = Q, x = p.x;
+    if (p.k === 'bean') [[-20, 6, -.5], [2, -8, .3], [22, 8, -.2]].forEach(([a, b, r]) => beanIn(Q, a, b, r, 1.15, x, '#6B4A00', p.fleck));
+    if (p.k === 'tomato') [[-15, 6, 17], [16, 2, 18]].forEach(([a, b, r]) => { El(a, b, r, r, Rad(a - 5, b - 6, r * 1.5, '#F0624C', '#C5301F')); El(a - 6, b - 7, 4, 3, 'rgba(255,255,255,.55)'); Ln([[a, b - r + 1], [a + 3, b - r - 9]], GREEN, 3); for (let i = 0; i < 5; i++) Ln([[a, b - r + 3], [a + Math.cos(i * 1.257) * 9, b - r + 3 + Math.sin(i * 1.257) * 5]], GREEN, 2.4); });
+    if (p.k === 'leaf') [[0, 0, 0, 1.15], [-22, 10, -.7, .85], [22, 10, .7, .85]].forEach(([a, b, r, z]) => at(a, b, r, z, () => { D('M0 24C-22 12-18-18 0-30C18-18 22 12 0 24Z', x[0]); D('M0 22C-10 10-9-10 0-20C9-10 10 10 0 22Z', x[1]); Ln([[0, 26], [0, -24]], x[2], 1.6); }));
+    if (p.k === 'runner') [[-16, 4, '#C8281E'], [16, -4, '#FFFFFF']].forEach(([a, b, c]) => { El(a - 9, b, 12, 15, c, 'rgba(28,33,64,.22)', 1, -.35); El(a + 9, b, 12, 15, c, 'rgba(28,33,64,.22)', 1, .35); El(a, b + 9, 7, 9, sh(c, c === '#FFFFFF' ? .9 : .78)); });
+    if (p.k === 'chilli') { D('M-26-12C-10-22 6-14 16 2C22 12 27 16 34 16C22 28 4 22-8 10C-16 2-22-4-26-12Z', '#D2331F'); D('M-26-12C-30-16-32-22-30-28', null, GREEN, 4); D('M-14-10C-2-12 8-2 14 8', null, 'rgba(255,255,255,.5)', 2.4); }
+    if (p.k === 'squash') { [-19, 19, -9, 9, 0].forEach((a, i) => El(a, 5, i < 2 ? 14 : 13, i < 2 ? 18 : 21, ['#D9701B', '#D9701B', '#EC8A2A', '#EC8A2A', '#F6A03E'][i], 'rgba(120,52,4,.35)', 1)); D('M-3-15C-3-22 0-26 7-28L10-23C5-22 4-19 4-15Z', GREEN); }
+    if (p.k === 'flower') { Ln([[0, 8], [-3, 34]], GREEN, 3.4); for (let i = 0; i < 12; i++) at(0, -4, i * .5236, 1, () => El(0, -16, 5.2, 12, x[0], 'rgba(28,33,64,.22)', .8)); El(0, -4, 8.5, 8.5, x[1]); }
+  };
+
+  /* one packet, standing on 0,60; label true shows the lines for variety, year and place */
+  const packet = (id, z, label = false) => make('packet-' + id + label, [-72, -172, 82, 66], z, Q => { const { P, L, Ln, RR, Tx, at, soft } = Q, p = cat[id];
+    soft(5, -70, 70, 92, .20, '#7A5600');
+    P([[-57, 60], [-57, -152], [-51, -164], [51, -164], [57, -152], [57, 60]], L(-57, 0, 57, 0, '#F4EEDF', COAT.paper, COAT.paper, '#ECE3CC'));
+    Ln([[-57, -152], [57, -152]], 'rgba(28,33,64,.16)', 1.2);
+    p.n.forEach((line, i) => Tx(line, 0, (p.n.length > 1 ? -127 : -116) + i * 19, '700 16.5px Gabarito, sans-serif', COAT.ink));
+    if (!label) { RR(-48, -88, 96, 80, 4, p.c); at(0, -46, 0, .98, () => picture(Q, p)); return; }
+    RR(-48, -88, 96, 80, 4, COAT.paper, 'rgba(28,33,64,.35)', 1.4);
+    [['Variety', -68], ['Year', -45], ['Grown in', -22]].forEach(([w, y]) => { Tx(w, -42, y, '600 12px "Atkinson Hyperlegible Next", sans-serif', COAT.ink, 'left'); Ln([[-42, y + 6], [42, y + 6]], 'rgba(28,33,64,.35)', 1.2); }); });
+  /* one bean; tone is three colours from light to dark, shade the colour of its shadow or null for none */
+  const bean = (z, tone = BEAN, shade = '#6B4A00') => make('bean-' + tone + shade, [-20, -16, 22, 20], z, Q => beanIn(Q, 0, 0, 0, 1, tone, shade));
+  const mini = z => make('mini', [-30, -36, 30, 36], z, Q => { Q.soft(2, 3, 19, 25, .24, '#7A5600'); Q.RR(-16, -23, 32, 46, 2.5, COAT.paper); Q.RR(-12, -3, 24, 22, 2, '#D9C6E6'); beanIn(Q, 0, 8, .3, .55); Q.Ln([[-10, -13], [10, -13]], 'rgba(28,33,64,.5)', 2); });
+
+  /* the pocket in two parts, back (flap and dark mouth) and front, so packets stand between them. bulge 4 is empty, 16 is full, in steps of 2 */
+  const top = -400, bot = -8, hw = 260;
+  const pocket = (part, z, bulge = 4) => { const b = Math.round(bulge / 2) * 2;
+    return part === 'back' ? make('back' + b, [-305, top - 125, 305, top + 95], z, ({ D, El, L, Rad, soft }) => {
+      soft(0, top + 30, 300, 60, .30, '#8A6100');
+      D(`M${-hw + 4} ${top + 10}C${-hw - 4} ${top - 60} ${-hw + 6} ${top - 104} ${-hw + 40} ${top - 112}L${hw - 40} ${top - 112}C${hw - 6} ${top - 104} ${hw + 4} ${top - 60} ${hw - 4} ${top + 10}Z`, L(0, top - 112, 0, top + 10, '#EDB714', '#D49C08', '#A87703'));
+      D(`M${-hw + 22} ${top - 14}C${-hw + 16} ${top - 60} ${-hw + 26} ${top - 92} ${-hw + 50} ${top - 97}L${hw - 50} ${top - 97}C${hw - 26} ${top - 92} ${hw - 16} ${top - 60} ${hw - 22} ${top - 14}`, null, 'rgba(255,240,170,.6)', 1.8);
+      El(0, top - 78, 13, 13, Rad(-4, top - 83, 18, '#F6F8FA', '#A9B4C0')); El(0, top - 78, 6, 6, '#7D8896');
+      D(`M${-hw} ${top + 6}C-120 ${top + 6 - b * 1.4} 120 ${top + 6 - b * 1.4} ${hw} ${top + 6}C120 ${top + 40} -120 ${top + 40} ${-hw} ${top + 6}Z`, L(0, top - 14, 0, top + 34, '#6E4B00', '#9A6B02'));
+    }) : make('front' + b, [-330, top - 30, 345, 46], z, ({ g, D, El, L, Rad, soft }) => {
+      const fr = `M${-hw} ${top + 6}C-120 ${top + 24 + b} 120 ${top + 24 + b} ${hw} ${top + 6}C${hw + b * .8} ${top + 150} ${hw + b} ${bot - 130} ${hw - 4} ${bot - 46}C${hw - 8} ${bot - 12} ${hw - 34} ${bot} ${hw - 62} ${bot}L${-hw + 62} ${bot}C${-hw + 34} ${bot} ${-hw + 8} ${bot - 12} ${-hw + 4} ${bot - 46}C${-hw - b} ${bot - 130} ${-hw - b * .8} ${top + 150} ${-hw} ${top + 6}Z`;
+      soft(10, bot - 14, 315, 46, .34, '#7A5600'); soft(14, -190, 312, 230, .16, '#7A5600');
+      D(fr, L(-hw, top, hw * .7, bot, '#FFDB55', '#F8C822', '#EFBA14', '#D9A20A'));
+      g.save(); g.clip(new Path2D(fr));
+      El(-80, -250, 230, 230, Rad(-80, -250, 230, [0, 'rgba(255,250,214,.42)'], [.5, 'rgba(255,250,214,.16)'], [1, 'rgba(255,250,214,0)']));
+      El(190, -40, 210, 210, Rad(190, -40, 210, [0, 'rgba(160,112,0,.2)'], [1, 'rgba(160,112,0,0)']));
+      g.restore();
+      const inset = 15;
+      g.setLineDash([10, 7]);
+      D(`M${-hw + inset} ${top + 34}C${-hw + inset - b * .7} ${top + 150} ${-hw + inset - b * .8} ${bot - 130} ${-hw + inset + 3} ${bot - 50}C${-hw + inset + 6} ${bot - 26} ${-hw + 44} ${bot - inset} ${-hw + 66} ${bot - inset}L${hw - 66} ${bot - inset}C${hw - 44} ${bot - inset} ${hw - inset - 6} ${bot - 26} ${hw - inset - 3} ${bot - 50}C${hw - inset + b * .8} ${bot - 130} ${hw - inset + b * .7} ${top + 150} ${hw - inset} ${top + 34}`, null, 'rgba(140,98,0,.62)', 2.2);
+      g.setLineDash([]);
+      D(`M${-hw + 1} ${top + 7}C-120 ${top + 25 + b} 120 ${top + 25 + b} ${hw - 1} ${top + 7}`, null, '#FFEDA0', 5);
+      D(`M${-hw + 6} ${top + 22}C-120 ${top + 40 + b} 120 ${top + 40 + b} ${hw - 6} ${top + 22}`, null, 'rgba(140,98,0,.5)', 2);
+    }); };
+  /* a sprite as its own element, for pieces that travel over the page: el(packet, 'purple') at a CSS width in px */
+  const element = (id, width, label = false) => { const d = Math.min(2, devicePixelRatio || 1), s = packet(id, width * d / 154, label), c = document.createElement('canvas');
+    c.width = s.width; c.height = s.height; c.getContext('2d').drawImage(s, 0, 0); c.style.width = width + 'px'; c.style.height = (width * s.height / s.width).toFixed(1) + 'px'; c.setAttribute('aria-hidden', 'true'); return c; };
+  return { cat, COAT, BEAN, make, stamp, packet, bean, mini, pocket, element, clear() { store.clear(); }, ready: Promise.all([document.fonts.load('700 18px Gabarito'), document.fonts.load('600 12px "Atkinson Hyperlegible Next"')]).then(() => { store.clear(); }).catch(() => {}) };
+})();
+
+/* the coat, the pocket and what goes in and out of it. t: 0 five named packets stand in the pocket; .34 twelve beans are out;
+   .67 sixty-four packets, one a household; 1 the labelled packet is back, with room beside it for the visitor's own. tuck 0 to 1
+   slides that packet down out of sight as the pin lets go, so the visitor's own pocket starts empty.
+   still = true draws the one frame that tells the whole story: five packets, the middle one labelled. */
+const SLOT = [['callaloo', -200, -7, 58], ['cherry', -103, -3, 96], ['purple', 0, -1, 122], ['okonjo', 104, 4, 92], ['roundhay', 201, 8, 54]];   // x, degrees, how far it stands up
+const pocketScene = {
+  still: false, intro: 9, tuck: 0, coat: null,
+  flat: true, sky: [COAT.hi, COAT.mid, COAT.mid],
+  /* the coat never changes, so it is painted once per size (with the wall under it) and copied after that */
+  bg(w, h, cx, base, S) {
+    const c = this.ctx, key = [w, h, cx, S].join();
+    if (this.coat && this.coat.key === key) { c.drawImage(this.coat, 0, 0); return; }
+    this.cloth(c, w, h, cx, S);
+    const k = this.coat = document.createElement('canvas'); k.width = w; k.height = h; k.key = key; k.at = [S, cx, base]; k.getContext('2d').drawImage(c.canvas, 0, 0);
+  },
+  cloth(c, w, h, cx, S) {
+    const l = cx - 392 * S;
+    c.save();
+    // the storm flap down the front of the coat: one long welded edge with its shade
+    const q = c.createLinearGradient(l - 60 * S, 0, l + 16 * S, 0);
+    q.addColorStop(0, 'rgba(185,135,4,0)'); q.addColorStop(.75, 'rgba(185,135,4,.20)'); q.addColorStop(.79, 'rgba(255,244,190,.55)'); q.addColorStop(1, 'rgba(255,244,190,0)');
+    c.fillStyle = q; c.fillRect(l - 60 * S, 0, 76 * S, h);
+    c.strokeStyle = 'rgba(185,135,4,.45)'; c.lineWidth = 1.6 * S; c.setLineDash([9 * S, 7 * S]);
+    c.beginPath(); c.moveTo(l + 14 * S, 0); c.lineTo(l + 14 * S, h); c.stroke(); c.setLineDash([]);
+    // soft folds in the cloth: slanted bands, feathered both ways
+    [[-.1, .7], [.36, .5]].forEach(([x, a]) => { const X = cx + x * 1000 * S, m = 110 * S; c.save(); c.translate(X, 0); c.transform(1, 0, -.16, 1, 0, 0);
+      const z = c.createLinearGradient(-m, 0, m, 0); z.addColorStop(0, 'rgba(185,135,4,0)'); z.addColorStop(.46, `rgba(185,135,4,${.16 * a})`); z.addColorStop(.58, `rgba(255,250,215,${.38 * a})`); z.addColorStop(1, 'rgba(255,250,215,0)');
+      c.fillStyle = z; c.fillRect(-m, 0, 2 * m, h); c.restore(); });
+    // the coat runs out into the page's flat yellow at the foot, and under the bar on a phone on its side, so the canvas has no edge
+    const f = c.createLinearGradient(0, h * .8, 0, h * .99); f.addColorStop(0, 'rgba(245,194,26,0)'); f.addColorStop(1, COAT.mid); c.fillStyle = f; c.fillRect(0, h * .8, w, h * .2 + 1);
+    if (Tailor.narrow() && w > h) { const u = c.createLinearGradient(0, 0, 0, h * .16); u.addColorStop(0, COAT.mid); u.addColorStop(1, 'rgba(245,194,26,0)'); c.fillStyle = u; c.fillRect(0, 0, w, h * .16); }
+    c.restore();
+  },
+  draw(edges, K) {
+    const { g, s, land, rnd, mix, clamp, Ln, al, ss } = K, { packet, bean, mini, pocket, stamp } = Tailor.seeds, z = g.getTransform().a, still = pocketScene.still, tuck = pocketScene.tuck, top = -400;
+    const out = still ? 0 : s(.02, .24), many = s(.38, .66), home = s(.68, .92), full = s(.80, 1) * .45 * (1 - tuck);
+    const intro = still ? 9 : pocketScene.intro, landed = clamp((intro - .4) / .8);     // seconds since the packets were let go
+    const bulge = mix(4, 16, Math.max((1 - out) * landed, full));
+    stamp(g, pocket('back', z, bulge));
+    // packets standing in the pocket, back ones first
+    [0, 4, 1, 3, 2].forEach((i, o) => { const [id, x, r, up] = SLOT[i], sink = land(.02 + o * .02, .20 + o * .02), back = i === 2 ? land(.78, .95) : 0, down = still ? 0 : sink * (1 - back) + (i === 2 ? tuck * back : 0);
+      const a = intro - o * .15, b = a - .48, fall = a < .48 ? -780 * (1 - Math.pow(Math.max(0, a) / .48, 2)) : intro >= 9 ? 0 : 20 * Math.sin(13 * b) * Math.exp(-6 * b);
+      if (down >= .99) return;
+      const X = x, Y = top + 136 - up + down * 230 + fall, R = r * Math.PI / 180, tag = i === 2 ? (still ? 1 : s(.88, .97)) : 0;
+      if (tag < 1) stamp(g, packet(id, z * 1.06), X, Y, R, 1.06);
+      if (tag > 0) stamp(g, packet(id, z * 1.06, true), X, Y, R, 1.06, tag); });
+    stamp(g, pocket('front', z, bulge));
+    // the packets press through the cloth
+    SLOT.forEach(([, x], i) => { const a = Math.max((1 - out) * landed, i === 2 ? s(.8, 1) * (1 - tuck) : 0) * .22; if (a > .01) Ln([[x - 50, top + 60], [x - 46, top + 190]], al('#A87703', a), 7); });
+    // twelve beans come out of the mouth and settle on the coat above it
+    if (!still) for (let i = 0; i < 12; i++) { const a = land(.10 + i * .012, .22 + i * .011), gone = s(.40 + i * .006, .50 + i * .006); if (a <= 0 || gone >= 1) continue;
+      const tx = -275 + (i % 6) * 110 + (i > 5 ? 40 : -12), ty = top - (i > 5 ? 52 : 150) + (rnd(i) - .5) * 34, arc = Math.sin(a * Math.PI) * -90;
+      stamp(g, bean(z * 1.9), mix((rnd(i + 9) - .5) * 200, tx, a), mix(top + 30, ty, a) + arc, rnd(i + 3) * 5 + (1 - a) * 7, 1.9 * (1 - gone * .4), Math.min(1, a * 6) * (1 - gone)); }
+    // sixty-four small packets, four rows of sixteen, then home into the pocket
+    if (!still && many > 0 && home < 1) for (let i = 0; i < 64; i++) { const c = i % 16, r = Math.floor(i / 16), a = land(.40 + (i % 12) * .010 + r * .02, .53 + (i % 12) * .008 + r * .02), b = ss(.68 + rnd(i) * .08, .80 + rnd(i) * .08, K.t); if (a <= 0 || b >= 1) continue;
+      const j = i % 12, bx = -275 + (j % 6) * 110 + (j > 5 ? 40 : -12), by = top - (j > 5 ? 52 : 150);
+      const x = mix(mix(bx, -300 + c * 40, a), (rnd(i) - .5) * 260, b), y = mix(mix(by, top - 214 + r * 58, a), top + 40, b) - Math.sin(b * Math.PI) * 46;
+      stamp(g, mini(z), x, y, (rnd(i + 5) - .5) * .16 * (1 - b), mix(.4, 1, a) * (1 - b * .35), Math.min(1, a * 4) * (1 - ss(.8, 1, b))); }
+  },
+};
+
+(() => {
+  const sec = document.getElementById('pocket'), cv = sec.querySelector('canvas'), mq = matchMedia('(prefers-reduced-motion: reduce)');
+  pocketScene.ctx = cv.getContext('2d', { alpha: false });     // the coat fills it: opaque is cheaper to show
+  const paintBg = pocketScene.bg; pocketScene.bg = (...a) => paintBg.apply(pocketScene, a);     // the kit calls bg unbound
+  // the intro: five packets drop in, 1.7 s; skipped under reduced motion, on a slow phone and when the page opens further down
+  const INTRO = 1.7; let begun = !Tailor.rest; pocketScene.still = mq.matches; pocketScene.intro = begun ? 0 : 9;
+  Tailor.add({ write() {
+    pocketScene.still = mq.matches;
+    if (!begun) return;
+    pocketScene.intro += Tailor.state.dt;
+    if (Tailor.rest || pocketScene.intro > INTRO || scrollY > innerHeight * .3) { pocketScene.intro = 9; begun = false; }
+  } });
+  TailorStops({ section: sec, canvas: cv, stops: sec.querySelectorAll('.stop'), buttons: sec.querySelectorAll('.steps button'), t: [0, .34, .67, 1], side: .72, scene: pocketScene });
+  const draw = __hero.draw; __hero.draw = (...a) => { begun = false; pocketScene.intro = 9; draw(...a); };     // a tool's frame is never mid-intro
+  /* once the packets' face is in: draw again, then make the sprites the scroll will need, one a frame, so none is made mid-scroll */
+  Tailor.seeds.ready.then(() => { __hero.hold(false);
+    const { packet, bean, mini, pocket } = Tailor.seeds, S = pocketScene.coat && pocketScene.coat.at[0]; if (!S || Tailor.calm) { Tailor.settled = true; return; }
+    const jobs = [() => bean(S * 1.9), () => mini(S), () => packet('purple', S * 1.06, true)]; for (let b = 4; b <= 16; b += 2) jobs.push(() => pocket('back', S, b), () => pocket('front', S, b));
+    Tailor.add({ write() { const job = jobs.shift(); if (job && !Tailor.slow) job(); else if (!job && !begun) Tailor.settled = true; } }); });
+})();
+</script>
+<!-- /section:pocket -->
+<!-- section:borrow -->
+<style>
+/* STACKED (phones upright): (max-width:760px) and (max-aspect-ratio:1/1). Everything else, phones on their side included: list beside pocket. */
+.borrow{background:var(--pale);padding:clamp(88px,10vw,136px) var(--gutter) calc(clamp(64px,8vw,112px) + 40px + var(--rise));color:var(--ink)}
+.borrow-form{display:grid;grid-template-columns:minmax(0,1fr) clamp(236px,40vw,580px);grid-template-rows:auto auto auto;column-gap:clamp(24px,5vw,80px);align-items:start}
+.borrow-head,.borrow-list,.borrow-fields{grid-column:1}
+.borrow-mark{grid-column:2;grid-row:1;height:0}
+.borrow-panel{grid-column:2;grid-row:1/4;position:sticky;top:calc(var(--nav-h) + 16px);height:calc(100vh - var(--nav-h) - 32px);height:calc(100svh - var(--nav-h) - 32px);max-height:min(800px,calc(clamp(236px,40vw,580px)*1.55));display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:var(--ground)}
+.borrow-panel,.borrow-coat{background:linear-gradient(98deg,rgba(255,250,215,0) 58%,rgba(185,135,4,.12) 66%,rgba(255,250,215,.36) 69%,rgba(255,250,215,0) 78%),linear-gradient(var(--cloth-lit),var(--ground) 62%)}
+.borrow-panel .borrow-coat{background:none}
+.borrow-coat{position:relative;flex:1;min-height:0}
+.borrow-coat canvas{position:absolute;inset:0;width:100%;height:100%}
+.borrow-coat.is-held{cursor:pointer}
+.borrow-bar{position:relative;background:linear-gradient(transparent,var(--ground) 40%);display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding:4px clamp(16px,2vw,28px) clamp(16px,2vw,28px);min-height:96px}
+.borrow-say{font:700 clamp(18px,1.6vw,23px)/1.2 var(--display);max-width:17em;padding:4px 8px;margin-left:-8px;border-radius:8px;outline:2px solid transparent;transition:outline-color .2s;text-wrap:balance}
+.borrow-status{display:inline}
+.borrow-undo{display:inline-block;margin:-13px -8px -13px 0;padding:13px 8px;min-width:44px;min-height:44px;font:inherit;line-height:1.2;color:var(--accent);background:none;border:0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
+.borrow-undo[hidden]{display:none}.borrow-undo[aria-disabled=true]{color:var(--ink-2);text-decoration:none;cursor:default}
+.borrow-undo:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
+.borrow-say.is-said{outline-color:var(--ink);transition-duration:0s}
+.borrow-bar .btn{flex:none;min-width:212px;padding-inline:18px;transition:transform 160ms var(--ease-ui),background-color .15s,opacity .2s,visibility 0s}
+.borrow-form.at-fields .borrow-bar .btn{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+
+.borrow h2{font:700 clamp(34px,4.6vw,68px)/1 var(--display);letter-spacing:-.02em;text-wrap:balance}
+.borrow-lead{margin-top:22px;font-size:clamp(18px,1.45vw,21px);max-width:34ch}
+.borrow-size{margin-top:clamp(28px,3.4vw,48px);color:var(--ink-soft);text-wrap:balance}
+.borrow-group{display:grid;grid-template-columns:108px minmax(0,1fr);gap:0 16px;border-top:2px solid var(--ink);margin-top:14px}
+.borrow-size+.borrow-group{margin-top:16px}
+.borrow-group h3{font:700 20px/1.15 var(--display);padding-top:14px}
+.borrow-group ul{list-style:none;padding:0}
+.borrow-group li+li{border-top:1px solid rgba(28,33,64,.2)}
+.borrow-row{position:relative;display:flex;align-items:center;gap:16px;min-height:76px;padding:0 14px 0 8px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s}
+.borrow-row:has(input:checked){background:var(--surface)}
+.borrow-row:has(:focus-visible){outline:3px solid var(--ink);outline-offset:-3px;border-radius:6px}
+.borrow-row b{display:block;font:700 21px/1.15 var(--display)}
+.borrow-note{display:block;font-size:17px;line-height:1.25;color:var(--ink-soft);text-wrap:balance}
+.borrow-text{flex:1;min-width:0;padding:5px 0;overflow-wrap:break-word}
+/* a packet stands in the rack: its foot is behind the row's lower edge. When it is in the pocket its place stays, dashed */
+.borrow-thumb{position:relative;flex:none;align-self:stretch;width:56px;clip-path:inset(0 -12px 0 -8px)}
+.borrow-thumb::before{content:"";position:absolute;left:3px;top:10px;width:49px;height:90px;border:2px dashed rgba(28,33,64,.6);border-radius:3px;opacity:0}
+.borrow-thumb canvas{position:absolute;left:-3px;top:6px;transition:translate .25s var(--ease-ui)}
+.borrow-row .borrow-thumb::before{top:auto;bottom:-24px}.borrow-row .borrow-thumb canvas{top:auto;bottom:-32px}
+.borrow-thumb.is-out canvas{visibility:hidden}.borrow-thumb.is-out::before{opacity:1}
+.borrow-row input{appearance:none;-webkit-appearance:none;flex:none;order:3;width:46px;height:46px;margin:0 -8px 0 0;background:none;display:grid;place-items:center;cursor:pointer}
+.borrow-row input:focus-visible{outline:3px solid var(--accent);outline-offset:-5px;border-radius:12px}
+.borrow-row input::before{content:"";grid-area:1/1;width:30px;height:30px;box-sizing:border-box;border:2px solid var(--ink);border-radius:7px;background:var(--surface);transition:background-color .15s}
+.borrow-row input::after{content:"";grid-area:1/1;width:8px;height:15px;margin-top:-4px;border:solid var(--on-accent);border-width:0 3.5px 3.5px 0;transform:rotate(43deg);opacity:0}
+.borrow-row input:checked::before{background:var(--accent);border-color:var(--accent)}.borrow-row input:checked::after{opacity:1}
+@media(hover:hover) and (pointer:fine){.borrow-row:hover{background:rgba(255,255,255,.6)}.borrow-row:has(input:checked):hover{background:var(--surface)}.moves .borrow-row:hover canvas{translate:0 -4px}.borrow-row:hover input:not(:checked)::before{box-shadow:inset 0 0 0 2px var(--accent)}}
+.borrow-row:active input{transform:scale(.92)}
+
+.borrow-field label,.borrow-open label{display:block}
+.borrow-open{display:flex;align-items:stretch;gap:16px;min-height:104px;border-top:2px solid var(--ink);margin-top:14px;padding-left:132px;overflow-x:visible;overflow-y:clip}
+.borrow-open>div:last-child{flex:1;min-width:0;padding:14px 0 12px}
+.borrow-open .borrow-thumb::before,.borrow-open canvas{margin-top:12px}
+.borrow-field label,.borrow-open label,.borrow-collect legend{font:700 20px/1.2 var(--display);margin-bottom:8px;padding:0}
+.borrow input[type=text]{display:block;width:100%;height:52px;padding:0 14px;font:400 18px/1 var(--body);color:var(--ink);background:var(--surface);border:2px solid var(--ink-soft);border-radius:10px;scroll-margin:140px}
+.borrow input[type=text]:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}
+.borrow input[aria-invalid=true]{border:3px solid var(--ink)}
+.borrow-fields{margin-top:clamp(32px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:26px 20px}
+.borrow-hint,.borrow-error{margin-top:7px;font-size:17px;line-height:1.3;color:var(--ink-soft)}
+.borrow-error{color:var(--ink);font-weight:600}.borrow-error[hidden]{display:none}
+.borrow-collect{grid-column:1/-1;border:0;padding:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.borrow-collect label{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;background:var(--surface);border:2px solid var(--ink-soft);border-radius:10px;cursor:pointer;line-height:1.2}
+.borrow-collect label:has(:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+.borrow-collect label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.borrow-collect input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--accent)}
+.borrow-collect input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:50%}
+.borrow-send{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px}
+.borrow-send .btn{min-width:226px}
+.borrow-copy{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent);display:inline-grid;min-width:172px!important}
+.borrow-copy span{grid-area:1/1}.borrow-copy span+span,.borrow-copy.is-done span:first-child{visibility:hidden}.borrow-copy.is-done span+span{visibility:visible}
+@media(hover:hover) and (pointer:fine){.borrow-copy:hover{background:var(--surface)}}
+.borrow-after{grid-column:1/-1;margin-top:-10px;max-width:52ch;text-wrap:pretty}
+.borrow-after a{overflow-wrap:anywhere;color:var(--accent);display:inline-block;line-height:44px;text-underline-offset:4px}
+.borrow-tried{font-weight:600;margin-top:6px}
+
+.borrow-quote{margin-top:clamp(72px,9vw,128px)}
+.borrow-quote blockquote{font:400 clamp(23px,2.5vw,36px)/1.36 var(--body);max-width:34em;text-wrap:balance}
+.borrow-quote figcaption{margin-top:18px;font-weight:600}
+.borrow-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.borrow-fly{position:fixed;left:0;top:0;z-index:6;pointer-events:none;transform-origin:46.753% 72.269%;will-change:transform}
+
+@media(max-width:1100px){
+ .borrow-group{grid-template-columns:1fr}.borrow-group h3{padding:12px 0 8px}.borrow-open{padding-left:8px}
+ .borrow-bar{flex-direction:column;align-items:stretch;justify-content:flex-end;min-height:0;padding-top:0}.borrow-bar .btn{min-width:0}
+}
+@media(max-width:900px){.borrow-fields,.borrow-collect{grid-template-columns:minmax(0,1fr)}.borrow-collect label+label{margin-top:10px}.borrow-send .btn{flex:1 1 100%}}
+@media(max-height:520px){.borrow-bar{gap:8px;padding-bottom:14px}.borrow-bar .btn{font-size:18px;padding-block:13px 14px}.borrow-say{font-size:17px}}
+@media(max-width:760px) and (max-aspect-ratio:1/1){
+ .borrow{padding-top:64px}
+ .borrow-form{display:block}
+ .borrow-panel{display:contents}
+ .borrow-head{padding-bottom:22px}.borrow-lead{margin-top:16px}
+ .borrow-panel .borrow-coat{position:sticky;z-index:4;top:var(--nav-h);height:132px;margin:0 calc(-1*var(--gutter));overflow:hidden;background:linear-gradient(98deg,rgba(255,250,215,0) 58%,rgba(185,135,4,.12) 66%,rgba(255,250,215,.36) 69%,rgba(255,250,215,0) 78%),linear-gradient(var(--cloth-lit),var(--ground) 62%);transition:transform .25s var(--ease-ui),visibility 0s}
+ .borrow-form.at-fields .borrow-coat{transform:translateY(calc(-100% - var(--nav-h)));visibility:hidden;transition:transform .25s var(--ease-ui),visibility 0s .25s}
+ .borrow-bar{position:fixed;z-index:7;left:0;right:0;bottom:0;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:68px;padding:6px 16px calc(10px + env(safe-area-inset-bottom));background:var(--ground);box-shadow:0 -1px 0 rgba(28,33,64,.25);transform:translateY(101%);visibility:hidden;transition:transform .25s var(--ease-ui),visibility 0s .25s}
+ .borrow-form.at-list:not(.at-fields) .borrow-bar{transform:none;visibility:visible;transition:transform .25s var(--ease-ui),visibility 0s}
+ .borrow-form.is-gone .borrow-bar,.borrow-form.is-gone .borrow-coat{transition:none}
+ .borrow-bar .btn{min-width:min(186px,46vw);padding:16px 10px 17px;font-size:clamp(17px,4.9vw,19px)}
+ .borrow-say{flex:1 1 110px;font-size:16px;line-height:1.15;margin-left:-4px;padding:3px 4px}
+ .borrow-size{margin-top:20px}
+ .borrow-row,.borrow-open{gap:clamp(8px,3.4vw,14px)}.borrow-row b,.borrow-open label{font-size:clamp(19px,5.4vw,21px)}
+ .borrow-row{padding-right:8px;scroll-margin:230px 0 90px}
+ .borrow-quote figcaption{margin-top:14px}
+}
+@media(prefers-reduced-motion:reduce){.borrow *{transition:none!important}}
+/* no script: a plain form that writes the email itself */
+html:not(.js) .borrow-form{display:block;max-width:720px}
+html:not(.js) :is(.borrow-panel,.borrow-thumb,.borrow-copy){display:none}
+</style>
+<section class="borrow lip widen" id="borrow" data-section="borrow" data-ground="pale" aria-labelledby="borrow-title">
+<form class="borrow-form" action="mailto:seeds@pocketful.example?subject=Borrow%20seeds" method="post" enctype="text/plain">
+<div class="borrow-head">
+<h2 id="borrow-title" data-copy="borrow.title">Choose up to 5 packets</h2>
+<p class="borrow-lead" data-copy="borrow.lead">Free. No membership; just your first name and postcode area.</p>
+</div>
+<div class="borrow-mark"></div>
+<div class="borrow-panel">
+<div class="borrow-coat"><canvas aria-hidden="true"></canvas></div>
+<div class="borrow-bar"><div class="borrow-say"><p class="borrow-status" data-copy="borrow.start">Pick a packet to start.</p> <button class="borrow-undo" type="button" data-copy="borrow.undo" hidden>Undo</button></div><button class="btn borrow-go" type="button" data-copy="borrow.action_bar">Borrow seeds</button></div>
+</div>
+<div class="borrow-list">
+<p class="borrow-size" data-copy="borrow.size">14 of the 186 varieties in the catalogue this season.</p>
+<div class="borrow-group" role="group" aria-labelledby="borrow-g1"><h3 id="borrow-g1" data-copy="borrow.beans">Beans</h3><ul>
+<li><label class="borrow-row"><input type="checkbox" name="packet" value="Harehills Purple" data-id="purple"><span class="borrow-thumb"></span><span class="borrow-text"><b data-copy="borrow.purple">Harehills Purple</b><span class="borrow-note" data-copy="borrow.purple_note">climbing French bean, Leeds-grown since 2018</span></span></label></li>
+<li><label class="borrow-row"><input type="checkbox" name="packet" value="Mrs Okonjo’s Runner" data-id="okonjo"><span class="borrow-thumb"></span><span class="borrow-text"><b data-copy="borrow.okonjo">Mrs Okonjo’s Runner</b><span class="borrow-note" data-copy="borrow.okonjo_note">red and white flowers</span></span></label></li>
+<li><label class="borrow-row"><input type="checkbox" name="packet" value="Borlotti" data-id="borlotti"><span class="borrow-thumb"></span><span class="borrow-text"><b data-copy="borrow.borlotti">Borlotti</b></span></label></li>
+</ul></div>
+<div class="borrow-group" role="group" aria-labelledby="borrow-g2"><h3 id="borrow-g2" data-copy="borrow.tomatoes">Tomatoes</h3><ul>
+<li><label class="borrow-row"><input type="checkbox" name="packet" value="Chapeltown Cherry" data-id="cherry"><span class="borrow-thumb"></span><span class="borrow-text"><b data-copy="borrow.cherry">Chapeltown Cherry</b><span class="borrow-note" data-copy="borrow.cherry_note">selected for outdoor growing in a cold summer</span></span></label></li>
+<li><label class="borrow-row"><input type="checkbox" name="packet" value="Sub-Arctic Plenty" data-id="plenty"><span class="borrow-thumb"></span><span class="borrow-text"><b data-copy="borrow.plenty">Sub-Arctic Plenty</b></span></label></li>
+</ul></div>
+<div class="borrow-group" role="group" aria-labelledby="borrow-g3"><h3 id="borrow-g3" data-copy="borrow.greens">Greens</h3><ul>
+<li><label class="borrow-row"><input type="checkbox" name="packet" value="Callaloo" data-id="callaloo"><span class="borrow-thumb"></span><span class="borrow-text"><b data-copy="borrow.callaloo">Callaloo</b><span class="borrow-note" data-copy="borrow.callaloo_note">amaranth</span></span></label></li>
+<li><label class="borrow-row"><input type="checkbox" name="packet" value="Methi" data-id="methi"><span class="borrow-thumb"></span><span class="borrow-text"><b data-copy="borrow.methi">Methi</b></span></label></li>
+<li><label class="borrow-row"><input type="checkbox" name="packet" value="Kale ‘Leeds Red’" data-id="kale"><span class="borrow-thumb"></span><span class="borrow-text"><b data-copy="borrow.kale">Kale ‘Leeds Red’</b></span></label></li>
+<li><label class="borrow-row"><input type="checkbox" name="packet" value="Chard" data-id="chard"><span class="borrow-thumb"></span><span class="borrow-text"><b data-copy="borrow.chard">Chard</b></span></label></li>
+</ul></div>
+<div class="borrow-group" role="group" aria-labelledby="borrow-g4"><h3 id="borrow-g4" data-copy="borrow.squash">Squash</h3><ul>
+<li><label class="borrow-row"><input type="checkbox" name="packet" value="Kirkstall Crown" data-id="crown"><span class="borrow-thumb"></span><span class="borrow-text"><b data-copy="borrow.crown">Kirkstall Crown</b></span></label></li>
+</ul></div>
+<div class="borrow-group" role="group" aria-labelledby="borrow-g5"><h3 id="borrow-g5" data-copy="borrow.flowers">Flowers for pollinators</h3><ul>
+<li><label class="borrow-row"><input type="checkbox" name="packet" value="Calendula" data-id="calendula"><span class="borrow-thumb"></span><span class="borrow-text"><b data-copy="borrow.calendula">Calendula</b></span></label></li>
+<li><label class="borrow-row"><input type="checkbox" name="packet" value="Cornflower" data-id="cornflower"><span class="borrow-thumb"></span><span class="borrow-text"><b data-copy="borrow.cornflower">Cornflower</b></span></label></li>
+<li><label class="borrow-row"><input type="checkbox" name="packet" value="Phacelia" data-id="phacelia"><span class="borrow-thumb"></span><span class="borrow-text"><b data-copy="borrow.phacelia">Phacelia</b></span></label></li>
+</ul></div>
+<div class="borrow-group" role="group" aria-labelledby="borrow-g6"><h3 id="borrow-g6" data-copy="borrow.chillies">Chillies</h3><ul>
+<li><label class="borrow-row"><input type="checkbox" name="packet" value="Roundhay Hot" data-id="roundhay"><span class="borrow-thumb"></span><span class="borrow-text"><b data-copy="borrow.roundhay">Roundhay Hot</b><span class="borrow-note" data-copy="borrow.roundhay_note">windowsill</span></span></label></li>
+</ul></div>
+<div class="borrow-open"><div class="borrow-thumb"></div><div><label for="borrow-other" data-copy="borrow.other">Another variety you’re after</label><input id="borrow-other" name="another variety" type="text" maxlength="60" autocomplete="off"></div></div>
+</div>
+<div class="borrow-fields">
+<div class="borrow-field"><label for="borrow-name" data-copy="borrow.name">First name</label><input id="borrow-name" name="first name" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="borrow-name-error"><p class="borrow-error" id="borrow-name-error" data-copy="borrow.name_error" hidden>Enter your first name.</p></div>
+<div class="borrow-field"><label for="borrow-area" data-copy="borrow.area">Postcode area</label><input id="borrow-area" name="postcode area" type="text" autocomplete="postal-code" autocapitalize="characters" maxlength="10" required aria-describedby="borrow-area-hint borrow-area-error"><p class="borrow-hint" id="borrow-area-hint" data-copy="borrow.area_hint">for our records of where seeds go</p><p class="borrow-error" id="borrow-area-error" data-copy="borrow.area_error" hidden>Enter your postcode area.</p></div>
+<fieldset class="borrow-collect"><legend data-copy="borrow.collect">Collect from</legend>
+<label><input type="radio" name="collect from" value="The Seed Room" checked><span data-copy="borrow.collect_room">The Seed Room</span></label>
+<label><input type="radio" name="collect from" value="A branch box at a Leeds library"><span data-copy="borrow.collect_box">A branch box at a Leeds library</span></label></fieldset>
+<div class="borrow-send"><button class="btn borrow-submit" type="submit" data-copy="borrow.action">Borrow seeds</button><button class="btn borrow-copy" type="button"><span data-copy="borrow.copy">Copy the list</span><span data-copy="borrow.copied">Copied</span></button></div>
+<div class="borrow-after"><p data-copy="borrow.after">This opens your email with the list written. Nothing is sent until you press send.</p><p class="borrow-tried" data-copy="borrow.tried" hidden>If your email didn’t open, copy the list and send it to us.</p><a data-copy="borrow.email" data-copy-href="borrow.email_url" href="mailto:seeds@pocketful.example">seeds@pocketful.example</a></div>
+</div>
+</form>
+<figure class="borrow-quote"><blockquote data-copy="borrow.quote">“I’d never grown anything. My first callaloo came from Pocketful, and I returned the seed the same September. It felt like paying something back to my mum.”</blockquote><figcaption data-copy="borrow.quote_by">Shabana R., Burmantofts</figcaption></figure>
+<p class="borrow-live" role="status" data-check-skip></p>
+</section>
+<script type="application/json" data-copy-json="borrow.words">{"count":"{n} of 5 packets","full":"That’s your 5 for the season. Take one out to swap it.","first":"Pick a packet first.","one":"Borrow 1 packet","many":"Borrow {n} packets","in":"{name} is in your pocket.","out":"{name} is out of your pocket.","hello":"Hello Pocketful,","ask_one":"I’d like to borrow this packet:","ask_many":"I’d like to borrow these {n} packets:"}</script>
+<script>
+(() => {
+  const sec = document.getElementById('borrow'), $ = q => sec.querySelector(q), $$ = q => [...sec.querySelectorAll(q)];
+  const form = $('.borrow-form'), coat = $('.borrow-coat'), cv = $('canvas'), g = cv.getContext('2d'), markEl = $('.borrow-mark'), fields = $('.borrow-fields');
+  const status = $('.borrow-status'), go = $('.borrow-go'), submit = $('.borrow-submit'), copy = $('.borrow-copy'), live = $('.borrow-live'), tried = $('.borrow-tried'), sayEl = $('.borrow-say'), undo = $('.borrow-undo');
+  const other = $('#borrow-other'), name = $('#borrow-name'), area = $('#borrow-area'), boxes = $$('.borrow-row input');
+  const words = JSON.parse(document.querySelector('script[data-copy-json="borrow.words"]').textContent), START = status.textContent, EMPTY = submit.textContent;
+  const { clamp } = Tailor, seeds = Tailor.seeds, MAX = 5, stacked = matchMedia('(max-width:760px) and (max-aspect-ratio:1/1)');
+  Tailor.join(sec, 'widen');
+  form.noValidate = true;
+
+  /* ---- the pocket: five places. Units are the shared pocket's: 520 wide, standing on 0,0, mouth at -400 */
+  const TOP = -400, K = .86, AT = [-200, -100, 0, 100, 200], TILT = [-4, -2, 0, 2, 4].map(d => d * Math.PI / 180), UP = [112, 132, 146, 132, 112];
+  const slotY = i => TOP + 141 - UP[i];
+  const view = { w: 0, h: 0, d: 1, S: 1, cx: 0, base: 0 };
+  const items = [];                                             // { id, slot, on, at, fly, el, peek }: at is seconds along its way, 0 in the row, end in its place
+  let sewn = 0, fill = 0, speed = 0, dirty = true, shown = false, cvBox = null, faces = false;
+
+  /* the packet for a variety that isn't in the list: blank paper with a label, and the visitor's own words on its first line */
+  const blank = (z, text) => seeds.make('borrow-blank-' + text, [-72, -172, 82, 66], z, Q => { const { P, L, Ln, RR, Tx, soft, g } = Q, ink = seeds.COAT.ink, paper = seeds.COAT.paper;
+    soft(5, -70, 70, 92, .20, '#7A5600');
+    P([[-57, 60], [-57, -152], [-51, -164], [51, -164], [57, -152], [57, 60]], L(-57, 0, 57, 0, '#F4EEDF', paper, paper, '#ECE3CC'));
+    Ln([[-57, -152], [57, -152]], 'rgba(28,33,64,.16)', 1.2); RR(-49, -143, 98, 128, 4, paper, 'rgba(28,33,64,.35)', 1.4);
+    [['Variety', -127, -100], ['Year', -84, -62], ['Grown in', -46, -24]].forEach(([w, y, l]) => { Tx(w, -42, y, '600 12px "Atkinson Hyperlegible Next", sans-serif', ink, 'left'); Ln([[-42, l], [42, l]], 'rgba(28,33,64,.35)', 1.2); });
+    if (text) { let size = 16, t = text; const font = () => `700 ${size}px Gabarito, sans-serif`; g.font = font(); while (size > 11 && g.measureText(t).width > 84) { size--; g.font = font(); } while (t.length > 1 && g.measureText(t).width > 84) { t = t.replace(/…$/, '').slice(0, -1) + '…'; } Tx(t, 0, -107, font(), ink); } });
+  const sprite = (id, z) => id === 'other' ? blank(z, other.value.trim()) : seeds.packet(id, z);
+  const piece = (id, width) => { if (id !== 'other') return seeds.element(id, width);
+    const d = Math.min(2, devicePixelRatio || 1), s = sprite(id, width * d / 154), c = document.createElement('canvas'); c.width = s.width; c.height = s.height; c.getContext('2d').drawImage(s, 0, 0);
+    c.style.width = width + 'px'; c.style.height = (width * s.height / s.width).toFixed(1) + 'px'; c.setAttribute('aria-hidden', 'true'); return c; };
+
+  /* the line of stitches round a place, in the order the needle takes it: down in the cloth, up, over the top, down and home */
+  const ring = AT.map((x, i) => { const c = Math.cos(TILT[i]), s = Math.sin(TILT[i]);
+    const pts = [[0, 60], [-57, 60], [-57, -152], [-51, -164], [51, -164], [57, -152], [57, 60], [0, 60]].map(([a, b]) => [x + (a * c - b * s) * K, slotY(i) + (a * s + b * c) * K]);
+    let sum = 0; const at = pts.map((p, n) => n ? sum += Math.hypot(p[0] - pts[n - 1][0], p[1] - pts[n - 1][1]) : 0); return { pts, at, sum }; });
+  const sew = (i, p) => { const { pts, at, sum } = ring[i], end = p * sum; let tip = pts[0], dir = 0; g.beginPath(); g.moveTo(...pts[0]);
+    for (let n = 1; n < pts.length && at[n - 1] < end; n++) { const k = Math.min(1, (end - at[n - 1]) / (at[n] - at[n - 1])), a = pts[n - 1], b = pts[n]; tip = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; dir = Math.atan2(b[1] - a[1], b[0] - a[0]); g.lineTo(...tip); }
+    g.stroke(); return [...tip, dir]; };
+  const bulge = () => clamp(4 + 12 * fill, 4, 18);
+  /* the front lip of the pocket at x: the same curve the drawing uses */
+  const mouth = x => { let a = 0, b = 1, t = .5; for (let n = 0; n < 14; n++) { t = (a + b) / 2; const u = 1 - t; -260 * u * u * u - 360 * u * u * t + 360 * u * t * t + 260 * t * t * t < x ? a = t : b = t; } return TOP + 6 + 3 * t * (1 - t) * (18 + Math.round(bulge() / 2) * 2); };
+
+  const fit = () => { const w = coat.clientWidth, h = coat.clientHeight; if (!w || !h) return; const d = Math.min(Tailor.narrow() ? 1.25 : 1.5, devicePixelRatio || 1);
+    if (w === view.w && h === view.h && d === view.d) return; view.w = w; view.h = h; view.d = d; cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+    if (stacked.matches) { view.S = Math.min(w / 570, h / 218); view.base = view.S * (160 - TOP); }     // the strip: the pocket's mouth and the packets, the rest runs under the edge
+    else { view.S = Math.min(w / 616, h / 606); view.base = h - 30 * view.S - Math.max(0, h - 606 * view.S) * .45; }
+    view.cx = w / 2; dirty = true; };
+  const paint = () => { const { S, d, cx, base } = view, z = S * d, b = bulge(), home = items.filter(it => it.on && !it.el), held = i => home.some(it => it.slot === i);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(z, 0, 0, z, cx * d, base * d);
+    seeds.stamp(g, seeds.pocket('back', z, b));
+    const thread = () => { g.strokeStyle = '#4A3200'; g.lineWidth = Math.max(2.4, 1.5 / S); g.lineCap = 'butt'; g.setLineDash([10, 6.5]); };
+    let needle = null; thread();
+    for (let i = 0; i < 5; i++) { const p = clamp(sewn * 5 - i); if (p > 0 && !held(i)) { const tip = sew(i, p); if (p < 1) needle = tip; } }
+    g.setLineDash([]);
+    home.slice().sort((p, q) => Math.abs(q.slot - 2) - Math.abs(p.slot - 2)).forEach(it => seeds.stamp(g, sprite(it.id, z * K), AT[it.slot], slotY(it.slot), TILT[it.slot], K));
+    seeds.stamp(g, seeds.pocket('front', z, b));
+    g.save(); g.beginPath(); g.moveTo(-270, 0); for (let x = -260; x <= 260; x += 20) g.lineTo(x, mouth(x) + 4); g.lineTo(270, 0); g.clip(); thread(); g.globalAlpha = .8;
+    for (let i = 0; i < 5; i++) { const p = clamp(sewn * 5 - i); if (p > 0) sew(i, p); }
+    g.restore();
+    home.forEach(it => { const x = AT[it.slot]; g.strokeStyle = 'rgba(168,119,3,.24)'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 46, TOP + 96); g.lineTo(x - 42, TOP + 210); g.stroke(); });
+    if (needle) { const [x, y, a] = needle; g.save(); g.translate(x, y); g.rotate(a); g.lineCap = 'round';
+      g.strokeStyle = 'rgba(74,50,0,.3)'; g.lineWidth = 5; g.beginPath(); g.moveTo(3, 5); g.lineTo(54, 5); g.stroke();
+      const m = g.createLinearGradient(0, -3, 0, 3); m.addColorStop(0, '#FFFFFF'); m.addColorStop(.5, '#B9C3CE'); m.addColorStop(1, '#6F7B88'); g.fillStyle = m; g.beginPath(); g.moveTo(0, -3); g.lineTo(38, -2.6); g.lineTo(60, 0); g.lineTo(38, 2.6); g.lineTo(0, 3); g.closePath(); g.fill();
+      g.fillStyle = '#4A3200'; g.beginPath(); g.ellipse(7, 0, 4, 1.1, 0, 0, 7); g.fill(); g.restore(); }
+  };
+
+  /* ---- a packet on its way: a copy over the page, from its row to above its place, then down behind the pocket's lip */
+  const DROP = .46, HOVER = 176, inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, out3 = t => 1 - Math.pow(1 - t, 3);
+  const thumbOf = id => id === 'other' ? $('.borrow-open .borrow-thumb') : boxes.find(b => b.dataset.id === id).parentElement.querySelector('.borrow-thumb');
+  const travels = () => !Tailor.rest && shown && !!view.w && faces && getComputedStyle(coat).visibility === 'visible';
+  const settle = it => { if (it.el) it.el.remove(); it.el = null; if (it.on) { it.at = it.fly + DROP; thumbOf(it.id).classList.add('is-out'); } else { items.splice(items.indexOf(it), 1); thumbOf(it.id).classList.remove('is-out'); } dirty = true; };
+  const place = () => { const used = items.filter(i => i.on).map(i => i.slot), leaving = items.filter(i => !i.on).map(i => i.slot), free = [0, 1, 2, 3, 4].filter(i => !used.includes(i)); return free.find(i => !leaving.includes(i)) ?? free[0] ?? 2; };
+  const lift = it => { it.el = piece(it.id, 154 * K * 1.25 * view.S); it.el.className = 'borrow-fly'; it.el.style.visibility = 'hidden'; sec.append(it.el); };
+  const send = (id, on, peek) => {
+    let it = items.find(i => i.id === id); const move = travels();
+    if (on || peek) {
+      if (!it) { it = { id, slot: 0, at: 0, fly: .5, el: null }; it.slot = place(); items.push(it);
+        const a = thumbOf(id).getBoundingClientRect(), b = coat.getBoundingClientRect(); it.fly = clamp(.36 + Math.hypot(a.left - b.left - b.width / 2, a.top - b.top) / 4200, .4, .62); }
+      else if (on && !it.on) { it.on = false; it.slot = place(); }
+      it.on = !!on; it.peek = !on;
+      if (!move) { settle(it); return; }
+      thumbOf(id).classList.add('is-out'); if (!it.el) lift(it);
+    } else if (it) { it.on = it.peek = false; if (!move) { settle(it); return; } if (!it.el) lift(it); dirty = true; }
+  };
+  const step = (it, dt) => {
+    const end = it.fly + DROP;
+    if (it.on) it.at += dt; else if (it.peek) { it.at += dt * 1.3; if (it.at >= it.fly * .44) it.peek = false; } else it.at -= dt * (it.at > it.fly * .5 || it.long ? (it.long = 1, end / .5) : it.fly * .44 / .35);
+    if (it.on) it.long = 0;
+    if (it.on ? it.at >= end : !it.peek && it.at <= 0) { settle(it); return; }
+    const { S, cx, base } = view, a = it.from, i = it.slot, full = K * 1.25 * S;
+    const bx = cvBox.left + cx + AT[i] * S, by = cvBox.top + base + slotY(i) * S, hy = by - HOVER * S;
+    const ax = a.left + a.width * .46753, ay = a.top + a.height * .72269, ak = a.width / 154 / full;
+    let x, y, k, r;
+    if (it.at < it.fly) { const e = inOut(it.at / it.fly), up = Math.min(90, Math.hypot(bx - ax, hy - ay) / 6), mx = (ax + bx) / 2, my = Math.min(ay, hy) - up * .4 + Math.abs(ay - hy) * .28;
+      x = (1 - e) * (1 - e) * ax + 2 * e * (1 - e) * mx + e * e * bx; y = (1 - e) * (1 - e) * ay + 2 * e * (1 - e) * my + e * e * hy; k = ak + (1 - ak) * e; r = TILT[i] * e + Math.sin(e * Math.PI) * .13; }
+    else { const e = out3((it.at - it.fly) / DROP); x = bx; y = hy + (by - hy) * e; k = 1 - .2 * e; r = TILT[i]; }
+    const el = it.el, w = 154 * full, h = 238 * full;
+    el.style.transform = `translate(${(x - w * .46753).toFixed(1)}px,${(y - h * .72269).toFixed(1)}px) rotate(${r.toFixed(4)}rad) scale(${k.toFixed(4)})`;
+    /* whatever is below the lip is inside the pocket; on the way out of the row its foot is still behind the row's edge */
+    if (it.at >= it.fly) { const c = Math.cos(-r), s = Math.sin(-r), cut = lx => { const ux = (x + lx * k * full - cvBox.left - cx) / S, dy = cvBox.top + base + (mouth(clamp(ux, -258, 258)) - 1) * S - y, dx = lx * k * full; return ((dx * s + dy * c) / k + h * .72269).toFixed(1); };
+      el.style.clipPath = `polygon(-5% -5%,105% -5%,105% ${cut(82)}px,${(72 * full).toFixed(1)}px ${cut(0)}px,-5% ${cut(-72)}px)`; }
+    else el.style.clipPath = it.at < it.fly * .3 ? `inset(-5% -5% ${(27 * (1 - it.at / it.fly / .3)).toFixed(1)}% -5%)` : '';
+    el.style.visibility = '';
+  };
+
+  /* ---- the choice. The native boxes are the state; everything else is drawn from them */
+  const picked = () => boxes.filter(b => b.checked), extra = () => other.value.trim(), count = () => picked().length + (extra() ? 1 : 0);
+  const nameOf = id => id === 'other' ? sec.querySelector('label[for=borrow-other]').textContent : boxes.find(b => b.dataset.id === id).parentElement.querySelector('b').textContent;
+  const fillIn = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+  let mute = 0;
+  const say = t => { live.textContent = ''; setTimeout(() => { live.textContent = t; }, 60); };
+  const ringStatus = () => { sayEl.classList.add('is-said'); clearTimeout(mute); mute = setTimeout(() => sayEl.classList.remove('is-said'), 2600); };
+  const tell = () => { const n = count(), label = n === 0 ? EMPTY : n === 1 ? words.one : fillIn(words.many, { n }), line = n === 0 ? START : n >= MAX ? words.full : fillIn(words.count, { n });
+    sayEl.classList.remove('is-said'); status.textContent = line; go.textContent = submit.textContent = label; return line; };
+  const refuse = id => { tell(); ringStatus(); say(words.full); if (travels() && !items.some(i => i.id === id && i.on)) send(id, false, true); };
+  /* undo: every change that went through, newest last. It is taken back by the same route it was made, so the packet travels again */
+  let past = [], undoing = false, kept = '';
+  const offer = () => undo.setAttribute('aria-disabled', String(!past.length));
+  const commit = (id, on) => { if (!undoing) past.push({ id, on, text: kept }); undo.hidden = false; offer(); };
+  undo.addEventListener('click', () => { const c = past.pop(); if (!c) return; undoing = true;
+    if (c.id === 'other') { other.value = c.on ? '' : c.text; other.dispatchEvent(new Event('input')); } else { const b = boxes.find(b => b.dataset.id === c.id); b.checked = !c.on; b.dispatchEvent(new Event('change')); }
+    undoing = false; });
+  boxes.forEach(b => b.addEventListener('change', () => { const id = b.dataset.id;
+    if (b.checked && count() > MAX) { b.checked = false; refuse(id); return; }
+    send(id, b.checked); commit(id, b.checked); const line = tell(); say(fillIn(b.checked ? words.in : words.out, { name: nameOf(id) }) + ' ' + line); }));
+  let had = false;
+  other.addEventListener('input', () => { const has = !!extra();
+    if (has && !had && count() > MAX) { other.value = ''; refuse('other'); return; }
+    if (has && (!had || other.value.length > kept.length)) kept = other.value;
+    if (has !== had) { had = has; send('other', has); commit('other', has); const line = tell(); say(fillIn(has ? words.in : words.out, { name: nameOf('other') }) + ' ' + line); }
+    dirty = true; });
+  other.addEventListener('change', () => { if (extra()) kept = other.value; });
+  /* a press on a packet in the pocket takes it out too */
+  const hit = e => { const r = coat.getBoundingClientRect(), x = (e.clientX - r.left - view.cx) / view.S, y = (e.clientY - r.top - view.base) / view.S; return items.find(it => it.on && !it.el && Math.abs(x - AT[it.slot]) < 50 && y > TOP - UP[it.slot] - 6 && y < TOP + 90); };
+  coat.addEventListener('click', e => { const it = hit(e); if (!it) return; if (it.id === 'other') { other.value = ''; other.dispatchEvent(new Event('input')); } else { const b = boxes.find(b => b.dataset.id === it.id); b.checked = false; b.dispatchEvent(new Event('change')); } });
+  coat.addEventListener('pointermove', e => coat.classList.toggle('is-held', !!hit(e)), { passive: true });
+
+  /* ---- the email and the list */
+  const list = () => { const n = count(), rows = picked().map(b => '- ' + nameOf(b.dataset.id)); if (extra()) rows.push(`- ${nameOf('other')}: ${extra()}`);
+    const about = [[name, name.value.trim()], [area, area.value.trim()]].filter(([, v]) => v).map(([f, v]) => `${sec.querySelector(`label[for=${f.id}]`).textContent}: ${v}`);
+    about.push(`${$('.borrow-collect legend').textContent}: ${$('.borrow-collect input:checked').parentElement.textContent.trim()}`);
+    return [words.hello, '', n === 1 ? words.ask_one : fillIn(words.ask_many, { n }), ...rows, '', ...about].join('\n'); };
+  const reach = el => { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); };
+  const first = () => { if (count()) return false; tell(); status.textContent = words.first; ringStatus(); say(words.first); reach(boxes[0]); return true; };
+  const wrong = (f, on) => { f.toggleAttribute('aria-invalid', on); if (on) f.setAttribute('aria-invalid', 'true'); document.getElementById(f.id + '-error').hidden = !on; };
+  [name, area].forEach(f => f.addEventListener('input', () => { if (f.value.trim()) wrong(f, false); }));
+  form.addEventListener('submit', e => { e.preventDefault(); if (first()) return;
+    const gaps = [name, area].filter(f => { const no = !f.value.trim(); wrong(f, no); return no; }); if (gaps.length) { reach(gaps[0]); return; }
+    const a = document.createElement('a'); a.href = `mailto:seeds@pocketful.example?subject=${encodeURIComponent(submit.textContent)}&body=${encodeURIComponent(list().replace(/\n/g, '\r\n'))}`; a.click();
+    tried.hidden = false; });
+  go.addEventListener('click', () => { if (first()) return; const gap = [name, area].find(f => !f.value.trim()); if (gap) reach(gap); else form.requestSubmit(submit); });
+  let back = 0;
+  copy.addEventListener('click', async () => { if (first()) return; const text = list(); let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch { const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;top:0;opacity:0'; form.append(t); t.select(); try { ok = document.execCommand('copy'); } catch {} t.remove(); copy.focus({ preventScroll: true }); }
+    if (!ok) return; copy.classList.add('is-done'); say(copy.lastElementChild.textContent); clearTimeout(back); back = setTimeout(() => copy.classList.remove('is-done'), 2200); });
+
+  /* ---- the loop: the strip and the bar let go at the fields, the stitches follow the scroll, packets travel */
+  Tailor.scrub(markEl, p => { const q = Math.round(p * 120) / 120; if (q !== sewn) { sewn = q; dirty = true; } }, { from: .86, to: .3 });
+  let modes = '', was = '', gone = false;
+  Tailor.add({
+    read() {
+      const r = sec.getBoundingClientRect(), { vh } = Tailor.state; shown = r.top < vh && r.bottom > 0; if (!shown) { modes = '00'; return; }
+      fit(); const f = fields.getBoundingClientRect().top, typing = stacked.matches && document.activeElement && document.activeElement.matches('.borrow input[type=text]');
+      modes = [r.top <= Tailor.state.nav && markEl.getBoundingClientRect().top < vh * .6 ? 1 : 0, f < vh * .72 || typing ? 1 : 0].join('');
+      cvBox = coat.getBoundingClientRect(); items.forEach(it => { if (it.el) { const t = thumbOf(it.id).querySelector('canvas'); it.from = t.getBoundingClientRect(); } });
+    },
+    write() {
+      if (gone === shown) { gone = !shown; form.classList.toggle('is-gone', gone); }                  // off screen the strip and the bar go at once, with no slide over another section
+      if (modes !== was) { was = modes; form.classList.toggle('at-list', modes[0] === '1'); form.classList.toggle('at-fields', modes[1] === '1'); }
+      if (!shown) { items.filter(i => i.el).forEach(settle); return; }
+      const dt = Tailor.state.dt; items.filter(i => i.el).forEach(it => Tailor.rest ? settle(it) : step(it, dt));
+      const goal = items.filter(i => i.on && !i.el).length / MAX;
+      if (Tailor.rest) { if (fill !== goal) { fill = goal; dirty = true; } speed = 0; }
+      else if (fill !== goal || speed) { const b = Math.round(bulge() / 2); speed += ((goal - fill) * 260 - speed * 15) * Math.min(dt, .033); fill += speed * Math.min(dt, .033); if (Math.abs(goal - fill) < .004 && Math.abs(speed) < .02) { fill = goal; speed = 0; } if (Math.round(bulge() / 2) !== b) dirty = true; }
+      if (dirty && view.w) { dirty = false; paint(); }
+    } });
+
+  /* the packets in the rows, one a frame, once their lettering is in */
+  seeds.ready.then(() => { const jobs = [...boxes.map(b => b.dataset.id), 'other'].map(id => () => thumbOf(id).append(piece(id, 66)));
+    Tailor.add({ write() { const job = jobs.shift(); if (job) { job(); if (!jobs.length) { faces = true; dirty = true; } } } }); });
+  /* a browser that kept the choices from last time */
+  const sync = () => { while (count() > MAX) picked().pop().checked = false; boxes.forEach(b => { if (b.checked !== items.some(i => i.id === b.dataset.id && i.on)) send(b.dataset.id, b.checked); }); had = !!extra(); kept = other.value; past = []; offer(); if (had && !items.some(i => i.id === 'other')) send('other', true); tell(); };
+  sync(); addEventListener('pageshow', sync);
+})();
+</script>
+<!-- /section:borrow -->
+<!-- section:leeds --><section class="leeds rise" id="leeds" data-section="leeds" data-ground="rain" aria-labelledby="leeds-title">
+<style>
+.leeds{--leeds-own:clamp(28px,5vw,72px);--leeds-cross:clamp(40px,5vw,72px);background:linear-gradient(var(--pale),var(--rain) 96px);padding:clamp(84px,10vw,136px) var(--gutter) calc(var(--leeds-own) + var(--foot))}
+.leeds-in{max-width:1296px;margin:0 auto}
+.leeds-top{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:28px clamp(40px,7vw,112px);align-items:end}
+.leeds h2{font:700 clamp(34px,4.6vw,68px)/1 var(--display);letter-spacing:-.02em;text-wrap:balance}
+.leeds-nb{white-space:nowrap}
+.leeds-def{margin-top:20px;font-size:20px;color:var(--ink-soft);max-width:34ch;text-wrap:pretty}
+.leeds-voice p{font:600 clamp(22px,2.05vw,29px)/1.32 var(--display);color:var(--accent);text-indent:-.42em;text-wrap:pretty}
+.leeds-row{display:grid;align-items:center}
+.leeds-row h3{font:700 clamp(27px,2.7vw,40px)/1.08 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.leeds-tell{margin-top:14px;font-size:clamp(18px,1.4vw,20px);max-width:36ch;text-wrap:pretty}
+.leeds-said{margin-top:clamp(26px,2.8vw,40px);max-width:34ch}
+.leeds-said p{font-size:clamp(20px,1.7vw,24px);line-height:1.42;text-indent:-.42em;text-wrap:pretty}
+.leeds-said footer{margin-top:12px;font-size:17px;color:var(--ink-soft)}
+.leeds-art{pointer-events:none}.leeds-art svg{display:block;width:100%;height:auto;overflow:visible}
+.leeds-one{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);margin-top:clamp(36px,4.6vw,64px)}
+.leeds-one .leeds-art{width:min(100%,480px);justify-self:center}
+.leeds-two{grid-template-columns:minmax(0,1fr) clamp(260px,25vw,350px);gap:clamp(32px,6vw,88px);margin-top:clamp(-176px,-12vw,-60px)}
+.leeds-two .leeds-story{justify-self:end;padding-top:clamp(90px,13vw,196px)}
+/* the pole stands across the edge: its foot is past this block's end, over the empty top of the next one */
+.leeds-pole{position:relative;z-index:1;width:100%;margin-bottom:calc(-1 * (var(--leeds-own) + var(--lip) + var(--leeds-cross)))}
+@media(max-width:760px){
+ .leeds-top{grid-template-columns:1fr}
+ .leeds-def{margin-top:14px;font-size:18px}
+ .leeds-voice{padding-left:.42em}
+ .leeds-one{grid-template-columns:1fr;gap:20px;margin-top:32px}
+ .leeds-one .leeds-art{width:min(84%,350px)}
+ .leeds-said{padding-left:.42em}
+ .leeds-two{grid-template-columns:minmax(0,1fr) min(47vw,250px);gap:6px;margin-top:44px;align-items:start}
+ .leeds-two .leeds-story{justify-self:start;padding-top:28px}
+ .leeds-two h3{font-size:23px}
+ .leeds-pole{width:calc(100% + 14px)}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1){
+ .leeds-one .leeds-art{width:min(100%,300px)}
+ .leeds-two{grid-template-columns:minmax(0,1fr) 210px;margin-top:0}
+}
+</style>
+<div class="leeds-in">
+<div class="leeds-top">
+<div>
+<h2 id="leeds-title" data-copy="leeds.title">41 of our 186 varieties are <span class="leeds-nb">Leeds-grown</span></h2>
+<p class="leeds-def" data-copy="leeds.definition">Returned by local growers for three or more years.</p>
+</div>
+<blockquote class="leeds-voice"><p data-copy="leeds.voice">“Every packet we hold has grown in Leeds rain, in Leeds clay, on somebody’s back step. That’s what makes it ours. The seeds from a garden centre have never met a Yorkshire June.”</p></blockquote>
+</div>
+
+<div class="leeds-row leeds-one">
+<div class="leeds-art"><svg id="leeds-tomato" viewBox="0 0 460 540" width="460" height="540" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="leeds-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8DBB57"/><stop offset=".5" stop-color="#5A943F"/><stop offset="1" stop-color="#37702F"/></linearGradient>
+<linearGradient id="leeds-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E9445"/><stop offset=".55" stop-color="#3B7237"/><stop offset="1" stop-color="#245329"/></linearGradient>
+<linearGradient id="leeds-stem" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#A3C46A"/><stop offset=".45" stop-color="#6B9A45"/><stop offset="1" stop-color="#3C6B30"/></linearGradient>
+<linearGradient id="leeds-wood" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F0D9AE"/><stop offset=".4" stop-color="#DDBB82"/><stop offset="1" stop-color="#AE8550"/></linearGradient>
+<linearGradient id="leeds-bark" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#B98F63"/><stop offset=".35" stop-color="#93693F"/><stop offset="1" stop-color="#553620"/></linearGradient>
+<radialGradient id="leeds-green" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#DDE9A2"/><stop offset=".45" stop-color="#A5C45A"/><stop offset="1" stop-color="#587F2C"/></radialGradient>
+<radialGradient id="leeds-amber" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#FFD684"/><stop offset=".45" stop-color="#F2993A"/><stop offset="1" stop-color="#B25A18"/></radialGradient>
+<radialGradient id="leeds-red" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#FF8A6B"/><stop offset=".4" stop-color="#E23B2B"/><stop offset=".8" stop-color="#B51E1C"/><stop offset="1" stop-color="#8A1218"/></radialGradient>
+<radialGradient id="leeds-soil" cx=".36" cy=".1" r=".95"><stop offset="0" stop-color="#8A664A"/><stop offset=".5" stop-color="#5F4330"/><stop offset="1" stop-color="#3B281E"/></radialGradient>
+<radialGradient id="leeds-shade"><stop offset="0" stop-color="#1C2140" stop-opacity=".42"/><stop offset=".55" stop-color="#1C2140" stop-opacity=".17"/><stop offset="1" stop-color="#1C2140" stop-opacity="0"/></radialGradient>
+<linearGradient id="leeds-petal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4604A"/><stop offset=".5" stop-color="#D3271F"/><stop offset="1" stop-color="#97141A"/></linearGradient>
+<linearGradient id="leeds-white" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FBF4F0"/><stop offset="1" stop-color="#D5C9D2"/></linearGradient>
+<!-- one lobed tomato leaflet, stalk at 0,0; fill comes from the use -->
+<g id="leeds-tl">
+<path d="M0 0C3-7 8-14 16-15L20-11C23-18 30-19 36-15L38-11C43-14 48-12 51-8L52-5C58-5 64-2 70 1C63 4 57 6 52 6L50 10C46 14 40 15 36 12L33 16C27 20 20 18 17 12C9 13 3 7 0 0Z"/>
+<path d="M0 0Q34-3 70 1C63 4 57 6 52 6L50 10C46 14 40 15 36 12L33 16C27 20 20 18 17 12C9 13 3 7 0 0Z" fill="#173F22" opacity=".26"/>
+<path d="M1 0Q34-3 66 1M13-1L19-9M27-2L35-11M41-1L49-7M14 0L21 11M28-1L36 9M42 0L49 6" fill="none" stroke="#D3E6A0" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+</g>
+<!-- the compound leaf: paired leaflets, small ones between, one at the tip -->
+<g id="leeds-tleaf">
+<use href="#leeds-tl" transform="translate(50-9)rotate(-64)scale(.62)"/><use href="#leeds-tl" transform="translate(48-9)rotate(66)scale(.68)"/>
+<use href="#leeds-tl" transform="translate(69-10)rotate(-74)scale(.26)"/><use href="#leeds-tl" transform="translate(69-10)rotate(78)scale(.28)"/>
+<use href="#leeds-tl" transform="translate(88-8)rotate(-56)scale(.84)"/><use href="#leeds-tl" transform="translate(86-8)rotate(60)scale(.88)"/>
+<use href="#leeds-tl" transform="translate(108-5)rotate(-66)scale(.27)"/><use href="#leeds-tl" transform="translate(108-5)rotate(76)scale(.26)"/>
+<use href="#leeds-tl" transform="translate(126-1)rotate(-42)scale(.76)"/><use href="#leeds-tl" transform="translate(124-1)rotate(58)scale(.76)"/>
+<use href="#leeds-tl" transform="translate(148 5)rotate(15)scale(1.02)"/>
+<path d="M0 0Q70-22 150 6" fill="none" stroke="#3C6B30" stroke-width="4.6" stroke-linecap="round"/><path d="M0-1Q70-23 150 5" fill="none" stroke="#9CC065" stroke-width="1.7" stroke-linecap="round"/>
+</g>
+<circle id="leeds-f0" r="30" fill="url(#leeds-green)"/><circle id="leeds-f1" r="30.2" fill="url(#leeds-amber)"/><circle id="leeds-f2" r="30.4" fill="url(#leeds-red)"/>
+<g id="leeds-gloss">
+<path d="M-18 21A28 28 0 0 0 27-8A33 33 0 0 1-18 21Z" fill="#FFF" opacity=".13"/>
+<ellipse cx="-12" cy="-8" rx="6.6" ry="4.2" transform="rotate(-42-12-8)" fill="#FFF" opacity=".78"/><circle cx="-18" cy="2" r="1.7" fill="#FFF" opacity=".6"/>
+<ellipse cx="3" cy="-22" rx="16" ry="6" fill="#33120C" opacity=".24"/>
+<path d="M0-25C-7-29-17-27-25-18C-16-20-9-20-3-22C-6-16-8-11-7-5C-2-10 1-15 2-21C7-16 12-13 19-12C16-19 12-24 5-26C10-28 15-29 20-27C15-34 6-33 0-28Z" fill="url(#leeds-g2)"/>
+<path d="M0-25C-8-26-16-25-23-19M1-24C-3-18-5-12-6-7M3-24C8-19 13-16 18-13" fill="none" stroke="#A9CB72" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>
+</g>
+<!-- a heap of soil, standing on 0,0 -->
+<g id="leeds-heap">
+<ellipse cx="10" cy="3" rx="112" ry="15" fill="url(#leeds-shade)"/>
+<path d="M-82 4C-74-8-58-10-46-17C-32-26-16-24-2-27C16-29 30-21 44-17C58-13 72-8 80 4C60 11-58 11-82 4Z" fill="url(#leeds-soil)"/>
+<path d="M-50-8q5-6 11-2q-3 6-11 2ZM-18-15q6-6 13-1q-5 6-13 1ZM22-10q5-6 12-1q-5 5-12 1ZM-30 1q6-5 13 0q-6 4-13 0ZM8 0q6-6 13 0q-6 4-13 0ZM48-2q5-4 10 0q-5 4-10 0Z" fill="#A98261" opacity=".6"/>
+<path d="M-49-3q6 2 11-3M-17-10q7 2 13-4M23-5q6 2 12-4M9 4q6 1 12-3" fill="none" stroke="#2A1B14" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+</g>
+<!-- one runner bean leaflet and its three-part leaf -->
+<g id="leeds-rl">
+<path d="M0 0C3-17 19-29 36-26C53-23 62-8 80 1C63 6 53 21 37 25C20 29 4 16 0 0Z"/>
+<path d="M0 0Q38-5 80 1C63 6 53 21 37 25C20 29 4 16 0 0Z" fill="#173F22" opacity=".24"/>
+<path d="M1 0Q38-5 75 1M10-1Q15-13 27-21M24-3Q32-14 43-19M40-3Q47-9 56-12M10-1Q17 11 28 20M25-2Q34 8 44 16M41-2Q49 4 57 8" fill="none" stroke="#D3E6A0" stroke-width="1.1" stroke-linecap="round" opacity=".55"/>
+</g>
+<g id="leeds-rleaf">
+<path d="M0 0Q18-6 38 0L56 1" fill="none" stroke="#4A7D37" stroke-width="3.4" stroke-linecap="round"/>
+<use href="#leeds-rl" transform="translate(37 0)rotate(-78)scale(.86)"/><use href="#leeds-rl" transform="translate(37 0)rotate(80)scale(.86 -.86)"/>
+<use href="#leeds-rl" transform="translate(54 1)rotate(3)"/>
+</g>
+<!-- one flower: red standard behind, two white wings in front -->
+<g id="leeds-flower">
+<path d="M1 0C-6-8-7-20 2-23C7-25 10-22 12-20C16-24 23-22 24-15C25-7 17 0 8 3Z" fill="url(#leeds-petal)"/>
+<path d="M12-20Q10-10 6-1" fill="none" stroke="#7E0F16" stroke-width="1.1" opacity=".55"/>
+<path d="M4 0C9-9 20-11 25-5C29 1 23 9 15 9C9 9 5 5 4 0Z" fill="url(#leeds-white)"/>
+<path d="M2 1C3 9 10 15 17 13C22 11 21 5 16 3C11 1 6 0 2 1Z" fill="url(#leeds-white)"/>
+<path d="M4 1Q11 1 17 5" fill="none" stroke="#B9A9B8" stroke-width="1"/>
+<path d="M-3-1C-2-6 4-6 6-1C5 4-1 5-3-1Z" fill="#5A8A3B"/>
+</g>
+<g id="leeds-bud"><path d="M0 0C2-6 9-8 12-4C13 1 6 4 0 0Z" fill="url(#leeds-petal)"/><path d="M-2 0C0-4 4-4 6-1C4 3 0 3-2 0Z" fill="#5A8A3B"/></g>
+<g id="leeds-spray">
+<path d="M0 0Q18-40 14-112" fill="none" stroke="#4A7D37" stroke-width="3.2" stroke-linecap="round"/><path d="M-1-1Q16-40 13-110" fill="none" stroke="#A3C46A" stroke-width="1" stroke-linecap="round"/>
+<use href="#leeds-bud" transform="translate(14-112)rotate(-70)scale(.8)"/><use href="#leeds-bud" transform="translate(15-102)rotate(-20)scale(.9)"/><use href="#leeds-bud" transform="translate(14-97)scale(-.95 .95)rotate(-24)"/>
+<use href="#leeds-flower" transform="translate(15-82)scale(-.74 .74)rotate(-8)"/><use href="#leeds-flower" transform="translate(16-78)rotate(-12)scale(.8)"/>
+<use href="#leeds-flower" transform="translate(15-54)scale(-.94 .94)rotate(2)"/><use href="#leeds-flower" transform="translate(15-46)rotate(0)scale(1)"/>
+</g>
+</defs>
+<use href="#leeds-heap" transform="translate(196 508)scale(1.25 1)"/>
+<!-- leaves behind the stake -->
+<use href="#leeds-tleaf" fill="url(#leeds-g2)" transform="translate(196 118)rotate(-24)scale(.98)"/>
+<use href="#leeds-tleaf" fill="url(#leeds-g2)" transform="translate(201 272)scale(-1 1)rotate(-14)scale(.86)"/>
+<!-- the stake, with six cuts -->
+<path d="M150 22L161 12L174 20V500H150Z" fill="url(#leeds-wood)"/><path d="M156 30V486M165 60V300M168 330V492" stroke="#9A733F" stroke-width="1" opacity=".35" fill="none"/><path d="M172 20V500" stroke="#7E5A2D" stroke-width="2.4" opacity=".35"/>
+<g fill="none" stroke-linecap="round"><path stroke="#8C6737" stroke-width="5" opacity=".55" d="M154 372h15M154 354h15M154 336h15M154 318h15M154 300h15M154 282h15"/>
+<g stroke="#A81C1B" stroke-width="5"><path class="leeds-cut" d="M154 372h15"/><path class="leeds-cut" d="M154 354h15"/><path class="leeds-cut" d="M154 336h15"/><path class="leeds-cut" d="M154 318h15"/><path class="leeds-cut" d="M154 300h15"/><path class="leeds-cut" d="M154 282h15"/></g></g>
+<!-- the stem -->
+<path d="M190 496C202 430 184 380 192 310C200 250 186 200 192 140C196 104 188 74 194 44L200 44C198 76 206 106 203 142C198 200 212 250 205 312C198 380 216 430 208 496Z" fill="url(#leeds-stem)"/>
+<g fill="none" stroke-linecap="round"><path d="M148 232Q176 246 208 226M148 238Q176 252 208 232" stroke="#7E5A2D" stroke-width="3"/><path d="M148 231Q176 245 208 225" stroke="#E8CFA0" stroke-width="1.4"/><path d="M148 82Q174 94 204 78" stroke="#7E5A2D" stroke-width="3"/><path d="M148 81Q174 93 204 77" stroke="#E8CFA0" stroke-width="1.2"/></g>
+<!-- the truss -->
+<g fill="none" stroke-linecap="round" stroke="#4A7D37"><path d="M200 186C250 158 306 170 320 226C330 280 328 336 320 380" stroke-width="7"/><path d="M200 184C250 156 304 168 318 224C327 278 326 334 318 376" stroke="#A3C46A" stroke-width="2.2"/>
+<path d="M262 174Q264 184 262 200M312 200Q346 190 354 208M324 252Q300 246 290 262M328 276Q362 262 374 280M326 318Q306 312 300 328M325 340Q352 330 362 348M320 378Q322 386 322 394" stroke-width="4"/></g>
+<g id="leeds-fruits">
+<g transform="translate(374 308)scale(.97)"><use href="#leeds-f0"/><use class="leeds-a" href="#leeds-f1"/><use class="leeds-r" href="#leeds-f2"/><use href="#leeds-gloss"/></g>
+<g transform="translate(262 230)"><use href="#leeds-f0"/><use class="leeds-a" href="#leeds-f1"/><use class="leeds-r" href="#leeds-f2"/><use href="#leeds-gloss"/></g>
+<g transform="translate(355 238)rotate(8)scale(1.04)"><use href="#leeds-f0"/><use class="leeds-a" href="#leeds-f1"/><use class="leeds-r" href="#leeds-f2"/><use href="#leeds-gloss"/></g>
+<g transform="translate(288 290)rotate(-6)"><use href="#leeds-f0"/><use class="leeds-a" href="#leeds-f1"/><use class="leeds-r" href="#leeds-f2"/><use href="#leeds-gloss"/></g>
+<g transform="translate(362 373)rotate(8)scale(.88)"><use href="#leeds-f0"/><use class="leeds-a" href="#leeds-f1"/><use class="leeds-r" href="#leeds-f2"/><use href="#leeds-gloss"/></g>
+<g transform="translate(297 353)rotate(-8)scale(.92)"><use href="#leeds-f0"/><use class="leeds-a" href="#leeds-f1"/><use class="leeds-r" href="#leeds-f2"/><use href="#leeds-gloss"/></g>
+<g transform="translate(322 414)scale(.8)"><use href="#leeds-f0"/><use class="leeds-a" href="#leeds-f1"/><use class="leeds-r" href="#leeds-f2"/><use href="#leeds-gloss"/></g>
+</g>
+<!-- leaves in front -->
+<use href="#leeds-tleaf" fill="url(#leeds-g1)" transform="translate(194 142)scale(-1 1)rotate(-20)scale(.92)"/>
+<use href="#leeds-tleaf" fill="url(#leeds-g1)" transform="translate(204 440)rotate(20)scale(.7)"/>
+<use href="#leeds-tleaf" fill="url(#leeds-g1)" transform="translate(194 436)scale(-1 1)rotate(4)scale(.84)"/>
+<use href="#leeds-tleaf" fill="url(#leeds-g1)" transform="translate(196 54)rotate(-52)scale(.46)"/><use href="#leeds-tleaf" fill="url(#leeds-g1)" transform="translate(196 52)scale(-1 1)rotate(-38)scale(.42)"/>
+</svg></div>
+<div class="leeds-story">
+<h3 data-copy="leeds.cherry_name">‘Chapeltown Cherry’ tomato</h3>
+<p class="leeds-tell" data-copy="leeds.cherry_story">Selected by allotment growers over six cold summers for ripening outdoors by <span class="leeds-nb">mid-August</span>.</p>
+<blockquote class="leeds-said"><p data-copy="leeds.gareth_quote">“The ‘Chapeltown Cherry’ is the only outdoor tomato that’s worked for me in Leeds. Twelve years of trying.”</p><footer data-copy="leeds.gareth_name">Gareth W., Meanwood allotments</footer></blockquote>
+</div>
+</div>
+
+<div class="leeds-row leeds-two">
+<div class="leeds-story">
+<h3 data-copy="leeds.okonjo_name">‘Mrs Okonjo’s Runner’</h3>
+<p class="leeds-tell" data-copy="leeds.okonjo_story">Saved on one allotment since the 1980s. Mrs Okonjo, now 88, still checks the returns.</p>
+</div>
+<div class="leeds-art leeds-pole"><svg id="leeds-runner" viewBox="0 0 340 640" width="340" height="640" aria-hidden="true" focusable="false">
+<use href="#leeds-heap" transform="translate(170 626)"/>
+<!-- half turns behind the pole -->
+<g fill="none" stroke="#3C6B30" stroke-width="6" stroke-linecap="round">
+<path class="leeds-vine" data-n="1" pathLength="1" d="M186 536C186 520 156 514 155 496"/><path class="leeds-vine" data-n="3" pathLength="1" d="M186 432C186 416 156 410 155 392"/><path class="leeds-vine" data-n="5" pathLength="1" d="M186 328C186 312 156 306 155 288"/><path class="leeds-vine" data-n="7" pathLength="1" d="M185 224C185 208 157 202 156 184"/><path class="leeds-vine" data-n="9" pathLength="1" d="M184 120C184 106 158 100 158 86"/></g>
+<g class="leeds-leaf" data-at=".3" transform="translate(184 430)rotate(24)" fill="url(#leeds-g2)"><g><use href="#leeds-rleaf" transform="scale(.86)"/></g></g>
+<g class="leeds-leaf" data-at=".5" transform="translate(156 288)scale(-1 1)rotate(20)" fill="url(#leeds-g2)"><g><use href="#leeds-rleaf" transform="scale(.84)"/></g></g>
+<g class="leeds-leaf" data-at=".7" transform="translate(184 222)rotate(14)" fill="url(#leeds-g2)"><g><use href="#leeds-rleaf" transform="scale(.76)"/></g></g>
+<!-- the pole -->
+<path d="M162 14Q170 7 178 14C180 120 176 210 180 320C183 430 178 520 182 612H159C162 520 158 430 161 320C164 210 160 120 162 14Z" fill="url(#leeds-bark)"/>
+<path d="M168 30C166 130 170 210 167 330C165 440 169 520 166 604M174 70C175 190 172 260 175 380" fill="none" stroke="#3E2615" stroke-width="1.1" opacity=".4"/><path d="M164 252q8-7 13 0q-6 6-13 0ZM166 470q7-6 12 0q-6 6-12 0ZM166 148q6-5 10 0q-5 5-10 0Z" fill="#4A2F1C" opacity=".6"/><ellipse cx="170" cy="13" rx="8" ry="3.6" fill="#D9B98C"/>
+<!-- half turns in front -->
+<g fill="none" stroke-linecap="round" stroke="#4A7D37" stroke-width="6.6">
+<path class="leeds-vine" data-n="0" pathLength="1" d="M146 606C142 584 184 566 186 536"/><path class="leeds-vine" data-n="2" pathLength="1" d="M155 496C153 474 188 458 186 432"/><path class="leeds-vine" data-n="4" pathLength="1" d="M155 392C153 370 188 354 186 328"/><path class="leeds-vine" data-n="6" pathLength="1" d="M155 288C153 266 187 250 185 224"/><path class="leeds-vine" data-n="8" pathLength="1" d="M156 184C154 162 186 146 184 120"/><path class="leeds-vine" data-n="10" pathLength="1" d="M158 86C156 66 178 56 176 34C175 22 184 16 190 22" stroke-width="4.4"/></g>
+<g fill="none" stroke-linecap="round" stroke="#B4D27C" stroke-width="1.8">
+<path class="leeds-vine" data-n="0" pathLength="1" d="M145 604C141 582 182 565 184 536"/><path class="leeds-vine" data-n="2" pathLength="1" d="M154 494C152 473 186 457 184 432"/><path class="leeds-vine" data-n="4" pathLength="1" d="M154 390C152 369 186 353 184 328"/><path class="leeds-vine" data-n="6" pathLength="1" d="M154 286C152 265 185 249 183 224"/><path class="leeds-vine" data-n="8" pathLength="1" d="M155 182C153 161 184 145 182 120"/></g>
+<!-- leaves and flowers, in the order the vine reaches them -->
+<g class="leeds-leaf" data-at=".06" transform="translate(150 588)scale(-1 1)rotate(-22)" fill="url(#leeds-g1)"><g><use href="#leeds-rleaf" transform="scale(.8)"/></g></g>
+<g class="leeds-leaf" data-at=".12" transform="translate(185 538)rotate(-4)" fill="url(#leeds-g1)"><g><use href="#leeds-rleaf" transform="scale(.94)"/></g></g>
+<g class="leeds-leaf" data-at=".2" transform="translate(155 494)scale(-1 1)rotate(-6)" fill="url(#leeds-g1)"><g><use href="#leeds-rleaf" transform="scale(.98)"/></g></g>
+<g class="leeds-spray" data-at=".32" transform="translate(186 434)rotate(38)"><g><use href="#leeds-spray" transform="scale(.94)"/></g></g>
+<g class="leeds-leaf" data-at=".4" transform="translate(155 390)scale(-1 1)rotate(4)" fill="url(#leeds-g1)"><g><use href="#leeds-rleaf" transform="scale(.94)"/></g></g>
+<g class="leeds-spray" data-at=".42" transform="translate(156 392)rotate(-46)"><g><use href="#leeds-spray" transform="scale(-.92 .92)"/></g></g>
+<g class="leeds-leaf" data-at=".5" transform="translate(186 326)rotate(6)" fill="url(#leeds-g1)"><g><use href="#leeds-rleaf" transform="scale(.9)"/></g></g>
+<g class="leeds-spray" data-at=".52" transform="translate(186 328)rotate(34)"><g><use href="#leeds-spray" transform="scale(.9)"/></g></g>
+<g class="leeds-spray" data-at=".62" transform="translate(156 288)rotate(-40)"><g><use href="#leeds-spray" transform="scale(-.88 .88)"/></g></g>
+<g class="leeds-leaf" data-at=".76" transform="translate(156 184)scale(-1 1)rotate(-2)" fill="url(#leeds-g1)"><g><use href="#leeds-rleaf" transform="scale(.78)"/></g></g>
+<g class="leeds-spray" data-at=".72" transform="translate(185 224)rotate(30)"><g><use href="#leeds-spray" transform="scale(.82)"/></g></g>
+<g class="leeds-spray" data-at=".8" transform="translate(157 184)rotate(-34)"><g><use href="#leeds-spray" transform="scale(-.74 .74)"/></g></g>
+<g class="leeds-leaf" data-at=".84" transform="translate(184 120)rotate(-14)" fill="url(#leeds-g1)"><g><use href="#leeds-rleaf" transform="scale(.62)"/></g></g>
+<g class="leeds-leaf" data-at=".9" transform="translate(158 84)scale(-1 1)rotate(-20)" fill="url(#leeds-g1)"><g><use href="#leeds-rleaf" transform="scale(.46)"/></g></g>
+<g class="leeds-leaf" data-at=".93" transform="translate(177 42)rotate(-20)" fill="url(#leeds-g1)"><g><use href="#leeds-rleaf" transform="scale(.3)"/></g></g>
+</svg></div>
+</div>
+</div>
+<script>
+(() => {
+  /* the markup holds the finished plants; the scroll only takes them back to the start of the season */
+  const sec = document.getElementById('leeds'), tomato = document.getElementById('leeds-tomato'), runner = document.getElementById('leeds-runner');
+  const { clamp } = Tailor, put = (el, name, v) => { if (el['_' + name] !== v) { el['_' + name] = v; el.setAttribute(name, v); } };
+  const cuts = [...tomato.querySelectorAll('.leeds-cut')];
+  /* fruits ripen from the stem outward: order of the groups in the drawing against their place on the truss */
+  const place = [3, 0, 1, 2, 5, 4, 6], fruits = [...tomato.querySelectorAll('#leeds-fruits>g')].map((g, i) => ({ a: g.querySelector('.leeds-a'), r: g.querySelector('.leeds-r'), at: place[i] / 6 * .52 }));
+  const vines = [...runner.querySelectorAll('.leeds-vine')].map(el => ({ el, n: +el.dataset.n }));
+  const grown = [...runner.querySelectorAll('.leeds-leaf,.leeds-spray')].map(g => ({ el: g.firstElementChild, at: +g.dataset.at }));
+  vines.forEach(v => v.el.setAttribute('stroke-dasharray', '1 2'));
+  const step = p => Math.round(p * 100) / 100;
+
+  const ripen = p => {
+    cuts.forEach((c, i) => put(c, 'opacity', step(clamp(p * 6 - i))));
+    fruits.forEach(f => { const q = clamp((p - f.at) / .48); put(f.a, 'opacity', step(clamp(q * 2))); put(f.r, 'opacity', step(clamp(q * 2 - 1))); });
+  };
+  const climb = p => {
+    const tip = p / .9 * 11;
+    vines.forEach(v => { const q = clamp(tip - v.n); put(v.el, 'stroke-dashoffset', step(1 - q)); put(v.el, 'visibility', q > 0 ? 'visible' : 'hidden'); });
+    grown.forEach(g => { const q = clamp((p / .9 - g.at) / .16); put(g.el, 'transform', `scale(${Math.max(.001, step(1 - (1 - q) ** 2))})`); });
+  };
+  /* scrub needs a box with offsetTop, so it reads the div round each drawing */
+  /* the runner starts at its foot, so it waits until the foot is near the screen */
+  const share = runner.getBoundingClientRect().height / innerHeight;
+  Tailor.scrub(tomato.parentElement, ripen, { from: .68, to: .1 });
+  Tailor.scrub(runner.parentElement, climb, { from: clamp(1.32 - share, .5, .75), to: .06 });
+  Tailor.join(sec, 'rise');
+})();
+</script>
+</section>
+<!-- /section:leeds -->
+<!-- section:return --><style>
+/* Base (no script, reduced motion, slow phone): the three states side by side, each over its caption. Under .moves one large pod stands beside its three captions and changes as the section passes. Nothing is held. */
+.return{background:var(--surface);color:var(--ink);padding:clamp(104px,10vw,136px) 0 calc(clamp(56px,7vw,96px) + var(--foot))}
+.return h2{font:700 clamp(34px,4.6vw,68px)/1 var(--display);letter-spacing:-.02em;text-wrap:balance;max-width:12em}
+.return-main{padding:0 var(--gutter)}
+.return-list{list-style:none;padding:0;margin-top:clamp(20px,3vw,40px);display:grid;grid-template-columns:repeat(3,1fr);gap:40px clamp(24px,3.4vw,56px)}
+.return-list h3{font:700 clamp(28px,3vw,44px)/1.05 var(--display);letter-spacing:-.015em}
+.return-list p{margin-top:12px;font-size:clamp(18px,1.55vw,22px);max-width:30ch;text-wrap:pretty}
+.return-pic{display:block;width:100%;aspect-ratio:32/30;margin-bottom:20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%);mask-image:linear-gradient(90deg,transparent,#000 7%)}
+.return-stage{display:none}
+html:not(.js) .return-pic{display:none}
+.return-after{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:36px clamp(32px,5vw,80px);align-items:end;padding:0 var(--gutter);margin-top:clamp(56px,6vw,88px)}
+.return-failed{font:700 clamp(32px,4vw,58px)/1.06 var(--display);letter-spacing:-.02em;color:var(--accent);text-wrap:balance;max-width:13em}
+.return-learn p{font-size:clamp(18px,1.45vw,21px);max-width:32ch;text-wrap:pretty}
+.return-learn a{display:inline-block;margin-top:8px;padding:10px 0;font:700 20px/1.25 var(--display);color:var(--accent);text-underline-offset:6px;text-decoration-thickness:2px;border-radius:4px;transition:color 150ms ease,text-decoration-thickness 150ms ease}
+.return-learn a:active{color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.return-learn a:hover{color:var(--accent-hover);text-decoration-thickness:4px}}
+
+.return-mark{display:none}
+.moves .return-pic{display:none}
+.moves .return-stage{display:block}
+.return-stage canvas{display:block;width:100%;height:100%}
+/* the caption whose state is showing: its bean is filled and larger, its heading takes the accent */
+.moves .return-list li{position:relative;padding-left:46px}
+.moves .return-mark{display:block;position:absolute;left:0;top:clamp(4px,.55vw,10px);width:32px;height:24px;fill:transparent;stroke:var(--ink-soft);stroke-width:2;transform:scale(.72);transition:transform 200ms var(--ease-ui),fill 200ms ease,stroke 200ms ease}
+.moves .return-list h3{transition:color 200ms ease}
+.moves .return-list p{color:var(--ink-soft);transition:color 200ms ease}
+.moves .is-now .return-mark{fill:var(--accent);stroke:var(--accent);transform:none}
+.moves .is-now h3{color:var(--accent)}
+.moves .is-now p{color:var(--ink)}
+@media(min-width:761px) and (min-aspect-ratio:1001/1000){
+ .moves .return-main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(32px,4vw,64px)}
+ .moves .return-main h2{grid-area:1/2;font-size:clamp(34px,4.2vw,62px)}
+ .moves .return-stage{grid-area:1/1/3/2;align-self:center;height:min(76svh,56vw);margin-left:calc(-1 * var(--gutter))}
+ .moves .return-list{grid-area:2/2;display:grid;grid-template-columns:1fr;align-content:center;gap:clamp(20px,3.4svh,36px);margin-top:clamp(20px,4svh,44px)}
+ .moves .return-list p{margin-top:6px;max-width:34ch}
+}
+@media(min-width:761px) and (max-height:520px) and (min-aspect-ratio:1001/1000){
+ .moves .return-main h2{grid-area:1/1/2/3;max-width:none;margin-bottom:12px}
+ .moves .return-stage{grid-area:2/1;height:76svh}
+ .moves .return-list{gap:12px;margin-top:0}
+ .moves .return-list h3{font-size:24px}.moves .return-list p{margin-top:2px;font-size:17px;line-height:1.35}
+}
+@media(max-width:760px){
+ .return{padding-top:92px}
+ .return-list{grid-template-columns:1fr;gap:64px}
+ .return-pic{max-width:380px;margin-inline:auto;margin-bottom:8px}
+ .return-list h3{font-size:32px}.return-list p{margin-top:8px;font-size:19px;max-width:34ch}
+ .return-after{grid-template-columns:1fr;margin-top:52px}
+}
+/* phones and upright tablets: the pod above, the captions right below it */
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ .moves .return-stage{height:min(50svh,100vw);margin:8px calc(-1 * var(--gutter)) 0}
+ .moves .return-list{margin-top:12px}
+}
+@media(max-width:760px){
+ .moves .return-list{gap:16px}
+ .moves .return-list li{padding-left:42px}
+ .moves .return-list h3{font-size:26px}.moves .return-list p{margin-top:2px;font-size:18px;line-height:1.4}
+}
+</style>
+<section class="return rise" id="return" data-section="return" data-ground="white">
+<div class="return-main">
+<h2 data-copy="return.title">Save a few, bring some back</h2>
+<div class="return-stage" aria-hidden="true"><canvas></canvas></div>
+<ol class="return-list">
+<li><canvas class="return-pic" aria-hidden="true"></canvas><svg class="return-mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M3 12C2 5 9 2 16 2C24 2 30 7 30 14C30 20 25 22 21 20C17 17.500 14 17.500 11 18.500C7 20 3 17 3 12Z"/></svg><h3 data-copy="return.grow">Grow</h3><p data-copy="return.grow_text">Follow the packet; each one has sowing dates for Leeds.</p></li>
+<li><canvas class="return-pic" aria-hidden="true"></canvas><svg class="return-mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M3 12C2 5 9 2 16 2C24 2 30 7 30 14C30 20 25 22 21 20C17 17.500 14 17.500 11 18.500C7 20 3 17 3 12Z"/></svg><h3 data-copy="return.save">Save</h3><p data-copy="return.save_text">Let a few of your best plants go to seed. Our guides show how for each crop.</p></li>
+<li><canvas class="return-pic" aria-hidden="true"></canvas><svg class="return-mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M3 12C2 5 9 2 16 2C24 2 30 7 30 14C30 20 25 22 21 20C17 17.500 14 17.500 11 18.500C7 20 3 17 3 12Z"/></svg><h3 data-copy="return.back">Return</h3><p data-copy="return.back_text">Bring back a packet, any amount.</p></li>
+</ol>
+</div>
+<div class="return-after">
+<p class="return-failed" data-copy="return.failed">If your crop failed, tell us. That’s information too.</p>
+<div class="return-learn"><p data-copy="return.workshops">Seed-saving workshops: September, Saturdays, at allotment sites. Free, book a place.</p><a href="#ask" data-ask="Booking a workshop" data-copy="return.workshops_action">Book a workshop place</a></div>
+</div>
+</section>
+<script>
+(() => {
+  const sec = document.getElementById('return'), stage = sec.querySelector('.return-stage'), big = stage.firstElementChild;
+  const items = [...sec.querySelectorAll('.return-list li')], pics = [...sec.querySelectorAll('.return-pic')];
+  const { clamp } = Tailor, kits = new Map();
+
+  /* the pod, along x from its neck (0) to its tip (LEN). Its +y side faces the light. s is 0 to 1 along it */
+  const LEN = 450, SEEDS = [.17, .305, .44, .575, .71, .84], N = 72;
+  const sag = s => -26 * Math.sin(Math.PI * s);
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  /* v: -1 a thin young pod, 0 green and full, 1 dry and split, 2 the beans in the labelled packet */
+  const draw = (cv, v) => {
+    const w = cv.width, h = cv.height; let K = kits.get(cv); if (!K) kits.set(cv, K = TailorDraw(cv.getContext('2d')));
+    K.frame(0); const { g, ss, mixc, al, L, Rad, P, Ln, El, D, soft, at, fade, rnd } = K, { bean, packet, stamp } = Tailor.seeds;
+    const z = Math.min(w / 640, h / 604), cx = w > h * 1.06 ? w * .52 : w / 2;
+    g.clearRect(0, 0, w, h); g.setTransform(z, 0, 0, z, cx, h / 2);
+    const full = ss(-1, 0, v), dry = ss(.05, .72, v), open = ss(.5, 1, v), q = clamp(v - 1), turn = ss(0, .42, q);
+    const c3 = (a, y, b) => dry < .5 ? mixc(a, y, dry * 2) : mixc(y, b, dry * 2 - 1);
+    const dark = c3('#3C6A2B', '#8A8A34', '#93672F'), mid = c3('#74A33E', '#BDB452', '#CDA362'), light = c3('#C3DD84', '#E6DE94', '#F6E4B8');
+
+    /* a round stalk along points, lit from the upper left */
+    const stalk = (p, r) => { [[1, dark, 0], [.72, mid, -.14], [.24, light, -.34]].forEach(([k, c, o]) => Ln(p.map(([x, y]) => [x + o * r, y + o * r]), c, r * 2 * k)); };
+    const curve = (a, b, c, d) => Array.from({ length: 25 }, (_, i) => { const t = i / 24, m = 1 - t; return [0, 1].map(k => m * m * m * a[k] + 3 * m * m * t * b[k] + 3 * m * t * t * c[k] + t * t * t * d[k]); });
+    const leaf = (x, y, r, k) => at(x, y, r, k, () => {
+      const curl = 1 - dry * .26; g.scale(curl, 1 - dry * .06);
+      const edge = 'M0 0C-30-6-62 22-60 62C-58 100-26 128 0 158C26 128 58 100 60 62C62 22 30-6 0 0Z';
+      soft(9, 86, 66, 84, .13, '#1C2140');
+      D(edge, L(-60, 10, 60, 140, light, mid, dark));
+      g.save(); g.clip(new Path2D(edge)); D('M0 0C10 50 8 110 0 160L90 160L90-10Z', al(dark, .34));
+      [[24, 34], [54, 62], [84, 84]].forEach(([a, b]) => { D(`M2 ${a}Q34 ${a + 4} 62 ${b + 18}`, null, al(light, .6), 1.6); D(`M2 ${a}Q-30 ${a + 4} -62 ${b + 18}`, null, al(dark, .42), 1.6); }); g.restore();
+      D('M0-4C8 50 7 108 0 152', null, al(light, .85), 2.6); });
+
+    /* the vine comes in from the left and ends in a tendril */
+    leaf(-196, -222, .5, .9); leaf(250, -238, -.30, .62);
+    const vine = [...curve([-900, -120], [-620, -90], [-420, -196], [-200, -226]), ...curve([-200, -226], [-60, -246], [80, -262], [196, -248])];
+    stalk(vine, 6.5); stalk(curve([196, -248], [232, -244], [242, -242], [252, -236]), 3.6);
+    Ln([...curve([-60, -245], [-30, -292], [22, -296], [18, -268]), ...curve([18, -268], [14, -250], [-10, -258], [0, -272])], mid, 3);
+    leaf(-222, -216, .98, .72);
+
+    /* the packet stands under the pod once the beans are dry */
+    const PX = -26, PY = 193, PK = 1.42, here = ss(.3, .52, q), lift = (1 - here) * 46, zp = z * PK;
+    fade(here, () => { soft(PX + 14, 278 + lift, 150, 20, .30, '#1C2140'); at(PX, PY + lift, 0, PK, () => { P([[-55, -140], [-55, -170], [-48, -182], [48, -182], [55, -170], [55, -140]], L(0, -182, 0, -146, '#EADFC6', '#B9A67E')); }); });
+
+    /* where the pod hangs, and how it tips level over the packet */
+    const NX = lerp(150, 168, turn), NY = lerp(-222, -218, turn), A = lerp(2.10, 2.88, turn), k = lerp(1.04, .86, turn), ca = Math.cos(A), sa = Math.sin(A);
+    const world = (x, y) => [NX + k * (x * ca - y * sa), NY + k * (x * sa + y * ca)];
+    const wide = s => { const e = Math.abs(s * 2 - 1); let r = 41 * Math.pow(Math.max(0, 1 - Math.pow(e, 3.4)), .7) * (.62 + .38 * full);
+      for (const b of SEEDS) r += (8.5 * full * (1 - .55 * dry)) * Math.exp(-Math.pow((s - b) / .042, 2)); return Math.max(s > .9 ? 3 : 5, r * (1 + .2 * open) + dry * 1.8 * Math.sin(s * 41) * (1 - e)); };
+    const S = Array.from({ length: N + 1 }, (_, i) => i / N), W = S.map(wide);
+    const gap = s => { const e = (s - .505) / .445; return Math.abs(e) >= 1 ? 0 : open * 31 * Math.pow(1 - e * e, .55); };
+    const band = (lo, hi) => [...S.map((s, i) => [s * LEN, sag(s) + lo * W[i]]), ...S.map((s, i) => [s * LEN, sag(s) + hi * W[i]]).reverse()];
+    const trace = (c, p) => { p.forEach((a, i) => i ? c.lineTo(a[0], a[1]) : c.moveTo(a[0], a[1])); c.closePath(); };
+    const lens = S.filter(s => gap(s) > 0), hole = [...lens.map(s => [s * LEN, sag(s) - gap(s)]), ...lens.map(s => [s * LEN, sag(s) + gap(s)]).reverse()];
+
+    stalk([[NX - 8, -254], [NX + 4, -240], [NX, NY]], 5);
+    at(NX, NY, A, k, () => {
+      const body = new Path2D(); trace(body, band(-1, 1));
+      g.save(); g.shadowColor = 'rgba(28,33,64,.26)'; g.shadowBlur = 26 * z; g.shadowOffsetX = 13 * z; g.shadowOffsetY = 20 * z; g.fillStyle = dark; g.fill(body); g.restore();
+      D(`M${LEN - 8} ${sag(.98) - 4}Q${LEN + 20} 0 ${LEN + 36} 17Q${LEN + 14} 10 ${LEN - 10} ${sag(.98) + 5}Z`, mid, dark, 1);
+      if (lens.length) {     /* the pale lining, its shade under the lit lip, and a dent where each bean lay */
+        P(hole, L(0, -46, 0, 30, '#FFF7E1', '#F1DFB6', '#BE9A5F'));
+        SEEDS.forEach(s => El(s * LEN, sag(s), 25, 17 * open, Rad(s * LEN + 4, sag(s) + 6, 28, 'rgba(142,102,50,.42)', 'rgba(142,102,50,.06)')));
+      }
+    });
+
+    /* the beans: still in the pod, or on their way down. The two at the ends miss the packet and lie beside it */
+    const zb = z * 1.9, one = open > 0 && bean(zb, undefined, '#5A3A10');
+    if (one) SEEDS.forEach((s, i) => {
+      const [x, y] = world(s * LEN, sag(s)), f = clamp((q - .54 - rnd(i + 3) * .14) / .3), end = i === 0 ? 1 : i === 5 ? -1 : 0;
+      const by = end ? 264 : -24, bx = end ? (end > 0 ? 132 : -168) : lerp(x, PX, .55), fall = f * f;
+      if (!end && f >= 1) return;
+      const landed = end && f >= 1; if (landed) soft(bx + 5, by + 15, 34, 9, .3, '#1C2140');
+      stamp(g, one, lerp(x, bx, f), lerp(y, by, fall), lerp(A + Math.PI + (i % 2 ? .12 : -.1), end ? end * .22 : 1.2, f), 1.9 * lerp(k, .92, f)); });
+
+    fade(here, () => stamp(g, packet('purple', zp, true), PX, PY + lift, 0, PK));
+
+    /* the two halves of the shell, shaded as one round pod with the split cut out of it */
+    at(NX, NY, A, k, () => {
+      const shell = new Path2D(); trace(shell, band(-1, 1)); if (hole.length) trace(shell, hole);
+      g.save(); g.clip(shell, 'evenodd');
+      for (let j = 0; j <= 11; j++) { const a = j / 11; P(band(lerp(-1.02, .30, a), lerp(1.02, .56, a)), a < .5 ? mixc(dark, mid, a * 2) : mixc(mid, light, a * 2 - 1)); }
+      const bump = full * (1 - .5 * dry);
+      SEEDS.forEach((s, i) => { const x = s * LEN, y = sag(s); fade(bump, () => { El(x + 5, y - 13, 33, 31, Rad(x + 5, y - 13, 33, [0, al(dark, .5)], [1, al(dark, 0)])); El(x - 3, y + 13, 27, 23, Rad(x - 3, y + 13, 27, [0, al(light, .95)], [.4, al(light, .5)], [1, al(light, 0)])); });
+        if (i) { const m = (s + SEEDS[i - 1]) / 2 * LEN; fade(bump, () => El(m, sag(m / LEN), 9, 46, Rad(m, sag(m / LEN), 46, [0, al(dark, .26)], [1, al(dark, 0)]))); } });
+      if (dry > .02) fade(dry, () => { for (let j = 0; j < 9; j++) { const o = -.86 + j * .215, a = .03 + rnd(j) * .2, b = .7 + rnd(j + 9) * .27; Ln(S.map((s, i) => [s, i]).filter(([s]) => s > a && s < b).map(([s, i]) => [s * LEN, sag(s) + o * W[i] + 1.6 * Math.sin(s * 30 + j * 2)]), al(j % 3 ? '#8E6632' : '#FFF4D6', j % 3 ? .3 : .5), 1.3); }
+        for (let j = 0; j < 26; j++) { const s = .06 + rnd(j + 30) * .88; El(s * LEN, sag(s) + (rnd(j + 60) * 1.7 - .85) * wide(s), 1 + rnd(j) * 2.4, .8 + rnd(j + 5) * 1.2, 'rgba(112,70,28,.34)'); } });
+      g.restore();
+      if (lens.length > 2) {     /* the thin dry lips of the split */
+        Ln(lens.map(s => [s * LEN, sag(s) + gap(s)]), '#FFF3D2', 3.4); Ln(lens.map(s => [s * LEN, sag(s) - gap(s)]), '#A87A3E', 3); Ln(lens.map(s => [s * LEN, sag(s) - gap(s) - 2.4]), '#F3DEAC', 1.6);
+      } else fade(.55, () => Ln(S.slice(3, -2).map(s => [s * LEN, sag(s) - 1]), dark, 1.6));
+      /* the cap at the neck */
+      D('M-6-7C6-20 22-20 33-11C26-6 27 5 34 12C20 19 6 17-6 7Z', L(0, 16, 0, -16, light, mid, dark));
+    });
+  };
+
+  const fit = cv => { const r = cv.getBoundingClientRect(), d = Math.min(Tailor.narrow() ? 1.25 : 1.5, devicePixelRatio || 1), w = Math.round(r.width * d), h = Math.round(r.height * d);
+    if (w && h && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; } return w && h; };
+
+  /* the states follow the pod's own way up the screen, and are done before its top goes under the bar. Read from position, so it runs back */
+  let v = -1, near = false, size = '', was = '', epoch = 0, now = -1;
+  Tailor.add({
+    read() {
+      const vh = Tailor.state.vh, r = sec.getBoundingClientRect(); near = r.top < vh * 1.2 && r.bottom > -vh * .2;
+      if (!near) return;
+      size = Tailor.state.vw + 'x' + vh + ':' + epoch;
+      if (Tailor.rest) return;
+      const y = stage.getBoundingClientRect().top / vh, above = Tailor.state.vw <= 760 || Tailor.state.vw <= vh;
+      const up = (a, b) => clamp((a - y) / (a - b));
+      v = -1 + up(1, .66) + (above ? up(.52, .37) + up(.34, .1) : up(.48, .34) + up(.31, .15));
+    },
+    write() {
+      if (!near) return;
+      const rest = Tailor.rest, key = rest ? size + 'rest' : size + v.toFixed(3); if (key === was) return;
+      if (rest) { let ok = true; pics.forEach((cv, i) => { if (fit(cv)) draw(cv, i); else ok = false; }); if (ok) was = key; return; }
+      if (fit(big)) { draw(big, v); was = key; }
+      const n = v < .5 ? 0 : v < 1.5 ? 1 : 2; if (n !== now) { now = n; items.forEach((li, i) => li.classList.toggle('is-now', i === n)); }
+    } });
+  Tailor.seeds.ready.then(() => { epoch++; });
+  Tailor.join(sec, 'rise');
+})();
+</script>
+<!-- /section:return -->
+<div class="cover">
+<!-- section:count --><style>
+.count{background:var(--purple);color:var(--cream);padding-bottom:calc(var(--foot) + 24px)}
+.count-field{position:relative}
+.count-field canvas{position:absolute;left:0;top:0;pointer-events:none}
+/* the words lie in a clearing: the script keeps every bean clear of each line of text */
+.count-words{position:relative;padding:clamp(132px,12vw,172px) var(--gutter) 40px}
+.count h2{font:700 clamp(34px,4.6vw,68px)/1 var(--display);letter-spacing:-.02em;text-wrap:balance;max-width:13em}
+.count-key{margin-top:clamp(18px,1.8vw,26px);font-size:clamp(18px,1.4vw,21px);color:var(--lilac)}
+.count-lit{margin-top:4px;font:700 clamp(27px,2.9vw,42px)/1.12 var(--display);letter-spacing:-.01em;max-width:17em;text-wrap:balance}
+.count-text{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(56px,6.4vw,96px) clamp(32px,5vw,80px);padding:clamp(48px,6vw,88px) var(--gutter) 0}
+.count-who p{font-size:clamp(18px,1.4vw,21px);line-height:1.5;max-width:28ch;text-wrap:balance;color:var(--lilac)}
+.count-who p+p{margin-top:16px}
+.count-work p:first-child{font:600 clamp(27px,3.1vw,46px)/1.16 var(--display);letter-spacing:-.012em;max-width:23em;text-wrap:pretty}
+.count-voice{margin-top:clamp(22px,2.2vw,32px);font-size:clamp(18px,1.4vw,21px);line-height:1.5;color:var(--lilac);max-width:52ch;text-wrap:pretty}
+.count-quote{display:contents}
+.count-quote figcaption{font-size:18px;line-height:1.5;color:var(--lilac);max-width:22ch;padding-top:.35em}
+.count-quote blockquote{font-size:clamp(21px,2.05vw,30px);line-height:1.42;max-width:40em}
+.count-quote blockquote p{max-width:44ch;text-indent:-.42em;text-wrap:pretty}
+@media(max-width:760px){
+ .count-words{padding-top:112px;padding-bottom:28px}
+ .count-text{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:44px}
+ .count-who p{max-width:34ch}.count-who p+p{margin-top:8px}
+ .count-quote blockquote{order:1;margin-top:24px}.count-quote figcaption{order:2;max-width:none;margin-top:-16px;padding:0}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.count-words{padding-top:92px}}
+</style>
+<section class="count rise" id="count" data-section="count" data-ground="purple">
+<div class="count-field">
+<canvas width="1" height="1" role="img" data-copy-aria-label="count.field_label" aria-label="A field of 2,430 purple beans, one for each packet borrowed. 1,105 of them, spread through the whole field, are lit."></canvas>
+<div class="count-words">
+<h2 data-copy="count.title">2,430 packets borrowed in the 2025 season</h2>
+<p class="count-key" data-copy="count.key">One bean for each packet.</p>
+<p class="count-lit" data-copy="count.lit">The 1,105 that came back are lit.</p>
+</div>
+</div>
+<div class="count-text">
+<div class="count-who">
+<p data-copy="count.borrowers">612 borrowers, from 38 Leeds postcode districts.</p>
+<p data-copy="count.schools">17 schools and 9 community gardens borrowing.</p>
+</div>
+<div class="count-work">
+<p data-copy="count.success">We don’t count success by return rate. A packet that taught someone to grow, but came back empty, still worked.</p>
+<p class="count-voice" data-copy="count.voice">A seed library is a library like any other, except the books come back as more books.</p>
+</div>
+<figure class="count-quote">
+<figcaption data-copy="count.quote_by">Teacher, a primary school in Beeston</figcaption>
+<blockquote><p data-copy="count.quote">“Our Year 4 class borrowed beans in April and brought seed back in October. They argued about which pods to save like it was a football match.”</p></blockquote>
+</figure>
+</div>
+</section>
+<script>
+(() => {
+  /* One bean a packet: ALL of them lie in the field, LIT of them light up in place. Every position and choice is seeded. */
+  const ALL = 2430, LIT = 1105, SPILL = 2, UP = 2.5;     // SPILL: rows that lie over the top edge, on the white above. UP: how far the canvas reaches above it, in pitches
+  const el = document.getElementById('count'), field = el.querySelector('.count-field'), cv = field.querySelector('canvas'), words = field.querySelector('.count-words'), g = cv.getContext('2d', { willReadFrequently: true });     // kept in memory: thousands of small stamps, few pixels changed at a time
+ 
+  const OFF = [['#C6A2D6', '#9A69AF', '#714386'], ['#B791CA', '#8C5CA2', '#66397C'], ['#CDAADB', '#A273B6', '#784A8D']];
+  const ON = ['#FFFDF3', '#FFF0C4', '#E3C27C'], ON_WHITE = ['#FFF0C2', '#EFCB7C', '#B98434'], EDGE = '#3D1450';
+  let beans = [], order = [], p = 18, dpr = 1, W = 0, H = 0, size = '', want = 0, drawn = -1, near = false, later = null;
+  const idle = window.requestIdleCallback ? f => requestIdleCallback(f) : f => setTimeout(f, 300);
+  const seeded = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+  /* the clearing, measured from the lines as set: one box round the heading, one round the two lines under it, no gap between */
+  const lines = () => { const o = field.getBoundingClientRect(), k = o.width / field.offsetWidth || 1, [a, ...b] = words.children;
+    const box = n => { const r = document.createRange(); r.setStartBefore(n[0].firstChild); r.setEndAfter(n[n.length - 1].lastChild); const q = [...r.getClientRects()].filter(e => e.width); return [Math.min(...q.map(e => e.left)) - o.left, Math.min(...q.map(e => e.top)) - o.top, Math.max(...q.map(e => e.right)) - o.left, Math.max(...q.map(e => e.bottom)) - o.top].map(v => v / k); };
+    const A = box([a]), B = b.map(n => box([n])), low = [B[0][0], B[0][1], Math.max(...B.map(e => e[2])), B[B.length - 1][3]]; A[3] = Math.max(A[3], low[1]); return [A, low]; };
+
+  const place = () => {
+    W = field.offsetWidth; if (W < 200) return;     // a window can be a few pixels wide for a moment while a page is captured
+    const boxes = lines(), key = W + '/' + boxes.flat().map(Math.round); if (key === size) return; size = key;
+    const rnd = seeded(2430), want39 = 10 + (W - 390) * 8 / 1050, cols = Math.round(W / Math.min(20, Math.max(9.2, want39))); p = W / cols;
+    const pad = Math.max(18, p * 1.35), zone = boxes.map(([a, b, c, d]) => [a - pad < p * 2.5 ? -99 : a - pad, b - pad * .8, W - c - pad < p * 2.5 ? W + 99 : c + pad, d + pad * .8]);
+    const clear = (x, y) => zone.every(([a, b, c, d]) => x < a || x > c || y < b || y > d);
+    /* step one, cheap: every bean's place in the rows, so the height of the field is known at once */
+    const all = []; let row = 0; for (; all.length < ALL + cols * 1.4 && row < 999; row++) { const y = (row - SPILL + .62) * p, odd = row % 2;
+      for (let c = 0; c < cols - odd; c++) { const x = (c + .5 + odd / 2) * p; if (clear(x, y)) all.push({ x, y, row, c, turn: rnd() * 6.283, tone: rnd() * 3 | 0, on: false }); } }
+    H = Math.ceil((row - SPILL + 1.4) * p);
+    field.style.height = Math.max(H, words.offsetHeight) + 'px';
+    dpr = Math.min(devicePixelRatio || 1, Tailor.narrow() ? 1.25 : 1.5);
+    cv.style.cssText = `width:${W}px;height:${H + UP * p}px;top:${-UP * p}px`; beans = []; drawn = -1; later = () => { later = null; toss(all, row, rnd); };
+    idle(() => later && later());
+  };
+  /* step two, when the page is idle or the field comes near: toss them, thin the foot, choose the lit ones */
+  const toss = (all, row, rnd) => {
+    let above = [], here = [], r = -1;     // the beans of the last row and this one, by column
+    for (const e of all) { if (e.row !== r) { r = e.row; above = here; here = []; } const { x, y, c } = e, odd = r % 2, by = [here[c - 1], above[c - 1 + odd], above[c + odd], above[c - 1], above[c + 1]].filter(Boolean);
+      /* never touching: the loosest of eight tries that keeps .88 of a pitch from its neighbours */
+      let best = -1; for (let t = 0; t < 8 && best < .88; t++) { const a = x + (rnd() - .5) * .44 * p, b = y + (rnd() - .5) * .52 * p; let d = 9;
+        for (const o of by) { const u = o.x - a, v = o.y - b; d = Math.min(d, Math.sqrt(u * u + v * v) / p); } if (d > best) { best = d; e.x = a; e.y = b; } }
+      e.x = Math.min(W - p * .42, Math.max(p * .42, e.x)); here[c] = e; }
+    /* the foot of the field frays: what is over the count is taken out of the last four rows, most from the lowest */
+    const over = all.length - ALL, last = all.filter(b => b.row >= row - 4).map(b => [rnd() * .8 + (row - 1 - b.row) * .3, b]).sort((a, b) => a[0] - b[0]).slice(0, over);
+    const out = new Set(last.map(e => e[1])); beans = all.filter(b => !out.has(b));
+    /* spread evenly: 10 of every 22 neighbours, in blocks two rows deep, and 5 of the last 10: 110 x 10 + 5 */
+    const near2 = [...beans].sort((a, b) => (a.row >> 1) - (b.row >> 1) || a.x - b.x), top = row * p; order = [];
+    for (let i = 0; i < ALL; i += 22) order.push(...near2.slice(i, i + 22).map(b => [rnd(), b]).sort((a, b) => a[0] - b[0]).slice(0, i + 22 > ALL ? 5 : 10).map(e => e[1]));
+    order = order.map(b => [rnd() + b.y / top * .5, b]).sort((a, b) => a[0] - b[0]).map(e => e[1]);
+    cv.dataset.beans = beans.length; cv.dataset.returned = order.length;
+  };
+
+  /* the eight beans this field uses (three unlit and one lit, on purple and on white) side by side on one sheet, so a repaint reads a single picture */
+  let sheet = null, cw = 0, ch = 0, bx = 0, by = 0;
+  const sprites = z => { const all = [...OFF, ON, ...OFF, ON_WHITE].map((t, i) => Tailor.seeds.bean(z, t, i > 3 ? EDGE : null)); cw = all[0].width + 2; ch = all[0].height; bx = all[0].box[0] * z; by = all[0].box[1] * z;
+    sheet = document.createElement('canvas'); sheet.width = cw * 8; sheet.height = ch; const c = sheet.getContext('2d'); all.forEach((k, i) => c.drawImage(k, i * cw, 0)); };
+  const dot = b => { const i = (b.y < p * .3 ? 4 : 0) + (b.on ? 3 : b.tone), c = Math.cos(b.turn), s = Math.sin(b.turn);
+    g.setTransform(c, s, -s, c, b.x * dpr, (b.y + UP * p) * dpr); g.drawImage(sheet, i * cw, 0, cw - 2, ch, bx, by, cw - 2, ch); };
+  const paint = () => {
+    if (drawn < 0) { cv.width = Math.round(W * dpr); cv.height = Math.round((H + UP * p) * dpr); sprites(p * .8 / 30 * dpr); }
+    if (drawn < 0 || Math.abs(want - drawn) > 260) {
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); order.forEach((b, i) => { b.on = i < want; }); beans.forEach(dot);
+    } else {     // only the beans that changed, each inside its own circle, either way
+      const part = order.slice(Math.min(want, drawn), Math.max(want, drawn)), on = want > drawn, R = p * .48 * dpr;
+      g.globalCompositeOperation = 'destination-out'; g.setTransform(1, 0, 0, 1, 0, 0); g.beginPath(); for (const b of part) { const x = b.x * dpr, y = (b.y + UP * p) * dpr; g.moveTo(x + R, y); g.arc(x, y, R, 0, 7); } g.fill();
+      g.globalCompositeOperation = 'source-over'; for (const b of part) { b.on = on; dot(b); }
+    }
+    drawn = want; cv.dataset.lit = drawn;
+  };
+
+  new ResizeObserver(place).observe(words);     // runs after the first layout and before the first paint, so it never forces a layout of its own
+  Tailor.seeds.ready.then(() => requestAnimationFrame(place));     // the font can change the lines without changing the box
+  Tailor.scrub(field, v => { want = Math.round(v * LIT); }, { from: .8, to: -.3 });
+  Tailor.add({
+    read() { const r = field.getBoundingClientRect(); near = r.top < Tailor.state.vh * 1.5 && r.bottom > -Tailor.state.vh * .5; },
+    write() { if (!near) return; if (later) later(); if (want !== drawn && beans.length) paint(); } });
+  Tailor.join(el, 'rise');
+})();
+</script>
+<!-- /section:count -->
+<!-- section:visit --><section class="visit lip" id="visit" data-section="visit" data-ground="pale">
+<style>
+.visit{background:var(--pale);color:var(--ink);padding:clamp(88px,9vw,132px) var(--gutter) calc(clamp(40px,5vw,72px) + var(--foot))}
+.visit h2{font:700 clamp(34px,4.6vw,68px)/1 var(--display);letter-spacing:-.02em;text-wrap:balance}
+.visit a:not(.btn){color:var(--accent);text-underline-offset:5px;text-decoration-thickness:1px}
+@media(hover:hover){.visit a:not(.btn):hover{text-decoration-thickness:3px}}
+
+/* hours first, then where */
+.visit-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center;margin-top:clamp(24px,3vw,44px)}
+.visit-hours{width:100%;border-collapse:collapse;text-align:left}
+.visit-hours caption{text-align:left;font:600 20px/1.3 var(--display);padding-bottom:14px}
+.visit-hours tr{border-top:2px solid var(--ink)}
+.visit-hours tr+tr{border-top:1px solid rgba(28,33,64,.35)}.visit-hours tr:last-child{border-bottom:1px solid rgba(28,33,64,.35)}
+.visit-hours th{font:600 clamp(17px,1.55vw,22px)/1.25 var(--display);width:29%;padding:20px 14px 20px 0;vertical-align:middle}
+.visit-hours td{padding:16px 14px 18px 0;vertical-align:middle}
+.visit-hours td span{display:block;white-space:nowrap}
+.visit-day{font-size:clamp(16px,1.35vw,19px);line-height:1.3;color:var(--ink-soft)}
+.visit-time{font:700 clamp(22px,3.05vw,44px)/1.1 var(--display);letter-spacing:-.01em}
+.visit-where{font-style:normal;max-width:34ch}
+.visit-where p+p{margin-top:12px}
+.visit-room{font:600 clamp(21px,1.8vw,26px)/1.3 var(--display);text-wrap:balance}
+.visit-where a{display:inline-block;font-weight:600;line-height:44px}
+
+/* the year: cloth tapes laid along twelve months. Yellow is an opening day, purple an event, lilac an evening for volunteers */
+.visit-year{margin-top:clamp(48px,6vw,88px)}
+.visit h3{font:700 clamp(25px,2.4vw,36px)/1.1 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.visit-year ol,.visit-year ul{list-style:none;padding:0}
+.visit-year .visit-months{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-top:14px;padding-top:30px;font:600 18px/40px var(--display);text-align:center;color:var(--ink-soft);border-bottom:2px solid var(--ink)}
+.visit-months .is-now{background:var(--accent);color:var(--on-accent);border-radius:8px 8px 0 0}
+.visit-now{position:absolute;top:0;left:calc((var(--m) + .5)*100%/12);transform:translateX(-50%);white-space:nowrap;font:600 16px/30px var(--body);color:var(--accent)}
+.visit-now[data-end=first]{left:0;transform:none}.visit-now[data-end=last]{left:auto;right:0;transform:none}
+.visit-rows{display:grid;grid-template-columns:minmax(0,1fr);border-bottom:1px solid rgba(28,33,64,.35)}
+.visit-rows li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center}
+.visit-rows p{grid-row:1;grid-column:var(--at)/-1;z-index:1;padding:0 14px;font-size:18px;line-height:1.25}
+.visit-rows strong{font:600 19px/1.25 var(--display)}
+.visit-track{grid-row:1;grid-column:1/-1;position:relative;height:68px;background:repeating-linear-gradient(90deg,rgba(28,33,64,.11) 0 1px,transparent 1px calc(100%/12))}
+.has-now .visit-track::before{content:"";position:absolute;inset:0 auto 0 calc(var(--m)*100%/12);width:calc(100%/12);background:var(--field)}
+.visit-bit{position:absolute;top:10px;bottom:10px;left:calc(var(--a)*100%/12);width:calc(var(--n)*100%/12);filter:drop-shadow(1px 2px 2px rgba(28,33,64,.34));--cloth:var(--ground);--stitch:var(--thread);--low:rgba(150,96,0,.34);--roll:var(--seam)}
+.visit-bit::before{content:"";position:absolute;inset:1px 2px;border:1.5px dashed rgba(67,74,104,.5);border-radius:3px}
+.visit-event{--cloth:var(--accent);--stitch:var(--lilac-deep);--low:rgba(24,4,34,.5);--roll:var(--purple)}
+.visit-pack{--cloth:var(--lilac-deep);--stitch:var(--accent);--low:rgba(90,30,110,.3);--roll:var(--low)}
+.visit-tape,.visit-cloth{position:absolute;inset:0}
+.visit-cloth{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 20%,transparent 62%,var(--low)),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px),var(--cloth);
+ clip-path:polygon(0 0.00%,5px 8.33%,0 16.67%,5px 25.00%,0 33.33%,5px 41.67%,0 50.00%,5px 58.33%,0 66.67%,5px 75.00%,0 83.33%,5px 91.67%,0 100%,100% 100.00%,calc(100% - 5px) 91.67%,100% 83.33%,calc(100% - 5px) 75.00%,100% 66.67%,calc(100% - 5px) 58.33%,100% 50.00%,calc(100% - 5px) 41.67%,100% 33.33%,calc(100% - 5px) 25.00%,100% 16.67%,calc(100% - 5px) 8.33%,100% 0)}
+.visit-cloth::before,.visit-cloth::after{content:"";position:absolute;left:9px;right:9px;height:2px;border-radius:1px;background:repeating-linear-gradient(90deg,var(--stitch) 0 8px,transparent 8px 13px);opacity:.8}
+.visit-cloth::before{top:5px}.visit-cloth::after{bottom:5px}
+.visit-cloth canvas{position:absolute;inset:0;width:100%;height:100%}
+.visit-roll{position:absolute;left:0;top:-3px;bottom:-3px;width:26px;margin-left:-13px;border-radius:3px;visibility:hidden;background:linear-gradient(90deg,var(--roll),rgba(255,255,255,.5) 32%,transparent 58%,var(--roll)),var(--cloth)}
+@media(min-width:1000px){.visit-rows li{grid-column:1}.visit-rows .visit-swap,.visit-rows .visit-work{grid-row:3}.visit-rows .visit-packing{grid-row:4}.visit-swap p{grid-column:3/9}}
+@media(max-width:999px){.visit-work p{grid-column:1/9;text-align:right}}
+.visit-packing p{grid-column:2/10}.visit-rows p span{white-space:nowrap}
+
+/* the form */
+.visit-ask{margin-top:clamp(56px,7vw,104px)}
+.visit-ask h3{font-size:clamp(28px,3.1vw,46px);line-height:1.04}
+.visit-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 32px;padding-bottom:clamp(0px,.4vw,6px)}.visit-mail a{display:inline-block;font-weight:600;line-height:44px}
+.visit-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(20px,3vw,44px)}
+.visit-fields{display:grid;gap:22px;align-content:start}.visit-message{display:flex;flex-direction:column}.visit-message textarea{flex:1}
+.visit-wide{grid-column:1/-1}
+.visit-form label{display:block;font:600 19px/1.3 var(--display);margin-bottom:8px}
+.visit-form input,.visit-form select,.visit-form textarea{display:block;width:100%;min-height:54px;padding:13px 16px;font:400 18px/1.45 var(--body);color:var(--ink);background-color:var(--surface);border:2px solid var(--ink-soft);border-radius:10px;transition:border-color .15s,box-shadow .15s}
+.visit-form textarea{min-height:150px;resize:vertical}
+.visit-form select{appearance:none;-webkit-appearance:none;padding-right:48px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C2140' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:22px}
+@media(hover:hover){.visit-form :is(input,select,textarea):hover{border-color:var(--ink)}}
+.visit-form :is(input,select,textarea):focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--accent);border-radius:10px}
+.visit-form [aria-invalid=true]{border-color:var(--accent);box-shadow:inset 6px 0 0 var(--accent)}
+.visit-error{display:flex;gap:9px;margin-top:9px;font-weight:600;font-size:17px;line-height:1.35}
+.visit-error[hidden],.visit-error [hidden],.visit-after[hidden]{display:none}
+.visit-error svg{flex:none;width:22px;height:22px;margin-top:1px;color:var(--accent)}.visit-error path{stroke:var(--on-accent)}
+.visit-send{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.visit-send p{flex:1 1 300px;font-size:17px;line-height:1.4;max-width:46ch}
+.visit-after{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-top:18px;border-top:1px solid rgba(28,33,64,.35)}
+.visit-after p{flex:1 1 300px;max-width:52ch}
+.visit-copy{appearance:none;background:transparent;color:var(--accent);border:2px solid var(--accent);border-radius:12px;font:700 18px/1 var(--display);padding:14px 20px 15px;min-width:186px;cursor:pointer;transition:transform 160ms var(--ease-ui),background-color .15s}
+.visit-copy:active{transform:scale(.97)}@media(hover:hover){.visit-copy:hover{background:var(--surface)}}
+.visit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media(max-width:760px){
+ .visit-top{grid-template-columns:minmax(0,1fr)}
+ .visit-top{gap:28px}.visit-hours th,.visit-hours td{padding-right:8px}.visit-time{font-size:clamp(22px,6.5vw,34px)}
+ .visit-months{font-size:17px}.visit-months span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .visit-rows li{display:block;padding-top:16px}.visit-rows p{padding:0 0 8px;text-align:left}.visit-track{height:46px}.visit-bit{top:4px;bottom:10px}
+ .visit-form{gap:20px;grid-template-columns:minmax(0,1fr)}.visit-send .btn,.visit-copy{width:100%}.visit-send p,.visit-after p{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){.visit-copy:active{transform:none}}
+</style>
+
+<h2 data-copy="visit.title">Come to the Seed Room</h2>
+<div class="visit-top">
+<table class="visit-hours">
+<caption data-copy="visit.hours_caption">Seed Room open</caption>
+<tbody>
+<tr><th scope="row" data-copy="visit.season_1">March to October</th>
+<td><span class="visit-day" data-copy="visit.day_1">Saturdays</span> <span class="visit-time" data-copy="visit.time_1">10am–1pm</span></td>
+<td><span class="visit-day" data-copy="visit.day_2">Wednesdays</span> <span class="visit-time" data-copy="visit.time_2">4–7pm</span></td></tr>
+<tr><th scope="row" data-copy="visit.season_2">November to February</th>
+<td colspan="2"><span class="visit-day" data-copy="visit.day_3">Saturdays only</span> <span class="visit-time" data-copy="visit.time_3">10am–1pm</span></td></tr>
+</tbody></table>
+<address class="visit-where">
+<p class="visit-room" data-copy="visit.address">The Seed Room, Harehills Lane Community Centre, Leeds</p>
+<p data-copy="visit.branches">There are seed boxes at three Leeds library branches too.</p>
+<p><span data-copy="visit.phone_label">Phone</span> <a data-copy="visit.phone" data-copy-href="visit.phone_url" href="tel:01134960251">0113 496 0251</a> <span data-copy="visit.phone_when">(Saturdays only)</span></p>
+</address>
+</div>
+
+<div class="visit-year" id="visit-year">
+<h3 data-copy="visit.year_title">The library’s year</h3>
+<ol class="visit-months">
+<li data-copy="visit.m1">J<span>an</span></li><li data-copy="visit.m2">F<span>eb</span></li><li data-copy="visit.m3">M<span>ar</span></li><li data-copy="visit.m4">A<span>pr</span></li><li data-copy="visit.m5">M<span>ay</span></li><li data-copy="visit.m6">J<span>un</span></li><li data-copy="visit.m7">J<span>ul</span></li><li data-copy="visit.m8">A<span>ug</span></li><li data-copy="visit.m9">S<span>ep</span></li><li data-copy="visit.m10">O<span>ct</span></li><li data-copy="visit.m11">N<span>ov</span></li><li data-copy="visit.m12">D<span>ec</span></li>
+</ol>
+<ul class="visit-rows">
+<li style="--at:1"><p data-copy="visit.year_sat"><strong>Saturdays</strong> all year</p>
+<div class="visit-track" aria-hidden="true"><div class="visit-bit" style="--a:0;--n:12"><div class="visit-tape"><div class="visit-cloth"></div></div><i class="visit-roll"></i></div></div></li>
+<li style="--at:3"><p data-copy="visit.year_wed"><strong>Wednesdays</strong> March to October</p>
+<div class="visit-track" aria-hidden="true"><div class="visit-bit" style="--a:2;--n:8"><div class="visit-tape"><div class="visit-cloth"></div></div><i class="visit-roll"></i></div></div></li>
+<li class="visit-swap" style="--at:3"><p data-copy="visit.year_swap"><strong>Big Seed Swap:</strong> first Saturday of February, <span>10am–2pm.</span> Free.</p>
+<div class="visit-track" aria-hidden="true"><div class="visit-bit visit-event" style="--a:1;--n:1"><div class="visit-tape"><div class="visit-cloth"><canvas data-draw="swap"></canvas></div></div><i class="visit-roll"></i></div></div></li>
+<li class="visit-work" style="--at:10"><p data-copy="visit.year_workshops"><strong>Workshops:</strong> Saturdays in September</p>
+<div class="visit-track" aria-hidden="true"><div class="visit-bit visit-event" style="--a:8;--n:1"><div class="visit-tape"><div class="visit-cloth"><canvas data-draw="beans"></canvas></div></div><i class="visit-roll"></i></div></div></li>
+<li class="visit-packing" style="--at:2"><p data-copy="visit.year_packing"><strong>Packing evenings for volunteers:</strong> Tuesdays <span>6–8pm,</span> October to January</p>
+<div class="visit-track" aria-hidden="true"><div class="visit-bit visit-pack" style="--a:0;--n:1"><div class="visit-tape"><div class="visit-cloth"><canvas data-draw="pack"></canvas></div></div><i class="visit-roll"></i></div><div class="visit-bit visit-pack" style="--a:9;--n:3"><div class="visit-tape"><div class="visit-cloth"><canvas data-draw="pack"></canvas></div></div><i class="visit-roll"></i></div></div></li>
+</ul>
+<p class="visit-now" id="visit-now" data-copy="visit.this_month" hidden>this month</p>
+</div>
+
+<div class="visit-ask">
+<form class="visit-form" id="ask" action="mailto:seeds@pocketful.example" method="post" enctype="text/plain" aria-labelledby="visit-ask-title">
+<div class="visit-head visit-wide"><h3 id="visit-ask-title" data-copy="visit.ask_title">Ask us something</h3>
+<p class="visit-mail"><a data-copy="visit.email" data-copy-href="visit.email_url" href="mailto:seeds@pocketful.example">seeds@pocketful.example</a></p></div>
+<div class="visit-fields"><div><label for="ask-reason" data-copy="visit.reason_label">What is it about?</label>
+<select id="ask-reason" name="Reason" required aria-describedby="ask-reason-error">
+<option value="" data-copy="visit.reason_0">Choose a reason</option>
+<option value="Borrowing for a school or group" data-copy="visit.reason_1">Borrowing for a school or group</option>
+<option value="Booking a workshop" data-copy="visit.reason_2">Booking a workshop</option>
+<option value="Volunteering" data-copy="visit.reason_3">Volunteering</option>
+<option value="Giving" data-copy="visit.reason_4">Giving</option>
+<option value="Something else" data-copy="visit.reason_5">Something else</option>
+</select>
+<p class="visit-error" id="ask-reason-error" hidden><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="currentColor"/><path d="M11 5.5v7M11 16.2v.1" stroke-width="2.6" stroke-linecap="round"/></svg><span data-copy="visit.reason_error">Choose a reason from the list.</span></p></div>
+<div><label for="ask-name" data-copy="visit.name_label">Your name</label>
+<input id="ask-name" name="Name" type="text" autocomplete="name" required aria-describedby="ask-name-error">
+<p class="visit-error" id="ask-name-error" hidden><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="currentColor"/><path d="M11 5.5v7M11 16.2v.1" stroke-width="2.6" stroke-linecap="round"/></svg><span data-copy="visit.name_error">Enter your name.</span></p></div>
+<div><label for="ask-email" data-copy="visit.email_label">Your email</label>
+<input id="ask-email" name="Email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required aria-describedby="ask-email-error">
+<p class="visit-error" id="ask-email-error" hidden><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="currentColor"/><path d="M11 5.5v7M11 16.2v.1" stroke-width="2.6" stroke-linecap="round"/></svg><span data-when="empty" data-copy="visit.email_error">Enter your email so we can reply.</span><span data-when="wrong" data-copy="visit.email_error_form" hidden>Check your email address. It needs an @ and an ending such as .com or .uk.</span></p></div></div>
+<div class="visit-message"><label for="ask-message" data-copy="visit.message_label">Your message</label>
+<textarea id="ask-message" name="Message" rows="5" required aria-describedby="ask-message-error"></textarea>
+<p class="visit-error" id="ask-message-error" hidden><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="currentColor"/><path d="M11 5.5v7M11 16.2v.1" stroke-width="2.6" stroke-linecap="round"/></svg><span data-copy="visit.message_error">Write your message.</span></p></div>
+<div class="visit-wide visit-send"><button class="btn" type="submit" data-copy="visit.send">Write the email</button>
+<p data-copy="visit.send_note">This opens your email with the message written. Nothing is sent until you press send.</p></div>
+<div class="visit-wide visit-after" id="visit-after" hidden><p data-copy="visit.after">If your email didn’t open, copy the message and send it to seeds@pocketful.example.</p>
+<button class="visit-copy" id="visit-copy" type="button"><span data-when="ready" data-copy="visit.copy">Copy the message</span><span data-when="done" data-copy="visit.copied" hidden>Copied</span><span data-when="failed" data-copy="visit.copy_failed" hidden>Copy it from the box</span></button></div>
+<p class="visit-sr" id="visit-status" role="status"></p>
+</form>
+</div>
+<script>
+(() => {
+  const el = document.getElementById('visit'), year = document.getElementById('visit-year');
+  Tailor.join(el, 'cover');
+
+  /* the year fills January to December: each tape unrolls over its own months, on one scale for all of them */
+  const bits = [...year.querySelectorAll('.visit-bit')].map(b => ({ a: +b.style.getPropertyValue('--a'), n: +b.style.getPropertyValue('--n'), tape: b.querySelector('.visit-tape'), roll: b.querySelector('.visit-roll'), was: -1 }));
+  Tailor.scrub(year, p => {
+    for (const b of bits) {
+      const f = Tailor.clamp((p * 12 - b.a) / b.n); if (f === b.was) continue; b.was = f;
+      b.tape.style.clipPath = f >= 1 ? '' : `inset(0 ${((1 - f) * 100).toFixed(2)}% 0 0)`;
+      const on = f > 0 && f < 1;
+      b.roll.style.visibility = on ? 'visible' : '';
+      if (on) { b.roll.style.left = (f * 100).toFixed(2) + '%'; b.roll.style.transform = `scaleX(${(.35 + .65 * Math.sqrt((1 - f) * b.n / 12)).toFixed(3)})`; }
+    }
+  }, { from: .92, to: .3 });
+
+  /* this month, from the visitor's own clock */
+  const m = new Date().getMonth(), now = document.getElementById('visit-now'), months = year.querySelector('.visit-months');
+  year.style.setProperty('--m', m); year.classList.add('has-now');
+  const cell = months.children[m]; cell.classList.add('is-now'); cell.setAttribute('aria-current', 'date');
+  if (m < 2) now.dataset.end = 'first'; if (m > 9) now.dataset.end = 'last';
+  cell.append(now); now.hidden = false;
+
+  /* packets and beans on the small tapes, painted once a size */
+  const paint = c => {
+    const w = c.clientWidth, h = c.clientHeight, S = Tailor.seeds; if (!w || !S) return;
+    const dpr = Math.min(devicePixelRatio || 1, Tailor.narrow() ? 1.25 : 1.5), g = c.getContext('2d');
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    const beans = c.dataset.draw === 'beans', u = beans ? h * .36 / 30 : h * .62 / 46, z = u * dpr;
+    const small = w < 50, n = beans ? (small ? 2 : 3) : c.dataset.draw === 'swap' ? (small ? 1 : 2) : Math.max(1, Math.round(w / (h * 1.15)));
+    const s = beans ? S.bean(z, ['#FFF6DC', '#D9C6E6', '#A98FBF'], null) : S.mini(z);
+    g.setTransform(z, 0, 0, z, 0, 0);
+    for (let i = 0; i < n; i++) {
+      const gap = beans ? Math.min(h * .5, w * .26) : c.dataset.draw === 'swap' ? Math.min(h * .72, w * .4) : w / n;
+      const tilt = [-.12, .1, -.05, .13, -.09, .06][i % 6];
+      S.stamp(g, s, (w / 2 + (i - (n - 1) / 2) * gap) / u, h / 2 / u + (beans ? [2, -4, 3][i] : 0), beans ? [.5, -.4, .9][i] : tilt, 1, 1);
+    }
+  };
+  const canvases = [...year.querySelectorAll('canvas')], all = () => canvases.forEach(paint);
+  new ResizeObserver(all).observe(year); Tailor.seeds.ready.then(all);
+
+  /* the form writes an email. It never sends anything itself */
+  const form = document.getElementById('ask'), after = document.getElementById('visit-after'), copy = document.getElementById('visit-copy'), status = document.getElementById('visit-status');
+  const fields = ['reason', 'name', 'email', 'message'].map(k => document.getElementById('ask-' + k));
+  const show = (box, which) => box.querySelectorAll('[data-when]').forEach(s => { s.hidden = s.dataset.when !== which; });
+  const fault = f => !f.value.trim() ? 'empty' : f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(f.value.trim()) ? 'wrong' : '';
+  const mark = f => {
+    const bad = fault(f), box = document.getElementById(f.id + '-error');
+    if (bad) { f.setAttribute('aria-invalid', 'true'); if (f.type === 'email') show(box, bad); } else f.removeAttribute('aria-invalid');
+    box.hidden = !bad; return !bad;
+  };
+  form.noValidate = true;
+  const recheck = e => { if (e.target.getAttribute('aria-invalid')) mark(e.target); if (!copy.disabled) show(copy, 'ready'); };
+  form.addEventListener('input', recheck); form.addEventListener('change', recheck);
+  const text = () => { const [reason, name, email, message] = fields.map(f => f.value.trim()); return { reason, body: `${message}\n\n${name}\n${email}` }; };
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = fields.filter(f => !mark(f));
+    if (bad.length) { bad[0].focus(); return; }
+    const t = text(), a = document.createElement('a');
+    a.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(t.reason)}&body=${encodeURIComponent(t.body.replace(/\r?\n/g, '\r\n'))}`;
+    a.click();
+    after.hidden = false; status.textContent = after.querySelector('p').textContent;
+  });
+  copy.addEventListener('click', async () => {
+    const t = text(); let ok = true;
+    try { await navigator.clipboard.writeText(`${t.reason}\n\n${t.body}`); } catch { ok = false; }
+    show(copy, ok ? 'done' : 'failed'); status.textContent = copy.querySelector('[data-when]:not([hidden])').textContent;
+    if (!ok) { fields[3].focus(); fields[3].select(); }
+  });
+})();
+</script>
+</section>
+<!-- /section:visit -->
+</div>
+<div class="cover cover-foot">
+<!-- section:help --><style>
+.help{background:var(--ground);color:var(--ink);padding:clamp(96px,10vw,136px) var(--gutter) calc(clamp(40px,5vw,72px) + var(--foot))}
+.help h2{font:700 clamp(34px,4.6vw,68px)/1 var(--display);letter-spacing:-.02em;text-wrap:balance;max-width:13em}
+.help h3{font:700 clamp(27px,2.5vw,36px)/1.1 var(--display);letter-spacing:-.01em}
+.help-doors{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:0 clamp(36px,5vw,76px)}
+.help-work{display:flex;flex-direction:column;align-items:flex-start;max-width:720px}
+.help-work h3{font-size:clamp(30px,3.2vw,46px);margin-top:clamp(40px,5vw,76px)}
+.help-jobs{font:600 clamp(23px,2.5vw,36px)/1.25 var(--display);max-width:19em;margin-top:16px;text-wrap:pretty}
+.help-more{margin-top:28px;max-width:58ch;font-size:clamp(18px,1.45vw,21px)}
+.help-more p+p{margin-top:8px}
+.help-work .btn{margin-top:32px}
+.help-who{margin-top:auto;padding-top:clamp(40px,4vw,64px);max-width:58ch;color:var(--ink-2)}
+/* the second door sits behind a sewn seam, the coat's own stitching */
+.help-tie{white-space:nowrap}
+.help-give{position:relative;padding-left:clamp(36px,5vw,76px)}
+.help-give::before,.help-close::before{content:"";position:absolute;background:repeating-linear-gradient(180deg,var(--seam) 0 9px,transparent 9px 16px)}
+.help-give::before{left:0;top:0;bottom:0;width:2px;border-radius:1px}
+.help-fan{container-type:inline-size;width:min(100%,492px);margin-top:4px}
+.help-fan canvas{display:block;width:100%;aspect-ratio:492/486}
+.help-five{position:relative;font:700 clamp(27px,2.5vw,36px)/1.1 var(--display);letter-spacing:-.01em;margin-top:-17.5cqw}
+.help-five b{display:block;font-size:20.5cqw;line-height:.86;letter-spacing:-.04em;margin:0 0 14px -.03em}
+.help-sums{margin-top:14px;max-width:44ch}
+.help-sums p{text-wrap:pretty}
+.help-sums p+p{margin-top:6px}
+.help-sums .help-why{margin-top:18px}
+.help-ask{display:inline-block;margin-top:10px;min-height:44px;line-height:44px;font-weight:600;color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.help-ask:active{color:var(--accent-hover);text-decoration-thickness:4px}
+.help-ask:focus-visible{outline-color:var(--ink)}
+@media(hover:hover){.help-ask:hover{color:var(--accent-hover);text-decoration-thickness:4px}}
+/* the page's close, in its own room */
+.help-close{position:relative;margin-top:clamp(64px,7vw,104px);padding-top:clamp(56px,7vw,104px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px 64px}
+.help-close::before{left:0;right:0;top:0;height:2px;background:repeating-linear-gradient(90deg,var(--seam) 0 9px,transparent 9px 16px)}
+.help-last{font:700 clamp(34px,4.6vw,68px)/1.04 var(--display);letter-spacing:-.02em}
+.help-last span{display:block}
+.help-close .btn{font-size:24px;padding:24px 40px 25px}
+@media(max-width:899px){
+ .help-doors{grid-template-columns:minmax(0,1fr)}
+ .help-give{padding:clamp(48px,8vw,64px) 0 0;margin-top:clamp(48px,8vw,64px);display:flex;flex-wrap:wrap;gap:0 36px;align-items:flex-end}
+ .help-give h3{flex:0 0 100%}
+ /* fan and amounts side by side while both fit, then stacked: the wrap decides, not a width */
+ .help-fan{flex:1.15 1 277px;width:auto;max-width:492px}.help-sums{flex:1 1 241px;max-width:none}.help-sums p{max-width:44ch}
+ .help-give::before{right:0;bottom:auto;width:auto;height:2px;background:repeating-linear-gradient(90deg,var(--seam) 0 9px,transparent 9px 16px)}
+}
+@media(max-width:760px){
+ .help-fan{margin-top:12px}
+ .help-work .btn,.help-close .btn{width:100%}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1) and (max-width:899px){.help-give{gap:0 48px}.help-fan{flex:0 0 290px}.help-five{font-size:26px}}
+html:not(.js) .help-fan canvas{display:none}html:not(.js) .help-five{margin-top:14px}
+</style>
+<section class="help rise lip" id="help" data-section="help" data-ground="yellow">
+<div class="help-doors">
+<div class="help-work">
+<h2 data-copy="help.title">Offer an evening, or some envelopes</h2>
+<h3 data-copy="help.work_title">Volunteer</h3>
+<p class="help-jobs" data-copy="help.jobs">Packing, labelling, germination testing, running branch boxes, writing guides, translating guides.</p>
+<div class="help-more">
+<p data-copy="help.evenings">Packing evenings: Tuesdays 6–8pm, October to January.</p>
+<p data-copy="help.languages">We have Urdu, Polish and Punjabi; need Romanian and Arabic.</p>
+<p data-copy="help.volunteers">54 active volunteers.</p>
+</div>
+<a class="btn" href="#ask" data-ask="Volunteering" data-copy="help.work_action">Offer to help</a>
+<p class="help-who" data-copy="help.people">Founded by Delia Asante (retired librarian) and Piotr Nowak (allotment secretary) in 2017. Coordinator: Amina Hussain (<span class="help-tie">part-time</span>, paid).</p>
+</div>
+<div class="help-give">
+<h3 data-copy="help.give_title">Give</h3>
+<div class="help-fan"><canvas id="help-fan" width="492" height="486" aria-hidden="true"></canvas>
+<p class="help-five" data-copy="help.five"><b>£5</b> buys 100 envelopes</p></div>
+<div class="help-sums">
+<p data-copy="help.labels">£25 buys a season’s labels.</p>
+<p data-copy="help.rent">£60 buys a year of rent for one branch box.</p>
+<p class="help-why" data-copy="help.why">Seeds are free. Envelopes, labels and a germination tester are not.</p>
+<p class="help-why" data-copy="help.giftaid">Give once or monthly; Gift Aid if you’re a UK taxpayer.</p>
+<a class="help-ask" href="#ask" data-ask="Giving" data-ask-message="£5" data-copy="help.give_action">Ask about giving £5</a>
+</div>
+</div>
+</div>
+<div class="help-close">
+<p class="help-last" data-copy="help.last"><span>Borrow a pocketful.</span> <span>Bring back a pocketful.</span></p>
+<a class="btn" href="#borrow" data-copy="help.last_action">Borrow seeds</a>
+</div>
+</section>
+<script>
+/* 100 envelopes for £5. Six rings round the price: 10 + 12 + 15 + 18 + 21 + 24 = 100. The scroll opens the bundle into a fan.
+   Units are CSS px at a 492px wide canvas; the hub is at (20, 462) on it. An envelope is 40 by 58 and points away from the hub. */
+(() => {
+  const el = document.getElementById('help'), cv = document.getElementById('help-fan'), ctx = cv.getContext('2d'), { make, stamp } = Tailor.seeds;
+  const RINGS = [10, 12, 15, 18, 21, 24], R0 = 165, STEP = 52, HUB = [22, 462], WIDE = 492, TALL = 486;
+  const mix = (a, b, k) => a + (b - a) * k, ease = x => { x = Tailor.clamp(x); return x * x * (3 - 2 * x); };
+  const rnd = n => { const v = Math.sin(n * 91.7 + 4.1) * 43758.5453; return v - Math.floor(v); };
+  const all = [];
+  for (let ring = RINGS.length - 1; ring >= 0; ring--) for (let i = 0; i < RINGS[ring]; i++) {      // far ring first, so each nearer ring lies on it
+    const n = all.length; all.push({ u: i / (RINGS[ring] - 1), r: R0 + ring * STEP, turn: (rnd(n) - .5) * .13, push: (rnd(n + 200) - .5) * 9, tone: Math.floor(rnd(n + 400) * 3) }); }
+  const PAPER = [['#FFFEFA', '#F6F0E0'], ['#FFFBF0', '#F1E8D2'], ['#FBFBF8', '#EBE8DF']];
+  const body = 'M-18.5 -29H18.5Q20 -29 20 -27.5V27Q20 29 18 29H-18Q-20 29 -20 27V-27.5Q-20 -29 -18.5 -29Z';
+  const flap = 'M-20 -27.5Q-20 -29 -18.5 -29H18.5Q20 -29 20 -27.5L20 -25L4 -9.5Q0 -6 -4 -9.5L-20 -25Z';
+  /* the shadow alone, blurred: the shape is drawn off the sprite and only its shadow lands on it */
+  const shade = z => make('help-shade', [-32, -41, 32, 41], z, ({ g, D }) => { g.shadowColor = 'rgba(92,62,0,.62)'; g.shadowBlur = 7 * z; g.shadowOffsetX = 900 * z; g.translate(-900, 0); D(body, '#000'); });
+  const envelope = (z, tone) => make('help-env' + tone, [-22, -31, 22, 31], z, ({ g, D, L, Ln }) => {
+    const [hi, lo] = PAPER[tone];
+    D(body, L(-20, -29, 20, 29, hi, lo));
+    Ln([[-19, 27.5], [-3, 11]], 'rgba(120,92,30,.22)', .9); Ln([[19, 27.5], [3, 11]], 'rgba(120,92,30,.22)', .9);       // the glued seams at the foot
+    g.save(); g.clip(new Path2D(body)); g.shadowColor = 'rgba(92,62,0,.42)'; g.shadowBlur = 4 * z; g.shadowOffsetY = 1.6 * z; D(flap, L(0, -29, 0, -7, hi, lo)); g.restore();
+    D(flap, L(-16, -29, 10, -6, '#FFFFFF', lo)); D(flap, null, 'rgba(120,92,30,.2)', .7);
+    D(body, null, 'rgba(120,92,30,.38)', .8); });
+  const place = (e, p) => { const k = ease(p * 1.3 - (1 - e.u) * .3), a = mix(.05 + e.u * .16, .035 + e.u * 1.5, k) + e.turn * .3, r = mix(300 + (e.r - 300) * .3, e.r, k) + e.push;
+    return [HUB[0] + Math.sin(a) * r, HUB[1] - Math.cos(a) * r, a + e.turn]; };
+  let p = 0, w = 0, dpr = 1, near = false, was = '';
+  Tailor.scrub(cv, v => { p = v; }, { from: .95, to: .22 });
+  Tailor.add({
+    read() { const b = cv.getBoundingClientRect(); w = b.width; near = b.bottom > -40 && b.top < Tailor.state.vh + 40; dpr = Math.min(devicePixelRatio || 1, Tailor.narrow() ? 1.25 : 1.5); },
+    write() {
+      const step = Math.round(p * 300) / 300, key = [step, w, dpr].join(); if (!near || !w || key === was) return; was = key;
+      const z = w * dpr / WIDE, W = Math.round(w * dpr), H = Math.round(TALL * z); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); ctx.setTransform(z, 0, 0, z, 0, 0);
+      const dark = shade(z), paper = PAPER.map((_, i) => envelope(z, i)); let n = 0;
+      for (const e of all) { const [x, y, a] = place(e, step); stamp(ctx, dark, x + 2, y + 3.5, a); stamp(ctx, paper[e.tone], x, y, a); n++; }
+      cv.dataset.count = n;                                     // envelopes drawn in this frame: always 100
+    } });
+  Tailor.join(el, 'rise');
+})();
+</script>
+<!-- /section:help -->
+<footer class="foot lip" data-section="footer" data-ground="navy">
+<div class="foot-top">
+<div><p class="foot-name" data-copy="site.foot_name">Pocketful Seed Library</p><a class="btn btn-dark" href="#borrow" data-copy="site.foot_action">Borrow seeds</a></div>
+<address><p data-copy="site.foot_address">The Seed Room, Harehills Lane Community Centre, Leeds</p>
+<a data-copy="site.foot_email" data-copy-href="site.foot_email_url" href="mailto:seeds@pocketful.example">seeds@pocketful.example</a><br>
+<a data-copy="site.foot_phone" data-copy-href="site.foot_phone_url" href="tel:01134960251">0113 496 0251</a> <span data-copy="site.foot_phone_when">(Saturdays only)</span></address>
+<ul><li><a href="#leeds" data-copy="site.foot_leeds">Leeds-grown</a></li><li><a href="#return" data-copy="site.foot_return">Return</a></li><li><a href="#visit" data-copy="site.foot_visit">Visit</a></li><li><a href="#help" data-copy="site.foot_help">Help</a></li></ul>
+</div>
+<div class="foot-small"><p data-copy="site.foot_charity">Registered charity in England and Wales.</p><p data-copy="site.foot_demo">A fictional business, made for a Tailor demo.</p></div>
+</footer>
+</div>
+</main><script data-tailor-compare>(function(){if(parent===window)return;var lock=0,q=0;function max(){return Math.max(1,document.documentElement.scrollHeight-innerHeight)}addEventListener('message',function(e){if(e.source!==parent||!e.data||e.data.tc!=='to')return;lock=performance.now()+250;scrollTo({top:e.data.p*max(),behavior:'instant'})});addEventListener('scroll',function(){if(q)return;q=requestAnimationFrame(function(){q=0;if(performance.now()>lock)parent.postMessage({tc:'at',p:scrollY/max()},'*')})},{passive:true});function r(){parent.postMessage({tc:'ready'},'*')}document.readyState==='complete'?r():addEventListener('load',r)})()</script></body></html>

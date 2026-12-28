@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+<defs>
+<filter id="b8" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8571"/><stop offset=".45" stop-color="#1c6a58"/><stop offset="1" stop-color="#124c40"/></linearGradient>
+<linearGradient id="box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8571"/><stop offset=".22" stop-color="#247865"/><stop offset="1" stop-color="#13503f"/></linearGradient>
+<linearGradient id="track" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6d827b"/><stop offset=".3" stop-color="#dfe8e3"/><stop offset=".6" stop-color="#b4c3bc"/><stop offset="1" stop-color="#4c625b"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2eae6"/><stop offset="1" stop-color="#fbfdfb"/></linearGradient>
+<linearGradient id="lip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#d6e0da"/><stop offset=".6" stop-color="#a9bab2"/><stop offset="1" stop-color="#6d827b"/></linearGradient>
+<linearGradient id="under" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#061d19" stop-opacity=".5"/><stop offset="1" stop-color="#061d19" stop-opacity="0"/></linearGradient>
+</defs>
+<!-- the enamel frame round the opening -->
+<path fill-rule="evenodd" fill="url(#g)" d="M92 20H908Q960 20 960 72V872H40V72Q40 20 92 20ZM96 150V872H904V150Z"/>
+<path d="M46 868V74Q46 26 94 26H906" stroke="#8fd0be" stroke-width="5" fill="none" stroke-linecap="round" opacity=".4"/>
+<!-- shade the box throws into the opening, and the two tracks -->
+<rect x="96" y="150" width="808" height="58" fill="url(#under)"/>
+<rect x="96" y="150" width="28" height="704" fill="url(#track)"/><rect x="876" y="150" width="28" height="704" fill="url(#track)"/>
+<path d="M126 150V850M874 150V850" stroke="#061d19" stroke-opacity=".6" stroke-width="4"/>
+<!-- the box the shutter rolls into -->
+<path d="M92 20H908Q960 20 960 72V158H40V72Q40 20 92 20Z" fill="url(#box)"/><path d="M52 66Q58 32 94 31H904" stroke="#c9efe0" stroke-width="6" fill="none" stroke-linecap="round" opacity=".35"/>
+<rect x="40" y="148" width="920" height="12" fill="#0b2f28"/>
+<g><g fill="#0b2f28" opacity=".55"><circle cx="84" cy="98" r="11"/><circle cx="916" cy="98" r="11"/><circle cx="68" cy="420" r="10"/><circle cx="932" cy="420" r="10"/><circle cx="68" cy="700" r="10"/><circle cx="932" cy="700" r="10"/></g><g fill="#c3d0ca"><circle cx="82" cy="95" r="10"/><circle cx="914" cy="95" r="10"/><circle cx="67" cy="417" r="9"/><circle cx="931" cy="417" r="9"/><circle cx="67" cy="697" r="9"/><circle cx="931" cy="697" r="9"/></g><g fill="#fff" opacity=".55"><circle cx="79" cy="92" r="3.500"/><circle cx="911" cy="92" r="3.500"/><circle cx="64" cy="414" r="3"/><circle cx="928" cy="414" r="3"/><circle cx="64" cy="694" r="3"/><circle cx="928" cy="694" r="3"/></g></g>
+<!-- the sill -->
+<path d="M30 946H970V964H30Z" fill="#0b2a24" opacity=".5" filter="url(#b8)" transform="translate(0 8)"/>
+<path d="M40 852H960L988 896H12Z" fill="url(#top)"/><path d="M96 852H904" stroke="#8fa39c" stroke-width="3"/>
+<path d="M10 894H990V936Q990 950 976 950H24Q10 950 10 936Z" fill="url(#lip)"/><path d="M14 896.500H986" stroke="#fff" stroke-width="5"/>
+</svg>

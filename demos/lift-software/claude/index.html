@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vantwell: scheduling and dispatch for lift-maintenance contractors</title>
+<meta name="description" content="Plan every monthly lift visit, send the nearest technician with the right skill to a breakdown, and keep every inspection certificate in date. From ₹60 per lift per month.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230f3b2e'/%3E%3Crect x='7' y='5' width='8' height='22' fill='%23c3dba9'/%3E%3Crect x='17' y='5' width='8' height='22' fill='%23c3dba9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&family=Anek+Devanagari:wght@400..700&family=Anek+Tamil:wght@400..700&family=Noto+Sans+Arabic:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f3b2e; --ink-2:#3a5c50; --plaster:#f6f9f5; --white:#fff;
+  --pista:#c3dba9; --pink:#efbdb5; --mustard:#e6b545; --sky:#d6e8ef; --blue:#a5cbda;
+  --red:#c4261d; --line:#0f3b2e;
+  --pad:clamp(20px,4vw,72px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--plaster);color:var(--ink);font:400 1.125rem/1.5 "Anek Latin","Anek Devanagari","Anek Tamil","Noto Sans Arabic",system-ui,sans-serif;font-stretch:100%}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.on-ink :focus-visible{outline-color:var(--mustard)}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 14px;z-index:20}
+.wrap{max-width:1360px;margin:0 auto}
+.band{padding:clamp(64px,8vw,120px) var(--pad)}
+h2{font-weight:700;font-stretch:118%;font-size:clamp(1.9rem,3.7vw,3.35rem);line-height:1.04;letter-spacing:-.015em;text-wrap:balance;max-width:20ch}
+h3{font-weight:650;font-size:1.3rem;line-height:1.2}
+.lead{font-size:clamp(1.15rem,1.5vw,1.35rem);line-height:1.45;max-width:56ch;margin-top:18px}
+.note{font-size:.95rem;font-stretch:90%;color:var(--ink-2);line-height:1.4}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:3px;padding:11px 20px 9px;font-weight:600;text-decoration:none;cursor:pointer;line-height:1.25}
+.btn:hover{background:#1c5543}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:#fff}
+
+/* top */
+header{position:sticky;top:0;z-index:10;background:var(--sky);border-bottom:2px solid var(--ink)}
+.bar{display:flex;align-items:center;gap:28px;padding:10px var(--pad);min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:750;font-stretch:125%;font-size:1.35rem;text-decoration:none;margin-right:auto;line-height:1}
+.logo svg{width:24px;height:28px;flex:none}
+.logo span{padding-top:4px}
+.bar nav ul{display:flex;gap:24px}
+.bar nav a{text-decoration:none;font-stretch:88%;padding:8px 0}
+.bar nav a:hover{text-decoration:underline}
+.bar .btn{padding:8px 16px 6px}
+.menu{display:none}
+@media(max-width:1080px){
+  .bar{gap:12px}
+  .bar nav.wide{display:none}
+  .menu{display:block}
+  .menu summary{list-style:none;cursor:pointer;padding:8px 14px 6px;border:2px solid var(--ink);border-radius:3px;font-weight:600;line-height:1.25}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu ul{position:absolute;left:0;right:0;top:100%;background:var(--sky);border-bottom:2px solid var(--ink);padding:8px var(--pad) 18px;display:block}
+  .menu li a{display:block;padding:11px 0;font-size:1.2rem}
+}
+
+/* hero */
+.hero{background:var(--sky);overflow:hidden}
+.hero-top{padding:clamp(24px,3vw,44px) var(--pad) 0}
+h1{font-weight:750;letter-spacing:-.012em;line-height:1.02;font-size:min(6.1vw,110px)}
+h1 .l{display:block;white-space:nowrap}
+h1 .l1{font-stretch:125%}
+h1 .l2{font-stretch:75%;font-size:.946em}
+.hero-row{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;margin-top:18px}
+.hero-row p{font-size:1.25rem;line-height:1.35;max-width:34ch;flex:1 1 300px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+#city{display:block;width:100%;height:auto;margin-top:6px}
+#city text{font-family:"Anek Latin",sans-serif;font-stretch:85%}
+.bld{cursor:pointer;outline:none}
+.bld:hover .body,.bld:focus-visible .body{stroke-width:4}
+.bld .focus{fill:none;stroke:none}
+.bld:focus-visible .focus{stroke:var(--ink);stroke-width:4;stroke-dasharray:8 5}
+.bld.broken .body{fill:var(--red)!important}
+.bld.broken .car{fill:var(--red)!important}
+.bld.broken .lbl{fill:#ffb3a8}
+.board{background:var(--ink);color:#fff;padding:18px var(--pad) 28px}
+.board .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 56px}
+#log{font-size:clamp(1.2rem,1.75vw,1.6rem);line-height:1.3;font-weight:550;min-height:3.9em;max-width:48ch}
+.board .ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.board button{background:transparent;border:1.5px solid #9dbbad;border-radius:3px;color:#fff;padding:8px 14px 6px;cursor:pointer;line-height:1.25;font-stretch:90%}
+.board button:hover{background:#1c5543}
+.board .note{color:#c5d8cd;margin-top:14px;max-width:60ch}
+#crew{border-top:1.5px solid #4c7565}
+#crew li{display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:center;border-bottom:1.5px solid #4c7565;padding:7px 0 6px;font-stretch:90%;line-height:1.25}
+#crew b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--mustard);color:var(--ink);padding-top:3px;font-size:1rem;line-height:1}
+#crew .busy{background:var(--red);padding:3px 8px 1px;border-radius:2px}
+@media(max-width:820px){.board .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+  h1{font-size:12.3vw;line-height:.98}
+  h1 .l{white-space:normal}
+  h1 .l1{font-stretch:112%}
+  h1 .l2{font-size:1.02em;margin-top:.12em}
+  .hero-row p{flex-basis:100%}
+  #city{margin-top:20px}
+  .bar{gap:8px}.bar .btn,.menu summary{padding-left:12px;padding-right:12px;white-space:nowrap}.logo{font-size:1.2rem;gap:7px}
+}
+
+/* problem */
+.problem{background:var(--ink);color:#fff;padding-top:clamp(40px,5vw,72px)}
+.problem .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px 80px;align-items:end}
+.problem blockquote{font-size:clamp(1.8rem,3.5vw,3.2rem);font-weight:600;font-stretch:82%;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+.problem li{padding:12px 0 10px;border-top:1.5px solid #4c7565}
+@media(max-width:820px){.problem .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* screens */
+.screen{background:#fff;border:2px solid var(--ink);border-radius:4px;overflow:hidden}
+.screen-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;border-bottom:2px solid var(--ink);padding:10px 16px 8px;font-stretch:90%;line-height:1.3}
+.sample{background:var(--mustard);padding:2px 8px 0;border-radius:2px;font-size:.92rem;font-stretch:85%;align-self:center}
+
+/* planner */
+.plan-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:40px}
+.plan-head .lead{margin:0}
+.leave{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-bottom:2px solid var(--ink);background:var(--sky)}
+.leave legend{float:left;padding:0 10px 0 0;font-weight:600}
+.pick{position:relative}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:block;border:1.5px solid var(--ink);background:#fff;border-radius:3px;padding:6px 12px 4px;line-height:1.25;font-stretch:90%}
+.pick input:checked+span{background:var(--ink);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.plan-body{display:grid;grid-template-columns:minmax(0,1fr) 380px}
+.cal{display:grid;grid-template-columns:44px repeat(6,minmax(0,1fr));position:relative}
+.cal>div{border-right:1px solid #bccbc3;border-bottom:1px solid #bccbc3;padding:5px;min-height:92px}
+.cal .h{min-height:0;font-weight:600;padding:7px 6px 5px;font-stretch:85%}
+.cal .who{font-weight:700;font-size:1.25rem;display:grid;place-items:center}
+.cal .off{background:repeating-linear-gradient(135deg,#fff 0 7px,#dbe5df 7px 9px)}
+.v{border-radius:2px;padding:3px 7px 1px;margin-bottom:4px;font-stretch:80%;font-size:.98rem;line-height:1.3;white-space:nowrap;overflow:hidden}
+.v.t,.k.t{background:var(--pista)}.v.h2l,.k.h2l{background:var(--pink)}.v.m,.k.m{background:var(--blue)}
+.v.moved{box-shadow:inset 0 0 0 2px var(--ink);font-weight:650}
+.map{border-left:2px solid var(--ink);background:#e9f1e3;display:flex}
+.map svg{width:100%;height:auto;align-self:center;display:block}
+.map text{font-family:"Anek Latin",sans-serif;font-stretch:85%;font-weight:600}
+.plan-foot{border-top:2px solid var(--ink);padding:12px 16px 10px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;font-stretch:90%}
+.k{display:inline-block;width:16px;height:16px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+#planmsg{flex:1 1 380px;font-weight:550;min-height:3em}
+@media(max-width:1000px){.plan-body{grid-template-columns:minmax(0,1fr)}.map{border-left:0;border-top:2px solid var(--ink)}.map svg{max-width:460px;margin:auto}.plan-head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.v i{display:none}.v{text-align:center;padding:4px 0 2px}.cal{grid-template-columns:30px repeat(6,minmax(0,1fr))}.cal>div{padding:3px;min-height:86px}.cal .h{text-align:center;padding:6px 0 4px}}
+
+/* dispatch */
+.dispatch{background:var(--pink)}
+.dispatch .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px 80px}
+.steps{counter-reset:s;margin-top:32px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:14px 0 12px;border-top:2px solid var(--ink)}
+.steps li::before{content:counter(s);font-weight:750;font-stretch:125%;font-size:1.35rem;line-height:1.15}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-self:end;gap:0 20px}
+.types svg{display:block;width:100%;height:auto}
+.types figcaption{padding-top:14px;line-height:1.38}
+.types figcaption b{display:block;font-size:1.3rem;font-weight:700;font-stretch:112%}
+@media(max-width:940px){.dispatch .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.types{grid-template-columns:minmax(0,1fr);gap:22px}.types figure{display:grid;grid-template-columns:118px 1fr;gap:18px;align-items:center}.types figcaption{padding:0}}
+
+/* app */
+.app{background:var(--mustard);padding-bottom:0}
+.app .wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px 96px;align-items:end}
+.app .txt{padding-bottom:clamp(56px,7vw,110px)}
+.app .big{font-size:clamp(1.3rem,1.9vw,1.7rem);line-height:1.28;font-weight:550;max-width:32ch;margin-top:32px;border-left:6px solid var(--ink);padding-left:20px}
+.app fieldset{margin-top:32px}
+.app legend{font-weight:650;margin-bottom:10px}
+.langs{display:flex;flex-wrap:wrap;gap:8px}
+.switch{display:flex;gap:12px;align-items:center;margin-top:24px;cursor:pointer;width:fit-content;font-weight:600;position:relative}
+.switch input{appearance:none;width:56px;height:30px;border:2px solid var(--ink);border-radius:15px;background:#fff;margin:0;cursor:pointer;position:relative;flex:none}
+.switch input::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:var(--ink);top:3px;left:4px;transition:left .15s}
+.switch input:checked{background:var(--pista)}
+.switch input:checked::after{left:28px}
+.phone{border:10px solid var(--ink);border-bottom:0;border-radius:30px 30px 0 0;background:#fff;overflow:hidden;width:100%;max-width:400px;margin:0 auto}
+.ph-stat{display:flex;justify-content:space-between;background:var(--ink);color:#fff;padding:0 14px 8px;font-size:.95rem;font-stretch:88%}
+.ph-h{padding:14px 18px 12px;background:var(--sky);border-bottom:2px solid var(--ink)}
+.ph-h strong{display:block;font-size:1.4rem;line-height:1.25}
+.ph-l label{display:flex;gap:14px;align-items:center;min-height:54px;padding:8px 18px 6px;border-bottom:1px solid #bccbc3;cursor:pointer;line-height:1.3}
+.ph-l input{width:24px;height:24px;accent-color:var(--ink);margin:0;flex:none}
+.ph-p{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 18px 6px}
+.ph-p svg{display:block;width:100%;border:1.5px solid var(--ink)}
+.ph-p span{font-size:.98rem}
+.ph-r{display:flex;justify-content:space-between;gap:12px;padding:9px 18px 7px;border-top:1px solid #bccbc3;align-items:center}
+.ph-r svg{width:110px;height:34px}
+.ph-sync{background:var(--pista);padding:12px 18px 14px;font-weight:600;border-top:2px solid var(--ink);line-height:1.3;min-height:4.4em}
+.ph-sync.off{background:var(--pink)}
+@media(max-width:940px){.app .wrap{grid-template-columns:minmax(0,1fr)}.app .txt{padding-bottom:0}}
+
+/* inspection */
+.insp{background:var(--pista)}
+.insp .wrap{display:grid;grid-template-columns:minmax(0,1fr) 210px minmax(0,1.05fr);gap:40px 56px;align-items:center}
+.insp #cert{width:100%;height:auto;display:block}
+.insp text{font-family:"Anek Latin",sans-serif;font-stretch:88%;font-weight:600}
+.rec{font-stretch:95%}
+.rec dl{padding:8px 16px}
+.rec dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0 7px;border-bottom:1px solid #bccbc3}
+.rec dl div:last-child{border:0}
+.rec dd{font-weight:600;text-align:right}
+.days{padding:16px;border-top:2px solid var(--ink);background:var(--sky)}
+.days label{display:flex;justify-content:space-between;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--ink);height:32px;margin:0;cursor:pointer}
+.rem{border-top:2px solid var(--ink)}
+.rem li{display:flex;justify-content:space-between;gap:16px;padding:10px 16px 8px;border-bottom:1px solid #bccbc3}
+.rem li:last-child{border:0}
+.rem li.sent{background:var(--mustard);font-weight:600}
+@media(max-width:1000px){.insp .wrap{grid-template-columns:140px minmax(0,1fr)}.insp .txt{grid-column:1/-1}}
+@media(max-width:560px){.insp .wrap{grid-template-columns:minmax(0,1fr)}.insp #cert{max-width:170px;margin:auto}}
+
+/* portal */
+.portal .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px 80px;align-items:center}
+.pt{display:grid;grid-template-columns:1.2fr 1fr}
+.pt>div{padding:14px 16px 16px}
+.pt>div+div{border-left:2px solid var(--ink)}
+.pt h4{margin:0 0 8px;font-size:1.1rem;font-weight:650;line-height:1.3}
+.pt li{border-top:1px solid #bccbc3;padding:7px 0 5px;font-stretch:90%;display:flex;justify-content:space-between;gap:10px;line-height:1.35}
+.pt li.bad{color:var(--red);font-weight:650;display:block}
+.pt li.ok{display:block}
+.raise{border-top:2px solid var(--ink);background:var(--sky);padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.raise label{font-weight:600;flex:1 1 220px}
+select,textarea,.f input[type=text],.f input[type=number],.calc input[type=number]{width:100%;display:block;background:#fff;border:2px solid var(--ink);border-radius:3px;padding:9px 12px 7px;min-height:48px;margin-top:4px;font-weight:400}
+.portal .note{margin-top:12px}
+@media(max-width:940px){.portal .wrap{grid-template-columns:minmax(0,1fr)}.portal .txt{order:-1}}
+@media(max-width:560px){.pt{grid-template-columns:minmax(0,1fr)}.pt>div+div{border-left:0;border-top:2px solid var(--ink)}}
+
+/* proof */
+.proof{background:var(--blue)}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 80px;margin-top:48px}
+.ba h3{margin-bottom:16px;max-width:30ch}
+@media(max-width:820px){.ba{grid-template-columns:minmax(0,1fr);gap:36px}}
+.row{display:grid;grid-template-columns:60px 1fr;align-items:center;gap:12px;margin-bottom:10px}
+.track{display:flex;align-items:center;gap:12px}
+.fill{height:58px;border:2px solid var(--ink);background:#fff;flex:none}
+.after .fill{background:var(--ink)}
+.track b{font-weight:750;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1;padding-top:.15em;white-space:nowrap;font-stretch:80%}
+.track b small{font-size:1.05rem;font-weight:600}
+.certs{margin-top:44px;padding-top:22px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+.certs svg{width:min(100%,520px);height:auto;flex:0 1 520px}
+.certs p{flex:1 1 300px;font-size:1.2rem;max-width:40ch}
+
+.said{background:var(--plaster)}
+.said .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:52px 88px}
+.said blockquote{font-weight:550;line-height:1.2;text-wrap:pretty}
+.said figure:first-child{grid-row:span 2}
+.said figure:first-child blockquote{font-size:clamp(2rem,4.3vw,3.9rem);font-stretch:84%;font-weight:650;line-height:1.04;letter-spacing:-.012em}
+.said figure:not(:first-child) blockquote{font-size:1.45rem}
+.said figcaption{margin-top:16px;color:var(--ink-2)}
+.said .tot{grid-column:1/-1;border-top:2px solid var(--ink);padding-top:20px;font-size:1.3rem}
+@media(max-width:820px){.said .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* pricing */
+.price{background:var(--sky)}
+.calc{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px 40px;align-items:end;margin:36px 0 34px;max-width:900px}
+.calc input[type=number]{font-size:2rem;font-weight:700;min-height:64px;padding-bottom:4px}
+.calc label{font-weight:600}
+.ticks{position:relative;height:24px;font-stretch:88%;font-size:1rem}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.plans{border:2px solid var(--ink);background:#fff;border-radius:4px}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.3fr);gap:10px 40px;padding:24px 24px 20px;border-top:2px solid var(--ink)}
+.plan:first-child{border-top:0}
+.plan h3{font-size:1.7rem;font-stretch:120%;font-weight:700}
+.plan .cost b{display:block;font-size:1.9rem;line-height:1.15;font-weight:700;font-stretch:88%}
+.plan.fit{background:var(--pista)}
+.plan.no{color:var(--ink-2);background:#eef3ef}
+.price-foot{display:flex;flex-wrap:wrap;gap:20px 56px;margin-top:26px;align-items:center}
+.price-foot p{flex:1 1 420px;max-width:64ch}
+@media(max-width:820px){.plan{grid-template-columns:minmax(0,1fr);padding:20px 18px 16px}.calc{grid-template-columns:minmax(0,1fr)}}
+
+/* people */
+.people .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px 88px}
+.voice p{font-size:clamp(1.35rem,2vw,1.8rem);line-height:1.3;font-weight:500;max-width:34ch;margin-top:24px}
+.who dt{font-weight:700;font-size:1.35rem;padding-top:16px;border-top:2px solid var(--ink);line-height:1.25}
+.who dd{padding:4px 0 20px;max-width:48ch}
+@media(max-width:820px){.people .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+.faq{background:var(--pista)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:36px 80px}
+.faq details{border-top:2px solid var(--ink)}
+.faq details:last-child{border-bottom:2px solid var(--ink)}
+.faq summary{cursor:pointer;padding:15px 40px 12px 0;font-weight:650;font-size:1.25rem;line-height:1.25;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:20px;width:11px;height:11px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.faq details[open] summary::after{transform:rotate(225deg);top:26px}
+.faq details p{padding:0 40px 18px 0;max-width:62ch}
+@media(max-width:820px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* demo */
+.demo{background:var(--mustard)}
+.demo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:44px 80px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 20px;align-content:start}
+.f .w{grid-column:1/-1}
+.f label,.f legend{font-weight:600}
+.f .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.f .opts label{font-weight:400}
+.f .err{color:var(--ink);background:#fff;border-left:6px solid var(--ink);padding:8px 14px 6px;font-weight:600}
+.demo address{font-style:normal;margin-top:28px}
+.demo address p{margin-bottom:12px}
+@media(max-width:900px){.demo .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.f{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:var(--ink);color:#fff;padding:36px var(--pad) 40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 56px;justify-content:space-between}
+footer p{max-width:46ch}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="Vantwell, top of page"><svg viewBox="0 0 24 28" aria-hidden="true"><rect x="1" y="1" width="22" height="26" fill="#fff" stroke="#0f3b2e" stroke-width="2"/><path d="M4 4h6v20H4zM14 4h6v20h-6z" fill="#0f3b2e"/></svg><span>Vantwell</span></a>
+    <nav class="wide" aria-label="Main"><ul>
+      <li><a href="#product">Product</a></li><li><a href="#dispatch">How dispatch works</a></li><li><a href="#inspection">Inspection records</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#buildings">For building managers</a></li><li><a href="#customers">Customers</a></li>
+    </ul></nav>
+    <details class="menu"><summary>Menu</summary><nav aria-label="Main, small screens"><ul>
+      <li><a href="#product">Product</a></li><li><a href="#dispatch">How dispatch works</a></li><li><a href="#inspection">Inspection records</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#buildings">For building managers</a></li><li><a href="#customers">Customers</a></li>
+    </ul></nav></details>
+    <a class="btn" href="#demo">Book a demo</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-top">
+    <h1><span class="l l1">Every lift serviced on time.</span> <span class="l l2">Every breakdown answered by the nearest hands.</span></h1>
+    <div class="hero-row">
+      <p>Scheduling, dispatch and inspection records for lift-maintenance contractors.</p>
+      <div class="acts"><a class="btn" href="#demo">Book a demo with your own buildings</a><a class="btn line" href="#demo" data-want="trial">Start a 30-day trial</a></div>
+      <p><strong>Try it: pick any building to break its lift.</strong></p>
+    </div>
+  </div>
+  <svg id="city" role="group" aria-label="Illustration of a street of buildings with their lift shafts cut open and technicians on scooters. Each building is a button that breaks its lift."></svg>
+  <div class="board on-ink"><div class="in">
+    <div>
+      <p id="log" aria-live="polite">Every lift is running. Pick a building to break one.</p>
+      <div class="ctl"><button type="button" id="rand">Break a lift for me</button><button type="button" id="pause" aria-pressed="false">Pause the lifts</button></div>
+      <p class="note">This street is an illustration of how Vantwell chooses who goes. It isn’t live data, and the travel is sped up.</p>
+    </div>
+    <ul id="crew" aria-label="Technicians in the illustration"></ul>
+  </div></div>
+</section>
+
+<section class="band problem"><div class="wrap">
+  <blockquote>“Most contractors we meet run 800 lifts off a whiteboard, three WhatsApp groups and one supervisor’s memory.”</blockquote>
+  <ul>
+    <li>Monthly preventive visits slip when breakdowns pile up.</li>
+    <li>Nobody knows which lift was last oiled.</li>
+    <li>Inspection certificates expire unnoticed.</li>
+    <li>A technician drives 40 minutes across the city to a breakdown when a colleague is two buildings away.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="product"><div class="wrap">
+  <div class="plan-head">
+    <h2>The month’s visits, laid out before the month starts</h2>
+    <p class="lead">The visit planner puts every lift’s monthly preventive visit on a calendar and a map. When a technician is on leave, the plan reshuffles itself. Send someone home on Wednesday and watch.</p>
+  </div>
+  <div class="screen">
+    <div class="screen-top"><strong>Visit planner, one week</strong><span class="sample">Sample data</span></div>
+    <fieldset class="leave" id="leave"><legend>On leave this Wednesday</legend>
+      <label class="pick"><input type="radio" name="lv" value="" checked><span>Nobody</span></label>
+      <label class="pick"><input type="radio" name="lv" value="A"><span>A</span></label>
+      <label class="pick"><input type="radio" name="lv" value="B"><span>B</span></label>
+      <label class="pick"><input type="radio" name="lv" value="C"><span>C</span></label>
+      <label class="pick"><input type="radio" name="lv" value="D"><span>D</span></label>
+    </fieldset>
+    <div class="plan-body">
+      <div class="cal" id="cal"></div>
+      <div class="map"><svg id="map" viewBox="0 0 380 400" role="img" aria-label="Sample map of Wednesday’s visits, one route per technician"></svg></div>
+    </div>
+    <div class="plan-foot">
+      <p id="planmsg" aria-live="polite"></p>
+      <div class="keys"><span><i class="k t"></i>Traction</span><span><i class="k h2l"></i>Hydraulic</span><span><i class="k m"></i>MRL</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band dispatch" id="dispatch"><div class="wrap">
+  <div>
+    <h2>Nearest is only useful if they can fix it</h2>
+    <p class="lead">A technician trained on rope lifts can’t help with a hydraulic one, however close they are. Vantwell looks at both.</p>
+    <ol class="steps">
+      <li><span>A phone call or the building’s panic button creates a job.</span></li>
+      <li><span>Vantwell offers it to the nearest free technician with the right skills.</span></li>
+      <li><span>The building sees the technician’s ETA.</span></li>
+    </ol>
+  </div>
+  <div class="types">
+    <figure><svg data-type="t" viewBox="0 0 160 300" aria-hidden="true"></svg><figcaption><b>Traction</b>Ropes over a motor in a machine room on the roof.</figcaption></figure>
+    <figure><svg data-type="h" viewBox="0 0 160 300" aria-hidden="true"></svg><figcaption><b>Hydraulic</b>A ram pushes the car up from below.</figcaption></figure>
+    <figure><svg data-type="m" viewBox="0 0 160 300" aria-hidden="true"></svg><figcaption><b>MRL</b>Machine-room-less: the motor sits inside the shaft.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band app" id="app"><div class="wrap">
+  <div class="txt">
+    <h2>Works at the bottom of the shaft, where the signal doesn’t</h2>
+    <p class="lead">The Android app carries a checklist for each lift model, photos before and after, parts used and the customer’s signature. It keeps working offline in basements and shafts, and syncs when the phone is back in signal.</p>
+    <p class="big">If it doesn’t work with greasy hands and no signal, it doesn’t ship.</p>
+    <fieldset><legend>Read the checklist in</legend><div class="langs" id="langs">
+      <label class="pick"><input type="radio" name="lang" value="en" checked><span>English</span></label>
+      <label class="pick"><input type="radio" name="lang" value="hi"><span lang="hi">हिन्दी</span></label>
+      <label class="pick"><input type="radio" name="lang" value="mr"><span lang="mr">मराठी</span></label>
+      <label class="pick"><input type="radio" name="lang" value="ta"><span lang="ta">தமிழ்</span></label>
+      <label class="pick"><input type="radio" name="lang" value="ar"><span lang="ar">العربية</span></label>
+    </div></fieldset>
+    <label class="switch"><input type="checkbox" id="signal" role="switch"> Phone has signal</label>
+  </div>
+  <div class="phone" id="phone">
+    <div class="ph-stat"><span>Sample visit</span><span id="sig">No signal</span></div>
+    <div id="phb">
+      <div class="ph-h"><strong data-t="title"></strong><span dir="ltr">Building 14, lift 2</span></div>
+      <div class="ph-l" id="checks"></div>
+      <div class="ph-p">
+        <div><svg viewBox="0 0 120 70" aria-hidden="true"><rect width="120" height="70" fill="#a9b8ae"/><path d="M34 0v70M86 0v70" stroke="#5d5140" stroke-width="7"/><path d="M30 20l9 8-7 10 8 12-6 16M90 12l-8 12 8 14-6 18" stroke="#3b3125" stroke-width="4" fill="none"/></svg><span data-t="before"></span></div>
+        <div><svg viewBox="0 0 120 70" aria-hidden="true"><rect width="120" height="70" fill="#dbe7de"/><path d="M34 0v70M86 0v70" stroke="#6d8a7d" stroke-width="7"/><path d="M32 0v70M84 0v70" stroke="#fff" stroke-width="2"/></svg><span data-t="after"></span></div>
+      </div>
+      <div class="ph-r"><span data-t="parts"></span><b>2</b></div>
+      <div class="ph-r"><span data-t="sign"></span><svg viewBox="0 0 110 34" aria-hidden="true"><path d="M4 24c10-22 16-22 14-6s8 6 12-4 8-2 8 6 8 0 12-6 6 8 14 4 10-14 14-8-4 14 6 10 14-4 20-4" fill="none" stroke="#0f3b2e" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+    </div>
+    <p class="ph-sync off" id="sync" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<section class="band insp" id="inspection"><div class="wrap">
+  <div class="txt">
+    <h2>No certificate expires by surprise</h2>
+    <p class="lead">Each lift’s statutory inspection dates and certificates sit in one place. Reminders come at 60, 30 and 7 days before expiry.</p>
+    <p class="lead">Move the slider: the lift comes down towards the expiry date, and a reminder goes out at each landing.</p>
+  </div>
+  <svg id="cert" viewBox="0 0 210 430" role="img" aria-label="A lift shaft used as a countdown, with landings at 60, 30 and 7 days before expiry"></svg>
+  <div class="screen rec">
+    <div class="screen-top"><strong>Inspection record</strong><span class="sample">Sample data</span></div>
+    <dl><div><dt>Lift</dt><dd>Building 14, lift 2</dd></div><div><dt>Type</dt><dd>Traction</dd></div><div><dt>Certificate expires</dt><dd>31 March 2027</dd></div><div><dt>Date shown</dt><dd id="cdate"></dd></div></dl>
+    <div class="days"><label for="cd"><span>Days until expiry</span><output id="cdo" for="cd"></output></label><input type="range" id="cd" min="0" max="75" value="28"></div>
+    <ul class="rem" id="rem"></ul>
+  </div>
+</div></section>
+
+<section class="band portal" id="buildings"><div class="wrap">
+  <div>
+    <div class="screen">
+      <div class="screen-top"><strong>Building portal, Tower B</strong><span class="sample">Sample data</span></div>
+      <div class="pt">
+        <div><h4>Last six visits</h4><ul>
+          <li><span>9 Dec 2026</span><span>Lifts 1 and 2 done</span></li><li><span>11 Nov 2026</span><span>Lifts 1 and 2 done</span></li><li><span>8 Oct 2026</span><span>Lifts 1 and 2 done</span></li><li><span>10 Sep 2026</span><span>Lifts 1 and 2 done</span></li><li><span>12 Aug 2026</span><span>Lifts 1 and 2 done</span></li><li><span>9 Jul 2026</span><span>Lifts 1 and 2 done</span></li>
+        </ul></div>
+        <div><h4>Breakdowns</h4><ul id="bd" aria-live="polite"><li class="ok">21 Oct 2026: lift 2, door sensor. Closed the same day.</li></ul>
+        <h4 style="margin-top:18px">Certificates</h4><ul><li><span>Lift 1</span><span>to 31 Mar 2027</span></li><li><span>Lift 2</span><span>to 31 Mar 2027</span></li></ul></div>
+      </div>
+      <form class="raise" id="raise"><label>What’s wrong?<select id="fault"><option>Lift 1 has stopped between floors</option><option>Lift 1 door won’t close</option><option>Lift 2 has stopped between floors</option><option>Lift 2 door won’t close</option></select></label><button class="btn">Raise a sample call</button></form>
+    </div>
+    <p class="note">Try it. The sample call only appears on this page; nothing is sent.</p>
+  </div>
+  <div class="txt">
+    <h2>For building managers: see it, don’t chase it</h2>
+    <p class="lead">Facility managers see their lifts’ visits, breakdowns and certificates, and raise a call without phoning. WhatsApp notifications keep the building posted.</p>
+    <p class="lead">We don’t sell to buildings directly. You get the portal through your lift contractor, so ask them about Vantwell.</p>
+  </div>
+</div></section>
+
+<section class="band proof" id="results"><div class="wrap">
+  <h2>One contractor’s first 90 days</h2>
+  <p class="lead">These figures come from a single customer. They aren’t an average across everyone, and they aren’t a promise about yours.</p>
+  <div class="ba">
+    <div><h3>Preventive visits done in the month they were due</h3>
+      <div class="row"><span>Before</span><div class="track"><div class="fill" style="width:calc((100% - 100px)*.71)"></div><b>71%</b></div></div>
+      <div class="row after"><span>After</span><div class="track"><div class="fill" style="width:calc((100% - 100px)*.96)"></div><b>96%</b></div></div>
+    </div>
+    <div><h3>Average time from breakdown call to technician on site</h3>
+      <div class="row"><span>Before</span><div class="track"><div class="fill" style="width:calc(100% - 130px)"></div><b>74 <small>minutes</small></b></div></div>
+      <div class="row after"><span>After</span><div class="track"><div class="fill" style="width:calc((100% - 130px)*.5135)"></div><b>38 <small>minutes</small></b></div></div>
+    </div>
+  </div>
+  <div class="certs"><svg id="c23" viewBox="0 0 520 74" aria-hidden="true"></svg><p><strong>23 expired inspection certificates</strong> found in the first week. All were renewed within the quarter.</p></div>
+</div></section>
+
+<section class="band said" id="customers"><div class="wrap">
+  <figure><blockquote>“We stopped losing Sundays to rebuilding the visit plan. It’s done on Friday afternoon now.”</blockquote><figcaption>Service head, a contractor with about 2,400 lifts, Mumbai</figcaption></figure>
+  <figure><blockquote>“The technicians liked it because it works in the shaft pit where there’s no signal. That’s the only reason they used it.”</blockquote><figcaption>Operations manager, a contractor in Dubai</figcaption></figure>
+  <figure><blockquote>“Our residents’ association can now see the last six visits for Tower B. The arguments stopped.”</blockquote><figcaption>Facility manager, a 14-tower housing society, Pune</figcaption></figure>
+  <p class="tot"><strong>31,000 lifts</strong> are scheduled on Vantwell by <strong>46 contractors</strong>, as of December 2026. Customers are in India, the UAE and Oman.</p>
+</div></section>
+
+<section class="band price" id="pricing"><div class="wrap">
+  <h2>What it costs for your number of lifts</h2>
+  <p class="lead">Prices are per lift, per month, billed yearly. Put in how many lifts you have under contract.</p>
+  <div class="calc">
+    <label for="n">Lifts under contract<input type="number" id="n" min="1" max="99999" value="240" inputmode="numeric"></label>
+    <div><input type="range" id="ns" min="0" max="1000" value="320" aria-label="Lifts under contract, slider"><div class="ticks" aria-hidden="true"><span style="left:0">1</span><span style="left:40%">300</span><span style="left:85%">3,000</span><span style="left:100%">5,000</span></div></div>
+  </div>
+  <div class="plans" id="plans">
+    <div class="plan" data-p="crew"><div><h3>Crew</h3><p>₹60 per lift<br>Up to 300 lifts</p></div><p>Visit planner, breakdown dispatch and the technician app.</p><p class="cost" aria-live="polite"></p></div>
+    <div class="plan" data-p="fleet"><div><h3>Fleet</h3><p>₹95 per lift</p></div><p>Everything in Crew, plus inspection records, the building portal and integrations: Tally and Zoho Books export for billing, and WhatsApp notifications to buildings.</p><p class="cost" aria-live="polite"></p></div>
+    <div class="plan" data-p="ent"><div><h3>Enterprise</h3><p>Custom price<br>From 3,000 lifts</p></div><p>Single sign-on, multiple branches, and data residency in India or the UAE.</p><p class="cost" aria-live="polite"></p></div>
+  </div>
+  <div class="price-foot"><p>Try it first: 30 days, up to 50 lifts, no card. For contractors in the Gulf, pricing in AED is available on request.</p><a class="btn" href="#demo" data-want="trial">Start a 30-day trial</a></div>
+</div></section>
+
+<section class="band people" id="people"><div class="wrap">
+  <div class="voice"><h2>Built with technicians, in shaft pits and machine rooms</h2>
+    <p>Lifts don’t break at convenient times, and they don’t break one at a time. A good service head holds the whole city in their head. We wanted to put it on a screen so they could sleep.</p>
+  </div>
+  <dl class="who">
+    <dt>Kaveri Joshi, co-founder and CEO</dt><dd>Spent nine years as a service planner at a lift contractor.</dd>
+    <dt>Imran Sheikh, co-founder and CTO</dt><dd>Built the offline sync “after his phone died in a lift pit for the third time”.</dd>
+    <dt>The field team</dt><dd>Two former lift technicians who run onboarding on site.</dd>
+  </dl>
+</div></section>
+
+<section class="band faq" id="questions"><div class="wrap">
+  <h2>Questions contractors ask</h2>
+  <div>
+    <details open><summary>Do our technicians need smartphones?</summary><p>Yes, Android 9 or later. The app works on low-cost phones, in English, Hindi, Marathi, Tamil and Arabic.</p></details>
+    <details><summary>Can we import our current lift list?</summary><p>Yes, from Excel. We do it for you in onboarding.</p></details>
+    <details><summary>Do you sell to buildings directly?</summary><p>No. Buildings get the portal through their contractor.</p></details>
+    <details><summary>Where is our data kept, and who can see it?</summary><p>It’s hosted in India (Mumbai region) or the UAE. If the location matters to you, say so when you book the demo. There are daily backups, access is set by role, and signatures and photos are stored with a time and GPS stamp.</p></details>
+    <details><summary>What help do we get once we’re a customer?</summary><p>In-app chat, 7am–11pm IST, every day. Onboarding is run on site by our field team.</p></details>
+  </div>
+</div></section>
+
+<section class="band demo" id="demo"><div class="wrap">
+  <div>
+    <h2>Book a 30-minute demo with your own buildings</h2>
+    <p class="lead">We load 20 of your lifts before the call, so you see your city and not ours.</p>
+    <address>
+      <p>Demos and sales<br><a href="mailto:demo@vantwell.example">demo@vantwell.example</a></p>
+      <p>Everything else<br><a href="mailto:hello@vantwell.example">hello@vantwell.example</a></p>
+      <p>Office 6, third floor, Baner Road,<br>Pune 411045, India</p>
+    </address>
+  </div>
+  <form class="f" id="form" novalidate>
+    <fieldset class="w"><legend>I’d like</legend><div class="opts">
+      <label class="pick"><input type="radio" name="want" value="demo" checked><span>A 30-minute demo</span></label>
+      <label class="pick"><input type="radio" name="want" value="trial"><span>A 30-day trial, up to 50 lifts</span></label></div></fieldset>
+    <label>Your name<input type="text" id="fn" autocomplete="name" required></label>
+    <label>Company<input type="text" id="fc" autocomplete="organization" required></label>
+    <label>Lifts under contract<input type="number" id="fl" min="1" inputmode="numeric" value="240"></label>
+    <label>City or cities<input type="text" id="fp"></label>
+    <fieldset class="w"><legend>Lift types you look after</legend><div class="opts">
+      <label class="pick"><input type="checkbox" name="ty" value="Traction"><span>Traction</span></label>
+      <label class="pick"><input type="checkbox" name="ty" value="Hydraulic"><span>Hydraulic</span></label>
+      <label class="pick"><input type="checkbox" name="ty" value="MRL"><span>MRL</span></label></div></fieldset>
+    <label class="w" id="twl"><span id="twt">Days and times that suit you</span><input type="text" id="ft"></label>
+    <label class="w">Anything we should know (optional)<textarea id="fm" rows="3"></textarea></label>
+    <p class="err w" id="err" role="alert" hidden></p>
+    <div class="w"><button class="btn" id="send">Open demo request in your email</button>
+    <p class="note" style="color:var(--ink);margin-top:12px">This opens a message to demo@vantwell.example in your own email app. Nothing is booked until you send it and we reply. You can attach your lift list there.</p></div>
+  </form>
+</div></section>
+</main>
+
+<footer class="on-ink"><div class="wrap">
+  <p><strong>Vantwell</strong><br>Office 6, third floor, Baner Road, Pune 411045, India<br><a href="mailto:hello@vantwell.example">hello@vantwell.example</a></p>
+  <p>Support for customers: in-app chat, 7am–11pm IST, every day.<br>LinkedIn: Vantwell (fictional)</p>
+  <p>A fictional business, made for a Tailor demo. Drawings and product screens are illustrations with sample data.</p>
+</div></footer>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const INK='#0f3b2e',C={p:'#c3dba9',k:'#efbdb5',m:'#e6b545',b:'#a5cbda',w:'#f6f9f5'},TRIM={p:'#8fb277',k:'#cf8d83',m:'#b98a1f',b:'#6fa2b6',w:'#b9c9c0'};
+const NAME={t:'traction',h:'hydraulic',m:'MRL'};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+
+/* ---------- drawing a building in section ---------- */
+function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+const R=(x,y,w,h,f,x2='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${x2}/>`;
+const FH=34, SW=36, LW=30;
+function person(x,y,col){return `<g transform="translate(${x} ${y})"><path d="M-4 0v-9M0 0v-9" stroke="${INK}" stroke-width="2.6"/><rect x="-6" y="-19" width="8" height="11" rx="2" fill="${col}"/><circle cx="-2" cy="-22.5" r="3.4" fill="#7a4a2e"/></g>`}
+function building(b,G,seed){
+  const r=rng(seed*7919+13),H=b.f*FH,top=G-H,sx=b.sx,trim=TRIM[b.c];let s='';
+  const st=`stroke="${INK}" stroke-width="2"`;
+  // roof things
+  const end=sx-b.x+SW+{t:18,m:7,h:0}[b.t],tx=b.w-34>end?b.x+b.w-34:sx-b.x>=50?b.x+8:null;
+  if(tx!==null)s+=`<path d="M${tx+3} ${top-6}v-8M${tx+27} ${top-6}v-8" stroke="${INK}" stroke-width="2.5"/>`+R(tx,top-34,30,21,INK,'rx="3"')+R(tx+8,top-38,14,5,INK,'rx="2"')+`<path d="M${tx+2} ${top-28}h26M${tx+2} ${top-21}h26" stroke="#4c7565" stroke-width="1.5"/>`;
+  if(b.t==='t') s+=R(sx-12,top-34,SW+24,34,C.w,st)+`<path d="M${sx-17} ${top-35}h${SW+34}" stroke="${INK}" stroke-width="4"/>`+R(sx+17,top-13,20,9,INK)+`<circle class="sheave" cx="${sx+17}" cy="${top-14}" r="9" fill="${C.m}" ${st}/>`;
+  // body
+  s+=`<rect class="body" x="${b.x}" y="${top}" width="${b.w}" height="${H}" fill="${C[b.c]}" ${st}/>`+R(b.x-4,top-6,b.w+8,7,trim,st);
+  // facade
+  const zones=[[b.x,sx-b.x],[sx+SW+LW,b.x+b.w-sx-SW-LW]];
+  for(const [zx,zw] of zones){ if(zw<24)continue;
+    const n=Math.max(1,Math.floor((zw-4)/29)),step=zw/n;
+    for(let f=0;f<b.f;f++){const y=top+f*FH;
+      if(f)s+=`<path d="M${zx+1} ${y}h${zw-2}" stroke="${trim}" stroke-width="2.5"/>`;
+      for(let i=0;i<n;i++){const cx=zx+step*(i+.5),k=r();
+        if(f===b.f-1){ s+= k<.5?R(cx-9,y+9,18,FH-9,'#5c7f71',`stroke="${INK}" stroke-width="1.5"`)+`<path d="M${cx-9} ${y+14}h18M${cx-9} ${y+19}h18M${cx-9} ${y+24}h18" stroke="${INK}" stroke-width="1"/>`:R(cx-6,y+11,12,FH-11,INK);
+          s+=R(cx-12,y+5,24,4,trim); continue}
+        s+=R(cx-8,y+10,16,16,k<.18?C.m:'#e9f4f4',`stroke="${INK}" stroke-width="1.5"`)+R(cx-11,y+6,22,3.5,C.w,`stroke="${INK}" stroke-width="1"`);
+        if(k>.8)s+=`<path d="M${cx-4} ${y+10}v16M${cx} ${y+10}v16M${cx+4} ${y+10}v16" stroke="${INK}" stroke-width="1"/>`;
+        else if(k>.64)s+=`<path d="M${cx-11} ${y+27}h22" stroke="${INK}" stroke-width="1"/>`+R(cx-9,y+27,5,6,'#fff')+R(cx-3,y+27,5,5,C.k,`stroke="${INK}" stroke-width=".5"`)+R(cx+3,y+27,5,6,C.b,`stroke="${INK}" stroke-width=".5"`);
+        else if(k>.5)s+=R(cx-1,y+24,11,7,'#fff',`stroke="${INK}" stroke-width="1"`)+`<circle cx="${cx+4.5}" cy="${y+27.5}" r="2" fill="${INK}"/>`;
+        else s+=`<path d="M${cx} ${y+10}v16" stroke="${INK}" stroke-width="1.2"/>`;
+      }}
+  }
+  // the cut: shaft and lobbies
+  const sTop=b.t==='m'?top-15:top;
+  if(b.t==='m')s+=R(sx-4,top-19,SW+8,20,C.w,st);
+  s+=R(sx,sTop+(b.t==='m'?0:1),SW,G-sTop+26,'#dfe9e4')+R(sx+SW,top+1,LW,H-1,'#fffdf4');
+  for(let f=0;f<b.f;f++){const y=top+f*FH; if(f)s+=R(sx+SW,y-1.5,LW,4,INK);
+    s+=R(sx+SW-2,y+9,4,FH-10,trim);
+    s+=`<path d="M${sx+SW+LW/2} ${y+2}v3" stroke="${INK}"/><circle cx="${sx+SW+LW/2}" cy="${y+6}" r="2" fill="${C.m}"/>`;
+    if(b.t==='h'&&f===b.f-1)s+=R(sx+SW+9,G-15,17,15,C.m,`stroke="${INK}" stroke-width="1.5"`)+`<path d="M${sx+SW+17} ${G}v14h${-SW/2-14}" stroke="${C.m}" stroke-width="3" fill="none"/>`;
+    else if(r()<.34)s+=person(sx+SW+17,y+FH-1.5,[C.k,C.m,C.b,'#fff'][Math.floor(r()*4)]);
+  }
+  s+=`<path d="M${sx} ${sTop}V${G+26}h${SW}V${top}M${sx+SW+LW} ${top}V${G}" fill="none" stroke="${INK}" stroke-width="3"/>`;
+  if(b.t==='m')s+=R(sx+3,sTop+4,13,8,INK)+`<circle cx="${sx+21}" cy="${sTop+8}" r="4.5" fill="${C.m}" stroke="${INK}" stroke-width="1.5"/>`;
+  // moving parts
+  s+=b.t==='h'?`<rect class="ram" x="${sx+13}" width="8" fill="${INK}"/>`:`<rect class="cwt" x="${sx+29}" width="5" height="24" fill="${INK}"/><path class="rope" stroke="${INK}" stroke-width="1.5" fill="none"/>`;
+  s+=`<g class="cab"><rect class="car" x="${sx+4}" y="3" width="24" height="28" fill="${INK}"/><rect x="${sx+7}" y="7" width="8.5" height="21" fill="#fff"/><rect x="${sx+16.5}" y="7" width="8.5" height="21" fill="#fff"/><g class="fixer" visibility="hidden">${person(sx+17,3,C.m)}<path d="M${sx+10.4} -20a4.7 4.7 0 0 1 9.4 0z" fill="${C.m}" stroke="${INK}"/></g></g>`;
+  s+=`<rect class="focus" fill="none" x="${b.x-6}" y="${top-44}" width="${b.w+12}" height="${H+72}"/>`;
+  return s;
+}
+function placeCar(el,b,G,p){ // p: floors above ground
+  const top=G-b.f*FH,y=G-FH*(p+1);
+  $('.cab',el).setAttribute('transform',`translate(0 ${y})`);
+  if(b.t==='h'){const m=$('.ram',el);m.setAttribute('y',y+31);m.setAttribute('height',Math.max(0,G+26-y-31))}
+  else{const cy=top+6+(p/(b.f-1))*(b.f*FH-34),ry=b.t==='t'?top-14:top-7;$('.cwt',el).setAttribute('y',cy);$('.rope',el).setAttribute('d',`M${b.sx+16} ${y+3}V${ry}M${b.sx+31.5} ${cy}V${ry}`)}
+}
+
+/* ---------- street layouts ---------- */
+const L={
+ wide:{w:1440,h:505,G:[425],lane:1430,first:4,b:[[20,142,7,'p','t',50],[176,120,3,'k','h',10],[310,150,10,'b','t',42],[474,132,6,'m','m',56],[620,170,4,'p','h',58],[804,132,9,'k','t',10],[950,142,7,'w','m',40],[1106,136,3,'m','h',60],[1256,166,10,'b','m',58]],
+   t:[['A','tm',2,.98],['B','h',0,1.05],['C','t',5,1.05],['D','hm',7,1.06]]},
+ mid:{w:900,h:440,G:[362],lane:890,first:3,b:[[14,138,6,'p','t',48],[166,122,3,'k','h',10],[302,144,8,'b','t',44],[460,132,4,'m','h',10],[606,132,8,'k','m',56],[752,136,5,'p','h',56]],
+   t:[['A','tm',2,.95],['B','h',0,1.05],['C','t',4,.95]]},
+ small:{w:390,h:784,G:[300,704],lane:380,first:4,b:[[8,116,6,'p','t',42],[130,112,3,'k','h',36],[248,118,7,'b','m',10],[8,116,7,'k','t',10],[130,112,4,'m','h',36],[248,118,8,'p','t',42]],
+   t:[['A','tm',1,.95],['B','h',0,.8],['C','t',4,.1]]}
+};
+const city=$('#city'),log=$('#log'),crew=$('#crew');
+let S=null,key='',paused=calm,seen=true,touched=false,auto=1.6,last=0;
+const pick=()=>innerWidth<640?'small':innerWidth<1000?'mid':'wide';
+
+function scooter(t){return `<g class="rig"><path d="M-17 -7h12l5 2h7l6-19" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M-19 -9q0-9 9-9h9l2 10z" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M8 -25h8" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><g fill="#fff" stroke="${INK}" stroke-width="3"><circle cx="-14" cy="-5" r="5"/><circle cx="15" cy="-5" r="5"/></g><rect x="-24" y="-26" width="12" height="10" fill="${C.m}" stroke="${INK}" stroke-width="1.5"/><g class="rider"><path d="M-3 -19h8l1 13" stroke="${INK}" stroke-width="4.5" fill="none" stroke-linejoin="round"/><path d="M-3 -19l2-15" stroke="${C.m}" stroke-width="9" stroke-linecap="round"/><path d="M0 -32l12 7" stroke="${C.m}" stroke-width="3.5" stroke-linecap="round"/><circle cx="1" cy="-44" r="5" fill="#7a4a2e"/><path d="M-6 -44a7 7 0 0 1 14 0z" fill="#fff" stroke="${INK}" stroke-width="1.5"/></g></g><g class="flag"><path d="M-2 -51v-5" stroke="${INK}" stroke-width="2"/><circle cx="-2" cy="-67" r="12" fill="${C.m}" stroke="${INK}" stroke-width="2"/><text x="-2" y="-61.5" text-anchor="middle" font-size="17" font-weight="700" fill="${INK}">${t}</text></g>`}
+
+function build(){
+  key=pick();const l=L[key];
+  S={l,q:[],b:[],t:[]};
+  city.setAttribute('viewBox',`0 0 ${l.w} ${l.h}`);
+  let s='';
+  l.G.forEach((G,i)=>{
+    // far city
+    const r=rng(91+i*17);let d=`M0 ${G}`;for(let x=0;x<l.w;){const w=26+r()*54,h=60+r()*(key==='small'?120:190);d+=`V${(G-h).toFixed(0)}h${w.toFixed(0)}`;x+=Math.round(w)}
+    s+=`<path d="${d}V${G}z" fill="#bcd6e0"/>`;
+  });
+  l.G.forEach((G,i)=>{s+=R(0,G,l.w,i<l.G.length-1?58:l.h-G+2,INK)});
+  if(l.G.length>1)s+=R(l.lane-9,l.G[0],18,l.G[1]-l.G[0],INK)+`<path d="M${l.lane} ${l.G[0]+64}V${l.G[1]-8}" stroke="#9dbbad" stroke-width="1.5" stroke-dasharray="7 7"/>`;
+  l.b.forEach((a,i)=>{const row=l.G.length>1&&i>2?1:0,b={n:i+1,x:a[0],w:a[1],f:a[2],c:a[3],t:a[4],sx:a[0]+a[5],row,p:Math.floor((i*2.7)%a[2]),wait:i*.5,state:'ok'};b.to=b.p;S.b.push(b);
+    s+=`<g class="bld" tabindex="0" role="button" data-i="${i}" aria-label="Break the lift in building ${b.n}, ${NAME[b.t]}, ${b.f} floors">${building(b,l.G[row],i+3)}</g>`;
+  });
+  l.G.forEach(G=>{s+=R(0,G-1,l.w,7,'#8aa598')});
+  // shafts stay cut open below the street
+  S.b.forEach(b=>{const G=l.G[b.row];s+=`<path d="M${b.sx-1.5} ${G+3}v24h${SW+3}v-24" fill="none" stroke="#8aa598" stroke-width="3" pointer-events="none"/><text class="lbl" data-l="${b.n}" x="${key==='small'?b.x+b.w/2:b.x+4}" y="${G+(key==='small'?47:50)}" ${key==='small'?'text-anchor="middle"':''} font-size="17" fill="#fff" pointer-events="none"><tspan font-weight="750">${b.n}</tspan>  ${cap(NAME[b.t])}</text>`});
+  s+='<g id="routes" pointer-events="none"></g>';
+  l.t.forEach(a=>{const b=S.b[a[2]];const t={id:a[0],sk:a[1],row:b.row,x:Math.min(l.lane,b.x+b.w*a[3]),y:l.G[b.row],state:'free',path:[],dir:1};S.t.push(t);
+    s+=`<g class="tech" data-t="${t.id}" pointer-events="none">${scooter(t.id)}</g>`});
+  city.innerHTML=s;
+  S.b.forEach((b,i)=>{b.el=$(`[data-i="${i}"]`,city);b.lab=$(`[data-l="${b.n}"]`,city);placeCar(b.el,b,l.G[b.row],b.p)});
+  S.t.forEach(t=>{t.el=$(`[data-t="${t.id}"]`,city);drawTech(t)});
+  S.b.forEach((b,i)=>{b.el.addEventListener('click',()=>{touched=true;breakLift(b)});b.el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();touched=true;breakLift(b)}})});
+  drawCrew();
+}
+function drawTech(t){t.el.setAttribute('transform',`translate(${t.x.toFixed(1)} ${t.y.toFixed(1)})`);$('.rig',t.el).setAttribute('transform',`scale(${t.dir} 1)`);$('.rider',t.el).setAttribute('visibility',t.state==='work'?'hidden':'visible')}
+const skills=t=>[...t.sk].map(k=>NAME[k]).join(' and ');
+function drawCrew(){crew.innerHTML=S.t.map(t=>`<li><b>${t.id}</b><span>${cap(skills(t))}</span><span class="${t.state==='free'?'':'busy'}">${t.state==='free'?'Free':t.state==='go'?'Going to building '+t.job.n:'Working in building '+t.job.n}</span></li>`).join('')}
+const G=r=>S.l.G[r], goal=b=>Math.min(S.l.lane-6,b.sx+SW+6);
+function route(t,b){const x=goal(b);return t.row===b.row?[[x,G(b.row)]]:[[S.l.lane,G(t.row)],[S.l.lane,G(b.row)],[x,G(b.row)]]}
+function dist(t,b){let x=t.x,y=t.y,d=0;for(const [a,c] of route(t,b)){d+=Math.abs(a-x)+Math.abs(c-y);x=a;y=c}return d}
+
+function breakLift(b){
+  if(b.state!=='ok'){const t=S.t.find(t=>t.job===b);log.textContent=t?`Building ${b.n} is already being dealt with by technician ${t.id}.`:`Building ${b.n} is already waiting for a technician.`;return}
+  b.state='broken';b.el.classList.add('broken');b.lab.setAttribute('fill','#ffb3a8');
+  // stop between floors
+  b.p=Math.max(.35,Math.min(b.f-1.4,Math.floor(b.p)+.45));placeCar(b.el,b,G(b.row),b.p);
+  if(!assign(b))S.q.push(b);
+}
+function assign(b,fromQueue){
+  const near=[...S.t].sort((x,y)=>dist(x,b)-dist(y,b)),who=near.find(t=>t.state==='free'&&t.sk.includes(b.t));
+  const intro=`Building ${b.n}’s ${NAME[b.t]} lift has stopped. `;
+  if(!who){log.textContent=intro+`Everyone trained on ${NAME[b.t]} lifts is busy, so it goes to the first of them to finish.`;return false}
+  const passed=near.slice(0,near.indexOf(who)),un=passed.filter(t=>!t.sk.includes(b.t)).map(t=>t.id),bu=passed.filter(t=>t.sk.includes(b.t)).map(t=>t.id);
+  const and=a=>a.join(' and '),why=[];
+  if(un.length)why.push(`${and(un)} ${un.length>1?'are':'is'} closer but not trained on ${NAME[b.t]}`);
+  if(bu.length)why.push(`${and(bu)} ${bu.length>1?'are':'is'} closer but busy`);
+  log.textContent=fromQueue?`${who.id} is free again, and next in line is building ${b.n}’s ${NAME[b.t]} lift. ${who.id} is on the way.`:intro+(why.length?why.join('; ')+`. ${who.id} is the nearest who can fix it, and is on the way.`:`${who.id} is the nearest free technician and is trained on ${NAME[b.t]}, so ${who.id} is on the way.`);
+  who.state='go';who.job=b;who.path=route(who,b);who.hold=calm?.9:.7;drawCrew();routes();return true;
+}
+function routes(){$('#routes').innerHTML=S.t.filter(t=>t.state==='go').map(t=>`<path d="M${t.x.toFixed(0)} ${t.y+2.5}${t.path.map(p=>`L${p[0]} ${p[1]+2.5}`).join('')}" fill="none" stroke="#c4261d" stroke-width="5" stroke-dasharray="10 6"/>`).join('')}
+function step(dt){
+  for(const b of S.b){ if(b.state!=='ok'||paused)continue;
+    if(b.wait>0){b.wait-=dt;continue}
+    const d=b.to-b.p,v=1.15*dt;
+    if(Math.abs(d)<=v){b.p=b.to;b.wait=1.2+Math.random()*3;b.to=Math.floor(Math.random()*b.f)}else b.p+=Math.sign(d)*v;
+    placeCar(b.el,b,G(b.row),b.p);
+  }
+  for(const t of S.t){
+    if(t.state==='free')continue;
+    if(t.hold>0){t.hold-=dt;continue}
+    if(t.state==='go'){
+      let m=calm?1e9:(key==='small'?130:190)*dt;
+      while(m>0&&t.path.length){const [x,y]=t.path[0],d=Math.abs(x-t.x)+Math.abs(y-t.y);
+        if(x!==t.x)t.dir=Math.sign(x-t.x);
+        if(d<=m){t.x=x;t.y=y;m-=d;t.path.shift()}else{if(x!==t.x)t.x+=Math.sign(x-t.x)*m;else t.y+=Math.sign(y-t.y)*m;m=0}}
+      if(!t.path.length){t.row=t.job.row;t.state='work';t.hold=3.6;$('.fixer',t.job.el).setAttribute('visibility','visible');log.textContent=`${t.id} has reached building ${t.job.n} and is working on the ${NAME[t.job.t]} lift.`;drawCrew()}
+      drawTech(t);routes();
+    }else{
+      const b=t.job;b.state='ok';b.wait=.8;b.to=0;b.el.classList.remove('broken');b.lab.setAttribute('fill','#fff');$('.fixer',b.el).setAttribute('visibility','hidden');
+      if(calm){b.p=0;placeCar(b.el,b,G(b.row),0)}
+      t.state='free';t.job=null;drawTech(t);
+      const i=S.q.findIndex(q=>t.sk.includes(q.t));
+      if(i>-1)assign(S.q.splice(i,1)[0],true);
+      else log.textContent=`Building ${b.n} is running again, and ${t.id} is free for the next one.`;
+      drawCrew();
+    }
+  }
+}
+function tick(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;
+  if(seen){step(dt);if(!touched&&!calm&&auto>0&&(auto-=dt)<=0)breakLift(S.b[S.l.first])}
+  requestAnimationFrame(tick)}
+build();requestAnimationFrame(tick);
+new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe($('.hero'));
+addEventListener('resize',()=>{if(pick()!==key){build();log.textContent='Every lift is running. Pick a building to break one.'}});
+$('#rand').onclick=()=>{touched=true;const ok=S.b.filter(b=>b.state==='ok');if(ok.length)breakLift(ok[Math.floor(Math.random()*ok.length)]);else log.textContent='Every lift on the street is already broken. Give them a moment.'};
+const pb=$('#pause');function pt(){pb.textContent=paused?'Run the lifts':'Pause the lifts'}pb.removeAttribute('aria-pressed');pt();pb.onclick=()=>{paused=!paused;pt()};
+
+/* ---------- lift types ---------- */
+$$('.types svg').forEach((el,i)=>{const t=el.dataset.type,b={x:8,w:144,f:6,c:{t:'p',h:'m',m:'b'}[t],t,sx:52};if(t==='h')b.f=4;
+  el.innerHTML=`<g>${building(b,256,i+21)}</g>`+R(0,256,160,44,INK)+R(52,256,SW,26,'#dfe9e4')+`<path d="M52 256v26h${SW}v-26" fill="none" stroke="#8aa598" stroke-width="3"/>`+(t==='h'?R(65,250,8,32,INK):'');
+  placeCar(el,b,256,t==='h'?2:3)});
+
+/* ---------- visit planner ---------- */
+const D=['Mon','Tue','Wed','Thu','Fri','Sat'],SK={A:'tm',B:'h',C:'t',D:'hm'};
+const V=[[3,'t','A',0],[9,'m','A',0],[21,'m','A',1],[14,'t','A',2],[27,'m','A',2],[6,'t','A',3],[30,'m','A',4],[11,'t','A',5],
+ [2,'h','B',0],[8,'h','B',1],[17,'h','B',1],[5,'h','B',2],[24,'h','B',2],[29,'h','B',3],[12,'h','B',4],
+ [1,'t','C',0],[19,'t','C',1],[23,'t','C',2],[16,'t','C',3],[4,'t','C',3],[25,'t','C',4],[31,'t','C',5],
+ [7,'m','D',0],[13,'h','D',1],[18,'h','D',2],[10,'m','D',3],[22,'h','D',4],[28,'m','D',4],[15,'m','D',5]].map(a=>({n:a[0],t:a[1],who:a[2],d:a[3]}));
+const POS={14:[82,96],27:[150,60],5:[70,250],24:[128,318],23:[262,78],18:[300,250]},HOME={A:[34,44],B:[34,336],C:[338,38],D:[344,330]};
+const cls={t:'t',h:'h2l',m:'m'};
+function plan(off){
+  const v=V.map(x=>({...x})),moved=[];
+  const load=(w,d)=>v.filter(x=>x.who===w&&x.d===d).length;
+  if(off)for(const x of v.filter(x=>x.who===off&&x.d===2)){
+    const c=Object.keys(SK).filter(w=>w!==off&&SK[w].includes(x.t)&&load(w,2)<3).sort((a,b)=>load(a,2)-load(b,2))[0];
+    if(c)x.who=c;else x.d=load(off,3)<=load(off,1)?3:1;
+    x.moved=true;moved.push(x)}
+  let h='<div class="h"></div>'+D.map(d=>`<div class="h">${d}</div>`).join('');
+  for(const w of 'ABCD'){h+=`<div class="who">${w}</div>`;for(let d=0;d<6;d++)h+=`<div class="${w===off&&d===2?'off':''}">${w===off&&d===2?'<span class="note" style="background:#fff">Leave</span>':''}${v.filter(x=>x.who===w&&x.d===d).map(x=>`<p class="v ${cls[x.t]}${x.moved?' moved':''}">${x.n}<i style="font-style:normal"> ${cap(NAME[x.t])}</i></p>`).join('')}</div>`}
+  $('#cal').innerHTML=h;
+  $('#planmsg').textContent=!off?'Nobody is on leave. Each technician only gets lifts they’re trained on.':`${off} is on leave on Wednesday. `+moved.map(x=>`Building ${x.n} moves to ${x.who===off?`${off} on ${D[x.d]}`:x.who}`).join(', ')+'.';
+  let m=`<g stroke="#fff" stroke-width="13" fill="none"><path d="M-5 130H390M-5 286H390M110 -5V405M232 -5V405M-5 20L390 190M320 -5V405"/></g><path d="M190 -5Q170 150 205 210T180 405" fill="none" stroke="#a5cbda" stroke-width="16"/>`;
+  for(const w of 'ABCD'){ if(w===off)continue;const st=v.filter(x=>x.who===w&&x.d===2);
+    m+=`<path d="M${HOME[w]}${st.map(x=>'L'+POS[x.n]).join('')}" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="7 5"/>`;
+    m+=`<circle cx="${HOME[w][0]}" cy="${HOME[w][1]}" r="15" fill="${C.m}" stroke="${INK}" stroke-width="2"/><text x="${HOME[w][0]}" y="${HOME[w][1]+6}" text-anchor="middle" font-size="18" fill="${INK}">${w}</text>`}
+  v.filter(x=>x.d===2).forEach(x=>{const p=POS[x.n];m+=R(p[0]-17,p[1]-15,34,30,{t:C.p,h:C.k,m:C.b}[x.t],`stroke="${INK}" stroke-width="${x.moved?4:2}" rx="2"`)+`<text x="${p[0]}" y="${p[1]+6}" text-anchor="middle" font-size="18" fill="${INK}">${x.n}</text>`});
+  m+=`<text x="12" y="392" font-size="16" fill="${INK}">Wednesday’s routes</text>`;
+  $('#map').innerHTML=m;
+}
+plan('');$('#leave').onchange=e=>plan(e.target.value);
+
+/* ---------- technician app ---------- */
+const T={
+ en:{title:'Monthly visit',i:['Clean the pit','Check the door sensor','Oil the guide rails','Test the alarm'],before:'Before',after:'After',parts:'Parts used',sign:'Customer signature'},
+ hi:{title:'मासिक विज़िट',i:['पिट साफ़ करें','दरवाज़े का सेंसर जाँचें','गाइड रेल में तेल लगाएँ','अलार्म जाँचें'],before:'पहले',after:'बाद में',parts:'लगे पुर्ज़े',sign:'ग्राहक के हस्ताक्षर'},
+ mr:{title:'मासिक भेट',i:['पिट स्वच्छ करा','दरवाजाचा सेन्सर तपासा','गाइड रेलला तेल लावा','अलार्म तपासा'],before:'आधी',after:'नंतर',parts:'वापरलेले भाग',sign:'ग्राहकाची सही'},
+ ta:{title:'மாதாந்திரப் பராமரிப்பு',i:['குழியைச் சுத்தம் செய்யவும்','கதவு சென்சாரைச் சரிபார்க்கவும்','வழிகாட்டி ரெயிலுக்கு எண்ணெய் இடவும்','அலாரத்தைச் சோதிக்கவும்'],before:'முன்',after:'பின்',parts:'பயன்படுத்திய பாகங்கள்',sign:'வாடிக்கையாளர் கையொப்பம்'},
+ ar:{title:'الزيارة الشهرية',i:['نظّف حفرة المصعد','افحص حساس الباب','زيّت قضبان التوجيه','اختبر جرس الإنذار'],before:'قبل',after:'بعد',parts:'القطع المستخدمة',sign:'توقيع العميل'}};
+const done=[true,true,false,false];
+function app(lang){const t=T[lang],p=$('#phb');p.lang=lang;p.dir=lang==='ar'?'rtl':'ltr';$$('[data-t]',p).forEach(e=>e.textContent=t[e.dataset.t]);
+  $('#checks').innerHTML=t.i.map((x,i)=>`<label><input type="checkbox" data-c="${i}" ${done[i]?'checked':''}>${x}</label>`).join('')}
+function sync(){const on=$('#signal').checked,n=done.filter(Boolean).length,s=$('#sync');s.classList.toggle('off',!on);$('#sig').textContent=on?'Signal':'No signal';
+  s.textContent=on?`${n} of 4 checks, 2 photos and the signature synced.`:`${n} of 4 checks, 2 photos and the signature saved on this phone. They sync when it has signal.`}
+app('en');sync();
+$('#langs').onchange=e=>app(e.target.value);$('#checks').onchange=e=>{done[e.target.dataset.c]=e.target.checked;sync()};$('#signal').onchange=sync;
+
+/* ---------- inspection countdown ---------- */
+const cy=d=>34+(75-d)/75*330;
+$('#cert').innerHTML=R(20,10,76,410,'#f6f9f5',`stroke="${INK}" stroke-width="3"`)+`<path id="cr" stroke="${INK}" stroke-width="2.5"/>`+R(27,0,62,14,INK)+
+ [[60,'60 days'],[30,'30 days'],[7,'7 days'],[0,'Expiry']].map(([d,t])=>`<path d="M96 ${cy(d)}h${d?14:104}" stroke="${INK}" stroke-width="4"/><text x="118" y="${cy(d)+(d?6:24)}" font-size="20" fill="${INK}">${t}</text>`).join('')+
+ `<g id="cc"><rect x="30" y="-46" width="56" height="46" fill="${INK}"/><rect x="34" y="-42" width="48" height="38" fill="#e6b545"/><text id="ct" x="58" y="-15" text-anchor="middle" font-size="24" font-weight="750" fill="${INK}"></text></g>`;
+function cert(){const d=+$('#cd').value,y=cy(d)+2;$('#cc').setAttribute('transform',`translate(0 ${y})`);$('#cr').setAttribute('d',`M58 10V${Math.max(10,y-46)}`);$('#ct').textContent=d;$('#cdo').textContent=d;
+  const dt=new Date(Date.UTC(2027,2,31-d));$('#cdate').textContent=dt.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  $('#rem').innerHTML=[60,30,7].map(r=>`<li class="${d<=r?'sent':''}"><span>${r}-day reminder</span><span>${d<=r?'Sent':`In ${d-r} ${d-r===1?'day':'days'}`}</span></li>`).join('')}
+cert();$('#cd').oninput=cert;
+
+/* ---------- portal ---------- */
+$('#raise').onsubmit=e=>{e.preventDefault();const bd=$('#bd'),old=$('.bad',bd);if(old)old.remove();const li=document.createElement('li');li.className='bad';li.textContent=`Just now: ${$('#fault').value}. Looking for the nearest technician.`;bd.prepend(li)};
+
+/* ---------- 23 certificates ---------- */
+$('#c23').innerHTML=Array.from({length:23},(_,i)=>{const x=2+(i%12)*43.5,y=i<12?2:40;return R(x,y,36,30,'#fff',`stroke="${INK}" stroke-width="2"`)+`<path d="M${x+6} ${y+9}h18M${x+6} ${y+15}h12" stroke="${INK}" stroke-width="2"/><circle cx="${x+27}" cy="${y+21}" r="4" fill="${C.m}" stroke="${INK}" stroke-width="1.5"/>`}).join('');
+
+/* ---------- pricing ---------- */
+const n=$('#n'),ns=$('#ns'),fl=$('#fl');let flTouched=false;fl.oninput=()=>flTouched=true;
+const toN=p=>{const v=p<=400?1+p/400*299:p<=850?300+(p-400)/450*2700:3000+(p-850)/150*2000;return v<=20?Math.round(v):p===400?300:p===850?3000:Math.round(v/10)*10};
+const toP=v=>v<=300?(v-1)/299*400:v<=3000?400+(v-300)/2700*450:Math.min(1000,850+(v-3000)/2000*150);
+const inr=v=>'₹'+v.toLocaleString('en-IN');
+function price(){const v=Math.floor(+n.value),ok=v>=1;ns.setAttribute('aria-valuetext',ok?`${v} lifts`:'');
+  const set=(p,h,c)=>{const e=$(`[data-p=${p}]`);e.className='plan '+c;$('.cost',e).innerHTML=h};
+  if(!ok){['crew','fleet','ent'].forEach(p=>set(p,'Enter how many lifts you have.',''));return}
+  const cost=r=>`<b>${inr(v*r)} a month</b>${inr(v*r*12)} billed for the year`;
+  set('crew',v<=300?cost(60):'Crew covers up to 300 lifts.',v<=300?'fit':'no');
+  set('fleet',cost(95),v<3000?'fit':'');
+  set('ent',v>=3000?'<b>Ask us for a price</b><a href="#demo">Tell us about your branches</a>':'Starts at 3,000 lifts.',v>=3000?'fit':'no');
+  if(!flTouched)fl.value=v}
+n.oninput=()=>{ns.value=toP(+n.value||1);price()};ns.oninput=()=>{n.value=toN(+ns.value);price()};ns.value=toP(240);price();
+
+/* ---------- demo request ---------- */
+function want(w){$(`[name=want][value=${w}]`).checked=true;$('#send').textContent=w==='demo'?'Open demo request in your email':'Open trial request in your email';$('#twt').textContent=w==='demo'?'Days and times that suit you':'When you’d like to start'}
+$$('[name=want]').forEach(r=>r.onchange=()=>want(r.value));
+$$('a[href="#demo"]').forEach(a=>a.addEventListener('click',()=>want(a.dataset.want||'demo')));
+$$('.menu a').forEach(a=>a.addEventListener('click',()=>$('.menu').open=false));
+window.mailLink=()=>{const w=$('[name=want]:checked').value,v=i=>$(i).value.trim(),ty=$$('[name=ty]:checked').map(x=>x.value).join(', ');
+  const rows=[['Name',v('#fn')],['Company',v('#fc')],['Lifts under contract',v('#fl')],['City or cities',v('#fp')],['Lift types',ty],[w==='demo'?'Days and times that suit':'Start date',v('#ft')],['Notes',v('#fm')]].filter(r=>r[1]);
+  const body=(w==='demo'?'I’d like a 30-minute demo with my own buildings.':'I’d like to start a 30-day trial, up to 50 lifts.')+'\n\n'+rows.map(r=>r.join(': ')).join('\n')+(w==='demo'?'\n\nI’ll attach or list 20 lifts for you to load before the call.':'');
+  return `mailto:demo@vantwell.example?subject=${encodeURIComponent((w==='demo'?'Demo request: ':'30-day trial: ')+v('#fc'))}&body=${encodeURIComponent(body)}`};
+$('#form').onsubmit=e=>{e.preventDefault();const miss=[['#fn','your name'],['#fc','your company']].filter(m=>!$(m[0]).value.trim()),er=$('#err');
+  ['#fn','#fc'].forEach(i=>$(i).setAttribute('aria-invalid',!$(i).value.trim()));
+  if(miss.length){er.hidden=false;er.textContent='Add '+miss.map(m=>m[1]).join(' and ')+' so we know who’s asking.';$(miss[0][0]).focus();return}
+  er.hidden=true;location.href=mailLink()};
+})();
+</script>
+<script data-tailor-compare>(function(){if(parent===window)return;var lock=0,q=0;function max(){return Math.max(1,document.documentElement.scrollHeight-innerHeight)}addEventListener('message',function(e){if(e.source!==parent||!e.data||e.data.tc!=='to')return;lock=performance.now()+250;scrollTo({top:e.data.p*max(),behavior:'instant'})});addEventListener('scroll',function(){if(q)return;q=requestAnimationFrame(function(){q=0;if(performance.now()>lock)parent.postMessage({tc:'at',p:scrollY/max()},'*')})},{passive:true});function r(){parent.postMessage({tc:'ready'},'*')}document.readyState==='complete'?r():addEventListener('load',r)})()</script></body>
+</html>

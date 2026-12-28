@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-copy="site.title">Ebbwright: one-handed tide clocks, made in Whitstable</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght,FLAR,VOLM@400..700,0..100,0..100&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<meta name="description" content="One-handed wall clocks that show the tide, made in a shed behind Whitstable harbour." data-copy-content="site.description">
+<meta name="theme-color" content="#DFE7E4">
+<style>
+:root{--ground:#DFE7E4;--surface:#EEF1EA;--ink:#17262C;--ink-2:#40555A;--accent:#A8351F;--on-accent:#FFFFFF;--tar:#1C282D;--on-tar:#EEF1EA;--water:#A9C4BE;--sand:#D9C19A;
+ --t-h2:clamp(30px,min(4vw,7.4svh),58px);--t-h3:clamp(21px,1.8vw,26px);--t-lead:clamp(18px,1.55vw,22px);--t-quote:clamp(20px,1.9vw,27px);--t-small:15px;--gap:clamp(28px,4vw,64px);--pad:clamp(72px,12svh,132px);
+ --nav:64px;--side:64px;--ease:cubic-bezier(.16,1,.3,1);--ease-ui:cubic-bezier(.23,1,.32,1);--radius:18px;--box:4px}
+@property --edge{syntax:"<number>";inherits:false;initial-value:0}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:var(--nav);-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--ink);font:400 18px/1.5 Commissioner,Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:620;font-variation-settings:"FLAR" 100,"VOLM" 100;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+h2{font-size:var(--t-h2)}h3{font-size:var(--t-h3);line-height:1.15;letter-spacing:-.015em}
+[tabindex="-1"]:focus{outline:none}
+/* shared parts every section uses */
+.sec{padding:var(--pad) var(--side)}
+.lead{font-size:var(--t-lead);line-height:1.5;max-width:32em}
+.text{max-width:36em}
+.small{font-size:var(--t-small);line-height:1.45}
+.quote{margin:0;font-size:var(--t-quote);line-height:1.35;max-width:24em}
+.by{display:block;margin-top:10px;font-style:normal;font-size:16px;color:var(--ink-2)}
+.hand{font:400 32px/.95 "Nanum Pen Script",cursive;letter-spacing:0}
+.on-tar{background:var(--tar);color:var(--on-tar)}.on-tar .by{color:var(--on-tar)}.on-tar :focus-visible{outline-color:var(--on-tar)}
+.link{color:inherit;font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--accent)}
+.on-tar .link{text-decoration-color:currentColor}
+.field{display:grid;gap:6px}.field>label,.field>.label{font-weight:600;font-size:16px}
+.field input,.field select,.field textarea{width:100%;min-height:48px;padding:10px 14px;font:400 17px/1.4 Commissioner,Verdana,sans-serif;color:var(--ink);background:var(--surface);border:1.5px solid var(--ink-2);border-radius:var(--box)}
+.field textarea{min-height:132px;resize:vertical}
+.field [aria-invalid="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.err{color:var(--accent);font-size:var(--t-small);font-weight:600}.err:empty{display:none}
+.opt{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}.opt input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--accent)}
+/* joins: still by default, the helpers move them */
+.pair{position:relative;overflow-x:clip}
+.pair.on-sand{background:var(--sand)}
+.pair>:first-child{position:relative;isolation:isolate;transform-origin:50% 100%}
+.pair>*+*{position:relative;z-index:1}
+.pair>*+*::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;box-shadow:0 -14px 38px 4px rgba(28,40,45,.5);--edge:inherit;opacity:var(--edge);pointer-events:none}
+.dim{position:absolute;z-index:9;inset:-14vh -5vw 0;background:var(--tar);opacity:0;visibility:hidden;pointer-events:none}
+.lip{position:absolute;left:0;right:0;bottom:calc(100% - 1px);transform:scaleY(0);transform-origin:50% 100%;pointer-events:none}
+.widen{position:relative;z-index:2;margin-top:calc(var(--radius) * -1)}
+.widen>[data-panel]{position:relative;border-radius:var(--radius) var(--radius) 0 0}
+.live .widen:not(.is-open)::before{content:"";position:absolute;inset:var(--radius) 0 auto;height:100svh;max-height:calc(100% - var(--radius));background:linear-gradient(90deg,#2F5557 53%,var(--tar) 53%)}
+@media(max-aspect-ratio:1/1){.live .widen:not(.is-open)::before{background:#4F7674}}
+a,button,label,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:fixed;left:12px;top:8px;z-index:30;padding:12px 18px;background:var(--ink);color:var(--ground);border-radius:4px;transform:translateY(-200%)}
+.skip:focus{transform:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:18px;text-decoration:none;border-radius:4px;white-space:nowrap;transition:transform 160ms var(--ease-ui),background-color 150ms ease}
+.btn:active{transform:scale(.97)}
+button.btn{border:0;font-family:inherit;cursor:pointer}
+.btn.quiet{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.on-tar .btn.quiet{color:var(--on-tar);box-shadow:inset 0 0 0 1.5px var(--on-tar)}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:#8F2B18}.btn.quiet:hover{background:color-mix(in srgb,currentColor 9%,transparent)}.links a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--accent)}}
+.bar{position:sticky;top:0;z-index:20;min-height:var(--nav);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:0 max(var(--side),env(safe-area-inset-right)) 0 max(var(--side),env(safe-area-inset-left));background:var(--ground)}
+.logo{display:inline-flex;align-items:center;min-height:44px;font:650 26px/1 Commissioner,Verdana,sans-serif;font-variation-settings:"FLAR" 100,"VOLM" 100;letter-spacing:-.02em;color:inherit;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:0 clamp(18px,2.2vw,32px);align-items:center}
+.links a[aria-current]:not(.btn){text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--accent)}
+.js .bar{flex-wrap:nowrap}.menu,.logo{flex:none;white-space:nowrap}
+.bar-go,.shade{display:none}
+.links a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-size:16px}
+.links .btn{color:var(--on-accent);padding:0 20px}
+.menu{display:none;align-items:center;min-height:44px;min-width:44px;padding:0 4px;font:600 16px Commissioner,Verdana,sans-serif;background:none;border:0;color:var(--ink)}
+@media(max-width:1099px){:root{--side:40px}}
+@media(max-width:899px){
+ :root{--side:20px}
+ html:not(.js) .bar{position:static}
+ .logo{font-size:23px}
+ /* out of the flow, so it takes no width and nothing in the bar moves when it comes */
+ .js .bar-go{display:inline-flex;position:absolute;top:calc((var(--nav) - 44px)/2);right:calc(max(var(--side),env(safe-area-inset-right)) + 60px);min-height:44px;padding:0 12px;font-size:14px;visibility:hidden;opacity:0;transition:opacity 160ms var(--ease-ui),visibility 0s 160ms,transform 160ms var(--ease-ui),background-color 150ms ease}
+ .js .bar-go.is-on{visibility:visible;opacity:1;transition-delay:0s}
+ .js .shade{display:block;position:absolute;left:0;right:0;top:100%;height:100vh;background:rgba(28,40,45,.5);opacity:0;visibility:hidden;transition:opacity 180ms var(--ease-ui),visibility 0s 180ms}
+ .js .shade.is-open{opacity:1;visibility:visible;transition-delay:0s}
+ .js .menu{display:inline-flex}
+ .js .links{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px var(--side) 20px;background:var(--ground);border-bottom:1px solid var(--ink);max-height:calc(100dvh - var(--nav));overflow:auto;overscroll-behavior:contain;transition:opacity 180ms var(--ease-ui),visibility 0s}
+ .js .links a{min-height:52px;font-size:20px;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+ .js .links .btn{margin-top:12px;border:0;font-size:18px}
+ .js .links:not(.is-open){opacity:0;visibility:hidden;transition:opacity 120ms var(--ease-ui),visibility 0s 120ms}
+}
+@media(max-width:350px){.logo{font-size:20px}.js .bar-go{right:calc(var(--side) + 54px);padding:0 8px;font-size:13px}}
+@media(max-width:899px){:root{--nav:56px}}
+@media(max-height:500px) and (min-aspect-ratio:1/1){:root{--nav:48px}.js .links{flex-direction:row;flex-wrap:wrap;gap:0 24px}.js .links a{border:0!important;min-height:44px;font-size:16px}.js .links .btn{margin-top:0}}
+.foot{padding:clamp(56px,9svh,96px) max(var(--side),env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(var(--side),env(safe-area-inset-left))}
+.foot-in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px var(--gap);align-items:start}
+.foot .logo{font-size:clamp(30px,3.4vw,48px)}
+.foot address{font-style:normal}.foot ul{list-style:none;padding:0}
+.foot a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+.foot ul a{text-decoration:none}
+.foot-end{margin-top:48px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--on-tar) 30%,transparent);font-size:15px}
+@media(hover:hover) and (pointer:fine){.foot a:hover{text-decoration:underline;text-decoration-thickness:2px}}
+@media(max-width:760px){.foot-in{grid-template-columns:1fr;gap:20px}.foot ul{display:grid;grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.btn,.links,.shade,.bar-go{transition:none!important}.btn:active{transform:none}}
+</style>
+<script>/* The shell: one loop, the reduced-motion switch, the page glide, the block-move helper. Sections call Tailor.add({ read, write }). */
+window.Tailor = (() => {
+  const root = document.documentElement, reduce = matchMedia('(prefers-reduced-motion: reduce)'), fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const state = { scroll: scrollY, scrollT: scrollY, t: 0, dt: 0, gap: 16, vh: innerHeight, svh: innerHeight, vw: innerWidth, nav: 64, input: 0 }, list = [];
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  // cubic-bezier(.16,1,.3,1), the page's one easing, for scroll-linked progress
+  const ease = x => { x = clamp(x); let u = x; for (let i = 0; i < 6; i++) { const v = 1 - u, f = 3 * v * v * u * .16 + 3 * v * u * u * .3 + u * u * u - x, d = 3 * v * v * .16 + 6 * v * u * .14 + 3 * u * u * .7; if (d < 1e-4) break; u = clamp(u - f / d); } return 1 - Math.pow(1 - u, 3); };
+  const T = { state, calm: reduce.matches, slow: 0, fine: fine.matches, clamp, ease, printing: false, add(m) { list.push(m); return m; } };
+  root.classList.add('js'); root.classList.toggle('live', !T.calm);
+
+  // page glide: the window's own scroll is the truth, the wheel sets a target
+  const glide = { on: false, moving: false, cur: 0, target: 0, wrote: 0 };
+  const follow = () => { glide.cur = glide.target = glide.wrote = scrollY; glide.moving = false; };
+  const set = () => { T.calm = reduce.matches || T.printing; T.fine = fine.matches; root.classList.toggle('live', !T.calm); glide.on = T.fine && !T.calm; follow(); };
+  reduce.addEventListener('change', set); fine.addEventListener('change', set); set();
+  const inner = e => { for (let n = e.target; n && n.nodeType === 1 && n !== root && n !== document.body; n = n.parentElement) if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; return false; };
+  const touch = () => { state.input = performance.now(); };
+  addEventListener('wheel', e => {
+    touch();
+    if (!glide.on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || document.querySelector('dialog[open]') || inner(e)) return;
+    e.preventDefault(); if (!glide.moving) follow();
+    glide.target += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); glide.moving = true;
+  }, { passive: false });
+  addEventListener('scroll', () => { state.scrollT = scrollY; touch(); if (Math.abs(scrollY - glide.wrote) > 1) follow(); }, { passive: true });
+  for (const n of ['pointerdown', 'keydown', 'touchstart']) addEventListener(n, touch, { passive: true });
+  const measure = () => { state.vh = innerHeight; state.vw = root.clientWidth; state.svh = Math.min(innerHeight, root.clientHeight || innerHeight); const b = document.querySelector('[data-nav]'); if (b) state.nav = b.offsetHeight; };
+  addEventListener('resize', measure); addEventListener('DOMContentLoaded', measure);
+  T.go = y => { if (glide.on) { if (!glide.moving) follow(); glide.target = y; glide.moving = true; } else scrollTo({ top: y, behavior: T.calm ? 'auto' : 'smooth' }); };
+
+  let last = performance.now(), woke = false;
+  document.addEventListener('visibilitychange', () => { woke = true; });
+  const pass = () => { for (const m of list) m.read && m.read(state); for (const m of list) m.write && m.write(state); };
+  requestAnimationFrame(function frame(now) {
+    const gap = now - last; last = now; state.gap = woke ? 0 : gap; woke = false;   // gap 0: the first frame after a hidden tab, which says nothing about speed
+    state.dt = Math.min(.05, Math.max(0, gap / 1000)); state.t += state.dt;
+    if (gap > 250) { follow(); state.scroll = state.scrollT = scrollY; }
+    if (glide.moving) {
+      glide.target = clamp(glide.target, 0, root.scrollHeight - innerHeight);
+      glide.cur += (glide.target - glide.cur) * (1 - Math.exp(-7 * state.dt));
+      if (Math.abs(glide.target - glide.cur) < .5) { glide.cur = glide.target; glide.moving = false; }
+      scrollTo(0, glide.cur); glide.wrote = glide.cur;
+    }
+    state.scrollT = scrollY;
+    if (glide.on || T.calm) state.scroll = state.scrollT;
+    else { state.scroll += (state.scrollT - state.scroll) * (1 - Math.exp(-10 * state.dt)); if (Math.abs(state.scrollT - state.scroll) < .3) state.scroll = state.scrollT; }
+    pass();
+    requestAnimationFrame(frame);
+  });
+  // print: the finished, still page, with every canvas drawn once wherever it is
+  addEventListener('beforeprint', () => { T.printing = true; set(); state.scroll = state.scrollT = scrollY; pass(); pass(); });
+  addEventListener('afterprint', () => { T.printing = false; set(); });
+
+  // ---- the joins. Progress is read from the block's own place and runs linear: the scroll is the easing. Every one falls back to its still join.
+  const J = T.JOIN = { rise: .14, risePhone: .11, done: .45, inset: .04, insetPhone: 16, radius: 28, radiusEnd: 18, dark: .5, back: .95 };
+  const phone = T.phone = matchMedia('(max-width: 760px), (max-height: 500px)'), shift = new WeakMap();
+  T.still = () => T.calm || T.slow > 1;
+  // where a block's top would be on the screen with no join acting on it (a held block's own rect stops moving)
+  T.top = el => { const p = el.parentElement; return p && p.classList.contains('pair') && p.firstElementChild === el ? p.getBoundingClientRect().top : el.getBoundingClientRect().top - (shift.get(el) || 0); };
+  // is the block within `margin` screens of the screen? Always, under reduced motion and in print, so a still page is complete
+  T.near = (el, margin = .5) => { if (T.calm || T.printing) return true; const m = margin * state.vh, r = el.getBoundingClientRect(), t = T.top(el); return Math.min(t, r.top) < state.vh + m && Math.max(t + el.offsetHeight, r.bottom) > -m; };
+  const moves = {
+    // the [data-panel] inside opens from an inset card to the full width
+    widen(el) {
+      const panel = el.querySelector('[data-panel]') || el; let p = 1, was = '';
+      T.add({
+        read(s) { p = T.still() ? 1 : clamp((s.vh - el.getBoundingClientRect().top) / (s.vh * J.done)); },
+        write(s) { const i = (phone.matches ? J.insetPhone : s.vw * J.inset) * (1 - p), q = mix(J.radius, J.radiusEnd, p).toFixed(1), v = p > .999 ? '' : `inset(0 ${i.toFixed(1)}px round ${q}px ${q}px 0 0)`; if (v !== was) { panel.style.clipPath = was = v; el.classList.toggle('is-open', !v); } },
+      });
+    },
+    // the whole block comes up from low; `from` is the ground above it, when that ground differs, and fills the gap
+    rise(el, o = {}) {
+      let d = 0, was = -1, lip = null;
+      if (o.from) { lip = document.createElement('div'); lip.className = 'lip'; lip.setAttribute('aria-hidden', 'true'); lip.style.background = o.from; el.append(lip); if (getComputedStyle(el).position === 'static') el.style.position = 'relative'; }
+      T.add({
+        read(s) { const p = T.still() ? 1 : clamp((s.vh - T.top(el)) / (s.vh * J.done)); d = Math.round(s.svh * (phone.matches ? J.risePhone : J.rise) * (1 - p) * 10) / 10; },
+        write() { if (d === was) return; was = d; shift.set(el, d); el.style.translate = d ? `0 ${d}px` : ''; if (lip) { lip.style.height = '100px'; lip.style.transform = `scaleY(${d ? (d + 2) / 100 : 0})`; } },
+      });
+    },
+    // the block slides over the one before it in the same .pair, which holds by its foot (so a tall one is read to its end first), dims and steps back
+    cover(el, o = {}) {
+      const up = o.over || el.previousElementSibling; if (!up) return;
+      const dim = document.createElement('div'), dark = o.dark ?? J.dark; dim.className = 'dim'; dim.setAttribute('aria-hidden', 'true'); up.append(dim);
+      let p = 0, hold = '', wasP = -1, wasHold = null;
+      T.add({
+        read(s) { const still = T.still() || phone.matches; hold = still ? '' : Math.min(s.nav, s.vh - up.offsetHeight) + 'px'; p = still ? 0 : Math.round(clamp((s.vh - el.getBoundingClientRect().top) / (s.vh - s.nav)) * 1000) / 1000; },
+        write() {
+          if (hold !== wasHold) { wasHold = hold; up.style.position = hold && 'sticky'; up.style.top = hold; }
+          if (p === wasP) return; wasP = p;
+          up.style.scale = p ? 1 - (1 - J.back) * p : ''; dim.style.opacity = dark * p; dim.style.visibility = p ? 'visible' : '';
+          up.style.opacity = p === 1 ? 0 : '';   // fully covered: not painted, but still there for the keyboard, screen readers and find in page
+          if (o.edge) el.style.setProperty('--edge', (Math.min(1, p * 8) * (1 - p)).toFixed(3));
+        },
+      });
+      // focus going back into a covered block uncovers it
+      up.addEventListener('focusin', () => { if (p > .05) scrollTo(0, scrollY + el.getBoundingClientRect().top - state.vh); });
+    },
+  };
+  const mix = (a, b, k) => a + (b - a) * k;
+  T.join = (el, name, o) => moves[name](el, o);
+
+  // links within the page: straight to the block's resting place, whatever a join is doing to it
+  T.jump = el => { const y = el.id === 'top' ? 0 : T.top(el) + scrollY - state.nav; scrollTo({ top: Math.round(y), behavior: 'instant' }); };
+  const target = h => { try { return h.length > 1 && document.getElementById(decodeURIComponent(h.slice(1))); } catch (e) { return null; } };
+  addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]'), el = a && target(a.hash);
+    if (!el || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); T.jump(el); if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+    if (el.tabIndex < 0) el.tabIndex = -1; el.focus({ preventScroll: true });
+  });
+  addEventListener('load', () => { const el = location.hash && target(location.hash); if (el && scrollY > 8) requestAnimationFrame(() => T.jump(el)); });
+
+  // the bar: phone menu, the phone's own action button, the link of the section on screen
+  addEventListener('DOMContentLoaded', () => {
+    measure();
+    const bar = document.querySelector('.bar'), b = bar.querySelector('.menu'), m = document.getElementById(b.getAttribute('aria-controls')), shade = bar.querySelector('.shade'), go = bar.querySelector('.bar-go');
+    const isOpen = () => m.classList.contains('is-open');
+    const open = v => { b.setAttribute('aria-expanded', v); m.classList.toggle('is-open', v); shade.classList.toggle('is-open', v); if (v) m.querySelector('a').focus({ preventScroll: true }); };
+    b.addEventListener('click', () => open(!isOpen()));
+    m.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+    shade.addEventListener('click', () => { open(false); b.focus(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { open(false); b.focus(); } });
+    bar.addEventListener('focusout', e => { if (isOpen() && e.relatedTarget && !bar.contains(e.relatedTarget)) open(false); });
+    matchMedia('(min-width:900px)').addEventListener('change', () => open(false));
+    const secs = [...document.querySelectorAll('[data-section]')], links = [...m.querySelectorAll('a:not(.btn)')], tide = secs.find(e => e.dataset.section === 'tide'), choose = secs.find(e => e.dataset.section === 'choose');
+    const acts = [...tide.querySelectorAll('.stop .btn')], up = (a, s) => { const r = a.getBoundingClientRect(); return r.height > 0 && r.bottom > s.nav && r.top < s.vh - 20 && (T.calm || a.closest('.stop').classList.contains('is-on')); };
+    let on = false, wasOn = null, now = '', was = '';
+    T.add({
+      read(s) {
+        now = ''; for (const e of secs) if (T.top(e) < s.vh * .5) now = e.dataset.section;
+        let c = false; if (choose) { const r = choose.getBoundingClientRect(); c = r.top < s.vh && r.bottom > s.nav; }
+        on = !c && !acts.some(a => up(a, s));   // whenever neither the scene's own button nor the chooser is on screen
+      },
+      write() {
+        if (on !== wasOn) { wasOn = on; go.classList.toggle('is-on', on); }
+        if (now !== was) { was = now; for (const a of links) a.hash === '#' + now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }
+      },
+    });
+  });
+  return T;
+})();
+
+/* Ebbwright's drawn clock and creek. One value drives both: turn 0 is high water, .5 low, 1 high again. */
+window.Ebb = (() => {
+  const TAU = Math.PI * 2, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k;
+  const ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+  const rnd = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mx = (a, b, k) => { const A = rgb(a), B = rgb(b); return '#' + A.map((v, i) => Math.round(mix(v, B[i], clamp(k))).toString(16).padStart(2, '0')).join(''); };
+  const al = (c, a) => `rgba(${rgb(c)},${a})`;
+  const lin = (g, x0, y0, x1, y1, ...c) => { const q = g.createLinearGradient(x0, y0, x1, y1); c.forEach(([o, v]) => q.addColorStop(o, v)); return q; };
+  const rad = (g, x, y, r0, r1, ...c) => { const q = g.createRadialGradient(x, y, r0, x, y, r1); c.forEach(([o, v]) => q.addColorStop(o, v)); return q; };
+  const CASES = {
+    oak: { base: '#B98A55', lo: '#6E4A28', hi: '#E3BE8C', grain: '#7A5029' },
+    ash: { base: '#D8CDB8', lo: '#93866F', hi: '#F5EEDF', grain: '#A89A80' },
+    bog: { base: '#3A322C', lo: '#15110F', hi: '#75685C', grain: '#0F0C0A' },
+  };
+  const DIALS = {
+    slack: { face: '#EEF1EA', edge: '#CFD6D0', mark: '#1D3A66' },
+    spring: { face: '#1F5A55', edge: '#123F3C', mark: '#F1E9D2' },
+    neap: { face: '#D9C19A', edge: '#B89C71', mark: '#33302D' },
+  };
+  const ellipseShadow = (g, x, y, r, a, c = '#05090B') => { g.fillStyle = rad(g, x, y, r * .72, r, [0, al(c, a)], [.45, al(c, a * .45)], [1, al(c, 0)]); g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
+
+  // R is the dial's radius; the turned case is 1.17 of it.
+  function body(g, x, y, R, cs, dl, shadow = true) {
+    const C = typeof cs === 'string' ? CASES[cs] : cs, D = typeof dl === 'string' ? DIALS[dl] : dl, O = R * 1.17;
+    if (shadow) { ellipseShadow(g, x + R * .1, y + R * .17, O * 1.2, .5); ellipseShadow(g, x + R * .025, y + R * .05, O * 1.05, .6); }
+    g.save(); g.beginPath(); g.arc(x, y, O, 0, TAU); g.clip();
+    g.fillStyle = C.base; g.fillRect(x - O, y - O, O * 2, O * 2);
+    // one board: the grain runs straight across the round
+    for (let i = 0; i < 78; i++) {
+      const v = -1 + i / 39 + rnd(i) * .02, amp = .012 + rnd(i + 40) * .02, k = 1.1 + rnd(i + 9) * .9;
+      g.beginPath();
+      for (let u = -1.02; u <= 1.03; u += .06) { const bow = .1 * Math.exp(-Math.pow((v - .35) * 3, 2)) * Math.cos(u * 1.6); g.lineTo(x + u * O, y + (v + bow + amp * Math.sin(u * 3 * k + i)) * O); }
+      g.strokeStyle = al(rnd(i + 5) > .72 ? C.hi : C.grain, .1 + rnd(i + 3) * .28); g.lineWidth = O * (.003 + rnd(i + 70) * .009); g.stroke();
+    }
+    // the turned profile: outer round-over, crown, step down to the dial
+    g.fillStyle = rad(g, x, y, R, O, [0, al(C.lo, .85)], [.1, al(C.lo, .25)], [.32, al(C.hi, .28)], [.55, al(C.hi, .12)], [.82, al(C.lo, .18)], [1, al(C.lo, .85)]);
+    g.fillRect(x - O, y - O, O * 2, O * 2);
+    g.fillStyle = lin(g, x - O * .7, y - O * .8, x + O * .7, y + O * .8, [0, al('#FFFFFF', .3)], [.42, al('#FFFFFF', 0)], [.6, al('#000000', 0)], [1, al('#000000', .36)]);
+    g.fillRect(x - O, y - O, O * 2, O * 2);
+    g.restore();
+    g.beginPath(); g.arc(x, y, O - R * .006, Math.PI * .95, Math.PI * 1.65); g.strokeStyle = lin(g, x - O, y + O * .2, x + O * .6, y - O, [0, al(C.hi, 0)], [.45, al(C.hi, .8)], [1, al(C.hi, 0)]); g.lineWidth = R * .01; g.stroke();
+    // enamelled steel
+    g.save(); g.beginPath(); g.arc(x, y, R, 0, TAU); g.clip();
+    g.fillStyle = D.face; g.fillRect(x - R, y - R, R * 2, R * 2);
+    g.fillStyle = rad(g, x - R * .25, y - R * .35, 0, R * 1.5, [0, al('#FFFFFF', .16)], [.55, al('#FFFFFF', 0)], [1, al(D.edge, .8)]); g.fillRect(x - R, y - R, R * 2, R * 2);
+    // the case's shadow falls on the dial from the top left
+    g.lineWidth = R * .3; for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(x + R * .035, y + R * .055, R * (1.13 - i * .013), 0, TAU); g.strokeStyle = al('#0A1214', .085); g.stroke(); }
+    g.restore();
+    // screen-printed marks: longest at high water, shortest at low
+    const N = 48; g.strokeStyle = D.mark; g.lineCap = 'butt';
+    for (let i = 0; i < N; i++) {
+      const a = i / N * TAU, q = (1 + Math.cos(a)) / 2, main = i % 12 === 0, len = main ? .14 : .035 + .085 * q;
+      const s = Math.sin(a), c = -Math.cos(a), r1 = R * .9;
+      g.beginPath(); g.moveTo(x + s * r1, y + c * r1); g.lineTo(x + s * (r1 - len * R), y + c * (r1 - len * R)); g.lineWidth = R * (main ? .03 : .009); g.stroke();
+    }
+    g.fillStyle = D.mark; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `600 ${R * .125}px Commissioner, sans-serif`;
+    try { g.letterSpacing = R * .012 + 'px'; } catch (e) {}
+    g.fillText('HIGH', x, y - R * .645); g.fillText('LOW', x, y + R * .66);
+    try { g.letterSpacing = '0px'; } catch (e) {}
+  }
+  // The one brass hand. turn: 0 top, clockwise. ghost draws a faint second one.
+  function hand(g, x, y, R, turn, o = {}) {
+    const a = turn * TAU, shape = () => { g.beginPath(); g.moveTo(-R * .032, R * .24); g.quadraticCurveTo(0, R * .275, R * .032, R * .24); g.lineTo(R * .02, R * .05); g.lineTo(R * .026, -R * .3); g.quadraticCurveTo(R * .07, -R * .38, 0, -R * .555); g.quadraticCurveTo(-R * .07, -R * .38, -R * .026, -R * .3); g.lineTo(-R * .02, R * .05); g.closePath(); };
+    if (o.ghost) { g.save(); g.translate(x, y); g.rotate(a); shape(); g.fillStyle = al(o.ghost, .28); g.fill(); g.strokeStyle = o.ghost; g.lineWidth = R * .008; g.setLineDash([R * .03, R * .022]); g.stroke(); g.restore(); return; }
+    for (const [d, al2, w] of [[.035, .16, .03], [.02, .28, .012]]) { g.save(); g.translate(x + R * d * .7, y + R * d * 1.2); g.rotate(a); shape(); g.fillStyle = g.strokeStyle = `rgba(8,16,18,${al2})`; g.lineWidth = R * w; g.lineJoin = 'round'; g.fill(); g.stroke(); g.restore(); }
+    g.save(); g.translate(x, y); g.rotate(a);
+    shape(); g.fillStyle = '#B08436'; g.fill();
+    g.save(); shape(); g.clip(); const lit = Math.cos(a - .9) ; g.fillStyle = al(lit > 0 ? '#F0D28C' : '#6D4A16', .35 + .4 * Math.abs(lit)); g.fillRect(-R, -R, R, R * 2); g.fillStyle = al(lit > 0 ? '#6D4A16' : '#F0D28C', .25 + .3 * Math.abs(lit)); g.fillRect(0, -R, R, R * 2); g.restore();
+    shape(); g.strokeStyle = al('#5A3B10', .55); g.lineWidth = R * .005; g.stroke(); g.restore();
+    g.beginPath(); g.arc(x, y, R * .062, 0, TAU); g.fillStyle = rad(g, x - R * .02, y - R * .025, 0, R * .075, [0, '#F6E0A6'], [.5, '#BE9142'], [1, '#6D4A16']); g.fill();
+    g.beginPath(); g.arc(x, y, R * .016, 0, TAU); g.fillStyle = '#5A3B10'; g.fill();
+  }
+
+  // ---- the creek ----
+  const C = { sky0: '#DFE7E4', sky1: '#C4D2CF', far: '#8FA39C', marsh: '#6F8571', marshD: '#4D6354', mud0: '#8E8778', mud1: '#5E584E', wet: '#B7BDB5', w0: '#9DB5B0', w1: '#4F7674', w2: '#2F5557', tar: '#1C282D', tarHi: '#34454B', ox: '#A8351F' };
+  function drawBoat(g, x, y, s, tilt, low) {
+    g.save(); g.translate(x, y); g.rotate(tilt); g.scale(s, s);           // 0,0 is the keel's middle; the hull is 100 wide, the waterline 11 up
+    const hull = () => { g.beginPath(); g.moveTo(-52, -25); g.quadraticCurveTo(-50, -4, -38, 0); g.lineTo(38, 0); g.quadraticCurveTo(49, -5, 54, -28); g.quadraticCurveTo(0, -20, -52, -25); g.closePath(); };
+    // cabin
+    g.fillStyle = lin(g, 0, -52, 0, -22, [0, '#DDE3DA'], [1, '#B9C4BC']); g.fillRect(-37, -44, 64, 22);
+    g.strokeStyle = 'rgba(40,60,60,.16)'; g.lineWidth = .5; for (let i = 1; i < 11; i++) { g.beginPath(); g.moveTo(-37 + i * 5.8, -44); g.lineTo(-37 + i * 5.8, -22); g.stroke(); }
+    g.fillStyle = '#3D5558'; g.beginPath(); g.moveTo(-40, -44); g.quadraticCurveTo(-5, -50.5, 30, -44); g.lineTo(30, -42); g.lineTo(-40, -42); g.closePath(); g.fill();
+    for (const wx of [-31, -17, -3]) { g.fillStyle = '#F1F3EC'; g.fillRect(wx - .9, -38.4, 9.8, 8.8); g.fillStyle = lin(g, wx, -37, wx + 8, -30, [0, '#45616A'], [1, '#22363D']); g.fillRect(wx, -37.5, 8, 7); g.fillStyle = '#F1F3EC'; g.fillRect(wx + 3.7, -37.5, .7, 7); }
+    g.fillStyle = '#5E3A2A'; g.fillRect(12.5, -39, 8, 17); g.fillStyle = '#E9C77A'; g.fillRect(18.4, -31, 1, 1);
+    g.fillStyle = '#2A3538'; g.fillRect(-28, -57, 3, 11); g.fillRect(-29.4, -58.6, 5.8, 2);
+    g.strokeStyle = '#2A3538'; g.lineWidth = .8; g.beginPath(); g.moveTo(34, -24); g.lineTo(34, -36); g.moveTo(43, -25); g.lineTo(43, -36); g.moveTo(34, -34); g.quadraticCurveTo(38, -32.6, 43, -34); g.stroke();
+    // hull: tar above the line, red oxide below it
+    hull(); g.fillStyle = lin(g, 0, -28, 0, -11, [0, '#2F4147'], [1, '#17232A']); g.fill();
+    g.save(); hull(); g.clip(); g.fillStyle = lin(g, 0, -11, 0, 0, [0, '#B53D24'], [1, '#7C2313']); g.fillRect(-60, -11, 120, 12); g.fillStyle = '#E8ECE4'; g.fillRect(-60, -12.2, 120, 1.3);
+    if (low > 0) { g.fillStyle = `rgba(50,60,45,${.3 * low})`; for (let i = 0; i < 26; i++) g.fillRect(-46 + i * 3.7, -3 - rnd(i) * 4, 1.6, 7); } g.restore();
+    g.strokeStyle = '#D9DED5'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(-52, -25); g.quadraticCurveTo(0, -20, 54, -28); g.stroke();
+    g.restore();
+  }
+  const cache = new Map();
+  const still = (name, w, h, fn) => { const key = name + w + 'x' + h; let c = cache.get(key); if (!c || c.width !== w || c.height !== h) { c = document.createElement('canvas'); c.width = Math.max(1, w); c.height = Math.max(1, h); fn(c.getContext('2d'), w, h); cache.set(key, c); } return c; };
+  // the boat is drawn once, clean and weeded, and set down from those two pictures: it is the dearest part of a creek frame
+  function boat(g, x, y, s, tilt, low) {
+    const q = s * 1.5, w = Math.ceil(116 * q), h = Math.ceil(66 * q), put = k => g.drawImage(still('boat' + k + '-', w, h, c => drawBoat(c, 58 * q, 62 * q, q, 0, k)), -58 * s, -62 * s, w * s / q, h * s / q);
+    g.save(); g.translate(x, y); g.rotate(tilt); put(0); if (low > 0) { g.globalAlpha *= low; put(1); } g.restore();
+  }
+  // the creek in a w x h box: hz horizon, hi/lo water lines, all in px
+  function creek(g, w, h, L, turn, live, bedOnly) {   // L.boat false leaves out the boat and post; L.key names a bed of its own in the cache
+    const { hz, hi, lo, bx, bs } = L, lv = (1 + Math.cos(turn * TAU)) / 2, yW = mix(lo, hi, lv);
+    const bank = u => lerpPts([[0, .07], [.12, .1], [.3, .14], [.55, .12], [.8, .16], [1, .13]], u);
+    function lerpPts(p, u) { for (let i = 1; i < p.length; i++) if (u <= p[i][0]) { const k = ss(p[i - 1][0], p[i][0], u); return mix(p[i - 1][1], p[i][1], k); } return p[p.length - 1][1]; }
+    g.drawImage(still('bed' + (L.key || ''), w, h, (c) => {
+      c.fillStyle = lin(c, 0, 0, 0, hz, [0, C.sky0], [.55, '#D8E2DF'], [1, C.sky1]); c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 9; i++) { const cy = hz * (.42 + .52 * rnd(i + 2)), cw = w * (.35 + rnd(i) * .6), cx = w * rnd(i + 20); c.save(); c.translate(cx, cy); c.scale(1, .045 + .03 * rnd(i + 4)); c.fillStyle = rad(c, 0, 0, 0, cw * .6, [0, al(i % 2 ? '#F2F6F3' : '#AFC0BE', .5)], [1, al('#DDE6E3', 0)]); c.beginPath(); c.arc(0, 0, cw * .6, 0, TAU); c.fill(); c.restore(); }
+      // far shore, then the saltmarsh edge
+      c.fillStyle = al(C.far, .75); c.beginPath(); c.moveTo(0, hz); for (let u = 0; u <= 1.001; u += .02) c.lineTo(u * w, hz - h * (.012 + .013 * Math.abs(Math.sin(u * 7 + 1)) * (.6 + rnd(Math.round(u * 50)) * .4))); c.lineTo(w, hz); c.fill();
+      c.fillStyle = lin(c, 0, hz - 2, 0, hi, [0, C.marsh], [1, C.marshD]); c.fillRect(0, hz - 1, w, h - hz);
+      for (let i = 0; i < w / 5; i++) { const x = i * 5 + rnd(i) * 5, y = hz + (hi - hz) * rnd(i + 7); c.strokeStyle = al(rnd(i + 1) > .5 ? '#8DA083' : '#40574A', .55); c.lineWidth = Math.max(1, h * .0016); c.beginPath(); c.moveTo(x, y + h * .006); c.lineTo(x + (rnd(i + 3) - .5) * 5, y - h * (.004 + .008 * rnd(i + 5))); c.stroke(); }
+      // mud, uncovered by the ebb: slopes to a gully
+      c.fillStyle = lin(c, 0, hi, 0, h, [0, '#7D7768'], [.35, C.mud0], [1, C.mud1]); c.fillRect(0, hi - 1, w, h - hi + 1);
+      const d = h - hi;
+      for (let i = 0; i < 46; i++) { const y = hi + d * Math.pow(i / 46, 1.25), k = i / 46; c.strokeStyle = al(i % 3 ? '#4B463D' : '#C3C6BA', (i % 3 ? .2 : .2) * (.4 + k)); c.lineWidth = Math.max(1, d * .004 * (1 + k * 2)); c.beginPath(); for (let u = 0; u <= 1.01; u += .04) { const yy = y + Math.sin(u * 9 + i * 1.7) * d * .012 * (1 + k) + Math.sin(u * 23 + i) * d * .004; if (rnd(i * 31 + Math.round(u * 25)) > .35) c.lineTo(u * w, yy); else c.moveTo(u * w, yy); } c.stroke(); }
+      for (const [gx, sp] of [[.16, .05], [.5, -.09], [.74, .06]]) { c.beginPath(); c.moveTo(w * gx, hi); for (let v = 0; v <= 1; v += .05) c.lineTo(w * (gx + sp * Math.sin(v * 5) + .0) , hi + d * v * .92); for (let v = 1; v >= 0; v -= .05) c.lineTo(w * (gx + sp * Math.sin(v * 5)) + d * .012 + d * .07 * v, hi + d * v * .92); c.closePath(); c.fillStyle = lin(c, 0, hi, 0, h, [0, al('#423D35', .5)], [.5, al(C.wet, .55)], [1, al('#C9D6D2', .75)]); c.fill(); }
+      c.fillStyle = al('#3E463A', .55); for (let i = 0; i < 70; i++) { c.beginPath(); c.ellipse(w * rnd(i + 90), hi + d * .16 * rnd(i + 14), h * .008 * rnd(i), h * .003, 0, 0, TAU); c.fill(); }
+    }), 0, 0);
+    if (bedOnly) return;
+    // the marked post
+    const px = L.px, top = hi - h * .1, ph = lo - top + h * .01, pw = Math.max(6, h * .013), post = () => {
+      g.fillStyle = lin(g, px, 0, px + pw, 0, [0, '#6B5F50'], [.4, '#A39782'], [1, '#4A4036']); g.fillRect(px, top, pw, ph);
+      for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#EEF1EA' : '#A8351F'; g.fillRect(px, top + ph * (.03 + i * .105), pw, ph * .053); }
+      g.fillStyle = lin(g, 0, hi, 0, lo, [0, 'rgba(48,62,44,0)'], [.25, 'rgba(48,62,44,.35)'], [1, 'rgba(38,46,36,.75)']); g.fillRect(px, hi, pw, lo - hi + h * .01); };
+    // boat: afloat it rides its waterline, then the mud takes it
+    const draft = 11 * bs, ground = L.gd, float = yW + draft + Math.sin(live * 1.1) * h * .0016 * lv, keel = Math.min(float, ground), low = 1 - ss(0, draft * 1.2, yW + draft - ground + draft * .6), sit = ss(ground - draft * .5, ground + draft * .6, yW + draft), tilt = -.028 * sit + Math.sin(live * .7) * .004 * (1 - sit);
+    if (L.boat !== false) {
+    g.fillStyle = al('#26221C', .4 * sit); g.beginPath(); g.ellipse(bx, ground - bs, 50 * bs, 4.5 * bs, 0, 0, TAU); g.fill();
+    g.strokeStyle = al('#3B4546', .8); g.lineWidth = Math.max(1, h * .0018); g.beginPath(); g.moveTo(px + pw / 2, hi - h * .045); g.quadraticCurveTo((px + bx - 50 * bs) / 2, Math.max(hi - h * .045, keel - 25 * bs) + h * .03, bx - 51 * bs, keel - 25 * bs); g.stroke(); }
+    if (L.boat !== false) { post(); boat(g, bx, keel, bs, tilt, sit); }
+    // water
+    g.save(); g.beginPath(); g.rect(0, yW, w, h - yW); g.clip();
+    const cols = [[0, al(C.w0, .9)], [.16, al('#7E9E9A', .93)], [.6, al(C.w1, .965)], [1, al(C.w2, .98)]]; g.fillStyle = lin(g, 0, yW, 0, Math.max(h, yW + (h - hi) * .7), ...cols); g.fillRect(0, yW, w, h - yW);
+    g.save(); g.globalAlpha = .26 * ss(ground + draft * .2, ground - draft, yW + draft * .2 ); g.translate(0, 2 * yW); g.scale(1, -1); if (L.boat !== false) boat(g, bx, keel, bs, -tilt, 0); g.restore();
+    g.globalAlpha = 1;
+    for (let i = 0; i < 34; i++) { const k = i / 34, y = yW + (h - hi) * Math.pow(k, 1.6) * .98 + 2, x = (w * (rnd(i) * 1.3 - .15) + live * w * .004 * (i % 2 ? 1 : -1)), l = w * (.03 + .13 * rnd(i + 8)) * (.5 + k); g.strokeStyle = al(i % 3 ? '#D5E3DF' : '#24484B', (i % 3 ? .3 : .22)); g.lineWidth = Math.max(1, h * .0014 * (1 + k * 1.6)); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l / 2, y + h * .003 * Math.sin(live + i), x + l, y); g.stroke(); }
+    g.restore();
+    g.fillStyle = al('#EEF5F2', .75); g.fillRect(0, yW - 1, w, Math.max(1.4, h * .0022));
+    return { yW, lv };
+  }
+  // tarred weatherboards in a box
+  function wall(g, x, y, w, h, bh, foot) {
+    g.fillStyle = C.tar; g.fillRect(x, y, w, h);
+    const n = Math.ceil(h / bh);
+    for (let i = 0; i < n; i++) { const yy = y + i * bh, hh = Math.min(bh, y + h - yy), t = rnd(i + 2) * .16; g.fillStyle = lin(g, 0, yy, 0, yy + bh, [0, mx('#11191D', '#1D2A2F', t)], [.1, mx('#223036', '#2C3D43', t * 3)], [.85, mx('#2C3C42', '#34474D', t * 3)], [.94, '#405359'], [1, '#0C1316']); g.fillRect(x, yy, w, hh);
+      g.save(); g.beginPath(); g.rect(x, yy, w, hh); g.clip(); for (let k = 0; k < 9; k++) { g.strokeStyle = al(k % 2 ? '#0D1518' : '#54686D', .16); g.lineWidth = Math.max(.7, bh * .012); const gy = yy + bh * (.15 + .75 * rnd(i * 17 + k)); g.beginPath(); for (let u = 0; u <= 1.01; u += .08) g.lineTo(x + u * w, gy + Math.sin(u * 5 + k + i) * bh * .035); g.stroke(); } g.restore(); }
+    g.fillStyle = lin(g, x, y, x + w, y + h, [0, 'rgba(210,230,228,.1)'], [.5, 'rgba(210,230,228,0)'], [1, 'rgba(0,0,0,.28)']); g.fillRect(x, y, w, h);
+  }
+  // the hero: wide = wall at right, creek at left; tall = wall above, creek below
+  function layout(w, h, phone = w < h * 1.15) {
+    if (phone) { const wb = h * .66, s = w * .8; return { phone, wx: 0, wy: 0, ww: w, wh: wb, bh: h * .06, cx: w / 2, cy: wb * .52, R: Math.min(wb * .385, w * .37), hz: h * .73, hi: h * .8, lo: h * .955, gd: h * .955, px: w * .1, bx: w * .56, bs: Math.min(w * .0036, h * .0021) }; }
+    const wx = w * .53; return { phone, wx, wy: 0, ww: w - wx, wh: h, bh: h * .068, cx: wx + (w - wx) * .5, cy: h * .48, R: Math.min(h * .305, (w - wx) * .345), hz: h * .64, hi: h * .705, lo: h * .95, gd: h * .925, px: w * .055, bx: w * .335, bs: Math.min(w * .0026, h * .0038) };
+  }
+  // the still layer over the creek: shed wall, clock body, no hand; the creek shows through where it is empty
+  function shed(c, w, h, L, o) {
+      if (L.phone) { for (const p of [.03, .93]) { c.fillStyle = lin(c, w * p, 0, w * (p + .04), 0, [0, '#2C3B40'], [.4, '#46575B'], [1, '#141D20']); c.fillRect(w * p, L.wh, w * .04, h - L.wh); }
+        c.fillStyle = lin(c, 0, L.wh, 0, L.wh + h * .05, [0, 'rgba(14,24,27,.5)'], [1, 'rgba(14,24,27,0)']); c.fillRect(0, L.wh, w, h * .05);
+        wall(c, 0, 0, w, L.wh, L.bh); c.fillStyle = lin(c, 0, L.wh - h * .022, 0, L.wh, [0, '#4C5F64'], [.2, '#33454A'], [1, '#141D20']); c.fillRect(0, L.wh - h * .022, w, h * .022); }
+      else { c.fillStyle = lin(c, L.wx - w * .03, 0, L.wx, 0, [0, 'rgba(14,24,27,0)'], [1, 'rgba(14,24,27,.3)']); c.fillRect(L.wx - w * .03, L.hz, w * .03, h);
+        wall(c, L.wx, 0, L.ww, h, L.bh); const cb = w * .017; c.fillStyle = lin(c, L.wx, 0, L.wx + cb, 0, [0, '#61757A'], [.12, '#3B4D52'], [.85, '#2B3A3F'], [1, '#0F171A']); c.fillRect(L.wx, 0, cb, h); c.fillStyle = lin(c, L.wx + cb, 0, L.wx + cb * 1.8, 0, [0, 'rgba(5,10,12,.5)'], [1, 'rgba(5,10,12,0)']); c.fillRect(L.wx + cb, 0, cb, h); }
+      body(c, L.cx, L.cy, L.R, o.case || pick.case, o.dial || pick.dial);
+  }
+  function scene(g, w, h, turn, live, o = {}) {
+    const L = layout(w, h, o.tall), cs = o.case || pick.case, dl = o.dial || pick.dial; creek(g, w, h, L, turn, live);
+    g.drawImage(still('wall-' + cs + '-' + dl + '-', w, h, c => shed(c, w, h, L, { case: cs, dial: dl })), 0, 0);
+    hand(g, L.cx, L.cy, L.R, turn);
+    return L;
+  }
+  // The visitor's case and dial, shared by every clock on the page. Change it with Ebb.choose; listen for `ebb:pick` on document.
+  const pick = { case: 'oak', dial: 'slack' };
+  const choose = o => { if ((!o.case || o.case === pick.case) && (!o.dial || o.dial === pick.dial)) return; Object.assign(pick, o); for (const k of cache.keys()) if (k.startsWith('wall-')) cache.delete(k); document.dispatchEvent(new CustomEvent('ebb:pick', { detail: { ...pick } })); };
+  // ---- for the other sections ----
+  // Fits a canvas to its CSS box without reading layout in the loop; calls back when it must be drawn again.
+  function fit(canvas, again) {
+    const box = { w: 0, h: 0, d: 1 };
+    new ResizeObserver(e => { const r = e[0].contentRect; box.w = r.width; box.h = r.height; again(); }).observe(canvas);
+    if (document.fonts) document.fonts.load('600 40px Commissioner').then(again, () => {});
+    box.size = () => { box.d = window.Tailor && Tailor.slow ? 1 : Math.min(devicePixelRatio || 1, window.Tailor && !Tailor.fine ? 1.25 : 1.5); const w = Math.max(1, Math.round(box.w * box.d)), h = Math.max(1, Math.round(box.h * box.d)); if (canvas.width !== w) canvas.width = w; if (canvas.height !== h) canvas.height = h; return [w, h]; };
+    return box;
+  }
+  // A clock on its own canvas. x, y: the dial's centre as shares of the box; r: the dial's radius as a share of the box's WIDTH (the case is 1.17 r).
+  // Leave case and dial out to follow the visitor's pick. draw(turn, { ghost, ghostTurn }) redraws only when something changed.
+  function clock(canvas, o = {}) {
+    const g = canvas.getContext('2d'), base = document.createElement('canvas'), at = { x: .48, y: .47, r: .355, shadow: true, ...o };
+    let dirty = true, was = '';
+    const box = fit(canvas, () => { dirty = true; });
+    document.addEventListener('ebb:pick', () => { if (!at.case || !at.dial) dirty = true; });
+    return {
+      at, set(n) { Object.assign(at, n); dirty = true; },
+      draw(turn = 0, e = {}) {
+        const key = turn.toFixed(4) + (e.ghost ? e.ghost + e.ghostTurn.toFixed(4) : ''); if (!box.w || (!dirty && key === was)) return false;
+        const [w, h] = box.size(), X = at.x * w, Y = at.y * h, R = at.r * w;
+        if (dirty || base.width !== w || base.height !== h) { base.width = w; base.height = h; body(base.getContext('2d'), X, Y, R, at.case || pick.case, at.dial || pick.dial, at.shadow); }
+        dirty = false; was = key; g.clearRect(0, 0, w, h); g.drawImage(base, 0, 0);
+        if (e.ghost) hand(g, X, Y, R, e.ghostTurn, { ghost: e.ghost }); hand(g, X, Y, R, turn); return true;
+      },
+    };
+  }
+  // A strip of the creek on its own canvas. draw(level): 1 high water, 0 low. hz, hi, lo, gd are shares of the height; px, bx of the width; boatW the boat's width as a share of the height.
+  function strip(canvas, o = {}) {
+    const g = canvas.getContext('2d'), at = { hz: .3, hi: .42, lo: .93, gd: .9, px: .06, bx: .7, boatW: .9, boat: true, ...o }, key = 's' + (strip.n = (strip.n || 0) + 1);
+    let dirty = true, was = -1; const box = fit(canvas, () => { dirty = true; });
+    return { at, set(n) { Object.assign(at, n); dirty = true; }, draw(level = 1, live = 0) {
+      const k = clamp(level) + live; if (!box.w || (!dirty && Math.abs(k - was) < .0005)) return false;
+      const [w, h] = box.size(); if (dirty) for (const c of cache.keys()) if (c.startsWith('bed' + key)) cache.delete(c); dirty = false; was = k;
+      creek(g, w, h, { key, boat: at.boat, hz: at.hz * h, hi: at.hi * h, lo: at.lo * h, gd: at.gd * h, px: at.px * w, bx: at.bx * w, bs: at.boatW * h / 106 }, Math.acos(clamp(level) * 2 - 1) / TAU, live); return true;
+    } };
+  }
+  // The clock as an SVG string, for small or still places. crop is a viewBox in dial radii round the centre: [-1.2, -1.2, 2.4, 2.4] is the whole clock.
+  function svg(o = {}) {
+    const K = CASES[o.case || pick.case], M = DIALS[o.dial || pick.dial], v = o.crop || [-1.2, -1.2, 2.4, 2.4], f = n => +n.toFixed(4); let m = '';
+    for (let i = 0; i < 48; i++) { const a = i / 48 * TAU, main = i % 12 === 0, r = .9 - (main ? .14 : .035 + .0425 * (1 + Math.cos(a))); m += `<path d="M${f(Math.sin(a) * .9)} ${f(-Math.cos(a) * .9)}L${f(Math.sin(a) * r)} ${f(-Math.cos(a) * r)}" stroke-width="${main ? .03 : .009}"/>`; }
+    const word = (s, y) => `<text y="${y}" font-size=".125" font-weight="600" text-anchor="middle" fill="${M.mark}" font-family="Commissioner,sans-serif">${s}</text>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${v.join(' ')}" aria-hidden="true"><circle r="1.17" fill="${K.base}"/><circle r="1.085" fill="none" stroke="${K.hi}" stroke-opacity=".35" stroke-width=".05"/><circle r="1.01" fill="${K.lo}"/><circle r="1" fill="${M.face}"/><g stroke="${M.mark}">${m}</g>${word('HIGH', -.6)}${word('LOW', .705)}<g transform="rotate(${f((o.turn || 0) * 360)})"><path d="M-.032 .24Q0 .275 .032 .24L.02 .05 .026-.3Q.07-.38 0-.555-.07-.38-.026-.3L-.02 .05Z" fill="#B08436" stroke="#5A3B10" stroke-width=".006"/></g><circle r=".062" fill="#BE9142"/></svg>`;
+  }
+  return { clock, strip, svg, COLOURS: C, CASES, DIALS, pick, choose, body, hand, creek, scene, shed, layout, wall, clear: () => cache.clear(), mx, al, ss, mix, clamp, rnd, lin, rad, TAU };
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#top" data-copy="site.skip">Skip to the clock</a>
+<nav class="bar" data-nav aria-label="Main" data-copy-aria-label="site.nav_label"><a class="logo" href="#top" data-copy="site.logo">Ebbwright</a><a class="btn bar-go" href="#choose" data-copy="site.bar_choose">Choose your clock</a><button class="menu" type="button" aria-expanded="false" aria-controls="links" data-copy="site.menu">Menu</button><div class="shade" aria-hidden="true"></div><div class="links" id="links"><a href="#set" data-copy="site.nav_set">Setting it</a><a href="#drift" data-copy="site.nav_drift">The drift</a><a href="#makers" data-copy="site.nav_makers">The makers</a><a href="#buyers" data-copy="site.nav_buyers">Reviews</a><a href="#ask" data-copy="site.nav_ask">Questions</a><a class="btn" href="#choose" data-copy="site.nav_choose">Choose your clock</a></div></nav>
+<main id="top" tabindex="-1">
+<!-- section:tide -->
+<section id="tide" class="tide" data-section="tide" data-signature>
+<style>
+/* Base: the still version, for reduced motion and no script. html.live switches on the pinned scene. */
+main:focus{outline:none}
+#tide .stage{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px;padding:28px var(--side) 72px;background:var(--ground)}
+#tide .pic,#tide .marks{display:none}
+html:not(.js) #tide .pic{display:block;order:2;grid-column:1/-1}html:not(.js) #tide .pic>:not(.still){display:none}
+#tide .words{display:contents}
+#tide .stop{order:4}
+#tide .stop:first-child{order:1;grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;gap:0 40px;align-items:start}
+#tide .stop:first-child h1{grid-row:1/3}
+#tide .stop h1{font-size:clamp(28px,min(4vw,8.4svh),60px)}
+#tide .stop h2{font-size:clamp(26px,min(3.2vw,6.6svh),46px)}
+#tide .stop p{margin-top:18px;max-width:28em}
+#tide .stop:first-child p{margin-top:0}
+#tide .stop blockquote{margin:18px 0 0;font-size:1.22em;line-height:1.4;max-width:23em}
+#tide .stop cite{display:block;margin-top:12px;font-style:normal;font-size:16px;color:var(--ink-2)}
+#tide .act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:22px}
+#tide .price{font-size:20px;font-weight:600}
+#tide .two{display:none;order:2;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:28px}
+.js #tide .two{display:grid}
+#tide .two figure{margin:0}#tide .two canvas{display:block;width:100%;aspect-ratio:1.42;border-radius:4px}
+#tide .two figcaption{margin-top:10px;font-size:16px}
+#tide .swatches{display:none;order:3;grid-column:1/-1;justify-self:start;gap:12px;background:var(--tar);color:var(--on-tar);padding:2px 10px;border-radius:4px}
+.js #tide .swatches{display:flex}
+#tide .swatches fieldset{border:0;padding:0;min-width:0;display:flex}
+#tide .swatches label{position:relative;width:54px;height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:13px;line-height:1;white-space:nowrap;cursor:pointer;user-select:none}
+#tide .swatches input{appearance:none;-webkit-appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;border-radius:6px;background:none}
+#tide .swatches input:focus-visible{outline:2px solid var(--on-tar);outline-offset:-1px}
+#tide .swatches i{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(238,241,234,.35);outline:2px solid transparent;outline-offset:2px;transition:outline-color 150ms ease}
+#tide .swatches input:checked+i{outline-color:var(--on-tar)}
+#tide .swatches input:checked~span{font-weight:650}
+#tide .drawn{order:2;grid-column:1/-1;margin-top:-18px;font-size:15px;color:var(--ink)}
+
+/* The pinned scene */
+.live .tide{height:calc(400svh - var(--nav))}
+.live #tide .stage{position:sticky;top:var(--nav);height:calc(100svh - var(--nav));display:block;padding:0;overflow:hidden}
+.live #tide .two{display:none}
+.live #tide .pic{display:block;position:absolute;inset:0;overflow:hidden}
+#tide .pic canvas{position:absolute;left:0;top:0;display:block;pointer-events:none}
+#tide .pic svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--on-tar);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.live #tide .pic{contain:strict}.live #tide .pic canvas,.live #tide .note,.live #tide .pic svg,.live #tide .stop{will-change:transform}
+#tide .still img{display:block;width:100%;height:auto;border-radius:4px}
+/* first paint: the exported still, until the canvases above it have drawn */
+.live #tide .still img{position:absolute;inset:0;height:100%;object-fit:cover;border-radius:0}.live #tide .is-drawn .still{display:none}
+.live #tide .pic:not(.is-drawn) :is(.note,svg){visibility:hidden}
+#tide .note{position:absolute;left:0;top:0;font:400 max(24px,min(2.5vw,4.3svh))/.9 "Nanum Pen Script",cursive;color:var(--on-tar);white-space:nowrap;pointer-events:none}
+.live #tide .words{display:grid;position:absolute;left:var(--side);top:5.5%;width:min(45vw,660px);pointer-events:none}
+.live #tide .stop,.live #tide .stop:first-child{grid-area:1/1;display:block}
+.live #tide .stop:not(:first-child){opacity:0}
+.live #tide .stop:first-child p{margin-top:18px}
+.live #tide .stop .btn{pointer-events:auto}
+.live #tide .stop:not(:first-child) .btn{visibility:hidden}
+.live #tide .stop.is-on .btn{visibility:visible}
+.live #tide .swatches{position:absolute;left:56.4%;bottom:24px;padding:0;background:none}
+.live #tide .drawn{position:absolute;grid-column:auto;margin:0;right:32px;bottom:24px;color:var(--on-tar)}
+.live #tide .marks{display:block;position:absolute;left:53.85%;top:50%;width:44px;margin-left:-22px;transform:translateY(-50%)}
+#tide .marks button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+#tide .marks i{width:14px;height:4px;border-radius:2px;background:var(--on-tar);opacity:.7;transition:transform 200ms var(--ease-ui),opacity 150ms ease}
+#tide .marks [aria-current] i{opacity:1;transform:scale(1.5,2)}
+#tide .marks button:focus-visible{outline:2px solid var(--on-tar);outline-offset:-4px}
+@media(max-width:1199px){
+ .live #tide .swatches{left:76.9%;transform:translateX(-50%);gap:4px}
+ .live #tide .drawn{right:14px;bottom:92px;width:min-content;text-align:right;font-size:14px;line-height:1.25}
+}
+/* Upright screens: picture above, words below on the flat ground */
+@media(max-aspect-ratio:1/1){
+ #tide .stage{grid-template-columns:minmax(0,1fr);gap:28px;padding:20px var(--side) 56px}
+ #tide .swatches{grid-column:1;justify-self:stretch;max-width:460px}#tide .swatches fieldset{flex:1}#tide .swatches label{flex:1;width:auto;min-width:44px}
+ #tide .stop:first-child{display:block}#tide .stop:first-child p{margin-top:10px}
+ #tide .two{grid-template-columns:1fr}#tide .two canvas{aspect-ratio:1}
+ #tide .stop h1{font-size:clamp(26px,min(8.2vw,4.6svh),52px)}
+ #tide .stop h2{font-size:clamp(24px,min(7.2vw,4.1svh),44px)}
+ #tide .stop p{margin-top:10px;font-size:16px;line-height:1.4}
+ #tide .stop blockquote{margin-top:10px;font-size:18px;line-height:1.35}#tide .stop cite{margin-top:8px;font-size:15px}
+ #tide .act{margin-top:14px;gap:8px 18px}
+ .live .tide{height:calc(340svh - var(--nav))}
+ .live #tide .stage{display:grid;grid-template:minmax(0,1fr) auto auto/minmax(0,1fr) 44px;gap:0}
+ .live #tide .pic{position:relative;inset:auto;grid-area:1/1/2/3}
+ .live #tide .swatches{position:static;transform:none;grid-area:2/1/3/3;justify-self:stretch;max-width:none;justify-content:space-between;padding:0 max(8px,calc(50% - 230px));background:var(--tar);border-radius:0}
+ .live #tide .words{position:static;width:auto;grid-area:3/1/4/2;padding:12px 0 max(16px,env(safe-area-inset-bottom)) var(--side)}
+ .live #tide .stop:first-child p{margin-top:10px}
+ .live #tide .marks{position:static;margin:0;transform:none;grid-area:3/2/4/3;align-self:center}
+ #tide .marks i{background:var(--ink)}#tide .marks button:focus-visible{outline-color:var(--accent)}
+ #tide .marks [aria-current] i{background:var(--accent)}
+ .live #tide .drawn{left:12px;right:auto;top:var(--drawn,auto);bottom:auto;text-align:left;font-size:13px;line-height:1.2;width:min-content}
+ #tide .note{font-size:24px}
+}
+@media(max-width:380px) and (max-aspect-ratio:1/1){#tide .stop .act .btn{padding:0 14px;font-size:17px}#tide .stop .act{gap:8px 12px}#tide .stop .act .price{font-size:18px}}
+@media(max-aspect-ratio:1/1) and (min-width:700px){#tide .note{font-size:36px}.live #tide .drawn{font-size:15px;left:20px}#tide .stop p{font-size:20px}}
+@media(max-aspect-ratio:1/1) and (max-height:700px){.live #tide .stop p{font-size:15px}.live #tide .act{margin-top:10px}.live #tide .stop .btn{min-height:46px}.live #tide .words{padding-bottom:10px}.live #tide .stop blockquote{font-size:16px}}
+/* A phone on its side */
+@media(max-height:500px) and (min-aspect-ratio:1/1){
+ #tide .stop h1{font-size:clamp(19px,min(3vw,7svh),28px)}#tide .stop h2{font-size:clamp(19px,min(3vw,7svh),28px)}
+ #tide .stop p,.live #tide .stop:first-child p{margin-top:6px;font-size:14px;line-height:1.35}
+ #tide .stop blockquote{margin-top:6px;font-size:15px;line-height:1.35}#tide .stop cite{margin-top:4px;font-size:14px}
+ #tide .act{margin-top:8px}#tide .stop .btn{min-height:44px;font-size:16px;padding:0 18px}#tide .price{font-size:17px}
+ .live #tide .words{top:8px;left:max(var(--side),env(safe-area-inset-left));width:44vw}
+ .live #tide .swatches{bottom:2px;gap:0}#tide .swatches label{width:50px;height:46px;gap:4px}#tide .swatches i{width:18px;height:18px}
+ #tide .note{font-size:20px}.live #tide .drawn{font-size:13px;right:8px;bottom:56px}
+}
+@media(prefers-reduced-motion:reduce){#tide .swatches i,#tide .marks i{transition:none}}
+</style>
+<div class="stage">
+<div class="pic" role="img" aria-label="Drawing of a tide clock on a tarred shed wall beside a creek. As the one hand goes round, the water falls, a houseboat settles on the mud, and the water comes back." data-copy-aria-label="tide.picture">
+<picture class="still"><source media="(max-aspect-ratio: 1/1)" srcset="assets/tide-phone.jpg" width="780" height="900"><img src="assets/tide-wide.jpg" width="1600" height="900" alt="" fetchpriority="high"></picture>
+<canvas data-l="sky" aria-hidden="true"></canvas><canvas data-l="water" aria-hidden="true"></canvas><canvas data-l="wall" aria-hidden="true"></canvas><canvas data-l="brass" aria-hidden="true"></canvas>
+<svg aria-hidden="true"><path data-n="ebb"/><path data-n="mud"/><path data-n="flood"/></svg>
+<span class="note" aria-hidden="true" data-n="ebb" data-copy="tide.note_ebb">ebbing</span><span class="note" aria-hidden="true" data-n="mud" data-copy="tide.note_mud">on the mud</span><span class="note" aria-hidden="true" data-n="flood" data-copy="tide.note_flood">flooding</span>
+</div>
+<div class="words">
+<div class="stop is-on"><h1 data-copy="tide.title">A clock for people who live by the water, not the hour.</h1><p data-copy="tide.what">One-handed wall clocks that show the tide, made in a shed behind Whitstable harbour.</p><div class="act"><a class="btn" data-action="primary" href="#choose" data-copy="tide.action">Choose your clock</a><span class="price" data-copy="tide.price">From £245</span></div></div>
+<div class="stop"><h2 data-copy="tide.ebb_title">Ebbing on the right</h2><p data-copy="tide.ebb_text">It has one hand, and it doesn’t tell you the time. It tells you where the water is.</p></div>
+<div class="stop"><h2 data-copy="tide.low_title">Bottom is low water</h2><blockquote data-copy="tide.low_quote">“I grew up on a houseboat at Faversham Creek. We set our day by the mud.”</blockquote><cite data-copy="tide.low_name">Maren Hollis, founder</cite></div>
+<div class="stop"><h2 data-copy="tide.flood_title">Flooding on the left</h2><p data-copy="tide.flood_text">The hand goes round once every 12&nbsp;hours 25&nbsp;minutes.</p><div class="act"><a class="btn" href="#choose" data-copy="tide.action_again">Choose your clock</a></div></div>
+</div>
+<div class="two"><figure><canvas data-turn="0" role="img" aria-label="Drawing: the hand points to the top, the creek is full and the houseboat floats" data-copy-aria-label="tide.high_alt"></canvas><figcaption data-copy="tide.high_caption">High water: the hand is at the top.</figcaption></figure><figure><canvas data-turn=".5" role="img" aria-label="Drawing: the hand points to the bottom, the creek is empty and the houseboat sits on the mud" data-copy-aria-label="tide.low_alt"></canvas><figcaption data-copy="tide.low_caption">Low water: the hand is at the bottom, the boat on the mud.</figcaption></figure></div>
+<div class="swatches">
+<fieldset><legend class="sr" data-copy="tide.case_label">Case</legend><label><input type="radio" name="hero-case" value="oak" checked><i style="--c:#B98A55"></i><span data-copy="tide.case_oak">Oak</span></label><label><input type="radio" name="hero-case" value="ash"><i style="--c:#D8CDB8"></i><span data-copy="tide.case_ash">Ash</span></label><label><input type="radio" name="hero-case" value="bog"><i style="--c:#3A322C"></i><span data-copy="tide.case_bog">Bog oak</span></label></fieldset>
+<fieldset><legend class="sr" data-copy="tide.dial_label">Dial</legend><label><input type="radio" name="hero-dial" value="slack" checked><i style="--c:#EEF1EA"></i><span data-copy="tide.dial_slack">Slack</span></label><label><input type="radio" name="hero-dial" value="spring"><i style="--c:#1F5A55"></i><span data-copy="tide.dial_spring">Spring</span></label><label><input type="radio" name="hero-dial" value="neap"><i style="--c:#D9C19A"></i><span data-copy="tide.dial_neap">Neap</span></label></fieldset>
+</div>
+<p class="drawn" data-copy="tide.drawn">Drawn, not photographed</p>
+<div class="marks" role="group" aria-label="Steps of the tide" data-copy-aria-label="tide.marks"><button type="button" aria-current="step" aria-label="High water" data-copy-aria-label="tide.mark_high"><i></i></button><button type="button" aria-label="Ebbing" data-copy-aria-label="tide.mark_ebb"><i></i></button><button type="button" aria-label="Low water" data-copy-aria-label="tide.mark_low"><i></i></button><button type="button" aria-label="Flooding" data-copy-aria-label="tide.mark_flood"><i></i></button></div>
+</div>
+<script>
+/* The signature: one scroll, one tide. Four layers: sky and mud (still), water and boat (moves), wall and clock body (still), the hand. */
+(() => {
+  const sec = document.querySelector('[data-section="tide"]'), $ = q => sec.querySelector(q), $$ = q => [...sec.querySelectorAll(q)];
+  const { ss, clamp, mix } = Ebb, tallQ = matchMedia('(max-aspect-ratio: 1/1)');
+  const TURNS = [0, .25, .5, .75], STEP = .3, RAMP = () => L && L.phone ? 5 / 12 : 4 / 9, SWEEP = .15, INTRO = 1.6, REST = 5000;   // turn at each stop; a stop's share of the pin (three of .3, then .1 for the climb to the top); share of a step that changes, the rest holds
+  const pic = $('.pic'), svg = $('.pic svg'), stops = $$('.stop'), marks = $$('.marks button'), figs = $$('.two canvas');
+  const cv = {}, cx = {}; for (const c of pic.querySelectorAll('canvas')) { cv[c.dataset.l] = c; cx[c.dataset.l] = c.getContext('2d'); }
+  const notes = {}; for (const n of ['ebb', 'mud', 'flood']) notes[n] = { el: $(`.note[data-n=${n}]`), path: $(`path[data-n=${n}]`), o: -1 };
+  let L, W = 0, H = 0, D = 1, y0 = 0, x0 = 0, PW = 1, PH = 1, wasY = -99, t0 = 0, lastY = -1, hb = null, swH = 0, fresh = true, repaint = true, onScreen = true, top = 0, dist = 1, stageH = 1;
+  let intro = scrollY > 8 ? 1 : 0, skip = false, live = 1, slowN = 0, gapAvg = 16, drew = false, was = {}, cur = -1;
+
+  const size = (c, w, h, x = 0, y = 0) => { c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); Object.assign(c.style, { left: x / D + 'px', top: y / D + 'px', width: c.width / D + 'px', height: c.height / D + 'px' }); };
+  // Handwriting sits on the wall in the corners the round case leaves free, always clear of the case.
+  function placeNote(n, sx, sy, k) {
+    const { el, path } = notes[n], cX = L.cx / D, cY = L.cy / D, O = L.R * 1.17 / D, wl = L.phone ? 8 : (L.wx + W * D * .02) / D + 5, wr = W - (L.phone ? 8 : 12), w = el.offsetWidth, h = el.offsetHeight, gap = O * .05 + 4 + w * .06;
+    let x = sx > 0 ? Math.min(wr - w, cX + O * 1.02 - w * .2) : Math.max(wl, cX - O * 1.02 - w * .8);
+    const nx = Math.max(0, sx > 0 ? x - cX : cX - x - w), ny = Math.max(O * k, Math.sqrt(Math.max(0, (O + gap) ** 2 - nx * nx)));
+    let y = sy > 0 ? cY + ny : cY - ny - h; const foot = (L.phone ? L.wh / D - H * .022 : H - swH - Math.min(32, H * .02)) - h - 3; y = clamp(y, 4, foot);
+    el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(-5deg)`;
+    let a, b, c;                                         // from the words to what they name: the boat for the mud, the case's edge for the two flows
+    if (n === 'mud') { b = [(L.bx + 58 * L.bs) / D, (L.gd - 22 * L.bs) / D]; a = L.phone ? [x + w * .55, y + h + w * .05 + 3] : [x - 5, y + h * .6]; c = L.phone ? [a[0] - 2, mix(a[1], b[1], .8)] : [mix(a[0], b[0], .5), Math.min(a[1], b[1]) - H * .02]; }
+    else { const edge = sx > 0 ? wr + 4 : wl - 2; a = [x + w * (sx > 0 ? .62 : .38), y + h + w * .05 + 5]; b = [cX + sx * O * 1.03, cY - O * .17]; c = [sx > 0 ? Math.min(edge, cX + O * 1.2) : Math.max(edge, cX - O * 1.2), mix(a[1], b[1], .55)]; }
+    const an = Math.atan2(b[1] - c[1], b[0] - c[0]), hl = Math.max(7, O * .045), q = s => `${(b[0] - Math.cos(an + s) * hl).toFixed(1)} ${(b[1] - Math.sin(an + s) * hl).toFixed(1)}`;
+    path.setAttribute('d', `M${a.map(v => v.toFixed(1))}Q${c.map(v => v.toFixed(1))} ${b.map(v => v.toFixed(1))}M${q(.5)}L${b.map(v => v.toFixed(1))}L${q(-.5)}`);
+  }
+  function build() {
+    D = Tailor.slow ? 1 : Math.min(devicePixelRatio || 1, Tailor.fine ? 1.5 : 1.25);
+    if (Tailor.calm) return;
+    const w = Math.round(W * D), h = Math.round(H * D); Ebb.clear(); L = Ebb.layout(w, h, tallQ.matches);
+    y0 = Math.max(0, Math.floor(Math.min(L.hz, L.hi - 52 * L.bs, L.hi - h * .11) - 4));
+    const cw = L.phone ? w : Math.ceil(L.wx + w * .01);
+    // each layer is only as big as what shows of it: the water layer is opaque, so the sky stops where it starts; the wall layer starts at the wall
+    PW = w; PH = h; const sy = L.phone ? Math.floor(L.wh - h * .01) : 0; x0 = L.phone ? 0 : Math.floor(L.wx - w * .03);
+    size(cv.sky, cw, y0 + 2 - sy, 0, sy); cx.sky.setTransform(1, 0, 0, 1, 0, -sy); Ebb.creek(cx.sky, w, h, L, 0, 0, true);
+    size(cv.water, cw, h - y0, 0, y0); size(cv.wall, w - x0, h, x0, 0);
+    const r = Math.ceil(L.R * .66); hb = [Math.round(L.cx) - r, Math.round(L.cy) - r]; size(cv.brass, r * 2, r * 2, hb[0], hb[1]);
+    swH = $('.swatches').offsetHeight; placeNote('ebb', 1, -1, .5); placeNote('mud', L.phone ? 1 : -1, 1, .5); placeNote('flood', -1, -1, .5);
+    if (L.phone) {   // the label stands in the wall's lower left corner; its last, longest line slides down on to the sill until it is clear of the case
+      const d = $('.drawn'), dh = d.offsetHeight, right = d.offsetLeft + d.offsetWidth + 4, O = L.R * 1.17 / D + 4, most = L.wh / D - dh - 1; let y = L.wh / D - H * .022 - dh - 6;
+      while (y < most && Math.hypot(Math.max(0, L.cx / D - right), y + dh - 16 - L.cy / D) < O) y++;
+      d.style.setProperty('--drawn', Math.round(Math.min(y, most)) + 'px');
+    }
+    was = {}; wasY = -99; repaint = true;
+  }
+  const paintWall = () => { const g = cx.wall; g.setTransform(1, 0, 0, 1, -x0, 0); g.clearRect(0, 0, PW, PH); Ebb.shed(g, PW, PH, L, Ebb.pick); };
+  const paintFigs = () => { const d = D; for (const c of figs) { const w = Math.round(c.clientWidth * d), h = Math.round(c.clientHeight * d); if (!w) continue; c.width = w; c.height = h; Ebb.scene(c.getContext('2d'), w, h, +c.dataset.turn, 1); } };
+
+  // k runs 0 to 1 through one step: words out, hand and water move and come to rest, then the new words in, then a hold
+  const step = q => { const x = clamp(q) / STEP, i = Math.min(2, Math.floor(x)); return [i, clamp((x - i) / RAMP())]; };
+  const turnAt = q => { const [i, k] = step(q); return mix(TURNS[i], TURNS[i + 1], ss(.06, .7, k)) + .25 * ss(3 * STEP, .995, q); };
+  const wordsAt = (q, n) => { const [i, k] = step(q); return n === i ? 1 - ss(.05, .3, k) : n === i + 1 ? ss(.72, 1, k) : 0; };
+
+  new ResizeObserver(() => { fresh = true; }).observe($('.stage'));
+  tallQ.addEventListener('change', () => { fresh = true; });
+  document.fonts && Promise.all([document.fonts.load('600 40px Commissioner'), document.fonts.load('400 32px "Nanum Pen Script"')]).then(() => { fresh = true; }, () => {});
+  for (const n of ['wheel', 'pointerdown', 'keydown', 'touchstart']) addEventListener(n, () => { skip = true; }, { passive: true, once: true });
+  for (const i of $$('.swatches input')) i.addEventListener('change', () => Ebb.choose({ [i.name === 'hero-case' ? 'case' : 'dial']: i.value }));
+  document.addEventListener('ebb:pick', () => { for (const i of $$('.swatches input')) i.checked = i.value === Ebb.pick[i.name === 'hero-case' ? 'case' : 'dial']; repaint = true; });
+  marks.forEach((b, i) => b.addEventListener('click', () => Tailor.go(top + dist * (i ? (i - 1 + .72) * STEP : 0) - (i ? 0 : s0.nav))));
+
+  const s0 = Tailor.state;
+  let calm = null, raw = 0, eased = 0;
+  Tailor.add({
+    read(s) {
+      const r = sec.getBoundingClientRect(); onScreen = r.bottom > 0 && r.top < s.vh;
+      if (calm !== Tailor.calm) { calm = Tailor.calm; fresh = true; }
+      if (fresh) { const b = pic.getBoundingClientRect(); W = Math.max(1, b.width); H = Math.max(1, b.height); stageH = $('.stage').offsetHeight; }
+      top = r.top + s.scrollT; dist = Math.max(1, r.height - stageH - s.nav);   // starts one bar's height into the scroll
+      raw = clamp((s.scrollT - top) / dist); eased = clamp((s.scroll - top) / dist);
+    },
+    write(s) {
+      if (fresh) { fresh = false; build(); if (calm) { paintFigs(); repaint = false; for (const e of stops) { e.style.cssText = ''; } cur = -1; was = {}; } }
+      if (calm) { if (repaint) { repaint = false; paintFigs(); } return; }
+      if (!onScreen) { drew = false; return; }
+      if (repaint) { repaint = false; paintWall(); }
+      // the intro: a short sweep to the top while the creek fills; any input finishes it
+      if (!t0) { t0 = performance.now(); if (t0 > 1500) intro = 1; }   // a slow start has been showing the still at high water: stay there
+      if (intro < 1) { intro = Math.min(1, intro + s.dt / (skip ? .25 : INTRO)); if (!s.input) s.input = performance.now(); }
+      let turn = turnAt(eased) - (intro < 1 ? SWEEP * Math.pow(1 - intro, 3) : 0);
+      if (Tailor.slow > 1) turn = Math.round(turn * 4) / 4;
+      // ripples and the boat's bob, resting 5 s after the last input; touch screens and slow phones keep them still, so a phone at rest draws nothing
+      const awake = Tailor.slow || !Tailor.fine ? 0 : 1 - ss(REST - 800, REST, performance.now() - s.input); live += s.dt * awake;
+      const move = Math.abs(turn - (was.turn ?? 9)) > .00004;
+      if (move) { const g = cx.brass; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.brass.width, cv.brass.height); g.setTransform(1, 0, 0, 1, -hb[0], -hb[1]); Ebb.hand(g, L.cx, L.cy, L.R, turn); }
+      // the degrade path: under about 28 frames a second, 1, one pixel per point and no ripples, then 2, still frames at each quarter of the tide. Under about 10, straight to 2.
+      // Counted while the scene draws or the page scrolls. A long frame counts as a quarter of a second at most; gap is 0 on the first frame after a hidden tab.
+      // With a mouse, only frames the scene draws count and stalls over 250 ms don't, and it stops at 1: step 2 parks every join, and a busy computer must not lose the page's joins for the rest of the visit.
+      if ((Tailor.fine ? drew && s.gap < 250 : drew || s.scrollT !== lastY) && s.gap && performance.now() - t0 > 2000 && Tailor.slow < (Tailor.fine ? 1 : 2)) {
+        gapAvg += (Math.min(s.gap, 250) - gapAvg) * .1; slowN = gapAvg > 36 ? slowN + 1 : 0;
+        const jump = !Tailor.fine && gapAvg > 100;
+        if (slowN > 12 || jump) { Tailor.slow = jump ? 2 : Tailor.slow + 1; slowN = 0; gapAvg = 16; if (Tailor.slow === 1) fresh = true; }   // step 2 draws so seldom that a rebuild would cost more than it saves
+      }
+      lastY = s.scrollT;
+      if (move || awake > 0) {
+        // the creek only when its water has moved by most of a pixel, or it ripples
+        const y = mix(L.lo, L.hi, (1 + Math.cos(turn * Ebb.TAU)) / 2);
+        if (awake > 0 || Math.abs(y - wasY) > .7) { wasY = y; const g = cx.water; g.setTransform(1, 0, 0, 1, 0, -y0); Ebb.creek(g, PW, PH, L, turn, live); }
+        drew = true;
+      } else drew = false;
+      if (move) was.turn = turn;
+      const o = { ebb: ss(.09, .17, turn) * (1 - ss(.27, .34, turn)), mud: ss(.42, .49, turn) * (1 - ss(.51, .57, turn)), flood: ss(.62, .7, turn) * (1 - ss(.86, .95, turn)) };
+      let shown = 0; for (const n in notes) { const v = +o[n].toFixed(2), t = notes[n]; shown += v; if (v !== t.o) { t.o = v; t.el.style.opacity = t.path.style.opacity = v; } }
+      if (was.svg !== !!shown) { was.svg = !!shown; svg.style.visibility = shown ? '' : 'hidden'; }
+      if (!was.drawn) { was.drawn = true; pic.classList.add('is-drawn'); }
+      // the words leave with the real scroll and arrive only once the smoothed hand has come to rest
+      const [si, sk] = step(raw), on = sk < .5 ? si : si + 1;
+      stops.forEach((e, i) => { const v = +Math.min(wordsAt(raw, i), wordsAt(eased, i)).toFixed(2); if (was['w' + i] !== v) { was['w' + i] = v; e.style.opacity = v; e.style.transform = v === 1 ? '' : `translateY(${((1 - v) * 14).toFixed(1)}px)`; e.classList.toggle('is-on', v > .5); } });
+      stops[0].querySelector('.btn').style.visibility = was.w0 > .5 ? '' : 'hidden';
+      if (on !== cur) { cur = on; marks.forEach((b, i) => i === on ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); }
+    },
+  });
+})();
+</script>
+</section>
+<!-- /section:tide -->
+<!-- section:set --><section class="set widen" id="set" data-section="set" aria-labelledby="set-title">
+<style>
+.set-in{background:var(--ground);min-height:calc(100svh - var(--nav));padding:clamp(28px,5.6svh,64px) var(--side);display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;gap:0 var(--gap)}
+.set-fig{grid-column:1;grid-row:1/-1;align-self:center;margin:0}
+.set-head{grid-column:2;grid-row:2}.set-rest{grid-column:2;grid-row:3}
+.set-head .lead{margin-bottom:14px}
+.set-rest .lead{margin-top:18px}.set-leave{font-weight:620}
+.set-rest .quote{margin-top:clamp(24px,4.6svh,44px);padding-top:clamp(20px,3.6svh,34px);border-top:1.5px solid var(--ink)}
+/* a painted board wall, the shed's boards in the pale colours */
+.set-wall{--b:color-mix(in srgb,var(--surface) 78%,var(--ink-2));overflow:clip;border-radius:var(--box);padding:clamp(44px,7svh,66px) clamp(20px,2.4vw,36px) 14px;background:linear-gradient(118deg,color-mix(in srgb,var(--surface) 60%,transparent),transparent 46%,color-mix(in srgb,var(--ink) 9%,transparent)),repeating-linear-gradient(180deg,var(--surface) 0,color-mix(in srgb,var(--surface) 94%,var(--ink-2)) 60px,color-mix(in srgb,var(--surface) 86%,var(--ink-2)) 65px,var(--b) 66px,color-mix(in srgb,var(--surface) 62%,var(--ink-2)) 67px,color-mix(in srgb,var(--surface) 88%,var(--ink-2)) 68px)}
+.set-face{position:relative;width:clamp(200px,calc(100svh - var(--nav) - 338px),76%);aspect-ratio:1;margin:0 auto;container-type:inline-size}
+.set-face canvas{position:absolute;left:-15%;top:-15%;width:130%;height:130%;display:block;pointer-events:none}
+.set-face img{position:absolute;inset:0;width:100%;height:100%}
+.set-face>svg{position:absolute;left:-18.4%;top:-18.4%;width:136.8%;height:136.8%;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.set-face>svg path{vector-effect:non-scaling-stroke}
+.set-note{position:absolute;top:2%;font-size:clamp(29px,8.4cqw,44px);color:var(--ink);white-space:nowrap;pointer-events:none}
+.set-note.turn{left:2%;transform:translate(-50%,-50%) rotate(-7deg)}
+.set-note.leave{left:99%;transform:translate(-50%,-50%) rotate(-4deg)}
+.set-face .turn,.set-face .leave{transition:opacity 180ms ease}
+.set-face .turn{opacity:0}
+.is-turning .turn{opacity:1}.is-turning .leave{opacity:0}
+/* the grip rides on the hand's blade: the only part of the drawing that takes the finger */
+.set-arm{position:absolute;left:50%;top:50%;width:0;height:0;display:none}
+.js .set-arm{display:block}
+.set-grip{position:absolute;left:-30px;width:60px;bottom:5cqw;height:max(60px,24cqw);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.is-held .set-grip,.is-held{cursor:grabbing}
+.set-grip svg{position:absolute;left:9px;bottom:1cqw;width:42px;height:19.5cqw;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;opacity:0;transition:opacity 180ms ease}
+.set-grip path{vector-effect:non-scaling-stroke}
+.is-turning .set-grip svg{opacity:.85}.is-held .set-grip svg{opacity:.3}
+.set-turner{display:none;position:relative;margin-top:clamp(20px,4svh,38px)}
+.js .set-turner{display:block}
+.set-turner p{display:flex;justify-content:space-between;gap:16px;font-size:16px;line-height:1.3}
+.set-turner label{font-weight:600}
+.set-slide{position:relative;height:46px}
+.set-slide svg{position:absolute;left:14px;top:11px;width:calc(100% - 28px);height:24px;overflow:visible;stroke:var(--ink-2);stroke-width:1.5;pointer-events:none}
+.set-slide path{vector-effect:non-scaling-stroke}
+.set-slide input{appearance:none;-webkit-appearance:none;position:absolute;inset:0;width:100%;height:46px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
+.set-slide input::-webkit-slider-runnable-track{height:46px;background:none}
+.set-slide input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin-top:9px;border-radius:50%;background:var(--ink);border:3px solid var(--surface);box-shadow:0 0 0 1.5px var(--ink)}
+.set-slide input::-moz-range-track{height:46px;background:none}
+.set-slide input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:3px solid var(--surface);box-shadow:0 0 0 1.5px var(--ink)}
+@media(max-aspect-ratio:1/1){
+ .set-in{display:block;padding:44px var(--side) 56px}
+ .set-head .lead{margin-bottom:10px}
+ .set-fig{margin:26px calc(var(--side) * -1) 0}
+ .set-wall{border-radius:0;padding:52px var(--side) 12px}
+ .set-face{width:min(76%,50svh)}
+ .set-rest .lead{margin-top:20px}
+}
+@media(max-height:500px) and (min-aspect-ratio:1/1){
+ .set-in{padding-block:22px 32px;gap:0 28px}
+ .set-wall{padding:40px 16px 4px}.set-face{width:min(66%,210px)}
+ .set-turner{margin-top:16px}.set-note{font-size:26px}
+ .set-head .lead{margin-bottom:8px}.set-rest .lead{margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){.set-face .turn,.set-face .leave,.set-grip svg{transition:none}}
+</style>
+<div class="set-in" data-panel>
+<div class="set-head">
+<p class="lead" data-copy="set.look_up">Look up today’s high water for your harbour.</p>
+<h2 id="set-title" data-copy="set.title">At high water, turn the hand to the top of the dial</h2>
+</div>
+<figure class="set-fig">
+<div class="set-wall">
+<div class="set-face">
+<canvas role="img" aria-label="Drawing of the tide clock, its one hand turned to the top of the dial" data-copy-aria-label="set.picture"></canvas>
+<noscript><img src="assets/set-still.svg" width="600" height="600" alt="Drawing of the tide clock with its hand at the top" data-copy-alt="set.still_alt"></noscript>
+<svg viewBox="-1.6 -1.6 3.2 3.2" aria-hidden="true"><path class="turn" d="M-1.016-.794A1.29 1.29 0 0 1-.312-1.252M-.399-1.273L-.312-1.252-.379-1.191"/><path class="leave" d="M.88-1.25Q.55-1.42.2-1.25M.29-1.247L.2-1.25.253-1.323"/></svg>
+<span class="hand set-note turn" aria-hidden="true" data-copy="set.note_turn">turn it</span><span class="hand set-note leave" aria-hidden="true" data-copy="set.note_leave">leave it</span>
+<div class="set-arm" aria-hidden="true"><div class="set-grip"><svg viewBox="0 0 46 100" preserveAspectRatio="none"><path d="M30 5C12-2 3 18 4 48S13 97 26 96 44 74 42 44 33 8 17 7"/></svg></div></div>
+</div>
+<div class="set-turner">
+<p><label for="set-turn" data-copy="set.slider">Turn the hand</label><span class="set-word" aria-hidden="true" data-copy="set.word">High water</span></p>
+<div class="set-slide"><svg viewBox="0 0 48 24" preserveAspectRatio="none" aria-hidden="true"><path/></svg><input id="set-turn" type="range" min="0" max="48" step="1" value="48" aria-valuetext="High water"></div>
+</div>
+</div>
+<p class="sr" role="status"></p>
+</figure>
+<div class="set-rest">
+<p class="lead set-leave" data-copy="set.leave">Leave it.</p>
+<blockquote class="quote" data-copy="set.quote">“Bought the bog oak one for my dad’s boatyard office. He set it once and it’s been right enough for two years.”</blockquote><cite class="by" data-copy="set.quote_name">Callum B., Brixham</cite>
+</div>
+</div>
+<script type="application/json" data-copy-json="set.words">["High water","Ebbing","Low water","Flooding"]</script>
+<script>
+/* Setting it: scroll brings the hand most of the way, the visitor turns it home. Once they take hold, scroll never moves it again. */
+(() => {
+  const sec = document.querySelector('[data-section="set"]'), $ = q => sec.querySelector(q), { clamp, ss, mix, TAU } = Ebb;
+  const face = $('.set-face'), arm = $('.set-arm'), grip = $('.set-grip'), slide = $('#set-turn'), word = $('.set-word'), say = $('[role=status]');
+  const WORDS = JSON.parse($('[data-copy-json="set.words"]').textContent), MARKS = 48, FROM = .78, TO = .93, NEAR = .07;   // one step of the slider is one mark on the dial
+  const clock = Ebb.clock($('canvas'), { x: .5, y: .5, r: 1 / (2.34 * 1.3), shadow: true });
+  let d = ''; for (let i = 0; i <= MARKS; i++) { const l = i % 12 ? 5 + 10 * (1 + Math.cos(i / MARKS * TAU)) / 2 : 22; d += `M${i} ${12 - l / 2}v${l}`; } $('.set-slide path').setAttribute('d', d);   // the dial's marks, unrolled
+  Tailor.join(sec, 'widen');
+
+  let taken = false, held = false, sliding = false, target = 1, shown = 1, speed = 0, near = false, finger = null, last = 0, cx = 0, cy = 0, said = 0;
+  let wasTurn = null, wasWord = '', wasVal = 48, wasOn = null;
+  const wrap = a => a - Math.round(a), home = () => { if (Math.abs(wrap(target)) < NEAR) target = Math.round(target); };
+  const where = t => { const f = t - Math.floor(t), e = Math.min(f, 1 - f); return e < .015 ? 0 : Math.abs(f - .5) < .015 ? 2 : f < .5 ? 1 : 3; };
+  const take = () => { if (!taken) { taken = true; target = shown; speed = 0; } };
+  const tell = () => { clearTimeout(said); said = setTimeout(() => { say.textContent = WORDS[where(target)]; }, 600); };
+  const angle = e => { const r = face.getBoundingClientRect(); return Math.atan2(e.clientX - r.left - r.width / 2, r.top + r.height / 2 - e.clientY) / TAU; };
+
+  grip.addEventListener('pointerdown', e => { if (e.button || held) return; e.preventDefault(); take(); held = true; finger = e.pointerId; target = shown; last = angle(e); grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointermove', e => { if (!held || e.pointerId !== finger) return; const a = angle(e); target += wrap(a - last); last = a; });
+  const drop = e => { if (!held || e.pointerId !== finger) return; held = false;   // a second finger neither moves nor drops the hand
+    speed = 0; home(); tell(); };
+  for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) grip.addEventListener(n, drop);
+
+  slide.addEventListener('pointerdown', () => { sliding = true; });
+  slide.addEventListener('input', () => { take(); wasVal = +slide.value; target += wrap(wasVal / MARKS - target); });
+  slide.addEventListener('change', () => { if (sliding) home(); sliding = false; tell(); });
+  for (const n of ['pointerup', 'pointercancel']) slide.addEventListener(n, () => { setTimeout(() => { sliding = false; }, 0); });
+
+  const ink = () => { grip.style.color = Ebb.DIALS[Ebb.pick.dial].mark; }; ink(); document.addEventListener('ebb:pick', ink);
+
+  Tailor.add({
+    read(s) {
+      const r = face.getBoundingClientRect(); near = Tailor.near ? Tailor.near(face) : r.top < s.vh * 1.2 && r.bottom > -s.vh * .2; if (!near) return;
+      if (taken) return;
+      if (Tailor.still()) { shown = 1; return; }
+      // starts when the widen is done, rests at .93 while the dial is in the middle, and seats itself as the dial leaves
+      const c = r.top + r.height / 2 + s.scrollT - s.scroll, off = r.top + r.height / 2 - Tailor.top(sec);
+      const a = ss(s.vh * .55 + off, s.vh * .57, c), k = clamp((s.vh * .45 - c) / (s.vh * .25)), b = k ? 1 + 1.9 * (k - 1) ** 3 + .9 * (k - 1) ** 2 : 0;
+      shown = mix(FROM, TO, a) + (1 - TO) * b;
+      if (Tailor.slow) shown = Math.round(shown * 100) / 100;
+    },
+    write(s) {
+      if (!near) return;
+      if (taken) {
+        if (held || Tailor.still()) { shown = target; speed = 0; }
+        else if (shown !== target) {                         // a light spring: a small overshoot, then rest
+          for (let i = 0; i < 4; i++) { const h = s.dt / 4; speed += ((target - shown) * 240 - speed * 19) * h; shown += speed * h; }
+          if (Math.abs(target - shown) < .0002 && Math.abs(speed) < .002) { shown = target; speed = 0; }
+        }
+      }
+      const t = shown - Math.floor(shown); clock.draw(t);
+      if (shown === wasTurn && wasOn === held + '') return;
+      wasTurn = shown; wasOn = held + ''; arm.style.transform = `rotate(${(t * 360).toFixed(2)}deg)`;
+      const aim = taken ? target : shown, w = WORDS[where(aim)];
+      if (w !== wasWord) { wasWord = w; word.textContent = w; slide.setAttribute('aria-valuetext', w); }
+      let v = Math.round((aim - Math.floor(aim)) * MARKS); if (v % MARKS === 0) v = wasVal > MARKS / 2 ? MARKS : 0;
+      if (v !== wasVal || +slide.value !== v) { wasVal = v; if (!sliding) slide.value = v; }
+      face.classList.toggle('is-held', held); face.classList.toggle('is-turning', held || Math.abs(wrap(shown)) > .012);
+    },
+  });
+})();
+</script>
+</section>
+<!-- /section:set -->
+<div class="pair">
+<!-- section:drift --><section id="drift" data-section="drift" class="drift" aria-labelledby="drift-title">
+<style>
+.drift{display:grid;grid-template-columns:minmax(0,1fr) 60%;background:var(--ground)}
+.drift-words{grid-area:1/1/2/3;width:min(43vw - var(--side),640px);box-sizing:content-box;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(56px,9svh,96px);min-height:calc(142svh - var(--pad)*2);padding:var(--pad) 0 var(--pad) var(--side);position:relative;z-index:1}
+.drift .say{font-size:var(--t-quote);line-height:1.38;margin-top:24px;max-width:24em;text-wrap:pretty}
+.drift .why{margin-top:20px;max-width:32em}
+/* 4vw wider than the page: when makers covers this block it steps back to .95, and the dial must still run off the edge */
+/* the dial holds under the bar while the words pass; its foot is always the foot of the screen or of the block */
+.drift-dial{grid-area:1/2;position:sticky;top:var(--nav);align-self:start;width:calc(100% + 4vw);height:calc(100svh - var(--nav));margin:0;overflow:hidden;color:#1D3A66}
+.drift-dial canvas,.drift-dial svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.drift-dial .hand{position:absolute;left:0;top:0;font-size:clamp(24px,2.6vw,42px);line-height:.9;white-space:nowrap;pointer-events:none;visibility:hidden}
+.drift-dial.is-set .hand{visibility:visible}
+.drift-dial .scale{position:absolute;left:12%;top:8.5%;color:var(--ink-2)}
+/* a notice, screwed to the wall */
+.drift-notice{--s:radial-gradient(circle,var(--ink-2) 3px,transparent 3.6px);padding:34px 36px 32px;color:var(--ink);background:var(--s) 8px 8px/12px 12px no-repeat,var(--s) calc(100% - 8px) 8px/12px 12px no-repeat,var(--s) 8px calc(100% - 8px)/12px 12px no-repeat,var(--s) calc(100% - 8px) calc(100% - 8px)/12px 12px no-repeat,var(--surface);border:2px solid var(--ink);border-radius:var(--box)}
+.drift-notice p{margin-top:14px;font-size:var(--t-lead);line-height:1.45;text-wrap:pretty}
+.drift-notice .stop-line{margin-top:18px;font-size:clamp(26px,2.5vw,36px);line-height:1.1;font-weight:620;font-variation-settings:"FLAR" 100,"VOLM" 100;letter-spacing:-.02em;color:var(--accent)}
+@media(max-aspect-ratio:1/1){
+ .drift{display:flex;flex-direction:column;padding:var(--pad) 0}
+ .drift-words{display:contents}
+ .drift-words>*{margin-inline:var(--side)}
+ .drift-dial{order:1;position:relative;top:auto;align-self:flex-start;height:min(114vw,64svh);margin-top:20px}
+ .drift-dial canvas{-webkit-mask:linear-gradient(#000 92%,transparent);mask:linear-gradient(#000 92%,transparent)}
+ .drift-dial .scale{left:var(--side);top:12px}
+ .drift-notice{order:2;margin-top:32px;padding:32px 26px 28px}
+ .drift-review{order:3;margin-top:48px}
+}
+@media(max-height:500px) and (min-aspect-ratio:1/1){
+ .drift-words{min-height:0;gap:40px}
+ .drift-dial .hand{font-size:22px}
+ .drift-notice{padding:26px 26px 24px}
+}
+</style>
+<div class="drift-words">
+<div><h2 id="drift-title" data-copy="drift.title">It will drift</h2>
+<p class="say" data-copy="drift.say">Tides are not as tidy as clocks. We’d rather tell you that now than have you find out at the bottom of a slipway.</p>
+<p class="why" data-copy="drift.why">Real tides are pushed around by wind, pressure and the shape of your coast. Your clock will drift. Most people nudge it once a fortnight, on the spring tide.</p></div>
+<div class="drift-notice"><h3 data-copy="drift.only_title">Only for places with two tides a day</h3>
+<p data-copy="drift.only_text">If you live somewhere with one tide a day (parts of the Gulf of Mexico, for instance), this clock will be wrong.</p>
+<p class="stop-line" data-copy="drift.only_stop">Please don’t buy it.</p></div>
+<div class="drift-review"><blockquote class="quote" data-copy="drift.review">“It drifts a bit against the tables by the end of a month. They tell you that up front, so no complaint.”</blockquote>
+<cite class="by" data-copy="drift.review_by">Annika S., Den Helder</cite></div>
+</div>
+<div class="drift-dial">
+<canvas role="img" aria-label="Drawing of the clock’s dial, cropped. A dashed hand, the water, has moved ahead of the brass hand, your clock." data-copy-aria-label="drift.picture"></canvas>
+<noscript><svg viewBox="-1.38 -1.27 1.78 1.72" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><circle r="1.17" fill="#B98A55"/><circle r="1.085" fill="none" stroke="#E3BE8C" stroke-opacity=".35" stroke-width=".05"/><circle r="1.01" fill="#6E4A28"/><circle r="1" fill="#EEF1EA"/><circle r=".865" fill="none" stroke="#1D3A66" stroke-width=".07" pathLength="480" stroke-dasharray="1.2 8.8" stroke-dashoffset=".6"/><path d="M0-.9V-.76M0 .76V.9M-.9 0H-.76M.76 0H.9" stroke="#1D3A66" stroke-width=".03"/><path transform="rotate(-36)" d="M-.032 .24Q0 .275 .032 .24L.02 .05 .026-.3Q.07-.38 0-.555-.07-.38-.026-.3L-.02 .05Z" fill="#1D3A66" fill-opacity=".28" stroke="#1D3A66" stroke-width=".008" stroke-dasharray=".03 .022"/><path transform="rotate(-72)" d="M-.032 .24Q0 .275 .032 .24L.02 .05 .026-.3Q.07-.38 0-.555-.07-.38-.026-.3L-.02 .05Z" fill="#B08436" stroke="#5A3B10" stroke-width=".006"/><circle r=".062" fill="#BE9142"/><g fill="#1D3A66" font-family="Nanum Pen Script,cursive" font-size=".1" text-anchor="middle"><text x="-.05" y="-.4">the water</text><text x="-.41" y=".06">your clock</text></g></svg></noscript>
+<span class="hand" aria-hidden="true" data-h="water" data-copy="drift.label_water">the water</span>
+<span class="hand" aria-hidden="true" data-h="clock" data-copy="drift.label_clock">your clock</span>
+<span class="small scale" data-copy="drift.scale">Drawn, not to scale</span>
+</div>
+<script>
+/* Drift is the gap between two hands: the water slips ahead of the brass one, then one nudge closes it. */
+(() => {
+  const sec = document.getElementById('drift'), dial = sec.querySelector('.drift-dial'), cv = dial.querySelector('canvas');
+  const tags = { water: { el: dial.querySelector('[data-h=water]'), side: 1 }, clock: { el: dial.querySelector('[data-h=clock]'), side: -1 } };
+  const clock = Ebb.clock(cv, { x: .8, y: .7, r: .5 }), upright = matchMedia('(max-aspect-ratio: 1/1)');
+  const START = .76, CLOCK = .80, WATER = .90, GAP = .8;   // turns, and the progress at which the gap is widest
+  let W = 0, H = 0, X = 0, Y = 0, R = 0, p = GAP, near = false, was = -1, dirty = true, ink = '';
+  // the case runs off the right edge; beside the words its foot runs off the bottom too
+  const fit = () => {
+    const full = cv.clientWidth; W = Math.min(full, sec.clientWidth - dial.offsetLeft); H = cv.clientHeight; if (W < 80 || H < 80) { R = 0; return; }
+    if (upright.matches) { R = Math.min(W * .46, H * .385); Y = H * .465; } else { R = Math.min(W * .56, H * .6); Y = Math.max(R * 1.27, H / 2); }
+    X = W - R * .4; clock.set({ x: X / full, y: Y / H, r: R / full });
+    for (const k in tags) { tags[k].w = tags[k].el.offsetWidth; tags[k].h = tags[k].el.offsetHeight; }
+    dirty = true; paint();   // in the same frame as the resize, so a stretched picture never shows
+  };
+  new ResizeObserver(fit).observe(cv);
+  document.fonts.ready.then(fit); document.fonts.load('32px "Nanum Pen Script"').then(fit, () => {});
+  document.addEventListener('ebb:pick', () => { dirty = true; });
+  // a label rides beside its own hand, on the side away from the other one
+  const place = (t, turn, at) => {
+    const a = turn * Ebb.TAU, s = Math.sin(a), c = Math.cos(a), nx = c * t.side, ny = s * t.side, off = Math.abs(nx) * t.w / 2 + Math.abs(ny) * t.h / 2 + R * .075;
+    t.el.style.transform = `translate(${(X + s * R * at + nx * off - t.w / 2).toFixed(1)}px,${(Y - c * R * at + ny * off - t.h / 2).toFixed(1)}px) rotate(-4deg)`;
+  };
+  const paint = () => {
+    if (!near || !R || (!dirty && (p === was || (Tailor.slow === 1 && Math.abs(p - was) < .01 && p > 0 && p < 1)))) return;
+    const out = Tailor.clamp(p / .72), nudge = Ebb.ss(.82, .98, p), water = Ebb.mix(START, WATER, out), brass = Ebb.mix(Ebb.mix(START, CLOCK, out), WATER, nudge);
+    if (dirty) { const m = Ebb.DIALS[Ebb.pick.dial].mark; if (m !== ink) dial.style.color = ink = m; dial.classList.add('is-set'); }
+    clock.draw(brass, { ghost: ink, ghostTurn: water }); place(tags.water, water, upright.matches ? .3 : .38); place(tags.clock, brass, .38);
+    was = p; dirty = false;
+  };
+  Tailor.add({
+    read(s) {
+      const top = Tailor.top(sec), foot = top + sec.offsetHeight; near = Tailor.near ? Tailor.near(sec, .2) : top < s.vh * 1.2 && foot > -s.vh * .2;
+      if (!near) return;
+      if (Tailor.still()) { p = GAP; return; }
+      if (upright.matches) { const y = top + dial.offsetTop, a = s.vh * .56, b = s.nav + s.vh * .05; p = Tailor.clamp((a - y) / (a - b)); }
+      else { const a = s.vh * .34, b = s.vh - sec.offsetHeight + s.vh * .05; p = Tailor.clamp((a - top) / (a - b)); }
+    },
+    write: paint,
+  });
+  Tailor.join(sec, 'rise');
+})();
+</script>
+</section>
+<!-- /section:drift -->
+<!-- section:makers --><section id="makers" data-section="makers" class="on-tar sec">
+<style>
+#makers .in{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.4fr) minmax(0,.84fr);grid-template-rows:auto auto 1fr;column-gap:clamp(36px,4.6vw,76px);max-width:1440px;margin:0 auto}
+#makers h2{grid-area:1/2}
+#makers .tale{grid-area:2/2;margin-top:clamp(20px,2.4vw,32px);max-width:29em}
+#makers .who{grid-area:3/2;margin-top:clamp(28px,3.4vw,46px);align-self:end}
+#makers .big{grid-area:1/1/4/2;align-self:center}
+#makers .lesser{grid-area:1/3/4/4;display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+#makers .lesser .ash{width:78%;margin-left:auto}
+#makers .wood{margin:0}
+#makers .art{position:relative;aspect-ratio:1}
+#makers .art canvas{position:absolute;left:-14%;top:-14%;width:128%;height:128%;pointer-events:none}
+html:not(.js) #makers .art{border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,.34) 0 59%,rgba(255,255,255,.2) 61%,transparent 66%,rgba(0,0,0,.3) 71%),var(--w)}
+#makers figcaption{margin-top:18px}
+#makers figcaption strong{font-size:var(--t-h3);font-weight:620;letter-spacing:-.015em;line-height:1.15}
+#makers .ash figcaption,#makers .bog figcaption{margin-top:14px}
+#makers .who{display:grid;border-bottom:1px solid rgba(238,241,234,.3)}
+#makers .who div{display:grid;grid-template-columns:8.4em minmax(0,1fr);gap:0 20px;align-items:baseline;padding:14px 0;border-top:1px solid rgba(238,241,234,.3)}
+#makers .who h3{font-size:20px}
+#makers .who p{font-size:17px;line-height:1.4}
+@media(max-width:899px),(max-aspect-ratio:1/1){
+ #makers .in{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+ #makers h2{grid-area:1/1;max-width:12em}
+ #makers .big{grid-area:2/1;margin-top:32px;display:flex;align-items:flex-end;gap:20px}
+ #makers .big .art{flex:0 0 66%}
+ #makers .big figcaption{margin:0 0 6px}
+ #makers .lesser{grid-area:3/1;margin-top:28px;flex-direction:row;justify-content:space-between;align-items:flex-end;gap:24px}
+ #makers .lesser .ash{width:38%;margin:0}
+ #makers .lesser .bog{width:50%}
+ #makers .tale{grid-area:4/1;margin-top:36px}
+ #makers .who{grid-area:5/1}
+}
+@media(max-width:520px){
+ #makers .who div{grid-template-columns:1fr;gap:4px}
+ #makers .ash figcaption,#makers .bog figcaption{margin-top:10px}
+}
+@media(max-height:500px) and (min-aspect-ratio:1/1){
+ #makers .in{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:40px}
+ #makers h2{grid-area:1/1}
+ #makers .tale{grid-area:2/1;margin-top:18px}
+ #makers .who{grid-area:3/1;margin-top:24px;align-self:start}
+ #makers .big{grid-area:1/2/3/3;margin:0 0 24px;align-self:start}
+ #makers .lesser{grid-area:3/2/4/3;margin:0;flex-direction:row;align-items:flex-end;justify-content:flex-end;gap:24px}
+ #makers .lesser .ash{width:42%;margin:0}
+ #makers .lesser .bog{width:52%}
+}
+</style>
+<div class="in">
+<h2 data-copy="makers.title">Every case is turned in our shed from a single board</h2>
+<figure class="wood big">
+<div class="art" style="--w:#B98A55" aria-hidden="true"><canvas data-wood="oak"></canvas></div>
+<figcaption><strong data-copy="makers.oak">Oak</strong></figcaption>
+</figure>
+<div class="lesser">
+<figure class="wood ash">
+<div class="art" style="--w:#D8CDB8" aria-hidden="true"><canvas data-wood="ash"></canvas></div>
+<figcaption><strong data-copy="makers.ash">Ash</strong></figcaption>
+</figure>
+<figure class="wood bog">
+<div class="art" style="--w:#3A322C" aria-hidden="true"><canvas data-wood="bog"></canvas></div>
+<figcaption><strong data-copy="makers.bog">Bog oak</strong></figcaption>
+</figure>
+</div>
+<p class="lead tale" data-copy="makers.wood">Oak and ash come from a sawmill twenty miles inland. The bog oak came out of a Cambridgeshire field, where it had been lying in the peat for about four thousand years. We number those, because there won’t be more of them.</p>
+<div class="who">
+<div><h3 data-copy="makers.maren">Maren Hollis</h3><p data-copy="makers.maren_work">Founder, turns the cases</p></div>
+<div><h3 data-copy="makers.tobi">Tobi Adeyemi</h3><p data-copy="makers.tobi_work">Makes and tests the movements, sets each clock before it ships</p></div>
+<div><h3 data-copy="makers.dials">Dials</h3><p data-copy="makers.dials_work">Screen-printed by hand on enamelled steel</p></div>
+</div>
+</div>
+<script>
+(() => {
+  const sec = document.getElementById('makers'), TAU = Math.PI * 2, ss = Ebb.ss, clamp = Tailor.clamp;
+  const al = (h, a) => `rgba(${[1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))},${a})`;
+  const rnd = n => { const v = Math.sin(n * 91.7 + 4.3) * 43758.5453; return v - Math.floor(v); };
+  // how each board was sawn: c the heart of the figure, bow its arch, n lines, pores, a the strength of the grain
+  const SAWN = { oak: { seed: 3, c: .12, bow: .24, n: 88, pores: 1000, a: .3 }, ash: { seed: 31, c: -.25, bow: .3, n: 58, pores: 420, a: .42 }, bog: { seed: 77, c: .3, bow: .2, n: 84, pores: 700, a: .5 } };
+
+  // the face of the square board, side 2, drawn once per size
+  function face(kind, px) {
+    const c = document.createElement('canvas'), g = c.getContext('2d'), C = Ebb.CASES[kind], W = SAWN[kind], q = px / 2; c.width = c.height = px;
+    g.fillStyle = C.base; g.fillRect(0, 0, px, px); g.translate(q, q); g.scale(q, q);
+    const y = (v, u, s) => v + W.bow * Math.exp(-Math.pow((v - W.c) * 2.5, 2)) * (Math.cos((u + .18) * 1.75) - .5) + .012 * Math.sin(u * (2.6 + rnd(s)) + s) + .004 * Math.sin(u * 11 + s * 2);
+    const line = (v, s) => { g.beginPath(); for (let u = -1.05; u <= 1.06; u += .05) g.lineTo(u, y(v, u, s)); };
+    for (let i = 0; i < 16; i++) { const v = -1.2 + i * .16 + rnd(i + W.seed) * .06; line(v, i); g.strokeStyle = al(i % 2 ? C.hi : C.lo, kind === 'bog' ? .2 : .13); g.lineWidth = .05 + rnd(i + 8) * .08; g.stroke(); }
+    for (let i = 0; i < W.n; i++) { const s = i + W.seed, v = -1.25 + 2.5 * i / W.n + rnd(s) * .022; line(v, i * .13 + W.seed); g.strokeStyle = al(rnd(s + 5) > .74 ? C.hi : C.grain, W.a * (.35 + rnd(s + 3) * .9)); g.lineWidth = .003 + rnd(s + 70) * (kind === 'ash' ? .016 : .011); g.stroke(); }
+    g.lineCap = 'round';
+    for (let i = 0; i < W.pores; i++) { const s = i * 3.1 + W.seed, u = rnd(s) * 2.1 - 1.05, v = rnd(s + 1) * 2.5 - 1.25, l = .012 + rnd(s + 2) * .05; g.beginPath(); g.moveTo(u, y(v, u, 0)); g.lineTo(u + l, y(v, u + l, 0)); g.strokeStyle = al(rnd(s + 9) > .8 ? C.hi : C.lo, .16 + rnd(s + 4) * .3); g.lineWidth = .0035; g.stroke(); }
+    return c;
+  }
+
+  // p 0 a square board, corners sawn off by .3, turned round by .64, hollowed for the dial by .95
+  const T8 = Math.tan(Math.PI / 8), N = 192;
+  function draw(b, p) {
+    const { g, kind, tex, w } = b, C = Ebb.CASES[kind], O = w / 2.56, bog = kind === 'bog';
+    const cut = [0, 1, 2, 3].map(k => clamp((p - .04 - k * .03) / .18)), cap = O * (1.0824 - .0824 * ss(.32, .64, p)), turn = -Math.PI * (1 - ss(.24, .96, p));
+    const shape = (e = 0) => {
+      g.beginPath();
+      if (p < .32) for (let k = 0; k < 4; k++) { const a = Math.PI / 2 * k, c = Math.cos(a), s = Math.sin(a), at = (x, y) => g.lineTo((x * c - y * s) * (O + e), (x * s + y * c) * (O + e)); if (cut[k] > 0) { at(1, T8); at(T8, 1); } else at(1, 1); }
+      else for (let i = 0; i < N; i++) { const a = i / N * TAU, m = (a + Math.PI / 8) % (Math.PI / 4) - Math.PI / 8, r = Math.min(O / Math.cos(m), cap) + e; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+      g.closePath();
+    };
+    const placed = (dx, dy, f) => { g.save(); g.translate(dx, dy); g.rotate(turn); f(); g.restore(); };
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, w); g.translate(w / 2, w / 2);
+    // shadow, then the thickness of the board
+    for (let i = 0; i < 7; i++) placed(O * .035, O * (.075 + i * .006), () => { shape(O * (.105 - i * .02)); g.fillStyle = 'rgba(5,9,11,.13)'; g.fill(); });
+    placed(0, O * .038, () => { shape(); g.fillStyle = C.lo; g.fill(); if (bog) { g.fillStyle = al(C.hi, .22); g.fill(); } });
+    const light = () => { const q = g.createLinearGradient(-O * .8, -O * .9, O * .8, O * .9); q.addColorStop(0, al('#FFFFFF', bog ? .2 : .24)); q.addColorStop(.45, al('#FFFFFF', bog ? .05 : 0)); q.addColorStop(1, al('#000000', .28)); return q; };
+    // the four corners, sawn off whole
+    for (let k = 0; k < 4; k++) {
+      const t = cut[k]; if (!t || t >= 1) continue;
+      const a = Math.PI / 2 * k, m = O * .2 * (1 - (1 - t) * (1 - t)), d = a + Math.PI / 4 + turn;
+      placed(Math.cos(d) * m, Math.sin(d) * m, () => {
+        g.globalAlpha = 1 - ss(.45, 1, t); const c = Math.cos(a), s = Math.sin(a), at = (x, y) => g.lineTo((x * c - y * s) * O, (x * s + y * c) * O);
+        g.beginPath(); at(1, T8); at(1, 1); at(T8, 1); g.closePath(); g.clip(); g.drawImage(tex, -O, -O, O * 2, O * 2); g.fillStyle = al(C.lo, .2); g.fill(); g.strokeStyle = al(C.hi, .8); g.lineWidth = O * .014; g.stroke();
+      });
+    }
+    // the face
+    g.save(); g.rotate(turn); shape(); g.clip(); g.drawImage(tex, -O, -O, O * 2, O * 2); g.rotate(-turn);
+    g.fillStyle = light(); g.fillRect(-O * 1.5, -O * 1.5, O * 3, O * 3);
+    const R = O / 1.17, prof = ss(.42, .8, p), h = R * ss(.44, .95, p);
+    if (prof) {
+      const q = g.createRadialGradient(0, 0, R, 0, 0, O); for (const [o, c, a] of [[0, C.lo, .8], [.1, C.lo, .25], [.32, C.hi, .3], [.55, C.hi, .14], [.82, C.lo, .2], [1, C.lo, .85]]) q.addColorStop(o, al(c, a * prof));
+      g.fillStyle = q; g.beginPath(); g.arc(0, 0, O * 1.1, 0, TAU); g.arc(0, 0, Math.max(h, 1), 0, TAU, true); g.fill();
+    }
+    if (h > 1) {
+      // the hollow: same board, same grain, in its own shadow
+      g.save(); g.beginPath(); g.arc(0, 0, h, 0, TAU); g.clip();
+      g.fillStyle = al(C.lo, bog ? .5 : .46); g.fillRect(-h, -h, h * 2, h * 2);
+      g.lineWidth = O * .0035; for (let r = h * .985; r > O * .03; r -= O * .037) { g.beginPath(); g.arc(0, 0, r, 0, TAU); g.strokeStyle = al(C.lo, .34); g.stroke(); g.beginPath(); g.arc(0, 0, r - O * .005, Math.PI * .1, Math.PI * .8); g.strokeStyle = al(C.hi, bog ? .3 : .2); g.stroke(); }
+      g.lineWidth = h * .36; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(h * .05, h * .08, h * (1.16 - i * .016), 0, TAU); g.strokeStyle = 'rgba(8,12,13,.13)'; g.stroke(); }
+      g.restore();
+      g.beginPath(); g.arc(0, 0, h, Math.PI * .02, Math.PI * .72); g.strokeStyle = al(C.hi, .6); g.lineWidth = O * .01; g.stroke();
+      g.beginPath(); g.arc(0, 0, h, Math.PI * .95, Math.PI * 1.7); g.strokeStyle = al(C.lo, .8); g.stroke();
+    }
+    g.restore();
+    // light on the top edge
+    placed(0, 0, () => { shape(-O * .006); const a = -Math.PI * .72 - turn, q = g.createLinearGradient(Math.cos(a) * O, Math.sin(a) * O, -Math.cos(a) * O * .3, -Math.sin(a) * O * .3); q.addColorStop(0, al(C.hi, .95)); q.addColorStop(1, al(C.hi, bog ? .25 : 0)); g.strokeStyle = q; g.lineWidth = O * .012; g.stroke(); });
+  }
+
+  // under reduced motion: a board beside two finished cases
+  const PARK = { oak: 1, ash: 0, bog: 1 };
+  const boards = [...sec.querySelectorAll('canvas')].map(canvas => {
+    const b = { canvas, art: canvas.parentElement, g: canvas.getContext('2d'), kind: canvas.dataset.wood, css: 0, w: 0, tex: null, p: 0, was: -1, near: false };
+    new ResizeObserver(e => { b.css = e[0].contentRect.width; b.was = -1; }).observe(canvas);
+    return b;
+  });
+  Tailor.join(sec, 'cover');
+  Tailor.add({
+    read(s) {
+      const still = Tailor.still();
+      for (const b of boards) {
+        const r = b.art.getBoundingClientRect(), mid = r.top + r.height / 2; b.near = Tailor.near ? Tailor.near(b.art) : r.top < s.vh * 1.2 && r.bottom > -s.vh * .2;
+        const p = still ? PARK[b.kind] : clamp((s.vh * 1.04 - mid) / (s.vh * .4)); b.p = Tailor.slow ? Math.round(p * 100) / 100 : Math.round(p * 1000) / 1000;
+      }
+    },
+    write() {
+      for (const b of boards) {
+        if (!b.near || !b.css || b.p === b.was) continue;
+        const d = Tailor.slow ? 1 : Math.min(devicePixelRatio || 1, Tailor.fine ? 1.5 : 2), w = Math.round(b.css * d);
+        if (w !== b.w) { b.w = b.canvas.width = b.canvas.height = w; b.tex = face(b.kind, Math.round(w / 1.28)); }
+        b.was = b.p; draw(b, b.p);
+      }
+    },
+  });
+})();
+</script>
+</section>
+<!-- /section:makers -->
+</div>
+<div class="pair on-sand">
+<!-- section:buyers --><section id="buyers" data-section="buyers" class="sec">
+<style>
+#buyers{position:relative;background:var(--sand);color:var(--ink);padding-bottom:0}
+#buyers .shore{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#buyers .shore canvas,#buyers .sea,#buyers .deep,#buyers .glint{position:absolute;left:0;top:0;display:block}
+#buyers .sea{width:100%;height:100%}
+#buyers .deep{top:219px;width:100%;height:100%;overflow:hidden;background:linear-gradient(var(--water),#93B5B0 620px)}
+#buyers .shore .bank{top:auto;bottom:0}
+.js #buyers .low{display:none}
+#buyers .low{position:absolute;left:0;bottom:44px;width:100%;height:110px}
+.live #buyers :is(.sea,.film,.edge,.glint,.bank){will-change:transform}
+#buyers .in{position:relative;z-index:1}
+#buyers .by{color:var(--ink);font-size:17px}
+#buyers .ruth{margin:clamp(40px,7svh,72px) 0 0 16.6%;max-width:none}
+#buyers .ruth p{font-size:clamp(35px,5.3vw,82px);line-height:1.06;letter-spacing:-.03em;font-weight:480;max-width:12.6em;text-wrap:balance}
+#buyers .ruth .by{margin-top:22px}
+#buyers .low-end{display:grid;grid-template-columns:minmax(0,1fr) min(46vw,80svh);gap:var(--gap);align-items:center;margin-top:clamp(56px,10svh,104px)}
+#buyers .priya{max-width:none}
+#buyers .priya p{font-size:clamp(25px,2.75vw,42px);line-height:1.2;letter-spacing:-.018em;font-weight:480;max-width:13.5em;text-wrap:pretty}
+#buyers .priya .by{margin-top:18px}
+#buyers .dial{margin:0 calc(var(--side)*-1) 0 0}
+#buyers .dial canvas{display:block;width:100%;aspect-ratio:1/1.38;margin-bottom:-9%}
+#buyers .last{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px var(--gap);margin-top:clamp(28px,5svh,48px);padding-bottom:266px;font-size:clamp(18px,1.5vw,21px);line-height:1.4}
+#buyers .last q{quotes:none;font-weight:600}
+@media(max-width:760px) and (min-aspect-ratio:0/1){
+ #buyers .ruth{margin-left:0}
+ #buyers .low-end{grid-template-columns:1fr;gap:24px}
+ #buyers .dial{margin-left:8%}
+ #buyers .last{flex-direction:column;padding-bottom:228px}
+}
+@media(max-height:500px) and (min-aspect-ratio:1/1){
+ #buyers .ruth p{font-size:40px}
+ #buyers .low-end{grid-template-columns:minmax(0,1fr) 40vw;margin-top:48px}
+ #buyers .last{padding-bottom:262px}
+}
+</style>
+<div class="shore" aria-hidden="true">
+<svg class="low" viewBox="0 0 1440 110" preserveAspectRatio="none"><path d="M0 34Q180 2 390 26T760 20T1120 30T1440 12V84Q1250 104 1010 88T560 96T0 84Z" fill="#A9C4BE" stroke="#EEF1EA" stroke-width="2"/></svg>
+<canvas class="sandbed"></canvas>
+<div class="sea" hidden><canvas class="film"></canvas><canvas class="edge"></canvas><div class="deep"><canvas class="glint"></canvas></div></div>
+<canvas class="bank"></canvas>
+</div>
+<div class="in">
+<h2 data-copy="buyers.title" data-keep>4.9 average from 212 reviews</h2>
+<blockquote class="quote ruth"><p data-copy="buyers.ruth" data-keep>“I swim at Tankerton every morning. I stopped checking the app.”</p><cite class="by" data-copy="buyers.ruth_by" data-keep>Ruth O., Tankerton</cite></blockquote>
+<div class="low-end">
+<div>
+<blockquote class="quote priya"><p data-copy="buyers.priya" data-keep>“The Neap dial is the colour of the beach at low tide in August. That’s why I bought it.”</p><cite class="by" data-copy="buyers.priya_by" data-keep>Priya M., Leigh-on-Sea</cite></blockquote>
+</div>
+<div class="dial" data-keep><canvas role="img" aria-label="Drawing of the Neap dial in a bog oak case, its hand near low water" data-copy-aria-label="buyers.dial_alt"></canvas></div>
+</div>
+<div class="last">
+<p data-copy="buyers.press" data-keep><q>“a clock that tells you when, not what time”</q>, Slipway, a fictional sailing quarterly, spring issue</p>
+<p data-copy="buyers.sent" data-keep>3,400 clocks sent since 2019; 41 countries</p>
+</div>
+</div>
+<script>
+(() => {
+  const sec = document.getElementById('buyers'), $ = q => sec.querySelector(q), { al, lin, rnd, ss, mix, clamp, TAU } = Ebb;
+  const sea = $('.sea'), film = $('.film'), edge = $('.edge'), glint = $('.glint'), bed = $('.sandbed'), bank = $('.bank'), dial = $('.dial canvas');
+  const EH = 220, BASE = 118, WATER = '#A9C4BE', SAND = '#D9C19A', WET = '#8F7345', PALE = '#F0E2C4';
+  Tailor.join(sec, 'rise', { from: 'var(--tar)' });
+  const clock = Ebb.clock(dial, { case: 'bog', dial: 'neap', x: .63, y: .43, r: .485 });
+  let W = 0, H = 0, fresh = true, near = false, T = 0, p = 0, wasP = -1, y1 = 0, slack = 0, small = false, slow = false, words = [];
+
+  const size = (c, w, h) => { const d = slow ? 1 : Math.min(devicePixelRatio || 1, 1.5); c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.width = w + 'px'; c.style.height = h + 'px'; const g = c.getContext('2d'); g.scale(d, d); g.lineCap = g.lineJoin = 'round'; return g; };
+
+  // where the lines of text are, in the section's own points: ripples and glints stop short of them
+  const clear = (x0, ya, x1, yb, m) => words.every(k => x1 + m < k[0] || x0 - m > k[2] || yb + m * .6 < k[1] || ya - m * .6 > k[3]);
+  const findWords = () => { const o = sec.getBoundingClientRect(), z = W / o.width, r = document.createRange(); words = []; for (const e of sec.querySelectorAll('[data-keep]:not(.dial)')) { r.selectNodeContents(e); for (const b of r.getClientRects()) words.push([(b.left - o.left) * z, (b.top - o.top) * z, (b.right - o.left) * z, (b.bottom - o.top) * z]); } };
+
+  // the lip of a spent wave: round lobes running up the sand, meeting in soft points
+  const lip = (n, len, amp) => x => { const u = x / len + n, i = Math.floor(u), a = amp * (.45 + .55 * rnd(i + n * 9)); return BASE - a * Math.pow(Math.sin((u - i) * Math.PI), .8) + 13 * Math.sin(x / len * 1.3 + n * 2); };
+  const trace = (g, f, w, dy = 0) => { g.beginPath(); for (let x = -4; x <= w + 4; x += 4) g.lineTo(x, f(x) + dy); };
+  const lace = (g, f, w, dy, seed, a, lw) => { g.strokeStyle = `rgba(250,252,248,${a})`; g.lineWidth = lw; g.beginPath(); let on = false; for (let x = 0; x <= w; x += 5) { const k = Math.sin(x * .031 + seed) + Math.sin(x * .013 + seed * 3) > -.35, y = f(x) + dy + Math.sin(x * .09 + seed) * 2; if (k && on) g.lineTo(x, y); else g.moveTo(x, y); on = k; } g.stroke(); };
+
+  function drawEdge() {
+    const w = W + slack * 2, len = small ? 170 : 330, A = small ? 34 : 52;
+    let g = size(film, w, EH), f = lip(3, len * 1.24, A); const f0 = x => f(x) - 24;
+    for (const [lw, a] of [[74, .07], [48, .09], [24, .12]]) { trace(g, f0, w); g.strokeStyle = al(WET, a); g.lineWidth = lw; g.stroke(); }
+    trace(g, f0, w); g.lineTo(w, EH); g.lineTo(0, EH); g.fillStyle = al('#B9CDBF', .72); g.fill(); lace(g, f0, w, 0, 2, .8, 2); lace(g, f0, w, 9, 5, .35, 1.2);
+    g = size(edge, w, EH); f = lip(8, len, A * .8);
+    trace(g, f, w, 7); g.strokeStyle = al('#4F7674', .16); g.lineWidth = 9; g.stroke();
+    trace(g, f, w); g.lineTo(w, EH); g.lineTo(0, EH); g.fillStyle = lin(g, 0, BASE - 50, 0, EH - 20, [0, al(WATER, .82)], [1, WATER]); g.fill();
+    lace(g, f, w, 0, 1, .95, 3); lace(g, f, w, 12, 7, .6, 1.6); lace(g, f, w, 27, 4, .4, 1.2);
+    for (const c of [film, edge]) c.style.left = -slack + 'px';
+    // light on the water, still while the edge passes over it
+    const tw = 960, th = 720, top = 219; g = size(glint, W, Math.max(1, H - top));
+    for (let r = 0; r * th < H - top; r++) for (let i = 0; i < 74; i++) {
+      const x0 = tw * rnd(i + 3), y = r * th + 8 + (th - 16) * i / 74, l = 26 + 100 * rnd(i + 60), b = 3 + 5 * rnd(i + 8);
+      g.strokeStyle = i % 3 ? 'rgba(238,246,242,.5)' : 'rgba(62,106,106,.24)'; g.lineWidth = 1.2 + 1.4 * rnd(i + 30);
+      for (let x = x0 - tw; x < W; x += tw) if (clear(x, y - b + top, x + l, y + b + top, 12)) { g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + l * .3, y - b, x + l * .6, y + b, x + l, y - b * .2); g.stroke(); }
+    }
+  }
+
+  // ---- things the tide leaves ----
+  const at = (g, x, y, a, s, fn) => { g.save(); g.translate(x, y); g.rotate(a); g.scale(s, s); fn(g); g.restore(); };
+  const shell = tone => g => { const fan = () => { g.beginPath(); g.moveTo(0, 9); g.bezierCurveTo(-13, 6, -15, -8, -6, -12); g.quadraticCurveTo(0, -15, 6, -12); g.bezierCurveTo(15, -8, 13, 6, 0, 9); }; g.save(); g.translate(2, 3); fan(); g.fillStyle = al('#5B4526', .35); g.fill(); g.restore(); fan(); g.fillStyle = lin(g, -10, -12, 10, 9, [0, '#FBF6EA'], [1, tone]); g.fill(); g.strokeStyle = al('#6E5433', .5); g.lineWidth = .8; for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(0, 8); g.quadraticCurveTo(i * 3.2, 0, i * 3, -12 + Math.abs(i) * 1.5); g.stroke(); } fan(); g.stroke(); };
+  const weed = n => g => { for (const [dx, dy, col] of [[2, 3, al('#5B4526', .3)], [0, 0, '#4B4A2B']]) { g.strokeStyle = g.fillStyle = col; const grow = (x, y, a, l, k) => { const X = x + Math.cos(a) * l, Y = y + Math.sin(a) * l; g.lineWidth = 1.6 + k * 1.3; g.beginPath(); g.moveTo(x + dx, y + dy); g.quadraticCurveTo(x + dx + Math.cos(a + .5) * l * .5, y + dy + Math.sin(a + .5) * l * .5, X + dx, Y + dy); g.stroke(); if (k < 3) { g.beginPath(); g.ellipse(X + dx, Y + dy, 3.1, 2.2, a, 0, TAU); g.fill(); } if (k) { grow(X, Y, a - .38 - rnd(n + k) * .3, l * .78, k - 1); grow(X, Y, a + .34 + rnd(n + k * 3) * .3, l * .8, k - 1); } }; grow(-24, 0, -.1, 17, 3); } };
+  const stone = tone => g => { g.beginPath(); g.ellipse(2, 3, 8, 5.6, 0, 0, TAU); g.fillStyle = al('#5B4526', .35); g.fill(); g.beginPath(); g.ellipse(0, 0, 8, 5.6, 0, 0, TAU); g.fillStyle = lin(g, -6, -6, 6, 6, [0, '#C9CCC4'], [1, tone]); g.fill(); };
+  const cast = g => { g.lineWidth = 2.6; for (const [d, c] of [[1.4, al('#5B4526', .4)], [0, '#C6A976']]) { g.strokeStyle = c; g.beginPath(); for (let i = 0; i < 46; i++) { const a = i * .55, r = 1 + i * .16; g.lineTo(Math.cos(a) * r + Math.sin(i) * 1.2 + d, Math.sin(a) * r * .7 + d); } g.stroke(); } };
+  const print = g => { g.strokeStyle = al('#6E5433', .55); g.lineWidth = 1.9; for (const a of [-.62, 0, .62]) { g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.sin(a) * 13, -Math.cos(a) * 13); g.stroke(); } g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 4); g.stroke(); };
+  const pool = n => g => { const blob = k => { g.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * TAU, r = 1 + .16 * Math.sin(a * 2 + n) + .1 * Math.sin(a * 3 + n * 2); g.lineTo(Math.cos(a) * 92 * r * k, Math.sin(a) * 21 * r * k); } g.closePath(); }; blob(1.2); g.fillStyle = al(WET, .16); g.fill(); blob(1.09); g.fillStyle = al(WET, .2); g.fill(); blob(1); g.fillStyle = lin(g, 0, -22, 0, 22, [0, '#8FAFA8'], [1, '#BFD3CB']); g.fill(); g.strokeStyle = 'rgba(250,252,248,.75)'; g.lineWidth = 1.5; g.stroke(); g.strokeStyle = 'rgba(250,252,248,.6)'; for (const [x, y, l] of [[-46, -4, 40], [6, 5, 46]]) { g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l / 2, y - 4, x + l, y); g.stroke(); } };
+
+  // ripple marks left by the ebb: broken wavy ridges, lit from the top left
+  const ridges = (g, w, y0, y1, seed, keepOff) => {
+    const step = small ? 13 : 17;
+    for (let r = 0, y = y0; y < y1; r++, y += step * (.8 + .45 * rnd(r + seed))) for (const [dy, c, lw] of [[0, al('#A98A57', .5), 2.2], [-2.4, al(PALE, .6), 1.6]]) {
+      g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); let on = false;
+      for (let x = -8; x <= w + 8; x += 8) { const Y = y + dy + 7 * Math.sin(x * .011 + r * .33) + 3.4 * Math.sin(x * .037 + r * .9), k = Math.sin(x * .008 + r * .42 + seed) + Math.sin(x * .021 - r * .8) + .5 * Math.sin(y * .006 + x * .003) > .12 && (!keepOff || clear(x, Y, x, Y, 14 + 22 * rnd(r + (x < w / 2 ? 3 : 8)))); if (k && on) g.lineTo(x, Y); else g.moveTo(x, Y); on = k; }
+      g.stroke();
+    }
+  };
+
+  function drawBed() {
+    const g = size(bed, W, H), o = sec.getBoundingClientRect(), f = W / o.width, z = small ? .8 : 1.25;
+    const keep = [...sec.querySelectorAll('[data-keep]')].map(e => { const r = e.getBoundingClientRect(), k = e.classList.contains('dial'); return [(r.left - o.left) * f, (r.top - o.top) * f + (k ? 20 : 0), (r.right - o.left) * f, (r.bottom - o.top) * f]; });
+    const free = (x, y, rx, ry = rx) => x > rx * .3 && x < W - rx * .3 && y > ry + 8 && y < H - (small ? 236 : 280) && keep.every(k => x + rx < k[0] || x - rx > k[2] || y + ry < k[1] || y - ry > k[3]);
+    g.fillStyle = SAND; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 16; i++) at(g, W * rnd(i + 1), H * (i + .5) / 16, -.05, 1, () => { g.scale(1, .2); const R = W * (.25 + .3 * rnd(i + 9)), q = g.createRadialGradient(0, 0, 0, 0, 0, R), c = i % 2 ? PALE : '#BD9D68'; q.addColorStop(0, al(c, .42)); q.addColorStop(1, al(c, 0)); g.fillStyle = q; g.fillRect(-R, -R, R * 2, R * 2); });
+    ridges(g, W, 10, H, 2, true);
+    for (let i = 0; i < W * H / 900; i++) { g.fillStyle = al(rnd(i) > .5 ? '#8F7345' : '#FFF6E0', .4); const q = 1 + rnd(i + 2); g.fillRect(W * rnd(i + 11), H * rnd(i * 1.7 + 5), q, q); }
+    // rills: the last of the water finding its way down to the channel
+    for (let i = 0, n = small ? 4 : 9; i < n; i++) { let x = W * (i + .2 + .6 * rnd(i + 44)) / n; const y0 = H - (small ? 215 : 250) + 40 * rnd(i + 6), y2 = H - 96, d = (rnd(i + 21) - .5) * 60, side = (a, b) => { g.beginPath(); g.moveTo(x, y0); g.bezierCurveTo(x + d, mix(y0, y2, .3), x - d * .6 + a, mix(y0, y2, .7), x + d * .5 + a, y2); g.lineTo(x + d * .5 + b, y2); g.bezierCurveTo(x - d * .6 + b * .5, mix(y0, y2, .7), x + d + 1.5, mix(y0, y2, .3), x + 1, y0); }; side(-8, 11); g.fillStyle = al(WET, .3); g.fill(); side(-4, 7); g.fillStyle = al('#A9C4BE', .85); g.fill(); }
+    // pools first, then what lies about; nothing under a word
+    const put = (n, rx, ry, fn, seed, gap) => { const got = []; for (let i = 0; i < 260 && got.length < n; i++) { const x = W * rnd(i + seed), y = H * rnd(i * 2.3 + seed + 1); if (free(x, y, rx, ry) && taken.every(t => Math.hypot(t[0] - x, (t[1] - y) * 1.6) > t[2] + gap)) { got.push(1); taken.push([x, y, rx]); fn(x, y, i); } } };
+    const taken = [];
+    put(small ? 2 : 4, 116 * z * .8, 34 * z, (x, y, i) => at(g, x, y, -.04, z * .8, pool(i)), 17, 120);
+    // the strand line: weed and shells along the last high water
+    const y0 = keep[2] ? (keep[2][3] + keep[3][1]) / 2 : H * .3;
+    for (let x = 14, i = 0; x < W; x += (small ? 30 : 46) * (.6 + rnd(i)), i++) { const y = y0 + 14 * Math.sin(x * .006 + 1) + (rnd(i + 70) - .5) * 20; if (!free(x, y, 26 * z, 16) || taken.some(t => t[2] > 40 && Math.abs(t[0] - x) < t[2] + 24 && Math.abs(t[1] - y) < 56)) continue; const k = rnd(i + 33); taken.push([x, y, 24]); at(g, x, y, (rnd(i + 5) - .5) * 1.2, z * (.55 + .35 * rnd(i + 2)), k < .56 ? weed(i) : k < .8 ? shell(i % 2 ? '#D9A98C' : '#D8CDB8') : stone('#7F8883')); }
+    put(small ? 4 : 11, 18, 18, (x, y, i) => at(g, x, y, rnd(i) * 6, z * (.7 + .4 * rnd(i + 4)), shell(i % 2 ? '#D9A98C' : '#E4D8C0')), 41, 34);
+    put(small ? 5 : 12, 14, 14, (x, y, i) => at(g, x, y, rnd(i) * 3, z * (.6 + .7 * rnd(i + 4)), stone(i % 2 ? '#7F8883' : '#8E7C64')), 73, 26);
+    put(small ? 5 : 14, 14, 14, (x, y) => at(g, x, y, 0, z, cast), 120, 26);
+    put(small ? 1 : 3, 44, 30, (x, y, i) => at(g, x, y, rnd(i) * 2, z, weed(i)), 160, 40);
+    // a wading bird went down to the water
+    for (let i = 0, n = Math.round(H / 46); i < n; i++) { const u = i / n, x = W * (small ? .9 : .88) - W * .3 * u + Math.sin(u * 8) * W * .05 + (i % 2 ? 7 : -7), y = 50 + (H - 270) * u; if (free(x, y, 16) && taken.every(t => Math.hypot(t[0] - x, t[1] - y) > t[2] + 14)) at(g, x, y, Math.PI + .25 + Math.cos(u * 8) * .3, z * .85, print); }
+  }
+
+  // the near bank, which shows as the channel narrows
+  function drawBank() {
+    const h = 96, g = size(bank, W, h), f = x => 34 + 11 * Math.sin(x * .006 + 1) + 5 * Math.sin(x * .019), path = () => { trace(g, f, W); g.lineTo(W + 4, h); g.lineTo(-4, h); g.closePath(); };
+    trace(g, f, W); g.strokeStyle = 'rgba(250,252,248,.8)'; g.lineWidth = 4; g.stroke();
+    path(); g.fillStyle = SAND; g.fill(); g.save(); g.clip(); ridges(g, W, 52, h + 8, 6); for (const [lw, a] of [[44, .12], [22, .16]]) { trace(g, f, W); g.strokeStyle = al(WET, a); g.lineWidth = lw; g.stroke(); } g.restore();
+  }
+
+  function build() { W = sec.clientWidth; H = sec.offsetHeight; small = W < 700; slack = small ? 60 : 120; y1 = H - (small ? 150 : 172) - BASE; findWords(); drawEdge(); drawBed(); drawBank(); sea.hidden = false; wasP = -1; }
+
+  new ResizeObserver(() => { if (sec.clientWidth !== W || sec.offsetHeight !== H) fresh = true; }).observe(sec);
+  if (document.fonts) document.fonts.ready.then(() => { fresh = true; });
+  Tailor.add({
+    read(s) {
+      const t = Tailor.top(sec), h = sec.offsetHeight; T = t + s.scrollT - s.scroll; near = Tailor.near ? Tailor.near(sec, .6) : t < s.vh * 1.6 && t + h > -s.vh * 1.2;
+      if (slow !== Tailor.slow > 0) { slow = !slow; fresh = true; }
+      // from the block's top a third up the screen, to its foot just short of the screen's foot: dry before the next block starts over it
+      const from = s.vh * .34, to = Math.min(from - 200, s.vh * 1.05 - h);
+      p = Tailor.still() ? 1 : clamp((from - T) / (from - to)); if (Tailor.slow) p = Math.round(p * 100) / 100;
+    },
+    write() {
+      if (!near) return;
+      if (fresh) { fresh = false; build(); }
+      clock.draw(.5 * p);
+      if (Math.abs(p - wasP) < .0002) return; wasP = p;
+      const y = mix(-EH, y1, p), x = slack * .9 * Math.sin(p * 7);
+      sea.style.transform = `translateY(${y.toFixed(1)}px)`; glint.style.transform = `translateY(${(-y).toFixed(1)}px)`;
+      film.style.transform = `translate(${x.toFixed(1)}px,${(9 * Math.sin(p * 19)).toFixed(1)}px)`; edge.style.transform = `translateX(${(-x).toFixed(1)}px)`;
+      bank.style.transform = `translateY(${(100 * (1 - ss(.72, 1, p))).toFixed(1)}%)`;
+    },
+  });
+})();
+</script>
+</section>
+<!-- /section:buyers -->
+<!-- section:choose --><section id="choose" class="choose" data-section="choose">
+<style>
+.choose{--in:24px;--case:#B98A55;--face:#EEF1EA;background:var(--ground);border-top:1px solid color-mix(in srgb,var(--sand) 72%,var(--ink))}
+.choose [hidden]{display:none!important}
+.ch{display:grid;grid-template-columns:minmax(0,52fr) minmax(0,48fr);column-gap:var(--gap);padding:var(--in) max(var(--side),env(safe-area-inset-right)) var(--pad) 0}
+.ch-top{display:contents}.ch-head,.ch-parts,.ch-extras,.ch-rec{grid-column:2;min-width:0}
+.ch-head{padding-top:clamp(20px,6svh,60px)}.ch-head .text{margin-top:16px;color:var(--ink-2)}
+/* the clock on its wall, held beside the form */
+.ch-pic{grid-column:1;grid-row:1/span 5;align-self:start;position:sticky;top:calc(var(--nav) + var(--in));height:calc(100svh - var(--nav) - var(--in)*2);min-height:280px;overflow:hidden;background:var(--tar);color:var(--on-tar);border-radius:0 var(--box) var(--box) 0}
+.ch-pic canvas,.ch-pic img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ch-pic img{object-fit:cover;object-position:100% 50%}
+.ch-pic canvas{pointer-events:none}
+.ch-line{position:absolute;left:0;top:0;width:100%;height:2px;margin-top:-1px;background:var(--on-tar);opacity:0;pointer-events:none}
+.ch-cap{position:absolute;left:max(28px,env(safe-area-inset-left));right:28px;bottom:22px;display:flex;align-items:end;justify-content:space-between;gap:6px 24px}
+.ch-now{display:none}.js .ch-now{display:block}
+.ch-now b{display:block;font-size:var(--t-h3);font-weight:620;line-height:1.2;letter-spacing:-.015em}
+.ch-drawn{font-size:15px;line-height:1.3;white-space:nowrap}
+/* the choices */
+.choose fieldset{border:0;padding:0;margin:clamp(30px,5svh,44px) 0 0;min-width:0}
+.choose legend{padding:0 0 10px;font-size:var(--t-h3);font-weight:620;font-variation-settings:"FLAR" 100,"VOLM" 100;letter-spacing:-.015em;line-height:1.15}
+.pickrow{--l:14px;position:relative;min-height:72px;padding:8px 14px 8px calc(var(--l) + 34px);border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent);transition:background-color 150ms ease}
+.pickrow input{appearance:none;-webkit-appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pickrow input::before{content:"";box-sizing:border-box;position:absolute;left:var(--l);top:50%;width:22px;height:22px;margin-top:-11px;border:1.5px solid var(--ink-2);border-radius:50%;background:var(--ground);transition:border-width 160ms var(--ease-ui)}
+.pickrow input:checked::before{border:7px solid var(--accent);background:var(--surface)}
+.pickrow [type=checkbox]::before{border-radius:var(--box)}
+.pickrow [type=checkbox]:checked::before{border-width:1.5px;border-color:var(--accent);background:var(--accent)}
+.pickrow [type=checkbox]:checked::after{content:"";position:absolute;left:calc(var(--l) + 8px);top:50%;width:6px;height:12px;margin-top:-8px;border:solid var(--on-accent);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.pickrow:last-of-type{border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.pickrow:has(input:checked){background:var(--surface)}
+.pickrow .t{flex:1;min-width:0;line-height:1.35}.pickrow .t b{display:block;font-weight:620;font-size:19px}.pickrow .t span{display:block;font-size:16px;color:var(--ink-2)}
+.pickrow .p{font-weight:620;font-size:19px}
+.pickrow input:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.sw{flex:none;width:56px;height:56px;border-radius:var(--box);overflow:hidden;background:radial-gradient(circle at 100% 100%,var(--face) 81%,var(--case) 83% 97%,var(--tar) 99%)}
+.sw:has(svg){background:none}.sw svg{display:block;width:100%;height:100%;background:var(--tar)}
+.ch-harbour{display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:14px 16px;padding:16px 14px 20px;background:var(--surface)}
+.ch-harbour .small{grid-column:1/-1}
+.choose .field input{background:var(--ground)}
+.ch-else{margin-top:12px;font-size:16px}
+/* the record */
+.ch-rec{margin-top:clamp(36px,6svh,56px);padding:clamp(22px,2.4vw,34px);background:var(--surface);border-radius:var(--box)}
+.ch-rec dl{display:none;margin:14px 0 0}.js .ch-rec dl{display:block}
+.ch-rec dl div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.ch-rec dt{min-width:0;overflow-wrap:anywhere}.ch-rec dt small{display:block;font-size:15px;color:var(--ink-2)}
+.ch-rec dd{margin:0;flex:none;font-weight:600}.ch-rec dd[data-copy="choose.rec_dial_price"]{font-weight:400;color:var(--ink-2)}
+.ch-rec dl .sum{align-items:baseline;border-top:2px solid var(--ink);padding:14px 0 0;font-size:var(--t-h3);font-weight:620}
+.ch-rec .sum dd{font-size:clamp(30px,2.8vw,40px);font-weight:620;letter-spacing:-.02em;line-height:1.1}
+.ch-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+html:not(.js) .js-only{display:none!important}
+.ch-rec .after{margin-top:14px;font-size:16px}
+.ch-stat{margin-top:12px;font-size:16px;font-weight:600}.ch-stat:empty{display:none}
+.ch-out{margin-top:14px}.ch-out textarea{min-height:240px;font-size:16px}
+.ch-terms{list-style:none;padding:0;margin:22px 0 0;font-size:16px;color:var(--ink-2)}
+.ch-terms li{padding:9px 0;border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+/* an amount rolls in its mask: up for more, down for less */
+.roll{position:relative;display:inline-block;overflow:hidden;overflow:clip;vertical-align:bottom;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.roll span{display:block}.roll span+span{position:absolute;right:0;top:0}
+.ch-bar{display:none}
+.live .ch-harbour,.live .ch-rec dl div{transition:opacity 220ms var(--ease-ui),translate 220ms var(--ease-ui)}
+@starting-style{.live .ch-harbour,.live .ch-rec dl div{opacity:0;translate:0 -6px}}
+@media(max-width:1199px){.ch{grid-template-columns:minmax(0,46fr) minmax(0,54fr)}.ch-cap{flex-direction:column;align-items:start}}
+/* upright phones and tablets: clock on top while case and dial are chosen, then it lets go */
+@media(max-width:899px) and (max-aspect-ratio:1/1){
+ .ch{--pic:max(200px,calc(38svh - var(--nav)));display:block;padding:0 0 56px}
+ .ch-top{display:block}.ch-head,.ch-parts,.ch-extras{margin:0 var(--side)}
+ .ch-head{padding:44px 0 22px}.ch-head .text{margin-top:12px;font-size:17px}
+ .ch-pic{top:var(--nav);height:var(--pic);min-height:0;border-radius:0;z-index:2}
+ .choose fieldset{margin-top:26px}
+ .pickrow{--l:10px;gap:12px;min-height:66px;padding:6px 10px 6px 44px}.sw{width:50px;height:50px}.pickrow .t b,.pickrow .p{font-size:18px}
+ .ch-cap{left:12px;right:auto;bottom:10px}.js .ch-now{display:none}.ch-drawn{white-space:normal;width:min-content;font-size:14px;line-height:1.2}
+ .ch-harbour{grid-template-columns:1fr;padding:14px 10px 18px}
+ .choose input,.choose textarea{scroll-margin:calc(var(--pic) + 20px) 0 110px}
+ .choose .ch-extras input{scroll-margin-top:24px}
+ .ch-rec{padding:26px var(--side);border-radius:0}
+ .ch-act .btn{flex:1 1 200px}
+ .ch-bar{display:flex;position:fixed;z-index:3;left:0;right:0;bottom:0;align-items:center;justify-content:space-between;gap:16px;padding:9px var(--side) max(9px,env(safe-area-inset-bottom));background:var(--tar);color:var(--on-tar);visibility:hidden;transform:translateY(100%);transition:transform 220ms var(--ease-ui),visibility 0s 220ms}
+ .ch-bar.is-on{visibility:visible;transform:none;transition-delay:0s}
+ .ch-bar p{line-height:1.15;font-size:15px}.ch-bar .roll{display:block;width:max-content;font-size:24px;font-weight:620}
+ .ch-bar .btn{min-height:48px;padding:0 20px;font-size:17px}
+}
+/* a phone on its side: the same two halves, the clock full height */
+@media(max-height:500px) and (min-aspect-ratio:1/1){
+ .choose{--in:0px}.ch{grid-template-columns:minmax(0,40fr) minmax(0,60fr);column-gap:24px}.ch-pic{border-radius:0}
+ .ch-cap{left:max(12px,env(safe-area-inset-left));right:12px;bottom:8px;flex-direction:row;align-items:end;gap:10px;font-size:15px;line-height:1.25}
+ .ch-now b{font-size:16px}.ch-drawn{white-space:normal;width:min-content;font-size:13px;line-height:1.2;text-align:right}
+ .pickrow{min-height:60px}.sw{width:46px;height:46px}
+}
+@media(prefers-reduced-motion:reduce){.pickrow,.pickrow input::before,.ch-bar{transition:none!important}}
+</style>
+<form class="ch" action="mailto:hello@ebbwright.example" method="post" enctype="text/plain" autocomplete="off">
+<div class="ch-head"><h2 data-copy="choose.title">Choose your clock</h2><p class="text" data-copy="choose.spec">28&nbsp;cm dial, one brass hand, silent sweep movement, one AA battery (about 14&nbsp;months)</p></div>
+<div class="ch-top">
+<div class="ch-pic">
+<canvas role="img" aria-label="Drawing of the clock you have chosen on a tarred shed wall, its one hand at high water" data-copy-aria-label="choose.picture"></canvas><i class="ch-line" aria-hidden="true"></i>
+<noscript><img src="assets/tide-wide.jpg" width="1600" height="900" alt="Drawing of the oak clock with the Slack dial on a tarred shed wall, its one hand at the top" data-copy-alt="choose.still_alt"></noscript>
+<div class="ch-cap"><p class="ch-now"><b data-check-skip data-copy="choose.now">Oak case, Slack dial</b><span data-copy="choose.now_total">Total with delivery</span> <strong class="roll" data-r="total" data-check-skip><span data-copy="choose.now_amount">£253</span></strong></p><p class="ch-drawn" data-copy="choose.drawn">Drawn, not photographed</p></div>
+</div>
+<div class="ch-parts">
+<fieldset><legend data-copy="choose.case_label">Case</legend>
+<label class="opt pickrow"><input type="radio" name="case" value="oak" data-price="245" checked><i class="sw" aria-hidden="true" data-check-skip style="--case:#B98A55"></i><span class="t"><b data-copy="choose.oak">Oak</b><span data-copy="choose.oak_wood">English oak, oiled</span></span><span class="p" data-copy="choose.oak_price">£245</span></label>
+<label class="opt pickrow"><input type="radio" name="case" value="ash" data-price="245"><i class="sw" aria-hidden="true" data-check-skip style="--case:#D8CDB8"></i><span class="t"><b data-copy="choose.ash">Ash</b><span data-copy="choose.ash_wood">English ash, limed</span></span><span class="p" data-copy="choose.ash_price">£245</span></label>
+<label class="opt pickrow"><input type="radio" name="case" value="bog" data-price="395"><i class="sw" aria-hidden="true" data-check-skip style="--case:#3A322C"></i><span class="t"><b data-copy="choose.bog">Bog oak</b><span data-copy="choose.bog_wood">4,000-year-old fen oak, waxed</span><span data-copy="choose.bog_batch">Made in batches of 12; each case is numbered</span></span><span class="p" data-copy="choose.bog_price">£395</span></label>
+</fieldset>
+<fieldset><legend data-copy="choose.dial_label">Dial</legend>
+<label class="opt pickrow"><input type="radio" name="dial" value="slack" checked><i class="sw" aria-hidden="true" data-check-skip></i><span class="t"><b data-copy="choose.slack">Slack</b><span data-copy="choose.slack_look">Pale chalk white, ink-blue hand marks</span></span></label>
+<label class="opt pickrow"><input type="radio" name="dial" value="spring"><i class="sw" aria-hidden="true" data-check-skip style="--face:#1F5A55"></i><span class="t"><b data-copy="choose.spring">Spring</b><span data-copy="choose.spring_look">Deep sea green, cream marks</span></span></label>
+<label class="opt pickrow"><input type="radio" name="dial" value="neap"><i class="sw" aria-hidden="true" data-check-skip style="--face:#D9C19A"></i><span class="t"><b data-copy="choose.neap">Neap</b><span data-copy="choose.neap_look">Warm sand, charcoal marks</span></span></label>
+</fieldset>
+</div>
+</div>
+<div class="ch-extras">
+<fieldset><legend data-copy="choose.extras_label">Extras</legend>
+<label class="opt pickrow"><input type="checkbox" name="harbour" value="yes" data-price="30"><span class="t"><b data-copy="choose.harbour">Your harbour on the back plate</b><span data-copy="choose.harbour_what">Engraved with the name and coordinates of your harbour</span></span><span class="p" data-copy="choose.harbour_price">£30</span></label>
+<div class="ch-harbour">
+<div class="field"><label for="ch-name" data-copy="choose.name_label">Harbour name</label><input id="ch-name" name="harbour-name" type="text" maxlength="60" autocomplete="off" autocapitalize="words" enterkeyhint="done" aria-describedby="ch-name-err"><p class="err" id="ch-name-err"></p></div>
+<div class="field"><label for="ch-at" data-copy="choose.at_label">Coordinates (optional)</label><input id="ch-at" name="coordinates" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"></div>
+<p class="small" data-copy="choose.harbour_returns">We take back unengraved clocks only, so check the spelling before you send it.</p>
+</div>
+<label class="opt pickrow"><input type="checkbox" name="wrap" value="yes" data-price="6"><span class="t"><b data-copy="choose.wrap">Gift wrap</b><span data-copy="choose.wrap_what">In sailcloth</span></span><span class="p" data-copy="choose.wrap_price">£6</span></label>
+</fieldset>
+<fieldset><legend data-copy="choose.delivery_label">Delivery</legend>
+<label class="opt pickrow"><input type="radio" name="delivery" value="uk" data-price="8" data-free-over="300" checked><span class="t"><b data-copy="choose.uk">UK</b><span data-copy="choose.uk_free">Free over £300</span></span><span class="p" data-copy="choose.uk_price">£8</span></label>
+<label class="opt pickrow"><input type="radio" name="delivery" value="eu" data-price="22"><span class="t"><b data-copy="choose.eu">EU</b></span><span class="p" data-copy="choose.eu_price">£22</span></label>
+<p class="ch-else"><span data-copy="choose.elsewhere">Somewhere else?</span> <a class="link" href="#ask" data-copy="choose.elsewhere_link">Ask us about delivery</a></p>
+</fieldset>
+</div>
+<div class="ch-rec">
+<h3 class="js-only" data-copy="choose.record_title">What you have chosen</h3>
+<dl>
+<div><dt data-r="case" data-check-skip data-copy="choose.rec_case">Oak case</dt><dd><span class="roll" data-r="case-price" data-check-skip><span data-copy="choose.rec_case_price">£245</span></span></dd></div>
+<div><dt data-r="dial" data-check-skip data-copy="choose.rec_dial">Slack dial</dt><dd data-copy="choose.rec_dial_price">in the price</dd></div>
+<div data-row="harbour" hidden><dt><span data-copy="choose.rec_harbour">Your harbour on the back plate</span><small data-r="harbour" data-check-skip></small></dt><dd data-copy="choose.rec_harbour_price">£30</dd></div>
+<div data-row="wrap" hidden><dt data-copy="choose.rec_wrap">Gift wrap, in sailcloth</dt><dd data-copy="choose.rec_wrap_price">£6</dd></div>
+<div><dt data-r="delivery" data-check-skip data-copy="choose.rec_delivery">UK delivery</dt><dd><span class="roll" data-r="delivery-price" data-check-skip><span data-copy="choose.rec_delivery_price">£8</span></span></dd></div>
+<div class="sum"><dt data-copy="choose.rec_total">Total</dt><dd><span class="roll" data-r="total" data-check-skip><span data-copy="choose.rec_total_price">£253</span></span></dd></div>
+</dl>
+<div class="ch-act"><button class="btn" type="submit" data-copy="choose.email">Email this order</button><button class="btn quiet js-only" type="button" data-copy-order data-copy="choose.copy">Copy the order</button></div>
+<p class="ch-stat" role="status"></p>
+<div class="field ch-out" hidden><label for="ch-text" data-copy="choose.text_label">Your order as text</label><textarea id="ch-text" readonly></textarea></div>
+<p class="after js-only" data-copy="choose.after">This opens your email with your choices written in. Nothing is paid yet.</p>
+<p class="after"><span data-copy="choose.by_hand">Or write to</span> <a class="link" href="mailto:hello@ebbwright.example" data-copy="choose.address">hello@ebbwright.example</a></p>
+<noscript><p class="after"><span data-copy="choose.by_phone">Or call</span> <a class="link" href="tel:01632960418" data-copy="choose.phone">01632 960418</a></p></noscript>
+<ul class="ch-terms"><li data-copy="choose.made">Made to order, ships in 10 working days.</li><li data-copy="choose.guarantee">5 years on the movement</li><li data-copy="choose.returns">Returns within 30 days, unengraved clocks only</li></ul>
+<p class="sr" role="status" data-say data-check-skip></p>
+</div>
+<div class="ch-bar js-only"><p><span data-copy="choose.bar_total">Total with delivery</span><strong class="roll" data-r="total" data-check-skip><span data-copy="choose.bar_amount">£253</span></strong></p><button class="btn" type="submit" data-copy="choose.bar_email">Email this order</button></div>
+</form>
+<script type="application/json" data-copy-json="choose.words">{"case":{"oak":"Oak case","ash":"Ash case","bog":"Bog oak case"},"dial":{"slack":"Slack dial","spring":"Spring dial","neap":"Neap dial"},"delivery":{"uk":"UK delivery","eu":"EU delivery"},"included":"in the price","free":"Free","total":"Total","harbour":"Your harbour on the back plate","name":"Harbour name","at":"Coordinates","wrap":"Gift wrap, in sailcloth","name_missing":"Enter the name of your harbour","opened":"Your email app should open with your choices written in. If it doesn’t, copy the order.","copied":"Copied","select":"Select the text below and copy it.","subject":"My clock","hello":"Hello Ebbwright,","intro":"I would like this clock:","yours":["My name:","Delivery address:","Phone number:"]}</script>
+<script>
+(() => {
+  const sec = document.querySelector('[data-section="choose"]'), $ = q => sec.querySelector(q), $$ = q => [...sec.querySelectorAll(q)];
+  const W = JSON.parse($('script[data-copy-json="choose.words"]').textContent), form = $('form'), pic = $('.ch-pic'), rec = $('.ch-rec'), bar = $('.ch-bar'), line = $('.ch-line');
+  const el = n => form.elements[n], checked = n => $(`input[name="${n}"]:checked`), gbp = n => '£' + n;
+  const name = $('#ch-name'), at = $('#ch-at'), err = $('#ch-name-err'), stat = $('.ch-stat'), out = $('.ch-out'), text = $('#ch-text'), say = $('[data-say]');
+  Tailor.join(sec, 'cover', { dark: .3, edge: true });
+
+  // ---- the sum. Everything on show is redrawn from this one reading of the form.
+  function order() {
+    const c = checked('case'), d = checked('dial'), to = checked('delivery'), harbour = el('harbour').checked, wrap = el('wrap').checked;
+    const clock = +c.dataset.price, goods = clock + (harbour ? +el('harbour').dataset.price : 0) + (wrap ? +el('wrap').dataset.price : 0);
+    const post = to.dataset.freeOver && goods > +to.dataset.freeOver ? 0 : +to.dataset.price;
+    return { case: c.value, dial: d.value, to: to.value, harbour, wrap, clock, post, total: goods + post, name: name.value.trim(), at: at.value.trim() };
+  }
+  const written = o => [W.hello, '', W.intro, '', `${W.case[o.case]}: ${gbp(o.clock)}`, `${W.dial[o.dial]}: ${W.included}`,
+    ...(o.harbour ? [`${W.harbour}: ${gbp(el('harbour').dataset.price)}`, `  ${W.name}: ${o.name}`, ...(o.at ? [`  ${W.at}: ${o.at}`] : [])] : []),
+    ...(o.wrap ? [`${W.wrap}: ${gbp(el('wrap').dataset.price)}`] : []),
+    `${W.delivery[o.to]}: ${o.post ? gbp(o.post) : W.free}`, `${W.total}: ${gbp(o.total)}`, '', ...W.yours].join('\n');
+
+  // An amount swaps once in its mask; it never counts through figures in between.
+  function roll(box, value, up) {
+    const now = box.lastElementChild; if (now.textContent === value) return;
+    for (const s of [...box.children]) { s.getAnimations().forEach(a => a.cancel()); if (s !== now) s.remove(); }
+    if (Tailor.still() || !box.offsetParent) { now.textContent = value; return; }
+    const next = now.cloneNode(); next.textContent = value; box.prepend(next); now.setAttribute('aria-hidden', 'true');   // the new one in the flow, the old one over it
+    const t = { duration: 420, delay: 90, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'both' }, y = up ? 105 : -105;
+    now.animate([{ transform: 'none' }, { transform: `translateY(${-y}%)` }], t);
+    next.animate([{ transform: `translateY(${y}%)` }, { transform: 'none' }], t).finished.then(a => { now.remove(); a.cancel(); }, () => {});
+  }
+  let last = null, sayT = 0;
+  function show() {
+    const o = order(), up = !last || o.total >= last.total, put = (q, v) => { const e = $(`[data-r="${q}"]`); if (e.textContent !== v) e.textContent = v; };
+    put('case', W.case[o.case]); put('dial', W.dial[o.dial]); put('delivery', W.delivery[o.to]); put('harbour', [o.name, o.at].filter(Boolean).join(', '));
+    $('.ch-now b').textContent = `${W.case[o.case]}, ${W.dial[o.dial]}`;
+    $('[data-row="harbour"]').hidden = $('.ch-harbour').hidden = !o.harbour; $('[data-row="wrap"]').hidden = !o.wrap; name.required = o.harbour;
+    roll($('[data-r="case-price"]'), gbp(o.clock), up); roll($('[data-r="delivery-price"]'), o.post ? gbp(o.post) : W.free, !last || o.post >= last.post);
+    for (const b of $$('[data-r="total"]')) roll(b, gbp(o.total), up);
+    text.value = written(o); stat.textContent = '';
+    if (last && (last.total !== o.total || last.case !== o.case || last.dial !== o.dial)) { clearTimeout(sayT); sayT = setTimeout(() => { say.textContent = `${W.case[o.case]}, ${W.dial[o.dial]}. ${W.total} ${gbp(o.total)}`; }, 700); }
+    last = o;
+  }
+  const swatches = () => { for (const i of $$('.ch-parts input')) i.nextElementSibling.innerHTML = Ebb.svg({ ...Ebb.pick, [i.name]: i.value, turn: .25, crop: i.name === 'case' ? [-1.04, -1.04, .56, .56] : [-.93, -.93, .72, .72] }); };
+
+  // ---- sending
+  function complete() {
+    const bad = el('harbour').checked && !name.value.trim(); err.textContent = bad ? W.name_missing : '';
+    bad ? name.setAttribute('aria-invalid', 'true') : name.removeAttribute('aria-invalid'); if (bad) name.focus(); return !bad;
+  }
+  form.noValidate = true;
+  form.addEventListener('submit', e => {
+    e.preventDefault(); if (!complete()) return;
+    const o = order(), body = written(o).replace(/\n/g, '\r\n');
+    location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(`${W.subject}: ${W.case[o.case]}, ${W.dial[o.dial]}`)}&body=${encodeURIComponent(body)}`;
+    stat.textContent = W.opened;
+  });
+  $('[data-copy-order]').addEventListener('click', async () => {
+    if (!complete()) return;
+    let ok = false; try { await navigator.clipboard.writeText(text.value); ok = true; } catch (e) { /* not allowed here: show the text instead */ }
+    out.hidden = ok; stat.textContent = ok ? W.copied : W.select; if (!ok) { text.focus(); text.select(); }
+  });
+  for (const f of [name, at]) f.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); f.blur(); } });
+  form.addEventListener('input', () => { if (name.value.trim() || !el('harbour').checked) { err.textContent = ''; name.removeAttribute('aria-invalid'); } show(); });
+  for (const i of $$('.ch-parts input')) i.addEventListener('change', () => Ebb.choose({ [i.name]: i.value }));
+
+  // ---- the clock: wall, case and hand on one canvas, painted only when they change. A new choice is uncovered behind one edge that rises like the water.
+  const view = pic.querySelector('canvas'), g = view.getContext('2d'), sheet = () => document.createElement('canvas'), wall = sheet(), next = sheet(), TIME = .6;
+  let run = -1, box = { w: 0, h: 0 }, d = 0, X = 0, Y = 0, O = 0, fresh = true, stale = true, whole = false, near = false, on = false, wasOn = false, typing = false;
+  const paint = (y = 0) => { const v = Math.round(y * d), h = view.height - v; if (h > 0) g.drawImage(next, 0, v, view.width, h, 0, v, view.width, h); };
+  const rest = () => { run = -1; line.style.opacity = 0; };
+  const again = () => { fresh = true; };
+  new ResizeObserver(e => { const r = e[0].contentRect; if (r.width === box.w && r.height === box.h) return; box = { w: r.width, h: r.height }; again(); }).observe(pic);
+  view.addEventListener('contextrestored', again); document.fonts.load('600 40px Commissioner').then(again, () => {});
+  document.addEventListener('ebb:pick', () => {
+    for (const i of $$('.ch-parts input')) i.checked = i.value === Ebb.pick[i.name];
+    if (run >= 0 && !stale) paint();                            // a new pick ends the running edge and starts its own
+    rest(); stale = true; if (near && whole && !Tailor.still()) run = 0;
+    swatches(); show();
+  });
+  sec.addEventListener('focusin', e => { typing = e.target === name || e.target === at; }); sec.addEventListener('focusout', () => { typing = false; });
+
+  Tailor.add({
+    read(s) {
+      const r = sec.getBoundingClientRect(); near = Tailor.near ? Tailor.near(sec) : Tailor.calm || r.top < s.vh * 1.2 && r.bottom > -s.vh * .2;
+      on = r.top < s.vh * .55 && rec.getBoundingClientRect().top > s.vh + 8 && !typing;
+    },
+    write(s) {
+      if (on !== wasOn) { wasOn = on; bar.classList.toggle('is-on', on); }
+      if (!near || !box.w || !box.h) return;
+      const { w, h } = box, dpr = Tailor.slow ? 1 : Math.min(devicePixelRatio || 1, Tailor.fine ? 1.5 : 1.25);
+      if (fresh || dpr !== d) {
+        const small = w > h * 1.15, foot = small ? 0 : Math.min(96, h * .17);
+        O = Math.min(w * .425, (h - foot) / 2 - Math.max(10, h * .035)); X = w / 2; Y = (h - foot) / 2 + (small ? 0 : h * .012); d = dpr;
+        for (const c of [view, wall, next]) { c.width = Math.max(1, Math.round(w * d)); c.height = Math.max(1, Math.round(h * d)); }
+        Ebb.wall(wall.getContext('2d'), 0, 0, wall.width, wall.height, Math.max(26, h * .078) * d);
+        rest(); fresh = whole = false; stale = true;
+      }
+      if (stale) {
+        const n = next.getContext('2d'), R = O / 1.17 * d; stale = false;
+        n.drawImage(wall, 0, 0); Ebb.body(n, X * d, Y * d, R, Ebb.pick.case, Ebb.pick.dial); Ebb.hand(n, X * d, Y * d, R, 0);
+        if (run < 0) { paint(); whole = true; }
+      }
+      if (run < 0) return;
+      run = Tailor.still() ? 1 : Math.min(1, run + s.dt / TIME); if (run >= 1) { rest(); paint(); return; }
+      const y = Math.round(Y + O - 2 * O * Ebb.ss(0, 1, run)), dy = y - Y; paint(y);
+      line.style.transform = `translate(${(X - box.w / 2).toFixed(1)}px,${y}px) scaleX(${(2 * Math.sqrt(Math.max(0, O * O - dy * dy)) / box.w).toFixed(4)})`; line.style.opacity = (.8 * (1 - Ebb.ss(.8, 1, run))).toFixed(2);
+    },
+  });
+  for (const i of $$('.ch-parts input')) i.checked = i.value === Ebb.pick[i.name];
+  swatches(); show();
+})();
+</script>
+</section>
+<!-- /section:choose -->
+</div>
+<!-- section:ask --><section id="ask" data-section="ask" aria-labelledby="ask-h">
+<style>
+#ask{position:relative;background:var(--ground)}
+#ask .sec{padding-bottom:clamp(28px,5svh,56px)}
+#ask .faq{display:grid;grid-template-columns:1fr 1.3fr 1fr;position:relative;margin-top:clamp(32px,5svh,56px);padding-top:2px}
+#ask .faq::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--ink);transform:scaleX(var(--drawn,1));transform-origin:0 50%}
+#ask .faq>div{padding:22px var(--gap) 0 0}
+#ask .faq>div+div{padding-left:clamp(20px,2.4vw,36px);border-left:1px solid color-mix(in srgb,var(--ink) 26%,transparent)}
+#ask .faq p{margin-top:10px;font-size:var(--t-lead);line-height:1.4;max-width:21em;text-wrap:pretty}
+#ask .talk{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:var(--gap);margin-top:clamp(56px,9svh,96px);align-items:stretch}
+#ask form{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;align-content:start}
+#ask form>.wide{grid-column:1/-1}
+#ask select{appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2317262C' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+#ask .go{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+#ask .go .small{flex:1 1 15em;max-width:26em;color:var(--ink-2)}
+#ask .opened p{padding:14px 18px;margin-bottom:14px;background:var(--water);border-radius:var(--box);font-size:17px}
+#ask .out{margin-top:16px}
+#ask [hidden]{display:none}
+/* the workshop's board: one tarred plank for each way to reach them */
+#ask .board{display:flex;flex-direction:column;background:none}
+#ask .board>div{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:var(--tar);padding:16px clamp(20px,2.4vw,36px)}
+#ask .board>div:first-child{border-radius:var(--box) var(--box) 0 0}#ask .board>div:last-child{border-radius:0 0 var(--box) var(--box)}
+#ask .board>div+div{border-top:3px solid #0E1517;box-shadow:inset 0 1px #34454B}
+#ask .board h3{font-size:var(--t-small);font-weight:600;letter-spacing:0;line-height:1.4;font-variation-settings:normal}
+#ask .board address,#ask .board p{font-style:normal}
+#ask .board a{display:inline-flex;align-items:center;min-height:44px;font-size:clamp(19px,1.75vw,25px);line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere}
+#ask .board .tel{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:2px 0 6px}
+#ask .board .btn{min-height:44px;padding:0 16px;font-size:16px}
+#ask .board .said{font-size:16px;font-weight:600}
+html:not(.js) #ask .copy{display:none}
+#ask .creek{position:relative;height:clamp(250px,64svh,660px)}
+#ask .creek canvas,#ask .creek img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:70% 100%}
+#ask .creek .hand{position:absolute;left:var(--side);top:12%;color:var(--ink);transform:rotate(-5deg);font-size:clamp(28px,3vw,42px)}
+.live #ask .creek .hand{opacity:0;transition:opacity 260ms var(--ease)}
+.live #ask .creek.is-high .hand{opacity:1}
+@media(max-width:760px){
+ #ask .faq{grid-template-columns:1fr}
+ #ask .faq>div,#ask .faq>div+div{padding:18px 0;border-left:0}
+ #ask .faq>div+div{border-top:1px solid color-mix(in srgb,var(--ink) 26%,transparent)}
+ #ask .faq p{margin-top:6px}
+ #ask .talk{grid-template-columns:minmax(0,1fr);margin-top:40px}
+ #ask form{grid-template-columns:minmax(0,1fr)}
+ #ask .go .btn{width:100%}
+ #ask .creek{height:clamp(260px,50svh,440px)}
+}
+</style>
+<div class="sec">
+<h2 id="ask-h" data-copy="ask.title">Ask us before you choose</h2>
+<div class="faq">
+<div><h3 data-copy="ask.time_q">Does it tell the time?</h3><p data-copy="ask.time_a">No. Keep your other clock.</p></div>
+<div><h3 data-copy="ask.outdoors_q">Can I use it outdoors?</h3><p data-copy="ask.outdoors_a">Indoors, or a covered porch. The case is wood.</p></div>
+<div><h3 data-copy="ask.battery_q">Batteries?</h3><p data-copy="ask.battery_a">One AA, about 14 months.</p></div>
+</div>
+<div class="talk">
+<form id="ask-form" action="mailto:hello@ebbwright.example" method="post" enctype="text/plain" aria-labelledby="ask-form-h">
+<h3 class="wide" id="ask-form-h" data-copy="ask.form_title">Write to the workshop</h3>
+<div class="field"><label for="ask-name" data-copy="ask.name">Your name</label><input id="ask-name" name="name" type="text" autocomplete="name" required aria-describedby="ask-name-e"><p class="err" id="ask-name-e"></p></div>
+<div class="field"><label for="ask-email" data-copy="ask.email">Your email</label><input id="ask-email" name="email" type="email" autocomplete="email" required aria-describedby="ask-email-e"><p class="err" id="ask-email-e"></p></div>
+<div class="field wide"><label for="ask-reason" data-copy="ask.reason">What it’s about</label><select id="ask-reason" name="reason"><option data-copy="ask.reason_1">A question before I choose</option><option data-copy="ask.reason_2">Delivery outside the UK and EU</option><option data-copy="ask.reason_3">Visiting the workshop</option><option data-copy="ask.reason_4">Something else</option></select></div>
+<div class="field wide"><label for="ask-message" data-copy="ask.message">Your message</label><textarea id="ask-message" name="message" rows="5" required aria-describedby="ask-message-e"></textarea><p class="err" id="ask-message-e"></p></div>
+<div class="go wide"><button class="btn" type="submit" data-copy="ask.submit">Write the email</button><p class="small" data-copy="ask.hand_off">This opens your own email app with everything written. You press send there.</p></div>
+<div class="opened wide"><div role="status"><p id="ask-opened" hidden data-copy="ask.opened">Look for a new email in your email app. It hasn’t been sent: read it through, then press send. If nothing opened, copy the message and email it to us yourself.</p></div><div class="go"><button class="btn quiet" type="button" id="ask-copy-msg" hidden data-copy="ask.copy_message">Copy the message</button><span class="said" role="status" id="ask-msg-said"></span></div>
+<div class="field out" id="ask-out" hidden><label for="ask-text" data-copy="ask.text_label">Your message as text</label><textarea id="ask-text" rows="8" readonly></textarea></div></div>
+</form>
+<div class="board on-tar">
+<div><h3 data-copy="ask.email_label">Email</h3><a class="link" href="mailto:hello@ebbwright.example" data-copy="ask.email_link" data-copy-href="ask.email_url">hello@ebbwright.example</a></div>
+<div><h3 data-copy="ask.phone_label">Phone</h3><div class="tel"><a class="link" id="ask-tel" href="tel:01632960418" data-copy="ask.phone_link" data-copy-href="ask.phone_url">01632 960418</a><button class="btn quiet copy" type="button" id="ask-copy-tel" data-copy="ask.copy_number">Copy number</button><span class="said" role="status" id="ask-tel-said"></span></div><p data-copy="ask.hours">Tue–Fri, 10am–4pm</p></div>
+<div><h3 data-copy="ask.workshop_label">Workshop</h3><address data-copy="ask.address">Unit 4, Saltings Yard,<br>Whitstable, Kent CT5 1AB</address><p data-copy="ask.visits">Visits by appointment</p></div>
+<div><h3 data-copy="ask.instagram_label">Instagram</h3><p data-copy="ask.instagram">@ebbwright</p></div>
+</div>
+</div>
+</div>
+<div class="creek">
+<canvas role="img" aria-label="A drawing of the creek at high water, with the houseboat afloat" data-copy-aria-label="ask.creek_alt"></canvas>
+<noscript><picture><source media="(max-width:760px)" srcset="assets/ask-creek-phone.jpg" width="390" height="414"><img src="assets/ask-creek-wide.jpg" width="1440" height="568" alt=""></picture></noscript>
+<p class="hand" data-copy="ask.creek_note">high water again</p>
+</div>
+<script type="application/json" data-copy-json="ask.says">{"name":"Enter your name","email":"Enter your email so we can reply","email_bad":"Check your email address: part of it is missing","message":"Write your message","copied":"Copied","selected":"Selected: copy it from here"}</script>
+<script>
+(() => {
+  const sec = document.getElementById('ask'), $ = id => document.getElementById('ask-' + id);
+  const says = JSON.parse(sec.querySelector('script[data-copy-json="ask.says"]').textContent);
+  Tailor.join(sec, 'rise');
+
+  // the form: checked here, written in the visitor's own email app
+  const form = $('form'), fields = ['name', 'email', 'message'].map($), opened = $('opened'), copyMsg = $('copy-msg'), msgSaid = $('msg-said'), out = $('out'), whole = $('text');
+  form.noValidate = true;
+  const fault = f => !f.value.trim() ? says[f.name] : f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim()) ? says.email_bad : '';
+  const show = (f, m) => { $(f.name + '-e').textContent = m; if (m) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); };
+  const text = () => $('message').value.trim() + '\n\n' + $('name').value.trim() + '\n' + $('email').value.trim();
+  const full = () => sec.querySelector('label[for="ask-reason"]').textContent + ': ' + $('reason').value + '\n\n' + text();
+  form.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid')) show(e.target, fault(e.target)); opened.hidden = copyMsg.hidden = out.hidden = true; msgSaid.textContent = ''; });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let first = null; for (const f of fields) { const m = fault(f); show(f, m); if (m && !first) first = f; }
+    opened.hidden = copyMsg.hidden = !!first; out.hidden = true; msgSaid.textContent = '';
+    if (first) { first.focus(); return; }
+    location.href = form.getAttribute('action') + '?subject=' + encodeURIComponent($('reason').value) + '&body=' + encodeURIComponent(text().replace(/\r?\n/g, '\r\n'));
+  });
+
+  // copy, or select the words when the clipboard is refused
+  const timers = new Map();
+  const say = (el, m) => { el.textContent = m; clearTimeout(timers.get(el)); timers.set(el, setTimeout(() => { el.textContent = ''; }, 4000)); };
+  const copy = async (words, said, select) => { try { await navigator.clipboard.writeText(words); say(said, says.copied); } catch { select(); say(said, says.selected); } };
+  $('copy-tel').addEventListener('click', () => { const a = $('tel'); copy(a.textContent, $('tel-said'), () => getSelection().selectAllChildren(a)); });
+  copyMsg.addEventListener('click', () => copy(full(), msgSaid, () => { whole.value = full(); out.hidden = false; whole.focus(); whole.setSelectionRange(0, whole.value.length); }));
+
+  // the rule over the answers draws from the left; the contact board holds still
+  const faq = sec.querySelector('.faq');
+  let ruled = 1, wasRuled = 1;
+  Tailor.add({
+    read(s) { ruled = Tailor.still() ? 1 : Math.round(Tailor.clamp((.85 - faq.getBoundingClientRect().top / s.vh) / .45) * 500) / 500; },
+    write() { if (ruled !== wasRuled) faq.style.setProperty('--drawn', wasRuled = ruled); },
+  });
+
+  // the creek fills from low to high as the page ends, and is full before the last of the scroll
+  const box = sec.querySelector('.creek'), narrow = matchMedia('(max-width: 760px)');
+  const shape = () => narrow.matches ? { hz: .4, hi: .52, lo: .93, gd: .9, px: .07, bx: .6, boatW: .56 } : { hz: .36, hi: .5, lo: .94, gd: .91, px: .08, bx: .68, boatW: .66 };
+  const strip = Ebb.strip(box.querySelector('canvas'), shape());
+  narrow.addEventListener('change', () => strip.set(shape()));
+  let level = 0, near = false, drawn = -1, high = null;
+  Tailor.add({
+    read(s) {
+      const r = box.getBoundingClientRect(), end = document.documentElement.scrollHeight - s.vh;
+      near = Tailor.near ? Tailor.near(box, .4) : r.top < s.vh * 1.4 && r.bottom > -s.vh * .4; if (!near) return;
+      if (Tailor.still()) { level = 1; return; }
+      const top = r.top + s.scrollT, from = top - s.vh + r.height * .3;
+      // starts before the mud is on screen, so the boat is already lifting when it shows; full just before the strip's top meets the bar, or 6% of a screen before the page stops
+      const to = Math.max(from + 60, Math.min(top - s.nav - s.vh * .14, end - s.vh * .06));
+      level = Tailor.clamp((s.scroll - from) / (to - from));
+    },
+    write() {
+      if (!near) return;
+      const step = Tailor.slow ? .01 : narrow.matches ? .004 : .002 /* .002 is about half a pixel of water */, k = level > .999 ? 1 : Math.round(level / step) * step;
+      if (k !== drawn) drawn = k;
+      strip.draw(drawn);
+      const h = drawn > .97; if (h !== high) box.classList.toggle('is-high', high = h);
+    },
+  });
+})();
+</script>
+</section>
+<!-- /section:ask -->
+</main>
+<footer class="foot on-tar">
+<div class="foot-in">
+<p class="logo" data-copy="site.foot_name">Ebbwright</p>
+<address><a href="mailto:hello@ebbwright.example" data-copy="site.foot_email" data-copy-href="site.foot_email_url">hello@ebbwright.example</a><br><a href="tel:01632960418" data-copy="site.foot_phone" data-copy-href="site.foot_phone_url">01632 960418</a><p data-copy="site.foot_address">Unit 4, Saltings Yard,<br>Whitstable, Kent CT5 1AB</p></address>
+<ul><li><a href="#set" data-copy="site.foot_set">Setting it</a></li><li><a href="#drift" data-copy="site.foot_drift">The drift</a></li><li><a href="#makers" data-copy="site.foot_makers">The makers</a></li><li><a href="#buyers" data-copy="site.foot_buyers">Reviews</a></li><li><a href="#choose" data-copy="site.foot_choose">Choose your clock</a></li><li><a href="#ask" data-copy="site.foot_ask">Questions</a></li></ul>
+</div>
+<p class="foot-end" data-copy="site.foot_fictional">A fictional business, made for a Tailor demo.</p>
+</footer>
+<script data-tailor-compare>(function(){if(parent===window)return;var lock=0,q=0;function max(){return Math.max(1,document.documentElement.scrollHeight-innerHeight)}addEventListener('message',function(e){if(e.source!==parent||!e.data||e.data.tc!=='to')return;lock=performance.now()+250;scrollTo({top:e.data.p*max(),behavior:'instant'})});addEventListener('scroll',function(){if(q)return;q=requestAnimationFrame(function(){q=0;if(performance.now()>lock)parent.postMessage({tc:'at',p:scrollY/max()},'*')})},{passive:true});function r(){parent.postMessage({tc:'ready'},'*')}document.readyState==='complete'?r():addEventListener('load',r)})()</script></body>
+</html>

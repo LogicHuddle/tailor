@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravelbox Foley: footsteps, cloth and props performed to picture, Bristol</title>
+<meta name="description" content="A foley studio in Bristol performing footsteps, cloth and props to picture for film, TV and games. Two stages, fourteen surface pits, about 3,000 props. Stage days from £900.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b2136'/%3E%3Cpath d='M16 3c5 0 6 5 5 10-.6 3-1 5-1 6h-8c0-2-1-4-1.300-7C10 7 12 3 16 3zM12 21h8c.5 5-1 8-4 8s-4.500-3-4-8z' fill='%23f5aec3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --floor:#c8c4b9; --floor-lit:#dedbd2; --floor-deep:#aaa598;
+  --ink:#1b2136; --ink-soft:#40465a;
+  --pink:#f5aec3; --pink-lit:#fbd3de; --step:#ff86ad;
+  --disp:"Anybody","Arial Black",Impact,sans-serif;
+  --text:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(16px,3.2vw,48px);
+  --gap:clamp(8px,.9vw,14px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--floor);color:var(--ink);font:400 1.0625rem/1.55 var(--text)}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1.5px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+h2{font:800 clamp(1.9rem,3.7vw,3.3rem)/1.02 var(--disp);font-stretch:130%;letter-spacing:-.015em;text-wrap:balance}
+h3{font:750 1.35rem/1.15 var(--disp);font-stretch:115%}
+.wrap{max-width:1520px;margin:0 auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:12px;top:-80px;background:var(--ink);color:#fff;padding:10px 16px;z-index:50}
+.skip:focus{top:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--floor);border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:60px}
+.name{font:850 1.18rem/1 var(--disp);font-stretch:140%;text-decoration:none;white-space:nowrap;padding:10px 0}
+.top nav{margin-left:auto}
+.top nav ul{display:flex;gap:4px 22px}
+.top nav a{text-decoration:none;font-weight:500;font-size:.97rem;padding:10px 0;display:block}
+.top nav a:hover{text-decoration:underline}
+.menu-btn{display:none}
+.switch{display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:8px 0;min-height:44px;font-weight:600;white-space:nowrap}
+.switch i{width:46px;height:26px;border:2px solid var(--ink);background:var(--floor-lit);border-radius:14px;position:relative;flex:none}
+.switch i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--ink);transition:left .15s}
+.switch[aria-checked=true] i{background:var(--step)}
+.switch[aria-checked=true] i::after{left:23px}
+
+/* stage A */
+.stage{position:relative;display:grid;gap:var(--gap);padding-block:var(--gap) 14px;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-template-rows:clamp(118px,15.5vh,180px) auto clamp(118px,15.5vh,180px) clamp(118px,15.5vh,180px);
+  grid-template-areas:
+  "grv grv grv grv grv snd snd mud mud snw snw snw"
+  "ttl ttl ttl ttl ttl ttl ttl ttl lef lef wat wat"
+  "con con mar mar mar oak oak oak oak grs grs grs"
+  "car car car til til pin pin pin pin grt grt grt"}
+.pits{display:contents}
+.ttl{grid-area:ttl;padding:clamp(18px,2.200vw,34px) 12px clamp(18px,2.200vw,34px) 0;align-self:center}
+h1{font:850 clamp(2.1rem,4.350vw,4.300rem)/.98 var(--disp);font-stretch:145%;letter-spacing:-.025em;text-wrap:balance}
+.ttl p{margin-top:16px;max-width:56ch;font-size:1.13rem;line-height:1.45}
+.acts{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;border:2px solid var(--ink);padding:11px 20px;font-weight:600;text-decoration:none;min-height:48px;text-align:center}
+.btn:hover{background:var(--step);color:var(--ink)}
+.txt{font-weight:600;padding:11px 0}
+.pit{position:relative;min-width:0;background:var(--floor-deep);border:3px solid var(--ink)}
+.pit.trio{display:grid;grid-template-columns:repeat(3,1fr)}
+.pit button{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;overflow:hidden;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pit.trio button{position:relative;inset:auto}
+.pit.trio button+button{border-left:3px solid var(--ink)}
+.pit canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pit button::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 5px 6px 0 rgba(27,33,54,.28)}
+.pit button:focus-visible{outline:4px solid var(--ink);outline-offset:-1px;box-shadow:inset 0 0 0 8px var(--step);z-index:3}
+.pit button:focus-visible::after{box-shadow:inset 0 0 0 7px var(--step)}
+.lab{position:absolute;left:0;bottom:0;background:var(--floor);padding:3px 11px 1px 5px;font-weight:600;font-size:.92rem;line-height:1.3;z-index:2;text-align:left;border-top:3px solid var(--ink);border-right:3px solid var(--ink)}
+.pit button:hover .lab{background:var(--step)}
+.print{position:absolute;width:34px;height:86px;margin:-43px 0 0 -17px;pointer-events:none;z-index:1}
+.print path{fill:var(--step);stroke:var(--ink);stroke-width:2.500}
+.print.old{opacity:.55}
+.word{position:absolute;z-index:6;pointer-events:none;font:850 clamp(1.7rem,3vw,2.900rem)/1 var(--disp);white-space:nowrap;color:var(--ink);-webkit-text-stroke:7px #fff;paint-order:stroke fill;transform:translate(-50%,-50%)}
+.word.go{animation:say var(--d) cubic-bezier(.1,.7,.3,1) both,gone .3s 1.500s both}
+@keyframes say{from{font-stretch:50%}to{font-stretch:var(--w)}}
+@keyframes gone{to{opacity:0}}
+.log{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 32px;align-items:center;background:var(--pink);border:3px solid var(--ink);padding:12px 18px;margin-bottom:clamp(40px,5vw,72px)}
+.log p{font-size:1rem;line-height:1.45}
+.log .now{font-weight:650;font-size:1.1rem}
+
+section{padding-block:clamp(56px,7vw,112px)}
+.lead{max-width:62ch;margin-top:16px;font-size:1.13rem}
+
+/* reveals */
+.rev{background:var(--pink)}
+.cue{display:grid;grid-template-columns:minmax(0,1.050fr) minmax(0,1fr) minmax(280px,380px);gap:24px clamp(24px,3.500vw,56px);padding-block:26px;border-top:2px solid var(--ink);align-items:center}
+.cues{margin-top:clamp(28px,4vw,52px);border-bottom:2px solid var(--ink)}
+.cue h3{font-size:clamp(1.600rem,2.700vw,2.500rem);line-height:1.03;font-weight:800;font-stretch:125%;letter-spacing:-.01em}
+.cue .read{margin:10px 0 14px;max-width:40ch}
+.play,.opt,.cover-btn{border:2px solid var(--ink);background:var(--pink-lit);padding:8px 14px;font-weight:600;min-height:44px;text-align:left}
+.play{background:var(--ink);color:#fff}
+.play:hover{background:var(--step);color:var(--ink)}
+.opts{border:0;margin:0;padding:0;min-width:0}
+.opts legend{font-weight:600;padding:0;margin-bottom:8px}
+.opts div{display:grid;gap:7px}
+.opt{width:100%}
+.opt:hover:not([aria-pressed=true]){background:#fff}
+.opt[aria-pressed=true]{background:var(--ink);color:#fff}
+.ans{margin-top:10px;font-weight:600;min-height:1.550em}
+.obj{position:relative;aspect-ratio:3/2;border:3px solid var(--ink);background:var(--floor-lit);overflow:hidden}
+.obj svg{position:absolute;inset:0;width:100%;height:100%}
+.flap{position:absolute;inset:0;border:0;width:100%;height:100%;padding:0;background:var(--ink);color:#fff;font-weight:600;font-size:1.05rem;transition:transform .55s cubic-bezier(.6,0,.2,1),visibility 0s;display:none}
+.js .flap{display:block}
+.flap span{border-bottom:2px solid var(--pink);padding-bottom:3px}
+.flap:hover span{color:var(--pink)}
+.flap:focus-visible{outline-color:#fff;outline-offset:-9px;box-shadow:none}
+.open .flap{transform:translateY(-101%);visibility:hidden;transition:transform .55s cubic-bezier(.6,0,.2,1),visibility 0s .55s}
+.recover{background:none;border:0;padding:8px 0;min-height:40px;text-decoration:underline;text-underline-offset:.2em;font-weight:600;visibility:hidden}
+.open .recover{visibility:visible}
+html:not(.js) .js-only{display:none}
+
+/* voice + work */
+.work{background:var(--floor-lit)}
+.voice{display:grid;grid-template-columns:minmax(0,1.300fr) minmax(0,1fr);gap:28px clamp(28px,5vw,88px);align-items:end;margin-bottom:clamp(56px,7vw,104px)}
+.voice .say{font:800 clamp(1.750rem,3.600vw,3.350rem)/1.06 var(--disp);font-stretch:112%;letter-spacing:-.015em;text-wrap:balance}
+.voice .more{font-size:1.13rem;max-width:52ch}
+.case{display:grid;grid-template-columns:minmax(0,5.500fr) minmax(0,6fr);gap:14px clamp(28px,5vw,88px);padding-block:clamp(26px,3vw,44px);border-top:3px solid var(--ink)}
+.case h3{font-weight:850;font-size:clamp(2rem,4.4vw,4.4rem);line-height:.95;letter-spacing:-.015em;white-space:nowrap;margin-top:-.04em}
+.case .kind{font-weight:600;margin-top:10px}
+.case .body>p{font-size:1.13rem;max-width:58ch}
+.was{margin-top:16px;display:grid;gap:8px}
+.was div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.300fr)}
+.was dt,.was dd{padding:9px 14px;border:2px solid var(--ink);line-height:1.35}
+.was dt{border-right:0}
+.was dd{background:var(--pink);font-weight:600}
+.case blockquote{margin-top:20px;font-size:1.25rem;line-height:1.4;font-weight:500;max-width:46ch}
+.case cite{display:block;font-style:normal;font-size:1rem;font-weight:400;margin-top:6px}
+.aw{margin-top:14px}
+
+/* stages */
+.two{display:grid;grid-template-columns:minmax(0,5.200fr) minmax(0,3fr);gap:28px clamp(28px,4vw,64px);margin-top:36px;align-items:start}
+.two svg{width:100%;height:auto;display:block}
+.two h3{font-size:1.700rem;margin:16px 0 8px}
+.two p{max-width:58ch}
+.note{font-size:.95rem;margin-top:22px;max-width:68ch}
+.both{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,88px);margin-top:clamp(48px,6vw,88px)}
+.both>div{border-top:3px solid var(--ink);padding-top:18px}
+.both h2{font-size:clamp(1.600rem,2.400vw,2.200rem);margin-bottom:12px}
+.both p+p{margin-top:12px}
+.both p{max-width:54ch;font-size:1.1rem}
+
+/* how */
+.how{background:var(--floor-lit)}
+.steps{display:grid;grid-template-columns:1fr 1.150fr 1fr;margin-top:40px;border:3px solid var(--ink)}
+.steps li{padding:24px clamp(18px,2vw,30px) 28px;counter-increment:s}
+.steps li+li{border-left:3px solid var(--ink)}
+.steps li:nth-child(2){background:var(--pink)}
+.steps h3::before{content:counter(s) ". "}
+.steps p{margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(28px,5vw,88px);margin-top:32px}
+.facts p{font-size:1.13rem;max-width:52ch}
+
+/* rates + team */
+.rt{display:grid;grid-template-columns:minmax(0,1.250fr) minmax(0,1fr);gap:64px clamp(32px,6vw,104px)}
+table{border-collapse:collapse;width:100%;margin-top:26px}
+th,td{text-align:left;vertical-align:baseline;padding:16px 0;border-top:2px solid var(--ink)}
+tr:last-child>*{border-bottom:2px solid var(--ink)}
+th{font-weight:600;font-size:1.13rem;padding-right:20px;width:44%}
+td.big{font:800 clamp(1.900rem,3.400vw,3rem)/1 var(--disp);font-stretch:130%}
+.team li{border-top:2px solid var(--ink);padding:16px 0}
+.team ul{margin-top:26px;border-bottom:2px solid var(--ink)}
+.team .q{margin-top:8px;font-weight:500;font-size:1.13rem}
+
+/* contact */
+.go{padding-top:0}
+.sheet{background:var(--pink);border:3px solid var(--ink);display:grid;grid-template-columns:minmax(0,1.700fr) minmax(0,1fr)}
+form{padding:clamp(20px,3vw,44px)}
+form .lead{margin-bottom:26px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--ink);background:var(--pink-lit)}
+.f{grid-column:span 6;padding:9px 14px 4px;border-bottom:2px solid var(--ink)}
+.f.h{grid-column:span 3}.f.t{grid-column:span 2}
+.f.r{border-right:2px solid var(--ink)}
+.f:last-child{border-bottom:0}
+.f label{display:block;font-weight:600;font-size:.97rem}
+.f small{font-size:.9rem;display:block;line-height:1.35}
+.f input,.f textarea{width:100%;border:0;background:transparent;padding:6px 0;min-height:40px;font-size:1.08rem;border-radius:0;display:block}
+.f textarea{min-height:72px;resize:vertical}
+.f:focus-within{background:#fff}
+.f input:focus-visible,.f textarea:focus-visible{outline:0;box-shadow:inset 0 -3px 0 var(--ink)}
+.f.bad{background:#fff;box-shadow:inset 6px 0 0 #a30f45}
+.err{color:#8f0b3a;font-weight:600;font-size:.95rem}
+.err:empty{display:none}
+form .btn{margin-top:20px}
+.after{margin-top:18px;background:#fff;border:2px solid var(--ink);padding:14px 16px}
+.after pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:10px 0}
+.det{border-left:3px solid var(--ink);padding:clamp(20px,3vw,44px);background:var(--floor-lit)}
+.det h3{margin-bottom:6px}
+.det p+h3{margin-top:26px}
+.det .ph{font:800 clamp(1.500rem,2.300vw,2.100rem)/1.2 var(--disp);font-stretch:120%;display:inline-block;padding:4px 0;white-space:nowrap}
+footer{border-top:3px solid var(--ink);padding-block:26px 40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}
+footer p{max-width:70ch;font-size:.98rem}
+
+@media (max-width:1080px){
+  .menu-btn{display:block;margin-left:auto;background:none;border:2px solid var(--ink);padding:6px 14px;min-height:44px;font-weight:600}
+  html:not(.js) .menu-btn{display:none}
+  .js .top nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--floor);border-block:2px solid var(--ink);padding:8px var(--pad)}
+  .js .top nav.on{display:block}
+  .js .top nav ul{display:grid;grid-template-columns:1fr 1fr}
+  html:not(.js) .top .wrap{flex-wrap:wrap}html:not(.js) .top nav ul{flex-wrap:wrap}
+  .top .wrap{gap:16px}
+  .cue{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.cue .g{grid-column:2;grid-row:1/span 2}.cue .obj-w{grid-column:1}
+  .ans:empty{display:none}.cue:not(.open) .recover{display:none}
+  .rt,.sheet{grid-template-columns:1fr}
+  .det{border-left:0;border-top:3px solid var(--ink)}
+}
+@media (max-width:860px){
+  .stage{grid-template-rows:auto;grid-auto-rows:112px;grid-template-columns:repeat(6,minmax(0,1fr));
+  grid-template-areas:
+  "ttl ttl ttl ttl ttl ttl"
+  "grv grv grv grv grv grv"
+  "snd snd mud mud snw snw"
+  "wat wat lef lef lef lef"
+  "wat wat con con mar mar"
+  "oak oak oak oak grs grs"
+  "pin pin pin pin grs grs"
+  "car car til til grt grt"}
+  .ttl{padding-right:0}
+  h1{font-size:clamp(1.980rem,8.700vw,4rem);font-stretch:128%}
+  .lab{font-size:.88rem;padding-inline:4px 7px}
+  .log,.voice,.case,.two,.both,.steps,.facts{grid-template-columns:minmax(0,1fr)}
+  .steps li+li{border-left:0;border-top:3px solid var(--ink)}
+  .case h3{font-size:clamp(1.900rem,9vw,4rem)}
+  .two .b svg{width:76%}
+}
+@media (max-width:620px){
+  .cue{grid-template-columns:minmax(0,1fr)}.cue .g{grid-column:1;grid-row:auto;order:3}
+  .f.h,.f.t{grid-column:span 6}.f.r{border-right:0}
+  .top .switch .st{display:none}
+  .name{font-size:.94rem;font-stretch:100%}.top .switch{gap:7px;font-size:.95rem}.menu-btn{padding:6px 10px;font-size:.95rem}
+  .top .wrap{gap:10px}
+  .was div{grid-template-columns:1fr}.was dt{border-right:2px solid var(--ink);border-bottom:0}
+  .print{width:28px;height:70px;margin:-35px 0 0 -14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important}
+  .word.go{animation:none;font-stretch:var(--w)}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#reveals">Skip past the floor plan</a>
+
+<header class="top"><div class="wrap">
+  <a class="name" href="#top">Gravelbox Foley</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><ul>
+    <li><a href="#work">Work</a></li><li><a href="#stages">The stages</a></li><li><a href="#props">The prop room</a></li><li><a href="#how">How we work</a></li><li><a href="#rates">Rates</a></li><li><a href="#team">Team</a></li><li><a href="#contact">Contact</a></li>
+  </ul></nav>
+  <button class="switch js-only" type="button" role="switch" aria-checked="false" aria-label="Sound"><span aria-hidden="true">Sound <b class="st">off</b></span><i></i></button>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+  <div class="stage" id="stage">
+    <div class="ttl">
+      <h1>Every footstep you didn’t notice, we performed.</h1>
+      <p>Gravelbox is a foley studio in Bristol performing footsteps, cloth and props to picture for film, TV and games. This is Stage A from above. Step on it.</p>
+      <div class="acts"><a class="btn" href="#contact">Send us your reel and schedule</a><a class="txt" href="#work">Read the work</a></div>
+    </div>
+    <div class="pits" role="group" aria-label="Stage A floor plan, fourteen surface pits. Press Enter to step, or use the arrow keys to walk between surfaces.">
+      <div class="pit trio" style="grid-area:grv">
+        <button type="button" data-s="gravelC"><canvas></canvas><span class="lab">Coarse gravel</span></button>
+        <button type="button" data-s="gravelM"><canvas></canvas><span class="lab">Medium</span></button>
+        <button type="button" data-s="gravelF"><canvas></canvas><span class="lab">Fine</span></button>
+      </div>
+      <div class="pit" style="grid-area:snd"><button type="button" data-s="sand"><canvas></canvas><span class="lab">Sand</span></button></div>
+      <div class="pit" style="grid-area:mud"><button type="button" data-s="mud"><canvas></canvas><span class="lab">Wet mud</span></button></div>
+      <div class="pit" style="grid-area:snw"><button type="button" data-s="snow"><canvas></canvas><span class="lab">Snow</span></button></div>
+      <div class="pit" style="grid-area:lef"><button type="button" data-s="leaf"><canvas></canvas><span class="lab">Leaf litter</span></button></div>
+      <div class="pit" style="grid-area:wat"><button type="button" data-s="water"><canvas></canvas><span class="lab">Shallow water</span></button></div>
+      <div class="pit" style="grid-area:con"><button type="button" data-s="concrete"><canvas></canvas><span class="lab">Concrete</span></button></div>
+      <div class="pit" style="grid-area:mar"><button type="button" data-s="marble"><canvas></canvas><span class="lab">Marble</span></button></div>
+      <div class="pit" style="grid-area:oak"><button type="button" data-s="oak"><canvas></canvas><span class="lab">Oak boards</span></button></div>
+      <div class="pit" style="grid-area:grs"><button type="button" data-s="grass"><canvas></canvas><span class="lab">Dry grass</span></button></div>
+      <div class="pit" style="grid-area:car"><button type="button" data-s="carpet"><canvas></canvas><span class="lab">Carpet</span></button></div>
+      <div class="pit" style="grid-area:til"><button type="button" data-s="tile"><canvas></canvas><span class="lab">Tile</span></button></div>
+      <div class="pit" style="grid-area:pin"><button type="button" data-s="pine"><canvas></canvas><span class="lab">Creaky pine</span></button></div>
+      <div class="pit" style="grid-area:grt"><button type="button" data-s="grate"><canvas></canvas><span class="lab">Metal grating</span></button></div>
+    </div>
+  </div>
+  <div class="log">
+    <div>
+      <p class="now" id="now" aria-live="polite">Click or tap a surface to take a step. On a keyboard, tab to the plan and walk with the arrow keys.</p>
+      <p>The sounds are sketches your browser makes on the spot. They are not Gravelbox recordings. The surfaces are real to the stage; this arrangement of them is only a drawing.</p>
+    </div>
+    <button class="switch js-only" type="button" role="switch" aria-checked="false" aria-label="Sound"><span aria-hidden="true">Sound is <b class="st">off</b></span><i></i></button>
+  </div>
+</div>
+
+<section class="rev" id="reveals" aria-labelledby="h-rev"><div class="wrap">
+  <h2 id="h-rev">What you hear is not what we’re holding</h2>
+  <p class="lead">Five sounds from the screen. Play each one or read how it goes, guess what made it, then lift the cover. The sounds here are browser-made sketches too, not studio recordings.</p>
+  <div class="cues">
+
+  <article class="cue" data-cue="bone" data-ans="Snapped celery">
+    <div><h3>Breaking bone</h3><p class="read">Two quick dry cracks, then a wet, stringy tear.</p><button class="play js-only" type="button">Turn sound on and play</button></div>
+    <div class="g"></div>
+    <div class="obj-w"><figure class="obj" ><svg viewBox="0 0 360 240" role="img" aria-label="Drawing of a stick of celery snapped in two">
+      <g transform="translate(9 14) scale(.92)" stroke="#1b2136" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round">
+        <g transform="rotate(-13 100 150)"><path d="M18 128c30-10 90-12 146-7l-9 13 12 9-13 11 9 13C105 175 50 176 18 168c-9-12-9-28 0-40z" fill="#a9bf6f"/><path d="M22 139c45-7 95-7 132-4M22 150c45-3 90-3 128-1M24 160c42 1 86 2 126-1" fill="none" stroke-width="2"/><path d="M18 128c-9 12-9 28 0 40 8-10 9-30 0-40z" fill="#dfe6b8"/></g>
+        <g transform="rotate(17 260 130)"><path d="M200 105l9 13-11 10 12 10-8 13c30 4 62 3 88-3l30-3c10-14 9-28-2-39l-30 2c-28-5-58-6-88-3z" fill="#a9bf6f"/><path d="M212 117c30-3 60-3 98 1M212 128c34-2 66-1 104 1M214 140c30 0 62-1 98-4" fill="none" stroke-width="2"/><path d="M312 108c10-26 24-36 40-38-2 12-6 20-14 26 10-2 16 0 20 4-8 10-18 14-28 13 8 4 12 9 12 16-14 4-24 0-32-8z" fill="#7f9c4e"/></g>
+        <path d="M166 126c12-9 20-9 33-14M168 138c12 3 20-6 34-3M165 150c14 5 22-2 36 6" fill="none" stroke="#6f8a40" stroke-width="2.500"/>
+        <path d="M178 92l-5-20M193 88l6-22M164 98l-15-15" fill="none"/>
+      </g></svg></figure></div>
+  </article>
+
+  <article class="cue" data-cue="snow" data-ans="A bag of cornflour, squeezed">
+    <div><h3>Walking in snow</h3><p class="read">A tight, dense creak that packs down and stops. Then the other foot.</p><button class="play js-only" type="button">Turn sound on and play</button></div>
+    <div class="g"></div>
+    <div class="obj-w"><figure class="obj"><svg viewBox="0 0 360 240" role="img" aria-label="Drawing of a squeezed bag of cornflour">
+      <g stroke="#1b2136" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M60 214c18-13 50-14 78-10h110c26-4 48 0 58 10z" fill="#fff"/>
+        <path d="M122 58c26 7 88 7 118 0 4 26-14 46-13 72 1 28 22 48 17 80-34 8-94 8-128 0-4-32 18-52 19-80 1-26-17-46-13-72z" fill="#e9dfc6"/>
+        <path d="M122 58l-4-22 14 7 13-8 13 8 14-8 13 8 14-8 13 8 14-8 14 8 6-7-6 22c-30 7-92 7-118 0z" fill="#f7f1e2"/>
+        <path d="M140 112c12 8 24 11 30 10M138 130c14 2 26 1 34-2M140 150c12-8 22-12 30-12M222 112c-12 8-20 10-28 9M224 130c-12 2-22 1-30-2M222 150c-10-8-18-11-26-11" fill="none" stroke-width="2.500"/>
+        <path d="M134 176c30 6 64 6 94 0M133 192c30 6 66 6 97 0" fill="none" stroke-width="2.500"/>
+        <path d="M52 130h46M52 130l0 0M84 118l15 12-15 12M308 130h-46M276 118l-15 12 15 12" fill="none"/>
+      </g><g fill="#fff" stroke="#1b2136" stroke-width="2.500"><circle cx="164" cy="22" r="7"/><circle cx="190" cy="14" r="9"/><circle cx="212" cy="24" r="5"/></g></svg></figure></div>
+  </article>
+
+  <article class="cue" data-cue="fire" data-ans="Cellophane, crumpled slowly">
+    <div><h3>A fire crackling</h3><p class="read">Small bright ticks and pops at uneven gaps, over a faint hiss.</p><button class="play js-only" type="button">Turn sound on and play</button></div>
+    <div class="g"></div>
+    <div class="obj-w"><figure class="obj"><svg viewBox="0 0 360 240" role="img" aria-label="Drawing of a crumpled sheet of cellophane">
+      <g stroke="#1b2136" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M70 128l22-46 38-10 22-34 44 14 40-18 28 38 36 12-8 42 18 36-44 14-22 34-46-14-40 18-28-30-46-4 6-30z" fill="#c4d9dc" stroke-width="3.500"/>
+        <g stroke-width="2"><path d="M130 72l24 40-62-30zM154 112l42-60 16 52z" fill="#eef7f7"/><path d="M212 104l24-70 28 38zM264 72l28 54-80-22z" fill="#a6c4c9"/><path d="M154 112l58-8-10 52z" fill="#fff"/><path d="M212 104l80 22-52 34-38-4z" fill="#dcebec"/><path d="M92 82l62 30-40 40-44-24z" fill="#a6c4c9"/><path d="M114 152l40-40 48 44-46 26z" fill="#c4d9dc"/><path d="M114 152l42 30-30 14-46-4z" fill="#eef7f7"/><path d="M202 156l38 4-4 52-44-13z" fill="#a6c4c9"/><path d="M156 182l46-26-10 42-38 18z" fill="#fff"/><path d="M240 160l52-34 10 38-44 14-22 34z" fill="#eef7f7"/></g>
+        <path d="M52 84l-18-10M50 106l-22 0M318 88l18-12M322 108l20-2" fill="none" stroke-width="3.500"/>
+      </g></svg></figure></div>
+  </article>
+
+  <article class="cue" data-cue="wing" data-ans="A leather wallet, flapped">
+    <div><h3>Bird wings</h3><p class="read">Soft leathery beats, quick and even, slowing as it lands.</p><button class="play js-only" type="button">Turn sound on and play</button></div>
+    <div class="g"></div>
+    <div class="obj-w"><figure class="obj"><svg viewBox="0 0 360 240" role="img" aria-label="Drawing of an open leather wallet being flapped">
+      <g stroke="#1b2136" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M180 172L40 116c-6-3-7-8-4-13l26-52c3-5 8-6 13-4l105 47 105-47c5-2 10-1 13 4l26 52c3 5 2 10-4 13z" fill="#8a5a3c"/>
+        <path d="M180 172V94" fill="none"/>
+        <path d="M180 158L62 110l20-41 98 45zM180 158l118-48-20-41-98 45z" fill="#a9744f"/>
+        <path d="M168 145L76 107l15-29M192 145l92-38-15-29" fill="none" stroke-width="2" stroke-dasharray="6 6"/>
+        <path d="M100 101l66 28M194 129l66-28" fill="none"/>
+        <path d="M92 74l10-20 74 33v24z" fill="#f5aec3"/>
+        <path d="M40 142c-4 14 0 26 10 34M22 146c-4 18 2 34 14 46M320 142c4 14 0 26-10 34M338 146c4 18-2 34-14 46" fill="none"/>
+      </g></svg></figure></div>
+  </article>
+
+  <article class="cue" data-cue="sword" data-ans="A spatula on a baking tray">
+    <div><h3>Sword unsheathed</h3><p class="read">A bright scrape that climbs, then a thin ring left hanging.</p><button class="play js-only" type="button">Turn sound on and play</button></div>
+    <div class="g"></div>
+    <div class="obj-w"><figure class="obj"><svg viewBox="0 0 360 240" role="img" aria-label="Drawing of a metal spatula drawn across a baking tray">
+      <g stroke="#1b2136" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M46 104h226l54 96c3 6 0 11-6 11H22c-7 0-9-6-7-11z" fill="#8d929c"/>
+        <path d="M66 118h192l40 72H44z" fill="#b9bdc4"/>
+        <path d="M84 176l44-34M112 178l44-34M140 180l40-31" fill="none" stroke-width="2"/>
+        <g transform="rotate(-34 180 150)"><path d="M126 130h62c6 0 9 4 9 9v18c0 5-3 9-9 9h-62c-5-10-5-26 0-36z" fill="#eceef0"/><path d="M140 141h38M140 148h38M140 155h38" fill="none"/><path d="M197 144h46v8h-46z" fill="#eceef0"/><path d="M243 138h92c13 0 13 20 0 20h-92z" fill="#1b2136"/><path d="M322 148h2" stroke="#dedbd2" stroke-width="5"/></g>
+      </g></svg></figure></div>
+  </article>
+  </div>
+</div></section>
+
+<section class="work" id="work" aria-labelledby="h-work"><div class="wrap">
+  <div class="voice">
+    <p class="say">Nobody leaves a cinema talking about the footsteps. That’s how we know we got them right.</p>
+    <p class="more">Foley is performance. The microphone can tell the difference between someone walking and someone pretending to walk. So we walk. We put on the character’s shoes, we watch them on screen, and we go where they go.</p>
+  </div>
+  <h2 id="h-work">Selected work</h2>
+  <p class="lead" style="margin-bottom:36px">Five of 140 productions since 2015.</p>
+
+  <article class="case"><div><h3 style="font-stretch:76%">The Lantern Keepers</h3><p class="kind">Feature film, period drama</p></div>
+    <div class="body"><p>41 reels of footsteps across a Victorian lighthouse.</p>
+    <dl class="was"><div><dt>The spiral iron stair</dt><dd>A radiator key on a cast-iron pan</dd></div></dl>
+    <blockquote>“They found the sound of a lighthouse stair I didn’t know I was missing until I heard it.”<cite>Supervising sound editor, The Lantern Keepers</cite></blockquote></div></article>
+
+  <article class="case"><div><h3 style="font-stretch:132%">Hollowmere</h3><p class="kind">Game, open world</p></div>
+    <div class="body"><p>6,200 footstep variations for 9 surfaces and 4 character weights.</p>
+    <dl class="was"><div><dt>The bog</dt><dd>Wet newspaper in a paint tray</dd></div></dl>
+    <blockquote>“Six thousand footsteps and not one sounds like the one before it.”<cite>Audio director, Hollowmere</cite></blockquote></div></article>
+
+  <article class="case"><div><h3 style="font-stretch:148%">Saltmarsh</h3><p class="kind">TV series, 6 episodes</p></div>
+    <div class="body"><p>A crime drama on a tidal marsh.</p>
+    <dl class="was"><div><dt>Wading</dt><dd>Us, in waders, in the tank</dd></div><div><dt>The gull’s wing flaps</dt><dd>A leather wallet</dd></div></dl>
+    <blockquote>“I attended remotely from Toronto, which felt like being in the room except I couldn’t steal the biscuits.”<cite>Re-recording mixer, Saltmarsh</cite></blockquote>
+    <p class="aw">Nominated for the Westcountry Screen Sound Prize, 2025.</p></div></article>
+
+  <article class="case"><div><h3 style="font-stretch:132%">Small Hours</h3><p class="kind">Short film</p></div>
+    <div class="body"><p>A single night in a flat. The whole film’s foley was performed by one artist in two days.</p></div></article>
+
+  <article class="case"><div><h3 style="font-stretch:127%">Ironclad Tea</h3><p class="kind">Animation</p></div>
+    <div class="body"><p>A robot butler.</p>
+    <dl class="was"><div><dt>His joints</dt><dd>A stapler, a bicycle bell and a tin of buttons</dd></div></dl></div></article>
+</div></section>
+
+<section id="stages" aria-labelledby="h-st"><div class="wrap">
+  <h2 id="h-st">Two stages in an old cold store</h2>
+  <p class="lead">A building made to keep the heat out turns out to keep the street out too. Both stages have picture on a 4K screen and record to Pro Tools.</p>
+  <div class="two">
+    <div>
+      <svg viewBox="0 0 520 260" role="img" aria-label="Outline of Stage A, 52 square metres, drawn to the same scale as Stage B"><g stroke="#1b2136" stroke-width="3" fill="none"><rect x="2" y="2" width="516" height="256" fill="#dedbd2"/><g fill="#aaa598" stroke-width="2"><rect x="14" y="14" width="208" height="46"/><rect x="230" y="14" width="78" height="46"/><rect x="316" y="14" width="78" height="46"/><rect x="402" y="14" width="104" height="46"/><rect x="348" y="68" width="75" height="68"/><rect x="431" y="68" width="75" height="68"/><rect x="14" y="144" width="78" height="46"/><rect x="100" y="144" width="122" height="46"/><rect x="230" y="144" width="164" height="46"/><rect x="402" y="144" width="104" height="46"/><rect x="14" y="198" width="122" height="46"/><rect x="144" y="198" width="78" height="46"/><rect x="230" y="198" width="164" height="46"/><rect x="402" y="198" width="104" height="46"/><path d="M83 14v46M153 14v46"/></g></g></svg>
+      <h3>Stage A, 52 m²</h3>
+      <p>Feet. Fourteen surface pits: gravel in three grades, sand, wet mud, snow (made from cornflour and salt), leaf litter, concrete, marble, oak boards, creaky pine, carpet, tile, metal grating, a shallow water tray and dry grass. Step-free access.</p>
+    </div>
+    <div class="b">
+      <svg viewBox="0 0 300 260" role="img" aria-label="Outline of Stage B, 30 square metres, with a water tank and a car door on a frame"><g stroke="#1b2136" stroke-width="3" stroke-linejoin="round"><rect x="2" y="2" width="296" height="256" fill="#dedbd2"/><rect x="22" y="22" width="108" height="60" fill="#8fb0b5"/><path d="M34 42c12-8 22 8 34 0s22 8 34 0M44 62c12-8 22 8 34 0s22 8 34 0" fill="none" stroke-width="2"/><g transform="translate(158 128)"><path d="M0 104V0M-14 104h136M108 104V0M-14 104" fill="none"/><path d="M10 88V42L42 8h54v80z" fill="#f5aec3"/><path d="M22 42L46 17h40v25z" fill="#dedbd2" stroke-width="2.500"/><path d="M72 54h14" fill="none"/></g></g></svg>
+      <h3>Stage B, 30 m²</h3>
+      <p>Props and cloth. A 2 m water tank, and a car door on a frame. The way in has two steps.</p>
+    </div>
+  </div>
+  <p class="note">The two outlines are in proportion by floor area. The layouts inside them are illustrative.</p>
+  <div class="both" id="props">
+    <div><h2>The prop room</h2><p>About 3,000 objects, all catalogued. “If it makes a noise, we’ve kept it.”</p><p>Kit Arora is our prop master.</p></div>
+    <div><h2>Come and see it</h2><p>Visits are by appointment. There is parking in the yard, and it is step-free into Stage A. Stage B has two steps.</p></div>
+  </div>
+</div></section>
+
+<section class="how" id="how" aria-labelledby="h-how"><div class="wrap">
+  <h2 id="h-how">How we work</h2>
+  <ol class="steps">
+    <li><h3>We spot it with you</h3><p>You send a cue sheet and picture. We go through it together, remotely or in the room.</p></li>
+    <li><h3>We perform</h3><p>Feet first, then cloth, then props.</p></li>
+    <li><h3>We edit, sync and deliver</h3><p>You get split stems, named your way.</p></li>
+  </ol>
+  <div class="facts">
+    <p><strong>How long it takes.</strong> Typically, a 90-minute feature is 10 to 12 stage days.</p>
+    <p><strong>If you can’t be here.</strong> Attend remotely: you watch and listen live from your edit suite.</p>
+  </div>
+</div></section>
+
+<section aria-label="Rates and team"><div class="wrap rt">
+  <div id="rates">
+    <h2>Rates</h2>
+    <p class="lead">Per stage day. A stage day is 10 hours, with an artist and a mixer included.</p>
+    <table><tbody>
+      <tr><th scope="row">Stage A</th><td class="big">£1,150</td></tr>
+      <tr><th scope="row">Stage B</th><td class="big">£900</td></tr>
+      <tr><th scope="row">Games packages</th><td>Quoted per surface and variation count</td></tr>
+      <tr><th scope="row">Students and first-time directors</th><td>One day a month at half rate, by application</td></tr>
+    </tbody></table>
+  </div>
+  <div id="team" class="team">
+    <h2>Team</h2>
+    <ul>
+      <li><h3>Orla Fitzpatrick</h3><p>Founder, foley artist</p><p class="q">“I was a dancer for ten years. Foley is just dancing for microphones.”</p></li>
+      <li><h3>Benedikt “Ben” Hahn</h3><p>Foley mixer</p></li>
+      <li><h3>Joy Mensah</h3><p>Foley artist, specialising in cloth and “creature work”</p></li>
+      <li><h3>Kit Arora</h3><p>Prop master and editor</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="go" id="contact" aria-labelledby="h-con"><div class="wrap"><div class="sheet">
+  <form id="form" novalidate>
+    <h2 id="h-con">Send us your reel and schedule</h2>
+    <p class="lead">Fill in what you know. The button writes it up as an email to us in your own mail app, and nothing is sent until you send it there.</p>
+    <div class="grid">
+      <div class="f"><label for="project">Project</label><input id="project" name="project" required autocomplete="off" aria-describedby="e-project"><span class="err" id="e-project"></span></div>
+      <div class="f t r"><label for="reels">Reel count</label><input id="reels" name="reels" type="number" min="1" step="1" inputmode="numeric" aria-describedby="h-reels e-reels"><small id="h-reels">Leave blank for games</small><span class="err" id="e-reels"></span></div>
+      <div class="f t r"><label for="from">Stage dates from</label><input id="from" name="from" type="date"></div>
+      <div class="f t"><label for="to">Stage dates to</label><input id="to" name="to" type="date" aria-describedby="e-to"><span class="err" id="e-to"></span></div>
+      <div class="f"><label for="format">Delivery format</label><small id="h-format">We deliver split stems, named your way. Tell us the file type, sample rate and naming you need.</small><input id="format" name="format" autocomplete="off" aria-describedby="h-format"></div>
+      <div class="f"><label for="link">Link to your reel or cue sheet (optional)</label><input id="link" name="link" type="text" inputmode="url" autocomplete="off"></div>
+      <div class="f"><label for="notes">Anything else, such as surfaces, remote attendance or a half-rate application (optional)</label><textarea id="notes" name="notes" rows="2"></textarea></div>
+      <div class="f"><label for="who">Your name</label><input id="who" name="who" autocomplete="name"></div>
+    </div>
+    <button class="btn" type="submit">Open this as an email</button>
+    <noscript><p>This form needs JavaScript. Please email stage@gravelbox.example with your project, reel count, dates and delivery format.</p></noscript>
+    <div class="after" id="after" role="status" hidden><strong>Your mail app should have opened.</strong> If it didn’t, copy this and email it to stage@gravelbox.example.<pre id="copy-text"></pre><button class="play" type="button" id="copy">Copy the text</button></div>
+  </form>
+  <div class="det">
+    <h3>Phone</h3><p><a class="ph" href="tel:+441174960583">0117 496 0583</a></p>
+    <h3>Email</h3><p><a href="mailto:stage@gravelbox.example">stage@gravelbox.example</a></p>
+    <h3>Studio</h3><p>Unit 7, Feeder Road Works<br>Bristol BS2</p>
+    <h3>Visiting</h3><p>By appointment. Parking in the yard. Step-free into Stage A; Stage B has two steps.</p>
+  </div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong>A fictional business, made for a Tailor demo.</strong></p>
+  <p>Every production, quote and prize named here is invented. All drawings and sounds on this page are made in code.</p>
+</div></footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var R=Math.random, rr=function(a,b){return a+R()*(b-a)}, calm=matchMedia('(prefers-reduced-motion:reduce)');
+
+/* ---------- sound: synthesised, and only after the visitor turns it on ---------- */
+var AC=null, bus=null, on=false;
+function rig(c){
+  var len=c.sampleRate*2, b=c.createBuffer(1,len,c.sampleRate), d=b.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+  var out=c.createGain(); out.gain.value=1.55;
+  var comp=c.createDynamicsCompressor(); comp.threshold.value=-14; comp.ratio.value=5; comp.attack.value=.002; comp.release.value=.12;
+  out.connect(comp); comp.connect(c.destination);
+  return {c:c,noise:b,out:out};
+}
+// filtered noise burst
+function nz(k,t,dur,type,f,q,g,atk,f2){
+  var s=k.c.createBufferSource(), fl=k.c.createBiquadFilter(), a=k.c.createGain();
+  s.buffer=k.noise; s.loop=true; fl.type=type; fl.Q.value=q; fl.frequency.setValueAtTime(f,t);
+  if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  atk=atk||.002; a.gain.setValueAtTime(.0001,t); a.gain.linearRampToValueAtTime(g,t+atk); a.gain.exponentialRampToValueAtTime(.0001,t+Math.max(dur,atk+.005));
+  s.connect(fl); fl.connect(a); a.connect(k.out); s.start(t,R()*1.8); s.stop(t+dur+.05);
+}
+function tn(k,t,f,dur,g,f2,type,atk){
+  var o=k.c.createOscillator(), a=k.c.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f,t);
+  if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  a.gain.setValueAtTime(.0001,t); a.gain.linearRampToValueAtTime(g,t+(atk||.002)); a.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(a); a.connect(k.out); o.start(t); o.stop(t+dur+.05);
+}
+// a scatter of tiny bursts, denser at the start: grit, leaves, crackle
+function gr(k,t,n,span,lo,hi,q,g,pow){
+  for(var i=0;i<n;i++){var p=Math.pow(R(),pow||1.6)*span; nz(k,t+p,rr(.006,.028),'bandpass',rr(lo,hi),q,g*rr(.3,1)*(1-p/span*.6),.001)}
+}
+function creak(k,t,dur,f1,f2,g){
+  var o=k.c.createOscillator(), a=k.c.createGain(), b1=k.c.createBiquadFilter(), b2=k.c.createBiquadFilter();
+  o.type='sawtooth'; o.frequency.setValueAtTime(f1,t); o.frequency.linearRampToValueAtTime(f2,t+dur*.6); o.frequency.linearRampToValueAtTime(f1*1.1,t+dur);
+  b1.type=b2.type='bandpass'; b1.frequency.value=rr(800,1000); b1.Q.value=7; b2.frequency.value=rr(1700,2100); b2.Q.value=9;
+  a.gain.setValueAtTime(.0001,t); a.gain.linearRampToValueAtTime(g,t+dur*.3); a.gain.linearRampToValueAtTime(g*.5,t+dur*.7); a.gain.linearRampToValueAtTime(.0001,t+dur);
+  o.connect(b1); o.connect(b2); b1.connect(a); b2.connect(a); a.connect(k.out); o.start(t); o.stop(t+dur+.05);
+}
+function thud(k,t,f,g,d){tn(k,t,f*rr(.92,1.08),d||.09,g,f*.55)}
+var toe=function(){return rr(.085,.13)};
+var SND={
+  gravelC:function(k,t){thud(k,t,95,.5);gr(k,t,22,.2,700,2600,2.5,1.5);gr(k,t+toe(),24,.24,900,3200,2.5,1.2)},
+  gravelM:function(k,t){thud(k,t,105,.4);gr(k,t,30,.18,1500,4200,2,1.1);gr(k,t+toe(),32,.22,1800,5000,2,.9)},
+  gravelF:function(k,t){thud(k,t,115,.3);gr(k,t,46,.17,3000,7500,1.5,.7);gr(k,t+toe(),50,.22,3500,8500,1.5,.6)},
+  sand:function(k,t){thud(k,t,80,.45,.12);nz(k,t,.2,'bandpass',1500,.7,.32,.03,900);nz(k,t+toe(),.26,'bandpass',2600,.6,.24,.05,1300)},
+  mud:function(k,t){thud(k,t,70,.6,.14);nz(k,t+.02,.24,'bandpass',260,5,1.8,.04,820);nz(k,t+.28,.13,'bandpass',500,6,1.5,.05,1500);tn(k,t+.38,190,.07,.35,520)},
+  snow:function(k,t){thud(k,t,85,.3,.1);gr(k,t,60,.34,500,1500,6,.95,1);nz(k,t,.36,'bandpass',900,2.5,.4,.12,600)},
+  leaf:function(k,t){thud(k,t,90,.25);gr(k,t,38,.3,2200,6500,1.4,.8,1.2);gr(k,t+toe(),34,.36,1800,7000,1.4,.7,1.2);nz(k,t,.34,'highpass',3500,.5,.06,.06)},
+  water:function(k,t){thud(k,t,110,.35);nz(k,t,.28,'bandpass',700,1,.7,.012,2200);nz(k,t+.08,.4,'highpass',2600,.5,.13,.05);for(var i=0;i<9;i++){var f=rr(450,1300);tn(k,t+.07+R()*.42,f,rr(.03,.07),rr(.05,.16),f*rr(1.5,2.1))}},
+  concrete:function(k,t){thud(k,t,130,.6,.06);nz(k,t,.022,'bandpass',1900,1.2,1.3);var u=t+toe();thud(k,u,155,.3,.05);nz(k,u,.02,'bandpass',2400,1.2,.7);nz(k,u,.09,'bandpass',3200,.8,.09,.02)},
+  marble:function(k,t){thud(k,t,170,.45,.05);nz(k,t,.014,'bandpass',3300,1.5,1.4);[1270,2140,3050].forEach(function(f,i){tn(k,t,f*rr(.99,1.01),.13-.02*i,.13/(i+1))});for(var i=1;i<5;i++)nz(k,t+i*.055,.05,'bandpass',2100,1,.17/i);var u=t+toe();nz(k,u,.012,'bandpass',3700,1.5,.7)},
+  oak:function(k,t){[[92,.6,.13],[188,.4,.12],[305,.22,.09],[520,.12,.06]].forEach(function(m){tn(k,t,m[0]*rr(.96,1.04),m[2],m[1])});nz(k,t,.02,'bandpass',1100,1,.8);var u=t+toe();tn(k,u,205,.09,.25);nz(k,u,.02,'bandpass',1400,1,.45)},
+  pine:function(k,t){[[110,.5,.12],[236,.3,.1],[410,.14,.07]].forEach(function(m){tn(k,t,m[0]*rr(.95,1.05),m[2],m[1])});nz(k,t,.016,'bandpass',1500,1,.5);creak(k,t+.09,rr(.38,.55),rr(38,52),rr(75,110),.55)},
+  carpet:function(k,t){thud(k,t,75,.6,.12);nz(k,t,.1,'lowpass',420,.5,.7,.008);var u=t+toe();nz(k,u,.13,'lowpass',650,.5,.35,.02)},
+  tile:function(k,t){thud(k,t,190,.35,.045);nz(k,t,.012,'bandpass',4200,1.6,1.4);tn(k,t,2380*rr(.98,1.02),.05,.16);var u=t+toe();nz(k,u,.011,'bandpass',4700,1.6,.8);tn(k,u,2710,.035,.09)},
+  grate:function(k,t){thud(k,t,120,.35,.07);nz(k,t,.02,'bandpass',2600,1,.8);[[318,.8],[547,.7],[884,.6],[1392,.5],[2210,.35],[3180,.22]].forEach(function(m,i){tn(k,t+R()*.004,m[0]*rr(.98,1.02),m[1],.2/(1+i*.5))});var u=t+toe();[610,1130,1980].forEach(function(f){tn(k,u,f*rr(.98,1.02),.35,.07)})},
+  grass:function(k,t){thud(k,t,85,.22);nz(k,t,.24,'bandpass',4200,.6,.26,.07,6200);nz(k,t+toe(),.26,'bandpass',5200,.6,.22,.08,3600);gr(k,t,18,.34,3500,8000,2,.45,1)},
+  /* the five reveals */
+  bone:function(k,t){[0,.055,.13].forEach(function(d,i){nz(k,t+d,.028,'bandpass',rr(1100,2300),1.3,1.35-.3*i);thud(k,t+d,210,.45,.04)});gr(k,t+.14,22,.3,700,2600,4,.9);nz(k,t+.15,.3,'bandpass',900,3,.35,.05,500)},
+  snowbag:function(k,t){[0,.62,1.24].forEach(function(d){thud(k,t+d,80,.25,.1);gr(k,t+d,70,.38,500,1500,7,1,1);nz(k,t+d,.4,'bandpass',850,3,.45,.14,560)})},
+  fire:function(k,t){nz(k,t,3,'bandpass',1100,.4,.035,.4);gr(k,t,60,2.9,1800,7000,2,1,1);gr(k,t,9,2.7,600,1300,3,1.8,1)},
+  wing:function(k,t){var u=t,g=.075;for(var i=0;i<11;i++){nz(k,u,.085,'bandpass',rr(300,420),.8,1.5,.03,190);nz(k,u+.02,.05,'bandpass',1500,.8,.2,.02);u+=g;g+=.012+(i>7?.03:0)}},
+  sword:function(k,t){nz(k,t,.42,'bandpass',2300,5,1,.3,6800);nz(k,t,.42,'highpass',5000,.6,.14,.3);[2093,3410,4870,6640].forEach(function(f,i){tn(k,t+.33,f*rr(.995,1.005),1.5-.25*i,.13/(i+1),0,'sine',.02)})}
+};
+window.__snd=SND; window.__rig=rig;
+function setSound(v){
+  if(v){
+    if(!AC){var C=window.AudioContext||window.webkitAudioContext; if(!C){$('#now').textContent='This browser can’t make sound here. Steps will still show as prints and words.';return}
+      AC=new C(); bus=rig(AC)}
+    AC.resume();
+  } else if(AC){AC.suspend()}
+  on=v;
+  $$('.switch').forEach(function(b){b.setAttribute('aria-checked',v)}); $$('.switch .st').forEach(function(s){s.textContent=v?'on':'off'});
+  $$('.cue .play').forEach(function(b){b.textContent=v?'Play the sound':'Turn sound on and play'});
+}
+function play(n){ if(on&&AC){ if(AC.state!=='running')AC.resume(); SND[n](bus,AC.currentTime+.02) } }
+$$('.switch').forEach(function(b){b.addEventListener('click',function(){setSound(!on)})});
+
+/* ---------- surfaces: written sound, letter width (longer sound, wider word), length ---------- */
+var S={
+ gravelC:['Coarse gravel','krrunch',150,.42],gravelM:['Medium gravel','krrsh',135,.38],gravelF:['Fine gravel','tsshk',115,.36],
+ sand:['Sand','fffsh',120,.36],mud:['Wet mud','shlupp',140,.45],snow:['Snow','krmmp',125,.36],leaf:['Leaf litter','kshhrr',145,.48],
+ water:['Shallow water tray','plsshh',145,.5],concrete:['Concrete','tok',75,.16],marble:['Marble','tak',85,.25],oak:['Oak boards','donk',90,.2],
+ pine:['Creaky pine','eeerk',150,.6],carpet:['Carpet','fmp',60,.2],tile:['Tile','tik',50,.14],grate:['Metal grating','klanng',150,.8],grass:['Dry grass','swssh',130,.4]};
+var SOLE='M17 2c8 0 12.500 8 12 21-.4 9-3.500 15-4 24H10C9 38 4.500 32 4.500 22 4.500 9 9 2 17 2zM10 53h15.500c1 7 1.500 12 .5 18-1 8-4 12-8.500 12S10 79 9 71c-.7-6 0-12 1-18z';
+var stage=$('#stage'), pits=$$('.pit button',stage), left=true, last=null, trail=[], word=null, wt=0;
+function print(b,x,y,ang,isLeft){
+  var n=document.createElementNS('http://www.w3.org/2000/svg','svg'); n.setAttribute('viewBox','0 0 34 86'); n.setAttribute('class','print'); n.setAttribute('aria-hidden','true');
+  n.innerHTML='<path d="'+SOLE+'"/>'; n.style.left=x+'%'; n.style.top=y+'%'; n.style.transform='rotate('+ang+'deg)'+(isLeft?' scaleX(-1)':'');
+  b.appendChild(n); trail.push(n);
+  while(trail.length>10)trail.shift().remove();
+  trail.forEach(function(p,i){p.classList.toggle('old',i<trail.length-5)});
+}
+function say(b,x,y,go){
+  var s=S[b.dataset.s], sr=stage.getBoundingClientRect(), r=b.getBoundingClientRect();
+  if(word)word.remove(); clearTimeout(wt);
+  word=document.createElement('span'); word.className='word'; word.setAttribute('aria-hidden','true'); word.textContent=s[1];
+  word.style.fontStretch=s[2]+'%'; word.style.setProperty('--w',s[2]+'%'); word.style.setProperty('--d',Math.max(.18,s[3])+'s');
+  stage.appendChild(word);
+  var half=word.offsetWidth/2+6, px=r.left-sr.left+r.width*x/100, py=r.top-sr.top+r.height*y/100;
+  word.style.left=Math.min(sr.width-half,Math.max(half,px))+'px';
+  word.style.top=Math.max(34,py-(r.height>160?64:44))+'px';
+  if(go){word.classList.add('go'); var w=word; wt=setTimeout(function(){w.remove()},1850)}
+}
+function step(b,x,y){
+  if(!last)trail.splice(0).forEach(function(p){p.remove()});
+  var r=b.getBoundingClientRect(), px=r.left+scrollX+r.width*x/100, py=r.top+scrollY+r.height*y/100, ang=last?last.a:8;
+  if(last){var dx=px-last.x,dy=py-last.y; if(Math.hypot(dx,dy)>30)ang=Math.atan2(dy,dx)*180/Math.PI+90}
+  last={x:px,y:py,a:ang};
+  print(b,x,y,ang+(left?-5:5),left); say(b,x,y,true); play(b.dataset.s);
+  $('#now').textContent=S[b.dataset.s][0]+', '+(left?'left':'right')+' foot: “'+S[b.dataset.s][1]+'”.'+(on?'':' Sound is off, so that one was silent.');
+  left=!left; rove(b);
+}
+function rove(b){pits.forEach(function(p){p.tabIndex=p===b?0:-1})}
+rove(pits[0]);
+pits.forEach(function(b){
+  b.addEventListener('click',function(e){
+    var r=b.getBoundingClientRect(), key=e.detail===0;
+    step(b,key?rr(35,70):(e.clientX-r.left)/r.width*100,key?rr(38,60):(e.clientY-r.top)/r.height*100);
+  });
+  b.addEventListener('keydown',function(e){
+    var d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]; if(!d||e.altKey||e.metaKey||e.ctrlKey)return;
+    e.preventDefault(); if(e.repeat)return;
+    var a=b.getBoundingClientRect(), ax=a.left+a.width/2, ay=a.top+a.height/2, best=null, bs=1e9;
+    pits.forEach(function(p){ if(p===b)return; var r=p.getBoundingClientRect(), dx=r.left+r.width/2-ax, dy=r.top+r.height/2-ay;
+      var gapA=d[0]?(d[0]>0?r.left-a.right:a.left-r.right):(d[1]>0?r.top-a.bottom:a.top-r.bottom); if(gapA<-8)return;
+      var off=d[0]?Math.max(0,r.top-a.bottom,a.top-r.bottom):Math.max(0,r.left-a.right,a.left-r.right), c=Math.abs(d[0]?dy:dx);
+      var sc=gapA+off*4+c*.3; if(sc<bs){bs=sc;best=p}});
+    if(best){best.focus();step(best,rr(38,66),rr(38,60))}
+  });
+});
+
+/* ---------- drawn textures ---------- */
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var INK='#1b2136';
+function blob(c,r,x,y,s,n,sq){var a0=r()*6.28,rot=r()*3.14,pts=[];for(var i=0;i<n;i++){var a=a0+i/n*6.283,m=s*(.78+r()*.34),u=Math.cos(a)*m,v=Math.sin(a)*m*sq;pts.push([x+u*Math.cos(rot)-v*Math.sin(rot),y+u*Math.sin(rot)+v*Math.cos(rot)])}
+  c.beginPath();for(i=0;i<n;i++){var p=pts[i],q=pts[(i+1)%n],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;i?c.quadraticCurveTo(p[0],p[1],mx,my):c.moveTo(mx,my)}p=pts[0];q=pts[1];c.quadraticCurveTo(p[0],p[1],(p[0]+q[0])/2,(p[1]+q[1])/2);c.closePath()}
+function pick(r,a){return a[r()*a.length|0]}
+function stones(size,cols){return function(c,w,h,r){c.fillStyle='#4b4a4c';c.fillRect(0,0,w,h);
+  var st=size*1.32;for(var pass=0;pass<2;pass++)for(var y=-st;y<h+st;y+=st)for(var x=-st;x<w+st;x+=st){if(pass&&r()<.45)continue;var X=x+(r()-.5)*st*.9+(pass?st/2:0),Y=y+(r()-.5)*st*.9+(pass?st/2:0),s=size*(.62+r()*.36);
+    c.fillStyle=pick(r,cols);blob(c,r,X,Y,s,7,.72);c.fill();c.lineWidth=size>7?1.6:.8;c.strokeStyle=INK;c.stroke();
+    if(size>5){c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=size>9?1.8:1;c.beginPath();c.arc(X,Y,s*.5,3.5,4.6);c.stroke()}}}}
+var STN=['#a7a39b','#8c8a88','#bdb6a8','#97897a','#777880','#cbc5b9','#a99a86'];
+function boards(base,opt){return function(c,w,h,r){var n=Math.max(3,Math.round(h/opt.h)),bh=h/n;
+  for(var i=0;i<n;i++){var x=-r()*w*.5;while(x<w){var L=w*(opt.len*(.7+r()*.6)),y=i*bh;c.save();c.beginPath();c.rect(x,y,L,bh);c.clip();c.fillStyle=pick(r,base);c.fillRect(x,y,L,bh);
+    var kn=r()<opt.knot?{x:x+L*(.2+r()*.6),y:y+bh*(.3+r()*.4),s:bh*(.13+r()*.08)}:null;
+    c.strokeStyle=opt.grain;c.lineWidth=1;for(var g=0;g<bh/3.4;g++){var gy=y+2+g*3.4,ph=r()*6;c.beginPath();for(var q=0;q<=L;q+=7){var yy=gy+Math.sin(q*.018+ph*.15+i)*1.6;if(kn){var dx=(x+q-kn.x)/(kn.s*2.4),pu=Math.exp(-dx*dx)*kn.s*1.5,dy=gy-kn.y;yy+=(dy>=0?1:-1)*pu*Math.exp(-Math.abs(dy)/(bh*.35))}q?c.lineTo(x+q,yy):c.moveTo(x+q,yy)}if(r()<.86)c.stroke()}
+    if(kn){c.fillStyle=opt.kc;c.strokeStyle=INK;c.lineWidth=1.3;c.beginPath();c.ellipse(kn.x,kn.y,kn.s*1.25,kn.s,.2,0,7);c.fill();c.stroke();c.beginPath();c.ellipse(kn.x,kn.y,kn.s*.6,kn.s*.45,.2,0,7);c.stroke()}
+    c.restore();c.strokeStyle=INK;c.lineWidth=opt.gapw;c.strokeRect(x,y,L,bh);c.fillStyle=INK;[[x+7,y+7],[x+7,y+bh-7],[x+L-7,y+7],[x+L-7,y+bh-7]].forEach(function(p){c.beginPath();c.arc(p[0],p[1],opt.nail,0,7);c.fill()});x+=L}}}}
+var DRAW={
+ gravelC:stones(15,STN),gravelM:stones(8.5,STN),gravelF:stones(4.4,STN),
+ sand:function(c,w,h,r){c.fillStyle='#d3bd90';c.fillRect(0,0,w,h);for(var i=0;i<w*h/22;i++){c.fillStyle=r()<.5?'#a88f60':(r()<.6?'#efe0bd':'#5f5542');var s=r()<.9?1:1.8;c.fillRect(r()*w,r()*h,s,s)}
+   for(var y=-10;y<h+20;y+=15){c.beginPath();for(var x=0;x<=w;x+=6){var yy=y+Math.sin(x*.03+y*.07)*5+Math.sin(x*.011+y*.02)*7;x?c.lineTo(x,yy):c.moveTo(x,yy)}c.strokeStyle='rgba(110,86,48,.75)';c.lineWidth=1.7;c.stroke();c.save();c.translate(0,2.4);c.strokeStyle='rgba(255,244,214,.85)';c.stroke();c.restore()}},
+ mud:function(c,w,h,r){c.fillStyle='#5e4a3a';c.fillRect(0,0,w,h);for(var i=0;i<w*h/520;i++){var x=r()*w,y=r()*h,s=8+r()*20;c.fillStyle=pick(r,['#6d5745','#4d3c30','#7b6450','#57443a']);blob(c,r,x,y,s,8,.55);c.fill();if(r()<.55){c.strokeStyle='rgba(27,33,54,.75)';c.lineWidth=1.3;c.stroke()}}
+   for(i=0;i<w*h/900;i++){c.strokeStyle='rgba(236,226,212,'+(.45+r()*.4)+')';c.lineWidth=1.5+r()*1.8;c.lineCap='round';c.beginPath();c.arc(r()*w,r()*h,4+r()*10,3.6,4.4+r()*.7);c.stroke()}},
+ snow:function(c,w,h,r){c.fillStyle='#f4f5f3';c.fillRect(0,0,w,h);for(var i=0;i<w*h/1500;i++){var x=r()*w,y=r()*h,s=12+r()*26;c.strokeStyle='#a9b4c1';c.lineWidth=1.5;c.lineCap='round';c.beginPath();c.arc(x,y,s,.5+r()*.4,1.7+r()*.6);c.stroke();for(var q=0;q<10;q++){var a=.5+r()*1.4;c.fillStyle='#8c99aa';c.fillRect(x+Math.cos(a)*(s-3-r()*8),y+Math.sin(a)*(s-3-r()*8),1.4,1.4)}}
+   for(i=0;i<w*h/130;i++){c.fillStyle='#c3cbd3';c.fillRect(r()*w,r()*h,1.4,1.4)}},
+ leaf:function(c,w,h,r){c.fillStyle='#4a3a2c';c.fillRect(0,0,w,h);for(var i=0;i<w*h/165;i++){var x=r()*w,y=r()*h,L=11+r()*12,W=L*(.38+r()*.2);c.save();c.translate(x,y);c.rotate(r()*6.28);c.fillStyle=pick(r,['#b98b4a','#96653a','#c9a65f','#7d5636','#a77f58','#8a8050','#b5754a']);c.beginPath();c.moveTo(-L,0);c.bezierCurveTo(-L*.4,-W*1.3,L*.4,-W,L,0);c.bezierCurveTo(L*.4,W,-L*.4,W*1.3,-L,0);c.fill();c.strokeStyle=INK;c.lineWidth=1.2;c.stroke();c.lineWidth=.9;c.beginPath();c.moveTo(-L*1.3,0);c.lineTo(L*.8,0);for(var q=-1;q<2;q++){c.moveTo(q*L*.35,0);c.lineTo(q*L*.35+L*.2,-W*.6);c.moveTo(q*L*.35,0);c.lineTo(q*L*.35+L*.2,W*.6)}c.stroke();c.restore()}},
+ water:function(c,w,h,r){c.fillStyle='#8fb0b5';c.fillRect(0,0,w,h);var s=34,cells=[];for(var y=-s,j=0;y<h+s;y+=s*.84,j++)for(var x=-s;x<w+s;x+=s)cells.push([x+(j%2)*s/2+(r()-.5)*s*.5,y+(r()-.5)*s*.45]);
+   var V=[];cells.forEach(function(p){var g=[];for(var a=0;a<26;a++){var t=a/26*6.283,ux=Math.cos(t),uy=Math.sin(t),m=s*1.3;cells.forEach(function(q){if(q===p)return;var dx=q[0]-p[0],dy=q[1]-p[1],d=ux*dx+uy*dy;if(d>0){var k=(dx*dx+dy*dy)/2/d;if(k<m)m=k}});g.push([p[0]+ux*m,p[1]+uy*m])}V.push(g)});
+   [['#6d959d',5,3,5],['#dcecec',2.6,0,0]].forEach(function(o){c.save();c.translate(o[2],o[3]);c.strokeStyle=o[0];c.lineWidth=o[1];c.lineJoin='round';V.forEach(function(g){c.beginPath();for(var i=0;i<g.length;i++){var a=g[i],b=g[(i+1)%g.length],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;i?c.quadraticCurveTo(a[0],a[1],mx,my):c.moveTo(mx,my)}c.quadraticCurveTo(g[0][0],g[0][1],(g[0][0]+g[1][0])/2,(g[0][1]+g[1][1])/2);c.stroke()});c.restore()});
+   c.strokeStyle='#5c6470';c.lineWidth=9;c.strokeRect(4,4,w-8,h-8);c.strokeStyle=INK;c.lineWidth=2;c.strokeRect(9,9,w-18,h-18)},
+ concrete:function(c,w,h,r){c.fillStyle='#a3a29e';c.fillRect(0,0,w,h);for(var i=0;i<w*h/60;i++){c.fillStyle=pick(r,['#85847f','#bbbab5','#6c6d70','#94938e']);var s=r()<.93?1.5:3;c.beginPath();c.arc(r()*w,r()*h,s*.7,0,7);c.fill()}
+   c.strokeStyle='#5a5b60';c.lineWidth=3;c.beginPath();c.moveTo(w*.62,0);c.lineTo(w*.62,h);c.stroke();c.strokeStyle=INK;c.lineWidth=1.3;var x=w*.08,y=-4;c.beginPath();c.moveTo(x,y);while(y<h){x+=(r()-.36)*13;y+=5+r()*9;c.lineTo(x,y);if(r()<.18){var bx=x,by=y;c.lineTo(bx+12+r()*10,by+r()*10);c.moveTo(bx,by)}}c.stroke()},
+ marble:function(c,w,h,r){c.fillStyle='#eceae6';c.fillRect(0,0,w,h);for(var side=0;side<2;side++){c.save();c.beginPath();c.rect(side*w/2,0,w/2,h);c.clip();for(var i=0;i<8;i++){var b=i<2,x=side*w/2+(r()*1.1-.35)*w/2,y=-5,k=1;c.beginPath();c.moveTo(x,y);while(y<h+5){var nx=x+k*(3+r()*15),ny=y+5+r()*13;c.quadraticCurveTo(x+k*r()*9,ny-3,nx,ny);x=nx;y=ny;if(!b&&r()<.14){c.lineTo(x-k*(10+r()*16),y+8+r()*14);c.moveTo(x,y)}}c.strokeStyle=b?'rgba(130,134,146,.22)':'rgba(70,76,96,.62)';c.lineWidth=b?13:.8+r()*.7;c.lineJoin='round';c.stroke()}c.restore()}
+   c.strokeStyle=INK;c.lineWidth=1.6;c.beginPath();c.moveTo(w/2,0);c.lineTo(w/2,h);c.stroke()},
+ oak:boards(['#a87f52','#9a7146','#b58c5e','#8f6a44'],{h:30,len:.5,knot:.12,grain:'rgba(70,42,20,.5)',kc:'#6b4728',gapw:1.7,nail:1.2}),
+ pine:boards(['#dcc08a','#d2b27a','#e3cb9b'],{h:38,len:.95,knot:.95,grain:'rgba(142,94,40,.55)',kc:'#a26c3a',gapw:3.4,nail:1.8}),
+ carpet:function(c,w,h,r){c.fillStyle='#5d6b66';c.fillRect(0,0,w,h);var s=7;for(var y=0,j=0;y<h+s;y+=s*.8,j++)for(var x=0,i=0;x<w+s;x+=s,i++){var d=(Math.abs((i%14)-7)+Math.abs((j%14)-7));c.fillStyle=d===5?'#c9b48c':d<2?'#a86a62':pick(r,['#62726c','#566460','#6d7c75']);c.beginPath();c.ellipse(x+(j%2)*s/2,y,s*.46,s*.36,0,0,7);c.fill();c.strokeStyle='rgba(27,33,54,.55)';c.lineWidth=.8;c.stroke()}},
+ tile:function(c,w,h,r){var n=Math.max(3,Math.round(w/34)),s=w/n;c.fillStyle='#8f8d86';c.fillRect(0,0,w,h);for(var y=0,j=0;y<h;y+=s,j++)for(var i=0;i<n;i++){c.fillStyle=(i+j)%2?pick(r,['#e6e3da','#efece4','#dcd9cf']):pick(r,['#5c6a7c','#66758a','#536072']);c.fillRect(i*s+1.8,y+1.8,s-3.6,s-3.6);c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=1.4;c.beginPath();c.moveTo(i*s+6,y+s*.42);c.lineTo(i*s+s*.42,y+6);c.stroke()}},
+ grate:function(c,w,h,r){c.fillStyle='#262c40';c.fillRect(0,0,w,h);var bx=13,by=34;for(var pass=0;pass<2;pass++){c.fillStyle=pass?'#a2a7b0':'#0f1424';var o=pass?0:3;for(var x=5;x<w;x+=bx)c.fillRect(x+o,0,4.4,h);for(var y=10;y<h;y+=by)c.fillRect(0,y+o,w,4)}c.fillStyle='#d9dce0';for(x=5;x<w;x+=bx)c.fillRect(x,0,1.2,h)},
+ grass:function(c,w,h,r){c.fillStyle='#8d7b4c';c.fillRect(0,0,w,h);var N=w*h/38;for(var i=0;i<N;i++){var x=r()*w,y=i/N*(h+40),L=16+r()*24,b=(r()-.42)*22;c.strokeStyle=r()<.1?INK:pick(r,['#cdb878','#b39c5c','#e0cf98','#a08a4c','#75663e']);c.lineWidth=1+r()*1.7;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+b*.15,y-L*.6,x+b,y-L);c.stroke()}}
+};
+function paint(){
+  var dp=Math.min(2,devicePixelRatio||1);
+  pits.forEach(function(b,i){var c=$('canvas',b),w=b.clientWidth,h=b.clientHeight;if(!w||c._w===w&&c._h===h)return;c._w=w;c._h=h;c.width=w*dp;c.height=h*dp;var x=c.getContext('2d');x.scale(dp,dp);DRAW[b.dataset.s](x,w,h,rng(77+i*31))});
+}
+paint(); var pt; addEventListener('resize',function(){clearTimeout(pt);pt=setTimeout(function(){paint();if(!last)seed()},120)});
+/* a walk already under way, so the plan explains itself before anyone touches it */
+function seed(){
+  trail.splice(0).forEach(function(p){p.remove()});
+  var g=function(n){return pits.filter(function(b){return b.dataset.s===n})[0]};
+  print(g('gravelC'),62,40,80,true);print(g('gravelM'),34,62,96,false);print(g('gravelF'),42,38,86,true);print(g('sand'),45,56,95,false);print(g('mud'),50,44,92,true);
+  say(g('gravelF'),50,50,false);
+}
+seed(); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(!last)seed()});
+
+/* ---------- reveals ---------- */
+var OPT={bone:['Snapped celery','A spatula on a baking tray','A leather wallet, flapped'],snow:['Cellophane, crumpled slowly','A bag of cornflour, squeezed','Snapped celery'],fire:['A bag of cornflour, squeezed','Snapped celery','Cellophane, crumpled slowly'],wing:['Cellophane, crumpled slowly','A leather wallet, flapped','A bag of cornflour, squeezed'],sword:['A spatula on a baking tray','A leather wallet, flapped','Snapped celery']};
+$$('.cue').forEach(function(q){
+  var id=q.dataset.cue, ans=q.dataset.ans, name=$('h3',q).textContent, g=$('.g',q), svg=$('.obj svg',q);
+  g.innerHTML='<fieldset class="opts"><legend>What made it?</legend><div></div></fieldset><p class="ans" aria-live="polite"></p><button type="button" class="recover">Cover it again</button>';
+  var box=$('.opts div',q), say=$('.ans',q), flap=document.createElement('button');
+  flap.type='button'; flap.className='flap'; flap.innerHTML='<span>Lift the cover</span>'; flap.setAttribute('aria-label','Lift the cover: '+name); $('.obj',q).appendChild(flap); svg.setAttribute('aria-hidden','true');
+  function open(t){q.classList.add('open'); svg.removeAttribute('aria-hidden'); say.textContent=t}
+  OPT[id].forEach(function(o){var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o;b.setAttribute('aria-pressed','false');box.appendChild(b);
+    b.addEventListener('click',function(){$$('.opt',q).forEach(function(x){x.setAttribute('aria-pressed',x===b)});open(o===ans?'Yes. '+ans+'.':'Not this time. It’s '+ans.charAt(0).toLowerCase()+ans.slice(1)+'.')})});
+  flap.addEventListener('click',function(){open(ans+'.');$('.recover',q).focus({preventScroll:true})});
+  $('.recover',q).addEventListener('click',function(){q.classList.remove('open');svg.setAttribute('aria-hidden','true');say.textContent='';$$('.opt',q).forEach(function(x){x.setAttribute('aria-pressed','false')});flap.focus({preventScroll:true})});
+  $('.play',q).addEventListener('click',function(){if(!on)setSound(true);play(id==='snow'?'snowbag':id)});
+});
+
+/* ---------- menu ---------- */
+var mb=$('.menu-btn'), nav=$('#nav');
+function menu(v){nav.classList.toggle('on',v);mb.setAttribute('aria-expanded',v)}
+mb.addEventListener('click',function(){menu(!nav.classList.contains('on'))});
+nav.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('on')){menu(false);mb.focus()}});
+
+/* ---------- form ---------- */
+var form=$('#form');
+function day(v){return v?new Date(v+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):''}
+function flag(id,msg){var i=$('#'+id);$('#e-'+id).textContent=msg;i.closest('.f').classList.toggle('bad',!!msg);if(msg)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid');return msg?i:null}
+function compose(){
+  var v=function(n){return form.elements[n].value.trim()}, a=v('from'), b=v('to');
+  var dates=a&&b?day(a)+' to '+day(b):a?'From '+day(a):b?'By '+day(b):'Not fixed yet';
+  var L=['Project: '+v('project'),'Reel count: '+(v('reels')||'Not given'),'Stage dates: '+dates,'Delivery format: '+(v('format')||'To discuss')];
+  if(v('link'))L.push('Reel or cue sheet: '+v('link')); if(v('notes'))L.push('','Notes: '+v('notes')); if(v('who'))L.push('',v('who'));
+  var body=L.join('\n'), sub='Reel and schedule: '+v('project');
+  return {body:body,href:'mailto:stage@gravelbox.example?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body.replace(/\n/g,'\r\n'))};
+}
+form.addEventListener('submit',function(e){
+  e.preventDefault(); var f=form.elements, r=f.reels;
+  var bad=[flag('project',f.project.value.trim()?'':'Give the project a name, even a working title.'),
+    flag('reels',r.validity.valid?'':'Use a whole number, 1 or more.'),
+    flag('to',f.from.value&&f.to.value&&f.to.value<f.from.value?'The end date is before the start date.':'')].filter(Boolean);
+  if(bad.length){bad[0].focus();return}
+  var m=compose(); $('#copy-text').textContent=m.body; $('#after').hidden=false; window.__mail=m.href; location.href=m.href;
+});
+$('#copy').addEventListener('click',function(){var b=this,t=$('#copy-text');
+  function sel(){var r=document.createRange();r.selectNodeContents(t);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Now copy it.'}
+  if(navigator.clipboard)navigator.clipboard.writeText(t.textContent).then(function(){b.textContent='Copied'},sel);else sel()});
+})();
+</script>
+<script data-tailor-compare>(function(){if(parent===window)return;var lock=0,q=0;function max(){return Math.max(1,document.documentElement.scrollHeight-innerHeight)}addEventListener('message',function(e){if(e.source!==parent||!e.data||e.data.tc!=='to')return;lock=performance.now()+250;scrollTo({top:e.data.p*max(),behavior:'instant'})});addEventListener('scroll',function(){if(q)return;q=requestAnimationFrame(function(){q=0;if(performance.now()>lock)parent.postMessage({tc:'at',p:scrollY/max()},'*')})},{passive:true});function r(){parent.postMessage({tc:'ready'},'*')}document.readyState==='complete'?r():addEventListener('load',r)})()</script></body>
+</html>

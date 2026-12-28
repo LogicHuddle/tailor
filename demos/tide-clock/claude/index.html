@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-case="oak" data-dial="slack">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ebbwright: one-handed tide clocks, made in Whitstable</title>
+<meta name="description" content="A wall clock with one hand that shows the tide, not the time. Choose an oak, ash or bog oak case and one of three hand-printed dials. From £245, made to order in Whitstable, Kent.">
+<meta name="theme-color" content="#EAF0F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15.5' fill='%23B5803F'/%3E%3Ccircle cx='16' cy='16' r='11.5' fill='%23F1F4F1'/%3E%3Cpath d='M16 18L22 8' stroke='%2314305C' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Federo&display=swap" rel="stylesheet">
+<style>
+/* The dial sets air, water, deep and ink. The case sets the timber. */
+:root{--air:#EAF0F0;--water:#B4D0DB;--deep:#8FB6C6;--ink:#14305C;--dial:#F3F5F1}
+[data-dial=spring]{--air:#1C5D53;--water:#124740;--deep:#0B322D;--ink:#F4EDD8;--dial:#16504A}
+[data-dial=neap]{--air:#E4CFA8;--water:#B0B9A4;--deep:#97A590;--ink:#2A2927;--dial:#E0C799}
+.t-oak,[data-case=oak]{--wood:#C08C4E;--grain:#9A6630;--wink:#24160A}
+.t-ash,[data-case=ash]{--wood:#DDD2BD;--grain:#BBAC90;--wink:#2B2418}
+.t-bog,[data-case=bog]{--wood:#30282A;--grain:#4C4040;--wink:#F0E6DA}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--water);color:var(--ink);font:400 1.125rem/1.55 Cabin,"Gill Sans","Trebuchet MS",sans-serif;transition:background-color .6s,color .6s}
+h1,h2,h3,p,dl,dd,ol,ul,figure,blockquote,fieldset{margin:0;padding:0}
+fieldset{border:0;min-width:0}ul,ol{list-style:none}
+h1,h2,h3,.disp{font-family:Federo,Cabin,sans-serif;font-weight:400;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.4vw,3.5rem)}
+h3{font-size:1.6rem}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:3px}
+.wrap{width:min(1240px,100% - 2.5rem);margin-inline:auto}
+.band{padding-block:clamp(4rem,9vw,7.5rem)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-5rem;background:var(--ink);color:var(--air);padding:.6rem 1rem;z-index:9}.skip:focus{top:1rem}
+.btn{display:inline-block;font:600 1.0625rem/1.2 Cabin,sans-serif;padding:.9rem 1.4rem;border:2px solid var(--ink);background:var(--ink);color:var(--air);border-radius:4px;text-decoration:none;cursor:pointer;transition:background-color .6s,color .6s}
+.btn:hover{text-decoration:underline}
+.btn.line{background:none;color:inherit;border-color:currentColor}
+.small{font-size:1rem;line-height:1.5}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--air);transition:background-color .6s;isolation:isolate}
+.sea{position:absolute;left:0;right:0;top:0;height:calc(100% + 60px);z-index:-1;color:var(--water);will-change:transform;transform:translateY(60%)}
+.sea svg{position:absolute;top:-25px;left:0;width:calc(100% + 480px);height:26px;will-change:transform}
+.sea::after{content:"";position:absolute;inset:0;background:var(--water);transition:background-color .6s}
+.sea path{transition:fill .6s,stroke .6s}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.6rem;padding-block:1.1rem}
+.brand{font:400 1.75rem/1 Federo,sans-serif;text-decoration:none;margin-right:auto;padding:.3rem 0}
+nav ul{display:flex;flex-wrap:wrap;gap:.1rem 1.5rem}
+nav a{text-decoration:none;display:block;padding:.45rem 0}nav a:hover{text-decoration:underline}
+.stage{display:grid;grid-template-columns:64px minmax(0,1.32fr) minmax(0,1fr);gap:0 clamp(1.2rem,3.2vw,3.4rem);align-items:center;padding-block:.6rem 3rem}
+.stage>*{min-width:0}
+.clockcol{grid-column:2}
+.clock{position:relative;width:min(100%,max(420px,100vh - 215px),740px);aspect-ratio:1;margin-inline:auto}
+.clock>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.clock .shade{position:absolute;inset:3%;border-radius:50%;box-shadow:0 26px 44px 4px rgb(15 25 30/.36)}
+.clock .top{pointer-events:none}
+.hit{pointer-events:all;cursor:grab;touch-action:none;outline:none}
+.hit:active{cursor:grabbing}
+.hit:focus-visible .ring{stroke-opacity:1}
+.ring{fill:none;stroke:var(--ink);stroke-width:4;stroke-opacity:0}
+.w{fill:var(--wood);transition:fill .6s}.g{fill:none;stroke:var(--grain);transition:stroke .6s}
+.d{fill:var(--dial);transition:fill .6s}.m{stroke:var(--ink);transition:stroke .6s}
+.t{fill:var(--ink);font-family:Federo,sans-serif;transition:fill .6s}
+.staff{position:absolute;left:0;width:64px;border-left:3px solid var(--ink);background:repeating-linear-gradient(var(--ink) 0 2px,transparent 2px 10%) 0 0/16px 100% no-repeat}
+.staff::after{content:"";position:absolute;left:0;bottom:0;width:16px;height:2px;background:var(--ink)}
+.staff span{position:absolute;left:0;font-size:.95rem;line-height:1.1;width:60px}
+.staff span:first-child{bottom:calc(100% + .5rem)}.staff span:last-child{top:calc(100% + .5rem)}
+.under{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.4rem 1.2rem;margin-top:1.2rem;text-align:center}
+.state{font:400 1.45rem/1.2 Federo,sans-serif;min-width:15.5rem;text-align:left}
+.toggle{font:600 1rem/1 Cabin,sans-serif;color:inherit;background:none;border:1.5px solid currentColor;border-radius:4px;padding:.6rem .8rem;cursor:pointer;min-width:9.2rem}
+.under p.small{flex-basis:100%;max-width:58ch;margin-inline:auto}
+h1{font-size:clamp(2.35rem,3.7vw,3.4rem);line-height:1.06}
+.lede{margin-top:.9rem;max-width:44ch}
+.pick{margin-top:1.4rem;scroll-margin-top:1rem}
+.pick h2{font-size:1.6rem}
+.pick fieldset{margin-top:.9rem}
+.pick legend{font-weight:600;padding:0;margin-bottom:.35rem}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.opts label{position:relative;display:flex;align-items:center;gap:.6rem;padding:.4rem;border-radius:999px;cursor:pointer;line-height:1.15;border:2px solid transparent}
+.opts label:hover{border-color:color-mix(in srgb,var(--ink) 40%,transparent)}
+.opts label:has(:checked){border-color:var(--ink)}
+.opts label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw{flex:none;width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1px rgb(0 0 0/.35),0 2px 5px rgb(0 0 0/.25)}
+.sw.wood{background:radial-gradient(circle,var(--dial) 0 52%,rgb(0 0 0/.3) 54%,transparent 60%),repeating-linear-gradient(2deg,var(--grain) 0 1px,var(--wood) 2px 5px)}
+.opts b{font-weight:600;display:block}.opts small{font-size:1rem}
+.desc{margin-top:.8rem;min-height:3.1em}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.3rem;margin-top:.8rem}
+.buy .disp{font-size:2.5rem;line-height:1}
+.buy span span{display:block}
+
+/* what it is */
+.what{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.what .disp{font-size:clamp(1.7rem,3.1vw,2.6rem);line-height:1.24;text-wrap:pretty}
+.spec div{padding:.65rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 45%,transparent)}
+.spec dt{font-weight:600}
+
+/* order, on the chosen timber */
+.order{position:relative;background:var(--wood);color:var(--wink);--ink:var(--wink);--air:var(--wood);isolation:isolate;overflow:hidden;transition:background-color .6s,color .6s}
+.grainbg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.grainbg .g{opacity:.38}.order .grainbg .g{opacity:.24}
+.ordergrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);margin-top:2.4rem;align-items:start}
+.back{position:sticky;top:2rem;text-align:center}
+.back svg{width:min(100%,520px);display:block;margin:0 auto 1rem;overflow:visible}
+.form>*+*{margin-top:1.5rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.f label{display:block;font-weight:600;margin-bottom:.3rem}
+.f input,.f select,.f textarea{width:100%;font:inherit;color:#1D1B19;background:#FBFAF6;border:2px solid #1D1B19;border-radius:4px;padding:.6rem .7rem;min-height:3rem}
+.f input::placeholder{color:#66625C;opacity:1}
+.chk{display:flex;gap:.75rem;align-items:flex-start;cursor:pointer}
+.chk input{width:1.4rem;height:1.4rem;margin:.15rem 0 0;accent-color:var(--wink);flex:none}
+.order :focus-visible{outline-color:var(--wink)}
+.form legend{font-weight:600;padding:0;margin-bottom:.5rem}
+.form fieldset .chk+.chk{margin-top:.4rem}
+#engr{margin-top:.9rem;padding-left:2.15rem}#engr[hidden]{display:none}
+.bill{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.bill caption{text-align:left;font:400 1.6rem/1.2 Federo,sans-serif;padding-bottom:.5rem}
+.bill th{font-weight:400;text-align:left}.bill td{text-align:right}
+.bill th,.bill td{padding:.4rem 0;border-top:1px solid color-mix(in srgb,var(--wink) 50%,transparent)}
+.bill tfoot th,.bill tfoot td{border-top:3px solid var(--wink);font:400 2rem/1.2 Federo,sans-serif;padding-top:.6rem}
+.acts{display:flex;flex-wrap:wrap;gap:.8rem}
+
+/* how */
+.how{background:var(--deep);transition:background-color .6s}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,3.5rem);margin-top:2.6rem;counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);font:400 3.4rem/1 Federo,sans-serif;display:block;margin-bottom:.4rem}
+.tide{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;margin-top:4rem}
+.tide .clock{width:100%}
+.curve{position:relative;height:190px;border-bottom:2px solid var(--ink)}
+.curve svg{width:100%;height:100%;display:block}
+.dot{position:absolute;width:22px;height:22px;margin:-11px;border-radius:50%;background:#E0B357;border:3px solid var(--ink)}
+.range{display:block;width:calc(100% + 22px);margin:.4rem -11px 0;height:44px;background:none;-webkit-appearance:none;appearance:none;cursor:ew-resize}
+.range::-webkit-slider-runnable-track{height:4px;background:var(--ink);border-radius:2px}
+.range::-moz-range-track{height:4px;background:var(--ink);border-radius:2px}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:34px;margin-top:-15px;background:var(--ink);border-radius:4px;border:0}
+.range::-moz-range-thumb{width:22px;height:34px;background:var(--ink);border-radius:4px;border:0}
+.marks{position:relative;height:1.6em}
+.marks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.marks span:first-child{transform:none}.marks span:last-child{transform:translateX(-100%)}
+.read{font:400 1.5rem/1.25 Federo,sans-serif;margin-bottom:1rem;min-height:1.25em}
+.honest{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);margin-top:4rem}
+.honest h3{margin-bottom:.6rem}
+.honest p+p{margin-top:.8rem}
+
+/* timber */
+.timber .intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,6vw,6rem);align-items:end;padding-bottom:3rem}
+.plank{position:relative;background:var(--wood);color:var(--wink);isolation:isolate;overflow:hidden}
+.plank+.plank{border-top:3px solid rgb(20 14 10/.55)}
+.plank .wrap{display:grid;grid-template-columns:1.1fr 1.7fr auto;gap:1rem 2.5rem;align-items:center;padding-block:clamp(1.8rem,3.6vw,3rem)}
+.plank h3{font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1}
+.plank .btn{background:var(--wood);transition:none;min-width:11.5rem;text-align:center}
+.plank .btn[aria-pressed=true]{background:var(--wink);color:var(--wood)}
+.people{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(2rem,6vw,6rem)}
+.people .disp{font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.2;margin-bottom:1rem}
+
+/* reviews */
+.revs{background:var(--air);transition:background-color .6s}
+.revgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem clamp(2rem,7vw,7rem);margin-top:3rem;align-items:start}
+.revgrid blockquote{font-size:1.3rem;line-height:1.45}
+.revgrid .lg blockquote{font:400 clamp(1.7rem,3.2vw,2.7rem)/1.2 Federo,sans-serif}
+.revgrid figcaption{margin-top:.6rem;font-weight:600}
+.tot{margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--ink);display:grid;grid-template-columns:1.25fr 1fr;gap:1rem clamp(2rem,7vw,7rem)}
+
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(2rem,6vw,6rem);margin-top:2.2rem}
+.qa div{padding:1.1rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 45%,transparent)}
+.qa dt{font:400 1.45rem/1.2 Federo,sans-serif;margin-bottom:.3rem}
+footer{background:var(--deep);transition:background-color .6s;padding-block:clamp(3.5rem,7vw,6rem) 2rem}
+.contact{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2rem clamp(1.5rem,4vw,4rem);align-items:start}
+.contact .mail{font:400 clamp(1.5rem,3.1vw,2.5rem)/1.2 Federo,sans-serif;display:inline-block;margin-top:.8rem}
+.contact h3{margin-bottom:.4rem}
+address{font-style:normal}
+.end{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--ink)}
+
+@media(max-width:960px){
+ .stage{grid-template-columns:minmax(0,1fr);padding-bottom:3rem}
+ .staff{display:none}
+ .stage>*{grid-column:1}
+ .head{display:contents}.head h1{order:-2}.head .lede{order:-1;margin-bottom:1.6rem}
+ .clock{width:min(100%,560px)}
+ .what,.ordergrid,.honest,.timber .intro,.people,.revgrid,.tot,.contact{grid-template-columns:minmax(0,1fr)}
+ .back{position:static}
+ .plank .wrap{grid-template-columns:minmax(0,1fr)}.plank .btn{justify-self:start}
+}
+@media(max-width:700px){
+ body{font-size:1.0625rem}
+ .steps,.qa{grid-template-columns:minmax(0,1fr)}
+ .tide{grid-template-columns:minmax(0,1fr)}.tide .clock{width:170px}
+ .steps li{display:grid;grid-template-columns:3rem 1fr}
+ header nav{order:3;width:100%}nav ul{gap:0 1.15rem}
+ .opts{gap:.2rem}.opts label{flex-direction:column;text-align:center;border-radius:12px;gap:.45rem;padding:.6rem .2rem}
+ .state{min-width:0;text-align:center;flex-basis:100%}
+ .marks .side{display:none}
+ .two{grid-template-columns:minmax(0,1fr)}
+ #engr{padding-left:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#choose">Skip to choosing your clock</a>
+<main>
+<div class="hero" id="top">
+  <div class="sea" id="sea" aria-hidden="true"></div>
+  <header class="wrap" role="banner">
+    <a class="brand" href="#top">Ebbwright</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#order">Order</a></li><li><a href="#how">How it reads the tide</a></li><li><a href="#timber">Timber</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#questions">Questions</a></li><li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </header>
+  <div class="wrap stage" id="stage">
+    <div class="staff" id="staff" aria-hidden="true"><span>High water</span><span>Low water</span></div>
+    <div class="clockcol">
+      <div class="clock" id="clock"></div>
+      <div class="under">
+        <p class="state" id="state">Flooding, water rising</p>
+        <button class="toggle" id="toggle" type="button">Pause the hand</button>
+        <p class="small">Drag the hand to move the water. This is a drawing, run fast to show one tide. It isn’t showing the tide anywhere right now.</p>
+      </div>
+    </div>
+    <div class="head">
+      <h1>A clock for people who live by the water, not the hour.</h1>
+      <p class="lede">One-handed wall clocks that show the tide, made in a shed behind Whitstable harbour.</p>
+      <div class="pick" id="choose" tabindex="-1">
+        <h2>Choose your clock</h2>
+        <fieldset><legend>Case</legend><div class="opts">
+          <label><input type="radio" name="case" value="oak" checked><span class="sw wood t-oak"></span><span><b>Oak</b><small>£245</small></span></label>
+          <label><input type="radio" name="case" value="ash"><span class="sw wood t-ash"></span><span><b>Ash</b><small>£245</small></span></label>
+          <label><input type="radio" name="case" value="bog"><span class="sw wood t-bog"></span><span><b>Bog oak</b><small>£395</small></span></label>
+        </div></fieldset>
+        <fieldset><legend>Dial</legend><div class="opts">
+          <label><input type="radio" name="dial" value="slack" checked><span class="sw" style="background:#F3F5F1"></span><span><b>Slack</b><small>chalk white</small></span></label>
+          <label><input type="radio" name="dial" value="spring"><span class="sw" style="background:#16504A"></span><span><b>Spring</b><small>sea green</small></span></label>
+          <label><input type="radio" name="dial" value="neap"><span class="sw" style="background:#E0C799"></span><span><b>Neap</b><small>warm sand</small></span></label>
+        </div></fieldset>
+        <p class="desc" id="desc" aria-live="polite"></p>
+        <div class="buy"><span><span class="disp" id="hprice">£245</span><span id="hdel">plus £8 UK delivery</span></span><a class="btn" href="#order">Order this clock</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="band" aria-label="What we make"><div class="wrap what">
+  <p class="disp">We make one thing. It has one hand, and it doesn’t tell you the time. It tells you where the water is. If you swim, sail, fish or just live close enough to the sea to smell it, that’s the question you actually ask in the morning.</p>
+  <dl class="spec">
+    <div><dt>Dial</dt><dd>28 cm, enamelled steel, screen-printed by hand</dd></div>
+    <div><dt>Hand</dt><dd>One, in brass. It goes round once every 12 hours 25 minutes</dd></div>
+    <div><dt>Movement</dt><dd>Silent sweep, guaranteed for 5 years</dd></div>
+    <div><dt>Battery</dt><dd>One AA, about 14 months</dd></div>
+    <div><dt>Case</dt><dd>Turned from a single board of oak, ash or bog oak</dd></div>
+  </dl>
+</div></section>
+
+<section class="band order" id="order" aria-labelledby="oh"><svg class="grainbg" data-grain="7" aria-hidden="true"></svg>
+<div class="wrap">
+  <h2 id="oh">Order your clock</h2>
+  <div class="ordergrid">
+    <figure class="back">
+      <svg viewBox="-260 -260 520 520" role="img" aria-labelledby="bt"><title id="bt">Drawing of the back of the clock, with the engraving you have typed</title><g id="backart"></g>
+        <text id="e1" y="-4" text-anchor="middle" font-family="Federo,sans-serif" fill="#2A2113"></text><text id="e2" y="36" text-anchor="middle" font-family="Cabin,sans-serif" font-size="21" fill="#2A2113"></text></svg>
+      <figcaption class="small">The back of your clock, drawn as a guide. The real lettering and plate may look different.</figcaption>
+    </figure>
+    <form class="form" id="form">
+      <div class="two">
+        <div class="f"><label for="sc">Case</label><select id="sc"><option value="oak">Oak, £245</option><option value="ash">Ash, £245</option><option value="bog">Bog oak, £395</option></select></div>
+        <div class="f"><label for="sd">Dial</label><select id="sd"><option value="slack">Slack, chalk white</option><option value="spring">Spring, sea green</option><option value="neap">Neap, warm sand</option></select></div>
+      </div>
+      <div>
+        <label class="chk"><input type="checkbox" id="eng" aria-controls="engr"><span><strong>Engrave my harbour, £30</strong><br>Its name and coordinates on the back plate. Engraved clocks can’t be returned.</span></label>
+        <div id="engr" class="two" hidden>
+          <div class="f"><label for="hn">Harbour name</label><input id="hn" maxlength="32" autocomplete="off" placeholder="Whitstable"></div>
+          <div class="f"><label for="hc">Coordinates</label><input id="hc" maxlength="32" autocomplete="off" placeholder="51.36° N, 1.03° E"></div>
+        </div>
+      </div>
+      <label class="chk"><input type="checkbox" id="gift"><span><strong>Gift wrap in sailcloth, £6</strong></span></label>
+      <fieldset><legend>Deliver to</legend>
+        <label class="chk"><input type="radio" name="del" value="uk" checked><span>UK, £8, or free over £300</span></label>
+        <label class="chk"><input type="radio" name="del" value="eu"><span>EU, £22</span></label>
+        <p class="small" style="margin-top:.5rem">Somewhere else? <a href="mailto:hello@ebbwright.example?subject=Delivery%20outside%20the%20UK%20and%20EU">Email us</a> before you order.</p>
+      </fieldset>
+      <table class="bill"><caption>Your total</caption><tbody id="bill"></tbody><tfoot><tr><th scope="row">Total</th><td id="total" aria-live="polite">£253</td></tr></tfoot></table>
+      <div class="acts"><button class="btn" type="submit">Open an email with this order</button><button class="btn line" type="button" id="copy">Copy the order text</button></div>
+      <p class="small" id="note" role="status">Your order goes to hello@ebbwright.example from your own email app. You haven’t ordered until you send it, and no payment is taken on this page.</p>
+      <p class="small">Each clock is made to order and ships in 10 working days.</p>
+    </form>
+  </div>
+</div></section>
+
+<section class="band how" id="how" aria-labelledby="hh"><div class="wrap">
+  <h2 id="hh">How it reads the tide</h2>
+  <ol class="steps">
+    <li><p>Look up today’s high water for your harbour.</p></li>
+    <li><p>At high water, turn the hand to the top of the dial.</p></li>
+    <li><p>Leave it. The hand follows the moon’s average tide and shows where the water is: ebbing on the right, flooding on the left.</p></li>
+  </ol>
+  <div class="tide">
+    <div class="clock" id="mini" aria-hidden="true"></div>
+    <div>
+      <p class="read" id="read"></p>
+      <div class="curve" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="cfill" style="fill:var(--water)"/><path id="cline" fill="none" style="stroke:var(--ink)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><div class="dot" id="dot"></div></div>
+      <label class="vh" for="range">Move through one turn of the hand</label>
+      <input class="range" id="range" type="range" min="0" max="360" step="1" value="0">
+      <div class="marks" aria-hidden="true"><span style="left:0">High water</span><span class="side" style="left:25%">Ebbing</span><span style="left:50%">Low water</span><span class="side" style="left:75%">Flooding</span><span style="left:100%">High water</span></div>
+      <p class="small" style="margin-top:1rem">One turn of the hand is one average tide, 12 hours 25 minutes. The curve is an illustration, not a forecast.</p>
+    </div>
+  </div>
+  <div class="honest">
+    <div><h3>It will drift</h3><p>Real tides are pushed around by wind, pressure and the shape of your coast. Your clock will drift. Most people nudge it once a fortnight, on the spring tide.</p><p>Tides are not as tidy as clocks. We’d rather tell you that now than have you find out at the bottom of a slipway.</p></div>
+    <div><h3>Two tides a day, or please don’t buy it</h3><p>It only works in places with two tides a day. If you live somewhere with one tide a day (parts of the Gulf of Mexico, for instance), this clock will be wrong. Please don’t buy it.</p></div>
+  </div>
+</div></section>
+
+<section class="timber" id="timber" aria-labelledby="th" style="padding-top:clamp(4rem,9vw,7.5rem)">
+  <div class="wrap intro"><h2 id="th">Every case is turned in our shed from a single board</h2><p>Oak and ash come from a sawmill twenty miles inland. The bog oak came out of a Cambridgeshire field, where it had been lying in the peat for about four thousand years. We number those, because there won’t be more of them.</p></div>
+  <div class="plank t-oak"><svg class="grainbg" data-grain="3" aria-hidden="true"></svg><div class="wrap"><h3>Oak</h3><p>English oak, oiled. £245</p><button class="btn line" type="button" data-set="oak">Use oak</button></div></div>
+  <div class="plank t-ash"><svg class="grainbg" data-grain="11" aria-hidden="true"></svg><div class="wrap"><h3>Ash</h3><p>English ash, limed. £245</p><button class="btn line" type="button" data-set="ash">Use ash</button></div></div>
+  <div class="plank t-bog"><svg class="grainbg" data-grain="23" aria-hidden="true"></svg><div class="wrap"><h3>Bog oak</h3><p>4,000-year-old fen oak, waxed. Made in batches of 12, and each case is numbered. £395</p><button class="btn line" type="button" data-set="bog">Use bog oak</button></div></div>
+  <div class="wrap people band">
+    <div><p class="disp">“I grew up on a houseboat at Faversham Creek. We set our day by the mud.”</p><p><strong>Maren Hollis</strong>, founder. She turns the cases.</p></div>
+    <div><h3 style="margin-bottom:.6rem">Tobi Adeyemi</h3><p>Makes and tests the movements, and sets each clock before it ships.</p></div>
+  </div>
+</section>
+
+<section class="band revs" id="reviews" aria-labelledby="rh"><div class="wrap">
+  <h2 id="rh">4.9 average from 212 reviews</h2>
+  <div class="revgrid">
+    <figure class="lg"><blockquote>“I swim at Tankerton every morning. I stopped checking the app.”</blockquote><figcaption>Ruth O., Tankerton</figcaption></figure>
+    <figure><blockquote>“It drifts a bit against the tables by the end of a month. They tell you that up front, so no complaint.”</blockquote><figcaption>Annika S., Den Helder</figcaption></figure>
+    <figure class="lg"><blockquote>“The Neap dial is the colour of the beach at low tide in August. That’s why I bought it.”</blockquote><figcaption>Priya M., Leigh-on-Sea</figcaption></figure>
+    <figure><blockquote>“Bought the bog oak one for my dad’s boatyard office. He set it once and it’s been right enough for two years.”</blockquote><figcaption>Callum B., Brixham</figcaption></figure>
+  </div>
+  <div class="tot"><p>“A clock that tells you when, not what time.” <br><strong><cite>Slipway</cite>, spring issue</strong></p><p>We’ve sent 3,400 clocks to 41 countries since 2019.</p></div>
+</div></section>
+
+<section class="band" id="questions" aria-labelledby="qh"><div class="wrap">
+  <h2 id="qh">Before you buy</h2>
+  <dl class="qa">
+    <div><dt>Does it tell the time?</dt><dd>No. Keep your other clock.</dd></div>
+    <div><dt>Can I use it outdoors?</dt><dd>Indoors, or a covered porch. The case is wood.</dd></div>
+    <div><dt>What battery does it take?</dt><dd>One AA. It lasts about 14 months.</dd></div>
+    <div><dt>Do you gift wrap?</dt><dd>Yes, in sailcloth, £6.</dd></div>
+    <div><dt>What does delivery cost?</dt><dd>UK £8, free over £300. EU £22. Clocks are made to order and ship in 10 working days.</dd></div>
+    <div><dt>Can I send it back?</dt><dd>Yes, within 30 days, if it isn’t engraved.</dd></div>
+    <div><dt>What’s guaranteed?</dt><dd>The movement, for 5 years.</dd></div>
+    <div><dt>How often will I need to set it?</dt><dd>Most people nudge it once a fortnight, on the spring tide.</dd></div>
+  </dl>
+</div></section>
+
+</main>
+<footer id="contact"><div class="wrap">
+  <div class="contact">
+    <div><h2>Ask us anything</h2><a class="mail" href="mailto:hello@ebbwright.example">hello@ebbwright.example</a></div>
+    <div><h3>Phone</h3><p><a href="tel:+441632960418">01632 960418</a><br>Tuesday to Friday, 10am to 4pm</p><p style="margin-top:.8rem">Instagram: @ebbwright</p></div>
+    <div><h3>Workshop</h3><address>Unit 4, Saltings Yard<br>Whitstable, Kent CT5 1AB</address><p>Visits by appointment. <a href="mailto:hello@ebbwright.example?subject=Visiting%20the%20workshop">Email to arrange one</a></p></div>
+  </div>
+  <p class="end small">A fictional business, made for a Tailor demo. The clock on this page is an illustration, not a photograph.</p>
+</div></footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const CASES={oak:{n:'Oak',p:245,d:'English oak, oiled.'},ash:{n:'Ash',p:245,d:'English ash, limed.'},bog:{n:'Bog oak',p:395,d:'4,000-year-old fen oak, waxed. Each case is numbered.'}};
+const DIALS={slack:{n:'Slack',d:'Pale chalk white dial with ink-blue marks.',c:'#EAF0F0'},spring:{n:'Spring',d:'Deep sea green dial with cream marks.',c:'#1C5D53'},neap:{n:'Neap',d:'Warm sand dial with charcoal marks.',c:'#E4CFA8'}};
+
+/* ---- timber grain: near-parallel lines that bow around a couple of knots ---- */
+function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+function grain(x0,y0,w,h,step,seed){
+  const r=rng(seed*7919+1),ph=[r()*6,r()*6,r()*6];
+  const kn=[0,1].map(()=>({x:x0+w*(.15+.7*r()),y:y0+h*(.2+.6*r()),a:step*(2.5+2*r()),s:w*(.05+.04*r())}));
+  let out='';
+  for(let y=y0-step*4;y<y0+h+step*4;y+=step*(.45+1.1*r())){
+    let d='';
+    for(let i=0;i<=48;i++){
+      const x=x0+w*i/48,u=i/48;
+      let yy=y+step*(1.1*Math.sin(u*5+ph[0]+y/h*2)+.5*Math.sin(u*13+ph[1]+y/h*5));
+      for(const k of kn){const v=(y-k.y)/(k.a*1.6),e=Math.exp(-(((x-k.x)/k.s)**2));yy+=(v<0?-1:1)*k.a*e*Math.exp(-v*v*.5)}
+      d+=(i?'L':'M')+x.toFixed(1)+' '+yy.toFixed(1);
+    }
+    out+='<path class="g" d="'+d+'" stroke-width="'+(step*(.07+.2*r())).toFixed(2)+'"/>';
+  }
+  return out;
+}
+$$('.grainbg').forEach(s=>{s.setAttribute('viewBox','0 0 1600 700');s.setAttribute('preserveAspectRatio','xMidYMid slice');s.innerHTML=grain(0,0,1600,700,15,+s.dataset.grain)});
+
+/* ---- the clock ---- */
+function timberDisc(id,R,step){return `<defs><clipPath id="${id}c"><circle r="${R}"/></clipPath>
+<linearGradient id="${id}l" x1=".15" y1=".1" x2=".85" y2=".95"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".36"/></linearGradient></defs>
+<circle class="w" r="${R}"/><g clip-path="url(#${id}c)">${grain(-R,-R,2*R,2*R,step,5)}</g>`}
+function face(id){
+  let ticks='';
+  for(let i=0;i<96;i++){const a=i*Math.PI/48,len=12+76*(1+Math.cos(a))/2,s=Math.sin(a),c=-Math.cos(a),q=i%24===0;
+    ticks+=`<line class="m" x1="${(290*s).toFixed(1)}" y1="${(290*c).toFixed(1)}" x2="${((290-len)*s).toFixed(1)}" y2="${((290-len)*c).toFixed(1)}" stroke-width="${q?8:3}"/>`}
+  return `<svg viewBox="-400 -400 800 800" aria-hidden="true">${timberDisc(id,396,11)}
+<defs><radialGradient id="${id}r" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="396"><stop offset=".77" stop-color="#000" stop-opacity=".5"/><stop offset=".81" stop-color="#000" stop-opacity=".06"/><stop offset=".87" stop-color="#fff" stop-opacity=".2"/><stop offset=".93" stop-color="#000" stop-opacity=".02"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+<radialGradient id="${id}s" gradientUnits="userSpaceOnUse" cx="8" cy="14" r="318"><stop offset=".9" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient></defs>
+<circle r="396" fill="url(#${id}r)"/><circle r="396" fill="url(#${id}l)"/>
+<circle class="d" r="308"/>${ticks}
+<g class="t" font-size="36" text-anchor="middle"><text y="-152">High water</text><text y="250">Low water</text><text x="218" y="12" text-anchor="end">Ebbing</text><text x="-218" y="12" text-anchor="start">Flooding</text><text y="122" font-size="25">Ebbwright</text></g>
+<circle r="308" fill="url(#${id}s)"/></svg>`}
+const HAND='M0-272L7-236L10 74L-10 74L-7-236Z';
+function hand(id,live){return `<svg class="top" viewBox="-400 -400 800 800"${live?'':' aria-hidden="true"'}><g transform="translate(7 12)" opacity=".3"><g class="rot"><path d="${HAND}"/><circle cy="84" r="20"/></g><circle r="19"/></g>
+<g class="rot${live?' hit':''}"${live?' id="hand" role="slider" tabindex="0" aria-label="Tide clock hand" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"':''}>${live?'<rect x="-42" y="-300" width="84" height="420" fill="transparent"/><rect class="ring" x="-28" y="-290" width="56" height="408" rx="28"/>':''}
+<path d="${HAND}" fill="#A87A25"/><path d="M0-272L-7-236L-10 74L0 74Z" fill="#E6BF68"/><circle cy="84" r="20" fill="#C1933A"/><path d="M0 64A20 20 0 0 0 0 104Z" fill="#E6BF68"/><path d="${HAND}" fill="none" stroke="#5B400F" stroke-width="1.5"/><circle r="19" fill="#C89B42" stroke="#5B400F" stroke-width="1.5"/><circle r="7" fill="#7C5A19"/></g></svg>`}
+$('#clock').innerHTML='<div class="shade"></div>'+face('a')+hand('a',true);
+$('#mini').innerHTML=face('b')+hand('b',false);
+$('#backart').innerHTML=timberDisc('k',250,8)+`<circle r="250" fill="url(#kl)"/><circle r="250" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="5"/><circle cy="5" r="172" fill="#000" opacity=".3"/><circle r="170" fill="#CDAE72"/><circle r="162" fill="none" stroke="#6B5120" stroke-width="1.5"/>`+[[0,-146],[0,146],[-146,0],[146,0]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6.5" fill="#8C6B2C"/><path d="M${p[0]-4} ${p[1]-3}l8 6" stroke="#4A3711" stroke-width="2"/>`).join('');
+
+/* ---- water ---- */
+let wave='M0 26';for(let x=0;x<=2880;x+=12)wave+='L'+x+' '+(13+5*Math.sin(x/240*Math.PI)+3*Math.sin(x/80*Math.PI)).toFixed(1);
+const crest=wave.replace('M0 26L','M');
+$('#sea').innerHTML=`<svg viewBox="0 0 2880 26" preserveAspectRatio="xMinYMin slice" style="width:2880px"><path d="${wave}L2880 26Z" fill="var(--water)"/><path d="${crest}" fill="none" stroke="var(--deep)" stroke-width="4"/></svg>`;
+const sea=$('#sea'),swell=sea.firstElementChild,staff=$('#staff'),stage=$('#stage'),clock=$('#clock');
+let hi=100,lo=700,ang=292,play=!matchMedia('(prefers-reduced-motion: reduce)').matches,vis=true,last=0;
+function measure(){
+  const c=clock.getBoundingClientRect(),h=$('#top').getBoundingClientRect(),s=stage.getBoundingClientRect();
+  hi=c.top-h.top+c.height*.05;lo=c.bottom-h.top-c.height*.05;
+  staff.style.left=(s.left-h.left)+'px';staff.style.top=hi+'px';staff.style.height=(lo-hi)+'px';draw();
+}
+const rots=$$('.rot'),handEl=$('#hand'),range=$('#range');
+function words(a){
+  if(a<5||a>355)return['High water','At high water'];
+  if(Math.abs(a-180)<5)return['Low water','At low water'];
+  const e=a<180,m=(e?a:a-180)/360*745,q=Math.round(m/30)/2;
+  const t=q<1?'Half an hour':q===1?'About an hour':'About '+(Math.floor(q)+(q%1?'½':''))+' hours';
+  return[e?'Ebbing, water falling':'Flooding, water rising',t+' after '+(e?'high':'low')+' water, '+(e?'ebbing':'flooding')];
+}
+function setText(el,t){if(el.textContent!==t)el.textContent=t}
+function draw(){
+  const a=ang,r=a*Math.PI/180,h=(1+Math.cos(r))/2;
+  rots.forEach(g=>g.setAttribute('transform','rotate('+a.toFixed(2)+')'));
+  sea.style.transform='translateY('+(lo-(lo-hi)*h).toFixed(1)+'px)';
+  swell.style.transform='translateX('+(-480*(a/360)).toFixed(1)+'px)';
+  const w=words(a);setText($('#state'),w[0]);setText($('#read'),w[1]);
+  handEl.setAttribute('aria-valuenow',Math.round(a)%360);handEl.setAttribute('aria-valuetext',w[1]);
+  if(document.activeElement!==range||play)range.value=a;
+  range.setAttribute('aria-valuetext',w[1]);
+  $('#dot').style.left=a/3.6+'%';$('#dot').style.top=(88-76*h)+'%';
+}
+let cd='';for(let i=0;i<=72;i++)cd+=(i?'L':'M')+(i/.72).toFixed(2)+' '+(88-76*(1+Math.cos(i/36*Math.PI))/2).toFixed(2);
+$('#cline').setAttribute('d',cd);$('#cfill').setAttribute('d',cd+'L100 100L0 100Z');
+
+let raf=0;
+function tick(t){raf=0;if(!play||!vis)return;const dt=Math.min(50,t-(last||t));last=t;ang=(ang+dt*360/44000)%360;draw();raf=requestAnimationFrame(tick)}
+function go(){setText($('#toggle'),play?'Pause the hand':'Run the hand');if(play&&vis&&!raf){last=0;raf=requestAnimationFrame(tick)}}
+function stop(){play=false;go()}
+$('#toggle').onclick=()=>{play=!play;go()};
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()}).observe(clock);
+
+let grab=null;
+const at=e=>{const b=clock.getBoundingClientRect();return Math.atan2(e.clientX-b.left-b.width/2,-(e.clientY-b.top-b.height/2))*180/Math.PI};
+handEl.addEventListener('pointerdown',e=>{if(e.button)return;grab=ang-at(e);handEl.setPointerCapture(e.pointerId);stop();e.preventDefault();handEl.focus({focusVisible:false,preventScroll:true})});
+handEl.addEventListener('pointermove',e=>{if(grab===null)return;ang=((at(e)+grab)%360+360)%360;draw()});
+['pointerup','pointercancel'].forEach(n=>handEl.addEventListener(n,()=>grab=null));
+handEl.addEventListener('keydown',e=>{const s={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5,PageUp:30,PageDown:-30}[e.key];
+  if(s)ang=(ang+s+360)%360;else if(e.key==='Home')ang=0;else if(e.key==='End')ang=180;else return;e.preventDefault();stop();draw()});
+range.addEventListener('input',()=>{stop();ang=+range.value;draw()});
+
+/* ---- choices and price ---- */
+const st={case:'oak',dial:'slack'},gbp=n=>'£'+n;
+function order(){
+  const c=CASES[st.case],rows=[[c.n+' case, '+DIALS[st.dial].n+' dial',c.p]];
+  if($('#eng').checked)rows.push(['Harbour engraving',30]);
+  if($('#gift').checked)rows.push(['Sailcloth gift wrap',6]);
+  const goods=rows.reduce((s,r)=>s+r[1],0),uk=$('[name=del]:checked').value==='uk',ship=uk?(goods>300?0:8):22;
+  rows.push([(uk?'UK':'EU')+' delivery',ship]);
+  return{rows,total:goods+ship};
+}
+function fit(el,t,max,w){el.textContent=t;el.setAttribute('font-size',Math.min(max,w/(Math.max(1,t.length)*.54)).toFixed(1))}
+function render(){
+  root.dataset.case=st.case;root.dataset.dial=st.dial;$('meta[name=theme-color]').content=DIALS[st.dial].c;
+  $$('[name=case]').forEach(i=>i.checked=i.value===st.case);$$('[name=dial]').forEach(i=>i.checked=i.value===st.dial);
+  $('#sc').value=st.case;$('#sd').value=st.dial;
+  $$('[data-set]').forEach(b=>{const on=b.dataset.set===st.case,n=CASES[b.dataset.set].n.toLowerCase();b.setAttribute('aria-pressed',on);b.textContent=on?'Using '+n:'Use '+n});
+  const c=CASES[st.case];setText($('#desc'),c.d+' '+DIALS[st.dial].d);
+  setText($('#hprice'),gbp(c.p));setText($('#hdel'),c.p>300?'with free UK delivery':'plus £8 UK delivery');
+  const o=order();$('#bill').innerHTML=o.rows.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]?gbp(r[1]):'Free'}</td></tr>`).join('');setText($('#total'),gbp(o.total));
+  const on=$('#eng').checked;$('#engr').hidden=!on;$('#hn').required=$('#hc').required=on;
+  fit($('#e1'),on?($('#hn').value.trim()||'Your harbour'):'Ebbwright',46,250);
+  fit($('#e2'),on?($('#hc').value.trim()||'and its coordinates'):'',22,250);
+}
+$$('[name=case]').forEach(i=>i.onchange=()=>{st.case=i.value;render()});
+$$('[name=dial]').forEach(i=>i.onchange=()=>{st.dial=i.value;render()});
+$('#sc').onchange=e=>{st.case=e.target.value;render()};$('#sd').onchange=e=>{st.dial=e.target.value;render()};
+$$('[data-set]').forEach(b=>b.onclick=()=>{st.case=b.dataset.set;render()});
+$('#form').addEventListener('input',render);
+function text(){
+  const o=order(),l=['Hello Ebbwright,','','I’d like to order a tide clock.',''];
+  o.rows.forEach(r=>l.push(r[0]+': '+(r[1]?gbp(r[1]):'free')));l.push('Total: '+gbp(o.total));
+  if($('#eng').checked)l.push('','Engraving','Harbour: '+$('#hn').value.trim(),'Coordinates: '+$('#hc').value.trim());
+  l.push('','My name:','Delivery address:');return l.join('\r\n');
+}
+$('#form').addEventListener('submit',e=>{e.preventDefault();
+  location.href='mailto:hello@ebbwright.example?subject='+encodeURIComponent('Tide clock order: '+CASES[st.case].n+', '+DIALS[st.dial].n)+'&body='+encodeURIComponent(text());
+  setText($('#note'),'If your email app didn’t open, copy the order text and send it to hello@ebbwright.example.')});
+$('#copy').onclick=async()=>{if(!$('#form').reportValidity())return;let ok=false;
+  try{await navigator.clipboard.writeText(text());ok=true}catch(_){const t=document.createElement('textarea');t.value=text();document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}
+  setText($('#note'),ok?'Order text copied. Paste it into an email to hello@ebbwright.example.':'Your browser blocked copying. Use the email button instead.')};
+
+render();measure();go();
+new ResizeObserver(measure).observe(stage);
+if(document.fonts)document.fonts.ready.then(measure);
+})();
+</script>
+<noscript><p class="wrap">Choosing options here needs JavaScript. You can also order by email: hello@ebbwright.example.</p></noscript>
+<script data-tailor-compare>(function(){if(parent===window)return;var lock=0,q=0;function max(){return Math.max(1,document.documentElement.scrollHeight-innerHeight)}addEventListener('message',function(e){if(e.source!==parent||!e.data||e.data.tc!=='to')return;lock=performance.now()+250;scrollTo({top:e.data.p*max(),behavior:'instant'})});addEventListener('scroll',function(){if(q)return;q=requestAnimationFrame(function(){q=0;if(performance.now()>lock)parent.postMessage({tc:'at',p:scrollY/max()},'*')})},{passive:true});function r(){parent.postMessage({tc:'ready'},'*')}document.readyState==='complete'?r():addEventListener('load',r)})()</script></body>
+</html>

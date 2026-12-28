@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uppalam Salt House: five rooms on a working salt pan, Tamil Nadu</title>
+<meta name="description" content="A five-room guesthouse on a working salt pan, 45 minutes north of Puducherry. Walk the pans at dawn, rake salt from February to June, or come for the monsoon at 30% off.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c847b'/%3E%3Cpath d='M2 2h13l-1 12H2z' fill='%234f8299'/%3E%3Cpath d='M18 2h12v13l-13-1z' fill='%23d98a98'/%3E%3Cpath d='M2 17h12l1 13H2zM17 17l13 1v12H18z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arima:wght@400;500;600;700&family=Mukta+Malar:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Mukta Malar's numerals are very small, so prices and times use the numerals from its sibling, Mukta -->
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&text=%E2%82%B90123456789%25&display=swap" rel="stylesheet">
+<style>
+:root{
+  --salt:#f6f8f8; --white:#fff; --sky:#cdd5db; --skydeep:#5f6d7a;
+  --water:#1d4a60; --waterlight:#4f8299; --brine:#e3a3ac; --brinedeep:#8f2f49;
+  --bund:#8c847b; --bunddark:#5b544d; --ink:#17272f; --soft:#43545d;
+  --pad:clamp(20px,5vw,84px);
+  --display:"Arima",system-ui,sans-serif; --text:"Mukta","Mukta Malar",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--salt);color:var(--ink);font:400 1.125rem/1.6 var(--text);}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+h1,h2,h3,p,dl,dd,ol,ul,figure,blockquote,fieldset{margin:0;padding:0}
+ol,ul{list-style:none} fieldset{border:0;min-width:0}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(2.1rem,4.4vw,3.7rem)}
+h3{font-size:1.6rem}
+p{text-wrap:pretty}
+a{color:var(--brinedeep);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--brinedeep);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:12px 18px;z-index:20}
+.skip:focus{left:0}
+.btn{display:inline-block;font:600 1.1rem/1.2 var(--text);padding:16px 24px 14px;border:0;border-radius:3px;background:var(--brinedeep);color:#fff;text-decoration:none;cursor:pointer}
+.btn:hover{background:#75203a}
+.wrap{padding-inline:var(--pad)}
+.quote p{font-family:var(--display);font-size:clamp(1.3rem,2vw,1.65rem);line-height:1.4;font-weight:500}
+.quote footer{margin-top:.5em;color:var(--soft)}
+
+/* hero */
+.hero{position:relative;min-height:max(700px,100svh);color:#fff;background:#566370 url(images/pans.jpg) 50% 100%/cover;overflow:hidden;display:flex;flex-direction:column}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(#20333f9c,#20333f80 45%,#20333f5c 68%,#20333f00 77%)}
+.hero>*{position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:22px}
+.top a{color:#fff;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.top a:focus-visible,.hero a:focus-visible,.top summary:focus-visible{outline-color:#fff}
+.name{font:600 1.4rem/1 var(--display);white-space:nowrap}
+.top nav{display:flex;gap:clamp(14px,2.1vw,30px);align-items:center}
+.top nav .book{border:1.5px solid #fff;border-radius:3px;padding:8px 18px 6px}
+.menu{display:none}
+.hero h1{font-size:clamp(2.7rem,5vw,4.9rem);font-weight:600;line-height:1.06}
+.hero h1 span{display:block}
+@media (min-width:901px){.hero h1 span{white-space:nowrap}.pitch>div{padding-top:.6rem}}
+.pitch{padding-top:clamp(14px,4vh,60px);display:grid;grid-template-columns:auto minmax(280px,1fr);gap:28px clamp(30px,5vw,90px);align-items:start}
+.pitch p{font-size:1.2rem;line-height:1.5;max-width:34em}
+.acts{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:20px}
+.hero .btn{background:#fff;color:var(--ink)} .hero .btn:hover{background:var(--brine)}
+.acts a:not(.btn){color:#fff}
+.tamil{position:absolute;left:0;right:0;bottom:max(24%,15.35vw);text-align:center;font:700 min(18.4vw,max(30svh,210px))/.8 var(--display);color:#fff;white-space:nowrap;pointer-events:none;transform:translateY(.135em)}
+
+/* pans */
+.pans{padding-block:clamp(64px,9vw,130px) 0}
+.slow{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(30px,6vw,100px);align-items:end}
+.slow h2{font-size:clamp(2.5rem,6vw,5.2rem);line-height:1.03}
+.slow p+p{margin-top:1em}
+.seasons{padding-top:clamp(56px,8vw,110px)}
+.seasons>h2{max-width:14em}
+.months{display:grid;grid-template-columns:repeat(12,1fr);margin-top:30px;gap:3px}
+.months label{position:relative;cursor:pointer;display:block}
+.months input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.months span{display:block;text-align:center;padding:13px 2px 10px;font-weight:600;background:var(--c);line-height:1.2}
+.months label:hover span{box-shadow:inset 0 0 0 2px var(--ink)}
+.months input:checked+span{background:var(--ink);color:#fff}
+.months input:focus-visible+span{outline:3px solid var(--brinedeep);outline-offset:2px;position:relative;z-index:1}
+.key{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;font-size:1rem;color:var(--soft);line-height:1.3;margin-top:8px}
+.read{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px clamp(24px,4vw,60px);padding-block:30px 34px;min-height:200px}
+.read h3{font-size:clamp(2.2rem,4vw,3.3rem)}
+.read h3+p{font-size:1.2rem;color:var(--soft)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:18px clamp(20px,3vw,44px)}
+.facts dt{color:var(--soft);font-size:1.02rem}
+.facts dd{font:600 1.45rem/1.25 var(--display)}
+.facts dd small{display:block;font:400 1.05rem/1.45 var(--text);margin-top:4px}
+.map{position:relative;background:var(--bund);overflow:hidden}
+.map svg{width:100%;height:auto}
+.tag{position:absolute;background:var(--white);color:var(--ink);font-size:1rem;line-height:1.2;padding:6px 10px 3px;font-weight:600;transform:translate(-50%,-50%)}
+.pan{stroke:var(--bund);stroke-width:17;stroke-linejoin:round;fill:var(--salt-c);transition:fill 1s linear var(--d),stroke-width 1s ease var(--d)}
+[data-season=dry] .pan{fill:var(--dry-c)}
+[data-season=flood] .pan{fill:var(--flood-c);stroke-width:5}
+[data-season=unknown] .pan{fill:#a39c93;stroke:#fff;stroke-width:1.5;stroke-dasharray:7 7;transition:none}
+.crest{fill:none;stroke:#b3aba1;stroke-width:2;opacity:.8;transition:opacity .8s}
+[data-season=flood] .crest{opacity:.35}[data-season=unknown] .crest{opacity:0}
+.heaps,.cracks,.birds,.ripples{opacity:0;transition:opacity .7s linear}
+[data-season=salt] .heaps{opacity:1;transition-delay:1.5s}
+[data-season=dry] .cracks{opacity:1;transition-delay:.6s}
+[data-season=flood] .birds,[data-season=flood] .ripples{opacity:1;transition-delay:.9s}
+.chan{fill:none;stroke:#4f8299;stroke-width:8;stroke-linejoin:round;stroke-linecap:round;transition:opacity .6s}
+.chan.pink{stroke:#c98796}
+.flow{fill:none;stroke:#fff;stroke-width:2.5;stroke-dasharray:3 17;stroke-linecap:round;opacity:0}
+[data-season=salt] .flow{opacity:.95}
+[data-season=flood] .chan{stroke:#7f9fb1}[data-season=dry] .chan{opacity:0}[data-season=unknown] .chan{opacity:0}
+@media (prefers-reduced-motion:no-preference){[data-season=salt] .flow{animation:flow 1.1s linear 14}}
+@keyframes flow{to{stroke-dashoffset:-20}}
+.steps{display:grid;grid-template-columns:22fr 26fr 36fr;padding:28px var(--pad) 0 13.5%;gap:clamp(20px,3vw,44px)}
+.steps h3{margin-bottom:.25em}
+.note{font-size:1rem;color:var(--soft)}
+.steps+.note{padding-top:22px}
+.monsoon{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px clamp(30px,6vw,100px);padding-block:clamp(60px,8vw,110px)}
+.monsoon>p{font:500 clamp(1.5rem,2.7vw,2.25rem)/1.35 var(--display)}
+.monsoon .quote{align-self:end}
+
+/* rooms, laid out as pans between bunds */
+.rooms{background:var(--bund);padding:clamp(56px,8vw,110px) clamp(10px,2vw,30px) clamp(10px,2vw,30px)}
+.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px clamp(30px,6vw,100px);align-items:end;padding:0 calc(var(--pad) - clamp(10px,2vw,30px)) 34px}
+.rooms .intro{color:var(--ink)}
+.rooms{--bund:#a59d94}
+.quilt{display:grid;grid-template-columns:repeat(24,1fr);gap:10px}
+.room{padding:clamp(26px,3vw,46px);display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.62fr);gap:20px;align-items:end;background:var(--b)}
+.room h3{font-size:clamp(1.9rem,3vw,2.8rem);margin-bottom:.3em}
+.room p{max-width:26em}
+.price{margin:18px 0 20px;font:600 1.85rem/1.1 var(--display)}
+.price small{display:block;font:400 1.05rem/1.4 var(--text);margin-top:4px}
+.room svg{width:100%;align-self:end}
+.store{grid-column:1/15;--b:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 98.4%)}
+.sluice{grid-column:15/25;--b:var(--water);color:#fff;clip-path:polygon(14px 0,100% 0,100% 98%,0 100%);margin-left:-14px}
+.roof{grid-column:1/11;--b:#f0c3c8;clip-path:polygon(0 0,100% 1.6%,calc(100% - 18px) 100%,0 100%)}
+.bundr{grid-column:11/25;--b:#dfe5e9;clip-path:polygon(18px 1.2%,100% 0,100% 100%,0 100%);margin-left:-18px}
+.sluice .btn{background:#fff;color:var(--ink)}.sluice .btn:hover{background:var(--brine)}
+.sluice :focus-visible{outline-color:#fff}
+.whole{grid-column:1/25;--b:var(--salt);background:var(--b);padding:clamp(26px,3vw,46px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;gap:20px clamp(24px,4vw,60px);align-items:center}
+.whole .price{margin:8px 0 0}
+.allrooms{padding-block:clamp(50px,6vw,84px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:34px clamp(30px,6vw,100px)}
+.allrooms li{padding:9px 0 7px;border-bottom:1px solid #c3ccd1}
+.allrooms h3{margin-bottom:.4em}
+
+/* day */
+.day{background:linear-gradient(#b7c3cf 0,#d6dbe2 16%,#f3dcd9 27%,#fff 44%,#e6f0f5 60%,#c6dde8 72%,#efb9a5 88%,#e59d97);padding-block:clamp(64px,8vw,120px)}
+.day .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px clamp(30px,6vw,100px)}
+.day .side{display:flex;flex-direction:column;justify-content:space-between;gap:50px}
+.day .quote footer{color:var(--ink)}
+.day li{display:grid;grid-template-columns:minmax(0,5.4em) minmax(0,1fr);gap:0 28px;padding-block:22px;align-items:baseline}
+.day time,.day .t{font:600 clamp(1.7rem,2.9vw,2.6rem)/1.1 var(--display);grid-column:1;white-space:nowrap}
+.day ol{font-size:1.1875rem}
+.day ol{--w:minmax(0,16.5rem)}
+.day li{grid-template-columns:var(--w) minmax(0,1fr)}
+.strip img{width:100%;height:clamp(240px,34vw,560px);object-fit:cover;object-position:50% 60%}
+
+/* food */
+.food{padding-block:clamp(64px,8vw,120px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3.6fr) minmax(0,2.8fr);gap:clamp(24px,3.4vw,56px);align-items:start}
+.food p{margin-top:1.1em}
+.food img{width:100%;object-fit:cover}
+.food .a{aspect-ratio:4/5;object-position:60% 50%;clip-path:polygon(0 0,100% 2%,98% 100%,1.5% 98%)}
+.food .b{aspect-ratio:3/4;margin-top:clamp(0px,12vw,190px);clip-path:polygon(2% 0,100% 1.5%,100% 100%,0 98%)}
+.food .quote{margin-top:2.2em}
+
+/* people */
+.people{position:relative;background:#e6e8e9 url(images/heap.jpg) 50% 45%/cover}
+.people .in{background:#f6f8f8a8;padding-block:clamp(64px,8vw,120px)}
+.people .big{font-size:clamp(2.1rem,5vw,4.4rem);line-height:1.08;max-width:15em}
+.people .big+p{margin-top:16px;font-size:1.2rem;max-width:36em}
+.folk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(24px,4vw,60px);margin-top:44px}
+.respect{margin-top:clamp(44px,6vw,80px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px clamp(30px,6vw,100px);border-top:2px solid var(--ink);padding-top:26px}
+.respect ul{display:grid;gap:12px;font-size:1.2rem}
+
+/* practical */
+.know{padding-block:clamp(64px,8vw,120px);display:grid;grid-template-columns:1fr 1fr;gap:56px clamp(30px,6vw,100px)}
+.know h2{font-size:clamp(2rem,3.4vw,2.9rem);margin-bottom:.6em}
+.know dl>div{padding:14px 0 12px;border-bottom:1px solid #c3ccd1}
+.know dt{font-weight:600}
+
+/* booking */
+.booking{background:var(--water);color:#fff;padding-block:clamp(64px,8vw,120px)}
+.booking a{color:#fff}
+.booking :focus-visible{outline-color:#fff}
+.booking .lead{max-width:36em;margin-top:14px;font-size:1.2rem}
+.cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px clamp(30px,5vw,84px);margin-top:44px;align-items:start}
+.g{margin-bottom:34px}
+.g>legend,.lab{font:600 1.45rem/1.2 var(--display);margin-bottom:12px;padding:0}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end}
+.f.two{grid-template-columns:1fr 1fr}
+.f label,.block{display:block;line-height:1.3}
+.f input,.f select,.block input,.block textarea{display:block;width:100%;margin-top:6px;font:500 1.125rem/1.3 var(--text);color:var(--ink);background:#fff;border:0;border-radius:3px;padding:12px 12px 10px;min-height:50px;color-scheme:light}
+.block{margin-top:16px}
+.pick label{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;padding:12px 0 10px;border-bottom:1px solid #ffffff4d;cursor:pointer;line-height:1.3}
+.pick input{width:22px;height:22px;margin:0;accent-color:#d98a98}
+.pick label:hover{border-color:#fff}
+.hint{font-size:1.02rem;margin-top:10px;color:#dfeaef}
+.slip{background:#fff;color:var(--ink);padding:clamp(22px,2.6vw,38px);position:sticky;top:20px;clip-path:polygon(0 0,100% .8%,99% 100%,.8% 99.2%)}
+.slip h3{font-size:1.75rem;margin-bottom:.4em}
+.slip table{width:100%;border-collapse:collapse;margin:14px 0}
+.slip td,.slip th{padding:8px 0 6px;border-bottom:1px solid #cdd5db;vertical-align:top;text-align:left;font-weight:400;line-height:1.35}
+.slip td{text-align:right;white-space:nowrap;padding-left:14px;font-weight:600}
+.slip tfoot th,.slip tfoot td{font:600 1.6rem/1.2 var(--display);border:0;padding-top:14px}
+.slip .n{margin-top:10px}
+.slip .btn{width:100%;margin-top:20px;text-align:center}
+.slip a{color:var(--brinedeep)}
+.slip :focus-visible{outline-color:var(--brinedeep)}
+.err{background:#fbe6e8;color:#7a1f38;padding:12px 14px 9px;margin-top:16px;font-weight:600;line-height:1.4}
+.err:empty,.n:empty{display:none}
+.slip details{margin-top:16px}.slip summary{cursor:pointer}
+.slip pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 1rem/1.45 var(--text);background:var(--salt);padding:14px;margin:10px 0}
+.plain{font:600 1rem/1.2 var(--text);background:none;border:1.5px solid var(--ink);color:var(--ink);border-radius:3px;padding:10px 14px 8px;cursor:pointer}
+
+.foot{padding-block:54px 60px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px clamp(30px,6vw,100px)}
+.foot .name{font-size:1.8rem;margin-bottom:.6em}
+.foot li,.credits{font-size:1rem;line-height:1.5;color:var(--soft)}
+.credits{margin-bottom:8px}
+
+@media (max-width:900px){
+  .top nav{display:none}.menu{display:block;position:relative}
+  .menu summary{list-style:none;cursor:pointer;border:1.5px solid #fff;border-radius:3px;padding:9px 16px 7px;font-weight:600;line-height:1.2}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu ul{position:absolute;right:0;top:calc(100% + 8px);background:#fff;padding:10px 0;width:220px;z-index:5}
+  .menu a{display:block;color:var(--ink);padding:10px 20px}
+  .menu a:focus-visible{outline-color:var(--brinedeep);outline-offset:-3px}
+  .hero{min-height:max(860px,100svh)}.hero h1{font-size:clamp(2.5rem,7vw,4rem)}
+  .pitch,.slow,.read,.monsoon,.intro,.allrooms,.day .wrap,.respect,.know,.cols,.foot{grid-template-columns:minmax(0,1fr)}
+  .months,.key{gap:3px}.months{grid-template-columns:repeat(6,1fr)}
+  .key{display:block}.key span{display:block}
+  .steps{grid-template-columns:1fr;padding-left:var(--pad)}
+  .quilt>*{grid-column:1/-1!important;margin-left:0!important}
+  .store{clip-path:polygon(0 0,100% 0,100% 98.6%,0 100%)}.sluice{clip-path:polygon(0 1.4%,100% 0,100% 100%,0 98.6%)}
+  .bundr{clip-path:polygon(0 0,100% 1.2%,100% 98.8%,0 100%)}.roof{clip-path:polygon(0 1.4%,100% 0,100% 100%,0 99%)}
+  .whole{grid-template-columns:1fr}.whole .btn{justify-self:start}
+  .food{grid-template-columns:3fr 2.4fr}.food>div:first-child{grid-column:1/-1}.food .b{margin-top:60px}
+  .folk{grid-template-columns:1fr}
+  .slip{position:static}
+}
+@media (max-width:560px){
+  body{font-size:1.0625rem}
+  .room{grid-template-columns:1fr}.room svg{max-width:210px;order:-1}
+  .facts{grid-template-columns:1fr}
+  .day li{grid-template-columns:1fr;gap:4px}
+  .f{grid-template-columns:1fr}.f.two{grid-template-columns:1fr}
+  .pitch p{font-size:1.1rem}
+  .tag{font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="hero">
+  <header class="top wrap">
+    <a class="name" href="#main">Uppalam Salt House</a>
+    <nav aria-label="Main">
+      <a href="#pans">The pans</a><a href="#seasons">Seasons</a><a href="#rooms">Rooms</a><a href="#day">A day here</a><a href="#food">Food</a><a href="#getting-here">Getting here</a><a class="book" href="#book">Book</a>
+    </nav>
+    <details class="menu"><summary>Menu</summary><ul>
+      <li><a href="#pans">The pans</a></li><li><a href="#seasons">Seasons</a></li><li><a href="#rooms">Rooms</a></li><li><a href="#day">A day here</a></li><li><a href="#food">Food</a></li><li><a href="#getting-here">Getting here</a></li><li><a href="#book">Book</a></li></ul></details>
+  </header>
+  <div class="pitch wrap">
+    <h1><span>Sleep in the salt store.</span> <span>Wake up to the rake.</span></h1>
+    <div>
+      <p>A five-room guesthouse on a working salt pan, run by the family that has farmed it for four generations. On the East Coast Road, about 45 minutes north of Puducherry.</p>
+      <div class="acts"><a class="btn" href="#book">Check dates and book</a><a href="mailto:stay@uppalamsalthouse.example?subject=A%20question%20for%20Meenakshi">Email Meenakshi a question</a></div>
+    </div>
+  </div>
+  <div class="tamil" lang="ta" aria-hidden="true">உப்பளம்</div>
+</div>
+
+<main id="main">
+<section class="pans" id="pans">
+  <div class="wrap slow">
+    <h2>Salt is the slowest crop we know.</h2>
+    <div>
+      <p>“The sea comes in through the sluice, the sun takes the water, and three weeks later there’s something to rake. Nothing about it can be hurried, so nothing here is hurried either.”</p>
+      <p>There are 14 acres of pans, fed by seawater from the backwater through a wooden sluice. The Tamil word for a salt pan is <span lang="ta">உப்பளம்</span>, uppalam.</p>
+    </div>
+  </div>
+
+  <div class="seasons" id="seasons">
+    <div class="wrap">
+      <h2>The house is open all year. The salt is not.</h2>
+      <fieldset>
+        <legend style="padding:14px 0 0;font-size:1.2rem">Choose the month you’re thinking of. The pans below change with it.</legend>
+        <div class="months" id="months"></div>
+      </fieldset>
+      <div class="key" aria-hidden="true"><span style="grid-column:1/2"></span><span style="grid-column:2/7">Salt season, February to June</span><span style="grid-column:7/10">Drying and repairs, July to September</span><span style="grid-column:10/13">Monsoon, October to December</span></div>
+      <div class="read" aria-live="polite">
+        <div><h3 id="mName">March</h3><p id="mSeason">Salt season</p></div>
+        <dl class="facts">
+          <div><dt>Is there raking?</dt><dd id="mRake">Yes, at first light<small>5.30am to 8.30am. By noon the white heaps stand along the bunds.</small></dd></div>
+          <div><dt>Which rate applies?</dt><dd id="mRate">Full price<small>The 30% monsoon rate runs October to December.</small></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="map" id="map" data-season="salt"><noscript><p class="wrap" style="padding-block:40px;color:#fff">The pan drawing and the booking estimate need JavaScript. Everything else on this page works without it.</p></noscript></div>
+    <div class="steps">
+      <div><h3>Storage pans</h3><p>Deep. Seawater comes through the sluice and waits here first.</p></div>
+      <div><h3>Evaporating pans</h3><p>Shallow. The brine thickens in the sun and the water turns pink.</p></div>
+      <div><h3>Crystal pans</h3><p>Flat. This is where the salt forms and is raked, about three weeks after the water came in.</p></div>
+    </div>
+    <p class="note wrap">The drawing explains how the pans work. It isn’t a survey of our 14 acres.</p>
+  </div>
+
+  <div class="wrap monsoon">
+    <p>“In the monsoon the pans flood and there’s no salt. People ask if they should still come. Come. You’ll see the pans full of sky and herons, and you’ll understand why we wait.”</p>
+    <blockquote class="quote"><p>Came in November, no salt, flooded pans, herons everywhere. Went back in March for the harvest. Both were worth it.</p><footer>Lucie D., Lyon</footer></blockquote>
+  </div>
+</section>
+
+<section class="rooms" id="rooms">
+  <div class="intro"><h2>Five rooms between the bunds</h2><p>Prices are per night for two people, with breakfast. From October to December every room is 30% less.</p></div>
+  <div class="quilt">
+    <article class="room store"><div><h3>Store Room</h3><p>The old salt store, with thick lime walls and two windows on the pans.</p><p class="price">₹6,800<small>₹4,760 in the monsoon</small></p><a class="btn" href="#book" data-room="store">Choose the Store Room</a></div>
+      <svg viewBox="0 0 200 170" aria-hidden="true"><path d="M4 170V22l192-8v156z" fill="#dce3e7"/><path d="M4 22l192-8v12L4 34z" fill="#8c847b"/><g><path d="M34 66h48v62H34zM118 66h48v62h-48z" fill="#5f6d7a"/><path d="M42 74h40v54H42zM126 74h40v54h-40z" fill="#c9d8e1"/><path d="M42 114h40v14H42zM126 114h40v14h-40z" fill="#e3a3ac"/><path d="M44 116q15-26 32 0zM132 116q14-22 30 0z" fill="#fff"/></g></svg></article>
+    <article class="room sluice"><div><h3>Sluice Room</h3><p>Faces the backwater and the wooden sluice gate. Ground floor, one step.</p><p class="price">₹6,200<small>₹4,340 in the monsoon</small></p><a class="btn" href="#book" data-room="sluice">Choose the Sluice Room</a></div>
+      <svg viewBox="0 0 200 170" aria-hidden="true"><path d="M0 92h200v78H0z" fill="#4f8299"/><path d="M0 112h56M144 104h56M20 134h40M150 130h50M4 154h48M146 152h40" stroke="#b9d3de" stroke-width="3"/><path d="M58 20h12v150H58zM130 20h12v150h-12z" fill="#b9aea2"/><path d="M50 14h100v12H50z" fill="#d6cdc2"/><path d="M72 58h13v90H72zM87 58h13v90H87zM102 58h12v90h-12zM116 58h12v90h-12z" fill="#93877b"/><path d="M96 26h8v34h-8z" fill="#d6cdc2"/><path d="M72 80h56M72 122h56" stroke="#5b544d" stroke-width="4"/></svg></article>
+    <article class="room roof"><div><h3>Rooftop Room</h3><p>Small, up a ladder, with a terrace for sunrise. Not for children under 10.</p><p class="price">₹4,600<small>₹3,220 in the monsoon</small></p><a class="btn" href="#book" data-room="roof">Choose the Rooftop Room</a></div>
+      <svg viewBox="0 0 200 170" aria-hidden="true"><circle cx="146" cy="62" r="30" fill="#fff"/><path d="M0 84h200v86H0z" fill="#d98a98"/><path d="M0 84h200v9H0z" fill="#8f2f49"/><path d="M52 170 66 44M88 170l10-126M64 62h32M61 86h34M59 110h34M56 134h34M54 158h34" stroke="#5b544d" stroke-width="6" fill="none"/></svg></article>
+    <article class="room bundr"><div><h3>Bund Rooms 1 &amp; 2</h3><p>Two rooms, twin or double, open to a shared verandah on the bund.</p><p class="price">₹5,400 each<small>₹3,780 each in the monsoon</small></p><a class="btn" href="#book" data-room="bund1">Choose a Bund Room</a></div>
+      <svg viewBox="0 0 260 170" aria-hidden="true"><path d="M20 58h220v84H20z" fill="#fff"/><path d="M6 60 34 22h192l28 38z" fill="#8f5c55"/><path d="M58 80h30v62H58zM172 80h30v62h-30z" fill="#1d4a60"/><path d="M104 88h22v26h-22zM134 88h22v26h-22z" fill="#4f8299"/><path d="M18 60h7v82h-7zM92 60h6v82h-6zM162 60h6v82h-6zM235 60h7v82h-7z" fill="#5b544d"/><path d="M0 142h260v28H0z" fill="#8c847b"/></svg></article>
+    <div class="whole"><div><h3>The whole house</h3><p>All five rooms, for up to 12 people.</p></div><p class="price">₹27,000 a night<small>₹18,900 in the monsoon</small></p><a class="btn" href="#book" data-room="all">Choose the whole house</a></div>
+  </div>
+</section>
+<div class="wrap allrooms">
+  <div><h3>In every room</h3><ul><li>A fan and air-conditioning, and mosquito nets</li><li>Hot water from a solar heater</li><li>Filtered drinking water in steel bottles, no plastic</li><li>An extra mattress if you need one, ₹900 a night. Children under 6 stay free</li><li>No Wi-Fi in the rooms. There is Wi-Fi in the common room</li></ul></div>
+  <div style="align-self:center"><blockquote class="quote"><p>The Store Room is cool even in May. The walls are a metre thick.</p><footer>Arun P., Chennai</footer></blockquote><p style="margin-top:28px">Guests rate us 4.9 on average, from 318 reviews.</p></div>
+</div>
+
+<section class="day" id="day"><div class="wrap">
+  <div class="side"><h2>A day here starts before the sun</h2>
+    <blockquote class="quote"><p>Took my two kids. They raked for an hour, fell asleep on the bund, and still talk about the pink water.</p><footer>Ravi &amp; Deepa S., Bengaluru</footer></blockquote></div>
+  <ol>
+    <li><time datetime="05:15">5.15am</time><p>Tea on the bund.</p></li>
+    <li><span class="t">5.30–8.30am</span><p>Walk the pans with the workers. In season, rake if you like. We’ll give you gloves. You’ll be slow; everyone is.</p></li>
+    <li><time datetime="09:00">9am</time><p>Breakfast: appam with coconut stew, or idli. The coffee is from Puducherry.</p></li>
+    <li><span class="t">Midday</span><p>Sleep, or read. It’s hot.</p></li>
+    <li><time datetime="16:00">4pm</time><p>Out on the backwater by country boat with Raman, ₹600 per person.</p></li>
+    <li><time datetime="18:30">6.30pm</time><p>The heaps turn orange.</p></li>
+    <li><time datetime="20:00">8pm</time><p>Dinner: fish from the morning boats, or vegetarian. ₹750 per person.</p></li>
+  </ol>
+</div></section>
+<div class="strip"><img src="images/bunds.jpg" width="1800" height="619" loading="lazy" alt="Shallow salt pans divided by earth bunds, with small white heaps of salt along their edges under a grey sky"></div>
+
+<section class="wrap food" id="food">
+  <div><h2>Dinner comes from the family kitchen</h2>
+    <p>Meenakshi’s mother, Saraswathi, cooks. There’s fish curry with the house’s own salt, prawn fry, crab rasam in season, and a vegetarian meal every day.</p>
+    <p>“Our salt is coarse and grey and tastes of the sea. You can take a kilo home.” A kilo is ₹250.</p>
+    <p>We don’t serve alcohol. You’re welcome to bring your own beer or wine to dinner.</p>
+    <blockquote class="quote"><p>I’ve stayed in a lot of beautiful places. This is the first where I worked for my breakfast and it tasted better for it.</p><footer>Hannah W., London</footer></blockquote></div>
+  <img class="a" src="images/fish-curry.jpg" width="520" height="560" loading="lazy" alt="Fish curry in a bowl on a banana leaf, with rice">
+  <img class="b" src="images/appam.jpg" width="1000" height="1333" loading="lazy" alt="Freshly made appams with crisp golden edges">
+</section>
+
+<section class="people" id="people"><div class="in"><div class="wrap">
+  <h2 class="big">“My grandfather built the store. I put beds in it.”</h2>
+  <p>Meenakshi Rajendran runs the house. She left an IT job in Chennai in 2019 to come home.</p>
+  <div class="folk">
+    <div><h3>Rajendran</h3><p>Meenakshi’s father, a salt farmer. He leads the dawn walk.</p></div>
+    <div><h3>Saraswathi</h3><p>Meenakshi’s mother. She cooks.</p></div>
+    <div><h3>Raman</h3><p>The boatman, and the family’s oldest worker on the pans.</p></div>
+  </div>
+  <div class="respect"><h3>The pans are a workplace first</h3><ul>
+    <li>Workers are paid for the time they spend with guests.</li>
+    <li>Photograph workers only with their permission. Ask, and they’ll usually say yes.</li>
+    <li>10% of each booking goes to a fund for the workers’ children’s school fees.</li></ul></div>
+</div></div></section>
+
+<section class="wrap know" id="getting-here">
+  <div><h2>Getting here</h2><dl>
+    <div><dt>From Puducherry</dt><dd>45 minutes by taxi, ₹1,400 one way. We can book it for you.</dd></div>
+    <div><dt>From Chennai airport</dt><dd>About 2.5 hours on the East Coast Road.</dd></div>
+    <div><dt>Nearest train station</dt><dd>Puducherry.</dd></div>
+    <div><dt>Address</dt><dd>Uppalam Road, East Coast Road, Tamil Nadu. We send the exact pin when you book.</dd></div></dl></div>
+  <div><h2>Before you book</h2><dl>
+    <div><dt>Arriving and leaving</dt><dd>Check in from 1pm, check out by 11am.</dd></div>
+    <div><dt>If plans change</dt><dd>Cancel free up to 7 days before. After that, we charge one night.</dd></div>
+    <div><dt>Steps and access</dt><dd>The house isn’t wheelchair accessible: there are steps, and the bunds. The Sluice Room is on the ground floor with one step.</dd></div>
+    <div><dt>Children</dt><dd>Under 6 stay free. The Rooftop Room is not for children under 10.</dd></div></dl></div>
+</section>
+
+<section class="booking" id="book"><div class="wrap">
+  <h2>Check dates and book</h2>
+  <p class="lead">Tell us when, which room and who’s coming. You’ll see an estimate, then send the request from your own email. Nothing is booked until we reply.</p>
+  <form id="form" class="cols" novalidate>
+    <div>
+      <fieldset class="g"><legend>When</legend><div class="f two">
+        <label>Check in<input type="date" id="in" required></label>
+        <label>Check out<input type="date" id="out" required></label></div></fieldset>
+      <fieldset class="g pick"><legend>Which room</legend><div id="picks"></div>
+        <p class="hint">Tick all five for the whole house at ₹27,000 a night.</p></fieldset>
+      <fieldset class="g"><legend>Who’s coming</legend><div class="f">
+        <label>Adults and children 10 or over<input type="number" id="adults" min="1" max="12" value="2" inputmode="numeric"></label>
+        <label>Children aged 6 to 9<input type="number" id="kids" min="0" max="11" value="0" inputmode="numeric"></label>
+        <label>Children under 6, free<input type="number" id="tots" min="0" max="11" value="0" inputmode="numeric"></label>
+        <label>Extra mattresses, ₹900 a night<input type="number" id="matt" min="0" max="10" value="0" inputmode="numeric"></label></div></fieldset>
+      <fieldset class="g" style="margin:0"><legend>Anything else</legend>
+        <label class="block" style="margin:0">Your name<input type="text" id="name" autocomplete="name"></label>
+        <label class="block">Questions or requests<textarea id="msg" rows="3" placeholder="Twin or double, a taxi, the boat, dinner…"></textarea></label></fieldset>
+    </div>
+    <div class="slip">
+      <h3>Your estimate</h3>
+      <div id="est" aria-live="polite"><p>Choose your dates and a room, and the nightly price appears here.</p></div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Open an email with this request</button>
+      <p class="n note">This goes to <a href="mailto:stay@uppalamsalthouse.example">stay@uppalamsalthouse.example</a> from your email app.</p>
+      <details id="det" hidden><summary>Email app didn’t open?</summary><pre id="body"></pre><button class="plain" type="button" id="copy">Copy this text</button> <span id="copied" role="status"></span></details>
+    </div>
+  </form>
+</div></section>
+</main>
+
+<footer class="wrap foot">
+  <div><p class="name">Uppalam Salt House</p><p>A fictional business, made for a Tailor demo.</p><p><a href="mailto:stay@uppalamsalthouse.example">stay@uppalamsalthouse.example</a></p><p>Instagram: @uppalamsalthouse</p></div>
+  <div><p class="credits">Photos are illustrative. They show other places and other people’s cooking, not this house. All are cropped or resized.</p>
+  <ul>
+    <li>Pans under a grey sky (top, and cropped further down): <a href="https://commons.wikimedia.org/w/index.php?curid=120620532">Marakkanam Salt Pans, Tamil Nadu 2K22TNKAN (7)</a> by Vinayaraj, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+    <li>Salt behind the family section: <a href="https://commons.wikimedia.org/w/index.php?curid=120620511">Marakkanam Salt Pans, Tamil Nadu 2K22TNKAN (3)</a> by Vinayaraj, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+    <li>Fish curry: <a href="https://www.flickr.com/photos/85936780@N00/72271733">Fish head curry on banana leaf</a> by pelican, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
+    <li>Appams: <a href="https://wordpress.org/photos/photo/4566a65b90/">Freshly made Kerala appams</a> by Bigul Malayi, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+  </ul></div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function seasonOf(m){return m===0?"unknown":m<=5?"salt":m<=8?"dry":"flood"} // m is 0 to 11
+var INFO={
+ salt:{s:"Salt season",rake:["Yes, at first light","5.30am to 8.30am. By noon the white heaps stand along the bunds."],rate:["Full price","The 30% monsoon rate runs October to December."]},
+ dry:{s:"Drying and repairs",rake:["No raking","The salt season ended in June. The pans are drying and being repaired."],rate:["Full price","The 30% monsoon rate runs October to December."]},
+ flood:{s:"Monsoon",rake:["No raking","The pans flood and no salt is made. Expect sky and herons."],rate:["30% off all rooms","The monsoon rate, October to December."]},
+ unknown:{s:"Between the monsoon and the salt",rake:["Ask us before you plan on it","The salt season starts in February. Email Meenakshi to ask what the pans are doing in January."],rate:["Full price","The 30% monsoon rate ends with December."]}};
+
+/* ---- pan map: one set of coordinates, drawn left to right on wide screens and top to bottom on narrow ones ---- */
+var mapEl=$("map"),mode=null;
+function rng(s){return function(){s=(s*16807)%2147483647;return s/2147483647}}
+function mix(a,b,t){function p(h,i){return parseInt(h.substr(1+i*2,2),16)}return "rgb("+[0,1,2].map(function(i){return Math.round(p(a,i)+(p(b,i)-p(a,i))*t)}).join(",")+")"}
+function draw(narrow){
+  var r=rng(narrow?4021:7331),L=narrow?1000:1440,T=narrow?620:560;
+  var P=function(u,v){var a=(u*L).toFixed(1),b=(v*T).toFixed(1);return narrow?b+","+a:a+","+b};
+  var zones=[{n:"storage",u0:.142,u1:.36,cols:2,rows:[-.04,.5,1.04]},{n:"evap",u0:.375,u1:.63,cols:3,rows:[-.04,.33,.68,1.04]},{n:"crystal",u0:.645,u1:1.03,cols:narrow?4:5,rows:[-.04,.2,.41,.62,.82,1.04]}];
+  var pans="",crest="",heaps="",cracks="",rip="",birds="",V={};
+  zones.forEach(function(z){
+    var g=[],C=z.cols,R=z.rows.length-1;
+    for(var i=0;i<=C;i++){g[i]=[];for(var j=0;j<=R;j++){
+      var eu=(i===0||i===C)?.005:.021,ev=(j===0||j===R)?0:.035;
+      g[i][j]=[z.u0+(z.u1-z.u0)*i/C+(r()-.5)*2*eu,z.rows[j]+(r()-.5)*2*ev]}}
+    V[z.n]=g;
+    for(i=0;i<C;i++)for(j=0;j<R;j++){
+      var q=[g[i][j],g[i+1][j],g[i+1][j+1],g[i][j+1]],t=(i+r()*.7)/C,s,d,f;
+      if(z.n==="storage"){s=mix("#4f8299","#7298a6",t);d=mix("#8fa1a6","#a9a89f",r())}
+      else if(z.n==="evap"){s=mix("#d8bcc4","#cf6d82",Math.min(1,t*1.1));d=mix("#b8ab9c","#c9beb1",r())}
+      else{s=mix("#f3dfe2","#f4f7f7",Math.min(1,.25+t*.9));d=mix("#cbc3b8","#ddd8d0",r())}
+      f=mix("#8fa9b8","#b9cad4",r());
+      var str=q.map(function(p){return P(p[0],p[1])}).join(" "),dl=((q[0][0]-.1)*1.3).toFixed(2);
+      pans+='<polygon class="pan" points="'+str+'" style="--salt-c:'+s+';--dry-c:'+d+';--flood-c:'+f+';--d:'+dl+'s"/>';
+      crest+='<polygon points="'+str+'"/>';
+      var cu=(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4,cv=(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4;
+      var at=function(a,b){return[(q[0][0]*(1-a)+q[1][0]*a)*(1-b)+(q[3][0]*(1-a)+q[2][0]*a)*b,(q[0][1]*(1-a)+q[1][1]*a)*(1-b)+(q[3][1]*(1-a)+q[2][1]*a)*b]};
+      if(z.n==="crystal"){ // heaps stand along one bund of each pan
+        var k=3+Math.floor(r()*2);
+        for(var h=0;h<k;h++){var p=at((h+.6+r()*.25)/(k+.4),1.0),xy=P(p[0],p[1]).split(",").map(Number),R0=8.5+r()*3.5;
+          heaps+='<ellipse cx="'+(xy[0]+4)+'" cy="'+(xy[1]+4)+'" rx="'+(R0+2)+'" ry="'+R0+'" fill="#4a433c" opacity=".45"/><circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="'+R0.toFixed(1)+'" fill="#dfe4e6"/><circle cx="'+(xy[0]-1.6)+'" cy="'+(xy[1]-1.8)+'" r="'+(R0*.72).toFixed(1)+'" fill="#fff"/>'}
+      }
+      if(z.n!=="storage")cracks+='<polygon points="'+str+'"/>';
+      var a=at(.2+r()*.2,.4+r()*.3).slice(),x=P(a[0],a[1]).split(",").map(Number),w=22+r()*40;
+      rip+='<path d="M'+x[0]+" "+x[1]+"h"+w.toFixed(0)+"m"+(-w*.5).toFixed(0)+" 9h"+(w*.7).toFixed(0)+'"/>';
+      if(r()>(z.n==="crystal"?.62:.5)){x=P(cu,cv).split(",").map(Number);var fl=r()>.5?-1:1;
+        birds+='<g transform="translate('+(x[0]+12)+" "+(x[1]-6)+") scale("+fl*1.15+' 1.15)"><path d="M-3 9v13M2 9v13" stroke="#3b4b55" stroke-width="1.4"/><path d="M-15 8C-10-1 0-2 6 3 9 0 4-8 8-13c2-3 6-2 6 0l9 2.500-9 .8c-4 3 2 8-2 13C8 9-2 12-15 8z" fill="#fff"/><path d="M-9 25h20" stroke="#fff" stroke-width="1.500" opacity=".7"/></g>'}
+    }});
+  var line=function(a){return "M"+a.map(function(p){return P(p[0],p[1])}).join("L")};
+  var s=V.storage,e=V.evap,c=V.crystal,m1=.3675,m2=.6375;
+  var ch=[line([[.09,.5],[.142,.5]].concat([s[0][1],s[1][1],s[2][1],[m1,.5]])),line([[m1,-.05],[m1,1.05]])];
+  var ch2=[1,2].map(function(j){return line([[m1,e[0][j][1]],e[0][j],e[1][j],e[2][j],e[3][j],[m2,e[3][j][1]]])}).concat([line([[m2,-.05],[m2,1.05]])]);
+  var fl=ch[0]+line([[m1,.5],[m1,-.05]])+line([[m1,.5],[m1,1.05]])+ch2[0]+ch2[1]+line([[m2,.5],[m2,-.05]])+line([[m2,.5],[m2,1.05]]);
+  var shore=line([[-.02,-.05],[.088,-.05],[.096,.16],[.085,.34],[.094,.5],[.088,.68],[.098,.86],[.086,1.05],[-.02,1.05]])+"Z";
+  var gate=P(.113,.5).split(",").map(Number);
+  var gateS='<g transform="translate('+gate+')'+(narrow?" rotate(90)":"")+'"><path d="M-9-30H9V30H-9z" fill="#5b3f30"/><path d="M-9-30H9M-9-10H9M-9 10H9M-9 30H9" stroke="#d9c4ac" stroke-width="4"/></g>';
+  var vb=narrow?T+" "+L:L+" "+T,tags=[["Backwater",.045,.2],["Sluice",.113,.33],["Storage pans",.25,.24],["Evaporating pans",.5,.51],["Crystal pans",.83,.51]];
+  if(narrow)tags=[["Backwater",.045,.2],["Sluice",.113,.68],["Storage pans",.25,.27],["Evaporating pans",.5,.5],["Crystal pans",.84,.5]];
+  mapEl.innerHTML='<svg viewBox="0 0 '+vb+'" role="img" aria-labelledby="mapT"><title id="mapT"></title><defs><pattern id="mud" width="96" height="84" patternUnits="userSpaceOnUse" patternTransform="rotate(8)"><path d="M0 20 22 8 40 0M22 8 30 34 8 50 0 46M30 34 58 28 64 0M58 28 80 44 96 46M80 44 74 66 88 84M74 66 46 62 30 34M46 62 36 84M8 50 14 72 0 84M14 72 36 84M64 0 96 20" fill="none" stroke="#7d7268" stroke-width="1.3" opacity=".55"/></pattern></defs><g>'+pans+'</g><path d="'+shore+'" fill="#1d4a60"/><g class="ripples" fill="none" stroke="#e8f0f4" stroke-width="2" stroke-linecap="round">'+rip+'</g><g class="cracks" fill="url(#mud)" stroke="#8c847b" stroke-width="17" stroke-linejoin="round">'+cracks+'</g><g class="crest">'+crest+'</g><path class="chan" d="'+ch.join("")+'"/><path class="chan pink" d="'+ch2.join("")+'"/><path class="flow" d="'+fl+'"/>'+gateS+'<g class="heaps">'+heaps+'</g><g class="birds">'+birds+"</g></svg>"+
+    tags.map(function(t){return '<span class="tag" aria-hidden="true" style="left:'+(narrow?t[2]:t[1])*100+"%;top:"+(narrow?t[1]:t[2])*100+'%">'+t[0]+"</span>"}).join("");
+  title();
+}
+var month=2;
+function title(){var t=$("mapT");if(!t)return;t.textContent="Salt pans seen from above in "+MONTHS[month]+". "+({salt:"Water runs from the backwater through the sluice into blue storage pans, then pink evaporating pans, then white crystal pans with heaps of salt along the bunds.",dry:"The pans are dry and cracked, with no heaps.",flood:"Every pan is flooded and grey-blue, with white herons standing in the water.",unknown:"The pans are shown as empty outlines."})[seasonOf(month)]}
+function setMonth(m){
+  month=m;var k=seasonOf(m),i=INFO[k];
+  var put=function(id,a){var e=$(id);e.textContent=a[0];var s=document.createElement("small");s.textContent=a[1];e.appendChild(s)};
+  $("mName").textContent=MONTHS[m];$("mSeason").textContent=i.s;put("mRake",i.rake);put("mRate",i.rate);
+  mapEl.setAttribute("data-season",k);title();
+}
+var C={unknown:"#e3e7ea",salt:"#f0c3c8",dry:"#d8d0c6",flood:"#b5cad6"};
+$("months").innerHTML=MONTHS.map(function(n,i){return '<label style="--c:'+C[seasonOf(i)]+'"><input type="radio" name="month" value="'+i+'" aria-label="'+n+'"'+(i===2?" checked":"")+"><span>"+n.slice(0,3)+"</span></label>"}).join("");
+$("months").addEventListener("change",function(e){setMonth(+e.target.value)});
+var mq=window.matchMedia("(max-width:700px)");
+function lay(){if(mode!==mq.matches){mode=mq.matches;draw(mode)}}
+lay();(mq.addEventListener?mq.addEventListener("change",lay):mq.addListener(lay));setMonth(2);
+
+/* ---- booking estimate ---- */
+var ROOMS=[["store","Store Room",6800],["sluice","Sluice Room",6200],["bund1","Bund Room 1",5400],["bund2","Bund Room 2",5400],["roof","Rooftop Room",4600]];
+var WHOLE=27000,MATT=900,DAY=864e5;
+var rs=function(n){return "₹"+n.toLocaleString("en-IN")};
+$("picks").innerHTML=ROOMS.map(function(r){return '<label><input type="checkbox" value="'+r[0]+'"><span>'+r[1]+(r[0]==="roof"?", not for children under 10":"")+"</span><span>"+rs(r[2])+"</span></label>"}).join("");
+var boxes=[].slice.call($("picks").querySelectorAll("input"));
+function iso(t){return new Date(t).toISOString().slice(0,10)}
+var now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+$("in").min=iso(today);$("out").min=iso(today+DAY);
+function dt(id){var v=$(id).value;return /^\d{4}-\d\d-\d\d$/.test(v)?Date.parse(v+"T00:00:00Z"):NaN}
+function nice(t){var d=new Date(t);return d.getUTCDate()+" "+MONTHS[d.getUTCMonth()]+" "+d.getUTCFullYear()}
+function num(id){var v=$(id).value;return v===""?0:(/^\d+$/.test(v)?+v:NaN)}
+function pl(n,w,p){return n+" "+(n===1?w:p||w+"s")}
+function calc(){
+  var a=dt("in"),b=dt("out"),picked=ROOMS.filter(function(r,i){return boxes[i].checked}),all=picked.length===5;
+  var o={a:a,b:b,picked:picked,all:all,ad:num("adults"),ki:num("kids"),to:num("tots"),ma:num("matt"),err:"",field:null,notes:[],lines:[]};
+  function bad(m,f){if(!o.err){o.err=m;o.field=f}}
+  if(isNaN(a))bad("Choose a check-in date.","in");
+  else if(a<today)bad("Check-in has already passed. Choose a later date.","in");
+  if(isNaN(b))bad("Choose a check-out date.","out");
+  else if(b<=a)bad("Check-out needs to be after check-in.","out");
+  else if((b-a)/DAY>90)bad("For stays over 90 nights, email Meenakshi directly.","out");
+  if(!picked.length)bad("Choose at least one room.","pick");
+  if([o.ad,o.ki,o.to,o.ma].some(isNaN))bad("Use whole numbers for guests and mattresses.","adults");
+  var people=o.ad+o.ki+o.to;
+  if(o.ad<1)bad("Add at least one adult.","adults");
+  if(people>12)bad("The whole house takes up to 12 people. Reduce the number of guests.","adults");
+  if(boxes[4].checked&&o.ki+o.to>0){if(picked.length===1)bad("The Rooftop Room is not for children under 10. Choose another room.","pick");else o.notes.push("The Rooftop Room is not for children under 10, so they’ll need to sleep in another room.")}
+  o.ok=!isNaN(a)&&!isNaN(b)&&b>a&&a>=today&&(b-a)/DAY<=90&&picked.length>0;
+  if(!o.ok)return o;
+  var full=0,mon=0,ms={};
+  for(var t=a;t<b;t+=DAY){var m=new Date(t).getUTCMonth();ms[seasonOf(m)]=1;if(m>=9)mon++;else full++}
+  o.nights=full+mon;o.total=0;
+  (all?[["all","Whole house",WHOLE]]:picked).forEach(function(r){
+    [[full,r[2],full&&mon?", full price":""],[mon,Math.round(r[2]*.7),", monsoon rate"]].forEach(function(x){if(x[0]){o.lines.push([r[1]+x[2]+", "+pl(x[0],"night")+" at "+rs(x[1]),x[0]*x[1]]);o.total+=x[0]*x[1]}})});
+  if(o.ma>0){var mt=o.ma*MATT*o.nights;o.lines.push([pl(o.ma,"extra mattress","extra mattresses")+", "+pl(o.nights,"night")+" at "+rs(MATT)+(o.ma>1?" each":""),mt]);o.total+=mt}
+  var need=o.ad+o.ki-(all?12:picked.length*2+o.ma);
+  if(need>0&&people<=12)o.notes.push("Rooms are priced for two people. Add "+pl(need,"extra mattress","extra mattresses")+" or another room.");
+  if(ms.salt)o.notes.push(Object.keys(ms).length>1?"There is raking on the February to June mornings only.":"Your dates are in the salt season, with raking from 5.30am to 8.30am.");
+  if(ms.dry&&!ms.salt)o.notes.push("No raking July to September: the pans are drying and being repaired.");
+  if(ms.flood)o.notes.push("October to December is the monsoon: the pans are flooded and no salt is made. Those nights are 30% off the room price.");
+  if(ms.unknown)o.notes.push("The salt season starts in February. Ask us what the pans are doing in January.");
+  var c=a-7*DAY;o.cancel=c>=today?"Free cancellation up to "+nice(c)+". After that, one night is charged.":"Check-in is less than 7 days away, so one night is charged if you cancel.";
+  return o}
+function esc(s){return s.replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+var tried=false;
+function render(){
+  var a=dt("in");if(!isNaN(a))$("out").min=iso(a+DAY);
+  var o=calc(),h;
+  if(!o.ok||(o.err&&[o.ad,o.ki,o.to,o.ma].some(isNaN)))h="<p>Choose your dates and a room, and the nightly price appears here.</p>";
+  else{h="<p>"+nice(o.a)+" to "+nice(o.b)+", "+pl(o.nights,"night")+", breakfast included.</p><table><tbody>"+o.lines.map(function(l){return '<tr><th scope="row">'+esc(l[0])+"</th><td>"+rs(l[1])+"</td></tr>"}).join("")+'</tbody><tfoot><tr><th scope="row">Estimate</th><td>'+rs(o.total)+"</td></tr></tfoot></table>"+o.notes.map(function(n){return '<p class="n">'+esc(n)+"</p>"}).join("")+'<p class="n">'+o.cancel+' Dinner, the boat and taxis are extra.</p>'}
+  $("est").innerHTML=h;
+  var live=o.ok&&/Rooftop|12 people/.test(o.err);
+  var e=(tried||live||(o.b<=o.a))?o.err:"";
+  if($("err").textContent!==e)$("err").textContent=e;
+  if(!$("det").hidden){if(o.err)$("det").hidden=true;else $("body").textContent=mail(o)}
+  return o}
+function mail(o){
+  var L=["Hello Meenakshi,","","I'd like to request a stay at Uppalam Salt House.","","Check in: "+nice(o.a),"Check out: "+nice(o.b)+" ("+pl(o.nights,"night")+")",
+  "Room: "+(o.all?"Whole house, all five rooms":o.picked.map(function(r){return r[1]}).join(", ")),
+  "Guests: "+o.ad+" aged 10 or over"+(o.ki?", "+o.ki+" aged 6 to 9":"")+(o.to?", "+o.to+" under 6":""),"Extra mattresses: "+o.ma,"","Estimate from the website:"];
+  o.lines.forEach(function(l){L.push(l[0]+": "+rs(l[1]))});L.push("Total: "+rs(o.total));
+  var m=$("msg").value.trim(),n=$("name").value.trim();
+  if(m)L.push("","Questions or requests:",m);
+  L.push("","Is this available?");if(n)L.push("",n);return L.join("\n")}
+$("form").addEventListener("input",render);$("form").addEventListener("change",render);
+$("form").addEventListener("submit",function(ev){
+  ev.preventDefault();tried=true;var o=render();
+  if(o.err){(o.field==="pick"?boxes[0]:$(o.field)).focus();return}
+  var body=mail(o);$("body").textContent=body;$("det").hidden=false;$("copied").textContent="";
+  window.location.href="mailto:stay@uppalamsalthouse.example?subject="+encodeURIComponent("Booking request, "+nice(o.a)+" to "+nice(o.b))+"&body="+encodeURIComponent(body.replace(/\n/g,"\r\n"))});
+$("copy").addEventListener("click",function(){
+  var done=function(){$("copied").textContent="Copied"},sel=function(){var r=document.createRange();r.selectNodeContents($("body"));var s=getSelection();s.removeAllRanges();s.addRange(r);var ok=false;try{ok=document.execCommand("copy")}catch(e){}$("copied").textContent=ok?"Copied":"Text selected. Copy it with your keyboard."};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText($("body").textContent).then(done,sel);else sel()});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-room]");if(a){var v=a.getAttribute("data-room");boxes.forEach(function(b){b.checked=v==="all"||b.value===v});render()}
+  var m=document.querySelector(".menu");if(m.open&&(!m.contains(e.target)||e.target.closest(".menu a")))m.open=false});
+document.addEventListener("keydown",function(e){var m=document.querySelector(".menu");if(e.key==="Escape"&&m.open){m.open=false;m.querySelector("summary").focus()}});
+render();
+})();
+</script>
+<script data-tailor-compare>(function(){if(parent===window)return;var lock=0,q=0;function max(){return Math.max(1,document.documentElement.scrollHeight-innerHeight)}addEventListener('message',function(e){if(e.source!==parent||!e.data||e.data.tc!=='to')return;lock=performance.now()+250;scrollTo({top:e.data.p*max(),behavior:'instant'})});addEventListener('scroll',function(){if(q)return;q=requestAnimationFrame(function(){q=0;if(performance.now()>lock)parent.postMessage({tc:'at',p:scrollY/max()},'*')})},{passive:true});function r(){parent.postMessage({tc:'ready'},'*')}document.readyState==='complete'?r():addEventListener('load',r)})()</script></body>
+</html>

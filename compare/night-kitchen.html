@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Late Ladle: Claude alone, UI/UX Pro Max and Tailor compared</title><meta name="description" content="Three working websites for the same night kitchen, side by side, with the prompt for each."><meta name="theme-color" content="#070708">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="../assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/site.css"><link rel="canonical" href="https://logichuddle.github.io/tailor/compare/night-kitchen">
+</head><body>
+<a class="skip" href="#main">Skip to the page</a>
+<nav class="nav" aria-label="Main" data-nav><a class="brand" href="../">Tailor</a><button class="menu" aria-expanded="false" aria-controls="links">Menu</button><ul id="links"><li><a href="../sites">Sites</a></li><li><a href="../designs">Designs</a></li><li><a href="../how-it-works">How it works</a></li><li><a href="../compare/" aria-current="page">Compare</a></li><li><a class="btn" href="../install">Install Tailor</a></li></ul></nav>
+<main id="main"><div class="head"><h1>The Late Ladle, made three ways</h1><p>A night canteen for people who work while the city sleeps. An invented business. All three designs started from the same facts, and these are the working pages.</p></div>
+<div data-compare><div class="bar"><div class="seg mode" role="group" aria-label="View"><button data-view="all" aria-pressed="true">Side by side</button><button data-view="one" aria-pressed="false">One at a time</button></div><div class="seg who" role="group" aria-label="Design"><button data-maker="claude" aria-pressed="false">Claude alone</button><button data-maker="uiux" aria-pressed="false">UI/UX Pro Max</button><button data-maker="tailor" aria-pressed="true">Tailor</button></div><div class="seg screen" role="group" aria-label="Screen size"><button data-screen="desktop" aria-pressed="true">Desktop</button><button data-screen="phone" aria-pressed="false">Phone</button></div><label><input type="checkbox" data-together checked> Scroll together</label></div>
+<div class="stage"><section class="lane claude" data-maker="claude" aria-label="Claude alone"><h2>Claude alone</h2><div class="view"><a href="../demos/night-kitchen/claude/" target="_blank" rel="noopener" data-title="The Late Ladle, made with Claude alone"><img src="../assets/poster/night-kitchen-claude.webp" width="1200" height="750" alt="Open the night kitchen page made with Claude alone"></a></div><div class="facts"><p><b>Quick, and led by Claude’s own judgement.</b></p><p>Made from a short request.</p></div><div class="do"><button class="btn" data-copy-from="p-claude" data-done="Prompt copied. Paste it into Claude.">Copy prompt</button><a class="btn" href="../demos/night-kitchen/claude/" target="_blank" rel="noopener">Open page</a></div></section>
+<section class="lane uiux" data-maker="uiux" aria-label="UI/UX Pro Max"><h2>UI/UX Pro Max</h2><div class="view"><a href="../demos/night-kitchen/uiux/" target="_blank" rel="noopener" data-title="The Late Ladle, made with UI/UX Pro Max"><img src="../assets/poster/night-kitchen-uiux.webp" width="1200" height="750" alt="Open the night kitchen page made with UI/UX Pro Max"></a></div><div class="facts"><p><b>Quick, with styles, palettes and font pairs to look up.</b></p><p>Made from a short request.</p></div><div class="do"><button class="btn" data-copy-from="p-uiux" data-done="Prompt copied. Paste it into Claude Code with the UI/UX Pro Max skill installed.">Copy prompt</button><a class="btn" href="../demos/night-kitchen/uiux/" target="_blank" rel="noopener">Open page</a></div></section>
+<section class="lane tailor on" data-maker="tailor" aria-label="Tailor"><h2>Tailor</h2><div class="view"><a href="../demos/night-kitchen/tailor/" target="_blank" rel="noopener" data-title="The Late Ladle, made with Tailor"><img src="../assets/poster/night-kitchen-tailor.webp" width="1200" height="750" alt="Open the night kitchen page made with Tailor"></a></div><div class="facts"><p><b>The plate is a clock, and the food changes with the hour.</b></p><p>Made with Tailor’s full process in 141 minutes.</p><p>Ran at 8 frames a second on a simulated slow phone, which is slow.</p></div><div class="do"><button class="btn" data-copy-from="p-tailor" data-done="Prompt copied. Paste it into Claude Code with Tailor installed.">Copy prompt</button><a class="btn" href="../demos/night-kitchen/tailor/" target="_blank" rel="noopener">Open page</a></div></section></div><p class="status" role="status"></p></div>
+<section class="prompts" id="prompts"><h2>Make it yourself</h2><p>Each prompt holds everything about the business, so you can paste it and run it. We wrote these from how the pages were made; they aren’t word-for-word copies of the original requests. You will get a new design each time, not this exact page.</p>
+<details style="--c:var(--claude)"><summary>Claude alone prompt</summary><pre id="p-claude" tabindex="0">Build a one-page website for this business.
+
+# The Late Ladle: content (an invented business)
+
+## Identity
+- Name: The Late Ladle
+- Tagline: "Dinner at 3am. Breakfast at 3am. Whatever your body thinks it is."
+- One line: A night canteen for people who work while the city sleeps.
+- Where: 17 Cliff Street, Fremantle WA 6160 (two streets back from the container wharf)
+
+## Audience and main action
+- Audience: night-shift workers (hospital, port, call centres, cleaning, transport), and anyone up late.
+- Main action: "See tonight's menu" (anchor on the page). Secondary: "Order ahead for pickup" (phone or the order link). No bookings: "Walk in. There is always a seat by 4am."
+
+## Hours
+- Tuesday to Saturday nights, **11pm–7am** (so: Tue 11pm to Wed 7am … Sat 11pm to Sun 7am)
+- Closed Sunday and Monday nights.
+- Kitchen sections:
+  - **Dinner** 11pm–2am
+  - **The turn** 2am–4am (both menus, smaller plates)
+  - **Breakfast** 4am–7am
+
+## Navigation
+Tonight's menu, Hours, Shift card, Order ahead, Find us
+
+## Offer (menu, prices in AUD)
+Dinner (11pm–2am)
+- Lamb shoulder, slow overnight, flatbread, pickled onions: $26
+- Fish of the night (whatever came off the boats), chips, green sauce: $28
+- Dal with a fried egg on top, rice, lime pickle: $18
+- Chicken soup with barley and too much pepper: $15 ("the nurses' order")
+
+The turn (2am–4am)
+- Toastie of the night: $12
+- Bowl of congee, ginger, spring onion, chilli oil: $14
+- Half dinner plate: any dinner plate, half size, $15
+
+Breakfast (4am–7am)
+- The Long Shift: two eggs, bacon or mushrooms, beans, toast, hash brown: $22
+- Porridge, stewed quinces, brown sugar: $13
+- Egg-and-bacon roll, take it with you: $10
+- "Before bed" plate: scrambled eggs, buttered toast, chamomile tea (no coffee served with this one, on purpose): $14
+
+Drinks
+- Coffee $4.50 any size, until 5am. Decaf after 5am "unless you ask twice".
+- Pot of tea $4; hot chocolate $5; ginger-lime soda $5.
+- No alcohol.
+
+Shift card
+- Show a work ID or lanyard: 15% off, any night. "We don't need to know where you work. Just that you do."
+- Every tenth meal free; card is paper, stamped.
+
+Order ahead
+- Call 08 5550 4127 or order at lateladle.example/order; ready in 15 minutes; pickup window at the side door.
+
+## Proof
+- "The only place in Freo where the waiter asks if you're starting or finishing." Review by Dani K., ICU nurse
+- "Fish of the night at 1am, after a 12-hour on the cranes. That's the job done." Mick T., wharf crane driver
+- "I go at 6am for the Before Bed plate and I sleep like a stone." Ana R., call centre, Perth
+- "Best congee south of Northbridge, and I'm saying that at 3am, so it counts double." Jules P.
+- Local paper: *The Fremantle Lantern* (fictional) named it "Best place to eat when everything else is shut", 2025.
+- 4.8 average on 1,130 reviews.
+
+## People
+- Siosaia "Sia" Taufa, owner and night cook. Spent eleven years cooking on cargo ships. "On a ship there's no night. Somebody's always just woken up."
+- Hien Tran, breakfast cook from 3am; makes the congee and the porridge.
+- Maddy Okafor, front of house, knows everyone's usual.
+
+## Policies
+- No bookings, walk in. Groups of 8 or more, call ahead.
+- Quiet room at the back with dim light "for people heading to bed".
+- Cash and card. Free water always.
+- Wheelchair access through the side door; accessible toilet.
+
+## Contact
+- 17 Cliff Street, Fremantle WA 6160
+- Phone: (08) 5550 4127 (answered during open hours only)
+- Email: hello@lateladle.example
+- Order ahead: lateladle.example/order
+- Instagram: @thelateladle (fictional)
+- Parking: free on Cliff Street after 10pm; 6 minutes' walk from Fremantle Station (last train 12.14am, first train 5.21am)
+
+## Voice
+"We open when everyone else closes and we shut when the breakfast cafés open. That's the whole idea. A lot of this city works nights: on the wards, on the wharf, on the phones, in the back of a taxi. They deserve a proper plate, not something out of a vending machine."
+
+"Our menu runs on your clock, not ours. If it's your dinner, have dinner. If it's your breakfast, have breakfast. If you don't know any more, have the congee."</pre></details>
+<details style="--c:var(--uiux)"><summary>UI/UX Pro Max prompt</summary><pre id="p-uiux" tabindex="0">Use the ui-ux-pro-max skill to build a one-page website for this business.
+
+# The Late Ladle: content (an invented business)
+
+## Identity
+- Name: The Late Ladle
+- Tagline: "Dinner at 3am. Breakfast at 3am. Whatever your body thinks it is."
+- One line: A night canteen for people who work while the city sleeps.
+- Where: 17 Cliff Street, Fremantle WA 6160 (two streets back from the container wharf)
+
+## Audience and main action
+- Audience: night-shift workers (hospital, port, call centres, cleaning, transport), and anyone up late.
+- Main action: "See tonight's menu" (anchor on the page). Secondary: "Order ahead for pickup" (phone or the order link). No bookings: "Walk in. There is always a seat by 4am."
+
+## Hours
+- Tuesday to Saturday nights, **11pm–7am** (so: Tue 11pm to Wed 7am … Sat 11pm to Sun 7am)
+- Closed Sunday and Monday nights.
+- Kitchen sections:
+  - **Dinner** 11pm–2am
+  - **The turn** 2am–4am (both menus, smaller plates)
+  - **Breakfast** 4am–7am
+
+## Navigation
+Tonight's menu, Hours, Shift card, Order ahead, Find us
+
+## Offer (menu, prices in AUD)
+Dinner (11pm–2am)
+- Lamb shoulder, slow overnight, flatbread, pickled onions: $26
+- Fish of the night (whatever came off the boats), chips, green sauce: $28
+- Dal with a fried egg on top, rice, lime pickle: $18
+- Chicken soup with barley and too much pepper: $15 ("the nurses' order")
+
+The turn (2am–4am)
+- Toastie of the night: $12
+- Bowl of congee, ginger, spring onion, chilli oil: $14
+- Half dinner plate: any dinner plate, half size, $15
+
+Breakfast (4am–7am)
+- The Long Shift: two eggs, bacon or mushrooms, beans, toast, hash brown: $22
+- Porridge, stewed quinces, brown sugar: $13
+- Egg-and-bacon roll, take it with you: $10
+- "Before bed" plate: scrambled eggs, buttered toast, chamomile tea (no coffee served with this one, on purpose): $14
+
+Drinks
+- Coffee $4.50 any size, until 5am. Decaf after 5am "unless you ask twice".
+- Pot of tea $4; hot chocolate $5; ginger-lime soda $5.
+- No alcohol.
+
+Shift card
+- Show a work ID or lanyard: 15% off, any night. "We don't need to know where you work. Just that you do."
+- Every tenth meal free; card is paper, stamped.
+
+Order ahead
+- Call 08 5550 4127 or order at lateladle.example/order; ready in 15 minutes; pickup window at the side door.
+
+## Proof
+- "The only place in Freo where the waiter asks if you're starting or finishing." Review by Dani K., ICU nurse
+- "Fish of the night at 1am, after a 12-hour on the cranes. That's the job done." Mick T., wharf crane driver
+- "I go at 6am for the Before Bed plate and I sleep like a stone." Ana R., call centre, Perth
+- "Best congee south of Northbridge, and I'm saying that at 3am, so it counts double." Jules P.
+- Local paper: *The Fremantle Lantern* (fictional) named it "Best place to eat when everything else is shut", 2025.
+- 4.8 average on 1,130 reviews.
+
+## People
+- Siosaia "Sia" Taufa, owner and night cook. Spent eleven years cooking on cargo ships. "On a ship there's no night. Somebody's always just woken up."
+- Hien Tran, breakfast cook from 3am; makes the congee and the porridge.
+- Maddy Okafor, front of house, knows everyone's usual.
+
+## Policies
+- No bookings, walk in. Groups of 8 or more, call ahead.
+- Quiet room at the back with dim light "for people heading to bed".
+- Cash and card. Free water always.
+- Wheelchair access through the side door; accessible toilet.
+
+## Contact
+- 17 Cliff Street, Fremantle WA 6160
+- Phone: (08) 5550 4127 (answered during open hours only)
+- Email: hello@lateladle.example
+- Order ahead: lateladle.example/order
+- Instagram: @thelateladle (fictional)
+- Parking: free on Cliff Street after 10pm; 6 minutes' walk from Fremantle Station (last train 12.14am, first train 5.21am)
+
+## Voice
+"We open when everyone else closes and we shut when the breakfast cafés open. That's the whole idea. A lot of this city works nights: on the wards, on the wharf, on the phones, in the back of a taxi. They deserve a proper plate, not something out of a vending machine."
+
+"Our menu runs on your clock, not ours. If it's your dinner, have dinner. If it's your breakfast, have breakfast. If you don't know any more, have the congee."</pre></details>
+<details style="--c:var(--tailor)"><summary>Tailor prompt</summary><pre id="p-tailor" tabindex="0">/tailor:studio --slug night-kitchen The Late Ladle. Use the facts below as the only source.
+
+# The Late Ladle: content (an invented business)
+
+## Identity
+- Name: The Late Ladle
+- Tagline: "Dinner at 3am. Breakfast at 3am. Whatever your body thinks it is."
+- One line: A night canteen for people who work while the city sleeps.
+- Where: 17 Cliff Street, Fremantle WA 6160 (two streets back from the container wharf)
+
+## Audience and main action
+- Audience: night-shift workers (hospital, port, call centres, cleaning, transport), and anyone up late.
+- Main action: "See tonight's menu" (anchor on the page). Secondary: "Order ahead for pickup" (phone or the order link). No bookings: "Walk in. There is always a seat by 4am."
+
+## Hours
+- Tuesday to Saturday nights, **11pm–7am** (so: Tue 11pm to Wed 7am … Sat 11pm to Sun 7am)
+- Closed Sunday and Monday nights.
+- Kitchen sections:
+  - **Dinner** 11pm–2am
+  - **The turn** 2am–4am (both menus, smaller plates)
+  - **Breakfast** 4am–7am
+
+## Navigation
+Tonight's menu, Hours, Shift card, Order ahead, Find us
+
+## Offer (menu, prices in AUD)
+Dinner (11pm–2am)
+- Lamb shoulder, slow overnight, flatbread, pickled onions: $26
+- Fish of the night (whatever came off the boats), chips, green sauce: $28
+- Dal with a fried egg on top, rice, lime pickle: $18
+- Chicken soup with barley and too much pepper: $15 ("the nurses' order")
+
+The turn (2am–4am)
+- Toastie of the night: $12
+- Bowl of congee, ginger, spring onion, chilli oil: $14
+- Half dinner plate: any dinner plate, half size, $15
+
+Breakfast (4am–7am)
+- The Long Shift: two eggs, bacon or mushrooms, beans, toast, hash brown: $22
+- Porridge, stewed quinces, brown sugar: $13
+- Egg-and-bacon roll, take it with you: $10
+- "Before bed" plate: scrambled eggs, buttered toast, chamomile tea (no coffee served with this one, on purpose): $14
+
+Drinks
+- Coffee $4.50 any size, until 5am. Decaf after 5am "unless you ask twice".
+- Pot of tea $4; hot chocolate $5; ginger-lime soda $5.
+- No alcohol.
+
+Shift card
+- Show a work ID or lanyard: 15% off, any night. "We don't need to know where you work. Just that you do."
+- Every tenth meal free; card is paper, stamped.
+
+Order ahead
+- Call 08 5550 4127 or order at lateladle.example/order; ready in 15 minutes; pickup window at the side door.
+
+## Proof
+- "The only place in Freo where the waiter asks if you're starting or finishing." Review by Dani K., ICU nurse
+- "Fish of the night at 1am, after a 12-hour on the cranes. That's the job done." Mick T., wharf crane driver
+- "I go at 6am for the Before Bed plate and I sleep like a stone." Ana R., call centre, Perth
+- "Best congee south of Northbridge, and I'm saying that at 3am, so it counts double." Jules P.
+- Local paper: *The Fremantle Lantern* (fictional) named it "Best place to eat when everything else is shut", 2025.
+- 4.8 average on 1,130 reviews.
+
+## People
+- Siosaia "Sia" Taufa, owner and night cook. Spent eleven years cooking on cargo ships. "On a ship there's no night. Somebody's always just woken up."
+- Hien Tran, breakfast cook from 3am; makes the congee and the porridge.
+- Maddy Okafor, front of house, knows everyone's usual.
+
+## Policies
+- No bookings, walk in. Groups of 8 or more, call ahead.
+- Quiet room at the back with dim light "for people heading to bed".
+- Cash and card. Free water always.
+- Wheelchair access through the side door; accessible toilet.
+
+## Contact
+- 17 Cliff Street, Fremantle WA 6160
+- Phone: (08) 5550 4127 (answered during open hours only)
+- Email: hello@lateladle.example
+- Order ahead: lateladle.example/order
+- Instagram: @thelateladle (fictional)
+- Parking: free on Cliff Street after 10pm; 6 minutes' walk from Fremantle Station (last train 12.14am, first train 5.21am)
+
+## Voice
+"We open when everyone else closes and we shut when the breakfast cafés open. That's the whole idea. A lot of this city works nights: on the wards, on the wharf, on the phones, in the back of a taxi. They deserve a proper plate, not something out of a vending machine."
+
+"Our menu runs on your clock, not ours. If it's your dinner, have dinner. If it's your breakfast, have breakfast. If you don't know any more, have the congee."</pre></details></section>
+<p style="padding-top:22px">Like the Tailor design? <a href="../designs#night-kitchen">Copy its theme</a> and use it for your own business.</p><div class="next"><a class="btn" href="foley-studio">Previous: Sound studio</a><a class="btn" href="./">All ten</a><a class="btn" href="repair-school">Next: Repair school</a></div></main>
+<footer><div class="in"><p>Tailor is a Claude Code plugin that designs and builds animated one-page websites.</p><ul><li><a href="../sites">Sites</a></li><li><a href="../designs">Designs</a></li><li><a href="../how-it-works">How it works</a></li><li><a href="../compare/">Compare</a></li><li><a href="../install">Install Tailor</a></li><li><a href="../#credits">Credits</a></li><li><a href="https://github.com/LogicHuddle/tailor">Tailor on GitHub</a></li></ul><small>The businesses in the example sites are invented.</small></div></footer>
+<script src="../assets/compare.js" defer></script></body></html>

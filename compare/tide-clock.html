@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ebbwright: Claude alone, UI/UX Pro Max and Tailor compared</title><meta name="description" content="Three working websites for the same tide clock, side by side, with the prompt for each."><meta name="theme-color" content="#070708">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="../assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/site.css"><link rel="canonical" href="https://logichuddle.github.io/tailor/compare/tide-clock">
+</head><body>
+<a class="skip" href="#main">Skip to the page</a>
+<nav class="nav" aria-label="Main" data-nav><a class="brand" href="../">Tailor</a><button class="menu" aria-expanded="false" aria-controls="links">Menu</button><ul id="links"><li><a href="../sites">Sites</a></li><li><a href="../designs">Designs</a></li><li><a href="../how-it-works">How it works</a></li><li><a href="../compare/" aria-current="page">Compare</a></li><li><a class="btn" href="../install">Install Tailor</a></li></ul></nav>
+<main id="main"><div class="head"><h1>Ebbwright, made three ways</h1><p>One-handed wall clocks that show the tide, made in a shed behind Whitstable harbour. An invented business. All three designs started from the same facts, and these are the working pages.</p></div>
+<div data-compare><div class="bar"><div class="seg mode" role="group" aria-label="View"><button data-view="all" aria-pressed="true">Side by side</button><button data-view="one" aria-pressed="false">One at a time</button></div><div class="seg who" role="group" aria-label="Design"><button data-maker="claude" aria-pressed="false">Claude alone</button><button data-maker="uiux" aria-pressed="false">UI/UX Pro Max</button><button data-maker="tailor" aria-pressed="true">Tailor</button></div><div class="seg screen" role="group" aria-label="Screen size"><button data-screen="desktop" aria-pressed="true">Desktop</button><button data-screen="phone" aria-pressed="false">Phone</button></div><label><input type="checkbox" data-together checked> Scroll together</label></div>
+<div class="stage"><section class="lane claude" data-maker="claude" aria-label="Claude alone"><h2>Claude alone</h2><div class="view"><a href="../demos/tide-clock/claude/" target="_blank" rel="noopener" data-title="Ebbwright, made with Claude alone"><img src="../assets/poster/tide-clock-claude.webp" width="1200" height="750" alt="Open the tide clock page made with Claude alone"></a></div><div class="facts"><p><b>Quick, and led by Claude’s own judgement.</b></p><p>Made from a short request.</p></div><div class="do"><button class="btn" data-copy-from="p-claude" data-done="Prompt copied. Paste it into Claude.">Copy prompt</button><a class="btn" href="../demos/tide-clock/claude/" target="_blank" rel="noopener">Open page</a></div></section>
+<section class="lane uiux" data-maker="uiux" aria-label="UI/UX Pro Max"><h2>UI/UX Pro Max</h2><div class="view"><a href="../demos/tide-clock/uiux/" target="_blank" rel="noopener" data-title="Ebbwright, made with UI/UX Pro Max"><img src="../assets/poster/tide-clock-uiux.webp" width="1200" height="750" alt="Open the tide clock page made with UI/UX Pro Max"></a></div><div class="facts"><p><b>Quick, with styles, palettes and font pairs to look up.</b></p><p>Made from a short request.</p></div><div class="do"><button class="btn" data-copy-from="p-uiux" data-done="Prompt copied. Paste it into Claude Code with the UI/UX Pro Max skill installed.">Copy prompt</button><a class="btn" href="../demos/tide-clock/uiux/" target="_blank" rel="noopener">Open page</a></div></section>
+<section class="lane tailor on" data-maker="tailor" aria-label="Tailor"><h2>Tailor</h2><div class="view"><a href="../demos/tide-clock/tailor/" target="_blank" rel="noopener" data-title="Ebbwright, made with Tailor"><img src="../assets/poster/tide-clock-tailor.webp" width="1200" height="750" alt="Open the tide clock page made with Tailor"></a></div><div class="facts"><p><b>The boat floats and settles as the hand turns.</b></p><p>Made with Tailor’s full process in 147 minutes.</p><p>Ran at 7 frames a second on a simulated slow phone, which is slow.</p></div><div class="do"><button class="btn" data-copy-from="p-tailor" data-done="Prompt copied. Paste it into Claude Code with Tailor installed.">Copy prompt</button><a class="btn" href="../demos/tide-clock/tailor/" target="_blank" rel="noopener">Open page</a></div></section></div><p class="status" role="status"></p></div>
+<section class="prompts" id="prompts"><h2>Make it yourself</h2><p>Each prompt holds everything about the business, so you can paste it and run it. We wrote these from how the pages were made; they aren’t word-for-word copies of the original requests. You will get a new design each time, not this exact page.</p>
+<details style="--c:var(--claude)"><summary>Claude alone prompt</summary><pre id="p-claude" tabindex="0">Build a one-page website for this business.
+
+# Ebbwright: content (an invented business)
+
+## Identity
+- Name: Ebbwright
+- Tagline: "A clock for people who live by the water, not the hour."
+- One line: One-handed wall clocks that show the tide, made in a shed behind Whitstable harbour.
+- Where: Unit 4, Saltings Yard, Whitstable, Kent CT5 1AB (workshop; visits by appointment)
+
+## Audience and main action
+- Audience: sailors, swimmers, anglers, paddleboarders, people with a house by an estuary, and people buying a present for one of them.
+- Main action: "Choose your clock" → configurator on the product page. Secondary: "How it reads the tide" (explainer).
+
+## Navigation
+The Clock, How it works, Your harbour, Care &amp; setting, Journal, Contact, Basket
+
+## Offer
+The Ebbwright Tide Clock (one product)
+- 28 cm dial, one brass hand, silent sweep movement, one AA battery (about 14 months).
+- The hand goes round once every 12 hours 25 minutes. Top of the dial is high water, bottom is low water.
+- Cases (each turned from a single board):
+  - **Oak** (English oak, oiled): £245
+  - **Ash** (English ash, limed): £245
+  - **Bog oak** (4,000-year-old fen oak, waxed): £395, "made in batches of 12; each case is numbered"
+- Dials (screen-printed by hand on enamelled steel):
+  - **Slack** (pale chalk white, ink-blue hand marks)
+  - **Spring** (deep sea green, cream marks)
+  - **Neap** (warm sand, charcoal marks)
+- "Your harbour" engraving on the back plate: name and coordinates of your harbour, £30
+- Delivery: UK £8 (free over £300); EU £22. Made to order, ships in 10 working days.
+- Guarantee: 5 years on the movement; returns within 30 days, unengraved clocks only.
+
+## Proof
+- Reviews (shown on the product page, 4.9 average from 212 reviews):
+  - "I swim at Tankerton every morning. I stopped checking the app." Ruth O., Tankerton
+  - "Bought the bog oak one for my dad's boatyard office. He set it once and it's been right enough for two years." Callum B., Brixham
+  - "It drifts a bit against the tables by the end of a month. They tell you that up front, so no complaint." Annika S., Den Helder
+  - "The Neap dial is the colour of the beach at low tide in August. That's why I bought it." Priya M., Leigh-on-Sea
+- Press: "a clock that tells you when, not what time", *Slipway*, a fictional sailing quarterly, spring issue
+- Numbers: 3,400 clocks sent since 2019; 41 countries.
+
+## People
+- Maren Hollis, founder, turns the cases. "I grew up on a houseboat at Faversham Creek. We set our day by the mud."
+- Tobi Adeyemi, makes and tests the movements, sets each clock before it ships.
+
+## How it works (explainer)
+1. Look up today's high water for your harbour.
+2. At high water, turn the hand to the top of the dial.
+3. Leave it. The hand follows the moon's average tide (12 h 25 min) and shows where the water is: ebbing on the right, flooding on the left.
+- Honest note: "Real tides are pushed around by wind, pressure and the shape of your coast. Your clock will drift. Most people nudge it once a fortnight, on the spring tide."
+- Only for places with two tides a day. "If you live somewhere with one tide a day (parts of the Gulf of Mexico, for instance), this clock will be wrong. Please don't buy it."
+
+## FAQs
+- Does it tell the time? "No. Keep your other clock."
+- Can I use it outdoors? "Indoors, or a covered porch. The case is wood."
+- Batteries? One AA, about 14 months.
+- Gift wrap? Yes, in sailcloth, £6.
+
+## Contact
+- Email: hello@ebbwright.example
+- Phone: 01632 960418 (Tue–Fri, 10am–4pm)
+- Workshop: Unit 4, Saltings Yard, Whitstable, Kent CT5 1AB (visits by appointment)
+- Instagram: @ebbwright (fictional)
+
+## Voice (their own words)
+"We make one thing. It has one hand, and it doesn't tell you the time. It tells you where the water is. If you swim, sail, fish or just live close enough to the sea to smell it, that's the question you actually ask in the morning."
+
+"Every case is turned in our shed from a single board. Oak and ash come from a sawmill twenty miles inland. The bog oak came out of a Cambridgeshire field, where it had been lying in the peat for about four thousand years. We number those, because there won't be more of them."
+
+"It will drift. Tides are not as tidy as clocks. We'd rather tell you that now than have you find out at the bottom of a slipway."</pre></details>
+<details style="--c:var(--uiux)"><summary>UI/UX Pro Max prompt</summary><pre id="p-uiux" tabindex="0">Use the ui-ux-pro-max skill to build a one-page website for this business.
+
+# Ebbwright: content (an invented business)
+
+## Identity
+- Name: Ebbwright
+- Tagline: "A clock for people who live by the water, not the hour."
+- One line: One-handed wall clocks that show the tide, made in a shed behind Whitstable harbour.
+- Where: Unit 4, Saltings Yard, Whitstable, Kent CT5 1AB (workshop; visits by appointment)
+
+## Audience and main action
+- Audience: sailors, swimmers, anglers, paddleboarders, people with a house by an estuary, and people buying a present for one of them.
+- Main action: "Choose your clock" → configurator on the product page. Secondary: "How it reads the tide" (explainer).
+
+## Navigation
+The Clock, How it works, Your harbour, Care &amp; setting, Journal, Contact, Basket
+
+## Offer
+The Ebbwright Tide Clock (one product)
+- 28 cm dial, one brass hand, silent sweep movement, one AA battery (about 14 months).
+- The hand goes round once every 12 hours 25 minutes. Top of the dial is high water, bottom is low water.
+- Cases (each turned from a single board):
+  - **Oak** (English oak, oiled): £245
+  - **Ash** (English ash, limed): £245
+  - **Bog oak** (4,000-year-old fen oak, waxed): £395, "made in batches of 12; each case is numbered"
+- Dials (screen-printed by hand on enamelled steel):
+  - **Slack** (pale chalk white, ink-blue hand marks)
+  - **Spring** (deep sea green, cream marks)
+  - **Neap** (warm sand, charcoal marks)
+- "Your harbour" engraving on the back plate: name and coordinates of your harbour, £30
+- Delivery: UK £8 (free over £300); EU £22. Made to order, ships in 10 working days.
+- Guarantee: 5 years on the movement; returns within 30 days, unengraved clocks only.
+
+## Proof
+- Reviews (shown on the product page, 4.9 average from 212 reviews):
+  - "I swim at Tankerton every morning. I stopped checking the app." Ruth O., Tankerton
+  - "Bought the bog oak one for my dad's boatyard office. He set it once and it's been right enough for two years." Callum B., Brixham
+  - "It drifts a bit against the tables by the end of a month. They tell you that up front, so no complaint." Annika S., Den Helder
+  - "The Neap dial is the colour of the beach at low tide in August. That's why I bought it." Priya M., Leigh-on-Sea
+- Press: "a clock that tells you when, not what time", *Slipway*, a fictional sailing quarterly, spring issue
+- Numbers: 3,400 clocks sent since 2019; 41 countries.
+
+## People
+- Maren Hollis, founder, turns the cases. "I grew up on a houseboat at Faversham Creek. We set our day by the mud."
+- Tobi Adeyemi, makes and tests the movements, sets each clock before it ships.
+
+## How it works (explainer)
+1. Look up today's high water for your harbour.
+2. At high water, turn the hand to the top of the dial.
+3. Leave it. The hand follows the moon's average tide (12 h 25 min) and shows where the water is: ebbing on the right, flooding on the left.
+- Honest note: "Real tides are pushed around by wind, pressure and the shape of your coast. Your clock will drift. Most people nudge it once a fortnight, on the spring tide."
+- Only for places with two tides a day. "If you live somewhere with one tide a day (parts of the Gulf of Mexico, for instance), this clock will be wrong. Please don't buy it."
+
+## FAQs
+- Does it tell the time? "No. Keep your other clock."
+- Can I use it outdoors? "Indoors, or a covered porch. The case is wood."
+- Batteries? One AA, about 14 months.
+- Gift wrap? Yes, in sailcloth, £6.
+
+## Contact
+- Email: hello@ebbwright.example
+- Phone: 01632 960418 (Tue–Fri, 10am–4pm)
+- Workshop: Unit 4, Saltings Yard, Whitstable, Kent CT5 1AB (visits by appointment)
+- Instagram: @ebbwright (fictional)
+
+## Voice (their own words)
+"We make one thing. It has one hand, and it doesn't tell you the time. It tells you where the water is. If you swim, sail, fish or just live close enough to the sea to smell it, that's the question you actually ask in the morning."
+
+"Every case is turned in our shed from a single board. Oak and ash come from a sawmill twenty miles inland. The bog oak came out of a Cambridgeshire field, where it had been lying in the peat for about four thousand years. We number those, because there won't be more of them."
+
+"It will drift. Tides are not as tidy as clocks. We'd rather tell you that now than have you find out at the bottom of a slipway."</pre></details>
+<details style="--c:var(--tailor)"><summary>Tailor prompt</summary><pre id="p-tailor" tabindex="0">/tailor:studio --slug tide-clock Ebbwright. Use the facts below as the only source.
+
+# Ebbwright: content (an invented business)
+
+## Identity
+- Name: Ebbwright
+- Tagline: "A clock for people who live by the water, not the hour."
+- One line: One-handed wall clocks that show the tide, made in a shed behind Whitstable harbour.
+- Where: Unit 4, Saltings Yard, Whitstable, Kent CT5 1AB (workshop; visits by appointment)
+
+## Audience and main action
+- Audience: sailors, swimmers, anglers, paddleboarders, people with a house by an estuary, and people buying a present for one of them.
+- Main action: "Choose your clock" → configurator on the product page. Secondary: "How it reads the tide" (explainer).
+
+## Navigation
+The Clock, How it works, Your harbour, Care &amp; setting, Journal, Contact, Basket
+
+## Offer
+The Ebbwright Tide Clock (one product)
+- 28 cm dial, one brass hand, silent sweep movement, one AA battery (about 14 months).
+- The hand goes round once every 12 hours 25 minutes. Top of the dial is high water, bottom is low water.
+- Cases (each turned from a single board):
+  - **Oak** (English oak, oiled): £245
+  - **Ash** (English ash, limed): £245
+  - **Bog oak** (4,000-year-old fen oak, waxed): £395, "made in batches of 12; each case is numbered"
+- Dials (screen-printed by hand on enamelled steel):
+  - **Slack** (pale chalk white, ink-blue hand marks)
+  - **Spring** (deep sea green, cream marks)
+  - **Neap** (warm sand, charcoal marks)
+- "Your harbour" engraving on the back plate: name and coordinates of your harbour, £30
+- Delivery: UK £8 (free over £300); EU £22. Made to order, ships in 10 working days.
+- Guarantee: 5 years on the movement; returns within 30 days, unengraved clocks only.
+
+## Proof
+- Reviews (shown on the product page, 4.9 average from 212 reviews):
+  - "I swim at Tankerton every morning. I stopped checking the app." Ruth O., Tankerton
+  - "Bought the bog oak one for my dad's boatyard office. He set it once and it's been right enough for two years." Callum B., Brixham
+  - "It drifts a bit against the tables by the end of a month. They tell you that up front, so no complaint." Annika S., Den Helder
+  - "The Neap dial is the colour of the beach at low tide in August. That's why I bought it." Priya M., Leigh-on-Sea
+- Press: "a clock that tells you when, not what time", *Slipway*, a fictional sailing quarterly, spring issue
+- Numbers: 3,400 clocks sent since 2019; 41 countries.
+
+## People
+- Maren Hollis, founder, turns the cases. "I grew up on a houseboat at Faversham Creek. We set our day by the mud."
+- Tobi Adeyemi, makes and tests the movements, sets each clock before it ships.
+
+## How it works (explainer)
+1. Look up today's high water for your harbour.
+2. At high water, turn the hand to the top of the dial.
+3. Leave it. The hand follows the moon's average tide (12 h 25 min) and shows where the water is: ebbing on the right, flooding on the left.
+- Honest note: "Real tides are pushed around by wind, pressure and the shape of your coast. Your clock will drift. Most people nudge it once a fortnight, on the spring tide."
+- Only for places with two tides a day. "If you live somewhere with one tide a day (parts of the Gulf of Mexico, for instance), this clock will be wrong. Please don't buy it."
+
+## FAQs
+- Does it tell the time? "No. Keep your other clock."
+- Can I use it outdoors? "Indoors, or a covered porch. The case is wood."
+- Batteries? One AA, about 14 months.
+- Gift wrap? Yes, in sailcloth, £6.
+
+## Contact
+- Email: hello@ebbwright.example
+- Phone: 01632 960418 (Tue–Fri, 10am–4pm)
+- Workshop: Unit 4, Saltings Yard, Whitstable, Kent CT5 1AB (visits by appointment)
+- Instagram: @ebbwright (fictional)
+
+## Voice (their own words)
+"We make one thing. It has one hand, and it doesn't tell you the time. It tells you where the water is. If you swim, sail, fish or just live close enough to the sea to smell it, that's the question you actually ask in the morning."
+
+"Every case is turned in our shed from a single board. Oak and ash come from a sawmill twenty miles inland. The bog oak came out of a Cambridgeshire field, where it had been lying in the peat for about four thousand years. We number those, because there won't be more of them."
+
+"It will drift. Tides are not as tidy as clocks. We'd rather tell you that now than have you find out at the bottom of a slipway."</pre></details></section>
+<p style="padding-top:22px">Like the Tailor design? <a href="../designs#tide-clock">Copy its theme</a> and use it for your own business.</p><div class="next"><a class="btn" href="seed-library">Previous: Seed library</a><a class="btn" href="./">All ten</a><a class="btn" href="lift-software">Next: Lift software</a></div></main>
+<footer><div class="in"><p>Tailor is a Claude Code plugin that designs and builds animated one-page websites.</p><ul><li><a href="../sites">Sites</a></li><li><a href="../designs">Designs</a></li><li><a href="../how-it-works">How it works</a></li><li><a href="../compare/">Compare</a></li><li><a href="../install">Install Tailor</a></li><li><a href="../#credits">Credits</a></li><li><a href="https://github.com/LogicHuddle/tailor">Tailor on GitHub</a></li></ul><small>The businesses in the example sites are invented.</small></div></footer>
+<script src="../assets/compare.js" defer></script></body></html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-k="turn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Late Ladle: night canteen in Fremantle, 11pm to 7am</title>
+<meta name="description" content="A night canteen in Fremantle for people who work while the city sleeps. Open 11pm to 7am, Tuesday to Saturday nights.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Karla:ital,wght@0,400..700;1,400..700&display=swap">
+<style>
+@property --bg{syntax:"<color>";inherits:true;initial-value:#143c44}@property --ink{syntax:"<color>";inherits:true;initial-value:#fff3da}@property --panel{syntax:"<color>";inherits:true;initial-value:#0d2c33}
+:root{--body:Karla,sans-serif;--head:"Barlow Condensed","Arial Narrow",sans-serif;--acc:#ffc83d;--on:#1d1a2e;--lit:#ffc83d;--r:4px;--line:color-mix(in srgb,var(--ink) 32%,transparent);transition:--bg .7s,--ink .7s,--panel .7s}
+[data-k=dinner]{--bg:#25204a;--ink:#fff3da;--panel:#19153a}[data-k=turn]{--bg:#143c44;--ink:#fff3da;--panel:#0d2c33}[data-k=breakfast]{--bg:#f3c6a5;--ink:#2a1c33;--panel:#ffe0c6;--acc:#2a1c33;--on:#ffe9d6}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p,dl,dd,ol,ul,figure,blockquote,fieldset{margin:0;padding:0}
+ol,ul{list-style:none}fieldset{border:0;min-width:0}legend{padding:0}
+h1,h2,h3{font-family:var(--head);line-height:1.08;text-wrap:balance}
+p{text-wrap:pretty}svg{display:block}a{color:inherit;text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-90px;z-index:99;background:var(--ink);color:var(--bg);padding:12px 18px}.skip:focus{top:12px}
+.wrap{max-width:1440px;margin-inline:auto;padding-inline:clamp(20px,4.5vw,68px)}
+.sec{padding-block:clamp(68px,9vw,136px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:12px 24px;border:0;border-radius:var(--r,6px);background:var(--acc);color:var(--on);font-weight:700;line-height:1.2;text-decoration:none;transition:transform .16s,box-shadow .2s}
+.btn:hover{box-shadow:inset 0 0 0 2px var(--on)}.btn:active{transform:scale(.975)}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.line:hover{box-shadow:inset 0 0 0 3px currentColor}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.top{position:sticky;top:0;z-index:40;background:var(--topbg,var(--bg));color:var(--topink,var(--ink))}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+.logo{font-family:var(--head);font-size:1.4rem;font-weight:700;text-decoration:none;margin-right:auto;line-height:1.1;padding-block:10px}
+.nav{display:flex;gap:clamp(14px,1.8vw,28px)}.nav a{text-decoration:none;padding:12px 0;white-space:nowrap;font-size:1rem}.nav a:hover{text-decoration:underline}
+.top .btn{min-height:44px;padding:8px 18px;white-space:nowrap}
+.menu{display:none;width:44px;height:44px;border:0;background:none;padding:10px}
+@media(max-width:1060px){.menu{display:block}.nav{display:none;position:absolute;inset:100% 0 auto;background:var(--topbg,var(--bg));flex-direction:column;gap:0;padding:4px clamp(20px,4.5vw,68px) 20px;box-shadow:0 20px 24px -14px rgb(0 0 0/.4)}.nav.open{display:flex}.nav a{padding:13px 0;font-size:1.15rem;border-bottom:1px solid var(--line)}}
+@media(max-width:400px){.top .wrap{gap:10px}.logo{font-size:1.15rem}.top .btn{padding:8px 13px}}
+.form{display:grid;gap:18px;align-content:start}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:560px){.two{grid-template-columns:1fr}}
+.field label,.field legend{display:block;font-weight:700;margin-bottom:6px}
+.field input:not([type=checkbox],[type=radio]),.field select,.field textarea{width:100%;min-height:50px;padding:11px 13px;background:var(--fieldbg,#fff);color:var(--fieldink,#1a1a1a);border:1.5px solid var(--fieldline,currentColor);border-radius:var(--r,6px)}
+.field textarea{min-height:104px;resize:vertical}.field small{display:block;font-size:.95rem;margin-top:5px}
+.field [aria-invalid=true]{border-width:3px!important}.err{font-weight:700;font-size:.97rem;margin-top:5px}.err:empty{display:none}
+.sent{font-weight:700}.sent:empty{display:none}
+.fine{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;border-top:1px solid var(--footline,currentColor);margin-top:clamp(48px,6vw,88px);padding-block:20px 28px;font-size:1rem}
+summary{cursor:pointer}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+h1{font-size:clamp(2.9rem,6.1vw,6rem);font-weight:700;line-height:.94;letter-spacing:-.012em}h2{font-size:clamp(2.6rem,5vw,4.6rem);font-weight:700;line-height:.98}
+.hero{position:relative;overflow:clip}.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;padding-top:clamp(20px,3vw,44px)}
+.say{padding-bottom:clamp(28px,5vw,72px)}.when{font-size:1.3rem;line-height:1.4;margin:22px 0}.when strong{display:block;font-family:var(--head);font-size:1.9rem;line-height:1.1}
+.street{width:100%;height:auto}
+.night{background:var(--panel)}.dialrow{display:grid;grid-template-columns:auto 1fr;gap:8px 40px;align-items:center;margin:28px 0 36px}
+.clock{font:700 clamp(3.6rem,8vw,7rem)/.9 var(--head);font-variant-numeric:tabular-nums;min-width:3.5em}.dialrow input{width:100%;height:36px;margin:0;accent-color:var(--acc)}
+.scale{position:relative;height:1.6em;font-variant-numeric:tabular-nums}
+.scale span{position:absolute;transform:translateX(-50%)}.scale span:first-child{transform:none}.scale span:last-child{right:0;transform:none}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.col{padding:26px 24px 30px;border-radius:4px;box-shadow:inset 0 0 0 1.5px var(--line);position:relative}
+.col h3{font-size:2.1rem;font-weight:700}.col .hrs{margin-bottom:14px}.now{font-weight:700;min-height:1.6em}.now i{font-style:normal;visibility:hidden}
+.col.on{background:#ffc83d;color:#1d1a2e;box-shadow:none;--line:rgb(29 26 46/.35)}.col.on .now i{visibility:visible}
+.col li{display:grid;grid-template-columns:1fr auto;gap:16px;padding:13px 0;border-top:1px solid var(--line);line-height:1.4}.col li b{font-size:1.13rem}.col li span{font-variant-numeric:tabular-nums;font-weight:700}.col li small{display:block;font-size:1rem}
+.drinks{margin-top:32px;display:grid;grid-template-columns:auto 1fr;gap:8px 32px}.drinks h3{font-size:1.7rem}
+.shift{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}.shift p{margin-top:16px;max-width:46ch}
+.card{background:#fff3da;color:#1d1a2e;border-radius:10px;padding:26px 28px;transform:rotate(-2.5deg);box-shadow:0 22px 34px -16px rgb(0 0 0/.55);max-width:520px}.card h3{font-size:2rem}.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
+.stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed #1d1a2e;display:grid;place-items:center;font:700 1.1rem var(--head)}.stamps .s{border:0;background:#c2341f}.stamps .s svg{width:62%;fill:none;stroke:#fff3da;stroke-width:3;stroke-linecap:round}.stamps i:last-child{border-style:solid}
+.words{display:grid;grid-template-columns:repeat(12,1fr);gap:44px 24px}.words blockquote{font-size:1.3rem;line-height:1.42}.words footer{font-size:1.05rem;margin-top:8px}.words .big{grid-column:1/13;font:700 clamp(2.1rem,4.6vw,4.2rem)/1.04 var(--head);max-width:20em}.words .big footer{font:400 1.1rem var(--body);margin-top:16px}.words .q{grid-column:span 4}
+.people{background:var(--panel)}.people .g{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(32px,6vw,96px)}.people .sia{font:700 clamp(1.9rem,3.4vw,3.1rem)/1.1 var(--head)}.people p+p{margin-top:14px}
+.find{background:#1d1a2e;color:#fff3da}.find .g{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:40px clamp(24px,4vw,64px)}.find h3{font-size:1.7rem;margin-bottom:8px}.find .hours td,.find .hours th{padding:9px 0;border-bottom:1px solid rgb(255 243 218/.3);text-align:left;font-weight:400}.find table{width:100%;border-collapse:collapse}.find td{text-align:right!important;font-weight:700!important}
+.find .btn{--acc:#ffc83d;--on:#1d1a2e}.find li{padding:5px 0}
+@media(max-width:900px){.hero .wrap,.shift,.people .g,.find .g{grid-template-columns:minmax(0,1fr)}.say{padding-bottom:0}.cols{grid-template-columns:minmax(0,1fr)}.words{grid-template-columns:minmax(0,1fr)}.words>*{grid-column:1!important}.dialrow{grid-template-columns:minmax(0,1fr)}.when{margin:14px 0;font-size:1.13rem}.when strong{font-size:1.6rem}}
+</style></head><body><a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="logo" href="#main">The Late Ladle</a><nav class="nav" id="nav" aria-label="Main"><a href="#menu">Tonight’s menu</a><a href="#find">Hours</a><a href="#shift">Shift card</a><a href="#find">Find us</a></nav><a class="btn" href="tel:0855504127">Order ahead</a><button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><div class="say"><h1>Dinner at 3am. Breakfast at 3am. Whatever your body thinks it is.</h1><p class="when"><strong>Open 11pm–7am, Tuesday to Saturday nights</strong><span id="status">17 Cliff Street, Fremantle. Walk in, no bookings.</span></p><div class="acts"><a class="btn" href="#menu">See tonight’s menu</a><a class="btn line" href="tel:0855504127">Order ahead, (08) 5550 4127</a></div></div>
+<svg class="street" viewBox="0 0 640 470" role="img" aria-label="Drawing of a small corner canteen lit up at night, with wharf cranes behind it">
+<g fill="none" stroke="var(--ink)" stroke-opacity=".38" stroke-width="5"><path d="M60 470V120M100 470V120M40 120H250M60 120 82 60 100 120M82 60 240 120M60 250h40M60 380h40M60 250l40 130M190 120v70"/><path d="M500 300V90M534 300V90M400 90H610M500 90l17-46 17 46M517 44 412 90"/></g><rect x="172" y="190" width="36" height="20" fill="#c2341f"/>
+<path d="M130 470V212H610V470Z" fill="#4a3246"/><path d="M118 212H622V190H118Z" fill="#331f36"/><rect x="164" y="286" width="300" height="140" fill="var(--lit)"/><rect x="496" y="286" width="82" height="184" fill="#331f36"/><rect x="508" y="298" width="58" height="84" fill="var(--lit)"/>
+<g stroke="#331f36" stroke-width="3"><path d="M214 286v28M314 286v28M414 286v28"/></g><g fill="#c2341f"><path d="M196 330a18 18 0 0 1 36 0ZM296 330a18 18 0 0 1 36 0ZM396 330a18 18 0 0 1 36 0Z"/></g>
+<path d="M164 392H464V426H164Z" fill="#8c4a2f"/><g fill="#331f36"><path d="M290 392v-26h48v26ZM284 362h60v6h-60ZM226 392c0-22 8-28 16-28s16 6 16 28ZM234 354a9 9 0 1 0 18 0 9 9 0 1 0-18 0M380 392c0-22 8-28 16-28s16 6 16 28ZM388 354a9 9 0 1 0 18 0 9 9 0 1 0-18 0"/></g>
+<path d="M304 356c-8-10 8-14 0-24M322 356c-8-10 8-14 0-24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<path d="M150 286H478L496 250H132Z" fill="#fff3da"/><g fill="#c2341f"><path d="M168 286h36l8-36h-38ZM240 286h36l4-36h-37ZM314 286h36l-1-36h-37ZM388 286h36l-6-36h-37Z"/></g>
+<text x="372" y="236" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="30" fill="var(--lit)">THE LATE LADLE</text></svg></div></section>
+<section class="sec night" id="menu"><div class="wrap"><h2>The menu runs on your clock</h2><div class="dialrow"><output class="clock" id="time" for="t">3.00am</output><div><label for="t">Slide through the night to see what the kitchen is serving</label><input type="range" id="t" min="0" max="31" value="16"><div class="scale" aria-hidden="true"><span>11pm</span><span style="left:38.7%">2am</span><span style="left:64.5%">4am</span><span>7am</span></div></div></div>
+<div class="cols">
+<div class="col" data-c="dinner"><p class="now"><i>Serving at this hour</i></p><h3>Dinner</h3><p class="hrs">11pm–2am</p><ul><li><div><b>Lamb shoulder</b><small>Slow overnight, flatbread, pickled onions</small></div><span>$26</span></li><li><div><b>Fish of the night</b><small>Whatever came off the boats, chips, green sauce</small></div><span>$28</span></li><li><div><b>Dal, fried egg on top</b><small>Rice, lime pickle</small></div><span>$18</span></li><li><div><b>Chicken soup</b><small>Barley and too much pepper. “The nurses’ order”</small></div><span>$15</span></li></ul></div>
+<div class="col on" data-c="turn"><p class="now"><i>Serving at this hour</i></p><h3>The turn</h3><p class="hrs">2am–4am, both menus, smaller plates</p><ul><li><div><b>Toastie of the night</b></div><span>$12</span></li><li><div><b>Bowl of congee</b><small>Ginger, spring onion, chilli oil</small></div><span>$14</span></li><li><div><b>Half dinner plate</b><small>Any dinner plate, half size</small></div><span>$15</span></li></ul></div>
+<div class="col" data-c="breakfast"><p class="now"><i>Serving at this hour</i></p><h3>Breakfast</h3><p class="hrs">4am–7am</p><ul><li><div><b>The Long Shift</b><small>Two eggs, bacon or mushrooms, beans, toast, hash brown</small></div><span>$22</span></li><li><div><b>Porridge</b><small>Stewed quinces, brown sugar</small></div><span>$13</span></li><li><div><b>Egg-and-bacon roll</b><small>Take it with you</small></div><span>$10</span></li><li><div><b>“Before bed” plate</b><small>Scrambled eggs, buttered toast, chamomile tea. No coffee with this one, on purpose</small></div><span>$14</span></li></ul></div></div>
+<div class="drinks"><h3>Drinks</h3><p>Coffee $4.50, any size, until 5am. Decaf after 5am “unless you ask twice”. Pot of tea $4, hot chocolate $5, ginger-lime soda $5. Free water always. No alcohol.</p></div></div></section>
+<section class="sec" id="shift"><div class="wrap shift"><div><h2>Show your lanyard, get 15% off</h2><p>Any work ID or lanyard, any night. “We don’t need to know where you work. Just that you do.”</p><p>Every tenth meal is free. The card is paper and we stamp it.</p></div><div class="card" role="img" aria-label="Drawing of a paper shift card with four of ten stamps"><h3>Shift card</h3><div class="stamps" id="stamps"></div></div></div></section>
+<section class="sec wrap words"><blockquote class="big">“The only place in Freo where the waiter asks if you’re starting or finishing.”<footer>Dani K., ICU nurse</footer></blockquote><blockquote class="q">“Fish of the night at 1am, after a 12-hour on the cranes. That’s the job done.”<footer>Mick T., wharf crane driver</footer></blockquote><blockquote class="q">“I go at 6am for the Before Bed plate and I sleep like a stone.”<footer>Ana R., call centre, Perth</footer></blockquote><blockquote class="q">“Best congee south of Northbridge, and I’m saying that at 3am, so it counts double.”<footer>Jules P.</footer></blockquote><p class="big" style="font:inherit">4.8 average on 1,130 reviews. “Best place to eat when everything else is shut”, <em>The Fremantle Lantern</em>, 2025.</p></section>
+<section class="sec people"><div class="wrap g"><blockquote class="sia">“On a ship there’s no night. Somebody’s always just woken up.”</blockquote><div><p><strong>Siosaia “Sia” Taufa</strong>, owner and night cook, spent eleven years cooking on cargo ships.</p><p><strong>Hien Tran</strong> cooks breakfast from 3am, and makes the congee and the porridge.</p><p><strong>Maddy Okafor</strong> runs front of house and knows everyone’s usual.</p><p>If it’s your dinner, have dinner. If it’s your breakfast, have breakfast. If you don’t know any more, have the congee.</p></div></div></section>
+</main>
+<footer class="find" id="find"><div class="wrap" style="padding-top:clamp(68px,9vw,136px)"><h2 style="margin-bottom:40px">Two streets back from the wharf</h2><div class="g"><div><h3>Hours</h3><table class="hours"><tr><th scope="row">Tuesday to Saturday nights</th><td>11pm–7am</td></tr><tr><th scope="row">Sunday and Monday nights</th><td>Closed</td></tr></table><p style="margin-top:14px">Saturday’s shift runs until 7am Sunday.</p></div><div><h3>Order ahead</h3><p>Ready in 15 minutes. Collect from the pickup window at the side door.</p><p style="margin:14px 0"><a class="btn" href="tel:0855504127">Call (08) 5550 4127</a></p><p>Answered during open hours only. Or order at lateladle.example/order. Groups of 8 or more, call ahead.</p></div><div><h3>Getting here</h3><address style="font-style:normal">17 Cliff Street, Fremantle WA 6160</address><ul><li>Free parking on Cliff Street after 10pm</li><li>6 minutes’ walk from Fremantle Station. Last train 12.14am, first train 5.21am</li><li>Wheelchair access through the side door, accessible toilet</li><li>Quiet room at the back with dim light, for people heading to bed</li><li>Cash and card</li><li><a href="mailto:hello@lateladle.example">hello@lateladle.example</a>, Instagram @thelateladle</li></ul></div></div><div class="fine"><p>A fictional business, made for a Tailor demo.</p><p>Illustrations are drawn. No photos used.</p></div></div></footer>
+<script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+{const m=$('.menu'),n=$('.nav');if(m){const set=v=>{n.classList.toggle('open',v);m.setAttribute('aria-expanded',v)};
+m.onclick=()=>set(!n.classList.contains('open'));n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);m.focus()}})}}
+$$('form[data-demo]').forEach(f=>{f.noValidate=true;
+const req=$$('[required]',f);req.forEach((i,k)=>{const e=document.createElement('p');e.className='err';e.id=(i.id||'f'+k)+'-err';i.closest('.field').append(e);i.setAttribute('aria-describedby',((i.getAttribute('aria-describedby')||'')+' '+e.id).trim());
+i.addEventListener('input',()=>{if(i.validity.valid){e.textContent='';i.removeAttribute('aria-invalid')}})});
+f.addEventListener('submit',ev=>{ev.preventDefault();let bad;req.forEach(i=>{const ok=i.validity.valid&&i.value.trim(),e=document.getElementById(i.getAttribute('aria-describedby').split(' ').pop());
+e.textContent=ok?'':(i.type==='email'&&i.value?'Enter an email address like name@example.com.':i.dataset.err||'Fill this in.');ok?i.removeAttribute('aria-invalid'):i.setAttribute('aria-invalid','true');if(!ok&&!bad)bad=i});
+if(bad)return bad.focus();$('.sent',f).textContent=f.dataset.demo})});
+
+const t=$('#t');function show(){const m=(23*60+t.value*15)%1440,h=Math.floor(m/60),mm=String(m%60).padStart(2,'0'),v=+t.value,k=v<12?'dinner':v<20?'turn':'breakfast';
+const s=`${h%12||12}.${mm}${h>=12?'pm':'am'}`;$('#time').textContent=s;t.setAttribute('aria-valuetext',`${s}, ${k==='turn'?'the turn':k}`);document.documentElement.dataset.k=k;$$('.col').forEach(c=>c.classList.toggle('on',c.dataset.c===k))}
+t.oninput=show;
+{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Australia/Perth',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+const D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],d=D.indexOf(p.weekday),h=+p.hour,late=h>=23&&d>=2,early=h<7&&(d>=3||d===0),open=late||early;
+let msg;if(open){msg='Open now, until 7am. Walk in.';t.value=Math.floor((((h+1)%24)*60+ +p.minute)/15)}else msg=d>=2?'Closed right now. We open tonight at 11pm.':'Closed right now. We open Tuesday at 11pm.';$('#status').textContent=msg+' 17 Cliff Street, Fremantle.'}
+show();$('#stamps').innerHTML=Array.from({length:10},(_,i)=>i<4?'<i class="s"><svg viewBox="0 0 24 24"><path d="M5 5l6 8M11 13a4.5 4.5 0 1 0 6 6"/></svg></i>':i===9?'<i>Free</i>':'<i></i>').join('');
+</script><script data-tailor-compare>(function(){if(parent===window)return;var lock=0,q=0;function max(){return Math.max(1,document.documentElement.scrollHeight-innerHeight)}addEventListener('message',function(e){if(e.source!==parent||!e.data||e.data.tc!=='to')return;lock=performance.now()+250;scrollTo({top:e.data.p*max(),behavior:'instant'})});addEventListener('scroll',function(){if(q)return;q=requestAnimationFrame(function(){q=0;if(performance.now()>lock)parent.postMessage({tc:'at',p:scrollY/max()},'*')})},{passive:true});function r(){parent.postMessage({tc:'ready'},'*')}document.readyState==='complete'?r():addEventListener('load',r)})()</script></body></html>

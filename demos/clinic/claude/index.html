@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stave & Sinew, performing arts medicine in Manchester</title>
+<meta name="description" content="A Manchester clinic for musicians, singers and dancers whose bodies hurt from the work they love. First assessment £140 for 75 minutes, no GP letter needed.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317392f'/%3E%3Cpath d='M4 8h24M4 12h24M4 20h24M4 24h24' stroke='%238fb0a6' stroke-width='1.4'/%3E%3Cpath d='M4 16h24' stroke='%23e09a3a' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Sans&family=Hedvig+Letters+Serif:opsz@12..24&display=swap" rel="stylesheet">
+<style>
+:root{
+  --egg:#dcebe7; --egg-light:#ebf4f1; --spruce:#17392f; --spruce-soft:#3c5d53;
+  --string:#7c9e94; --amber:#bb6b0f; --amber-ink:#884a06; --amber-pale:#f0b968;
+  --pad:max(100px,calc((100vw - 1240px)/2));
+  --serif:"Hedvig Letters Serif",Georgia,serif; --sans:"Hedvig Letters Sans","Gill Sans",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--egg);color:var(--spruce);font:18px/1.55 var(--sans);font-synthesis:none}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none} fieldset{border:0;min-width:0}
+h1,h2,h3,legend,th{font-weight:400}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance}
+h2{font-size:clamp(34px,3.7vw,52px);line-height:1.08;letter-spacing:-.015em}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:3px}
+section[id],li[id]{scroll-margin-top:24px}
+.skip{position:absolute;left:-999px;z-index:9;background:var(--spruce);color:#fff;padding:12px 18px}
+.skip:focus{left:12px;top:12px}
+.page{position:relative;overflow:clip}
+.in{position:relative;z-index:2;padding-inline:var(--pad)}
+#strings{position:absolute;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
+#strings .s{fill:none;stroke:var(--string);stroke-width:1.5;transition:stroke .5s,stroke-width .5s}
+#strings .s.on{stroke:var(--amber);stroke-width:3.5}
+#strings .bar{stroke:var(--string);stroke-width:1.5}
+#strings .bar.end{stroke-width:6}
+#strings .dot{fill:var(--egg);stroke:var(--string);stroke-width:2;transition:fill .5s,stroke .5s}
+#strings .dot.on{fill:var(--amber-pale);stroke:var(--amber);stroke-width:3}
+#fig .body{fill:var(--spruce);stroke:var(--spruce);stroke-linejoin:round}
+#fig .prop{fill:#a5c2b9;stroke:none;opacity:0;transition:opacity .45s}
+#fig .prop.on{opacity:1}
+#fig .prop .ln{fill:none;stroke:#6f9287;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+
+.btn{display:inline-block;font:inherit;line-height:1.25;background:var(--spruce);color:var(--egg-light);border:0;border-radius:4px;padding:15px 22px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#0d2820}
+
+/* top */
+header{display:flex;align-items:center;gap:32px;padding-block:22px}
+.mark{font:27px/1 var(--serif);text-decoration:none;letter-spacing:-.01em;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:26px;font-size:16.5px}
+nav a{text-decoration:none;padding:6px 0;white-space:nowrap} nav a:hover{text-decoration:underline}
+header details{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:48px;align-items:end;padding-block:26px 24px}
+h1{font-size:clamp(42px,5.8vw,84px);line-height:1.05;letter-spacing:-.028em}
+h1 span{display:block;text-wrap:balance}
+.hero .what{margin-top:20px;font-size:20px;max-width:46ch}
+.price{line-height:1.45}
+.price b{font:400 58px/1 var(--serif);display:block;letter-spacing:-.02em;margin-bottom:6px}
+.price .btn{margin:14px 0 10px}
+.price small{display:block;font-size:16.5px}
+
+/* stage */
+.stage{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,30fr) minmax(0,27fr);height:510px}
+.stage legend{font:23px/1.2 var(--serif);padding:0}
+.do{position:relative;padding-top:12px}
+.notes{display:grid;grid-template-columns:repeat(6,1fr);margin-top:14px;position:relative;height:160px}
+.notes label,.areas label{position:relative;cursor:pointer}
+.notes input,.areas input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.notes label{display:block;padding-top:119px;font-size:16.5px;line-height:1.15;padding-right:6px}
+.notes i{position:absolute;left:4px;top:var(--y);width:27px;height:19px;border-radius:50%;background:var(--spruce);rotate:-20deg;transition:background .3s}
+.notes i::after{content:"";position:absolute;right:0;bottom:9px;width:2px;height:48px;background:inherit;transform-origin:bottom;rotate:20deg}
+.notes label:hover i{background:var(--spruce-soft)}
+.notes input:checked~i{background:var(--amber)}
+.notes input:checked~span,.areas input:checked~span{color:var(--amber-ink);text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1.5px}
+.notes input:focus-visible~span,.areas input:focus-visible~span{outline:3px solid var(--amber);outline-offset:4px;border-radius:2px}
+.panel{margin-top:20px;padding-right:12px;min-height:270px}
+.panel h2{font-size:33px}
+#p-list{margin-top:8px}
+.panel dl{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:14px 0 12px}
+.panel dt,.sub{font-size:15.5px;color:var(--spruce-soft)}
+.panel dd{line-height:1.35}
+.panel .fine{font-size:16px;line-height:1.45;color:var(--spruce-soft);max-width:60ch}
+.areas{grid-column:3;position:relative}
+.areas legend{position:absolute;top:12px}
+.areas label{position:absolute;left:0;right:0;height:46px;display:flex;align-items:flex-end;padding-bottom:7px;font:25px/1.1 var(--serif)}
+.areas label:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+
+/* statement */
+.say{padding-block:96px 104px;display:grid;grid-template-columns:7fr 5fr;gap:72px;align-items:end}
+.say p:first-child{font:clamp(26px,2.75vw,39px)/1.24 var(--serif);letter-spacing:-.01em}
+.say p+p{font-size:20px}
+
+/* rows */
+.treat{padding-bottom:96px}
+.treat>p,.lead{max-width:62ch;margin-top:16px}
+.rows{margin-top:22px}
+.rows li{display:grid;grid-template-columns:3.4fr 4.4fr 4.2fr;gap:36px;padding:34px 0 24px;align-items:first baseline}
+.rows h3{font-size:30px;line-height:1.1}
+.rows .who b,.names{font:400 21px/1.3 var(--serif)}
+.rows .who b{display:block}
+.rows .who{font-size:17px;line-height:1.45}
+.rows li.on h3{color:var(--amber-ink)}
+
+/* fees */
+.fees{display:grid;grid-template-columns:7.4fr 4.2fr;gap:72px;padding-bottom:112px}
+table{width:100%;border-collapse:collapse;margin-top:26px;background:var(--egg-light)}
+th,td{padding:17px 20px;text-align:left;vertical-align:top;border-bottom:1px solid #b9d0c9}
+thead th{font-size:16px;color:var(--spruce-soft);vertical-align:bottom;line-height:1.25}
+tbody th span{display:block;font-size:16px;color:var(--spruce-soft)}
+td{font:25px/1.2 var(--serif);white-space:nowrap}
+td:nth-child(2),thead th:nth-child(2),td:nth-child(3),thead th:nth-child(3){text-align:right}
+tr:last-child>*{border:0}
+.hard{background:#f3dfb9}
+.aside{align-self:end;display:grid;gap:26px}
+.aside h3,.two h3{font-size:25px;line-height:1.2;margin-bottom:6px}
+
+/* visit */
+.visit{padding-bottom:88px}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px}
+.bars li{padding:0 26px 0 0}
+.bars .n{font:22px/1 var(--serif);display:block;height:30px}
+.bars p{margin-top:86px}
+.bars li+li{padding-left:2px}
+.visit blockquote{font:clamp(26px,2.75vw,39px)/1.24 var(--serif);max-width:27em;margin-top:54px;letter-spacing:-.01em;text-wrap:balance}
+
+/* words */
+.words{padding-bottom:130px}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 48px;margin-top:34px}
+.quotes figure:first-child{grid-column:1/-1;max-width:940px}
+.quotes blockquote{font:21px/1.42 var(--serif)}
+.quotes figure:first-child blockquote{font-size:clamp(26px,2.75vw,39px);line-height:1.24;letter-spacing:-.01em}
+.quotes figcaption{margin-top:10px;color:var(--spruce-soft);font-size:17px}
+.words .lead{margin-top:46px}
+
+.two{display:grid;grid-template-columns:5.4fr 6.2fr;gap:72px;padding-block:96px 104px}
+.two .lead{margin-bottom:20px}
+.two ul{margin:18px 0 22px;padding-left:1.1em;list-style:disc}
+.qa{display:grid;gap:24px}
+
+/* booking */
+.book{background:var(--spruce);color:var(--egg-light);padding-block:88px 96px}
+.book .in{display:grid;grid-template-columns:4.6fr 7.4fr;gap:80px}
+.book :focus-visible{outline-color:var(--amber-pale)}
+.contact{display:grid;gap:22px;margin-top:28px}
+.contact .tel{font:36px/1.1 var(--serif)}
+.contact dt{color:#a9c6bd;font-size:16px} 
+.hours{display:grid;grid-template-columns:auto 1fr;gap:2px 20px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px;align-content:start}
+form .w{grid-column:1/-1}
+form label.f{display:block}
+form label.f>span{display:block;margin-bottom:6px}
+input[type=text],select,textarea{width:100%;font:inherit;line-height:1.3;color:var(--spruce);background:var(--egg-light);border:2px solid transparent;border-radius:4px;padding:13px 14px;min-height:52px}
+select{appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2317392f' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+textarea{min-height:104px;resize:vertical;display:block}
+.pick{display:flex;flex-wrap:wrap;gap:10px 30px}
+.pick legend{font:25px/1.2 var(--serif);padding:0 0 10px}
+.pick label{display:flex;gap:10px;align-items:center;cursor:pointer;padding:4px 0}
+.pick input{width:21px;height:21px;margin:0;accent-color:var(--amber-pale)}
+.book .btn{background:var(--amber-pale);color:var(--spruce);font-size:19px;padding:17px 26px}
+.book .btn:hover{background:#f7ce8d}
+.book .fine{font-size:16.5px;color:#c4dad3;max-width:62ch;margin-top:12px}
+.err{color:#ffd9a0;margin-top:6px;font-size:16.5px}
+[aria-invalid=true]{border-color:var(--amber-pale)!important}
+[hidden]{display:none!important}
+
+footer{padding-block:120px 48px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 48px;font-size:16.5px}
+
+@media(max-width:1180px){
+  :root{--pad:64px}
+  header nav{display:none} header details{display:block;position:relative}
+  summary{cursor:pointer;padding:9px 4px;list-style:none;text-decoration:underline;text-underline-offset:.2em} summary::-webkit-details-marker{display:none}
+  details ul{position:absolute;right:0;top:calc(100% + 6px);z-index:8;background:var(--spruce);color:var(--egg-light);padding:12px 0;border-radius:4px;width:250px}
+  details li a{display:block;padding:10px 22px;text-decoration:none}
+  header{gap:18px}.in.top{z-index:5}
+}
+@media(max-width:1020px){
+  .stage{display:flex;flex-direction:column;height:auto}
+  .do{display:contents}
+  .notes{height:164px;order:1}.do>fieldset{order:1}
+  .areas{order:2;height:430px;width:100%}.areas legend{top:14px}
+  .areas label{left:54%;font-size:24px}
+  .panel{order:3;min-height:0;padding-top:4px;margin-top:0}
+  .say,.fees,.two,.book .in{grid-template-columns:minmax(0,1fr);gap:40px}
+  .rows li{grid-template-columns:1fr 1fr;gap:12px 32px}.rows h3{grid-column:1/-1}
+  .quotes{grid-template-columns:1fr}
+  .hero{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+@media(max-width:640px){
+  :root{--pad:30px}
+  body{font-size:17px}
+  header{padding-block:16px}.mark{font-size:23px}
+  header .btn{padding:11px 15px}
+  .hero{padding-block:14px 30px}.hero .what{font-size:18px;margin-top:14px}
+  h1{font-size:clamp(38px,11.4vw,54px)}
+  .price b{font-size:46px;display:inline;margin-right:6px}
+  .notes label{font-size:14.5px;padding-right:2px}
+  .areas{height:372px}.areas label{left:50%;font-size:17.5px;white-space:nowrap;padding-bottom:6px}
+  .panel h2{font-size:30px}.panel dl{gap:16px}
+  .say{padding-block:64px 72px}.say p+p{font-size:18px}
+  .rows li{grid-template-columns:1fr;padding:26px 0 18px}.rows h3{font-size:27px}
+  .fees,.visit{padding-bottom:72px}
+  th,td{padding:14px 12px}thead th{font-size:14.5px}td{font-size:21px}tbody th span{font-size:15px}
+  .bars{grid-template-columns:1fr;margin-top:104px;gap:20px}.bars li,.bars li+li{padding:0;display:grid;grid-template-columns:30px 1fr}.bars p{margin:0}.bars .n{font-size:24px}
+  .words{padding-bottom:112px}.two{padding-block:72px}
+  .book{padding-block:64px 72px}form{grid-template-columns:minmax(0,1fr)}
+  footer{padding-top:96px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page" id="page">
+<svg id="strings" aria-hidden="true"><g id="fig"></g><g id="lines"></g><g id="dots"></g></svg>
+
+<header class="in top">
+  <a class="mark" href="#page">Stave &amp; Sinew</a>
+  <nav aria-label="Main">
+    <a href="#treat">What we treat and who</a><a href="#fees">Fees</a><a href="#visit">Your first visit</a><a href="#groups">Orchestras and schools</a><a href="tel:+441614960732">0161 496 0732</a>
+  </nav>
+  <details><summary>Menu</summary><ul>
+    <li><a href="#treat">What we treat and who</a></li><li><a href="#fees">Fees</a></li><li><a href="#visit">Your first visit</a></li><li><a href="#groups">Orchestras and schools</a></li><li><a href="tel:+441614960732">Call 0161 496 0732</a></li>
+  </ul></details>
+  <a class="btn" href="#book">Book</a>
+</header>
+
+<main id="main">
+<div class="in hero">
+  <div>
+    <h1><span>Bring your instrument.</span> <span>We’ll watch you play.</span></h1>
+    <p class="what">A Manchester clinic for musicians, singers and dancers whose bodies hurt from the work they love.</p>
+  </div>
+  <div class="price">
+    <p><b>£140</b> First assessment, 75 minutes, with your instrument. No GP letter needed.</p>
+    <a class="btn" href="#book" data-mode="book">Book a first assessment</a>
+    <small>Or call <a href="tel:+441614960732">0161 496 0732</a>. <br>Not sure? <a href="#book" data-mode="ask">Ask a question</a></small>
+  </div>
+</div>
+
+<div class="in stage" id="stage">
+  <div class="do">
+    <fieldset>
+      <legend>What do you do?</legend>
+      <div class="notes" id="notes">
+        <label style="--y:60.5px"><input type="radio" name="do" value="strings" checked><i></i><span>Strings</span></label>
+        <label style="--y:51.5px"><input type="radio" name="do" value="piano"><i></i><span>Piano</span></label>
+        <label style="--y:69.5px"><input type="radio" name="do" value="drums"><i></i><span>Drums</span></label>
+        <label style="--y:42.5px"><input type="radio" name="do" value="wind"><i></i><span>Wind, brass</span></label>
+        <label style="--y:51.5px"><input type="radio" name="do" value="voice"><i></i><span>Voice</span></label>
+        <label style="--y:60.5px"><input type="radio" name="do" value="dance"><i></i><span>Dance</span></label>
+      </div>
+    </fieldset>
+    <div class="panel" id="panel">
+      <div aria-live="polite">
+        <h2 id="p-title">Neck, back and jaw</h2>
+        <p id="p-list">We see violin and viola neck, brass embouchure strain, and jaw pain in wind players.</p>
+        <dl>
+          <div><dt>Who you’d likely see</dt><dd id="p-who">Dr Eleni Marchetti, sports and exercise medicine doctor</dd></div>
+          <div><dt id="p-feename">First assessment</dt><dd id="p-fee">£140 for 75 minutes</dd></div>
+        </dl>
+      </div>
+      <p class="fine"><span id="p-bring">Bring your instrument.</span> This shows what we treat, not what you have. We work that out together, in the room. <a href="#row-neck" id="p-follow">Follow your line to who treats it</a></p>
+    </div>
+  </div>
+  <fieldset class="areas" id="areas">
+    <legend>Or where does it hurt?</legend>
+    <label><input type="radio" name="area" value="mind"><span>Performance anxiety</span></label>
+    <label><input type="radio" name="area" value="voice"><span>Voice</span></label>
+    <label><input type="radio" name="area" value="neck" checked><span>Neck, back and jaw</span></label>
+    <label><input type="radio" name="area" value="hands"><span>Hands and arms</span></label>
+    <label><input type="radio" name="area" value="dance"><span>Dancers’ injuries</span></label>
+  </fieldset>
+</div>
+
+<div class="in say">
+  <p>Most of our patients have heard “just rest it” from someone who never asked what they play. We ask, and then we watch. A sore wrist on a violinist and a sore wrist on a drummer are different problems.</p>
+  <p>Playing should not hurt. When it does, it’s usually how, or how much, not whether. That’s what we help you find.</p>
+</div>
+
+<section class="in treat" id="treat">
+  <h2>What we treat, and who you’d likely see</h2>
+  <p>Our five clinicians are all registered with the relevant UK body: GMC, HCPC or BPS.</p>
+  <ul class="rows" id="rows">
+    <li id="row-dance"><h3>Dancers</h3><p>Ankle and foot, hip, return to dance after injury, pointe readiness.</p><p class="who"><b>Agnieszka Wolak</b> Physiotherapist for dancers. Danced professionally for eight years.</p></li>
+    <li id="row-hands"><h3>Hands and arms</h3><p>Overuse pain, tendon problems, and nerve symptoms such as tingling or numbness while playing. Focal dystonia: we assess and refer.</p><p class="who"><b>Femi Oduya</b> Hand therapist (physiotherapist).</p></li>
+    <li id="row-neck"><h3>Neck, back and jaw</h3><p>Violin and viola neck, brass embouchure strain, jaw pain in wind players.</p><p class="who"><b>Dr Eleni Marchetti</b> Clinical lead, sports and exercise medicine doctor. Played viola in a youth orchestra until 19.</p></li>
+    <li id="row-voice"><h3>Voice</h3><p>Hoarseness, vocal fatigue, loss of range. Recovery after nodules or surgery, with your ENT.</p><p class="who"><b>Rhiannon Pryce</b> Speech and language therapist, voice specialist. Former chorister.</p></li>
+    <li id="row-mind"><h3>Performance anxiety</h3><p>A short course with our psychologist, in person or by video.</p><p class="who"><b>Dr Sam Gilchrist</b> Clinical psychologist, performance anxiety.</p></li>
+  </ul>
+</section>
+
+<section class="in fees" id="fees">
+  <div>
+    <h2>Fees</h2>
+    <table>
+      <thead><tr><th scope="col">Appointment</th><th scope="col">Full fee</th><th scope="col">Student rate</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">First assessment with instrument <span>75 minutes</span></th><td>£140</td><td>£105</td></tr>
+        <tr><th scope="row">Follow-up <span>45 minutes</span></th><td>£85</td><td>£63.75</td></tr>
+        <tr><th scope="row">Voice assessment with scope <span>60 minutes</span></th><td>£190</td><td>£142.50</td></tr>
+        <tr><th scope="row">Performance anxiety course <span>6 sessions</span></th><td>£420</td><td>£315</td></tr>
+        <tr class="hard"><th scope="row">Hardship hour <span>Two appointments a week, for freelancers with no sick pay</span></th><td colspan="2" style="text-align:right">£20</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="aside">
+    <div><h3>Hardship hour</h3><p>If you’re freelance with no sick pay, ask. We won’t ask why.</p></div>
+    <div><h3>Student rate</h3><p>25% off with a current conservatoire or university music ID.</p></div>
+    <div><h3>Insurance</h3><p>Fees are self-pay, and we accept most UK private insurers.</p></div>
+  </div>
+</section>
+
+<section class="in visit" id="visit">
+  <h2>Your first visit</h2>
+  <ol class="bars" id="bars">
+    <li><span class="n">1</span><p>Book online or by phone. You’ll get a short form: your instrument or style, how many hours a week, what hurts and when.</p></li>
+    <li><span class="n">2</span><p>Bring your instrument. Pianists and percussionists: we have a piano and a practice pad.</p></li>
+    <li><span class="n">3</span><p>We talk, examine you, then watch you play or sing for 10–15 minutes. We may film it to show you, only with your permission.</p></li>
+    <li><span class="n">4</span><p>You leave with a written plan: what we think is happening, what to change, and how much to play this week.</p></li>
+  </ol>
+  <blockquote>“We will almost never tell you to stop playing completely. We’ll tell you how much, and how.”</blockquote>
+</section>
+
+<section class="in words" id="words">
+  <h2>From people we’ve seen</h2>
+  <div class="quotes">
+    <figure><blockquote>“First clinician who asked me to take the cello out. Ten minutes later she’d seen what three GPs missed.”</blockquote><figcaption>Ilse V., cellist</figcaption></figure>
+    <figure><blockquote>“I sing eight shows a week. They got me back for the second half of the run without pretending it was magic.”</blockquote><figcaption>Kwame A., musical theatre</figcaption></figure>
+    <figure><blockquote>“They taught me how to warm up my hands like an athlete. Four years, no flare.”</blockquote><figcaption>Mei L., piano student</figcaption></figure>
+    <figure><blockquote>“Honest about what they could and couldn’t fix. They sent me to a hand surgeon on day one, and they were right.”</blockquote><figcaption>Tomás R., guitarist</figcaption></figure>
+  </div>
+  <p class="lead">We’ve seen 2,100 musicians and dancers since opening in 2018. These are four people’s experiences, not a promise about yours.</p>
+</section>
+
+<div class="in two">
+  <section id="groups">
+    <h2>For orchestras and schools</h2>
+    <ul><li>Clinic days on site</li><li>Injury talks for sections</li><li>A priority line for players during a tour</li></ul>
+    <p>We work with two regional youth orchestras and a touring dance company, unnamed at their request.</p>
+    <p style="margin-top:18px"><a href="mailto:clinic@staveandsinew.example?subject=Clinic%20days%20and%20talks">Email us about your players</a></p>
+  </section>
+  <section>
+    <h2 style="margin-bottom:24px">Before you book</h2>
+    <div class="qa">
+      <div><h3>Do I need a GP letter?</h3><p>No. You can refer yourself.</p></div>
+      <div><h3>What if I have to cancel?</h3><p>Give us 48 hours’ notice, or the full fee is charged. We waive that once a year, because everyone gets one.</p></div>
+      <div><h3>Can someone be in the room with me?</h3><p>Yes. Chaperones are available on request.</p></div>
+      <div><h3>Is it step-free?</h3><p>Yes, with a lift to the 2nd floor.</p></div>
+    </div>
+  </section>
+</div>
+
+<section class="book" id="book">
+  <div class="in">
+    <div>
+      <h2>Book, or ask us first</h2>
+      <dl class="contact">
+        <div><dt>Phone, Mon–Fri 8am–6pm</dt><dd><a class="tel" href="tel:+441614960732">0161 496 0732</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:clinic@staveandsinew.example">clinic@staveandsinew.example</a></dd></div>
+        <div><dt>Clinic hours</dt><dd class="hours"><span>Mon–Thu</span><span>8am–7pm</span><span>Fri</span><span>8am–4pm</span><span>Sat</span><span>9am–1pm, for performers with weekday rehearsals</span></dd></div>
+        <div><dt>Address</dt><dd>2nd floor, 9 Cheetham Mews,<br>Manchester M4 5BT</dd></div>
+      </dl>
+    </div>
+    <form id="form" novalidate>
+      <fieldset class="pick w"><legend>I’d like to</legend>
+        <label><input type="radio" name="mode" value="book" checked> Book an appointment</label>
+        <label><input type="radio" name="mode" value="ask"> Ask a question</label>
+      </fieldset>
+      <div><label class="f"><span>Your name</span><input type="text" name="name" autocomplete="name" aria-describedby="e-name"></label><p class="err" id="e-name" hidden>Add your name so we know who to reply to.</p></div>
+      <label class="f"><span>Phone number (optional)</span><input type="text" inputmode="tel" name="phone" autocomplete="tel"></label>
+      <label class="f"><span>What you do</span><select name="fdo"><option value="strings">Strings</option><option value="piano">Piano</option><option value="drums">Drums or percussion</option><option value="wind">Wind or brass</option><option value="voice">Voice</option><option value="dance">Dance</option><option value="other">Something else</option></select></label>
+      <label class="f"><span>Where it hurts</span><select name="farea"><option value="hands">Hands and arms</option><option value="voice">Voice</option><option value="neck">Neck, back and jaw</option><option value="dance">Dancers’ injuries</option><option value="mind">Performance anxiety</option><option value="unsure">Not sure</option></select></label>
+      <label class="f b"><span>Appointment</span><select name="appt"><option value="first">First assessment, £140</option><option value="scope">Voice assessment with scope, £190</option><option value="course">Performance anxiety course, £420</option><option value="follow">Follow-up, £85</option></select></label>
+      <label class="f b"><span>Rate</span><select name="rate"><option>Full fee</option><option>Student rate, 25% off</option><option>Hardship hour, £20</option><option>Private insurance</option></select></label>
+      <label class="f b w"><span>Days or times that suit you</span><input type="text" name="when"></label>
+      <div class="w"><label class="f"><span id="l-msg">Anything you’d like us to know (optional)</span><textarea name="msg" aria-describedby="e-msg"></textarea></label><p class="err" id="e-msg" hidden>Write your question first.</p></div>
+      <div class="w">
+        <button class="btn" id="go">Open an email to request this</button>
+        <p class="fine" id="note">This opens your email app with your choices filled in. Nothing is booked until we reply. Only include what you’re happy to put in an email.</p>
+      </div>
+      <div class="w" id="after" hidden>
+        <p role="status">If your email app didn’t open, copy this and send it to clinic@staveandsinew.example.</p>
+        <label class="f" style="margin-top:12px"><span>Your email text</span><textarea id="copy" readonly rows="9"></textarea></label>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer id="foot"><div class="in"><p>Stave &amp; Sinew, Performing Arts Medicine<br>2nd floor, 9 Cheetham Mews, Manchester M4 5BT</p><p>A fictional business, made for a Tailor demo.</p></div></footer>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+// Line order, top of the stave to the bottom. Each line belongs to one area for the whole page.
+const LINE=['mind','voice','neck','hands','dance'];
+const AREA={
+  mind:{t:'Performance anxiety',l:'A short course with our psychologist, in person or by video.',w:'Dr Sam Gilchrist, clinical psychologist',fn:'Performance anxiety course',f:'£420 for 6 sessions',a:'course'},
+  voice:{t:'Voice',l:'We see hoarseness, vocal fatigue, loss of range, and recovery after nodules or surgery (with your ENT).',w:'Rhiannon Pryce, speech and language therapist, voice specialist',fn:'Voice assessment with scope',f:'£190 for 60 minutes',a:'scope'},
+  neck:{t:'Neck, back and jaw',l:'We see violin and viola neck, brass embouchure strain, and jaw pain in wind players.',w:'Dr Eleni Marchetti, sports and exercise medicine doctor',fn:'First assessment',f:'£140 for 75 minutes',a:'first'},
+  hands:{t:'Hands and arms',l:'We see overuse pain, tendon problems, and tingling or numbness while playing. For focal dystonia, we assess and refer.',w:'Femi Oduya, hand therapist (physiotherapist)',fn:'First assessment',f:'£140 for 75 minutes',a:'first'},
+  dance:{t:'Dancers’ injuries',l:'We see ankle, foot and hip problems, return to dance after injury, and pointe readiness.',w:'Agnieszka Wolak, physiotherapist for dancers',fn:'First assessment',f:'£140 for 75 minutes',a:'first'}
+};
+const DO={
+  strings:{a:'neck',b:'Bring your instrument.'},
+  piano:{a:'hands',b:'We have a piano here.'},
+  drums:{a:'hands',b:'We have a practice pad here.'},
+  wind:{a:'neck',b:'Bring your instrument.'},
+  voice:{a:'voice',b:'We’ll listen to you sing.'},
+  dance:{a:'dance',b:'Ask us what to bring when you book.'}
+};
+/* Poses: joints in a 320 x 440 frame.
+   head, neck, shA, elA, wrA, fiA, shB, elB, wrB, fiB, hipA, knA, anA, toA, hipB, knB, anB, toB, then the five string points */
+const POSE={
+ strings:[[166,58],[158,100],[126,116],[90,184],[146,166],[164,152],[192,114],[236,172],[262,112],[266,94],[144,230],[134,326],[126,412],[106,424],[176,230],[184,326],[190,412],[212,424], [160,38],[166,92],[132,112],[90,184],[190,410]],
+ piano:[[134,150],[118,194],[112,210],[122,276],[186,276],[218,284],[122,210],[134,272],[196,270],[226,280],[96,322],[184,324],[180,410],[210,424],[104,322],[196,324],[196,410],[226,424], [130,130],[126,184],[102,214],[190,273],[190,408]],
+ drums:[[164,58],[152,102],[146,118],[140,192],[196,204],[214,200],[158,118],[168,186],[214,152],[230,144],[146,232],[134,326],[122,412],[146,424],[158,232],[172,326],[172,412],[200,424], [162,38],[160,92],[138,116],[200,203],[172,410]],
+ wind:[[156,58],[146,102],[140,118],[172,184],[212,110],[220,82],[152,118],[188,176],[228,104],[234,80],[140,232],[132,326],[122,412],[146,424],[152,232],[164,326],[166,412],[194,424], [152,38],[156,92],[130,116],[180,180],[166,410]],
+ voice:[[162,56],[160,100],[128,116],[94,180],[64,236],[52,258],[192,116],[232,172],[280,132],[300,120],[144,230],[138,326],[134,412],[114,424],[176,230],[182,326],[186,412],[208,424], [162,36],[162,94],[134,112],[64,236],[186,410]],
+ dance:[[162,72],[160,114],[130,128],[84,92],[116,34],[138,20],[190,128],[238,150],[292,142],[314,150],[148,234],[156,320],[158,398],[158,432],[174,234],[246,290],[184,328],[164,338], [162,52],[162,106],[136,126],[238,150],[158,396]]
+};
+const PROPS={
+ strings:'<path class="ln" d="M164 158L268 38"/><g transform="translate(182 100) rotate(-7)"><path d="M0-15C12-22 24-17 31-10C37-6 40-17 52-13C64-9 64 9 52 13C40 17 37 6 31 10C24 17 12 22 0 15C-7 9-7-9 0-15Z"/><path class="ln" d="M58 0H102"/></g>',
+ piano:'<path d="M216 294H246V196Q246 190 252 190H312V426H250V312H216Z"/><path class="ln" d="M64 350H138M78 352V424M126 352V424"/>',
+ drums:'<path d="M206 216H298V252H206Z"/><path class="ln" d="M204 216H300M204 252H300M252 254V392M252 382L216 424M252 382L288 424M214 200L266 212M230 144L286 118"/>',
+ wind:'<path class="ln" d="M180 70H276M204 70V84Q204 90 210 90H242Q248 90 248 84V70"/><path d="M262 66Q290 64 304 46V94Q290 76 262 74Z"/>',
+ voice:'',dance:''
+};
+let cur=POSE.strings.map(p=>p.slice()), sel={do:'strings',area:'neck'}, geo=null, raf=0;
+const fig=$('#fig'), lines=$('#lines'), dots=$('#dots');
+fig.innerHTML=Object.keys(PROPS).map(k=>`<g class="prop" data-p="${k}">${PROPS[k]}</g>`).join('')+'<g class="body"></g><g class="front"></g>';
+const body=fig.querySelector('.body');
+const el=(n,c,p)=>{const e=document.createElementNS(NS,n);if(c)e.setAttribute('class',c);p.append(e);return e};
+const strs=LINE.map(()=>el('path','s',lines)), pts=LINE.map(()=>el('circle','dot',dots));
+const bars=el('g','',lines);
+
+const f=n=>+n.toFixed(1);
+function limb(p,q,a,b){
+  const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
+  return `M${f(p[0]+nx*a)} ${f(p[1]+ny*a)}L${f(q[0]+nx*b)} ${f(q[1]+ny*b)}A${b} ${b} 0 0 0 ${f(q[0]-nx*b)} ${f(q[1]-ny*b)}L${f(p[0]-nx*a)} ${f(p[1]-ny*a)}A${a} ${a} 0 0 0 ${f(p[0]+nx*a)} ${f(p[1]+ny*a)}Z`;
+}
+function drawFig(){
+  const [hd,nk,sA,eA,wA,fA,sB,eB,wB,fB,hA,kA,aA,tA,hB,kB,aB,tB]=cur;
+  const tilt=Math.atan2(hd[0]-nk[0],nk[1]-hd[1])*57.3;
+  const arm=(s,e,w,h)=>limb(s,e,11,8.5)+limb(e,w,8.5,5.8)+limb(w,h,6,4);
+  const leg=(h,k,a,t)=>limb(h,k,16,11)+limb(k,a,11,6.5)+limb(a,t,6.5,4.5);
+  body.innerHTML=`<path stroke-width="0" d="${limb(hd,nk,9,12)+arm(sA,eA,wA,fA)+arm(sB,eB,wB,fB)+leg(hA,kA,aA,tA)+leg(hB,kB,aB,tB)}"/>`+
+   `<path stroke-width="20" d="M${sA}L${nk}L${sB}Q${f((sB[0]+hB[0])/2-3)} ${f((sB[1]+hB[1])/2+6)} ${hB[0]+6} ${hB[1]}L${hA[0]-6} ${hA[1]}Q${f((sA[0]+hA[0])/2+3)} ${f((sA[1]+hA[1])/2+6)} ${sA}Z"/>`+
+   `<ellipse stroke-width="0" cx="${f(hd[0])}" cy="${f(hd[1])}" rx="20" ry="26" transform="rotate(${f(tilt)} ${f(hd[0])} ${f(hd[1])})"/>`;
+}
+function measure(){
+  const pg=$('#page').getBoundingClientRect(), R=e=>{const r=e.getBoundingClientRect();return{l:r.left-pg.left,r:r.right-pg.left,t:r.top-pg.top,b:r.bottom-pg.top,w:r.width,h:r.height}};
+  const W=pg.width, wide=matchMedia('(min-width:1021px)').matches, small=W<=640;
+  const pad=parseFloat(getComputedStyle($('#fees')).paddingLeft);
+  const vg=small?3.4:W<=1180?6:8, off=small?8:W<=1180?18:30;
+  const notes=R($('#notes')), ar=R($('#areas'));
+  // place the area labels on their lines
+  const top=wide?98:92, gap=(ar.h-top-(wide?34:24))/4;
+  $$('#areas label').forEach((l,i)=>l.style.top=(top+i*gap-46)+'px');
+  const sc=wide?Math.min(1.02,(ar.h-30)/440):small?.6:.86;
+  const fx=wide?notes.r+(ar.l-notes.r)/2-160*sc:pad+(small?-26:0);
+  const fy=ar.b-436*sc-(wide?14:16);
+  geo={W,H:pg.height,wide,small,pad,vg,
+    XR:W-pad+off+4*vg, XL:pad-off-4*vg,
+    sy:notes.t+34, ne:notes.r-20, sc,fx,fy,
+    ly:LINE.map((_,i)=>ar.t+top+i*gap), lx:R($('#areas label')).l-(small?8:14),
+    rows:LINE.map(a=>R($('#row-'+a)).b), rl:R($('#rows')).l,
+    vy:R($('#bars')).t+(small?-78:42), vb:$$('#bars li').map(l=>R(l).l), vr:W-pad,
+    dy:R($('.words')).b-(small?38:60), ey:R($('#foot')).t+(small?28:36)};
+  $('#strings').setAttribute('viewBox',`0 0 ${W} ${pg.height}`);
+  fig.setAttribute('transform',`translate(${f(fx)} ${f(fy)}) scale(${f(sc*100)/100})`);
+}
+function drawLines(){
+  const g=geo; if(!g)return;
+  const sg=18, vs=g.small?11:14, r=16, B=g.small?8:20;
+  LINE.forEach((_,i)=>{
+    const n=4-i, xr=g.XR-i*g.vg, xl=g.XL+n*g.vg, y0=g.sy+i*sg;
+    const q=cur[18+i], p=[g.fx+q[0]*g.sc,g.fy+q[1]*g.sc];
+    const arc=(k,h,sw,x,y)=>`A${B+k*g.vg} ${B+k*h} 0 0 ${sw} ${f(x)} ${f(y)}`;
+    let d='';
+    if(g.wide){const a=g.ne,m=(p[0]-a)*.55; d+=`M0 ${f(y0)}H${f(a)}C${f(a+m)} ${f(y0)} ${f(p[0]-m)} ${f(p[1])} ${f(p[0])} ${f(p[1])}`}
+    else{const y2=g.ly[2]+(i-2)*sg*.8, m=p[0]*.5; d+=`M0 ${f(y0)}H${g.W}M0 ${f(y2)}C${f(m)} ${f(y2)} ${f(p[0]-m)} ${f(p[1])} ${f(p[0])} ${f(p[1])}`}
+    const m=(g.lx-p[0])*.5;
+    d+=`C${f(p[0]+m)} ${f(p[1])} ${f(g.lx-m)} ${f(g.ly[i])} ${f(g.lx)} ${f(g.ly[i])}`;
+    d+=`H${f(xr-r)}Q${f(xr)} ${f(g.ly[i])} ${f(xr)} ${f(g.ly[i]+r)}`;
+    const ty=g.rows[i];
+    d+=`V${f(ty-r)}Q${f(xr)} ${f(ty)} ${f(xr-r)} ${f(ty)}H${f(xl+r)}Q${f(xl)} ${f(ty)} ${f(xl)} ${f(ty+r)}`;
+    const vy=g.vy+i*vs, ry=B+i*vs;
+    d+=`V${f(vy-ry)}`+arc(i,vs,0,xl+B+i*g.vg,vy);
+    d+=`H${f(xr-B-n*g.vg)}`+arc(n,vs,1,xr,vy+B+n*vs);
+    const dy=g.dy+(n-4)*vs;
+    d+=`V${f(dy-B-n*vs)}`+arc(n,vs,1,xr-B-n*g.vg,dy);
+    d+=`H${f(xl+B+i*g.vg)}`+arc(i,vs,0,xl,dy+B+i*vs);
+    const ey=g.ey+i*vs;
+    d+=`V${f(ey-B-i*vs)}`+arc(i,vs,0,xl+B+i*g.vg,ey)+`H${f(g.vr)}`;
+    strs[i].setAttribute('d',d);
+    pts[i].setAttribute('cx',f(p[0]));pts[i].setAttribute('cy',f(p[1]));pts[i].setAttribute('r',g.small?4.5:6);
+  });
+  const xs=g.small?[0,1,2,3].map(k=>g.pad+k*(g.vr-g.pad)/4):g.vb;
+  const bar=(x,y,c)=>`<path class="bar ${c||''}" d="M${f(x)} ${f(y)}V${f(y+4*vs)}"/>`;
+  bars.innerHTML=xs.slice(1).map(x=>bar(x-10,g.vy)).join('')+bar(g.vr,g.vy)+bar(g.vr-11,g.ey)+bar(g.vr-2,g.ey,'end');
+}
+function paint(){
+  LINE.forEach((a,i)=>{const on=a===sel.area;strs[i].classList.toggle('on',on);pts[i].classList.toggle('on',on);$('#row-'+a).classList.toggle('on',on)});
+  const k=LINE.indexOf(sel.area); lines.insertBefore(strs[k],bars);
+  $$('.prop').forEach(p=>p.classList.toggle('on',p.dataset.p===sel.do));
+}
+function moveTo(name){
+  cancelAnimationFrame(raf);
+  const to=POSE[name], from=cur.map(p=>p.slice()), t0=performance.now();
+  const D=matchMedia('(prefers-reduced-motion:reduce)').matches?0:700;
+  (function step(t){
+    const u=D?Math.min(1,Math.max(0,(t-t0)/D)):1, e=u*u*(3-2*u);
+    cur=to.map((p,i)=>[f(from[i][0]+(p[0]-from[i][0])*e),f(from[i][1]+(p[1]-from[i][1])*e)]);
+    drawFig();drawLines(); if(u<1)raf=requestAnimationFrame(step);
+  })(t0);
+}
+const form=$('#form'), F=form.elements;
+function show(){
+  const a=AREA[sel.area];
+  $('#p-title').textContent=a.t;$('#p-list').textContent=a.l;$('#p-who').textContent=a.w;$('#p-feename').textContent=a.fn;$('#p-fee').textContent=a.f;
+  $('#p-bring').textContent=sel.area==='mind'?'Sessions can be in person or by video.':DO[sel.do].b;
+  $('#p-follow').href='#row-'+sel.area;
+  F.fdo.value=sel.do;F.farea.value=sel.area;F.appt.value=a.a;
+  paint();
+}
+$$('input[name=do]').forEach(r=>r.addEventListener('change',()=>{sel.do=r.value;sel.area=DO[r.value].a;$(`input[name=area][value=${sel.area}]`).checked=true;show();moveTo(sel.do)}));
+$$('input[name=area]').forEach(r=>r.addEventListener('change',()=>{sel.area=r.value;show()}));
+
+function mode(){
+  const ask=F.mode.value==='ask';
+  $$('.b').forEach(e=>e.hidden=ask);
+  $('#l-msg').textContent=ask?'Your question':'Anything you’d like us to know (optional)';
+  $('#go').textContent=ask?'Open an email with this question':'Open an email to request this';
+  $('#note').textContent=ask?'This opens your email app with your question filled in. We answer in two working days. Only include what you’re happy to put in an email.':'This opens your email app with your choices filled in. Nothing is booked until we reply. Only include what you’re happy to put in an email.';
+  $('#after').hidden=true;$('#e-msg').hidden=true;F.msg.removeAttribute('aria-invalid');
+}
+$$('input[name=mode]').forEach(r=>r.addEventListener('change',mode));
+$$('[data-mode]').forEach(a=>a.addEventListener('click',()=>{F.mode.value=a.dataset.mode;mode()}));
+F.farea.addEventListener('change',()=>{const a=AREA[F.farea.value];F.appt.value=a?a.a:'first'});
+const need=(i,e,bad)=>{e.hidden=!bad;bad?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid');return bad};
+F.name.addEventListener('input',()=>F.name.value.trim()&&need(F.name,$('#e-name'),false));
+F.msg.addEventListener('input',()=>F.msg.value.trim()&&need(F.msg,$('#e-msg'),false));
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const ask=F.mode.value==='ask', T=s=>s.options[s.selectedIndex].text, v=n=>F[n].value.trim();
+  const b1=need(F.name,$('#e-name'),!v('name')), b2=need(F.msg,$('#e-msg'),ask&&!v('msg'));
+  if(b1||b2){(b1?F.name:F.msg).focus();return}
+  const L=['Name: '+v('name')]; if(v('phone'))L.push('Phone: '+v('phone'));
+  L.push('What I do: '+T(F.fdo),'Where it hurts: '+T(F.farea));
+  if(!ask){L.push('Appointment: '+T(F.appt),'Rate: '+T(F.rate));if(v('when'))L.push('Days or times that suit me: '+v('when'))}
+  if(v('msg'))L.push('',v('msg'));
+  const s=ask?'A question before booking':'Appointment request: '+T(F.appt).split(', £')[0];
+  $('#copy').value='Subject: '+s+'\n\n'+L.join('\n');$('#after').hidden=false;
+  location.href='mailto:clinic@staveandsinew.example?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(L.join('\n').replace(/\r?\n/g,'\r\n'));
+});
+$$('header details a').forEach(a=>a.addEventListener('click',()=>$('header details').open=false));
+
+// Browsers can restore earlier radio choices on reload
+sel.do=$('input[name=do]:checked').value;sel.area=$('input[name=area]:checked').value;cur=POSE[sel.do].map(p=>p.slice());
+function layout(){measure();drawLines()}
+show();mode();drawFig();layout();
+new ResizeObserver(layout).observe($('#page'));
+if(document.fonts)document.fonts.ready.then(layout);
+})();
+</script>
+<script data-tailor-compare>(function(){if(parent===window)return;var lock=0,q=0;function max(){return Math.max(1,document.documentElement.scrollHeight-innerHeight)}addEventListener('message',function(e){if(e.source!==parent||!e.data||e.data.tc!=='to')return;lock=performance.now()+250;scrollTo({top:e.data.p*max(),behavior:'instant'})});addEventListener('scroll',function(){if(q)return;q=requestAnimationFrame(function(){q=0;if(performance.now()>lock)parent.postMessage({tc:'at',p:scrollY/max()},'*')})},{passive:true});function r(){parent.postMessage({tc:'ready'},'*')}document.readyState==='complete'?r():addEventListener('load',r)})()</script></body>
+</html>
