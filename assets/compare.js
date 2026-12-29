@@ -2,6 +2,9 @@
 var d=document,root=d.querySelector('[data-compare]'),nav=d.querySelector('.nav'),mb=d.querySelector('.menu');
 function menu(o){nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)}
 if(mb){mb.onclick=function(){menu(!nav.classList.contains('open'))};d.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);mb.focus()}})}
+/* the star count shows once there are enough stars to be worth showing */
+var sc=d.querySelector('[data-stars]');function stars(n){if(n>=50){sc.textContent=n<1000?n:(n/1000).toFixed(1).replace('.0','')+'k';sc.hidden=false}}
+if(sc&&location.protocol==='https:'){var kept=null;try{kept=sessionStorage.getItem('stars')}catch(x){}if(kept!==null)stars(+kept);else fetch('https://api.github.com/repos/LogicHuddle/tailor').then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;stars(j.stargazers_count);try{sessionStorage.setItem('stars',j.stargazers_count)}catch(x){}}).catch(function(){})}
 var status=d.querySelector('.status');
 var gone;function say(t){if(!status)return;status.textContent=t;clearTimeout(gone);gone=setTimeout(function(){status.textContent=''},8000)}
 d.addEventListener('click',function(e){var b=e.target.closest('[data-copy-from]');if(!b)return;
