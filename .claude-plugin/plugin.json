@@ -1,12 +1,15 @@
 {
   "name": "tailor",
+  "displayName": "Tailor",
   "description": "Builds animated websites for any business from a name, a link or an idea. Drafts one design in about 15 minutes, or runs the full studio process: designs, builds, checks and polishes a one-page website.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": {
     "name": "LogicHuddle",
     "email": "hello@logichuddle.com"
   },
-  "homepage": "https://github.com/LogicHuddle/tailor",
+  "homepage": "https://madewithtailor.com/",
   "repository": "https://github.com/LogicHuddle/tailor",
+  "documentationUrl": "https://github.com/LogicHuddle/tailor/blob/main/docs/commands.md",
+  "supportUrl": "https://github.com/LogicHuddle/tailor/issues",
   "license": "Apache-2.0"
 }

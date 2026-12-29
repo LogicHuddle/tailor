@@ -1,4 +1,4 @@
-<a href="https://madewithtailor.com/"><img src="docs/images/banner.webp" alt="Tailor: animated websites for any business. Give it a name, a link or an idea. Beside the words, six websites made with Tailor." width="100%"></a>
+[![Tailor: animated websites for any business. Give it a name, a link or an idea. Beside the words, six websites made with Tailor.](docs/images/banner.webp)](https://madewithtailor.com/)
 
 <p align="center">
   <b>Overview</b> &nbsp;|&nbsp;
@@ -22,24 +22,12 @@
 
 ## One tool, very different sites
 
-<table>
-<tr>
-<td width="50%" valign="top"><a href="https://madewithtailor.com/demos/repair-school/tailor/"><img src="docs/images/scroll-repair-school.webp" alt="A repair school: The toaster comes apart, gets fixed and makes toast" width="100%"></a><br><b><a href="https://madewithtailor.com/demos/repair-school/tailor/">A repair school</a></b><br>The toaster comes apart, gets fixed and makes toast</td>
-<td width="50%" valign="top"><a href="https://madewithtailor.com/demos/clinic/tailor/"><img src="docs/images/scroll-clinic.webp" alt="A clinic for musicians: Five lines become a hand, a throat, a neck and a leg" width="100%"></a><br><b><a href="https://madewithtailor.com/demos/clinic/tailor/">A clinic for musicians</a></b><br>Five lines become a hand, a throat, a neck and a leg</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a href="https://madewithtailor.com/demos/night-kitchen/tailor/"><img src="docs/images/scroll-night-kitchen.webp" alt="A night kitchen: The plate is a clock, and dinner turns into breakfast" width="100%"></a><br><b><a href="https://madewithtailor.com/demos/night-kitchen/tailor/">A night kitchen</a></b><br>The plate is a clock, and dinner turns into breakfast</td>
-<td width="50%" valign="top"><a href="https://madewithtailor.com/demos/bookkeeper/tailor/"><img src="docs/images/scroll-bookkeeper.webp" alt="A bookkeeper for fishing crews: A new buoy surfaces for each tax deadline" width="100%"></a><br><b><a href="https://madewithtailor.com/demos/bookkeeper/tailor/">A bookkeeper for fishing crews</a></b><br>A new buoy surfaces for each tax deadline</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a href="https://madewithtailor.com/demos/seed-library/tailor/"><img src="docs/images/scroll-seed-library.webp" alt="A free seed library: Beans leave the pocket, and new ones come back" width="100%"></a><br><b><a href="https://madewithtailor.com/demos/seed-library/tailor/">A free seed library</a></b><br>Beans leave the pocket, and new ones come back</td>
-<td width="50%" valign="top"><a href="https://madewithtailor.com/demos/tide-clock/tailor/"><img src="docs/images/scroll-tide-clock.webp" alt="A clock that shows the tide: The boat settles on the mud as the hand turns" width="100%"></a><br><b><a href="https://madewithtailor.com/demos/tide-clock/tailor/">A clock that shows the tide</a></b><br>The boat settles on the mud as the hand turns</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a href="https://madewithtailor.com/demos/lift-software/tailor/"><img src="docs/images/scroll-lift-software.webp" alt="Lift maintenance software: The app goes down the shaft and keeps working" width="100%"></a><br><b><a href="https://madewithtailor.com/demos/lift-software/tailor/">Lift maintenance software</a></b><br>The app goes down the shaft and keeps working</td>
-<td width="50%" valign="top"><a href="https://madewithtailor.com/demos/salt-house/tailor/"><img src="docs/images/scroll-salt-house.webp" alt="A guesthouse on a salt pan: Follow the water from the sea to your room" width="100%"></a><br><b><a href="https://madewithtailor.com/demos/salt-house/tailor/">A guesthouse on a salt pan</a></b><br>Follow the water from the sea to your room</td>
-</tr>
-</table>
+| | |
+|---|---|
+| [![A repair school: The toaster comes apart, gets fixed and makes toast](docs/images/scroll-repair-school.webp)](https://madewithtailor.com/demos/repair-school/tailor/)<br>**[A repair school](https://madewithtailor.com/demos/repair-school/tailor/)**<br>The toaster comes apart, gets fixed and makes toast | [![A clinic for musicians: Five lines become a hand, a throat, a neck and a leg](docs/images/scroll-clinic.webp)](https://madewithtailor.com/demos/clinic/tailor/)<br>**[A clinic for musicians](https://madewithtailor.com/demos/clinic/tailor/)**<br>Five lines become a hand, a throat, a neck and a leg |
+| [![A night kitchen: The plate is a clock, and dinner turns into breakfast](docs/images/scroll-night-kitchen.webp)](https://madewithtailor.com/demos/night-kitchen/tailor/)<br>**[A night kitchen](https://madewithtailor.com/demos/night-kitchen/tailor/)**<br>The plate is a clock, and dinner turns into breakfast | [![A bookkeeper for fishing crews: A new buoy surfaces for each tax deadline](docs/images/scroll-bookkeeper.webp)](https://madewithtailor.com/demos/bookkeeper/tailor/)<br>**[A bookkeeper for fishing crews](https://madewithtailor.com/demos/bookkeeper/tailor/)**<br>A new buoy surfaces for each tax deadline |
+| [![A free seed library: Beans leave the pocket, and new ones come back](docs/images/scroll-seed-library.webp)](https://madewithtailor.com/demos/seed-library/tailor/)<br>**[A free seed library](https://madewithtailor.com/demos/seed-library/tailor/)**<br>Beans leave the pocket, and new ones come back | [![A clock that shows the tide: The boat settles on the mud as the hand turns](docs/images/scroll-tide-clock.webp)](https://madewithtailor.com/demos/tide-clock/tailor/)<br>**[A clock that shows the tide](https://madewithtailor.com/demos/tide-clock/tailor/)**<br>The boat settles on the mud as the hand turns |
+| [![Lift maintenance software: The app goes down the shaft and keeps working](docs/images/scroll-lift-software.webp)](https://madewithtailor.com/demos/lift-software/tailor/)<br>**[Lift maintenance software](https://madewithtailor.com/demos/lift-software/tailor/)**<br>The app goes down the shaft and keeps working | [![A guesthouse on a salt pan: Follow the water from the sea to your room](docs/images/scroll-salt-house.webp)](https://madewithtailor.com/demos/salt-house/tailor/)<br>**[A guesthouse on a salt pan](https://madewithtailor.com/demos/salt-house/tailor/)**<br>Follow the water from the sea to your room |
 
 *Click any picture to open the real page. All made with Tailor; the businesses are invented.*
 
@@ -148,6 +136,17 @@ All the words go in separate content files, so you can edit them without touchin
 | `/tailor:batch` | Get design choices for a list of businesses | |
 
 [Every command and option](docs/commands.md)
+
+## What Tailor does on your computer
+
+- **Writes files** in `sites/` in the folder you run it from: the website, its facts and its reports.
+- **Reads the web.** Claude searches for the business and reads its public pages. One tool also fetches the page you give it, to read its colours, fonts and logo.
+- **Runs its own Node scripts**, which are all in `engine/tools/`, to check, screenshot and export pages.
+- **Opens your browser in the background**, with a temporary empty profile, to see how a page looks and moves. It never uses your own profile, logins or history.
+- **Shows some pages from a small local server** that only your computer can reach.
+- **Downloads npm packages only for an Astro or Next.js export**, inside that export's folder, to build it and check that it matches.
+
+Tailor has no accounts, tracking or server of its own. It needs no keys or passwords, and it sends nothing to LogicHuddle. Your requests and the pages it reads are handled by Claude, as in any Claude Code session.
 
 ## Learn more
 
