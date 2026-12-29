@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Salon, barber and spa website examples with prompts</title><meta name="description" content="Five animated websites for a hair salon, barber, nail studio, day spa and bridal makeup. Open each one and copy its Claude prompt."><meta name="theme-color" content="#070708">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="../assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/site.css"><link rel="canonical" href="https://madewithtailor.com/examples/salon-and-spa-websites">
+<!-- seo --><meta property="og:type" content="website">
+<meta property="og:site_name" content="Tailor">
+<meta property="og:title" content="Salon, barber and spa website examples with prompts">
+<meta property="og:description" content="Five animated websites for a hair salon, barber, nail studio, day spa and bridal makeup. Open each one and copy its Claude prompt.">
+<meta property="og:url" content="https://madewithtailor.com/examples/salon-and-spa-websites">
+<meta property="og:image" content="https://madewithtailor.com/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Build animated websites with Tailor, a free Claude Code plugin">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../assets/analytics.js" defer></script><!-- /seo --></head><body>
+<a class="skip" href="#main">Skip to the page</a>
+<nav class="nav" aria-label="Main" data-nav><a class="brand" href="../">Tailor</a><button class="menu" aria-expanded="false" aria-controls="links">Menu</button><ul id="links"><li><a href="../sites">Sites</a></li><li><a href="../how-it-works">How it works</a></li><li><a href="../compare/">Compare</a></li><li><a href="../install">Install Tailor</a></li><li><a class="star btn" href="https://github.com/LogicHuddle/tailor" aria-label="Star Tailor on GitHub"><svg class="si" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.070.550-.170.550-.380 0-.190-.010-.820-.010-1.490-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.2.820.640-.180 1.320-.270 2-.270s1.360.090 2 .270c1.530-1.040 2.2-.820 2.2-.820.440 1.1.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480 0 1.070-.010 1.930-.010 2.2 0 .210.150.460.550.380A8.010 8.010 0 0 0 16 8c0-4.420-3.580-8-8-8z"/></svg>Star<i> on GitHub</i><span data-stars hidden></span></a></li></ul></nav>
+<style>:root{--w:1240px}.crumb{padding-top:22px;font-size:15.5px;color:var(--ink-2)}.crumb a{display:inline-flex;min-height:44px;align-items:center}h1{font-size:clamp(36px,4.6vw,64px);max-width:18em}.lede{font-size:20px;max-width:62ch;color:var(--ink-2);margin-top:18px}
+.ex{list-style:none;padding:0;margin-top:44px}.ex>li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px 40px;padding:34px 0;border-top:1px solid var(--line);align-items:center}.ex img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:var(--surface)}.ex h2{font-size:32px}.ex p{margin-top:12px;color:var(--ink-2);font-size:18px;max-width:52ch}.do{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.ex details{grid-column:1/-1}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}pre.p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.65;background:var(--surface);border-radius:14px;padding:20px;max-height:480px;overflow:auto}
+.sec{padding-top:clamp(52px,9vh,92px)}.sec>p{max-width:64ch;margin-top:14px}.pts{list-style:none;padding:0;margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px}.pts p{color:var(--ink-2);margin-top:6px;max-width:56ch}.steps{margin-top:18px;padding-left:22px}.steps li{margin-top:8px;max-width:64ch}.links{list-style:none;padding:0;margin-top:16px;display:flex;flex-wrap:wrap;gap:2px 26px}.links a{display:inline-flex;min-height:44px;align-items:center}
+.status{position:fixed;left:16px;right:16px;bottom:16px;z-index:9;padding:0;min-height:0;pointer-events:none}.status:not(:empty){background:var(--ink);color:var(--ground);border-radius:14px;padding:14px 18px;max-width:560px;margin:auto}
+@media(max-width:820px){.ex>li,.pts{grid-template-columns:minmax(0,1fr)}.ex h2{font-size:28px}}</style><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tailor","item":"https://madewithtailor.com/"},{"@type":"ListItem","position":2,"name":"Sites","item":"https://madewithtailor.com/sites"},{"@type":"ListItem","position":3,"name":"Salon, barber and spa website examples","item":"https://madewithtailor.com/examples/salon-and-spa-websites"}]},{"@type":"CollectionPage","name":"Salon, barber and spa website examples with prompts","description":"Five animated websites for a hair salon, barber, nail studio, day spa and bridal makeup. Open each one and copy its Claude prompt.","url":"https://madewithtailor.com/examples/salon-and-spa-websites","mainEntity":{"@type":"ItemList","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"name":"Hair salon","url":"https://madewithtailor.com/examples/salon-and-spa-websites#hair-salon"},{"@type":"ListItem","position":2,"name":"Day spa","url":"https://madewithtailor.com/examples/salon-and-spa-websites#day-spa"},{"@type":"ListItem","position":3,"name":"Barber","url":"https://madewithtailor.com/examples/salon-and-spa-websites#barber"},{"@type":"ListItem","position":4,"name":"Nail studio","url":"https://madewithtailor.com/examples/salon-and-spa-websites#nail-studio"},{"@type":"ListItem","position":5,"name":"Bridal makeup","url":"https://madewithtailor.com/examples/salon-and-spa-websites#bridal-makeup"}]}}]}</script><main id="main"><nav class="crumb" aria-label="Breadcrumb"><a href="../sites">All example sites</a></nav>
+<h1>Salon, barber and spa website examples, with the Claude prompt for each</h1><p class="lede">A salon’s website has to show the work, what it costs and how long it takes. These five each do it with one idea from the chair, the mirror or the treatment room.</p><p class="lede">Open any site and scroll it. If you like one, copy its prompt and add your own business. The businesses are invented; the sites are real, working pages made with <a href="../">Tailor</a>, a free Claude Code plugin.</p>
+<ol class="ex"><li id="hair-salon"><a href="../library/beauty/hair-salon/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/library/beauty-hair-salon.webp" width="640" height="400" fetchpriority="high" alt="Hair salon website example"></a><div><h2>Hair salon</h2><p>A six-chair salon in Manchester. Six textures of hair are cut to one line, then grow together from 30 minutes to five hours.</p><div class="do"><button class="btn main" data-copy-from="p-beauty-hair-salon" data-done="Prompt copied. Paste it into Claude Code and add your business where it says MY BUSINESS." aria-label="Copy prompt: Hair salon">Copy prompt</button><a class="btn" href="../library/beauty/hair-salon/" target="_blank" rel="noopener">Open the site<span class="vh">: Hair salon</span></a></div></div>
+<details><summary>Read the hair salon prompt</summary><pre class="p" id="p-beauty-hair-salon" tabindex="0">Build a one-page animated website for my business. Follow this design: the colours, type, layout and movement are described below. Only the content is mine.
+
+MY BUSINESS: [name, what you do, where you are, prices, contact details, and a link if you have one]
+
+Fill in anything in [SQUARE BRACKETS] below from those details. Use only facts I give you. Don't invent reviews, prices or numbers. If something is missing, ask me first.
+
+=== THE DESIGN ===
+- [BUSINESS NAME], [CITY], [ADDRESS], [PHONE], [EMAIL], [BOOKING LINK], [HOURS]
+- [PROMISE] in two short lines (ours: you pay for time; any hair, any head)
+- [ONE LINE]: who you cut for and how you price
+- [SIX TIMES AND PRICES], from the shortest to the longest
+- [WHAT FITS] in each time, one to three services each
+- [COLOUR EXTRAS]: three, with prices
+- [THE LINE YOU TOOK OFF YOUR LIST]: one honest sentence, with the phrase you dropped
+- [FOUR STEPS], the last about finishing early
+- [STYLISTS]: names and what each does best
+- [THREE POLICIES], [FOUR QUESTIONS AND ANSWERS]
+- [REAL REVIEWS], with permission
+
+## The page
+
+Build one page in plain HTML and CSS with a little JavaScript. The idea: the hair changes, the price list doesn't. Never split prices by gender. Never line a hair texture up with a price, or a reader will think one texture costs more. Show at least four textures wherever hair appears.
+
+**Colours:** ground #F4F1EF, white #FFFFFF, ink #241D1C, soft ink #665955, rules #D9D1CC, one accent #9C3F1D with white text on it. The accent is only for buttons, the cut line, the current price, step numbers and link underlines. One dark section uses #241D1C with #F4F1EF text. The only other colours are the true colours of hair: near-black, copper, brown, silver.
+
+**Type:** Jost (open licence) for everything. Weight 500, tight tracking (-0.04em) for headlines; 400 for text at 18px. Main headline about 117px on a 1440px screen, 48px on a phone.
+
+**Bar:** name on the left, five links, one accent button. It stays at the top. On phones: name, button and a menu button that opens a full-screen list.
+
+## Sections, in order
+
+1. **Hero and prices (the signature).** Six thick locks of hair (straight, wavy, curly, coily, braids, locs) hang from the bottom of the bar across the whole screen, down to 43% of it. On load they drop in at uneven lengths. Scissors run left to right along a thin accent line, the uneven ends fall off, and all six end level. A small label sits under each. Below: the two-line headline, the one line, the button and a link to section 2. Then the section stays in place while you scroll. The hair shortens to the first time, the headline leaves, and the time and its price appear in very large type just under the cut line. Each step of scrolling makes all six locks longer together, in proportion to the minutes (five hours is ten times thirty minutes), and the time and price roll over together. The whole price list stays along the bottom, clickable, with the current one marked. The scissors open while the hair grows and close when it stops.
+2. **What usually fits.** White ground. Six rows, one for each time, with its services as radio buttons. Under each row, a single drawn strand whose length matches the time. On the right, a card that stays in view: the time, its price, three colour extras as tick boxes, the total and the button. The button fills in the form at the end.
+3. **The line you took off the list.** One large sentence. As you scroll, the dropped phrase leaves the sentence, slides past its end and falls to the rule below, leaving an underlined gap. Two reviews under it.
+4. **How it works.** Three short steps, then one long lock of hair across the page with marks at 60 and 90 minutes. The part after 60 is cut off and drops, with its price struck through. Step four in large type under it, with the review that proves it.
+5. **Stylists.** Three tall round-ended mirrors at different heights, each filled with a close-up of the hair that person does best, never a stock face. Names and roles below. Then one lock wider than the screen travels sideways as you scroll, changing from straight to wavy to curly to coily, above a sentence about training.
+6. **Before you come.** The dark section. On the left, a full-height lock of tangled hair with a pale wide-tooth comb. The comb moves down with the scroll and the hair above it is detangled. On the right: policies between rules, and four questions with their answers open.
+7. **Book.** The page's own ground. A very large heading, then a form across the full width with underlined fields: name, email, time, message. It opens the visitor's mail app and says so. Address, phone, email and hours in a row. Then the salon floor at closing time: a broom sweeps snips of all six kinds of hair into one pile, just above the footer.
+
+## Phones
+
+Nothing is pinned. The level hair and headline fill the first screen. The prices are six rows in normal flow, each with its own strip of all six textures, as long as its time. Use CSS scroll timelines with transforms only, and give pictures small phone copies.
+
+## Reduced motion
+
+Hair is already level. The six prices stand in a row, each under hair as long as its time. The phrase stays in its sentence, the cut piece is already lowered, the comb is part-way down, the floor is swept.
+
+## What to photograph
+
+If you use real photos in place of drawings: the back of six heads or six hanging locks, one per texture, same light, same pale ground, same length, hair filling the frame. One close-up per stylist of their own work. Ask permission for each head, and never show one texture alone.</pre></details></li>
+<li id="day-spa"><a href="../library/beauty/day-spa/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/library/beauty-day-spa.webp" width="640" height="400" loading="lazy" decoding="async" alt="Day spa website example"></a><div><h2>Day spa</h2><p>A small spa in Nelson where phones stay at the door. Eight lit phones sink into cedar slots and go dark.</p><div class="do"><button class="btn main" data-copy-from="p-beauty-day-spa" data-done="Prompt copied. Paste it into Claude Code and add your business where it says MY BUSINESS." aria-label="Copy prompt: Day spa">Copy prompt</button><a class="btn" href="../library/beauty/day-spa/" target="_blank" rel="noopener">Open the site<span class="vh">: Day spa</span></a></div></div>
+<details><summary>Read the day spa prompt</summary><pre class="p" id="p-beauty-day-spa" tabindex="0">Build a one-page animated website for my business. Follow this design: the colours, type, layout and movement are described below. Only the content is mine.
+
+MY BUSINESS: [name, what you do, where you are, prices, contact details, and a link if you have one]
+
+Fill in anything in [SQUARE BRACKETS] below from those details. Use only facts I give you. Don't invent reviews, prices or numbers. If something is missing, ask me first.
+
+=== THE DESIGN ===
+Build a one-page, responsive website for [SPA NAME], a small day spa in [CITY]. All text is real HTML. Put every colour and font in custom properties on `:root`.
+
+**Look.** Dark, warm and quiet. Ground #1D1C19, raised surface #292723, a deeper step #151412, text #ECE8DF, second text #B9B2A5, lines #45413A, one accent the colour of raw cedar #C99A6B with #1D1C19 text on it. No second strong colour. Headings in Faculty Glyphic (regular), body in Mulish 400 and 600, 17px or larger. Headline about 108px on desktop, 57px on phones. Photographs in muted colour. No spa stones, orchids or models with closed eyes.
+
+**Bar.** Sticky, solid ground: name left, four links and a cedar &quot;Book&quot; button right. Under 1000px, a Menu button opens a full sheet that closes on Esc and on a link.
+
+**1. First screen, the signature.** A three-line headline made of three short facts (&quot;[N] hours. [N] people. No phones.&quot;). On the right: one sentence, a &quot;Choose a session&quot; button, a &quot;See what's inside&quot; link, the times. Below, the full width of the screen: the front of a cedar box, made from a photo of timber boards, with one numbered wooden tag per guest. Behind it stand as many drawn phones, screens lit with blank notifications, chats and an incoming call. On load they buzz twice. On desktop this scene stays put while you scroll: the phones sink into the box one after another and go dark, and each tag swings. Then the boards rise over the whole screen carrying one large calm sentence.
+
+**2. How it works.** A tall photo of the entrance holds on the left. Four large steps pass on the right, each losing some light once read. A small drawn bell swings beside the last one.
+
+**3. The rooms.** A fern frond cut out on the dark, filling the right side and leaning slowly. A huge &quot;38&quot; for the hot pool rises beside it. A huge &quot;12&quot; for the cold plunge stands on a thin waterline, drops under it, and comes straight back up. Then a photo of the hot room beside three short entries.
+
+**4. Reviews.** Darker ground. Eleven small phone outlines light and go out one after another, then stay dark, above one large quote about reaching for a phone. Use your own quote and count. Two smaller quotes below.
+
+**5. Sessions.** Raised surface. The session times across the full width, each settling into line. Prices in cedar, and what is included.
+
+**6. Treatments.** Two wide rows with length, therapist and price. They slide in from opposite sides by a small amount.
+
+**7. Before you come.** The heading holds on the left. On the right the health note comes first, large, beside a cedar line that draws down; then rules, then four questions.
+
+**8. Booking.** The boards return, darkened. The form asks &quot;How many of you?&quot; with the numbered tags as real radio buttons; the chosen tag turns cedar and lifts. Then time, session, name, email, message. Say beside it that it opens the visitor's mail app and that health details should not be sent. The page closes on a wide photo of still water at dusk and one last line, then a small footer.
+
+**The page gets quieter as it goes down:** movement is largest at the top and very small by the end.
+
+**Phones.** Nothing is pinned. The phones sink as the page scrolls normally. The tags sit in two rows of four in the form. Use CSS scroll-driven animation with transform and opacity only.
+
+**Reduced motion.** No movement. The box is shown with some phones in and the rest out, all steps lit, the numbers at rest, all eleven marks visible.
+
+**Photograph:** close-up of your own timber wall, straight on; your entrance in real weather; one plant from your garden against black; the hot room with its window; water at the end of the day. No guests.</pre></details></li>
+<li id="barber"><a href="../library/beauty/barber/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/library/beauty-barber.webp" width="640" height="400" loading="lazy" decoding="async" alt="Barber website example"></a><div><h2>Barber</h2><p>A walk-in barber in Pittsburgh. Clippers cut strips through a screen of hair and go around the cowlick.</p><div class="do"><button class="btn main" data-copy-from="p-beauty-barber" data-done="Prompt copied. Paste it into Claude Code and add your business where it says MY BUSINESS." aria-label="Copy prompt: Barber">Copy prompt</button><a class="btn" href="../library/beauty/barber/" target="_blank" rel="noopener">Open the site<span class="vh">: Barber</span></a></div></div>
+<details><summary>Read the barber prompt</summary><pre class="p" id="p-beauty-barber" tabindex="0">Build a one-page animated website for my business. Follow this design: the colours, type, layout and movement are described below. Only the content is mine.
+
+MY BUSINESS: [name, what you do, where you are, prices, contact details, and a link if you have one]
+
+Fill in anything in [SQUARE BRACKETS] below from those details. Use only facts I give you. Don't invent reviews, prices or numbers. If something is missing, ask me first.
+
+=== THE DESIGN ===
+- [BUSINESS NAME], [CITY], [ADDRESS], [PHONE], [EMAIL], [HOURS]
+- [LINE PAGE LINK]: where people join the line
+- [PROMISE]: one short sentence, set on two lines
+- [ONE LINE]: what the shop is and what it does first
+- [THE SAYING]: how you cut, in two or three short sentences
+- [FOUR STEPS]: how the line works
+- [SEVEN SERVICES AND PRICES]
+- [FIVE HAIR PATTERNS]: a name, how it grows, what you do about it
+- [THREE BARBERS]: name, chair, what they do best
+- [GUARANTEE], [PAYMENT AND TIPS], [THREE QUESTIONS AND ANSWERS]
+- [REAL REVIEWS], with permission: one long, two short
+
+## The page
+
+Build one page in plain HTML and CSS with a little JavaScript. The idea: the page is a head of hair seen from above, and everything you read sits where it has been clipped. Avoid barber poles, razors, skulls, whiskey, and black and gold. Don't offer appointments. Mark any line of people as an example.
+
+**Colors:** ground #F2F4F2, white #FFFFFF, a darker ground #E3E8E5, ink #1C2526, soft ink #4A5658, rules #C6CFCC, one accent #0A6C6B with white text on it. The accent is for buttons, step numbers, the ring around &quot;you&quot;, link underlines and one object: the comb that holds the prices. Hair is drawn in five steps of ink, from #141B1C to #82908C, with one brown head and one gray head in the line.
+
+**Type:** Sansita 800 for headlines (about 106px on a 1440px screen, 52px on a phone) and Rethink Sans for text at 18px. Both have open licenses.
+
+**Bar:** the name on the left, five links, one accent button. It stays at the top. On phones: the name, the button and a menu button that opens a full-screen list.
+
+**How to draw the hair:** scatter thousands of short strokes on a canvas. Each one follows a growth direction, such as a spiral out of a crown. Pick its tone from its angle to the light, so a swirl shows as a sheen. Draw wide dark strokes first and thin light ones last.
+
+## Sections, in order
+
+1. **Hero (the signature).** Hair fills the whole first screen in one large swirl. On load, clippers run three strips from the left edge, and the two headline lines, the one line and the buttons appear in the strips. The strips are measured from the words, with a ragged edge. Then a real hand, cut out of a photo, reaches in from the right and rests its fingers on the crown. Scrolling clips the rest of the screen band by band, left to right and back, but goes around the cowlick, which is left as a round patch. The saying appears in the last band. The pointer combs the hair, and it springs back.
+2. **The line.** A large heading and a sentence. Four rows between thin rules: a number and a step on the left, and on the right a barber chair with the people waiting, all drawn as heads from above. Your head has an accent ring. It is nearer the chair in each row, then in it, then out with a neat cut. The rows slide toward the chair with the scroll.
+3. **Prices.** A large accent-colored comb comes in from the left edge. Each tooth is one service and its price in white display type. The tips overlap a tall photo of a real comb in real hair. Payment and tips go under it.
+4. **Know your swirl.** White ground. One large head from above stays in place on the left, with ears and a nose drawn as simple outlines. On the right the five pattern names pass in very large type. As each one reaches the middle, the same strands turn into that pattern: a tuft at the front, two crowns, a sideways neckline, coils, and hair lying one way.
+5. **Barbers.** Three heads from above, each lower than the last, with the hair that barber is known for. Never use a stock face. The heads turn to face you as they scroll in. The two short reviews sit under the barbers they name.
+6. **Good to know.** Darker ground. The long review in very large type. Two of its words have letters that stick up at odd angles and lie flat as you scroll. Under it, a photo of the back of a head, the guarantee and the questions with their answers open.
+7. **Find us.** A very large heading, then the address, hours, phone and email in a row. The form is the shop's mirror: a wide white panel with a thick ink frame, hung over a black and white photo of empty chairs on a checkered floor. It settles straight as it arrives. It opens the visitor's mail app and says so. The photo runs into a dark footer.
+
+## Phones
+
+Nothing is pinned. The words come first in clipped strips, then the swirl with the hand on it, then the saying. The comb is full width. Each of the five patterns has its own drawn head above its name, saved as a small picture. Use CSS scroll timelines with transforms only, and no script while scrolling.
+
+## Reduced motion
+
+The screen is already clipped, with the cowlick left and the saying in place. The five patterns stand as five drawn heads beside their names. The rows, comb, heads, letters and mirror are at rest.
+
+## What to photograph
+
+- A barber's hand and forearm from the side, fingers pointing down, on a plain light background so it can be cut out
+- A comb and scissors in hair, close up, with no face
+- The back of a head with a real cowlick
+- Your chairs and floor, empty, from straight ahead</pre></details></li>
+<li id="nail-studio"><a href="../library/beauty/nail-studio/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/library/beauty-nail-studio.webp" width="640" height="400" loading="lazy" decoding="async" alt="Nail studio website example"></a><div><h2>Nail studio</h2><p>A nail studio in Lisbon run by three painters. Half a lemon shrinks from a wall-size painting on to a little finger.</p><div class="do"><button class="btn main" data-copy-from="p-beauty-nail-studio" data-done="Prompt copied. Paste it into Claude Code and add your business where it says MY BUSINESS." aria-label="Copy prompt: Nail studio">Copy prompt</button><a class="btn" href="../library/beauty/nail-studio/" target="_blank" rel="noopener">Open the site<span class="vh">: Nail studio</span></a></div></div>
+<details><summary>Read the nail studio prompt</summary><pre class="p" id="p-beauty-nail-studio" tabindex="0">Build a one-page animated website for my business. Follow this design: the colours, type, layout and movement are described below. Only the content is mine.
+
+MY BUSINESS: [name, what you do, where you are, prices, contact details, and a link if you have one]
+
+Fill in anything in [SQUARE BRACKETS] below from those details. Use only facts I give you. Don't invent reviews, prices or numbers. If something is missing, ask me first.
+
+=== THE DESIGN ===
+- `[BUSINESS NAME]`, `[CITY]`, `[ADDRESS]`, `[OPENING HOURS]`, `[EMAIL]`, `[BOOKING LINK]`
+- `[HEADLINE]` (about seven words) and `[ONE SENTENCE ABOUT THE STUDIO]`
+- `[COLLECTION NAME]` and ten numbered designs: `[NO.] [TITLE]`
+- Four services: `[NAME] [WHAT IS PAINTED] [TIME] [PRICE]`, plus removal and deposit rules
+- `[PEOPLE]`: name, role, what each is good at. `[REVIEWS]`: real ones only
+- `[POSTAL SET]`: price, sizing kit, delivery time. Four questions with answers
+
+Build a one-page responsive website for `[BUSINESS NAME]`, a nail studio in `[CITY]`. Treat each design as a gallery painting that ends up on a fingernail.
+
+## Look
+
+- White gallery wall, so the paintings bring the colour. Ground `#F8F6F4`, white `#FFFFFF`, ink `#2A1C2A`, quiet text `#66566A`, hairlines `#DDD5DA`, one accent `#8C2459` with white text. The accent is for buttons, plain nails, small marks and one full section, the booking form. One section is dark ink.
+- Headings: Piazzolla, bold, tight. Body: Commissioner, 18px. The headline is about 108px on a laptop and 48px on a phone.
+- Ten brushed, gouache-like paintings, 3:4 upright, each one object on a muted ground, with visible brush strokes and a soft shadow. The same files are used as wall pictures, as nails (a 3:4 shape with rounded ends) and as thumbnails.
+- Drawn fingertips with soft side shading and knuckle lines, in several skin tones from very deep to very fair. Short nails. No glitter, no marble.
+- Small white wall labels under pictures: number, then title.
+
+## Sections, in order
+
+1. **First screen.** A plain sticky bar. Headline on the left in three lines, one sentence, the main button &quot;Book a sitting&quot; and a text link. On the right, design No. 1 hangs very large in a nail shape with its wall label. It swings and settles on load. The section stays in place while you scroll: the painting shrinks while ten fingers rise from the bottom, nine already painted. It lands exactly on the one bare nail, the left little finger. Then a short second line appears on the right.
+2. **The collection.** The name in huge type. Ten pictures of mixed sizes hang in two uneven rows. Each hangs crooked and is set straight as it scrolls in.
+3. **Hold a tip against your hand.** A big finger on the right. A skin tone slider and ten painted buttons on the left. The chosen painting slides on to the nail.
+4. **Services.** Four rows: name, ten tiny nails showing exactly which are plain and which are painted, time, price. The paint slides up into the nails.
+5. **How it works.** A pencil sketch of design No. 1 fills with paint. Four numbered steps. One upright photo of hands at work.
+6. **People.** Big names on hairlines, with three small nails each that show their skill: one picture that gets smaller, patterns and a ruled line that draws itself, a fruit, an animal and some weather. One wide photo of brushes.
+7. **Reviews.** Three quotes, each with a fingertip that shows the nail it talks about. The first thumb turns until it points up.
+8. **By post,** on dark ink. It slides over the reviews. Ten tips drop into a box of ten slots beside the price.
+9. **Questions.** Four answers. Three small chairs move side by side.
+10. **Booking,** on the accent colour. Address, hours, email, and a white form: service, name, email, message. Ten small nails show the service chosen. The form opens the visitor's mail app and says so.
+11. **Ending.** One closing sentence, then ten painted fingertips. Knitted gloves slide down and cover them.
+
+## Motion
+
+Everything follows the scroll and runs backwards too. Only transform and opacity move.
+
+**Phone:** the two hands stand one behind the other so nails stay big. Pictures hang in two columns. Use CSS scroll timelines, no script while scrolling. The menu button opens a full sheet of links.
+
+**Reduced motion:** nothing is pinned. The ten finished nails sit under the headline, pictures hang straight, the box is full, and the gloves are half on.
+
+## Rules
+
+- All words are real text, never inside pictures. Colours and fonts are variables.
+- Visible focus, 44px targets, 4.5:1 contrast, no sideways scroll at 360px.
+- Don't invent reviews, prices or health claims.
+
+## What to photograph
+
+- A painter's hand working on a client's short nails, close, in daylight, faces out of frame.
+- Your brushes on the table. Your own designs, flat and front-on, one per picture.</pre></details></li>
+<li id="bridal-makeup"><a href="../library/beauty/bridal-makeup/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/library/beauty-bridal-makeup.webp" width="640" height="400" loading="lazy" decoding="async" alt="Bridal makeup website example"></a><div><h2>Bridal makeup</h2><p>A makeup and hair duo in Cape Town. A dressing mirror turns from noon to late afternoon to candles, to match the light at your ceremony.</p><div class="do"><button class="btn main" data-copy-from="p-beauty-bridal-makeup" data-done="Prompt copied. Paste it into Claude Code and add your business where it says MY BUSINESS." aria-label="Copy prompt: Bridal makeup">Copy prompt</button><a class="btn" href="../library/beauty/bridal-makeup/" target="_blank" rel="noopener">Open the site<span class="vh">: Bridal makeup</span></a></div></div>
+<details><summary>Read the bridal makeup prompt</summary><pre class="p" id="p-beauty-bridal-makeup" tabindex="0">Build a one-page animated website for my business. Follow this design: the colours, type, layout and movement are described below. Only the content is mine.
+
+MY BUSINESS: [name, what you do, where you are, prices, contact details, and a link if you have one]
+
+Fill in anything in [SQUARE BRACKETS] below from those details. Use only facts I give you. Don't invent reviews, prices or numbers. If something is missing, ask me first.
+
+=== THE DESIGN ===
+Fill these in first:
+
+- [BUSINESS NAME], [CITY], [ADDRESS], [EMAIL], [HOURS]
+- [HEADLINE: one line of about 35 characters on what the client gets]
+- [ONE SENTENCE: who you are and what you do differently]
+- [THREE CONDITIONS YOU PLAN FOR, each with a name, three or four words, and one sentence]
+- [MAKEUP PRICES] and [HAIR PRICES]: one main price each, then two to four smaller ones
+- [HOW THE DAY RUNS: minutes for the client, minutes for each guest, start, finish and ceremony times]
+- [THREE STEPS BEFORE THE DAY], [YOUR PRODUCT RANGE], [TWO PEOPLE: name, craft, one line each]
+- [THREE REAL REVIEWS], [TERMS: deposit, travel, changing the date], [THREE QUESTIONS AND ANSWERS]
+
+Build one responsive page in plain HTML, CSS and JavaScript, all words as real text.
+
+**Look.** Dusk, just before the candles. Ground #221C26, darker ground #1A151D, raised surface #2F2733, lines #51465A, text #F1EAE6, quieter text #C4B8BE, mirror frame #6E544C. One accent, #E3A27C with #221C26 text on it, for buttons, the current mark and thin lines only. One section is pale (#F1EAE6 with #221C26 text). No gold, no blush florals, no script type.
+**Type.** Belleza for headings, prices, names, quotes and the form's sentence (one weight; headline 46 to 92px). Onest 400 to 600 for everything else, 17px with 1.6 line height.
+
+**Sections in order**
+1. **Bar and first screen.** Plain sticky bar: name, five links, one button. The headline runs in one centred line. Under it, the sentence on the left and &quot;Check your date&quot; with &quot;See the prices&quot; on the right. Below stands a dressing mirror with three leaves on a thin shelf: an arched centre leaf and two hinged side leaves with sloping tops. Each leaf holds a photo in a different light: noon, late afternoon, candles.
+   *Signature:* the side leaves swing open on load. The mirror then stays on screen while you scroll and turns: noon leaf to the front, then the centre, then the candles. The other leaves dim. Under the shelf, three short texts stay readable all the time, and an accent line marks the current one. The mirror leans slightly with the pointer.
+2. **Prices.** Three columns: an arched photo, Makeup, Hair. Main prices at about 100px, the rest as ruled rows. An accent line climbs from the trial price to the main price it is taken off.
+3. **The morning,** on the pale ground, sliding over the prices. A bar drawn to scale: one block per guest, a longer accent block for the client, a gap, then a line marked &quot;Ceremony&quot;. The blocks slide in from the ceremony end, because the day is planned backwards. Below: a photo and the three steps before the day.
+4. **Us.** The product range as a large sentence, then three full-width rows of 20 real skin shades, very deep to very fair (warm, neutral, cool). The rows open out from a stack. Then the two people as large names with no photos, and a wide strip of brushes.
+5. **Reviews** on the raised surface. A small accent sun follows a falling curve above three quotes set at three widths of the same row.
+6. **Good to know.** Terms on the left with a distance line that draws solid to the included distance and dashed beyond it; questions on the right, all open.
+7. **Your date.** The candle photo opens from an arched leaf to fill the room. The form is one sentence with blanks: &quot;We're getting married on … at … and the ceremony is at … My name is … and you can write to me at … You should also know that …&quot;. Real labels, errors under each blank, and a button that opens the visitor's mail app. Never say &quot;sent&quot;.
+
+**Phones.** Nothing is pinned. The headline takes three lines, the mirror fits the screen with its side leaves cut by the edges and turns a little as it passes. The three lights follow as rows, each with a small arched photo. Columns stack. Use CSS scroll-linked animation (transform and opacity only) and no script while scrolling. The bar keeps the name and a menu button.
+**Reduced motion.** The mirror stands open with all three leaves lit, every block and line is finished, and the candle photo is full size.
+
+**Photograph.** Real clients, with permission, in the light you name: white fabric at noon, a couple in low sun, faces or hands by candlelight. Show several skin tones and hair types. Also a hair detail, your brushes, and hands by a window. Keep brand names out of view.</pre></details></li></ol>
+<section class="sec"><h2>What a salon or spa website needs</h2><ul class="pts"><li><h3>A price list that explains itself</h3><p>The hair salon charges by minutes in the chair, with one list for everyone.</p></li><li><h3>How long it takes</h3><p>Put the time beside the price. People plan the rest of the day around it.</p></li><li><h3>Who you can look after</h3><p>The salon and the barber both say they cut every hair texture. Say it only if it’s true.</p></li><li><h3>How to book, or that you can’t</h3><p>The barber is walk-in only and says so straight away.</p></li><li><h3>What to do before coming</h3><p>The salon tells people to arrive with their hair however it is.</p></li></ul></section>
+<section class="sec"><h2>Make your own</h2><ol class="steps"><li>Copy the prompt of the site you like best.</li><li>Paste it into Claude Code and fill in the line that says MY BUSINESS.</li><li>Check every fact, price and review before you publish. Use only real ones.</li></ol><p>Want a new design instead of one of these? <a href="../install">Install Tailor</a> and give it your business name or link. To write the prompt yourself, read <a href="../guides/claude-website-prompt">how to write a Claude prompt for a website</a>.</p></section>
+<section class="sec"><h2>Other industries</h2><ul class="links"><li><a href="../examples/restaurant-websites">Restaurant website examples</a></li><li><a href="../examples/clinic-and-dentist-websites">Clinic and dentist website examples</a></li><li><a href="../examples/real-estate-websites">Real estate website examples</a></li><li><a href="../examples/gym-and-fitness-websites">Gym and fitness website examples</a></li><li><a href="../examples/law-firm-and-accountant-websites">Law firm and accountant website examples</a></li><li><a href="../examples/home-service-websites">Plumber, roofer and home service website examples</a></li><li><a href="../examples/hotel-and-travel-websites">Hotel and travel website examples</a></li><li><a href="../examples/school-and-tutor-websites">School, course and tutor website examples</a></li><li><a href="../examples/garage-and-car-websites">Garage and car business website examples</a></li></ul></section><p class="status" role="status"></p></main>
+<footer><div class="in"><div><p>Tailor is a free, open-source Claude Code plugin that designs and builds animated one-page websites.</p><p class="ask"><a class="btn" href="https://github.com/LogicHuddle/tailor"><svg class="si" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.300 5.800.850-4.200 4.100 1 5.800L10 14.900l-5.200 2.750 1-5.800-4.200-4.100 5.800-.850z"/></svg>Star Tailor on GitHub</a></p></div><nav aria-label="Footer"><div><h2>Tailor</h2><ul><li><a href="../sites">Sites</a></li><li><a href="../how-it-works">How it works</a></li><li><a href="../compare/">Compare</a></li><li><a href="../install">Install Tailor</a></li><li><a href="../#credits">Credits</a></li></ul></div><div><h2>GitHub</h2><ul><li><a href="https://github.com/LogicHuddle/tailor">Source code</a></li><li><a href="https://github.com/LogicHuddle/tailor/fork">Fork it</a></li><li><a href="https://github.com/LogicHuddle/tailor/issues">Report a problem</a></li><li><a href="https://github.com/LogicHuddle/tailor/issues">Suggest an idea</a></li><li><a href="https://github.com/LogicHuddle/tailor#contribute">Contribute</a></li><li><a href="https://github.com/LogicHuddle/tailor/blob/main/LICENSE">Apache 2.0 licence</a></li></ul></div></nav><small>The businesses in the example sites are invented.<!-- seo --> <a href="../privacy">Privacy</a><!-- /seo --></small></div></footer>
+<script src="../assets/compare.js" defer></script></body></html>
