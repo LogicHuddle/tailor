@@ -19,7 +19,7 @@ Sites are written to `sites/<name>/` in the folder you run Tailor from. Don't bu
 ```bash
 npm run test:quick                            # no browser, a few seconds: use while editing
 node --test engine/test/<file>.test.mjs       # one file
-npm test                                      # everything, about 12 minutes: run before merging
+npm test                                      # everything, 12 to 15 minutes: run before merging
 ```
 
 Tests skipped by the quick run have not passed. Only `npm test` runs them.
