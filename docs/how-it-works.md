@@ -1,3 +1,13 @@
+<p align="center">
+  <a href="../README.md">Overview</a> &nbsp;|&nbsp;
+  <a href="install.md">Install</a> &nbsp;|&nbsp;
+  <a href="commands.md">Commands</a> &nbsp;|&nbsp;
+  <b>How it works</b> &nbsp;|&nbsp;
+  <a href="compare.md">Comparison</a> &nbsp;|&nbsp;
+  <a href="tools.md">Tools and tests</a> &nbsp;|&nbsp;
+  <a href="https://madewithtailor.com/">Live demos ↗</a>
+</p>
+
 # How Tailor works
 
 Tailor works like a small design studio: it learns about the business, designs for it, builds the page and checks the result.

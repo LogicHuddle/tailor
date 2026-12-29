@@ -1,3 +1,13 @@
+<p align="center">
+  <a href="../README.md">Overview</a> &nbsp;|&nbsp;
+  <a href="install.md">Install</a> &nbsp;|&nbsp;
+  <b>Commands</b> &nbsp;|&nbsp;
+  <a href="how-it-works.md">How it works</a> &nbsp;|&nbsp;
+  <a href="compare.md">Comparison</a> &nbsp;|&nbsp;
+  <a href="tools.md">Tools and tests</a> &nbsp;|&nbsp;
+  <a href="https://madewithtailor.com/">Live demos ↗</a>
+</p>
+
 # Commands
 
 Run these in Claude Code, from the folder where you want your sites. Add `--help` to any command to see its options.

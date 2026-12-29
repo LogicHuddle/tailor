@@ -1,3 +1,15 @@
+<a href="https://madewithtailor.com/"><img src="docs/images/banner.webp" alt="Tailor: animated websites for any business. Give it a name, a link or an idea. Beside the words, six websites made with Tailor." width="100%"></a>
+
+<p align="center">
+  <b>Overview</b> &nbsp;|&nbsp;
+  <a href="docs/install.md">Install</a> &nbsp;|&nbsp;
+  <a href="docs/commands.md">Commands</a> &nbsp;|&nbsp;
+  <a href="docs/how-it-works.md">How it works</a> &nbsp;|&nbsp;
+  <a href="docs/compare.md">Comparison</a> &nbsp;|&nbsp;
+  <a href="docs/tools.md">Tools and tests</a> &nbsp;|&nbsp;
+  <a href="https://madewithtailor.com/">Live demos ↗</a>
+</p>
+
 # Tailor Designs
 
 **Animated websites for any business.** Give Tailor a name, a link or an idea. It designs and builds a one-page website for that business, with motion that shows what it does.
@@ -91,6 +103,9 @@ Same facts, same model, same amount of scrolling. Click any recording to compare
 
 [![A night kitchen: websites by Claude alone, UI/UX Pro Max and Tailor, scrolling side by side](docs/images/compare-night-kitchen.webp)](https://madewithtailor.com/compare/)
 
+<details>
+<summary><b>Show three more: a repair school, a clinic for musicians and a seed library</b></summary>
+
 **A repair school**
 
 [![A repair school: websites by Claude alone, UI/UX Pro Max and Tailor, scrolling side by side](docs/images/compare-repair-school.webp)](https://madewithtailor.com/compare/)
@@ -103,7 +118,9 @@ Same facts, same model, same amount of scrolling. Click any recording to compare
 
 [![A free seed library: websites by Claude alone, UI/UX Pro Max and Tailor, scrolling side by side](docs/images/compare-seed-library.webp)](https://madewithtailor.com/compare/)
 
-The first two are good pages, and much faster to make. Tailor spends about two hours turning the business into something you want to scroll.
+</details>
+
+Claude alone and UI/UX Pro Max make good pages, and much faster. Tailor spends about two hours turning the business into something you want to scroll.
 
 **[See all ten businesses side by side](docs/compare.md)**
 
@@ -154,7 +171,7 @@ There is nothing to install: the tools use only what comes with Node. [`CLAUDE.m
 
 ## Licence
 
-[Apache 2.0](LICENSE). Copyright 2026 Siddharth Deshpande.
+[Apache 2.0](LICENSE). Copyright 2026 LogicHuddle.
 
 ## Credits
 

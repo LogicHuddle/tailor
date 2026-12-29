@@ -1,3 +1,13 @@
+<p align="center">
+  <a href="../README.md">Overview</a> &nbsp;|&nbsp;
+  <a href="install.md">Install</a> &nbsp;|&nbsp;
+  <a href="commands.md">Commands</a> &nbsp;|&nbsp;
+  <a href="how-it-works.md">How it works</a> &nbsp;|&nbsp;
+  <b>Comparison</b> &nbsp;|&nbsp;
+  <a href="tools.md">Tools and tests</a> &nbsp;|&nbsp;
+  <a href="https://madewithtailor.com/">Live demos ↗</a>
+</p>
+
 # Ten businesses, three ways
 
 Each recording shows three websites for the same business, scrolled by the same amount: **Claude alone**, **Claude with UI/UX Pro Max**, and **Tailor**. Click one to open the Tailor page, or use the links under it to open all three.

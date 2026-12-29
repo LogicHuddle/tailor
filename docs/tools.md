@@ -1,3 +1,13 @@
+<p align="center">
+  <a href="../README.md">Overview</a> &nbsp;|&nbsp;
+  <a href="install.md">Install</a> &nbsp;|&nbsp;
+  <a href="commands.md">Commands</a> &nbsp;|&nbsp;
+  <a href="how-it-works.md">How it works</a> &nbsp;|&nbsp;
+  <a href="compare.md">Comparison</a> &nbsp;|&nbsp;
+  <b>Tools and tests</b> &nbsp;|&nbsp;
+  <a href="https://madewithtailor.com/">Live demos ↗</a>
+</p>
+
 # Tools and tests
 
 For people working on Tailor itself. You don't need these to make a site. [`CLAUDE.md`](../CLAUDE.md) holds the working rules.
