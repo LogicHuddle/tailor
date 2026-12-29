@@ -54,11 +54,10 @@
       var src = d.getElementById(from), text = src ? src.textContent : '';
       return send(/plugin install tailor/.test(text) ? 'copy_install' : 'copy_command', text, t);
     }
+    if (t.closest('.inds')) return send('open_folder', t.dataset.f || 'all', t);
     if (t.tagName === 'SUMMARY') return t.parentNode.open || send('open_folder', t.parentNode.id.replace(/^f-/, '') || t.textContent, t);
     if ((m = href.match(/(?:demos|library)\/(.+?)\/?$/))) {
-      // On a wide screen, a site picked on the Sites page opens beside the list, not in a new tab.
-      var beside = t.closest('.tree,.cards') && matchMedia('(min-width:821px)').matches && !e.metaKey && !e.ctrlKey && !e.shiftKey;
-      return send(beside ? 'preview_site' : 'open_demo', m[1].replace('/', '-'), t);
+      return send('open_demo', m[1].replace('/', '-'), t);
     }
     if (/^https:\/\/github\.com\/LogicHuddle\/tailor/.test(href)) return send('github_click', href.replace(/^.*LogicHuddle\/tailor/, '') || '/', t);
     if (t.tagName === 'BUTTON') return send('button_click', t.getAttribute('aria-label') || t.textContent, t);
