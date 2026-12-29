@@ -27,7 +27,7 @@ Tailor is a Claude Code plugin that turns a name, a link or an idea into a one-p
 
 - While editing, run `npm run test:quick`: a few seconds, no browser. The tests it skips have not passed.
 - For one change, run only the tests that cover it: `node --test engine/test/<file>.test.mjs`.
-- The full `npm test` takes about 12 minutes and needs a browser (Chrome, Chromium, Edge or Brave). Agents run it with the shell tool's background option, wait for its completion notice and read the output once.
+- The full `npm test` takes 12 to 15 minutes and needs a browser (Chrome, Chromium, Edge or Brave). Agents run it with the shell tool's background option, wait for its completion notice and read the output once.
 - Never write a wait loop (`sleep`, `until`, polling). Before you finish, stop every background command you started.
 - Use `look.mjs` to look and `check.mjs --only` to measure. Don't write scripts that start Chrome: these two close theirs. Set `CHROME_PATH` if your browser isn't found.
 - When a check fails correct work, fix the check and add a test. Don't work around it in the page.

@@ -6,7 +6,7 @@ Tailor works like a small design studio: it learns about the business, designs f
 
 1. **Learn the business.** Tailor reads the website or public pages and collects real facts, words, pictures and brand colours.
 2. **Find the idea.** It looks for something only this business could show. A night kitchen's plate can be a clock; a bookkeeper for fishing crews can work below the waterline.
-3. **Design.** You approve a quick draft, or pick from three designs.
+3. **Design.** Tailor picks a style that recent sites haven't overused, keeps colour calm unless there is a reason to be bold, and looks for a photo when several recent sites had none. You approve a quick draft, or pick from three designs.
 4. **Prove the motion.** The main animation is measured on a simulated slow phone before the rest is built.
 5. **Plan and build.** Each section answers a question a visitor would ask, and its motion helps explain the answer.
 6. **Review and polish.** Separate reviewers check the design, the facts and the page. Tailor fixes what they find, in up to three rounds.
@@ -30,6 +30,8 @@ Everything is in `sites/<name>/`:
 | `facts.json` | The facts used |
 | `check/` | Screenshots and check results |
 | `fast/` | Your untouched draft, if studio finished one |
+
+Beside your sites, `sites/DIRECTIONS-LOG.md` lists the style, photo use and colour of each one. Keep it: Tailor reads it so your next site doesn't look like the last.
 
 ## How it treats motion
 

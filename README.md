@@ -78,6 +78,7 @@ No website yet? Describe the idea instead: `/tailor:design a neighbourhood baker
 ## What makes it different
 
 - **No templates.** Each design starts from the business: its work, its words and its brand.
+- **Sites that don't look alike.** Tailor keeps track of the styles it has used and avoids repeating them too often. Colour stays calm unless the business, or you, call for more.
 - **Motion with a reason.** One main animation shows what the business does, and smaller moments help explain the rest. Visitors who turn motion off get a still version designed for them.
 - **Real facts only.** Tailor doesn't invent numbers, reviews or people. Missing facts are left out or marked.
 - **Checked before you get it.** Studio checks phone sizes, keyboard use, contrast and how smoothly the page moves, then lists anything still open in a report.
@@ -124,6 +125,7 @@ All the words go in separate content files, so you can edit them without touchin
 |---|---|---|
 | `/tailor:design` | Get one design, built, as a first look | About 15 minutes |
 | `/tailor:studio` | Finish a design you like, or start with three to choose from | About 2 hours |
+| `/tailor:design --restyle` | Copy a finished site into [another style](docs/commands.md#try-a-finished-site-in-another-style) | |
 | `/tailor:choices` | See three designs with nothing built | |
 | `/tailor:export` | Turn a site into plain HTML, Astro or Next.js | |
 | `/tailor:batch` | Get design choices for a list of businesses | |
@@ -145,7 +147,7 @@ Bug reports and ideas are welcome in [Issues](https://github.com/LogicHuddle/tai
 
 1. Fork the repo and make a branch.
 2. Try your copy with `claude --plugin-dir <path to your copy>`, from a folder outside the repo.
-3. Run `npm run test:quick` while you edit, and `npm test` (about 12 minutes, needs a browser) before you open a pull request.
+3. Run `npm run test:quick` while you edit, and `npm test` (12 to 15 minutes, needs a browser) before you open a pull request.
 4. Open a pull request that says what changed and why.
 
 There is nothing to install: the tools use only what comes with Node. [`CLAUDE.md`](CLAUDE.md) explains how the repo is laid out and its working rules.
