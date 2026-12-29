@@ -1,3 +1,13 @@
+<p align="center">
+  <a href="../README.md">Overview</a> &nbsp;|&nbsp;
+  <a href="install.md">Install</a> &nbsp;|&nbsp;
+  <a href="commands.md">Commands</a> &nbsp;|&nbsp;
+  <b>How it works</b> &nbsp;|&nbsp;
+  <a href="compare.md">Comparison</a> &nbsp;|&nbsp;
+  <a href="tools.md">Tools and tests</a> &nbsp;|&nbsp;
+  <a href="https://madewithtailor.com/">Live demos ↗</a>
+</p>
+
 # How Tailor works
 
 Tailor works like a small design studio: it learns about the business, designs for it, builds the page and checks the result.
@@ -14,7 +24,7 @@ Tailor works like a small design studio: it learns about the business, designs f
 
 That is the full `/tailor:studio` process. `/tailor:design` is a shorter version, with no separate reviewers.
 
-![A night kitchen's website: as you scroll, the plate works as a clock and the food on it changes with the hour](images/scroll-night-kitchen.webp)
+[![A night kitchen's website: as you scroll, the plate works as a clock and the food on it changes with the hour](images/scroll-night-kitchen.webp)](https://madewithtailor.com/demos/night-kitchen/tailor/)
 
 *The night kitchen: the plate is a clock, and scrolling moves the ladle through the night.*
 

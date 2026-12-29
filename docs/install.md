@@ -1,3 +1,13 @@
+<p align="center">
+  <a href="../README.md">Overview</a> &nbsp;|&nbsp;
+  <b>Install</b> &nbsp;|&nbsp;
+  <a href="commands.md">Commands</a> &nbsp;|&nbsp;
+  <a href="how-it-works.md">How it works</a> &nbsp;|&nbsp;
+  <a href="compare.md">Comparison</a> &nbsp;|&nbsp;
+  <a href="tools.md">Tools and tests</a> &nbsp;|&nbsp;
+  <a href="https://madewithtailor.com/">Live demos ↗</a>
+</p>
+
 # Install Tailor
 
 ## Before you start
