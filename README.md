@@ -6,7 +6,7 @@
 
 *Six businesses, six different ideas. Each scene moves as you scroll.*
 
-**Try it yourself:** [the foundry](https://logichuddle.github.io/tailor/demos/foundry/) · [a sound effects studio](https://logichuddle.github.io/tailor/demos/foley-studio/)
+**Try it yourself:** [the foundry](https://madewithtailor.com/demos/foundry/) · [a sound effects studio](https://madewithtailor.com/demos/foley-studio/)
 
 ## One tool, very different sites
 
