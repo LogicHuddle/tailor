@@ -3,7 +3,7 @@
 // target on the browser's one connection (flat sessions), so a check needs a single Chrome.
 import { execFileSync, spawn } from 'node:child_process';
 import { mkdtempSync, rmSync, statSync } from 'node:fs';
-import { homedir, tmpdir } from 'node:os';
+import { cpus, homedir, tmpdir } from 'node:os';
 import { join, posix, win32 } from 'node:path';
 
 const isFile = p => { try { return statSync(p).isFile(); } catch { return false; } };
@@ -40,13 +40,24 @@ export function findBrowser({ chrome, env = process.env, platform = process.plat
 }
 export const findChrome = chrome => findBrowser({ chrome })?.path ?? null;
 
+// How to start the browser: [command, first arguments]. An Intel build of Node on an Apple-chip Mac runs translated
+// (Rosetta), and so does every program it starts: Chrome's scripts then run many times slower. `arch` starts the native
+// part of the app instead, or the Intel one when that is all there is. It replaces itself, so the process id is Chrome's.
+export function chromeCommand(bin, { platform = process.platform, arch = process.arch, cpu = cpus()[0]?.model ?? '' } = {}) {
+  return platform === 'darwin' && arch === 'x64' && /^Apple/.test(cpu) ? ['/usr/bin/arch', ['-arm64', '-x86_64', bin]] : [bin, []];
+}
+
 // The flags every headless run here uses. Chrome will not start as root with its sandbox. Chrome's own animated
 // wheel and key scrolling is off, so a wheel notch that glides is the page's smoothed scroll, never the browser's.
 // Headless Chrome reports the machine's own pointer: a Linux server with no mouse matches (hover: none) and
 // (pointer: none), so a page's mouse-only glide never switches on there. Report a desktop mouse everywhere;
 // touch emulation (phone checks) still switches a page to a coarse pointer with no hover.
-export function chromeFlags(profile) {
-  const flags = ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files', '--disable-smooth-scrolling',
+// The GPU is off, and with it WebGL. { webgl: true } turns WebGL on, only for a page that needs it. A Mac or a Windows
+// machine draws it with its graphics chip, and in software (SwiftShader) when it has none. Linux, mostly servers with
+// no chip, always uses software: right to look at, but so slow that a large scene may not finish loading.
+export function chromeFlags(profile, { webgl = false, platform = process.platform } = {}) {
+  const software = platform === 'darwin' || platform === 'win32' ? [] : ['--use-angle=swiftshader'];
+  const flags = ['--headless=new', ...(webgl ? [...software, '--enable-unsafe-swiftshader'] : ['--disable-gpu']), '--hide-scrollbars', '--allow-file-access-from-files', '--disable-smooth-scrolling',
     '--no-first-run', '--no-default-browser-check', '--disable-background-networking', '--disable-component-update',
     '--disable-sync', '--disable-background-timer-throttling', '--disable-renderer-backgrounding',
     '--disable-backgrounding-occluded-windows',
@@ -107,12 +118,13 @@ function sweepOrphans() {
   } catch {}
 }
 
-// Start Chrome and connect to it. Resolves to {send, on, newPage, close, version, pid}; rejects if it will not start.
-export async function launch(bin, { timeout = 30000 } = {}) {
+// Start Chrome and connect to it (webgl: with WebGL on, see chromeFlags). Resolves to {send, on, newPage, close, version, pid}; rejects if it will not start.
+export async function launch(bin, { timeout = 30000, webgl = false } = {}) {
   guard();
   sweepOrphans();
   const profile = mkdtempSync(join(tmpdir(), 'tailor-chrome-'));
-  const proc = spawn(bin, [...chromeFlags(profile), '--remote-debugging-port=0', 'about:blank'],
+  const [cmd, first] = chromeCommand(bin);
+  const proc = spawn(cmd, [...first, ...chromeFlags(profile, { webgl }), '--remote-debugging-port=0', 'about:blank'],
     { stdio: ['ignore', 'ignore', 'pipe'] });
   live.set(proc, profile);
   const exited = new Promise(r => proc.once('exit', r));

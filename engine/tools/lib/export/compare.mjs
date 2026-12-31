@@ -41,8 +41,10 @@ const fpsOf = r => {
 // kind in exp that src has as neither, is a failure. Slow-phone fps more than 20% under the source's is a gap.
 export function compareResults(src, exp) {
   const failures = [], gaps = [];
-  if (src.skipped?.length || exp.skipped?.length)
-    failures.push(`browser checks skipped (${src.skipped?.length ? 'source' : 'export'}): Chrome is needed to compare; set CHROME_PATH`);
+  // On a WebGL page check.mjs also lists the checks it did not repeat with WebGL on; those ran, on the fallback.
+  const missed = r => (r.skipped ?? []).some(l => !(l.startsWith('with WebGL on:') && l.endsWith('(they ran on the fallback)')));
+  if (missed(src) || missed(exp))
+    failures.push(`browser checks skipped (${missed(src) ? 'source' : 'export'}): Chrome is needed to compare; set CHROME_PATH`);
   const kinds = list => new Set(list.filter(l => !isSlowPhone(l)).map(kindOf));
   const srcProblems = kinds(src.problems), srcAny = new Set([...srcProblems, ...kinds(src.warnings)]);
   const seen = new Set();

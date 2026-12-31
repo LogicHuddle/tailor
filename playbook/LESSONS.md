@@ -190,6 +190,24 @@ The numbers are fixed: other files cite them (`LESSONS.md` #8). New lessons sit 
     - the build critic, which scores `SCORECARD.md` lines 18–19 with a table of library files.
   - The indexes are only for choosing which files to open.
 
+### 40. Study a visual reference frame by frame before building
+
+- **The mistake:** the owner gave a visual reference, it was looked at once and small, and the build began from the impression. The first version had the subject and none of the qualities that made the reference look real, so it was built again from nothing.
+- **Rule:**
+  - Before building, open the reference at full size. Step through a clip frame by frame; zoom into a still.
+  - Write five things in `brief.md`: its scale (how large things are against each other), its surfaces, its light, its lens (what is sharp, what is blurred and by how much), and which parts look live and which look filmed or rendered beforehand.
+  - Say which of the five the build can reach and which need an asset from the owner, and ask for it then.
+  - Put the first version beside the reference at the same size before showing it.
+  - Take the qualities, never the look (#31).
+
+### 41. The one thing people came for is never missing in silence
+
+- **The mistake:** a run wrote itself a careful rule about a revered person, "never draw them". The rule was right about a drawing, but it was read as "leave them out". The page showed an empty seat at the place's most important spot, no note said so, and the owner found it.
+- **Rule:**
+  - In `brief.md`, name the one thing a person who loves this subject would look for first. Check that it is there, large, clear and uncovered before showing any version.
+  - A rule that forbids one way of showing something also says how to show it: a real, credited photograph in place of a drawing.
+  - If it can't be shown well, say so in the first message to the owner and ask for what is missing. Never leave a silent gap.
+
 ### 24. Every action works on every device
 
 - **The mistake:** making the one action an `sms:` or `tel:` link. On most desktops it does nothing useful, and the visitor at a desk has no way to act.

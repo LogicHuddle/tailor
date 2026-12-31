@@ -76,7 +76,7 @@ All values are starting points. Each carries what it does, so it can be moved wi
 ### Rendering a model
 
 - **Camera:** a narrow field of view, 20–30°, the range of a short telephoto lens. The object then keeps the proportions of a product photograph as it turns, and its near side doesn't swell.
-- **Pixel ratio:** cap at 2, and fall to 1.5 when frame time runs over budget. Above 2 the fill cost more than doubles for no visible gain on a lit, moving surface.
+- **Pixel ratio:** cap at 2, and fall to 1.5 when frame time runs over budget and there is no lens blur or extra object left to drop. Above 2 the fill cost more than doubles for no visible gain on a lit, moving surface.
 - **When 3D can't run** (no context, or the context is lost): the poster stays, the named sides swap pre-rendered stills, and the drag hint is never shown.
 - **Render only while something moves,** and pause off screen and in a hidden tab.
 
@@ -208,7 +208,7 @@ The test: left alone for a minute, the page is a still product photograph with w
 | Same section | Frame cache | 120 or more frames unblended (3° steps), about 60 with neighbour blending (6°); frames at 1–1.5× the stage's CSS size; drop the repeated last frame; one decode at a time, newest request wins; give up after about three clip-lengths. |
 | Same section | The lean family | Limit 30° (20° for a deep object); pivot at the base centre; limit reached in a third to half the stage width; return in 0.4–0.7 s, no overshoot. |
 | `motion/product-in-motion.md` §5 The spin is the change | Where it meets this move | A variant spin cancels any coast and holds the idle until it has settled. |
-| `motion/product-in-motion.md`, "Phone and performance" | Sharp at rest, light in motion; model limits | Sharp still at rest with only the object's band cached over it; crossfade to live in 0.6–1 s; pixel ratio capped at 2, falling to 1.5; stills behind the named sides when 3D can't run; entrance failsafe at 4–8 s. |
+| `motion/product-in-motion.md`, "Phone and performance" | Sharp at rest, light in motion; model limits | Sharp still at rest with only the object's band cached over it; crossfade to live in 0.6–1 s; pixel ratio capped at 2, falling to 1.5 last; stills behind the named sides when 3D can't run; entrance failsafe at 4–8 s. |
 | `motion/product-in-motion.md`, "Reduced motion" | The designed still version | Starts at the front; drag works with no coast; named sides cut; no opening turn; front notes always present. |
 | `sections/09-product-showcase-and-commerce.md`, "The turntable" | Stage proportions and the three families | Object at three-quarters of stage height, down to 60% when strips share it; side fades of a tenth to a sixth; drawing area fitted to the widest frame of the turn; camera field of view 20–30°. |
 | Same file, "The turntable" | Opening turn for a range | One turn in 0.9–1.3 s, symmetric in-out; input waits; skipped when frames aren't ready. |

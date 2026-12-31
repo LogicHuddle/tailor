@@ -330,8 +330,8 @@ Related files: Study: `studies/s01-variant-stage-retint.md` (who moves at idle o
 
 ## Phone and performance
 
-- Cap canvas resolution at a device pixel ratio of about 1.5–2; adapt it downward when the average frame time goes over budget, and climb back slowly.
-- **Starting values (s09):** on a turning stage, cap the pixel ratio at 2 and fall to 1.5 when frame time runs over. Keep a sharp still at rest and cache only the band the object occupies over it, so memory falls to a fraction. Crossfade from the still to the live source over 0.6–1 s, slow enough to hide the small difference in sharpness. When 3D can't run, the named sides swap pre-rendered stills and the drag hint never shows.
+- Cap canvas resolution at a device pixel ratio near 2. When the average frame time goes over budget, drop post-processing first, then extra objects, then resolution, never below 1.5; climb back slowly.
+- **Starting values (s09):** on a turning stage, cap the pixel ratio at 2 and fall to 1.5, last, when frame time runs over. Keep a sharp still at rest and cache only the band the object occupies over it, so memory falls to a fraction. Crossfade from the still to the live source over 0.6–1 s, slow enough to hide the small difference in sharpness. When 3D can't run, the named sides swap pre-rendered stills and the drag hint never shows.
 - Compile shaders and upload textures before the first reveal, one per frame, so the first movement has no hitch. A poster image sits where the object will appear; a progress ring there shows real loading.
 - Model files: keep them small (compress geometry and textures); a turntable clip at modest width is often lighter than a model.
 - Re-render the 3D canvas only when something changes; pause it when off screen and when the tab is hidden.

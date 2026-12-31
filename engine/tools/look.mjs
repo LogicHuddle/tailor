@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // look.mjs: the one way to look at a page. Screenshots of the page, or of one section, at every width at once.
 //
-//   node engine/tools/look.mjs <site | file.html> [--section a,b] [--widths 1440,390] [--motion] [--at 0,0.5,1] [--out dir]
+//   node engine/tools/look.mjs <site | file.html> [--section a,b] [--widths 1440,390] [--motion] [--webgl] [--at 0,0.5,1] [--out dir]
 //
 // Prints each sheet (the widths side by side, labelled), then one line per width:
 //   390x844: overflow none | errors none | h1 52px | small: none
@@ -16,16 +16,20 @@
 // a list (--at 0,0.25,0.5,0.75,1): every point in one run and one Chrome, one shot per point per width per
 // section, and one sheet per section with a row per point. After each scroll the shot waits two frames and
 // the settle, so moving blocks have painted. --motion leaves motion on (default: reduced motion).
+// --webgl turns WebGL on (off otherwise, so a WebGL page shows its fallback, and a note says so). It may be drawn in
+// software, which is slow: the widths load one at a time, and each shot waits for the scene to settle. It shows the look, never the speed.
 // Exit 0 ok; 1 a named section is missing or a width failed; 2 bad arguments or no Chrome.
-import { existsSync, mkdirSync, mkdtempSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isMain } from './lib/cli.mjs';
-import { findChrome, NO_BROWSER, launch } from './lib/chrome.mjs';
-import { call, frontQueue, openPage, pageProbe } from './check.mjs';
+import { findChrome, NO_BROWSER, launch, sleep } from './lib/chrome.mjs';
+import { usesWebgl } from './lib/webgl.mjs';
+import { call, frontQueue, localFile, openPage, pageProbe } from './check.mjs';
 
 export const WIDTHS = ['1440x900', '390x844', '360x780', '844x390'];
+const WEBGL_REST = 4000;       // ms a 3D scene gets to settle before a shot
 const SECTION_CAP = 4000;      // tallest section shot, in px
 
 class UsageError extends Error {}
@@ -84,7 +88,7 @@ const sectionBox = (id, at) => {
 const twoFrames = 'new Promise(r => { const t = setTimeout(r, 500); requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(t); r(); })); })';
 const hasSection = id => !!document.querySelector(`[data-section="${CSS.escape(id)}"]`);
 
-export async function look(target, { sections = [], widths = WIDTHS, motion = false, at, out, chrome, timeout = 20000 } = {}) {
+export async function look(target, { sections = [], widths = WIDTHS, motion = false, webgl = false, at, out, chrome, timeout = webgl ? 60000 : 20000 } = {}) {
   const path = resolve(target);
   if (!existsSync(path)) throw new UsageError(`${target} not found`);
   const file = statSync(path).isDirectory() ? join(path, 'index.html') : path;
@@ -98,13 +102,20 @@ export async function look(target, { sections = [], widths = WIDTHS, motion = fa
   const ids = sections.length ? sections : [null];     // null: the page's first viewport
   const points = at === undefined || at === null ? [null] : (Array.isArray(at) ? at : [at]).map(a => typeof a === 'object' ? a : a > 1 ? { px: a } : { p: a });
   const notes = [];
+  if (webgl) notes.push('WebGL is on: judge the look, not the speed. With no graphics chip it is drawn in software, and a scene that lowers its own quality when slow looks plainer');
+  else if (usesWebgl(readFileSync(file, 'utf8'), x => localFile(x, dirname(file)))) notes.push('this page uses WebGL, which is off here, so these shots show its fallback; add --webgl to see the 3D');
+  const rest = async page => { await settle(page); if (webgl) await sleep(WEBGL_REST); };
 
-  const browser = await launch(bin);
+  const browser = await launch(bin, { webgl });
   try {
     const front = frontQueue();
     const shots = [];          // { id, size, file, w, h }
     const missing = new Set();
+    let turn = Promise.resolve();     // with --webgl, each width waits for the one before it
     const results = await Promise.all(specs.map(async spec => {
+      const before = turn;
+      let release;
+      if (webgl) { turn = new Promise(res => { release = res; }); await before; }
       const res = { size: spec.size, overflow: [], errors: [], h1px: null, small: [], failed: null };
       let timer, timedOut = false;
       const tabs = [];     // every tab this width opened, so one that fails part-way is still closed
@@ -112,7 +123,7 @@ export async function look(target, { sections = [], widths = WIDTHS, motion = fa
       const work = async () => {
         const errors = new Map();
         const page = await openPage(tracked, url, { width: spec.width, height: spec.height, mobile: spec.mobile, reduced: !motion,
-          settleWith: settle, loadMs: timeout, label: spec.size, errors });
+          settleWith: rest, loadMs: timeout, label: spec.size, errors });
         const p = await page.evaluate(call(pageProbe, true));
         res.overflow = p.overflow.length ? p.overflow : p.scrollW > p.W ? [`page ${p.scrollW}px > ${p.W}px`] : [];
         res.small = p.smallTargets;
@@ -138,7 +149,7 @@ export async function look(target, { sections = [], widths = WIDTHS, motion = fa
               if (b.scrolled) {
                 // Two frames, then the settle, so a moving block has painted at this scroll.
                 await page.evaluate(twoFrames, 10000);
-                await settle(page);
+                await rest(page);
                 b = await page.evaluate(`(() => ({ ...${JSON.stringify(b)}, sy: scrollY }))()`);
               }
               // A scrolled shot is the screen at that scroll; otherwise the whole block, capped.
@@ -164,6 +175,7 @@ export async function look(target, { sections = [], widths = WIDTHS, motion = fa
       } finally {
         clearTimeout(timer);
         await Promise.all(tabs.map(t => t.close().catch(() => {})));
+        release?.();
       }
       return res;
     }));
@@ -207,10 +219,11 @@ export async function look(target, { sections = [], widths = WIDTHS, motion = fa
 }
 
 async function cli(args) {
-  const usage = () => { console.error('usage: node engine/tools/look.mjs <site|file.html> [--section a,b] [--widths 1440,390] [--motion] [--at 0,0.5,1 | --at pin:0,0.5,1] [--out dir]'); process.exit(2); };
+  const usage = () => { console.error('usage: node engine/tools/look.mjs <site|file.html> [--section a,b] [--widths 1440,390] [--motion] [--webgl] [--at 0,0.5,1 | --at pin:0,0.5,1] [--out dir]'); process.exit(2); };
   let bad = false;
   const value = name => { const i = args.indexOf(name); if (i < 0) return undefined; if (i === args.length - 1) { bad = true; return undefined; } return args.splice(i, 2)[1]; };
-  const motion = (i => { if (i >= 0) args.splice(i, 1); return i >= 0; })(args.indexOf('--motion'));
+  const flag = name => { const i = args.indexOf(name); if (i >= 0) args.splice(i, 1); return i >= 0; };
+  const motion = flag('--motion'), webgl = flag('--webgl');
   const sec = value('--section'), w = value('--widths'), atArg = value('--at'), out = value('--out');
   const [target, ...extra] = args;
   if (bad || !target || extra.length) usage();
@@ -219,7 +232,7 @@ async function cli(args) {
   const sections = sec ? sec.split(',').map(x => x.trim()).filter(Boolean) : [];
   let r;
   try {
-    r = await look(target, { sections, widths: w ? w.split(',').map(x => x.trim()).filter(Boolean) : WIDTHS, motion, at, out });
+    r = await look(target, { sections, widths: w ? w.split(',').map(x => x.trim()).filter(Boolean) : WIDTHS, motion, webgl, at, out });
   } catch (e) {
     if (e instanceof UsageError) { console.error(e.message); process.exit(2); }
     throw e;

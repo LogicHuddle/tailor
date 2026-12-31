@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { findBrowser, findChrome, launch, orphanPids } from '../tools/lib/chrome.mjs';
+import { chromeCommand, findBrowser, findChrome, launch, orphanPids } from '../tools/lib/chrome.mjs';
 
 test('closing Chrome returns promptly', { skip: !findChrome() && 'Chrome not installed', timeout: 60000 }, async () => {
   const browser = await launch(findChrome());
@@ -22,6 +22,13 @@ test('a page reports a desktop mouse, and touch emulation turns it coarse with n
   } finally {
     await browser.close();
   }
+});
+
+test('chromeCommand starts the native browser from an Intel Node on an Apple chip, and the browser itself anywhere else', () => {
+  assert.deepEqual(chromeCommand('/c', { platform: 'darwin', arch: 'x64', cpu: 'Apple M5 Pro' }), ['/usr/bin/arch', ['-arm64', '-x86_64', '/c']]);
+  assert.deepEqual(chromeCommand('/c', { platform: 'darwin', arch: 'arm64', cpu: 'Apple M5 Pro' }), ['/c', []]);
+  assert.deepEqual(chromeCommand('/c', { platform: 'darwin', arch: 'x64', cpu: 'Intel(R) Core(TM) i7' }), ['/c', []]);
+  assert.deepEqual(chromeCommand('/c', { platform: 'linux', arch: 'x64', cpu: 'Apple M1' }), ['/c', []]);
 });
 
 test('orphanPids finds only headless Tailor Chromes whose parent is gone', () => {

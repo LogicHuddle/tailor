@@ -1,0 +1,1 @@
+{"name":"raigad-fort-scene","private":true,"type":"module","dependencies":{"@fontsource-variable/eczar":"^6.0.1","@fontsource/mukta":"^6.0.0","esbuild":"^0.28.2","three":"^0.188.0"}}

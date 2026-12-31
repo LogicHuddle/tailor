@@ -1,0 +1,318 @@
+{
+ "slug": "raigad-fort",
+ "mode": "real",
+ "assumptions": [
+  "I assumed an independent visitor guide to the fort, not the official site of the fort or of the ropeway company.",
+  "I assumed the main reader is planning a day trip and choosing between the ropeway and the steps."
+ ],
+ "subject": {
+  "name": "Raigad Fort",
+  "kind": "place",
+  "type": "hill fort",
+  "location": "near Mahad, Raigad district, Maharashtra, India"
+ },
+ "goal": {
+  "action": "Plan your visit",
+  "audience": "people planning a day at the fort"
+ },
+ "brand": {
+  "site": null,
+  "colors": {},
+  "fonts": [],
+  "logo": null
+ },
+ "contact": {
+  "phone": "+91-74474 80222",
+  "email": "",
+  "address": "Raigad Ropeway, P.O. Pachad, Dist. Raigad 402 305, India",
+  "hours": "",
+  "links": {
+   "ropeway": "https://raigadropeway.com/",
+   "tickets": "https://raigadropeway.com/ticket.html",
+   "directions": "https://raigadropeway.com/reaching_there.html",
+   "wikipedia": "https://en.wikipedia.org/wiki/Raigad_Fort",
+   "unesco": "https://whc.unesco.org/en/list/1739",
+   "osm": "https://www.openstreetmap.org/copyright",
+   "terrain": "https://registry.opendata.aws/terrain-tiles/",
+   "by3": "https://creativecommons.org/licenses/by-sa/3.0",
+   "by4": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ "facts": [
+  {
+   "id": "where",
+   "text": "Raigad, located in the Raigad district of Maharashtra, India, is a hill fort situated near the town of Mahad.",
+   "source": "https://en.wikipedia.org/wiki/Raigad_Fort",
+   "status": "found"
+  },
+  {
+   "id": "capital",
+   "text": "In 1674, following his coronation as king, Chatrapati Shivaji Maharaj chose Raigad as the capital of his Hindavi Swaraj.",
+   "source": "https://en.wikipedia.org/wiki/Raigad_Fort",
+   "status": "found"
+  },
+  {
+   "id": "builder",
+   "text": "Chhatrapati Shivaji Maharaj, the Maratha ruler, along with his chief engineer Hiroji Indulkar, oversaw the construction and development of various buildings and structures at the fort.",
+   "source": "https://en.wikipedia.org/wiki/Raigad_Fort",
+   "status": "found"
+  },
+  {
+   "id": "height",
+   "text": "Located at an elevation of 820 metres (2,700 ft) above sea level in the Sahyadri mountain range",
+   "source": "https://en.wikipedia.org/wiki/Raigad_Fort",
+   "status": "found"
+  },
+  {
+   "id": "steps",
+   "text": "Access to the fort requires ascending approximately 1,737 steps.",
+   "source": "https://en.wikipedia.org/wiki/Raigad_Fort",
+   "status": "found"
+  },
+  {
+   "id": "steps-op",
+   "text": "A steep climb of nearly 1450 steps and three and a half hours of extreme demands on your physical stamina",
+   "source": "https://raigadropeway.com/raigad.html",
+   "status": "found"
+  },
+  {
+   "id": "trek-hour",
+   "text": "Prior to the ropeway the only way to ascend Raigad fort was to trek to it, which took an hour.",
+   "source": "https://en.wikipedia.org/wiki/Raigad_Fort",
+   "status": "found"
+  },
+  {
+   "id": "gate",
+   "text": "The primary access route to the fort passes through the \"Maha Darwaja\" (Great Gate), which was traditionally closed at sunset. The Maha Darwaja is flanked by two bastions, each approximately 20-21 m (65-70 ft) high.",
+   "source": "https://en.wikipedia.org/wiki/Raigad_Fort",
+   "status": "found"
+  },
+  {
+   "id": "gate-hidden",
+   "text": "It defies detection of its location to the attacker. Blind curves enroute make it impossible for the attacker to use elephants to knock it down.",
+   "source": "https://raigadropeway.com/raigad.html",
+   "status": "found"
+  },
+  {
+   "id": "palace",
+   "text": "The main palace was constructed of wood, of which only the base pillars remain.",
+   "source": "https://en.wikipedia.org/wiki/Raigad_Fort",
+   "status": "found"
+  },
+  {
+   "id": "towers",
+   "text": "the remains of three watchtowers, of which only two survive, as the third was destroyed during a bombardment. The fort also overlooks an artificial lake known as Ganga Sagar Lake.",
+   "source": "https://en.wikipedia.org/wiki/Raigad_Fort",
+   "status": "found"
+  },
+  {
+   "id": "throne",
+   "text": "a replica of the original throne, which faces the main doorway called the Nagarkhana Darwaja. It was here that Chhatrapati Shivaji Maharaj was crowned. The enclosure was acoustically designed to allow sound to travel from the doorway to the throne.",
+   "source": "https://en.wikipedia.org/wiki/Raigad_Fort",
+   "status": "found"
+  },
+  {
+   "id": "market",
+   "text": "the ruins of the main market avenue that leads to the Jagdishwar Mandir, which has Sardar Hiroji Indulkar's name engraved on the first step, his own Samadhi and that of his dog named Waghya.",
+   "source": "https://en.wikipedia.org/wiki/Raigad_Fort",
+   "status": "found"
+  },
+  {
+   "id": "takmak",
+   "text": "The fort overlooks Takmak Tok, a cliff used as an execution site. This area is now fenced off.",
+   "source": "https://en.wikipedia.org/wiki/Raigad_Fort",
+   "status": "found"
+  },
+  {
+   "id": "oxinden",
+   "text": "Henry Oxienden was on the fort from 13 May to 13 June 1674 and wrote: \"that strong mountain ... which is fortified by nature more than art\" and \"All the other parte of the mountaine is a direct precipice\"",
+   "source": "https://en.wikipedia.org/wiki/Raigad_Fort",
+   "status": "found"
+  },
+  {
+   "id": "hirakani",
+   "text": "The legend goes that a milkmaid named Hirakani was inside the fort when the gates got closed and locked at sunset, and climbed down the steep cliff in pitch darkness for her infant son. Shivaji built a bastion over the cliff and named it Hirakani Buruj.",
+   "source": "https://en.wikipedia.org/wiki/Raigad_Fort",
+   "status": "found"
+  },
+  {
+   "id": "pachad",
+   "text": "The Samadhi of Rajmata Jijabai, Shivaji's mother, can be seen at the base village of Pachad.",
+   "source": "https://en.wikipedia.org/wiki/Raigad_Fort",
+   "status": "found"
+  },
+  {
+   "id": "unesco",
+   "text": "Raigad is one of twelve forts inscribed on the UNESCO World Heritage List as part of the Maratha Military Landscapes of India",
+   "source": "https://en.wikipedia.org/wiki/Raigad_Fort",
+   "status": "found"
+  },
+  {
+   "id": "rope",
+   "text": "420 Meters Vertical Heights, 760 Meters Rope Length, 4 No. of Cabins, 4 Mins Travel Time",
+   "source": "https://raigadropeway.com/",
+   "status": "found"
+  },
+  {
+   "id": "rope-hours",
+   "text": "8.00 AM to 5.00 PM Journey Timings",
+   "source": "https://raigadropeway.com/",
+   "status": "found"
+  },
+  {
+   "id": "rope-open",
+   "text": "Good News! Raigad Ropeway service has resumed from 3 November 2026.",
+   "source": "https://raigadropeway.com/",
+   "status": "found"
+  },
+  {
+   "id": "rope-land",
+   "text": "The Ropeway lands you at the top of the fort near Mena Darwaja. This was the special entrance for the royal ladies and the queens.",
+   "source": "https://raigadropeway.com/raigad.html",
+   "status": "found"
+  },
+  {
+   "id": "rope-wind",
+   "text": "The Ropeway may close if wind levels reach extremely high levels.",
+   "source": "https://raigadropeway.com/faq.html",
+   "status": "found"
+  },
+  {
+   "id": "rope-ticket",
+   "text": "No prior reservation is needed for the Ropeway Tickets. Tickets are to be bought at the site itself.",
+   "source": "https://raigadropeway.com/faq.html",
+   "status": "found"
+  },
+  {
+   "id": "fares",
+   "text": "w.e.f 01st April 2026: Two-way, all above age 9, Rs. 325. Children above 3 and below 9, Rs. 225. Age up to 3 years, free. Senior citizen, 60 years completed with photo ID, Rs. 225. One-way, common for all, Rs. 225. Physically disabled, free. (from 1 April 2026)",
+   "source": "https://raigadropeway.com/ticket.html",
+   "status": "found"
+  },
+  {
+   "id": "food",
+   "text": "Pure Veg restaurants both at upper station and lower station of the fort",
+   "source": "https://raigadropeway.com/faq.html",
+   "status": "found"
+  },
+  {
+   "id": "stay",
+   "text": "AC and Non AC rooms as well as Non-AC dormitory accommodation at both stations. Prior reservation is needed for the accommodation.",
+   "source": "https://raigadropeway.com/faq.html",
+   "status": "found"
+  },
+  {
+   "id": "distances",
+   "text": "Distance from Pune to Raigad is 150 Km. Distance from Mumbai to Raigad is 140 Km. Distance from Mahabaleshwar to Raigad is 75 Km. Distance from Kolhapur to Raigad is 250 Km.",
+   "source": "https://raigadropeway.com/reaching_there.html",
+   "status": "found"
+  },
+  {
+   "id": "rail",
+   "text": "By Konkan Railway: Dadar to Panvel up to Vir-Dasgaon Station. From there by road up to Mahad-Raigad",
+   "source": "https://raigadropeway.com/reaching_there.html",
+   "status": "found"
+  },
+  {
+   "id": "phone",
+   "text": "Raigad Ropeway Office: Tel: +91-74474 80222",
+   "source": "https://raigadropeway.com/faq.html",
+   "status": "found"
+  },
+  {
+   "id": "model",
+   "text": "Terrain Tiles heights place Maha Darwaja at 725 m, the ropeway stations at 392 m and 751 m, and the footpath start on the map at 554 m; the grid points are 12.5 m apart. The chart is ruled at 400, 600 and 800 m, and covers 210 minutes (three and a half hours).",
+   "source": "https://registry.opendata.aws/terrain-tiles/",
+   "status": "found"
+  },
+  {
+   "id": "fort-fee",
+   "text": "Entry fee and opening hours of the fort itself, from the Archaeological Survey of India",
+   "status": "missing"
+  },
+  {
+   "id": "ministers",
+   "text": "Henry Oxienden wrote in 1674 of houses \"for other Ministers of State, to the number of about 300\".",
+   "source": "https://en.wikipedia.org/wiki/Raigad_Fort",
+   "status": "found"
+  },
+  {
+   "id": "market-ruins",
+   "text": "The ruins of the main market avenue lead to the Jagdishwar temple. The stone walls stand without roofs in the photographs used on the page.",
+   "source": "https://en.wikipedia.org/wiki/Raigad_Fort",
+   "status": "found"
+  },
+  {
+   "id": "statue",
+   "text": "A seated statue of Chhatrapati Shivaji Maharaj is under the throne pavilion in the court. Photograph by Rajalakshendra, CC BY-SA 4.0.",
+   "source": "https://commons.wikimedia.org/wiki/File:Chatrapati_Shivaji.jpg",
+   "status": "found"
+  }
+ ],
+ "assets": [
+  {
+   "path": "assets/maha-darwaja.webp",
+   "license": "CC BY-SA 3.0",
+   "author": "Nitin Darekar",
+   "source": "https://commons.wikimedia.org/wiki/File:MahaDarwaja_Raigad_Fort.JPG"
+  },
+  {
+   "path": "assets/market.webp",
+   "license": "CC BY-SA 4.0",
+   "author": "Rajalakshendra",
+   "source": "https://commons.wikimedia.org/wiki/File:Bazarpeth.jpg"
+  },
+  {
+   "path": "assets/temple.webp",
+   "license": "CC BY-SA 4.0",
+   "author": "Rajalakshendra",
+   "source": "https://commons.wikimedia.org/wiki/File:Outer_view_of_shiv_temple.jpg"
+  },
+  {
+   "path": "assets/towers-lake.webp",
+   "license": "CC BY-SA 4.0",
+   "author": "Shivani",
+   "source": "https://commons.wikimedia.org/wiki/File:Gangasagar_Lake.jpg"
+  },
+  {
+   "path": "source/statue.webp",
+   "license": "CC BY-SA 4.0",
+   "author": "Rajalakshendra",
+   "source": "https://commons.wikimedia.org/wiki/File:Chatrapati_Shivaji.jpg"
+  }
+ ],
+ "voice": "Independent guide. The ropeway company writes: \"The sheer vertical rock face tearing into the sky above appears defiant and insurmountable.\"",
+ "do_not": [
+  "Never look like the official site of the fort, the ASI or the ropeway company.",
+  "Never draw or invent a likeness of Chhatrapati Shivaji Maharaj. Show only the real statue, from a credited photograph, sharp, uncovered and unaltered.",
+  "Never call the model exact: buildings are simple shapes set on the mapped outlines.",
+  "Do not repeat \"largest fort in Asia\": one unsourced claim.",
+  "Lost buildings are imagined shapes. Always label them as lost and imagined."
+ ],
+ "contrast_pairs": [
+  [
+   "--ink",
+   "--ground"
+  ],
+  [
+   "--ink-2",
+   "--ground"
+  ],
+  [
+   "--ink",
+   "--surface"
+  ],
+  [
+   "--ink-2",
+   "--surface"
+  ],
+  [
+   "--accent-text",
+   "--ground"
+  ],
+  [
+   "--on-accent",
+   "--accent"
+  ]
+ ]
+}

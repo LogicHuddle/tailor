@@ -141,10 +141,19 @@ test('a label outside sections must be site.*', () => {
   assert.deepEqual(copyProblems(swap(at, '<p data-copy="site.x">Hello there</p>\n' + at)), []);
 });
 
+const SCRIPT_COPY = 'copy: copy in a script in section hero (words the page shows go in a data-copy-json block; a library or a large bundle goes in its own file, assets/<name>.js)';
+
+test('a bundled library is flagged inside a section script and passes in its own file', () => {
+  const at = "hero.classList.add('is-live');";
+  const bundle = "console.error('THREE.WebGLProgram: Shader Error 0 while linking the program');";
+  assert.deepEqual(copyProblems(swap(at, at + '\n    ' + bundle)), [SCRIPT_COPY]);
+  assert.deepEqual(copyProblems(swap('<!-- /section:hero -->', '<script src="assets/scene.js"></script>\n<!-- /section:hero -->')), []);
+});
+
 test('a 3-word string literal in a section script is flagged', () => {
   const at = "hero.classList.add('is-live');";
-  assert.deepEqual(copyProblems(swap(at, at + "\n    mark.title = 'Calm tools here';")), ['copy: copy in a script in section hero']);
-  assert.deepEqual(copyProblems(swap(at, at + '\n    mark.title = `Calm tools, made by hand`;')), ['copy: copy in a script in section hero']);
+  assert.deepEqual(copyProblems(swap(at, at + "\n    mark.title = 'Calm tools here';")), [SCRIPT_COPY]);
+  assert.deepEqual(copyProblems(swap(at, at + '\n    mark.title = `Calm tools, made by hand`;')), [SCRIPT_COPY]);
   assert.deepEqual(copyProblems(swap(at, at + '\n    mark.title = "Calm tools";')), []);
   // comments and JSON blocks are not scripts with copy in them
   assert.deepEqual(copyProblems(swap(at, at + "\n    // don't add words here, they go in the JSON block")), []);

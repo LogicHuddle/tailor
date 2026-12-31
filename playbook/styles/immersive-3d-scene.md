@@ -146,7 +146,7 @@ Checks that catch it:
 - **A designed phone scene, not the desktop one shrunk:** the object higher and smaller, copy below it on a calm band, the camera pulled back for portrait (multiply the distance so the object fits).
 - **Gestures:** drag turns the object only after a clear horizontal intent; vertical swipes scroll the page. Only a scene that *is* the whole page may take all touch input, and then it says so and keeps a visible way out (`TOUCH.md` §2).
 - **Hover becomes tap or scroll:** hover glow off; tilt driven by scroll or parked; hover previews become first-tap previews.
-- **Budget:** device pixel ratio capped at about 1.5; resolution adapts down when frames run long; fewer particles, planes and lights; compressed models and textures; the scene paused off screen and in background tabs (`TOUCH.md` §7).
+- **Budget:** device pixel ratio capped near 2 and never below 1.5; when frames run long, drop the lens blur, then the object count, and resolution last (`motion/3d-and-webgl.md`, "Phone and performance"); fewer particles, planes and lights; compressed models and textures; the scene paused off screen and in background tabs (`TOUCH.md` §7).
 - **A poster first:** a still render of the opening frame shows at once and the scene fades in over it when ready.
 - **Check at 360, 390 and 430 wide and in landscape,** where the object moves to one side and the copy to the other.
 - **Reduced motion:** the most explanatory still frame, all controls working, states changing instantly; no idle spin, drift or camera moves.

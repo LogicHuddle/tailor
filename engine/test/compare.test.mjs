@@ -69,6 +69,14 @@ test('slow-phone fps 25% under is a gap, 10% under is nothing', () => {
   assert.equal(compareResults(result({ notes: [note(60)] }), result({ notes: ['slow phone: not measured, the page is not laid out as a phone'] })).failures.length, 1);
 });
 
+test('a WebGL page compares: checks that ran on the fallback are not skipped checks', () => {
+  const ran = result({ skipped: ['with WebGL on: focus, contrast (they ran on the fallback)'] });
+  assert.deepEqual(compareResults(ran, ran).failures, []);
+  const only = result({ skipped: ['with WebGL on: focus, contrast'] });
+  assert.match(compareResults(only, ran).failures[0], /browser checks skipped \(source\)/);
+  assert.match(compareResults(ran, only).failures[0], /browser checks skipped \(export\)/);
+});
+
 test('browser checks skipped on either side fail: a comparison without Chrome proves nothing', () => {
   const { failures } = compareResults(result(), result({ skipped: ['screenshots', 'focus'] }));
   assert.equal(failures.length, 1);

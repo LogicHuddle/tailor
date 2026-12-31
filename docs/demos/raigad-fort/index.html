@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-copy="site.title">Raigad Fort: ride over the hill before you visit</title>
+<meta data-copy-content="site.description" name="description" content="An independent guide to Raigad Fort in Maharashtra. Ride over a 3D model built from measured heights, then plan the ropeway or the steps.">
+<meta name="theme-color" content="#e4eae8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b2321'/%3E%3Cpath d='M9 28V15C9 10 14 8 16 4c2 4 7 6 7 11v13z' fill='%23f08a1d'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/eczar-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Eczar; src: url(assets/fonts/eczar-latin-wght-normal.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: Eczar; src: url(assets/fonts/eczar-devanagari-wght-normal.woff2) format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0900-097F, U+200C-200D, U+25CC; }
+@font-face { font-family: Mukta; src: url(assets/fonts/mukta-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Mukta; src: url(assets/fonts/mukta-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+:root { --ground: #e4eae8; --surface: #f6f8f7; --ink: #1b2321; --ink-2: #47524f; --accent: #f08a1d; --accent-text: #984300; --on-accent: #1b2321; --basalt: #26302d; --line: #b9c4c0; --bar: 64px; --edge: clamp(20px, 4vw, 64px); --ease: cubic-bezier(.2, .7, .2, 1); }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--ground); color: var(--ink); font: 400 18px/1.55 Mukta, sans-serif; overflow-x: clip; }
+h1, h2, h3 { font-family: Eczar, serif; font-weight: 600; line-height: 1.02; text-wrap: balance; }
+h2 { font-size: clamp(38px, 5.2vw, 76px); letter-spacing: -.02em; }
+h3 { font-size: clamp(25px, 2.3vw, 34px); letter-spacing: -.01em; }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .18em; }
+img, svg, canvas { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 50; background: var(--ink); color: var(--surface); padding: 12px 18px; }
+.skip:focus { top: 12px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; border-radius: 3px; transition: transform .2s var(--ease); }
+.btn:active { transform: scale(.97); }
+@media (hover: hover) { .btn:hover { transform: translateY(-2px); } }
+
+/* bar */
+.bar { position: sticky; top: 0; z-index: 30; height: var(--bar); display: flex; align-items: center; gap: 28px; padding: 0 var(--edge); background: var(--ground); border-bottom: 1px solid var(--line); }
+.bar .name { font: 700 23px/1 Eczar, serif; text-decoration: none; margin-right: auto; padding: 12px 0; white-space: nowrap; }
+.links { display: flex; align-items: center; gap: 26px; }
+.links a:not(.btn) { text-decoration: none; padding: 11px 6px; border-bottom: 2px solid transparent; }
+.links a[aria-current] { border-color: var(--accent); }
+.links .btn { min-height: 44px; padding: 6px 18px; }
+.menu { display: none; }
+
+/* the ride */
+.bar { transition: transform .5s var(--ease), visibility 0s; }
+.bar.away { transform: translateY(-105%); visibility: hidden; transition: transform .5s var(--ease), visibility 0s .5s; }
+.climb { position: relative; background: var(--ground); }
+.stage { position: relative; }
+.stage > picture img { width: 100%; height: calc(100svh - var(--bar)); object-fit: cover; }
+.climb:not(.live) canvas { display: none; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; touch-action: pan-y; }
+.pins, .dash, .frame, .only-live { display: none; }
+.head { position: absolute; left: var(--edge); top: clamp(16px, 3.4vh, 40px); z-index: 2; }
+.head h1 { font-size: clamp(60px, 10.5vw, 168px); letter-spacing: -.035em; line-height: .86; }
+.head .deva { display: block; font: 600 clamp(26px, 3vw, 46px)/1.2 Eczar, serif; margin-top: .3em; }
+.stops { list-style: none; padding: 48px var(--edge); display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.card { background: var(--surface); padding: 24px 26px 26px; }
+.card h2 { font-size: clamp(28px, 2.5vw, 36px); margin-bottom: 8px; }
+.card .btn { margin-top: 18px; }
+.lead { font-size: 20px; }
+.gone { display: inline-block; margin-bottom: 10px; padding: 5px 10px 3px; background: var(--basalt); color: var(--surface); font-weight: 600; font-size: 16px; line-height: 1.2; }
+button { font: 600 16px/1.1 Mukta, sans-serif; border: 0; cursor: pointer; }
+.go { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.live .only-live { display: inline-flex; }
+button.btn, .btn.quiet { font: 600 18px/1.55 Mukta, sans-serif; }
+.btn.quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.onn, [aria-pressed="true"] > .off { display: none; }
+[aria-pressed="true"] > .onn { display: inline; }
+.live { height: 1700vh; margin-top: calc(-1 * var(--bar)); }
+.live .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; cursor: grab; --m: 8px; --d: 78px; }
+.live .held { cursor: grabbing; }
+.live .stage > picture img { position: absolute; inset: 0; height: 100%; }
+.live.ready canvas { opacity: 1; transition: opacity .7s; }
+.live .head { top: calc(var(--bar) + clamp(16px, 3.4vh, 40px)); pointer-events: none; transition: opacity .35s, transform .6s var(--ease); }
+.live .stage:not([data-stop="0"]) .head, .live .aboard .head { opacity: 0; transform: translateY(-24px); }
+.live .frame { display: block; position: absolute; inset: var(--m) var(--m) var(--d); border-radius: 30px; box-shadow: 0 0 0 100vmax var(--basalt), inset 0 0 0 2px rgb(20 26 24 / .55), inset 0 0 44px rgb(14 20 18 / .5); opacity: 0; transform: scale(1.12); transition: opacity .5s, transform .9s var(--ease); pointer-events: none; z-index: 1; }
+.live .aboard .frame { opacity: 1; transform: none; }
+.live .stops { position: absolute; left: var(--edge); bottom: calc(var(--d) + 26px); width: min(400px, 40vw); padding: 0; display: block; z-index: 3; }
+.live .stop { position: absolute; left: 0; right: 0; bottom: 0; opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity .3s, transform .5s var(--ease), visibility 0s .3s; }
+.live .stop.on { opacity: 1; visibility: visible; transform: none; transition-delay: .12s, .12s, 0s; }
+.live .aboard .stops { left: calc(var(--m) + 26px); }
+.live .pins { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.pins span { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .3s; }
+.pins span.on { opacity: 1; }
+.pins b { position: absolute; bottom: 26px; left: 0; transform: translateX(-50%); white-space: nowrap; font-weight: 600; font-size: 16px; line-height: 1; background: var(--ink); color: var(--surface); padding: 8px 11px 7px; }
+.pins span::after { content: ""; position: absolute; left: -1px; bottom: 0; width: 2px; height: 26px; background: var(--ink); }
+.live .dash { position: absolute; left: 0; right: 0; bottom: 0; height: var(--d); z-index: 4; display: grid; grid-template-columns: auto minmax(120px, 1fr) auto; align-items: center; gap: 30px; padding: 0 calc(var(--m) + 14px); background: var(--basalt); color: var(--surface); }
+.now b { display: block; font: 600 30px/1 Eczar, serif; white-space: nowrap; min-width: 4.3em; font-variant-numeric: tabular-nums; }
+.now i { font-style: normal; font-size: 16px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.route { position: relative; height: 40px; }
+.route svg { width: 100%; height: 40px; overflow: visible; }
+.route .dot { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--basalt); }
+.keys { display: flex; gap: 8px; }
+.keys button { min-height: 48px; padding: 8px 15px; background: #3a4743; color: var(--surface); transition: background .2s; }
+.keys button[data-play] { background: var(--accent); color: var(--on-accent); min-width: 78px; }
+@media (hover: hover) { .keys button:not([data-play]):hover { background: #4a5954; } }
+.dash :focus-visible { outline-color: var(--accent); }
+
+/* cover: the next part slides up over the hill */
+.live + .ways { margin-top: -100vh; }
+section { scroll-margin-top: var(--bar); }
+.ways { position: relative; z-index: 4; background: var(--ground); padding: clamp(72px, 11vh, 130px) var(--edge); }
+.wrap { max-width: 1240px; margin: 0 auto; }
+.ways .top { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px 72px; align-items: end; }
+.chart { margin-top: 40px; }
+.chart svg { width: 100%; height: auto; overflow: visible; }
+.chart text { font: 600 17px Mukta, sans-serif; fill: var(--ink); }
+.chart .soft { fill: var(--ink-2); font-weight: 400; }
+.time { font: 600 clamp(28px, 3vw, 44px)/1 Eczar, serif; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 72px; margin-top: 44px; }
+.two p { margin-top: 10px; max-width: 54ch; }
+
+/* gate: the page opens through a pointed arch */
+.inside { position: relative; background: var(--ground); }
+.inside .room { background: var(--basalt); color: var(--surface); padding: clamp(88px, 15vh, 170px) var(--edge) clamp(80px, 12vh, 140px); }
+.inside h2 { max-width: 12ch; }
+.sight { display: grid; grid-template-columns: 7fr 5fr; gap: 28px 64px; align-items: end; margin-top: clamp(64px, 11vh, 120px); }
+.sight:nth-of-type(even) { grid-template-columns: 5fr 7fr; }
+.sight:nth-of-type(even) .shot { order: 2; }
+.shot { overflow: hidden; aspect-ratio: 4 / 3; clip-path: polygon(0% 100%, 0% 44%, 1.5% 37%, 5% 30%, 10.5% 23.5%, 18% 17.5%, 27% 12%, 36% 7.6%, 43% 4%, 47% 1.8%, 50% 0%, 53% 1.8%, 57% 4%, 64% 7.6%, 73% 12%, 82% 17.5%, 89.5% 23.5%, 95% 30%, 98.5% 37%, 100% 44%, 100% 100%); }
+.shot img { width: 100%; height: 112%; object-fit: cover; }
+.sight p { margin-top: 12px; max-width: 46ch; }
+.credit { font-size: 15px; color: #c3cdc9; }
+
+/* visit */
+.visit { padding: clamp(72px, 12vh, 140px) var(--edge); }
+.cable { height: 120px; margin-bottom: 10px; }
+.visit .cols { display: grid; grid-template-columns: 7fr 5fr; gap: 48px 80px; margin-top: 44px; }
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; font: 600 26px/1.1 Eczar, serif; padding-bottom: 12px; }
+tr { background: linear-gradient(var(--ink-2), var(--ink-2)) 0 0 / calc(var(--p, 1) * 100%) 1px no-repeat; }
+th, td { text-align: left; font-weight: 400; padding: 13px 0; vertical-align: top; }
+td { text-align: right; font-weight: 600; white-space: nowrap; padding-left: 20px; font-variant-numeric: tabular-nums; }
+.note { color: var(--ink-2); margin-top: 16px; font-size: 17px; }
+.facts dt { font: 600 23px/1.1 Eczar, serif; margin-top: 26px; }
+.facts dt:first-child { margin-top: 0; }
+.facts dd { margin: 6px 0 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin-top: 30px; }
+.acts a:not(.btn) { padding: 11px 0; }
+
+/* reach */
+.reach { padding: clamp(72px, 12vh, 130px) var(--edge); }
+.roads { list-style: none; padding: 0; margin: 44px 0 36px; }
+.roads li { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 20px; padding: 12px 0; }
+.roads .track { display: flex; align-items: center; gap: 14px; }
+.roads i { display: block; height: 6px; background: var(--ink); transform-origin: 0 50%; }
+.roads b { font-weight: 600; white-space: nowrap; }
+
+footer { background: var(--basalt); color: var(--surface); padding: 72px var(--edge) 64px; }
+footer .cols { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 36px 56px; }
+footer h2 { font-size: 30px; }
+footer h3 { font-size: 22px; }
+footer p, footer li { font-size: 16px; margin-top: 10px; }
+footer ul { list-style: none; padding: 0; }
+footer a { display: inline-block; padding: 4px 0; }
+footer li a, .credit a { padding: 10px 0; }
+.credit a { display: inline-block; }
+footer :focus-visible, .inside :focus-visible { outline-color: var(--accent); }
+
+@media (max-width: 900px) {
+  .ways .top, .two, .visit .cols, footer .cols, .sight, .sight:nth-of-type(even) { grid-template-columns: 1fr; }
+  .sight:nth-of-type(even) .shot { order: 0; }
+}
+@media (min-width: 761px) and (max-width: 1180px) {
+  .keys [data-season], .keys [data-sound] { display: none; }
+  .live .dash { gap: 18px; }
+}
+@media (max-width: 760px) {
+  .menu { display: grid; place-items: center; width: 48px; height: 48px; margin-right: -12px; background: none; border: 0; color: inherit; cursor: pointer; }
+  .menu svg { width: 24px; height: 24px; }
+  .links { position: absolute; inset: var(--bar) 0 auto; background: var(--ground); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--edge) 24px; visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .2s, transform .25s var(--ease), visibility 0s .25s; }
+  .links.open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .links a:not(.btn) { padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 20px; }
+  .links .btn { margin-top: 18px; min-height: 50px; justify-content: center; }
+  .stage > picture img { height: 46svh; object-position: 50% 20%; }
+  .stops { padding: 0 0 32px; }
+  .live .stage > picture img { height: 100%; }
+  .live .stage { --m: 8px; --d: 124px; }
+  .live .frame { border-radius: 22px; }
+  .live .stops, .live .aboard .stops { left: 14px; right: 14px; bottom: calc(var(--d) + 14px); width: auto; }
+  .live .card { padding: 16px 18px 18px; }
+  .card h2 { font-size: 26px; margin-bottom: 5px; }
+  .card p, .lead { font-size: 17px; line-height: 1.4; }
+  .card .btn { margin-top: 12px; }
+  .live .dash { grid-template-columns: auto 1fr; grid-template-rows: 48px 48px; gap: 6px 18px; align-content: center; padding: 0 14px; }
+  .now b { font-size: 23px; }
+  .keys { grid-column: 1 / -1; gap: 6px; }
+  .keys button { flex: 1 1 auto; padding: 6px 7px; font-size: 15px; }
+  .keys button[data-play] { min-width: 60px; }
+  .head { top: 16px; }
+  .head h1 { font-size: 15.5vw; white-space: nowrap; }
+  .live .pins { display: none; }
+  .chart text { font-size: 34px; }
+  .chart .hide { display: none; }
+  .roads li { grid-template-columns: 1fr; gap: 6px; }
+}
+@media (max-height: 520px) and (min-width: 600px) {
+  .links { gap: 10px; }
+  .links a { white-space: nowrap; }
+  .head h1 { font-size: 54px; }
+  .head .deva { font-size: 24px; }
+  .live .pins, .live .stop .lead { display: none; }
+  .live .stage { --d: 66px; --m: 6px; }
+  .live .stops, .live .aboard .stops { width: min(370px, 46vw); bottom: calc(var(--d) + 14px); }
+  .live .card { padding: 12px 16px 13px; }
+  .card h2 { font-size: 23px; margin-bottom: 2px; }
+  .card p { font-size: 16px; line-height: 1.3; }
+  .card .btn { margin-top: 0; padding: 8px 16px; }
+  .now b { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-play] { display: none !important; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation: none !important; }
+}
+</style>
+<script>
+// One frame loop for the whole page. Every part reads first, then every part writes.
+(() => {
+  const parts = [], reduce = matchMedia('(prefers-reduced-motion: reduce)'); let last = performance.now();
+  window.loop = { add: p => parts.push(p), get calm() { return reduce.matches; } };
+  const tick = now => { const raw = now - last, dt = Math.min(.05, raw / 1000); last = now; for (const p of parts) p.read(); for (const p of parts) p.write(dt, reduce.matches, raw); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  window.span = (el, a = 1, b = 0) => { const r = el.getBoundingClientRect(), h = innerHeight; return Math.min(1, Math.max(0, (h * a - r.top) / (r.height + h * (a - b)))); };
+})();
+</script>
+</head>
+<body>
+<a data-copy="site.link" class="skip" href="#visit">Skip to visiting details</a>
+<nav data-copy-aria-label="site.nav_aria_label" class="bar" data-nav aria-label="Main">
+  <a data-copy="site.link_2" class="name" href="#climb">Raigad Fort</a>
+  <button data-copy-aria-label="site.button_aria_label" class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  <div class="links" id="links">
+    <a data-copy="site.link_3" href="#climb">Ride</a>
+    <a data-copy="site.link_4" href="#ways">Two ways up</a>
+    <a data-copy="site.link_5" href="#inside">What stands</a>
+    <a data-copy="site.link_6" href="#reach">Getting there</a>
+    <a data-copy="site.button" class="btn" href="#visit">Plan your visit</a>
+  </div>
+</nav>
+<main>
+<!-- section:climb -->
+<section data-copy-aria-label="climb.section_aria_label" class="climb" id="climb" data-section="climb" data-signature aria-label="The climb">
+  <script>
+  { const s = document.getElementById('climb'), c = document.createElement('canvas'); let g = null; try { g = c.getContext('webgl2'); } catch {} if (g) { s.classList.add('live'); g.getExtension('WEBGL_lose_context')?.loseContext(); } }
+  </script>
+  <div class="stage" data-stop="0">
+    <picture><source media="(max-width: 760px)" srcset="assets/hill-phone.webp"><img data-copy-alt="climb.img_alt" src="assets/hill-wide.webp" width="1440" height="900" alt="A 3D view of Raigad hill in its valley: dark cliffs, forest, the ropeway, the great gate and the ruins on top." fetchpriority="high"></picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="frame" aria-hidden="true"></div>
+    <div class="head"><h1 data-copy="climb.title">Raigad Fort</h1><span data-copy="climb.span" class="deva" lang="mr">रायगड</span></div>
+    <div class="pins" aria-hidden="true">
+      <span data-pin="ropeway"><b data-copy="climb.b">Ropeway</b></span>
+      <span data-pin="gate"><b data-copy="climb.b_2">Maha Darwaja</b></span>
+      <span data-pin="court"><b data-copy="climb.b_3">Court</b></span>
+      <span data-pin="market"><b data-copy="climb.b_4">Market</b></span>
+      <span data-pin="temple"><b data-copy="climb.b_5">Temple</b></span>
+      <span data-pin="takmak"><b data-copy="climb.b_6">Takmak Tok</b></span>
+    </div>
+    <ol class="stops">
+      <li class="stop card on"><p data-copy="climb.lede" class="lead">In 1674 a visitor called this hill “fortified by nature more than art”. Ride up the cliff, then fly over the fort until the gate shuts at sunset.</p><div class="go"><button class="btn only-live" type="button" data-play aria-pressed="false"><span data-copy="climb.span_2" class="off">Start the ride</span><span data-copy="climb.span_3" class="onn">Pause</span></button><a data-copy="climb.button" class="btn quiet" href="#visit" data-action="primary">Plan your visit</a></div></li>
+      <li class="stop card"><h2 data-copy="climb.title_2">Up through the cloud</h2><p data-copy="climb.text">The cabin climbs 420 m in about 4 minutes and sets you down beside Mena Darwaja, once the entrance for the queens.</p></li>
+      <li class="stop card"><h2 data-copy="climb.title_3">One path up</h2><p data-copy="climb.text_2">“All the other parts of the mountain is a direct precipice,” the visitor of 1674 wrote. The footpath takes the only easy side.</p></li>
+      <li class="stop card"><h2 data-copy="climb.title_4">A gate you can’t see</h2><p data-copy="climb.text_3">Two bastions, each 20 to 21 m high, stand over Maha Darwaja. The path bends blind before it, so attackers could not use elephants to knock it down.</p></li>
+      <li class="stop card"><span data-copy="climb.span_4" class="gone">Lost: the third tower (imagined)</span><h2 data-copy="climb.title_5">Towers by the lake</h2><p data-copy="climb.text_4">Three watchtowers stood beside Ganga Sagar. Two are left. A bombardment brought down the other.</p></li>
+      <li class="stop card"><span data-copy="climb.span_5" class="gone">Lost: the palace (imagined)</span><h2 data-copy="climb.title_6">A palace of wood</h2><p data-copy="climb.text_5">The main palace was built of wood. Only the bases of its pillars remain, beside the queens’ rooms.</p></li>
+      <li class="stop card"><span data-copy="climb.span_6" class="gone">Lost: the ministers’ houses (imagined)</span><h2 data-copy="climb.title_8">About 300 houses</h2><p data-copy="climb.text_7">In 1674 Henry Oxenden wrote of about 300 houses here for ministers of state. The map marks a few of their outlines.</p></li>
+      <li class="stop card"><h2 data-copy="climb.title_7">The throne</h2><p data-copy="climb.text_6">Chhatrapati Shivaji Maharaj was crowned here in 1674. His statue marks the throne’s place and looks east to the Nagarkhana gateway. A voice at that doorway carries to the throne.</p></li>
+      <li class="stop card"><span data-copy="climb.span_7" class="gone">Lost: the market roofs (imagined)</span><h2 data-copy="climb.title_9">The market street</h2><p data-copy="climb.text_8">Two long rows of stone rooms line the way to the temple. The roofs are gone. The walls are what you walk between today.</p></li>
+      <li class="stop card"><h2 data-copy="climb.title_10">The builder signed a step</h2><p data-copy="climb.text_9">Hiroji Indulkar, the chief engineer, has his name cut into the first step of the Jagdishwar temple. Shivaji Maharaj’s samadhi is here too.</p></li>
+      <li class="stop card"><h2 data-copy="climb.title_11">Takmak Tok</h2><p data-copy="climb.text_10">This edge was used as an execution site. It is now fenced off.</p></li>
+      <li class="stop card"><h2 data-copy="climb.title_12">The gate shuts at sunset</h2><p data-copy="climb.text_11">Legend says Hirakani, a milkmaid, was locked in one evening while her baby cried at home. She climbed down the cliff in the dark, and a bastion there carries her name.</p></li>
+    </ol>
+    <div class="dash">
+      <div class="now"><b class="clock" data-check-skip>9.30 am</b><i data-copy="climb.i"><span class="metres" data-check-skip>520 m</span> above sea</i></div>
+      <div class="route" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path class="hill" fill="#3a4743"/><path class="marks" stroke="#26302d" stroke-width="2" vector-effect="non-scaling-stroke"/><path class="way" fill="none" stroke="#c3cdc9" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span class="dot"></span></div>
+      <div class="keys">
+        <button type="button" data-play aria-pressed="false"><span data-copy="climb.span_8" class="off">Play</span><span data-copy="climb.span_9" class="onn">Pause</span></button>
+        <button type="button" data-view aria-pressed="false"><span data-copy="climb.span_10" class="off">Whole hill</span><span data-copy="climb.span_11" class="onn">Back to ride</span></button>
+        <button type="button" data-lost aria-pressed="false"><span data-copy="climb.span_12" class="off">Hide lost</span><span data-copy="climb.span_13" class="onn">Show lost</span></button>
+        <button type="button" data-season aria-pressed="false"><span data-copy="climb.span_14" class="off">Dry season</span><span data-copy="climb.span_15" class="onn">After the rain</span></button>
+        <button type="button" data-sound aria-pressed="false"><span data-copy="climb.span_16" class="off">Wind on</span><span data-copy="climb.span_17" class="onn">Wind off</span></button>
+      </div>
+    </div>
+  </div>
+  <script src="assets/scene.js"></script>
+</section>
+<!-- /section:climb -->
+
+<!-- section:ways -->
+<section class="ways" id="ways" data-section="ways">
+  <div class="wrap">
+    <div class="top"><h2 data-copy="ways.title">Four minutes, or three and a half hours</h2><p data-copy="ways.lede" class="lead">The ropeway company gives both times: 4 minutes in a cabin, three and a half hours on the steps. Wikipedia says the trek took an hour. Plan for the longer one.</p></div>
+    <div class="chart" data-check-skip>
+      <svg viewBox="0 0 1040 320" role="img" aria-label="Height profile. The ropeway rises straight from 392 to 751 metres. The mapped footpath climbs from 554 metres to the top.">
+        <g stroke="#b9c4c0"><path d="M20 289.2H1020M20 181.2H1020M20 73.2H1020"/></g>
+        <g class="soft"><text class="soft" x="1020" y="283" text-anchor="end">400 m</text><text class="soft hide" x="1020" y="175" text-anchor="end">600 m</text><text class="soft" x="1020" y="66" text-anchor="end">800 m</text></g>
+        <path d="M20 293.5L330.9 99.7" stroke="#1b2321" stroke-width="3" fill="none"/>
+        <path class="walk" d="M20.0 204.0L40.1 204.9L58.2 204.9L78.1 204.4L99.3 203.6L120.3 202.9L139.6 201.4L161.3 199.1L179.4 196.2L197.5 194.0L217.8 190.6L240.0 187.6L259.7 189.0L277.8 191.1L295.9 193.1L316.6 197.8L334.6 199.5L355.3 195.1L373.4 191.3L393.2 188.0L414.9 181.9L433.0 177.7L451.1 174.3L471.1 168.9L489.1 162.5L508.3 156.1L526.4 149.2L546.2 143.3L568.1 136.3L588.3 129.5L607.8 122.9L627.8 118.2L647.8 115.3L668.0 114.0L688.5 112.5L708.4 111.9L728.8 109.6L748.9 105.5L767.8 99.5L788.2 93.5L807.9 85.9L827.4 79.3L846.4 73.3L867.3 69.3L889.8 66.2L911.8 63.8L930.5 60.7L952.0 57.5L971.1 56.1L992.4 54.4" stroke="#f08a1d" stroke-width="5" fill="none" stroke-linejoin="round"/>
+        <text x="200" y="258">Ropeway</text><text x="640" y="160">Footpath</text>
+        <rect class="cabin" x="-9" y="-9" width="18" height="18" fill="#1b2321" transform="translate(330.9 99.7)"/><circle class="walker" r="10" fill="#984300" transform="translate(992.4 54.4)"/>
+      </svg>
+      <p class="time" data-prefix="After" data-unit="min">After 210 min</p>
+    </div>
+    <div class="two">
+      <div><h3 data-copy="ways.heading">By ropeway</h3><p data-copy="ways.text">Four cabins, 760 m of rope and 420 m of height. It runs from 8.00 am to 5.00 pm and sets you down beside Mena Darwaja, once the entrance for the queens. High wind can close it.</p></div>
+      <div><h3 data-copy="ways.heading_2">On foot</h3><p data-copy="ways.text_2">This is the way in through the great gate. The chart follows the mapped part of the path; the steps begin further down, near Pachad, where Shivaji Maharaj’s mother, Rajmata Jijabai, has her samadhi.</p></div>
+    </div>
+  </div>
+  <script>
+  { const s = document.getElementById('ways'), w = s.querySelector('.walk'), a = s.querySelector('.walker'), c = s.querySelector('.cabin'), t = s.querySelector('.time'), ch = s.querySelector('.chart'), L = w.getTotalLength(); let p = 1, was = -1;
+    loop.add({ read() { p = span(ch, .8, .55); }, write(dt, calm) { const v = calm ? 1 : Math.min(1, p * 1.02); if (v === was) return; was = v; const m = v * 210, q = w.getPointAtLength(L * v), k = calm ? 1 : 1 - Math.abs((m / 26) % 2 - 1);
+      w.style.strokeDasharray = L; w.style.strokeDashoffset = L * (1 - v); a.setAttribute('transform', `translate(${q.x} ${q.y})`); c.setAttribute('transform', `translate(${20 + 310.9 * k} ${293.5 - 193.8 * k})`); t.textContent = `${t.dataset.prefix} ${Math.round(m)} ${t.dataset.unit}`; } }); }
+  </script>
+</section>
+<!-- /section:ways -->
+
+<!-- section:inside -->
+<section class="inside" id="inside" data-section="inside">
+  <div class="room"><div class="wrap">
+    <h2 data-copy="inside.title">What still stands</h2>
+    <div class="sight"><div class="shot"><img data-copy-alt="inside.img_alt" src="assets/maha-darwaja.webp" width="1400" height="1050" loading="lazy" alt="The pointed stone arch of Maha Darwaja, with carved animals above it and ferns growing on the walls."></div><div><h3 data-copy="inside.heading">Maha Darwaja</h3><p data-copy="inside.text">The great gate, and the main way in. It was closed at sunset.</p><p data-copy="inside.text_2" class="credit">Photo: Nitin Darekar, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, cropped</p></div></div>
+    <div class="sight"><div class="shot"><img data-copy-alt="inside.img_alt_2" src="assets/towers-lake.webp" width="1400" height="933" loading="lazy" alt="Two ruined stone towers with arched openings, and the green water of Ganga Sagar lake behind them."></div><div><h3 data-copy="inside.heading_2">Two towers of three</h3><p data-copy="inside.text_3">Two watchtowers survive between the palace and Ganga Sagar lake. The third was destroyed in a bombardment.</p><p data-copy="inside.text_4" class="credit">Photo: Shivani, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, cropped</p></div></div>
+    <div class="sight"><div class="shot"><img data-copy-alt="inside.img_alt_3" src="assets/market.webp" width="1400" height="933" loading="lazy" alt="Visitors walking down a wide earth street between two long rows of low stone ruins."></div><div><h3 data-copy="inside.heading_3">The market street</h3><p data-copy="inside.text_5">Two long rows of rooms face each other along the avenue that leads to the temple.</p><p data-copy="inside.text_6" class="credit">Photo: Rajalakshendra, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, cropped</p></div></div>
+    <div class="sight"><div class="shot"><img data-copy-alt="inside.img_alt_4" src="assets/temple.webp" width="1400" height="933" loading="lazy" alt="The domed Jagdishwar temple rising behind its long stone wall under a blue sky."></div><div><h3 data-copy="inside.heading_4">Jagdishwar temple</h3><p data-copy="inside.text_7">Look down at the first step for the name of Hiroji Indulkar, who built the fort’s buildings with Shivaji Maharaj.</p><p data-copy="inside.text_8" class="credit">Photo: Rajalakshendra, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, cropped</p></div></div>
+  </div></div>
+  <script>
+  { const s = document.getElementById('inside'), room = s.querySelector('.room'), shots = [...s.querySelectorAll('.shot')].map(el => ({ el, img: el.firstElementChild, p: 0, was: -1 })); let o = 0, w0 = -1, H = 1, W = 1, tall = 1;
+    // The gate: a pointed arch that widens until it is the whole page. The footer comes in through it too.
+    let foot = null, f = 1, f0 = -1; const arch = k => { const hw = 50 * (.34 + .66 * k), rise = (1 - k) * Math.min(H * .5, W * .4), pts = [[0, 0], [.06, .04], [.14, .09], [.28, .17], [.46, .27], [.64, .4], [.79, .54], [.9, .69], [.97, .85], [1, 1]].map(([x, y]) => [x * hw, y * rise]); const R = pts.map(([x, y]) => `${50 + x}% ${y}px`), Lf = pts.map(([x, y]) => `${50 - x}% ${y}px`).reverse(); return `polygon(${[...Lf, ...R].join(',')}, ${50 + hw}% 100%, ${50 - hw}% 100%)`; };
+    const HALF = [[0, 100], [0, 44], [1.5, 37], [5, 30], [10.5, 23.5], [18, 17.5], [27, 12], [36, 7.6], [43, 4], [47, 1.8], [50, 0]], ogee = i => { const at = HALF.map(([x, y]) => [i + x * (1 - i / 50), y]); return `polygon(${[...at, ...at.slice(0, -1).reverse().map(([x, y]) => [100 - x, y])].map(([x, y]) => `${x.toFixed(2)}% ${y}%`).join(',')})`; };
+    loop.add({ read() { const r = s.getBoundingClientRect(); H = innerHeight; W = innerWidth; tall = r.height; o = Math.min(1, Math.max(0, (H - r.top) / (H * .82))); foot ??= document.querySelector('footer'); if (foot) f = Math.min(1, Math.max(0, (H - foot.getBoundingClientRect().top) / (H * .4))); for (const x of shots) x.p = span(x.el); }, write(dt, calm) { const g = calm ? 1 : f; if (foot && g !== f0) { f0 = g; foot.style.clipPath = g >= 1 ? 'none' : arch(.55 + .45 * g); }  const v = calm ? 1 : o; if (v !== w0) { w0 = v; room.style.clipPath = v >= 1 ? 'none' : arch(v * v * (3 - 2 * v)); } for (const x of shots) { const p = calm ? .5 : x.p; if (p === x.was) continue; x.was = p; const e = Math.min(1, p * 1.9), i = (1 - e) * 26; x.el.style.clipPath = ogee(i); x.img.style.transform = `translateY(${(-p * 10.5).toFixed(2)}%)`; } } }); }
+  </script>
+</section>
+<!-- /section:inside -->
+
+<!-- section:visit -->
+<section class="visit" id="visit" data-section="visit">
+  <div class="wrap">
+    <svg class="cable" viewBox="0 0 1240 120" width="1240" height="120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 68Q620 72 1240 8" fill="none" stroke="#1b2321" stroke-width="2" vector-effect="non-scaling-stroke"/><g class="car"><path d="M0 0V14" stroke="#1b2321" stroke-width="3"/><rect x="-15" y="14" width="30" height="26" fill="#f08a1d"/><rect x="-15" y="19" width="30" height="9" fill="#1b2321"/></g></svg>
+    <h2 data-copy="visit.title">Plan your visit</h2>
+    <div class="cols">
+      <div>
+        <table><caption data-copy="visit.caption">Ropeway fares from 1 April 2026</caption><tbody>
+          <tr><th data-copy="visit.th" scope="row">Return, above age 9</th><td data-copy="visit.td">Rs. 325</td></tr>
+          <tr><th data-copy="visit.th_2" scope="row">Return, child above 3 and below 9</th><td data-copy="visit.td_2">Rs. 225</td></tr>
+          <tr><th data-copy="visit.th_3" scope="row">Return, senior citizen aged 60 or over, with photo ID</th><td data-copy="visit.td_3">Rs. 225</td></tr>
+          <tr><th data-copy="visit.th_4" scope="row">One way, everyone</th><td data-copy="visit.td_4">Rs. 225</td></tr>
+          <tr><th data-copy="visit.th_5" scope="row">Up to age 3</th><td data-copy="visit.td_5">Free</td></tr>
+          <tr><th data-copy="visit.th_6" scope="row">Physically disabled visitors</th><td data-copy="visit.td_6">Free</td></tr>
+        </tbody></table>
+        <p data-copy="visit.text" class="note">The company says its ropeway service resumed on 3 November 2026. Fares and times can change, so call before you travel. We could not confirm the fort’s own entry fee or opening hours.</p>
+      </div>
+      <div>
+        <dl class="facts">
+          <dt data-copy="visit.term">Ropeway hours</dt><dd data-copy="visit.detail">8.00 am to 5.00 pm</dd>
+          <dt data-copy="visit.term_2">Tickets</dt><dd data-copy="visit.detail_2">Buy them at the site. No booking is needed.</dd>
+          <dt data-copy="visit.term_3">Food</dt><dd data-copy="visit.detail_3">Vegetarian restaurants at the upper and lower stations.</dd>
+          <dt data-copy="visit.term_4">Staying the night</dt><dd data-copy="visit.detail_4">Rooms and dormitories at both stations. Book ahead.</dd>
+        </dl>
+        <div class="acts"><a data-copy="visit.button" class="btn" href="tel:+917447480222">Call the ropeway office</a><a data-copy="visit.link" href="https://raigadropeway.com/ticket.html">See the fares page</a></div>
+        <p data-copy="visit.text_2" class="note">+91-74474 80222</p>
+      </div>
+    </div>
+  </div>
+  <script>
+  { const s = document.getElementById('visit'), car = s.querySelector('.car'), line = s.querySelector('.cable path'), svg = s.querySelector('.cable'), L = line.getTotalLength(); let p = 0, k = 1, was = ''; const rows = [...s.querySelectorAll('tr')].map(el => ({ el, p: 1, was: -1 }));
+    loop.add({ read() { for (const x of rows) x.p = span(x.el, .98, .6); p = span(s, 1, .3); k = 1240 / (svg.clientWidth || 1240); }, write(dt, calm) { const q = line.getPointAtLength(L * (calm ? .62 : .03 + .94 * p)), v = `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) scale(${k.toFixed(3)} 1)`; if (v !== was) { was = v; car.setAttribute('transform', v); } for (const x of rows) { const n = calm ? 1 : x.p; if (n !== x.was) { x.was = n; x.el.style.setProperty('--p', n); } } } }); }
+  </script>
+</section>
+<!-- /section:visit -->
+
+<!-- section:reach -->
+<section class="reach" id="reach" data-section="reach">
+  <div class="wrap">
+    <h2 data-copy="reach.title">Getting to the foot of the hill</h2>
+    <ul class="roads">
+      <li><span data-copy="reach.span">Mahabaleshwar</span><div class="track"><i style="width:26%"></i><b data-copy="reach.b">75 km</b></div></li>
+      <li><span data-copy="reach.span_2">Mumbai</span><div class="track"><i style="width:48.5%"></i><b data-copy="reach.b_2">140 km</b></div></li>
+      <li><span data-copy="reach.span_3">Pune</span><div class="track"><i style="width:52%"></i><b data-copy="reach.b_3">150 km</b></div></li>
+      <li><span data-copy="reach.span_4">Kolhapur</span><div class="track"><i style="width:86.5%"></i><b data-copy="reach.b_4">250 km</b></div></li>
+    </ul>
+    <div class="two">
+      <div><h3 data-copy="reach.heading">By road</h3><p data-copy="reach.text">Head for Mahad on the Mumbai to Goa highway, then follow the road to Raigad. The ropeway office address is P.O. Pachad, Dist. Raigad 402 305.</p></div>
+      <div><h3 data-copy="reach.heading_2">By rail</h3><p data-copy="reach.text_2">Take the Konkan Railway to Vir-Dasgaon, then go by road through Mahad. <a href="https://raigadropeway.com/reaching_there.html">See the company’s directions</a></p></div>
+    </div>
+  </div>
+  <script>
+  { const s = document.getElementById('reach'), r = [...s.querySelectorAll('.roads li')].map(li => ({ li, bar: li.querySelector('i'), n: li.querySelector('b'), p: 1, was: -1 }));
+    loop.add({ read() { for (const x of r) x.p = span(x.li, .96, .62); }, write(dt, calm) { for (const x of r) { const v = calm ? 1 : x.p; if (v === x.was) continue; x.was = v; x.bar.style.transform = `scaleX(${v})`; x.n.style.transform = `translateX(${-(1 - v) * x.bar.offsetWidth}px)`; } } }); }
+  </script>
+</section>
+<!-- /section:reach -->
+</main>
+<!-- section:footer -->
+<footer data-section="footer">
+  <div class="wrap cols">
+    <div><h2 data-copy="footer.title">Raigad Fort guide</h2><p data-copy="footer.text">An independent guide. It is not run by the fort, the Archaeological Survey of India or the ropeway company.</p><p data-copy="footer.text_2">Raigad is one of twelve forts on the <a href="https://whc.unesco.org/en/list/1739">UNESCO World Heritage List</a> as the Maratha Military Landscapes of India.</p></div>
+    <div><h3 data-copy="footer.heading">About the model</h3><p data-copy="footer.text_3">The hill’s shape comes from open height data with points 12.5 m apart, with ledges added to the cliffs. The wall, paths, lakes and building outlines come from OpenStreetMap. Buildings are drawn about three times life size so you can see them, and the ministers’ houses are moved a little to make room. Buildings marked as lost are imagined: we found no drawing of them whole. Trees and village houses are placed by rule.</p></div>
+    <div><h3 data-copy="footer.heading_2">Sources</h3><ul><li><a data-copy="footer.link" href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles, for the heights</a></li><li><a data-copy="footer.link_2" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></li><li><a data-copy="footer.link_3" href="https://en.wikipedia.org/wiki/Raigad_Fort">Wikipedia: Raigad Fort</a></li><li><a data-copy="footer.link_5" href="https://commons.wikimedia.org/wiki/File:Chatrapati_Shivaji.jpg">Photograph of the throne statue: Rajalakshendra, CC BY-SA 4.0, background removed</a></li><li><a data-copy="footer.link_4" href="https://raigadropeway.com/">Raigad Ropeway</a></li></ul></div>
+  </div>
+<script>
+{ const b = document.querySelector('.menu'), m = document.getElementById('links'), set = o => { b.setAttribute('aria-expanded', o); m.classList.toggle('open', o); };
+  b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true')); m.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); } });
+  const l = [...m.querySelectorAll('a')].map(a => ({ a, s: document.querySelector(a.getAttribute('href')) })); let now = null, was = null;
+  loop.add({ read() { now = null; for (const x of l) { const r = x.s.getBoundingClientRect(); if (r.top < innerHeight * .4 && r.bottom > innerHeight * .4) now = x; } }, write() { if (now === was) return; was = now; for (const x of l) x === now ? x.a.setAttribute('aria-current', 'true') : x.a.removeAttribute('aria-current'); } }); }
+</script>
+</footer>
+<!-- /section:footer -->
+</body>
+</html>
