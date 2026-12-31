@@ -82,7 +82,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isMain } from './lib/cli.mjs';
 import { contrast } from './palette.mjs';
 import { COLOUR_STRATEGIES, isBold, paletteProblems } from './lib/colour.mjs';
-import { chromeFlags, findChrome, launch, NO_BROWSER, sleep } from './lib/chrome.mjs';
+import { chromeCommand, chromeFlags, findChrome, launch, NO_BROWSER, sleep } from './lib/chrome.mjs';
 import { loadFacts, numbersAllowed } from './lib/facts.mjs';
 import { factCoverage } from './check.mjs';
 import { draftOf, modeOf, readState } from './state.mjs';
@@ -799,7 +799,8 @@ export function logKept(siteDir, { log, say = () => {} } = {}) {
 function screenshot(chrome, profile, size, out, url) {
   const args = [...chromeFlags(profile), '--force-prefers-reduced-motion', '--virtual-time-budget=5000',
     `--window-size=${size}`, `--screenshot=${out}`, url];
-  spawnSync(chrome, args, { timeout: 90000, stdio: 'ignore' });
+  const [cmd, first] = chromeCommand(chrome);
+  spawnSync(cmd, [...first, ...args], { timeout: 90000, stdio: 'ignore' });
   return isFile(out);
 }
 

@@ -27,6 +27,8 @@ Related files: Study: `studies/s03-scroll-camera-move.md` (a live object registe
 4. A 2D canvas or filter effect over footage (refraction, ripple, line rendering).
 5. Real-time 3D with a model, lights and a camera.
 
+When rung 5 is a whole place or machine that should look real, read `realistic-3d-model.md` before building: scale, surfaces, foliage, light, lens and speed. Skip it for a single product on a stage, a flat illustrated scene or a shader effect.
+
 ## Techniques
 
 ### 1. The scene upgrades, it never gates
@@ -295,8 +297,8 @@ The scene parks in its most explanatory pose and stays usable:
 **Budgets.** Treat these as limits, not targets:
 - Model files: aim for under 1–2 MB compressed for a hero object, with compressed geometry and textures. Files of 15 MB and more are too heavy for a web page whatever the effect.
 - At most two or three live WebGL contexts on a page; share one renderer where you can.
-- Canvas resolution capped at 1.5–2× device pixels; 1× for soft effects like refraction and bloom.
-- 60fps on a mid-range phone; if frames drop below about 50, simplify (fewer points, smaller textures, no post-processing).
+- Canvas resolution for a scene that should look sharp: cap near 2× device pixels, never below 1.5×, and lowered last, after the lens blur and the object count. Soft effects stay lower: 1× for refraction and bloom, about 1.5× for a rendering rule.
+- 60fps on a mid-range phone; if frames drop below about 50, simplify in that order (no post-processing, then fewer points and smaller textures, then resolution).
 
 **Scheduling.**
 - One loop for the whole page (`MOTION.md` principle 2). Render only when something changed (a "needs render" flag).

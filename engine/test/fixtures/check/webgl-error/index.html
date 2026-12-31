@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The mill</title>
+<style>
+body { margin: 0; font: 18px/1.5 system-ui; color: #1c2b2a; background: #f4f1ea; }
+canvas { display: block; width: 100%; height: 60vh; }
+.nogl canvas { display: none; }
+:focus-visible { outline: 2px solid #1c2b2a; }
+@media (prefers-reduced-motion: reduce) { * { animation: none; } }
+</style>
+</head>
+<body>
+<section data-section="hero" data-signature>
+<h1>The mill by the weir</h1>
+<p>A wheel turned by the river.</p>
+<canvas id="scene" width="320" height="240" role="img" aria-label="A wheel beside a river"></canvas>
+</section>
+<script src="assets/scene.js"></script>
+</body>
+</html>

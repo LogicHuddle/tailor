@@ -218,7 +218,7 @@ The drawing helpers, the stops and the loop are already written, so a build writ
 - Cap the canvas at 1.5–2 device pixels and rebuild it only when its box changes size.
 - Draw only while the section is on screen; free the canvas (1 by 1) when it is far away.
 - Keep the ground and every part that is finished moving on their own canvases. The kit's stage already holds the wall, light and floor this way when `sky` and `ground` are lists; give them as functions only when they change with `t`.
-- Measure at `prove` (`LESSONS.md` #15). If it is slow, in this order: keep still layers, cut particles, lower the pixel cap, then degrade to the still.
+- Measure at `prove` (`LESSONS.md` #15). If it is slow, in this order: keep still layers, cut particles, lower the pixel cap to no less than 1.5, then degrade to the still.
 - The canvas is `aria-hidden` when the words beside it say the same thing; otherwise `role="img"` with a label describing the end state. Every word and link is HTML.
 
 **Check before handing in:** step through the pinned stretch at several points with `look.mjs --at pin:0,0.35,0.7,1` (with stops, one point per stop and one between), wide and phone, and look at the sheets. Draw one `t`, then another, then the first again: the two pictures must be identical.

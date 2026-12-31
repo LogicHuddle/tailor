@@ -108,7 +108,7 @@ export function readCopy(src) {
       }
     }
     if (el.name === 'script' && sectionAt(el.start) && isClassic(el) && hasWords(el.children[0]?.raw ?? '')) {
-      say(el.start, `copy: copy in a script in section ${sectionAt(el.start)}`);
+      say(el.start, `copy: copy in a script in section ${sectionAt(el.start)} (words the page shows go in a data-copy-json block; a library or a large bundle goes in its own file, assets/<name>.js)`);
     }
     const next = { body: ctx.body || el.name === 'body', skip, copy: ctx.copy || !!attrOf(el, 'data-copy') };
     for (const c of el.children) visit(c, next);
@@ -191,6 +191,7 @@ function isClassic(el) {
   return CLASSIC.has((attrOf(el, 'type')?.value ?? '').trim().toLowerCase());
 }
 
+// A script with a src is not read: a bundled library's own error messages are not copy, and in a file they never count.
 // Heuristic: a string literal ('…', "…" or `…`) holding three words of letters in a row is copy written into a script.
 // A word is letters (with ' or ’ inside) and at most one trailing , . ! ? ; or :. Comments are skipped.
 // Regex literals are not understood: a quote inside one can start a false string.

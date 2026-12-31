@@ -79,3 +79,7 @@ The style limits are in `STYLE_LIMITS` in `choices.mjs`: a style rests for 3 sit
 The colour and photo limits are in `LOOK_LIMITS` in `choices.mjs` and `CALM` in `lib/colour.mjs`. A design is calm (a quiet ground, one strong colour, up to 25% of the page on coloured grounds) unless it gives a reason to be bold, and the four sites after a bold one are calm. When 3 of the last 5 sites open with no photo, the next one shows a photo or says why it can't.
 
 Tailor looks for Chrome, then Chromium, Edge and Brave. To use another one, set `CHROME_PATH` to its location.
+
+## A worked example
+
+[How the Raigad Fort demo was built](demos/raigad-fort/HOW-IT-WAS-BUILT.md) goes through a realistic 3D site from first version to last, with its full source. It is for learning, not a template.

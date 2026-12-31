@@ -1,0 +1,16 @@
+// The statue under the throne pavilion. It is the real one: a photograph of it, cut out and laid over a raised relief, so nothing about the likeness is invented.
+// Photograph: Rajalakshendra, "Chatrapati Shivaji", Wikimedia Commons, CC BY-SA 4.0. Background removed.
+import * as THREE from 'three';
+import photo from './statue.webp';
+const LINE = [[0,1500],[0,1212],[64,1206],[64,962],[56,940],[60,892],[74,868],[74,612],[60,604],[60,590],[84,582],[88,532],[102,506],[102,470],[119,442],[133,416],[146,442],[157,470],[163,520],[168,582],[188,594],[203,597],[218,560],[253,497],[303,442],[353,408],[406,384],[382,352],[379,320],[397,296],[432,290],[446,252],[471,229],[491,235],[509,207],[517,174],[529,207],[547,238],[575,233],[603,253],[620,293],[649,301],[664,330],[657,360],[640,381],[708,408],[768,448],[818,508],[848,562],[876,603],[907,602],[908,592],[918,560],[925,505],[923,482],[942,452],[953,442],[966,457],[978,482],[980,520],[991,555],[1000,590],[1000,1500]];
+// How far each part stands forward of the throne back: centre, half size (picture units) and depth. Kept low and blurred smooth, so the face and body keep the proportions of the photograph.
+const PARTS = [[520, 660, 150, 190, .07], [545, 980, 300, 360, .07], [250, 1140, 210, 280, .13], [250, 885, 240, 120, .12], [860, 1040, 160, 260, .08], [560, 1290, 440, 150, .11]];
+export function buildStatue(w) {
+  const k = w / 1000, H = 1500 * k, g = new THREE.Group(), n = 90, m = 135, geo = new THREE.PlaneGeometry(w, H, n, m).translate(0, H / 2, 0), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i) / k + 500, y = 1500 - p.getY(i) / k; let z = .02; for (const [a, b, r, h, d] of PARTS) z = Math.max(z, .02 + d * Math.exp(-(((x - a) / r) ** 4 + ((y - b) / h) ** 4))); p.setZ(i, z); }
+  { const c = n + 1, z = Float32Array.from({ length: p.count }, (_, i) => p.getZ(i)); for (let t = 0; t < 14; t++) for (const s of [1, c]) { const o = z.slice(); for (let i = 0; i < z.length; i++) { const a = s === 1 ? (i % c ? i - 1 : i) : Math.max(i % c, i - c), b = s === 1 ? ((i + 1) % c ? i + 1 : i) : (i + c < z.length ? i + c : i); z[i] = (o[a] + 2 * o[i] + o[b]) / 4; } } for (let i = 0; i < p.count; i++) p.setZ(i, z[i] * w); }
+  geo.computeVertexNormals();
+  const t = new THREE.Texture(), img = new Image(); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const ready = new Promise(r => { img.onload = () => { t.image = img; t.needsUpdate = true; r(); }; img.onerror = r; }); img.src = photo;
+  const face = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: t, alphaTest: .5, roughness: .75, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .34, side: THREE.DoubleSide })); face.castShadow = face.receiveShadow = true;
+  const back = new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(LINE.map(([x, y]) => new THREE.Vector2((x - 500) * k * .985, (1500 - y) * k * .992))), { depth: .05 * w, bevelEnabled: false }).translate(0, 0, -.045 * w), new THREE.MeshStandardMaterial({ color: 0x3a3129, roughness: .7 })); back.castShadow = true;
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(w * .97, 120 * k, .10 * w).translate(0, 60 * k, -.02 * w), back.material); seat.castShadow = true; g.add(back, seat, face); g.userData.ready = ready; return g;
+}

@@ -7,6 +7,7 @@
 //            check, `favicon`, the icon link in the head, `links`, every link's address against facts.json, and `contact form`, mail
 //            links with no form: all need no Chrome). The static checks still run; `pass` covers what ran; result.json lists
 //            them as "only"; the default out folder is <site>/check/only/, never <site>/check/. An unknown name exits 2.
+//            `webgl` runs only the pass with WebGL on (below).
 //   --section  wheel the slow-phone check through [data-section="<id>"] instead of the signature scene
 //   --file   check this .html file instead of <site>/index.html (facts still come from the site folder)
 //   Every result.json has html_sha256, the SHA-256 of the HTML checked; resultFresh() compares it with index.html.
@@ -103,6 +104,12 @@
 //   the held px at 1440 or 390 (or there is no h1), when no [data-signature] sits inside the held [data-section], and when the share of desktop
 //   scroll with added motion, the thread left out, is under the held percent (a note when flow was not measurable). No file: no `card:` lines;
 //   an invalid one: a `card: holds.json unreadable` warning.
+// WebGL: every check above runs with the GPU off, where a WebGL page shows its fallback, so what they measure is the
+//   fallback. When the page or a script of its own asks for WebGL (lib/webgl.mjs), `webgl` opens it again in a second
+//   Chrome with WebGL on, with motion, at 1440x900 and 390x844: script errors (a problem), and warnings when no
+//   context was given or its canvas stayed blank. Writes webgl-desktop.png and webgl-phone.png. A page that is not done
+//   in WEBGL_LIMIT is noted, not failed. "skipped" names the checks not repeated with WebGL on. It is drawn by
+//   the graphics chip or in software (chrome.mjs); neither is a phone, so no frame rate is given, and the fallback's is labelled as the fallback's.
 // Problems, flow: smoothed scroll (a wheel notch taking more than 2 frames to settle) on touch at 390x844 or under
 //   reduced motion at 1440x900 (TOUCH.md, MOTION.md reduced motion)
 // Without Chrome ($CHROME_PATH, else Chrome, Chromium, Edge or Brave), only the checks that read the source run;
@@ -121,6 +128,7 @@ import { FLOW, joinSeen, atJoin, deadStretches, findBoundaries, flowSvg, insetBo
 import { loadFacts, numbersAllowed } from './lib/facts.mjs';
 import { copyProblems } from './lib/copy.mjs';
 import { serve as serveDir } from './lib/serve.mjs';
+import { usesWebgl, webglSpy, webglState } from './lib/webgl.mjs';
 
 export const DESKTOP = [1440, 900];
 export const PHONES = [[360, 780], [390, 844], [430, 932], [844, 390]];
@@ -128,7 +136,7 @@ export const PHONES = [[360, 780], [390, 844], [430, 932], [844, 390]];
 // so a frame rate below this is a warning with the numbers, never a failure.
 export const SLOW_PHONE_MIN_FPS = 24;
 export const BROWSER_CHECKS = ['script errors', 'horizontal overflow', 'screenshots', 'tap targets', 'interface audit',
-  'focus', 'contrast over imagery', 'slow phone', 'no script', 'flow', 'first screen', 'nav', 'drawn object', 'colour'];
+  'focus', 'contrast over imagery', 'slow phone', 'no script', 'flow', 'first screen', 'nav', 'drawn object', 'colour', 'webgl'];
 // The phone sizes `first screen` reads: the main action must be on the first screen of both. `nav` reads the phone
 // menu at the same two sizes.
 export const FIRST_SCREEN = [[390, 844], [360, 780]];
@@ -158,6 +166,8 @@ export function resultFresh(siteDir, resultPath) {
   } catch { return false; }
 }
 const SETTLE = 1000;            // ms after load before a reduced-motion page is read
+const WEBGL_LIMIT = 45000;      // ms one size of the WebGL pass may take before it is noted as not finished
+const WEBGL_REST = 5000;        // ms after the canvas first draws before its screenshot (an entrance finishes)
 const SETTLE_MOTION = 2000;     // ms after load before a page with motion is measured (entrances finish)
 const FRAMES = 3, FRAME_GAP = 300, TAB_CAP = 200, FULL_CAP = 16000;
 const size = ([w, h]) => `${w}x${h}`;
@@ -223,7 +233,8 @@ function basics(page, problems) {
 // found facts, sample facts in idea mode, the rest of facts.json and allowed_numbers. Never missing facts.
 export function factCoverage(text, allowed) {
   const norm = s => s.replace(/,/g, '').replace(/₹/g, '');
-  const unknown = [...new Set((text.match(/\d[\d,]*(?:\.\d+)?/g) || []).map(norm))]
+  // The 0 in CC0 is a licence's name, not a figure.
+  const unknown = [...new Set((text.replace(/\bCC0\b/g, ' ').match(/\d[\d,]*(?:\.\d+)?/g) || []).map(norm))]
     .filter(n => !allowed.has(n))
     .sort((a, b) => a.length - b.length || (a < b ? -1 : a > b ? 1 : 0));
   return unknown.map(n => `fact coverage: number '${n}' on the page is not in facts.json`);
@@ -422,6 +433,9 @@ function imageryStep(list = false) {
     window.__tailorDone = new Set();
     const st = document.createElement('style');
     st.textContent = '[data-tailor-hide] [data-tailor-n],[data-tailor-hide] [data-tailor-n] *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;caret-color:transparent!important;transition:none!important}';
+    // Other words can lie inside a big title's font box (a nav bar above it): they are not its background, so their
+    // letters go too. Only the letters: borders and icons drawn in currentColor stay.
+    st.textContent += '[data-tailor-hide] *{-webkit-text-fill-color:transparent!important}';
     st.textContent += '[data-tailor-pe] *{pointer-events:auto!important}';
     document.head.appendChild(st);
   }
@@ -784,7 +798,7 @@ export const DRAWN_IDLE_MS = 6000;     // no input this long, the drawing should
 export const DRAWN_GAP_MS = 1000;      // the second idle read, this long after the first
 
 // A local file a src or href names: relative to pageDir, a leading / from siteDir; null for a URL or data:.
-const localFile = (ref, pageDir, siteDir = pageDir) => {
+export const localFile = (ref, pageDir, siteDir = pageDir) => {
   const p = ref.split(/[?#]/)[0];
   if (!p || /^[a-z][a-z0-9+.-]*:|^\/\//i.test(p)) return null;
   try { const d = decodeURIComponent(p); return d.startsWith('/') ? join(siteDir, d) : resolve(pageDir, d); } catch { return null; }
@@ -846,12 +860,13 @@ export async function drawnProbe(idle, gap) {
 
 // The drawn object warnings from a drawnProbe reading with `marker` (its kit, or kitMarker) added. A still counts
 // when its src is a file on disk: relative to pageDir, a leading / from siteDir.
-export function drawnObjectWarnings(p, { pageDir, siteDir = pageDir }) {
+// A WebGL scene is not drawn with the kit, so with `webgl` a missing kit is not a fault.
+export function drawnObjectWarnings(p, { pageDir, siteDir = pageDir, webgl = false }) {
   if (!p?.applies) return [];
   const out = [], W = s => out.push('drawn object: ' + s);
   const onDisk = s => { const f = localFile(s, pageDir, siteDir); try { return !!f && statSync(f).isFile(); } catch { return false; } };
   if (!(p.stills ?? []).some(onDisk)) W('no still: no <img> in the signature whose file is on disk (export the stills with still.mjs, motion/drawn-object.md)');
-  if (!p.marker || !p.hero) W(`the stops kit is missing: ${[!p.marker && `no "${KIT_MARKER}" marker in the page`, !p.hero && 'no window.__hero after load'].filter(Boolean).join(', ')} (build it with engine/kit)`);
+  if (!webgl && (!p.marker || !p.hero)) W(`the stops kit is missing: ${[!p.marker && `no "${KIT_MARKER}" marker in the page`, !p.hero && 'no window.__hero after load'].filter(Boolean).join(', ')} (build it with engine/kit)`);
   if (!p.label) W('the canvas has neither aria-hidden="true" nor role="img" with an aria-label: add aria-hidden="true" (the words beside it say the same) or role="img" with an aria-label');
   if (p.hero && p.ground === false) W('the scene has no ground: give the scene sky and ground, or sky and flat: true (drawn-object.md "Build it with the kit")');
   if (p.error) W(`the drawing threw (${p.error}): fix the scene's draw`);
@@ -945,9 +960,10 @@ export function contactFormWarnings(src) {
 
 // Open the page in a new tab at a size. Errors from its scripts go to `errors` under `label`.
 // `settle` is a fixed wait in ms; `settleWith(page)` replaces the wait with a condition; `loadMs` caps the wait for load.
-export async function openPage(browser, url, { width, height, mobile = false, reduced = true, script = true, settle, settleWith, loadMs = 60000, label, errors }) {
+export async function openPage(browser, url, { width, height, mobile = false, reduced = true, script = true, settle, settleWith, loadMs = 60000, label, errors, before }) {
   const page = await browser.newPage();
   await page.send('Page.enable');
+  if (before) await page.send('Page.addScriptToEvaluateOnNewDocument', { source: call(before) });
   await page.send('Runtime.enable');
   if (script) {
     const add = msg => { const m = String(msg).split('\n')[0].slice(0, 200); if (!errors.has(m)) errors.set(m, new Set()); errors.get(m).add(label); };
@@ -1688,7 +1704,7 @@ async function browserChecks(browser, site, r, holder, url = pathToFileURL(join(
   if (drawnRead?.failed) r.warnings.push(`drawn object: the drawing threw (${drawnRead.error}): fix the scene's draw`);
   else if (drawnRead?.applies) {
     const pageDir = dirname(holder.htmlPath);
-    r.warnings.push(...drawnObjectWarnings({ ...drawnRead, marker: !!drawnRead.kit || kitMarker(holder.src, pageDir, site) }, { pageDir, siteDir: site }));
+    r.warnings.push(...drawnObjectWarnings({ ...drawnRead, marker: !!drawnRead.kit || kitMarker(holder.src, pageDir, site) }, { pageDir, siteDir: site, webgl: usesWebgl(holder.src, x => localFile(x, pageDir, site)) }));
   }
 
   // slow phone: 390 with 4x CPU throttle, with motion and with reduced motion
@@ -1706,6 +1722,7 @@ async function browserChecks(browser, site, r, holder, url = pathToFileURL(join(
   else {
     const { motion, still } = fps;
     const line = `${motion.fps} fps with motion, ${still.fps} fps with reduced motion`;
+    if (holder.webgl) r.notes.push('slow phone: this page uses WebGL, which is off here: the frame rates below are the fallback\'s, not the 3D scene\'s; time the scene on a real phone');
     r.notes.push(`slow phone (390x844, 4x CPU throttle, wheel through ${motion.id}, ${motion.scrolled}px scrolled): ${line}; ` +
       'headless rendering is software-only and pessimistic: confirm on a real phone (LESSONS.md #15)');
     if (motion.fps < SLOW_PHONE_MIN_FPS) r.warnings.push(`slow phone: ${motion.id} ran at ${line} (390x844, 4x CPU throttle; ` +
@@ -1723,6 +1740,40 @@ async function browserChecks(browser, site, r, holder, url = pathToFileURL(join(
   if (errors.size && on('script errors')) r.notes.unshift("measurements from this run don't count: script errors (LESSONS.md #16)");
 }
 
+// The WebGL pass (header, "WebGL"): one size at a time, since 3D drawn in software fills every core.
+async function webglCheck(browser, url, out, r, limit = WEBGL_LIMIT) {
+  const errors = new Map(), done = [];
+  let software = null;
+  for (const [name, [width, height], mobile] of [['webgl-desktop.png', DESKTOP, false], ['webgl-phone.png', FIRST_SCREEN[0], true]]) {
+    const at = size([width, height]), until = Date.now() + limit, rest = Math.min(WEBGL_REST, limit / 3), left = () => Math.max(1000, until - Date.now());
+    let page, state = null;
+    try {
+      page = await openPage(browser, url, { width, height, mobile, reduced: false, label: `WebGL on, ${at}`, errors, before: webglSpy, loadMs: limit });
+      await page.send('Page.bringToFront');
+      const read = async () => { state = await page.evaluate(call(webglState), left()); software ??= state.software; return state.drew; };
+      // A scene lower on the page may wait until it is near: scroll to it once if nothing has asked yet.
+      if (!(await read()) && !state.asked) {
+        await page.evaluate(`(document.querySelector('[data-signature]') ?? document.querySelector('canvas'))?.scrollIntoView({ block: 'start', behavior: 'instant' })`, left());
+      }
+      while (!state.drew && Date.now() < until - rest) { await sleep(500); await read(); if (state.asked && !state.given) break; }
+      if (state.drew) await sleep(Math.min(rest, left()));
+      const { data } = await page.send('Page.captureScreenshot', { format: 'png' }, Math.max(15000, left()));
+      writeFileSync(join(out, name), Buffer.from(data, 'base64'));
+      done.push(name);
+      if (!state.asked) r.notes.push(`webgl (${at}): nothing on the page asked for WebGL, so there was no 3D to check`);
+      else if (!state.given) r.warnings.push(`webgl (${at}): the page asked for WebGL and did not get it, so it is still unchecked with 3D on (${name})`);
+      else if (!state.drew) r.warnings.push(`webgl (${at}): WebGL started but its canvas stayed blank for ${Math.round((limit - rest) / 1000)}s: look at ${name}, and at the page in a normal browser`);
+      else r.notes.push(`webgl (${at}): WebGL started and its canvas drew (${name})`);
+    } catch (e) {
+      r.notes.push(`webgl (${at}): not finished with WebGL on (${e.message}), so the 3D is unchecked at this size: open the page in a normal browser`);
+    } finally { await page?.close(); }
+  }
+  for (const [msg, labels] of errors) r.problems.push(`script error (${[...labels].join('; ')}): ${msg}`);
+  r.webgl = { screenshots: done, software };
+  r.notes.push(software === false ? 'webgl: drawn by this computer\'s graphics chip: no frame rate is given, since a phone is far slower; time the scene on a real phone'
+    : 'webgl: drawn in software, far slower than a graphics chip: no frame rate is given, and a scene that lowers its own quality when slow looks plainer here than on a real device');
+}
+
 // ---------- the check ----------
 
 // The site's format from state.json: single when there is no state, or no format in it.
@@ -1731,7 +1782,7 @@ function siteFormat(site) {
   catch { return 'single'; }
 }
 
-export async function check(siteDir, { outDir, chrome, copy = false, serve = false, only, section, file, parallel = true } = {}) {
+export async function check(siteDir, { outDir, chrome, copy = false, serve = false, only, section, file, parallel = true, webglLimit } = {}) {
   const started = Date.now();
   const names = only ? normalizeOnly(only) : null, onlySet = names && new Set(names);
   const site = resolve(siteDir), out = resolve(outDir ?? join(site, 'check', names ? 'only' : ''));
@@ -1758,13 +1809,17 @@ export async function check(siteDir, { outDir, chrome, copy = false, serve = fal
   if (!hasViewport(src)) r.problems.push('a11y: no viewport meta with width=device-width (a phone lays the page out 980px wide)');
 
   const holder = { out, page: null, src, htmlPath };
-  const wanted = names ? names.filter(n => !STATIC_NAMES.includes(n)) : BROWSER_CHECKS;     // the browser checks to run
+  const gl = usesWebgl(src, x => localFile(x, dirname(htmlPath), site));
+  if (names?.includes('webgl') && !gl) r.notes.push('webgl: the page does not use WebGL');
+  const wanted = (names ? names.filter(n => !STATIC_NAMES.includes(n)) : BROWSER_CHECKS).filter(n => n !== 'webgl' || gl);     // the browser checks to run
+  const plain = wanted.filter(n => n !== 'webgl');     // the ones that run with the GPU off
+  holder.webgl = gl;
   const bin = wanted.length ? findChrome(chrome ?? process.env.CHROME_PATH) : null;
   let browser = null;
   if (!wanted.length) { /* only static checks: no Chrome */ }
   else if (!bin) r.notes.push(`${NO_BROWSER}: browser checks skipped`);
   else {
-    try { browser = await launch(bin); }
+    try { browser = await launch(bin, { webgl: !plain.length }); }
     catch (e) { r.notes.push(`Chrome did not start (${e.message}): browser checks skipped`); }
   }
   if (browser) {
@@ -1774,7 +1829,13 @@ export async function check(siteDir, { outDir, chrome, copy = false, serve = fal
       if (serve) server = await serveDir(site);
       const url = server ? server.url + (file ? relative(site, htmlPath).split(sep).join('/') : 'index.html')
         : file ? pathToFileURL(htmlPath).href : undefined;
-      await browserChecks(browser, site, r, holder, url, onlySet, section, parallel);
+      if (plain.length) await browserChecks(browser, site, r, holder, url, onlySet, section, parallel);
+      if (wanted.includes('webgl')) {
+        if (plain.length) { await browser.close(); browser = await launch(bin, { webgl: true }); }
+        await webglCheck(browser, url ?? pathToFileURL(htmlPath).href, out, r, webglLimit);
+        const rest = BROWSER_CHECKS.filter(n => !['webgl', 'script errors', 'screenshots'].includes(n));
+        r.skipped.push(`with WebGL on: ${rest.join(', ')}` + (plain.length ? ' (they ran on the fallback)' : ''));
+      }
     }
     catch (e) { r.problems.push(`browser checks stopped: ${e.message}`); }
     finally { await browser.close(); await server?.close(); }
@@ -1790,7 +1851,7 @@ export async function check(siteDir, { outDir, chrome, copy = false, serve = fal
   for (const f of loaded.guessed) r.notes.push(`guessed fact (check by hand): ${f.id}: ${f.text}`);
   r.gaps = loaded.gaps;
   r.samples = loaded.samples;
-  if (browser) r.notes.push('screenshots use prefers-reduced-motion: they show the parked state of motion scenes');
+  if (browser && plain.length) r.notes.push('screenshots use prefers-reduced-motion: they show the parked state of motion scenes');
 
   r.pass = !r.problems.length;
   r.timing = { parallel, ms: Date.now() - started };
