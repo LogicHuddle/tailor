@@ -7,3 +7,6 @@ node_modules/
 # builds live outside the repo
 sites/
 .feedback/
+
+# made by scripts/build-directory.mjs
+dist-directory*/
