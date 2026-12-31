@@ -1,7 +1,7 @@
 ---
 name: design
-description: Use when the user runs `/tailor:design <name | link | idea>`, or asks Tailor to design, draft or make a website without asking for the full process. The usual starting point - a first impression in about 15 minutes, one design made from the subject's own world, built with its motion, with nothing asked. /tailor:studio can then finish the same design.
-argument-hint: [--slug <slug>] <name | link | idea> | --restyle <existing-slug> --style <style> [--slug <new>]
+description: "Use when the user runs `/tailor:design <name | link | idea>`, or asks Tailor to design, draft or make a website without asking for the full process. The usual starting point - a first impression in about 15 minutes, one design made from the subject's own world, built with its motion, with nothing asked. /tailor:studio can then finish the same design."
+argument-hint: "[--slug <slug>] <name | link | idea> | --restyle <existing-slug> --style <style> [--slug <new>]"
 ---
 
 # Tailor: a fast first draft

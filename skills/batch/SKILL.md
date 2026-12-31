@@ -1,7 +1,7 @@
 ---
 name: batch
-description: Use when the user runs `/tailor:batch <list.md>`, or asks Tailor for design choices for many subjects at once. Runs the choices for every row of a list, unattended, and opens one board of the results.
-argument-hint: [--level paper|quick|live] [--parallel N] <list.md>
+description: "Use when the user runs `/tailor:batch <list.md>`, or asks Tailor for design choices for many subjects at once. Runs the choices for every row of a list, unattended, and opens one board of the results."
+argument-hint: "[--level paper|quick|live] [--parallel N] <list.md>"
 ---
 
 # Tailor: choices for many subjects

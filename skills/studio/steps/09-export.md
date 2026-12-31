@@ -19,7 +19,7 @@ Time box: 30 minutes. State step: `export`. It exists only when the run has a fo
 2. **Write the export.** `node "$T/export.mjs" "$S" --format <f>`. It writes `$S/export/<f>/`.
 3. **Build it.** First `node "$T/export.mjs" node --format <f>`. When this Node is too old, don't install or build: write "export not built" and the Node it needs as a known gap, and go to step 5.
    - `html`: `node build.mjs` in `$S/export/html`.
-   - `astro` and `next`: `npm install && npm run build` in `$S/export/<f>`.
+   - `astro` and `next`: in `$S/export/<f>`, use npm to install the packages its `package.json` lists. When that succeeds, run its `build` script with npm.
    - No network or no npm: write "export not built" as a known gap and go to step 5.
 4. **Compare.** `node "$T/export.mjs" compare "$S" --format <f>`. It prints PASS or FAIL.
    - On FAIL, fix the cause. It is in the tool's output or in a source label. Never loosen the comparison. If the tool is wrong, report a tool bug.

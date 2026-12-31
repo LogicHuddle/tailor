@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Use during a Tailor run (`/tailor:studio`, `/tailor:choices`, `/tailor:batch`) to check built work, never to write it. In `site` mode it checks the whole built page in sites/<slug>/index.html, block by block and across sections, against the plan, the joins, its playbook files, the slop list and the quality floor. In `facts` mode it checks every quoted line and number against facts.json. It answers PASS, or FIX with a numbered list.
+description: "Use during a Tailor run (`/tailor:studio`, `/tailor:choices`, `/tailor:batch`) to check built work, never to write it. In `site` mode it checks the whole built page in sites/<slug>/index.html, block by block and across sections, against the plan, the joins, its playbook files, the slop list and the quality floor. In `facts` mode it checks every quoted line and number against facts.json. It answers PASS, or FIX with a numbered list."
 tools: Read, Grep, Glob, Bash
 ---
 

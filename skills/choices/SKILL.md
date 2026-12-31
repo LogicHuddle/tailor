@@ -1,7 +1,7 @@
 ---
 name: choices
-description: Use when the user runs `/tailor:choices <name | link | idea>`, or asks Tailor only for design choices for a website, without building it. Collects the facts, writes five design cards, has a critic show the strongest three, and stops at the choices page. Nothing is built and nothing is asked.
-argument-hint: [--paper | --live] [--slug <slug>] <name | link | idea>
+description: "Use when the user runs `/tailor:choices <name | link | idea>`, or asks Tailor only for design choices for a website, without building it. Collects the facts, writes five design cards, has a critic show the strongest three, and stops at the choices page. Nothing is built and nothing is asked."
+argument-hint: "[--paper | --live] [--slug <slug>] <name | link | idea>"
 ---
 
 # Tailor: choices only
