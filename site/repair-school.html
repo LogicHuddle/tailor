@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Repair school website example with its Claude prompt</title><meta name="description" content="Repair courses in Portland. A broken toaster is unplugged, opened, fixed and put back together, and then it makes toast."><meta name="theme-color" content="#070708">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="../assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/site.css"><link rel="canonical" href="https://madewithtailor.com/site/repair-school">
+<!-- seo --><meta property="og:type" content="website">
+<meta property="og:site_name" content="Tailor">
+<meta property="og:title" content="Repair school website example with its Claude prompt">
+<meta property="og:description" content="Repair courses in Portland. A broken toaster is unplugged, opened, fixed and put back together, and then it makes toast.">
+<meta property="og:url" content="https://madewithtailor.com/site/repair-school">
+<meta property="og:image" content="https://madewithtailor.com/assets/sites/large/education-repair-school.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="750">
+<meta property="og:image:alt" content="Repair school website example with its Claude prompt">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../assets/analytics.js" defer></script><!-- /seo --></head><body>
+<a class="skip" href="#main">Skip to the page</a>
+<nav class="nav" aria-label="Main" data-nav><a class="brand" href="../">Tailor</a><button class="menu" aria-expanded="false" aria-controls="links">Menu</button><ul id="links"><li><a href="../sites" aria-current="page">Sites</a></li><li><a href="../how-it-works">How it works</a></li><li><a href="../compare/">Compare</a></li><li><a href="../install">Install Tailor</a></li><li><a class="star btn" href="https://github.com/LogicHuddle/tailor" aria-label="Star Tailor on GitHub"><svg class="si" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.070.550-.170.550-.380 0-.190-.010-.820-.010-1.490-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.2.820.640-.180 1.320-.270 2-.270s1.360.090 2 .270c1.530-1.040 2.2-.820 2.2-.820.440 1.1.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480 0 1.070-.010 1.930-.010 2.2 0 .210.150.460.550.380A8.010 8.010 0 0 0 16 8c0-4.420-3.580-8-8-8z"/></svg>Star<i> on GitHub</i><span data-stars hidden></span></a></li></ul></nav>
+<style>
+body{background:#C9DDE9}
+main{--g:#C9DDE9;--i:#12222E;--i2:#38505F;--a:#B4380A;--oa:#FFFFFF;--s:#EAF2F7;--ln:color-mix(in srgb,var(--i) 20%,transparent);color:var(--i);background:var(--g);max-width:none;padding:0;color-scheme:light}
+main :focus-visible{outline-color:var(--i)}.in{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border:0;border-radius:25px;font-weight:600;white-space:nowrap;text-decoration:none;transition:transform .14s var(--out)}.b:active{transform:scale(.97)}.b.p{background:var(--a);color:var(--oa)}.b.o{box-shadow:inset 0 0 0 1.5px var(--g)}.b.q{background:none;color:var(--i);box-shadow:inset 0 0 0 1.5px var(--i)}
+@media(hover:hover){.b.p:hover{background:var(--i);color:var(--g)}.b.q:hover{background:var(--i);color:var(--g)}.b.o:hover{background:var(--g);color:var(--i)}}
+.sd-back{display:flex;gap:4px 22px;flex-wrap:wrap;padding-top:18px}.sd-back a{display:inline-flex;align-items:center;min-height:44px;color:var(--i2)}
+.sd-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 72px;align-items:end;padding-top:clamp(10px,3vh,34px)}.sd-head h1{font-size:min(148px,9.2vw,calc(100vw/var(--n)),calc(1430px/var(--n)));line-height:.88;letter-spacing:-.05em;margin-left:-.04em}.sd-head p{color:var(--i);font-size:clamp(18px,1.5vw,22px);line-height:1.42;max-width:44ch}.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.sd-stage{margin-top:clamp(28px,5vh,56px)}.sd-view{position:relative;aspect-ratio:16/10;max-height:86vh;width:100%;margin:0 auto;border-radius:18px;overflow:hidden;background:var(--s);box-shadow:0 0 0 1px var(--ln),0 40px 90px -30px color-mix(in srgb,var(--i) 38%,transparent)}
+.sd-view.fit{max-width:calc(86vh*1.6)}.sd-view>img,.sd-view>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.sd-view iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:var(--g)}
+.sd-view.phone{aspect-ratio:390/780;width:auto;height:min(86vh,780px);border-radius:34px}
+.sd-ctl{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 20px;padding:22px 0 0}.seg{display:flex;padding:4px;border-radius:27px;background:color-mix(in srgb,var(--i) 10%,transparent)}.seg button{min-height:46px;padding:0 20px;border:0;border-radius:23px;background:none;color:var(--i)}.seg [aria-pressed=true]{background:var(--i);color:var(--g);font-weight:600}.sd-ctl [hidden]{display:none}.pause{min-height:46px;padding:0 18px;border:0;background:none;color:var(--i);text-decoration:underline;text-underline-offset:.2em}
+.make{margin-top:clamp(80px,13vh,150px);background:var(--i);color:var(--g);padding:clamp(64px,11vh,120px) 0}.make .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px 80px;align-items:start}.make :focus-visible{outline-color:var(--g)}.make h2,.look h2,.more h2{font-size:clamp(36px,4.6vw,72px)}
+.sd-steps{padding:0;list-style:none;margin:30px 0 32px;display:grid;gap:18px;counter-reset:s}.sd-steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;font-size:19px}.sd-steps li::before{content:counter(s);font:500 24px/1.2 var(--display)}
+.sd-sheet{position:relative;background:var(--g);color:var(--i);border-radius:18px;overflow:hidden}.sd-sheet pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;line-height:1.7;padding:28px 30px 110px;height:480px;overflow:hidden}.sd-sheet.open pre{height:auto}.sd-sheet>div{position:absolute;left:0;right:0;bottom:0;padding:70px 30px 24px;background:linear-gradient(transparent,var(--g) 62%);display:flex;gap:12px;flex-wrap:wrap}.sd-sheet.open>div{padding-top:30px}.sd-sheet :focus-visible{outline-color:var(--i)}
+.look{padding-top:clamp(70px,12vh,130px)}.look .sd-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 72px;align-items:end}.look .sd-top p{font-size:19px;max-width:46ch;color:var(--i2)}
+.bands{display:flex;margin-top:40px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--ln);height:clamp(200px,30vh,300px)}.bands button{flex:var(--n) 1 0;border:0;text-align:left;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;transition:flex-grow .35s var(--out)}.bands b{font-weight:600}.bands span{font-size:16px}@media(hover:hover){.bands button:hover{flex-grow:calc(var(--n) + 2)}}
+.sd-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:34px}.sd-facts dt{color:var(--i2)}.sd-facts dd{margin:4px 0 0;font:500 24px/1.2 var(--display);letter-spacing:-.015em}
+.more{padding-top:clamp(80px,13vh,150px);padding-bottom:clamp(60px,10vh,110px)}.sd-row{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}.sd-row a{text-decoration:none;display:block}.sd-row .m{display:block;position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--s);box-shadow:0 0 0 1px var(--ln)}.sd-row img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.sd-row h3{font-size:25px;margin-top:14px}.sd-row a:hover h3{text-decoration:underline;text-underline-offset:.15em}
+.tips{margin-top:34px}.tips a{display:inline-flex;align-items:center;min-height:44px}.pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:56px;padding-top:22px;border-top:1px solid var(--ln)}.pn a{min-height:44px;display:inline-flex;align-items:center;font:500 clamp(20px,2vw,28px)/1.2 var(--display)}
+.status{position:fixed;left:16px;right:16px;bottom:16px;z-index:19;padding:0;min-height:0;pointer-events:none}.status:not(:empty){background:#F5F4F1;color:#070708;border-radius:14px;padding:14px 18px;max-width:560px;margin:auto}
+@media(max-width:820px){.sd-head,.make .in,.look .sd-top{grid-template-columns:minmax(0,1fr)}.sd-head h1{font-size:min(92px,16vw,calc(178vw/var(--n)))}.acts .b{flex:1;padding:0 14px}.sd-ctl .seg{display:none}.bands{flex-direction:column;height:auto}.bands button{flex:none;min-height:64px;flex-direction:row;justify-content:space-between;align-items:center}.sd-facts{grid-template-columns:1fr}.sd-row{grid-template-columns:1fr}.sd-view{border-radius:12px}.sd-sheet pre{padding:22px 20px 120px}.sd-sheet>div{padding-left:20px;padding-right:20px}}
+@media(prefers-reduced-motion:reduce){.bands button{transition:none}}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tailor","item":"https://madewithtailor.com/"},{"@type":"ListItem","position":2,"name":"Sites","item":"https://madewithtailor.com/sites"},{"@type":"ListItem","position":3,"name":"Repair school","item":"https://madewithtailor.com/site/repair-school"}]},{"@type":"CreativeWork","name":"Repair school website example","description":"Repair courses in Portland. A broken toaster is unplugged, opened, fixed and put back together, and then it makes toast.","url":"https://madewithtailor.com/site/repair-school","image":"https://madewithtailor.com/assets/sites/large/education-repair-school.jpg","isPartOf":{"@type":"WebSite","name":"Tailor","url":"https://madewithtailor.com/"}}]}</script><main id="main"><div class="in"><nav class="sd-back" aria-label="Breadcrumb"><a href="../sites">All sites</a><a href="../sites#education">Education</a></nav>
+<div class="sd-head"><h1 style="--n:6">Repair school</h1><div><p>Repair courses in Portland. A broken toaster is unplugged, opened, fixed and put back together, and then it makes toast.</p><div class="acts"><a class="b p" href="../demos/repair-school/tailor/" target="_blank" rel="noopener">Open live site<svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 2H2v11h11v-3M8 2h5v5M13 2L7 8"/></svg><span class="vh"> in a new tab</span></a><button class="b q" data-copy-from="p-education-repair-school" data-done="Prompt copied. Paste it into Claude Code and add your business where it says MY BUSINESS.">Copy prompt</button></div></div></div>
+<div class="sd-stage"><div class="sd-view fit" data-site="../demos/repair-school/tailor/index.html" data-film="../assets/sites/large/education-repair-school.mp4" data-small="../assets/sites/education-repair-school.mp4"><img src="../assets/sites/large/education-repair-school.jpg" width="1200" height="750" fetchpriority="high" alt="The repair school website"></div>
+<div class="sd-ctl" hidden><div class="seg" role="group" aria-label="How to see the site"><button data-m="watch" aria-pressed="true">Watch</button><button data-m="desk" aria-pressed="false">Try it here</button><button data-m="phone" aria-pressed="false">Try it as a phone</button></div><button class="pause">Pause</button></div></div></div>
+<section class="make" data-section="prompt"><div class="in"><div><h2>Make it yours</h2><ol class="sd-steps"><li>Copy the prompt.</li><li>Paste it into Claude Code.</li><li>Add your own business where it says MY BUSINESS.</li></ol><a class="b o" href="../install">Install Tailor</a></div>
+<div class="sd-sheet"><pre id="p-education-repair-school">Build a one-page animated website for my business. Follow this design exactly: every colour, size, layout, drawing and movement is written below. Only the content is mine.
+
+MY BUSINESS: [name, what you teach or fix, where, courses or services with dates and prices, free events, results, people, safety rules, address, contact details]
+
+Use only facts I give you. Don't invent reviews, prices or numbers. If a section needs something I left out, ask me first.
+
+=== 1. THE IDEA ===
+One big, shiny, broken toaster sits on a workbench. Scrolling repairs it: it is unplugged, unscrewed, its cover lifts off, the burnt part is found and swapped, it goes back together, and it makes toast. The visitor watches a repair and sees that it is only a few steps.
+For another business, choose one everyday object from my work and take it through four true stages in the same way: closed, opened, problem found, done.
+
+Build it as one index.html with plain HTML, CSS and JavaScript. No libraries. Draw the object on canvas or as layered SVG, with every part separate so it can move.
+
+=== 2. COLOURS ===
+Page blue #C9DDE9, light sections #EAF2F7, bench #A7C6D8, text #12222E, quiet text #38505F, hairlines #12222E38
+Accent rust #B4380A with white text, for buttons (rust text on light grounds #9C2F07)
+Night section #12222E with text #EAF2F7
+Objects: steel #8FA6B4 with highlights #DCE8EF, dark plastic #1E3340, card #E6DCC6, tester yellow #F3C93F, copper wire #6B5A4B. Warm lamp light only in the night section
+
+=== 3. TYPE ===
+Google Fonts: Chivo (400, 700, 800) for everything.
+- Hero heading: 800, clamp(2rem, 4.7vw, 4.4rem), line height 1, letter spacing -.035em, three lines
+- Headings: 800, clamp(2rem, 4.2vw, 3.8rem), line height 1.02, letter spacing -.035em. Stage headings clamp(1.75rem, 3.4vw, 3.1rem)
+- Small headings: 800, clamp(1.375rem, 1.8vw, 1.625rem). Lead 20px. Body 18px/1.5
+
+=== 4. SHARED PARTS ===
+- Side margin 48px (20px on phones), section padding 128px. Content is about 1200px wide.
+- Buttons: 52px tall, 24px side padding, 6px corners, bold. The second action is an underlined link.
+- Top bar: 72px, solid, name left, six links and the rust button right. It turns dark over the night section.
+- Large panels have 28px corners. Everything else has 6px.
+- Footer: page blue, three columns 5 / 3 / 4.
+
+=== 5. HOW MOVEMENT WORKS ===
+- One requestAnimationFrame loop. Each part reads the scroll position and works out its progress from 0 to 1, and everything runs backwards when you scroll up. Nothing runs on a timer except .16 to .25s answers to a press.
+- Move only transform and opacity, plus clip-path for sections that open.
+- With a mouse, scrolling glides: the wheel sets a target and the page closes on it by 1 - exp(-7 * dt) each frame. No glide on touch.
+- &quot;Ease in and out&quot; below means smoothstep: x*x*(3-2x). The easing for timed moves is cubic-bezier(.16,1,.3,1).
+- Headings do not animate on their own. They move with their section.
+
+How one section becomes the next:
+- RISE: the lower section starts 14% of a screen low (11% on phones) and slides up into place. It has settled when its top is 45% of the way up the screen.
+- WIDEN: the lower section starts as a card with 44px top corners, 10vw in from each side (20px on phones), and opens to full width over 60% of a screen. The second time it is used, it starts only 2.5vw in, with 28px corners.
+- COVER: the upper section holds still for one screen while the next slides over it. Meanwhile the upper one darkens by up to 30% and shrinks to .95.
+- On phones, COVER becomes a plain scroll.
+
+=== 6. SECTIONS, IN ORDER ===
+
+--- 6.1 THE REPAIR (first screen, pinned) ---
+Pinned for 2.9 screens (track 3.9), with a sticky full-screen stage. The background is pale blue painted brick with a lighter bench along the foot.
+Words left, 38 parts. The toaster is on the right, 52 parts, about 42% of the screen wide: polished steel with a dark band of reflection, two slots, a dial, a lever, a dark base, and a cord to a wall socket. A yellow meter stands beside it.
+At the bottom left: four stage names, each under a short line. The current line is dark and thick.
+Stage 1, Shut: heading, one line, button, second link.
+Stage 2, Opened: the plug comes out of the wall and the cord drops. Four screws turn out and land in a small tray. The steel cover lifts straight up by about half its height and stays there, showing the frame, springs and a cream heating panel with a zigzag wire. A dark burn is on it.
+Stage 3, Found: the panel slides forward out of the frame and tilts down onto the bench, and the good wires show behind it. The meter's red and black leads reach to it.
+Stage 4, Mended: the leads test the new panel and the meter lights up. The cover comes down, the screws go back, the plug goes in, the lever drops, the wire glows orange through the slots, and two slices of toast pop up. The old burnt panel stays on the bench. A customer quote and the button take the words' place.
+The four stages sit at 0, 1.04, 1.86 and 2.9 screens. The parts move with the scroll between them, in order and never all at once. The words leave as soon as the parts start to move, so the toaster has the stage to itself, and the next words arrive as the parts reach the next stage. The last stage stays on screen after that. Every part travels along the path it would really take.
+
+--- 6.2 WHAT TO PICK (light, arrives by WIDEN) ---
+Heading and one line on the left. On the right, a three-part switch for what share of the price to pay.
+Below, one large panel in two halves (1 to 1.16). Left: a list of six rows, each a radio button, a small drawing, the broken thing's name in bold with the course under it, the date and the price. Right: the picked thing, large on a blue ground with thin stitched corners, then its title, price, when, what you learn, teacher and button. As the panel comes up the screen the thing opens in its own way: a zip runs down, a wheel comes out, a plug comes apart, a phone screen lifts. Picking another row shows the new thing at the same stage of opening. Prices swap in about .25s.
+
+--- 6.3 THE FREE EVENING (night, arrives by COVER) ---
+Drawing left, words right. A dark workshop at night: window, wall clock, a long bench with tools, one steel lamp. As you scroll, a second stool slides in beside the first, and then the lamp comes on and pours warm light over the bench. The heading says what is free, and a second statement is almost as large.
+
+--- 6.4 RESULTS (light, arrives by the smaller WIDEN) ---
+The heading states the result as a sentence. Under it, one long bar drawn as a stretched toaster body in three true lengths: polished steel for fixed, plain for partly, empty for not. It fills from the left as you scroll. The numbers stand above their parts from the start and never count up. Quotes follow, one large and two smaller, between hairlines.
+
+--- 6.5 TOOLS (page blue, arrives by RISE) ---
+Text on the left, 29vw wide, two short answers under small headings. On the right, a large white pegboard runs off the edge of the screen with a hammer, pliers, wrenches, meter, tape and an oscilloscope on a shelf. As you scroll, three tools lift off and leave painted blue outlines behind, and then one comes back.
+
+--- 6.6 TEACHERS (light, arrives by RISE) ---
+The heading names their trades. One row for each teacher: a large bold name and a short line under it on the left, and what they teach, underlined, on the right. Between them runs a black electric cord. It draws across from the name and plugs into the course as the row reaches the middle. A teacher with two courses has a cord that splits.
+Then a rounded blue panel about safety, with a drawn mixer that has a tag on it, unplugged, beside its socket.
+
+--- 6.7 VISIT (light, 28px top corners, arrives by COVER) ---
+Heading left, address right. A wide drawing of the building from the street: white brick, the number in large figures, two lamps, windows, bicycles, a bus stop. The roller door goes up as you scroll and shows a lit workshop inside. Below: who it is for and rows of facts on the left, a rounded blue form panel on the right (5 to 6). It opens the visitor's own mail app with the message filled in, and says so beside the button. It must never claim a message was sent. Labels are always visible, and errors are in words under the field.
+
+--- 6.8 FOOTER (arrives by RISE) ---
+A small mended toaster stands on its top edge, and its lever goes down and comes up again as you reach it.
+
+=== 7. DRAWING STYLE ===
+Clean product illustration with real materials: brushed and polished steel with banded reflections, rubber, card, soft shadows on the bench. Accurate parts that could really fit together. Cool blues everywhere, with yellow and orange only for the meter, heat and lamp light. No faces.
+
+=== 8. PHONES ===
+The toaster takes the upper half and the words are under it. Pinned for 2.4 screens with the same four stages. The list becomes six compact rows with the panel right below it, and a tap brings the panel into view. The results bar stands upright with labels beside each part.
+Everything you press is at least 44px tall. No sideways scrolling at 360px wide. Nothing depends on hover.
+
+=== 9. CALM AND SLOW VERSIONS ===
+With reduced motion set, or no JavaScript: nothing is pinned and nothing moves. Show four still pictures of the repair, each beside its text. The door is up, the lamp is on and the bar is full.
+If frames average over 40ms while the main scene is on screen: show one still picture for each stage.
+
+=== 10. BEFORE YOU SAY IT IS DONE ===
+Open it in a browser at 1440x900 and 390x844 and scroll slowly from top to bottom. Check that:
+- each part of the object moves on a path that makes sense, and ends where it belongs
+- the current stage name is always the one on screen
+- picking any of the six rows changes the picture, the text and the price together
+- every section arrives with the join named beside it, forwards and backwards
+- no text is cut off, overlapping or hard to read, including halfway through a change
+- there are no console errors and no sideways scroll
+Fix what you find, then show me.</pre><div><button class="b p" data-copy-from="p-education-repair-school" data-done="Prompt copied. Paste it into Claude Code and add your business where it says MY BUSINESS.">Copy prompt</button><button class="b q" id="all" aria-expanded="false">Read all of it</button></div></div></div></section>
+<section class="look in" data-section="look"><div class="sd-top"><h2>The toaster gets fixed</h2><p>A toaster comes apart, gets fixed and makes toast by the end of the page.</p></div>
+<div class="bands"><button style="--n:5;background:#C9DDE9;color:#000" data-hex="#C9DDE9" aria-label="Copy background colour #C9DDE9"><b>Background</b><span>#C9DDE9</span></button><button style="--n:2;background:#EAF2F7;color:#000" data-hex="#EAF2F7" aria-label="Copy panels colour #EAF2F7"><b>Panels</b><span>#EAF2F7</span></button><button style="--n:3;background:#12222E;color:#fff" data-hex="#12222E" aria-label="Copy text colour #12222E"><b>Text</b><span>#12222E</span></button><button style="--n:1.5;background:#38505F;color:#fff" data-hex="#38505F" aria-label="Copy quiet text colour #38505F"><b>Quiet text</b><span>#38505F</span></button><button style="--n:2.6;background:#B4380A;color:#fff" data-hex="#B4380A" aria-label="Copy accent colour #B4380A"><b>Accent</b><span>#B4380A</span></button></div>
+<dl class="sd-facts"><div><dt>Font</dt><dd>Chivo</dd></div></dl></section>
+<section class="more in" data-section="more"><h2>More education sites</h2><ul class="sd-row"><li><a href="music-school"><span class="m"><img src="../assets/library/education-music-school.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span><h3>Music school</h3></a></li><li><a href="kids-coding"><span class="m"><img src="../assets/library/education-kids-coding.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span><h3>Kids’ coding</h3></a></li><li><a href="language-school"><span class="m"><img src="../assets/library/education-language-school.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span><h3>Language school</h3></a></li></ul><p class="tips"><a href="../examples/school-and-tutor-websites">What a school or tutoring website needs</a></p>
+<nav class="pn" aria-label="Other sites"><a href="sailing-trips">Previous: Sailing trips</a><a href="music-school">Next: Music school</a></nav></section><p class="status" role="status"></p>
+<script>(function(){var d=document,v=d.querySelector('.sd-view'),ctl=d.querySelector('.sd-ctl'),pb=ctl.querySelector('.pause'),net=navigator.connection,film=v.dataset.film,vid,fr,mode='watch',on=true,want=!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(net&&net.saveData);ctl.hidden=false;
+function run(){pb.hidden=!film||mode!=='watch';pb.textContent=want?'Pause':'Play';if(vid)vid.style.visibility=mode==='watch'?'':'hidden';if(!film)return;if(want&&on&&mode==='watch'&&!d.hidden){if(!vid){vid=d.createElement('video');vid.muted=vid.loop=vid.playsInline=true;vid.setAttribute('muted','');vid.setAttribute('playsinline','');vid.setAttribute('aria-hidden','true');vid.tabIndex=-1;vid.src=v.clientWidth<=480&&v.dataset.small||film;v.append(vid)}var p=vid.play();if(p)p.catch(function(e){if(e.name==='NotAllowedError'){want=false;run()}})}else if(vid)vid.pause()}
+pb.onclick=function(){want=!want;run()};d.addEventListener('visibilitychange',run);new IntersectionObserver(function(e){on=e[0].isIntersecting;run()}).observe(v);
+/* the real site, drawn at 1440 or 390 wide and scaled to fit the frame */
+function fit(){if(!fr)return;var w=mode==='phone'?390:1440,k=v.clientWidth/w;fr.style.width=w+'px';fr.style.height=v.clientHeight/k+'px';fr.style.transform='scale('+k+')'}addEventListener('resize',fit);
+ctl.querySelector('.seg').onclick=function(e){var b=e.target.closest('button');if(!b||b.dataset.m===mode)return;mode=b.dataset.m;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});if(fr){fr.remove();fr=null}v.classList.toggle('phone',mode==='phone');v.classList.toggle('fit',mode!=='phone');
+  if(mode!=='watch'){fr=d.createElement('iframe');fr.title='The live site';fr.onload=function(){try{fr.contentDocument.querySelectorAll('a[href^="http"]').forEach(function(a){a.target='_blank';a.rel='noopener'})}catch(x){}};fr.src=v.dataset.site;v.append(fr);fit()}run()};
+var a=d.getElementById('all');a.onclick=function(){var o=a.closest('.sd-sheet').classList.toggle('open');a.setAttribute('aria-expanded',o);a.textContent=o?'Show less':'Read all of it';if(!o)a.closest('.make').scrollIntoView()};
+d.querySelector('.bands').onclick=function(e){var b=e.target.closest('button');if(!b)return;var s=d.querySelector('.status');navigator.clipboard.writeText(b.dataset.hex).then(function(){s.textContent='Copied '+b.dataset.hex},function(){s.textContent='Your browser blocked copying. The code is '+b.dataset.hex}).then(function(){clearTimeout(s.t);s.t=setTimeout(function(){s.textContent=''},3000)})}})();</script></main>
+<footer><div class="in"><div><p>Tailor is a free, open-source Claude Code plugin that designs and builds animated one-page websites.</p><p class="ask"><a class="btn" href="https://github.com/LogicHuddle/tailor"><svg class="si" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.300 5.800.850-4.200 4.100 1 5.800L10 14.900l-5.200 2.750 1-5.800-4.200-4.100 5.800-.850z"/></svg>Star Tailor on GitHub</a></p></div><nav aria-label="Footer"><div><h2>Tailor</h2><ul><li><a href="../sites">Sites</a></li><li><a href="../how-it-works">How it works</a></li><li><a href="../compare/">Compare</a></li><li><a href="../guides/claude-website-prompt">Prompt guide</a></li><li><a href="../install">Install Tailor</a></li><li><a href="../#credits">Credits</a></li></ul></div><div><h2>GitHub</h2><ul><li><a href="https://github.com/LogicHuddle/tailor">Source code</a></li><li><a href="https://github.com/LogicHuddle/tailor/fork">Fork it</a></li><li><a href="https://github.com/LogicHuddle/tailor/issues">Report a problem</a></li><li><a href="https://github.com/LogicHuddle/tailor/issues">Suggest an idea</a></li><li><a href="https://github.com/LogicHuddle/tailor#contribute">Contribute</a></li><li><a href="https://github.com/LogicHuddle/tailor/blob/main/LICENSE">Apache 2.0 licence</a></li></ul></div></nav><nav class="ind" aria-label="Examples by industry"><h2>Examples by industry</h2><ul><li><a href="../examples/restaurant-websites">Restaurant</a></li><li><a href="../examples/clinic-and-dentist-websites">Clinic</a></li><li><a href="../examples/real-estate-websites">Real estate</a></li><li><a href="../examples/gym-and-fitness-websites">Fitness</a></li><li><a href="../examples/law-firm-and-accountant-websites">Professional services</a></li><li><a href="../examples/home-service-websites">Home services</a></li><li><a href="../examples/salon-and-spa-websites">Beauty</a></li><li><a href="../examples/hotel-and-travel-websites">Travel</a></li><li><a href="../examples/school-and-tutor-websites">Education</a></li><li><a href="../examples/garage-and-car-websites">Automotive</a></li></ul></nav><small>The businesses in the example sites are invented.<!-- seo --> <a href="../privacy">Privacy</a><!-- /seo --></small></div></footer>
+<script src="../assets/compare.js" defer></script></body></html>

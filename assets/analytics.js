@@ -48,12 +48,14 @@
     if (t.dataset.ga) return set(t.dataset.ga);
     var href = t.getAttribute('href') || '', from = t.dataset.copyFrom, m;
     if (from) {
-      // Prompts: "gp" on the homepage, "p-<industry>-<site>" on Sites, "p-<tool>" on a comparison page.
+      // Prompts: "gp" on the homepage, "p-<industry>-<site>" on a site's own page and the industry pages, "p-<tool>" on a comparison page.
       if (from === 'gp') return send('copy_prompt', t.dataset.key.replace('/', '-'), t);
       if (/^p-/.test(from)) return send('copy_prompt', ((m = location.pathname.match(/compare\/([^/.]+)/)) ? m[1] + '-' : '') + from.slice(2), t);
       var src = d.getElementById(from), text = src ? src.textContent : '';
       return send(/plugin install tailor/.test(text) ? 'copy_install' : 'copy_command', text, t);
     }
+    // A card or link that leads to a site's own page.
+    if (t.host === location.host && (m = t.pathname.match(/\/site\/([^/.]+)/))) return send('view_site', m[1], t);
     if (t.closest('.inds')) return send('open_folder', t.dataset.f || 'all', t);
     if (t.tagName === 'SUMMARY') return t.parentNode.open || send('open_folder', t.parentNode.id.replace(/^f-/, '') || t.textContent, t);
     if ((m = href.match(/(?:demos|library)\/(.+?)\/?$/))) {
