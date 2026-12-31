@@ -8,9 +8,10 @@ A palette is a set of **jobs**, not a set of nice colours. Decide the jobs, find
 
 **Always check this first.** Most clients already have colours, so a "new" palette is usually the wrong answer.
 
+Run Tailor's own reader on their address. It reads the page and its stylesheets, and lists the colours by how often they are used, the custom properties they sit in, the fonts and the logo's fills:
+
 ```bash
-curl -sL https://client.com/ -o home.html && grep -oE '(href)="[^"]+\.css[^"]*"' home.html   # find stylesheets
-curl -sL https://client.com/<sheet>.css | grep -oE -- '--[a-zA-Z0-9-]+:[^;}]+' | grep -iE '#|rgb|oklch'   # their tokens
+node engine/tools/brand.mjs https://client.com/
 ```
 
 Also check the `theme-color` meta tags (light and dark), the logo SVG fills and the Google Fonts link.

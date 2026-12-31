@@ -32,7 +32,7 @@ The numbers are fixed: other files cite them (`LESSONS.md` #8). New lessons sit 
 ### 4. Read every page, not just the homepage
 
 - **The mistake:** writing the brief from the homepage alone. Timelines, terms and the strongest trust content often live on inner pages.
-- **Rule:** intake reads the whole site (`curl` each internal link) before the brief.
+- **Rule:** intake reads the whole site (open every internal link) before the brief.
 
 ### 5. Use the client's exact words
 
