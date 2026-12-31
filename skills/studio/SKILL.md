@@ -1,7 +1,7 @@
 ---
 name: studio
-description: Use when the user runs `/tailor:studio <name | link | idea>`, or clearly asks Tailor for the full, polished, client-ready website, or to finish a quick draft the client approved. The full process, one and a half to two hours - three design choices (or the approved draft, kept), then build, critiques, polish and a report in sites/<slug>/. Not for a quick draft or a first look, and not for a plain "make me a website"; that is /tailor:design.
-argument-hint: [--slug <slug>] [--fresh] [--format html|astro|next] <name | link | idea> [feedback: …]
+description: "Use when the user runs `/tailor:studio <name | link | idea>`, or clearly asks Tailor for the full, polished, client-ready website, or to finish a quick draft the client approved. The full process, one and a half to two hours - three design choices (or the approved draft, kept), then build, critiques, polish and a report in sites/<slug>/. Not for a quick draft or a first look, and not for a plain \"make me a website\"; that is /tailor:design."
+argument-hint: "[--slug <slug>] [--fresh] [--format html|astro|next] <name | link | idea> [feedback: …]"
 ---
 
 # Tailor studio

@@ -1,6 +1,6 @@
 ---
 name: builder
-description: Use during a Tailor run (`/tailor:studio`, `/tailor:choices`, `/tailor:batch`) to write a site's page. It writes the page shell and the signature section, builds one section (or a neighbouring pair) in its own block file under sites/<slug>/build/blocks/ from the section's plan row, the tokens and the named playbook files, applies a numbered fix list for one owner from a polish round, builds and measures the live preview of the picked design (prove), or improves the page of a quick draft the client approved (tune, improve). It never reviews its own work.
+description: "Use during a Tailor run (`/tailor:studio`, `/tailor:choices`, `/tailor:batch`) to write a site's page. It writes the page shell and the signature section, builds one section (or a neighbouring pair) in its own block file under sites/<slug>/build/blocks/ from the section's plan row, the tokens and the named playbook files, applies a numbered fix list for one owner from a polish round, builds and measures the live preview of the picked design (prove), or improves the page of a quick draft the client approved (tune, improve). It never reviews its own work."
 tools: Read, Edit, Write, Bash, Grep, Glob
 ---
 

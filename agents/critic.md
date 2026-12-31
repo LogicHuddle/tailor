@@ -1,6 +1,6 @@
 ---
 name: critic
-description: Use during a Tailor run (`/tailor:studio`, `/tailor:choices`, `/tailor:batch`) for a fresh, independent critique, never to write. In `directions` mode it judges the five design cards before previews (DIRECTIONS.md §3b), their slots and bets, name swap and block moves included, and chooses the three the owner sees. In `recheck` mode it judges only the cards that replaced failed ones, once. In `plan` mode it judges the page plan before the build (STRUCTURE.md §2c), its joins included. In `page` mode it scores the built page in a polish round, with the six-line score, the 19-line card with the library table, and fixes in severity order. Always dispatch a new one, without the builder's notes.
+description: "Use during a Tailor run (`/tailor:studio`, `/tailor:choices`, `/tailor:batch`) for a fresh, independent critique, never to write. In `directions` mode it judges the five design cards before previews (DIRECTIONS.md §3b), their slots and bets, name swap and block moves included, and chooses the three the owner sees. In `recheck` mode it judges only the cards that replaced failed ones, once. In `plan` mode it judges the page plan before the build (STRUCTURE.md §2c), its joins included. In `page` mode it scores the built page in a polish round, with the six-line score, the 19-line card with the library table, and fixes in severity order. Always dispatch a new one, without the builder's notes."
 tools: Read, Grep, Glob, Bash
 ---
 

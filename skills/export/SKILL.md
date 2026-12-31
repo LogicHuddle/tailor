@@ -1,7 +1,7 @@
 ---
 name: export
-description: Use when the user runs `/tailor:export <slug> <html|astro|next>`, or asks to export a site Tailor has already built as a plain HTML folder, an Astro project or a Next.js project. Needs only the site's folder name, never the subject again.
-argument-hint: <slug> <html|astro|next>
+description: "Use when the user runs `/tailor:export <slug> <html|astro|next>`, or asks to export a site Tailor has already built as a plain HTML folder, an Astro project or a Next.js project. Needs only the site's folder name, never the subject again."
+argument-hint: "<slug> <html|astro|next>"
 ---
 
 # Tailor: export a site or a draft
