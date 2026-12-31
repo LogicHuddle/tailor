@@ -1,6 +1,6 @@
 # The realistic 3D model
 
-A place or an object built in code and drawn in real time, meant to look like a photograph of a finely made scale model. The visitor scrolls or drags round it. This file covers what separates a model that looks made from one that looks like a cartoon: scale, surfaces, foliage, grounding, light, lens, speed and close-ups.
+A place or an object built in code and drawn in real time, meant to look like a photograph of a finely made scale model. The visitor scrolls or drags round it. This file covers what separates a model that looks made from one that looks like a cartoon: scale, surfaces, foliage, grounding, light, lens, speed, close-ups, photographed materials and sky, water, and shadows that hold still.
 
 It belongs to the **animated** motion level and is the page's one signature. At **subtle** or **none**, use one still of the scene.
 
@@ -35,6 +35,7 @@ This file teaches a method. Never carry a scene, its layout, its camera path or 
 **How to build it:**
 - Write a size table in real units before any geometry: a door, a person, a tree, a house, a vehicle, the land. Give every object its size from the table. If the land must be squeezed to fit, squeeze the land's distances and leave the objects in proportion to each other.
 - **Landmarks may be larger than life, and the page says so.** At true size a famous building can be a speck on its hill. Enlarge all the landmarks by the same amount, and write the amount on the page.
+- **Take a building's proportions from measurements or a plan, and keep them when you enlarge it.** When the owner says it should be bigger, ask or look at their picture for which way: a court or a hall usually needs more length and width, not more height (`LESSONS.md` #42).
 - Scatter by rejection: try many spots and keep those that pass every rule. The count you set is spots tried, and far fewer are drawn. (Starting value, from one build: 62,000 spots tried on desktop, 21,000 on a phone.)
 - The rules come first: a slope limit for buildings, a clear band along any route, clear ground round anything the visitor must see, and no spot inside another object. Without them houses stand on stilts and block the subject.
 - Vary size, turn and tint per copy, with small sizes more common than large.
@@ -161,7 +162,7 @@ const shade = (x, y, r, a) => {                                      // canvas p
 - Turn off automatic shadow updates. Ask for one after a resize, after an entrance, and when the scene has moved enough to notice. (Starting value, from one build: 0.02 of one stop on the scroll path.)
 - Stop drawing when the scene is off screen or the tab is hidden.
 - **Loading counts too.** Each different material is a program the graphics chip must compile, and the page freezes while it waits. Share materials between kinds and vary them with attributes. In three.js, await `renderer.compileAsync(scene, camera)` before the first draw, and set `renderer.debug.checkShaderErrors = false` on the finished page. Build the land and the copies in slices, giving the page a turn between them, with the still showing. (From one build: 40 programs froze a fast laptop for about 6 seconds.)
-- **When it is slow, give things up in this order: lens blur, then object count, then resolution, never below 1.5×.** Start near a 2× cap. Softness covers the whole picture and is seen at once; a missing blur or a thinner wood is not.
+- **When it is slow, give things up in this order: lens blur, then object count, then resolution, never below 1.5×.** Corner shade, sunbeams and the water's mirror go with the lens blur. Start near a 2× cap, and on large screens also cap the total. (Starting value, from one build: about three million pixels a frame.) Softness covers the whole picture and is seen at once; a missing blur or a thinner wood is not.
 - Act on a run of slow frames, never on one, and wait before the next step. Shuffle the copies first, so a lower `count` thins them evenly.
 
 ```js
@@ -248,6 +249,98 @@ If it is still slow after the last step, show the still.
 **Reduced motion:** the front view.
 **When not to use it:** no usable photograph. Then leave an honest gap and ask the owner for one.
 
+### 12. Photographed surfaces: real stone, real ground
+
+**Move:** when code-made stone, grass or rock still looks painted, tile a real photograph of that material over the model, with the bump picture (normal map) that comes with it.
+
+**Why it works:** a photograph holds unevenness nobody would think to draw. It is the largest single step from "game" to "real".
+
+**How to build it:**
+- Use a library with a free licence that covers client work (Poly Haven is CC0). Check the licence on the asset's own page, credit it on the page, and record the credit in `facts.json`.
+- **Say where it is not from.** A stock photograph of stone is a material, not a picture of the subject. One line on the page says so.
+- Match the subject's own colour from photographs of it. A stock stone is usually too brown or too clean: take some colour out, darken it, and stain it with the noise from technique 2.
+- Tile at real size: measure one block in the photograph against a door. Sample cliffs from three sides, by the direction the surface faces, or steep ground smears.
+- Break the repeat with the broad noise, and a second, larger sample of the same picture for far views.
+- **Take the bumps from the bump picture, never from the difference between neighbouring pixels** (`dFdx`, `dFdy` of a brightness). That difference changes with every step of the camera, so a whole cliff sparkles as it moves. A picture has smaller copies for distance and stays calm.
+- Shrink the pictures and turn on mipmaps and anisotropy. (Starting value, from one build: three materials and a sky added about 1 MB.)
+
+**Phone:** the same pictures; they cost loading more than drawing.
+**Reduced motion:** no change.
+**When not to use it:** a subject whose own look is plain or painted, or a page with no room for the download.
+
+### 13. Corner shade and sunbeams
+
+**Move:** darken the places where surfaces meet, and let low sun show in the air, cut by the walls.
+
+**Why it works:** arches, steps and battlements get their depth from shade the sun's shadow doesn't give. Beams that stop at a wall show that the light belongs to the scene.
+
+**How to build it:**
+- Work both out from the depth picture in one small pass, blur it, and lay it over the full picture. (Starting value, from one build: 1/2.5 of the size, 10 samples each, a 4×4 blur.)
+- For beams, step from the eye towards each pixel and ask the shadow map whether each point is lit.
+- **Keep both light.** Strong beams turn the whole picture milky; strong corner shade looks like dirt. Use less of both at the main subject, and never on a real face.
+- **Guard the arithmetic.** Dividing by a length that can be zero gives a value that is not a number, and the blur spreads it into black squares. Check the length first, clamp the result, and look for black squares in every test picture.
+- Haze worked out from depth leaves a pale line round trees against the sky. At an outline, use the nearest depth around the pixel, over the same radius as the lens blur.
+
+**Phone:** the first things to go with the lens blur.
+**Reduced motion:** the same, in the still.
+**When not to use it:** a flat, illustrated scene.
+
+### 14. A real sky that also lights the scene
+
+**Move:** use one photograph of a whole sky as both the background and the light.
+
+**Why it works:** when the clouds you see are the ones that light the walls, the model and its surroundings agree.
+
+**How to build it:**
+- Take a sky-only panorama (HDRI) with a free licence. A small, compressed copy is enough for the background; build the environment light from the same picture.
+- Find where the sun is in the picture, and turn the picture so it lines up with your sun light. A bright spot in one place and shadows from another give it away.
+- When the hour changes, tint the same photograph rather than swapping it, and let the haze take its colour from the horizon.
+
+**Phone:** the same picture.
+**Reduced motion:** a still sky.
+**When not to use it:** a model on a plain stage.
+
+### 15. Water that mirrors what stands beside it
+
+**Move:** draw the nearest water with a true reflection, small moving ripples and sun glitter.
+
+**Why it works:** still blue paint is one of the first things people notice as fake.
+
+**How to build it:**
+- Draw the scene a second time from below the water line into a small picture, and bend it by the ripples. Do it only for the nearest water, and only when it is in view. (Starting value, from one build: 768×480 on desktop, 384×640 on a phone.)
+- More mirror at a low angle, more of the water's own colour from above.
+- **Don't let the mirror draw use up the shadow update.** Hold the request until the main draw.
+- Check that the camera really passes the water. Water nobody sees is cost only.
+
+**Phone:** a smaller mirror, dropped with the lens blur.
+**Reduced motion:** a still surface.
+**When not to use it:** water that is a few pixels wide on screen.
+
+### 16. Shadows and surfaces that don't flicker
+
+**Move:** treat flicker as its own fault, with its own test, before showing a moving scene.
+
+**Why it works:** the eye goes to whatever blinks. One shimmering slope undoes every surface around it, and no screenshot shows it.
+
+**Causes, and what stops each:**
+
+| What you see | Cause | Fix |
+|---|---|---|
+| A tree's whole shadow appears or vanishes | The box the shadows are drawn in travels with the camera, and its edge crosses the tree | Make the box larger and fade the shadow out over its last third |
+| Shadow edges crawl | The box slides by part of a shadow pixel, or the sun turns a little each frame | Move the box by whole shadow pixels, measured along the sun's own axes, and turn the sun in tiny steps. Half a degree makes tall shadows jump; a tenth didn't (starting value, from one build) |
+| Crowns blink in the wind | The leaves sway and their shadows don't | Put the same sway in the shadow's material |
+| Rock or stone sparkles | Bumps worked out from pixel to pixel | A bump picture (technique 12) |
+
+**How to test it:**
+- Draw about 20 frames in a row at the ride's real speed and mark every pixel that jumps by more than a small amount. Paint the marks over the frame and look at where they are.
+- Do it twice: once as it is, once with the camera held still while the sun and wind go on. Then turn off shadows, leaves and corner shade one at a time. The marks that go away name the cause.
+- **Find the cause before fixing.** Guesses that sound right often change nothing. Measure after each fix, and take out one that didn't help.
+- Flags, leaves and moving shadows leave marks too. Judge by where the marks are, not by the total.
+
+**Phone:** the same fixes; a smaller shadow map crawls more.
+**Reduced motion:** nothing moves, so nothing flickers.
+**When not to use it:** never optional.
+
 ## Phone
 
 - Decide the counts, the shadow size and the card count from the pointer and the width at the start.
@@ -264,6 +357,7 @@ If it is still slow after the last step, show the still.
 
 - `check.mjs` measures the page with WebGL off, so its full run is a test of the fallback. It then opens the page once more with WebGL on and says whether the scene drew. Read both parts of its output.
 - `look.mjs <site> --section <id> --motion --webgl --at pin:0,0.25,0.5,0.75,1` shows the scene itself. On a machine with no graphics chip it is drawn in software: slow, plainer when the scene lowers its own quality, and a large scene may not load at all.
+- Neither tool sees flicker: both look at single frames. Use the test in technique 16.
 - Put the library and the scene in their own file, `assets/<name>.js`, and load it with a `<script src>` inside the scene's section. The export refuses a script outside every section, and reads a bundled library's error messages as page copy when the bundle is inline.
 
 ## How it turns into slop
@@ -278,6 +372,9 @@ If it is still slow after the last step, show the still.
 - Stiff people and birds.
 - The subject small in the frame, or facing the wrong way.
 - The one thing people came for missing, blurred or behind a text panel.
+- Shadows that pop, crawl or blink; slopes that sparkle as the camera moves.
+- Sunbeams so strong that everything looks milky.
+- Stock stone in its own colour, whatever the real place is built of.
 - The same hill, route and camera on the next client's site.
 
 ## What a second build changed
@@ -291,5 +388,7 @@ The first build was a route through a landscape, the second a single large landm
 | Ground shade picture, desktop / phone | 2048px / 1024px | 3072px / 1536px |
 | Environment light, day / night | 0.42 / 0.1 | 0.4 / 0.12 |
 | Alpha test on leaves; shadow map | 0.34; 4096px / 2048px | the same |
+| Stone, grass and rock | drawn in code | drawn in code at first, then photographs (technique 12) |
+| Sky and environment light | made in code | made in code at first, then one photograph (technique 14) |
 
 Leaves also needed their shine cut to about an eighth: at full strength a whole wood turned white against the sun.

@@ -49,7 +49,16 @@ This writes `assets/scene.js`. The page's words and layout are in `index.html`.
 - Ask early what people will look for first, and check that nothing covers it at any point of the ride.
 - Little blur, quiet colours, and many small trees.
 
-The general version is in `playbook/motion/realistic-3d-model.md` and `playbook/LESSONS.md` #40 and #41.
+The general version is in `playbook/motion/realistic-3d-model.md` and `playbook/LESSONS.md` #40 to #43.
+
+## What we learned after this version
+
+The site kept improving after this copy was made. **The code here is the earlier version and doesn't have these changes.**
+
+- **The court was the wrong shape.** Scaling it up evenly made it too tall. It was rebuilt longer and wider from measured proportions.
+- **Photographs beat code for stone, grass, rock and sky.** Free ones from Poly Haven took the place of the drawn ones, and the page says they were not taken at Raigad.
+- **Corner shade, sunbeams and a lake that mirrors the towers** add depth when they are kept light.
+- **The shadows flickered.** Shadows popped in at the edge of the area they were drawn in, still shadows lay under swaying trees, and the rock sparkled. No screenshot showed it; comparing frames in a row did.
 
 ## What still falls short
 

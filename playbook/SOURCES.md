@@ -38,6 +38,7 @@ Written here in our own words, without their text or code. None of them endorses
 | **web.dev** (`web.dev`, Google: optimise LCP, INP and CLS; responsive images), read 2026-12-25 | CC BY 4.0 for text, Apache 2.0 for code | The three thresholds; a hero picture found in the HTML and never lazy; picture sizes by layout; reserved space; painting before working | `SPEED.md` |
 | **MDN Web Docs** (`developer.mozilla.org`: container queries, view transitions, scroll-driven animations, anchor positioning, forced colours, printing, logical properties), read 2026-12-25 | CC BY-SA 2.5 for text | How each feature behaves. Facts only, no text | `MODERN-CSS.md`, `COLOR.md`, `TYPE.md`, `STRUCTURE.md` |
 | **three.js** (`threejs.org`: InstancedMesh, disposing of objects, many objects, rendering on demand), read 2026-12-25 | MIT | Drawing copies in one call; drawing only on change; freeing memory | `motion/3d-and-webgl.md` techniques 16 and 17 |
+| **Poly Haven** (`polyhaven.com`: photographed materials and skies), read 2026-12-31 | CC0 | A place to get free stone, ground and sky pictures. No files are kept in this playbook | `motion/realistic-3d-model.md` techniques 12 and 14 |
 | **MotionSites** (`motionsites.ai`: published website designs) | Not openly licensed; its own terms apply | What a design does, why it works and when it wouldn't: motion, layout and section ideas, compared with other designs where we could | `styles/`, `sections/`, `motion/`, `studies/` | <!-- scrub:credit -->
 
 ## What was deliberately not taken

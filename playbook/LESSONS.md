@@ -208,6 +208,14 @@ The numbers are fixed: other files cite them (`LESSONS.md` #8). New lessons sit 
   - A rule that forbids one way of showing something also says how to show it: a real, credited photograph in place of a drawing.
   - If it can't be shown well, say so in the first message to the owner and ask for what is missing. Never leave a silent gap.
 
+### 42. "Bigger" has a direction
+
+- **The mistake:** the owner said a part should be bigger. It was scaled up evenly in every direction, and the result was too tall and crowded everything round it. The owner had meant longer and wider, and had sent pictures that showed it. It took two more versions to get there.
+- **Rule:**
+  - Before resizing, say which of width, length, height or place on screen is meant. The owner's own pictures and measurements usually answer it; if they don't, ask one question.
+  - Take the proportions from a measurement, a plan or a photograph, and keep them.
+  - Change it modestly, and put before and after side by side before showing it.
+
 ### 24. Every action works on every device
 
 - **The mistake:** making the one action an `sms:` or `tel:` link. On most desktops it does nothing useful, and the visitor at a desk has no way to act.
@@ -335,6 +343,14 @@ The numbers are fixed: other files cite them (`LESSONS.md` #8). New lessons sit 
     - cap the device pixel ratio on touch screens;
     - use Performance metrics (script, style recalc, layout) to find where frame time goes.
   - Headless software rendering is pessimistic. Confirm on a real device before calling it slow or fast.
+
+### 43. A fault that shows only in motion is tested in motion
+
+- **The mistake:** a moving scene passed every check and every screenshot, and the owner saw flickering within minutes. Each picture was fine; the fault was between them. The first three fixes were guesses, and measuring showed they changed almost nothing.
+- **Rule** (`motion/realistic-3d-model.md`, technique 16):
+  - Before showing a scene that moves by itself, compare frames in a row at its real speed and look at where they jump.
+  - Turn one part off at a time until the fault goes away. Fix that part, measure again, and take out any fix that didn't help.
+  - Say in the report what still moves and why.
 
 ### 16. Scripted edits get a syntax gate
 

@@ -233,7 +233,8 @@ function basics(page, problems) {
 // found facts, sample facts in idea mode, the rest of facts.json and allowed_numbers. Never missing facts.
 export function factCoverage(text, allowed) {
   const norm = s => s.replace(/,/g, '').replace(/₹/g, '');
-  const unknown = [...new Set((text.match(/\d[\d,]*(?:\.\d+)?/g) || []).map(norm))]
+  // The 0 in CC0 is a licence's name, not a figure.
+  const unknown = [...new Set((text.replace(/\bCC0\b/g, ' ').match(/\d[\d,]*(?:\.\d+)?/g) || []).map(norm))]
     .filter(n => !allowed.has(n))
     .sort((a, b) => a.length - b.length || (a < b ? -1 : a > b ? 1 : 0));
   return unknown.map(n => `fact coverage: number '${n}' on the page is not in facts.json`);

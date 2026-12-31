@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFacts, numbersAllowed } from '../tools/lib/facts.mjs';
-import { check } from '../tools/check.mjs';
+import { check, factCoverage } from '../tools/check.mjs';
 
 const FIXTURE = fileURLToPath(new URL('./fixtures/check/good/', import.meta.url));
 const scratch = mkdtempSync(join(tmpdir(), 'tailor-facts-'));
@@ -62,6 +62,13 @@ test('numbersAllowed: found, sample (idea), the rest of the file and allowed_num
 
 const PAGE_NUMBERS = ['3', '4', '40', '1998']; // numbers the good fixture's own copy shows
 const page = price => readFileSync(join(FIXTURE, 'index.html'), 'utf8').replace(/<\/main>/, `<p>Prices from ${price}</p></main>`);
+test('factCoverage: the licence name CC0 is not a number; a bare 0 and a version still are', () => {
+  const none = new Set();
+  assert.deepEqual(factCoverage('Stone and sky photographs: Poly Haven, CC0', none), []);
+  has(factCoverage('CC0 pictures, 0 fees', none), /number '0'/);
+  has(factCoverage('CC BY 4.0', none), /number '4.0'/);
+});
+
 test('check: an idea-mode sample price on the page is not flagged; a number from no fact is', async () => {
   const facts = { mode: 'idea', allowed_numbers: PAGE_NUMBERS, facts: [{ id: 'p', text: 'Prices from ₹800', status: 'sample' }] };
   const ok = await check(site(facts, page('₹800')), { outDir: join(scratch, 'o1'), chrome: '/nowhere/chrome' });
