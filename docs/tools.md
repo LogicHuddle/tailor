@@ -34,6 +34,18 @@ npm test                                      # everything, 12 to 15 minutes: ru
 
 Tests skipped by the quick run have not passed. Only `npm test` runs them.
 
+## Release a new version
+
+People install Tailor from npm, as `@logichuddle/tailor`. To release, raise the version in `package.json` and `.claude-plugin/plugin.json` (both must match) and merge into `main`. When the tests pass there, GitHub publishes it. A merge that doesn't raise the version publishes nothing.
+
+**Set it up once:**
+
+1. Publish the first version by hand, because npm can only trust a package that exists. Set `TAILOR_BANNED_TERMS_FILE` to your list of private names, kept outside the repo, then run `npm publish`.
+2. On GitHub, save the same list as a repository secret called `BANNED_TERMS`.
+3. On npmjs.com, open the package's settings and add a trusted publisher: GitHub Actions, `LogicHuddle`, `tailor`, `test.yml`, and tick direct publishing with `npm publish`. npm drops it if nothing is published within two days, so do this just before a release.
+
+npm shows how many times it was downloaded, never by whom. Updates and bots count too, and one install can count more than once.
+
 ## Tools
 
 ```bash

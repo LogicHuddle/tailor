@@ -144,7 +144,7 @@ All the words go in separate content files, so you can edit them without touchin
 - **Runs its own Node scripts**, which are all in `engine/tools/`, to check, screenshot and export pages.
 - **Opens your browser in the background**, with a temporary empty profile, to see how a page looks and moves. It never uses your own profile, logins or history.
 - **Shows some pages from a small local server** that only your computer can reach.
-- **Downloads npm packages only for an Astro or Next.js export**, inside that export's folder, to build it and check that it matches.
+- **Once installed, downloads npm packages only for an Astro or Next.js export**, inside that export's folder, to build it and check that it matches.
 
 Tailor has no accounts, tracking or server of its own. It needs no keys or passwords, and it sends nothing to LogicHuddle. Your requests and the pages it reads are handled by Claude, as in any Claude Code session.
 
