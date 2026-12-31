@@ -14,6 +14,7 @@
 
 - **[Claude Code](https://claude.com/claude-code)**
 - **Node 22 or newer.** Check with `node --version`
+- **npm**, which comes with Node. Claude Code uses it to download Tailor
 - **Chrome, Edge, Brave or Chromium**, so Tailor can check how your page looks and moves
 
 Tailor is tested on macOS. Windows is not tested yet.
@@ -33,6 +34,8 @@ Or inside Claude Code:
 /plugin marketplace add LogicHuddle/tailor
 /plugin install tailor@logichuddle
 ```
+
+Claude Code reads the plugin list from GitHub and downloads Tailor from npm, as [`@logichuddle/tailor`](https://www.npmjs.com/package/@logichuddle/tailor). Don't run `npm install @logichuddle/tailor` yourself: that downloads the files but doesn't add the commands to Claude Code.
 
 Restart Claude Code, then check that it works. This prints the help and starts nothing:
 
@@ -72,6 +75,7 @@ Run it from a folder outside the copy, so your sites aren't saved inside it. An 
 | Problem | What to do |
 |---|---|
 | `/tailor:` commands don't appear | Restart Claude Code, then run `claude plugin list` to check that Tailor is there |
+| The install can't download Tailor | Run `npm view @logichuddle/tailor version`. If that fails too, check your connection and your npm settings: a company registry may block it |
 | Tailor stops because of Node | Install Node 22 or newer |
 | No browser found | Install Chrome, or set `CHROME_PATH` to the location of your browser |
 | A run stopped part-way | Send the same command again, and it carries on |

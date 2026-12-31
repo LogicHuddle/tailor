@@ -1,11 +1,13 @@
 {
-  "name": "tailor-designs",
-  "version": "0.2.1",
+  "name": "@logichuddle/tailor",
+  "version": "0.3.0",
   "description": "Builds animated websites for any business from a name, a link or an idea. Drafts one design in about 15 minutes, or runs the full studio process: designs, builds, checks and polishes a one-page website.",
   "author": "LogicHuddle <hello@logichuddle.com>",
   "private": false,
   "license": "Apache-2.0",
-  "homepage": "https://github.com/LogicHuddle/tailor#readme",
+  "publishConfig": { "access": "public" },
+  "keywords": ["claude-code", "claude-code-plugin", "web-design", "website", "animation"],
+  "homepage": "https://madewithtailor.com/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/LogicHuddle/tailor.git"
@@ -17,7 +19,7 @@
     "node": ">=22"
   },
   "files": [
-    ".claude-plugin",
+    ".claude-plugin/plugin.json",
     "skills",
     "agents",
     "playbook",

@@ -41,3 +41,55 @@ jobs:
       # No npm dependencies to install: the tools use Node built-ins only.
       - name: Run the tests
         run: npm test
+
+  # A merge into main that raises the version goes out to npm, once the tests above have passed.
+  # No npm password or token is kept: npm trusts this file in this repo (npmjs.com, the package's
+  # settings, Trusted publisher). Renaming this file breaks that. Steps: docs/tools.md, "Release a new version".
+  publish:
+    name: Publish to npm
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'LogicHuddle/tailor'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Is this version new?
+        id: version
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          code=$(curl -sS --retry 3 -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/$name/$version")
+          case "$code" in
+            200) echo "::notice::$name $version is already on npm, so nothing was published. Raise the version to release." ;;
+            404) echo "new=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::npm answered $code"; exit 1 ;;
+          esac
+
+      # Trusted publishing needs npm 11.5.1 or newer, which comes with Node 24.
+      - uses: actions/setup-node@v4
+        if: steps.version.outputs.new
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # These logs are public, so say only whether a name was found, never which one.
+      - name: Scan for private names
+        if: steps.version.outputs.new
+        env:
+          BANNED_TERMS: ${{ secrets.BANNED_TERMS }}
+        run: |
+          list="$RUNNER_TEMP/terms.txt"
+          printf '%s\n' "$BANNED_TERMS" > "$list"
+          if ! TAILOR_BANNED_TERMS_FILE="$list" node engine/tools/scrub.mjs > /dev/null 2>&1; then
+            echo "::error::The scan found a private name, or the BANNED_TERMS secret is missing. Run engine/tools/scrub.mjs on your own computer to see which."
+            exit 1
+          fi
+
+      # The scan has just run, so the prepublishOnly script is skipped.
+      - name: Publish
+        if: steps.version.outputs.new
+        run: npm publish --ignore-scripts
