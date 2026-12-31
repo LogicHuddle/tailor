@@ -38,8 +38,7 @@ You need [Claude Code](https://claude.com/claude-code), Node 22 or newer, and Ch
 In your terminal, run:
 
 ```bash
-claude plugin marketplace add LogicHuddle/tailor
-claude plugin install tailor@logichuddle
+npx @logichuddle/tailor
 ```
 
 Then restart Claude Code. [Other ways to install, update or remove Tailor](docs/install.md)
