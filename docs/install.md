@@ -24,6 +24,12 @@ Tailor is tested on macOS. Windows is not tested yet.
 In your terminal:
 
 ```bash
+npx @logichuddle/tailor
+```
+
+If npm asks whether to install the package, press Enter. The command then runs Claude Code's own plugin commands. You can type them yourself instead:
+
+```bash
 claude plugin marketplace add LogicHuddle/tailor
 claude plugin install tailor@logichuddle
 ```
@@ -44,6 +50,8 @@ Restart Claude Code, then check that it works. This prints the help and starts n
 ```
 
 ## Update
+
+Run `npx @logichuddle/tailor@latest`, or:
 
 ```bash
 claude plugin marketplace update logichuddle
