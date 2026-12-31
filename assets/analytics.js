@@ -52,7 +52,8 @@
       if (from === 'gp') return send('copy_prompt', t.dataset.key.replace('/', '-'), t);
       if (/^p-/.test(from)) return send('copy_prompt', ((m = location.pathname.match(/compare\/([^/.]+)/)) ? m[1] + '-' : '') + from.slice(2), t);
       var src = d.getElementById(from), text = src ? src.textContent : '';
-      return send(/plugin install tailor/.test(text) ? 'copy_install' : 'copy_command', text, t);
+      // An install is the npx command or the older plugin command. The update command (tailor@latest) isn't one.
+      return send(/@logichuddle\/tailor(?!@)|plugin install tailor/.test(text) ? 'copy_install' : 'copy_command', text, t);
     }
     // A card or link that leads to a site's own page.
     if (t.host === location.host && (m = t.pathname.match(/\/site\/([^/.]+)/))) return send('view_site', m[1], t);
