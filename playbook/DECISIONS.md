@@ -26,7 +26,7 @@ Each decision says what is decided, how to decide it, and where in the playbook 
 | 6 | **Layout variance** (dial, 1–10) | Centred and symmetric → offset → asymmetric | Fits the concept; always one column on a phone | `DIRECTIONS.md` §3 |
 | 7 | **Density** (dial, 1–10) | Gallery → normal → packed | Low for profiles and craft, higher for data and tools | `DIRECTIONS.md` §3 |
 | 8 | **Motion intensity** (dial, 1–10) | 1–3 still (hover and press only), 4–6 supporting motion, 7 kinetic, 8–10 cinematic | From the concept and the audience. If the brief asks for an animated website, at least 5, with a moment in every section (`LESSONS.md` #8) | `MOTION.md` |
-| 9 | **Imagery** | Type-led, photo-led, illustration, diagrams, the subject's own artefacts | From the photos the subject owns or licenses. A LinkedIn headshot is not licensed to us: type-led until the person agrees | `STRUCTURE.md` proof ladder |
+| 9 | **Imagery** | Type-led, photo-led, illustration, diagrams, the subject's own artefacts, an object modelled in 3D | From the photos the subject owns or licenses. A LinkedIn headshot is not licensed to us: type-led until the person agrees | `STRUCTURE.md` proof ladder |
 | 10 | **Interaction feel** | Crisp (fast, no overshoot), soft (slower, `ease`), playful (a little spring) | Matches the concept and the audience; one family for the whole page | `MOTION.md`, "The interaction layer" |
 | 11 | **Navigation pattern** | Minimal top bar, side index, a menu that is part of the concept, none (one screen) | The page's length and the concept | `STRUCTURE.md` nav section |
 

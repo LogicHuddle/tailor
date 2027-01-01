@@ -6,7 +6,7 @@ One object from the subject's own world, drawn in code, that changes from a star
 - **Animated:** the hero is pinned and scroll plays the change once; it ends on the best frame, beside the action.
 - **None:** the end state as a still. Always built, because it is also the first paint, the reduced-motion page and the no-script page.
 
-A drawn object looks illustrated, never photographed. It explains; it does not prove. Where the client has real photographs of the thing, use those first (`from-the-images.md`).
+A drawn object looks illustrated, never photographed. It explains; it does not prove. **If the object is physical and its inside or mechanism is the point, ask first whether it should be modelled in 3D** (`modelled-object.md`, "Modelled or drawn?"); the card says why it is drawn. **It starts in its start state:** an object that opens is whole on the first screen (`LESSONS.md` #45). Where the client has real photographs of the thing, use those first (`from-the-images.md`).
 
 Related files: `product-in-motion.md` (a real product with real assets; §13 the parts rig). `pinned-scenes-and-scroll-stories.md` (the pin). `ambient-and-loops.md` §15–16 (only run what is seen; one clock). Study: `studies/s25-picture-from-marks.md` (a picture drawn from small marks, and the still behind it). Study: `studies/s26-one-object-step-by-step.md` (one object, a note per step). `MOTION.md` recipes A and G. Worked examples: `examples/INDEX.md` (20 scenes by camera and material; open at most two, for how a thing is drawn, never for a look to reuse, `LESSONS.md` #1, #31).
 

@@ -108,7 +108,8 @@
 //   fallback. When the page or a script of its own asks for WebGL (lib/webgl.mjs), `webgl` opens it again in a second
 //   Chrome with WebGL on, with motion, at 1440x900 and 390x844: script errors (a problem), and warnings when no
 //   context was given or its canvas stayed blank. Writes webgl-desktop.png and webgl-phone.png. A page that is not done
-//   in WEBGL_LIMIT is noted, not failed. "skipped" names the checks not repeated with WebGL on. It is drawn by
+//   in WEBGL_LIMIT is noted, not failed. The time to the first drawn frame is noted too, with a warning over WEBGL_SLOW
+//   on a graphics chip. "skipped" names the checks not repeated with WebGL on. It is drawn by
 //   the graphics chip or in software (chrome.mjs); neither is a phone, so no frame rate is given, and the fallback's is labelled as the fallback's.
 // Problems, flow: smoothed scroll (a wheel notch taking more than 2 frames to settle) on touch at 390x844 or under
 //   reduced motion at 1440x900 (TOUCH.md, MOTION.md reduced motion)
@@ -167,6 +168,7 @@ export function resultFresh(siteDir, resultPath) {
 }
 const SETTLE = 1000;            // ms after load before a reduced-motion page is read
 const WEBGL_LIMIT = 45000;      // ms one size of the WebGL pass may take before it is noted as not finished
+const WEBGL_SLOW = 6000;       // ms to the first drawn frame, on a graphics chip, above which the WebGL pass warns
 const WEBGL_REST = 5000;        // ms after the canvas first draws before its screenshot (an entrance finishes)
 const SETTLE_MOTION = 2000;     // ms after load before a page with motion is measured (entrances finish)
 const FRAMES = 3, FRAME_GAP = 300, TAB_CAP = 200, FULL_CAP = 16000;
@@ -1740,6 +1742,10 @@ async function browserChecks(browser, site, r, holder, url = pathToFileURL(join(
   if (errors.size && on('script errors')) r.notes.unshift("measurements from this run don't count: script errors (LESSONS.md #16)");
 }
 
+// The warning for a 3D scene that takes long to appear, or null. Drawn in software it is always slow, so it says nothing.
+export const slowToDraw = (ms, software) => software !== false || ms <= WEBGL_SLOW ? null
+  : `the 3D took ${(ms / 1000).toFixed(1)}s to appear on this computer's graphics chip: open the page in a normal browser window to see if visitors wait as long, and keep a still in its place until it is ready (motion/modelled-object.md, technique 9)`;
+
 // The WebGL pass (header, "WebGL"): one size at a time, since 3D drawn in software fills every core.
 async function webglCheck(browser, url, out, r, limit = WEBGL_LIMIT) {
   const errors = new Map(), done = [];
@@ -1747,6 +1753,7 @@ async function webglCheck(browser, url, out, r, limit = WEBGL_LIMIT) {
   for (const [name, [width, height], mobile] of [['webgl-desktop.png', DESKTOP, false], ['webgl-phone.png', FIRST_SCREEN[0], true]]) {
     const at = size([width, height]), until = Date.now() + limit, rest = Math.min(WEBGL_REST, limit / 3), left = () => Math.max(1000, until - Date.now());
     let page, state = null;
+    const began = Date.now();
     try {
       page = await openPage(browser, url, { width, height, mobile, reduced: false, label: `WebGL on, ${at}`, errors, before: webglSpy, loadMs: limit });
       await page.send('Page.bringToFront');
@@ -1756,6 +1763,7 @@ async function webglCheck(browser, url, out, r, limit = WEBGL_LIMIT) {
         await page.evaluate(`(document.querySelector('[data-signature]') ?? document.querySelector('canvas'))?.scrollIntoView({ block: 'start', behavior: 'instant' })`, left());
       }
       while (!state.drew && Date.now() < until - rest) { await sleep(500); await read(); if (state.asked && !state.given) break; }
+      const took = Date.now() - began;
       if (state.drew) await sleep(Math.min(rest, left()));
       const { data } = await page.send('Page.captureScreenshot', { format: 'png' }, Math.max(15000, left()));
       writeFileSync(join(out, name), Buffer.from(data, 'base64'));
@@ -1763,7 +1771,11 @@ async function webglCheck(browser, url, out, r, limit = WEBGL_LIMIT) {
       if (!state.asked) r.notes.push(`webgl (${at}): nothing on the page asked for WebGL, so there was no 3D to check`);
       else if (!state.given) r.warnings.push(`webgl (${at}): the page asked for WebGL and did not get it, so it is still unchecked with 3D on (${name})`);
       else if (!state.drew) r.warnings.push(`webgl (${at}): WebGL started but its canvas stayed blank for ${Math.round((limit - rest) / 1000)}s: look at ${name}, and at the page in a normal browser`);
-      else r.notes.push(`webgl (${at}): WebGL started and its canvas drew (${name})`);
+      else {
+        r.notes.push(`webgl (${at}): WebGL started and its canvas drew (${name}), ${(took / 1000).toFixed(1)}s after the page was opened`);
+        const slow = slowToDraw(took, state.software);
+        if (slow) r.warnings.push(`webgl (${at}): ${slow}`);
+      }
     } catch (e) {
       r.notes.push(`webgl (${at}): not finished with WebGL on (${e.message}), so the 3D is unchecked at this size: open the page in a normal browser`);
     } finally { await page?.close(); }

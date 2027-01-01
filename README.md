@@ -47,7 +47,7 @@ Then restart Claude Code. [Other ways to install, update or remove Tailor](docs/
 
 **1. Open Claude Code** in the folder where you want your sites.
 
-**2. Get a first design** in about 15 minutes. It asks you nothing:
+**2. Get a first design** in about 15 minutes, or 20 to 25 when Tailor builds it in 3D. It asks you nothing:
 
 ```
 /tailor:design https://your-business.com

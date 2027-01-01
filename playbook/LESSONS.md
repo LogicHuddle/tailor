@@ -296,6 +296,24 @@ The numbers are fixed: other files cite them (`LESSONS.md` #8). New lessons sit 
   - A limit on one habit pushes work into the next one. When a rule blocks a look, check what the designs do instead.
   - A photograph that is framed, cut out or treated comes before flat colour, wherever there is something real to show.
 
+### 44. Polish can't rescue the wrong kind of picture
+
+- **The mistake:** a subject whose whole point was opening a machine was given a small flat line drawing. The list of allowed imagery had no entry for a modelled object, the 3D guides spoke only of places, and the cost ladder said to stay on the lowest rung. Every critic then judged how well the drawing was drawn. Nearly two hours went into it, and the owner preferred a page made in under half an hour round one real 3D object.
+- **Rule** (`motion/modelled-object.md`; `DIRECTIONS.md` §3, "A physical object", and §3b item 15):
+  - For a card led by a physical object, 3D or flat is decided first, before the style.
+  - A drawn one gives its reason in `flat_reason`, a field a tool can check.
+  - The critic asks "would this be better as a real 3D object?" before any preview is built, not after the page is.
+  - A list of allowed values is also a list of what no design can be. When a strong idea fits none of them, add the value.
+
+### 45. An object that opens starts whole
+
+- **The mistake:** the first screen showed the object already half apart, small, beside a full column of text, with the camera fixed. The main event was over before the visitor touched anything, and the later frames looked nearly the same.
+- **Rule** (`motion/modelled-object.md` techniques 2, 4, 5 and 7):
+  - The first frame is the object whole and about half the screen or more, with few words beside it.
+  - The scroll opens it: small parts first, each part on its own time, and the camera moves with them.
+  - The page ends by finishing it: whole again, working, by the visitor's own hand.
+  - A preview may show the best frame; the built page starts at the first one.
+
 ## Building and checking
 
 ### 11. The builder never reviews its own work

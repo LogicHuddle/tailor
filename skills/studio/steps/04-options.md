@@ -43,7 +43,7 @@ Then `node "$T/state.mjs" done "$S" tokens`.
 Use this in place of Part B unless the run is in mode `think`. Time box: 15 minutes. **Write the three previews yourself**, one after another; don't dispatch builder agents for them. An agent starting cold spends most of its time reading its role and the playbook, and a still preview needs neither.
 
 1. **Build one still preview per shown choice** (the three in `shortlist`) at `$S/choices/<id>.html`: the first viewport at 1440 and at 390, with the real copy from `facts.json` and the choice's proven tokens (Part A) as CSS custom properties.
-2. **Draw the signature in its most explanatory frame** (`MOTION.md` recipe G), as a still. A drawn object shows its end state (`$P/motion/drawn-object.md` §2).
+2. **Draw the signature in its most explanatory frame** (`MOTION.md` recipe G), as a still. A drawn object shows its end state (`$P/motion/drawn-object.md` §2). A modelled object (`$P/motion/modelled-object.md`) is not modelled yet: draw it whole and large, as the first screen will be, at its real place and size, with one small second frame of its parts laid out, and say in `risk` that the preview is a sketch of a 3D object.
 3. **No loop, no join and no measuring.** Don't run `check.mjs` on a preview.
 4. Put `<meta name="tailor-preview" content="quick">` in each preview's `<head>`, and its own design's favicon: `<link rel="icon" href="data:image/svg+xml,…">`, an SVG of that design's mark in its tokens (one or two shapes, legible at 16px), inline because a preview is one file.
 5. Leave "Slow phone: not measured" out of `risk`: `choices.mjs render` and the board add it. `risk` names the real risks only.

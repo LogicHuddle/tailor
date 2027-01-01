@@ -6,7 +6,7 @@ argument-hint: "[--slug <slug>] <name | link | idea> | --restyle <existing-slug>
 
 # Tailor: a fast first draft
 
-`/tailor:design <name | link | idea>` is the quick run: one design, decided by Tailor, built whole with its motion, in about 15 minutes. The owner is asked nothing and picks nothing. The page is labelled a draft. Web designers use it to show a client a first impression. When the client approves it, run `/tailor:studio` with the same subject (or `--slug`): it keeps this design and finishes it.
+`/tailor:design <name | link | idea>` is the quick run: one design, decided by Tailor, built whole with its motion, in about 15 minutes (20 to 25 when its main scene is built in 3D). The owner is asked nothing and picks nothing. The page is labelled a draft. Web designers use it to show a client a first impression. When the client approves it, run `/tailor:studio` with the same subject (or `--slug`): it keeps this design and finishes it.
 
 ## `--help`
 
