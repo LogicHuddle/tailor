@@ -5,7 +5,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { check, drawnObjectWarnings } from '../tools/check.mjs';
+import { check, drawnObjectWarnings, slowToDraw } from '../tools/check.mjs';
 import { look } from '../tools/look.mjs';
 import { chromeFlags, findChrome } from '../tools/lib/chrome.mjs';
 import { decodePng } from '../tools/lib/png.mjs';
@@ -44,6 +44,13 @@ test('a WebGL scene is not told to use the drawn-object kit; a 2D canvas still i
   hasNo(gl, /the stops kit is missing/); has(gl, /no still/);
 });
 
+test('slow 3D is a warning on a graphics chip only', () => {
+  assert.match(slowToDraw(33000, false), /took 33\.0s to appear/);
+  assert.equal(slowToDraw(1200, false), null);
+  assert.equal(slowToDraw(33000, true), null);
+  assert.equal(slowToDraw(33000, null), null);
+});
+
 test('a page with no WebGL gets no WebGL pass', slow, async () => {
   const r = await check(fixture('good'), { outDir: join(scratch, 'good'), only: ['webgl'] });
   has(r.notes, /^webgl: the page does not use WebGL$/);
@@ -54,7 +61,7 @@ test('a page with no WebGL gets no WebGL pass', slow, async () => {
 test('a page that draws: started, drew, two screenshots, and what was not repeated is listed', slow, async () => {
   const out = join(scratch, 'draws');
   const r = await check(fixture('webgl-draws'), { outDir: out, only: ['webgl'] });
-  for (const at of ['1440x900', '390x844']) has(r.notes, new RegExp(`^webgl \\(${at}\\): WebGL started and its canvas drew`));
+  for (const at of ['1440x900', '390x844']) has(r.notes, new RegExp(`^webgl \\(${at}\\): WebGL started and its canvas drew \\(webgl-.*\\), \\d+\\.\\ds after the page was opened$`));
   hasNo(r.warnings, /^webgl/);
   assert.equal(typeof r.webgl.software, 'boolean');
   has(r.notes, /^webgl: drawn (in software|by this computer's graphics chip).*no frame rate is given/);

@@ -43,7 +43,7 @@ List them in severity order, P0 first. Each says where, what is wrong, the evide
 - the path of `$P/studies/INDEX.md` and of every study the cards name;
 - the path of `$P/MOTION.md`;
 - the paths of up to 10 recent sites' `check/desktop.png`, if there are any;
-- the task: `$P/DIRECTIONS.md` §3b, items 0–13.
+- the task: `$P/DIRECTIONS.md` §3b, items 0–15.
 
 Read `DIRECTIONS.md` §1 (the rut, the generated looks and the four lines), §3 (the slots, "Philosophy and six axes" and "The idea from the person") and §3b, and `MOTION.md` "Block moves" and principle 16, before you judge. Items 2b, 4b and 4c below are §3b items 11, 10 and 12, answered for each card. A card line that states a date, age, hour, count or place with no facts id is a finding.
 
@@ -94,6 +94,9 @@ Verdict: <keep | replace>
 
 ## 9c. Colour
 <`DIRECTIONS.md` §3b item 14. For each shown card: its `colour_strategy`, and its colours as they fall in the first viewport. Is the page louder than this subject needs? If yes, quieten the grounds and keep one strong colour, not the motion. A yes is a P1 finding. A bold card whose `colour_reason` is a mood, or only the style, is a P1 too. A first screen with no photo, when the subject has something real to show, is a P2>
+
+## 3D or flat
+<`DIRECTIONS.md` §3b item 15. For each card led by a physical object: would it be better as a real 3D object that opens? If it is drawn, does its `flat_reason` hold for this subject? Is the object whole and large in the first viewport, with the change still to come? A flat drawing where depth is the point, or an object already open on the first screen, is a P1 finding on a shown card. "None" when no card is led by a physical object.>
 
 ## 10. The shortlist
 <the three cards the owner sees: always `a`, plus the two strongest of the rest by this brief. Judge a free card exactly as a role card: it earns a place by being the better idea, not by being new, and is never benched for having no slot. The three must hold the rules between cards (`DIRECTIONS.md` §3, "Five cards, three shown"): at least two families, one `motion-led` card unless the page is quiet, each pair apart on 3 axes, `b` apart from `a` on 4 when both are shown, and the recommended card among them (if you would bench it, say which shown card is strongest). A card with `Verdict: replace` is not shown. One line per benched card on why.>
@@ -289,6 +292,14 @@ For each study in the plan's Study column, check that the build follows it: its 
 ### A drawn object
 
 If `motion_files` has `motion/drawn-object.md`, check the signature against that file's "How it turns into slop": each item found is a P2 finding. Then open `$P/motion/examples/INDEX.md`: an example's object, palette or words in the build fails the name swap (its **Rule**), a P1 finding.
+
+### A modelled object
+
+If `motion_files` has `motion/modelled-object.md`, look at the signature with `node "$T/look.mjs" "$S" --section <id> --motion --webgl --at pin:0,0.15,0.35,0.55,0.8,1 --out "$O/model"`, and the ending the same way. Check it against that file's "How it turns into slop": each item found is a P2 finding. An object that is not whole on the first screen, or an opening the page never finishes, is a P1 finding.
+
+### The page's shape
+
+Scroll the page once from the top and write one word a section for what it makes you feel, before you read the plan's line (`$P/MOTION.md` principle 18). Then compare. Where they differ, the page is wrong, not the plan. Two neighbours with the same word, no clear peak, or an ending that trails off is a P2 finding each. Then finish "it's the site where I ___": if only the name of an effect fits, say so under line 2 of the score.
 
 ### Your answer
 

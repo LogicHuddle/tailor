@@ -35,7 +35,9 @@
 //             colour listed in facts.json, when every card starts from the same single fact, when "shape" is not a known value, and when "shape" is
 //             "one-product-variants" but no choice's hero pattern is a stage and there is no
 //             "no_stage_reason" (DIRECTIONS.md 3, sections/09 "The stage"), and when no choice's hero
-//             pattern is "step by step" and there is no "no_steps_reason" (DIRECTIONS.md 3).
+//             pattern is "step by step" and there is no "no_steps_reason" (DIRECTIONS.md 3). A card led by an object drawn flat
+//             (flatObject) needs "flat_reason": a problem on the recommended card, a warning on the others;
+//             imagery "3d-object" needs one of the 3D guides in motion_files (LESSONS.md #44).
 //   render    writes choices/index.html, the page the person picks from, with every preview running
 //             live (desktop and phone size); reduced-motion stills taken with headless Chrome are the
 //             stand-in for visitors who ask for reduced motion (skipped if Chrome is not found)
@@ -130,12 +132,17 @@ export const AXES = {
   type_voice: ['editorial', 'plain', 'display', 'technical', 'hand'],
   colour_use: ['light-ground', 'dark-ground', 'brand-ground', 'blocks', 'photo-led'],
   density: ['gallery', 'normal', 'packed'],
-  imagery: ['type-led', 'photo', 'cut-out', 'footage', 'illustration', 'diagram', 'artefacts'],
+  imagery: ['type-led', 'photo', 'cut-out', 'footage', 'illustration', 'diagram', 'artefacts', '3d-object'],
 };
 const AXIS_NAMES = ['skeleton', 'type_voice', 'colour_use', 'density', 'motion_idea', 'imagery'];
 export function motionIdeas() {
   return readdirSync(join(PLAYBOOK, 'motion')).filter(f => f.endsWith('.md') && f !== 'INDEX.md').map(f => f.slice(0, -3)).sort();
 }
+// The guides a 3D card can be built from: an object that opens, a place or landscape, or 3D in general.
+const GUIDES_3D = ['motion/modelled-object.md', 'motion/realistic-3d-model.md', 'motion/3d-and-webgl.md'];
+// A card led by one object that is drawn, not modelled or photographed: read from the axes alone (LESSONS.md #35).
+export const flatObject = ax => ['illustration', 'diagram'].includes(ax?.imagery) &&
+  (ax.skeleton === 'object-stage' || ['product-in-motion', 'drawn-object'].includes(ax.motion_idea));
 // The axes on which two cards have different values.
 export function axisDiff(a, b) {
   const x = isObj(a?.axes) ? a.axes : {}, y = isObj(b?.axes) ? b.axes : {};
@@ -539,6 +546,15 @@ function check(site, data, logPath, mode = 'full') {
       const allowed = k === 'motion_idea' ? ideas : AXES[k];
       if (!allowed.includes(c.axes[k]))
         problems.push(`${cid}: axes.${k} must be one of ${allowed.join(', ')}, got ${JSON.stringify(c.axes[k])}`);
+    }
+    // a physical object: 3D or flat is decided, never drifted into (DIRECTIONS.md 3, LESSONS.md #44)
+    const MODEL = 'motion/modelled-object.md', files = Array.isArray(c.motion_files) ? c.motion_files : [];
+    if (c.axes.imagery === '3d-object' && !files.some(f => GUIDES_3D.some(g => String(f).endsWith(g))))
+      problems.push(`${cid}: imagery 3d-object needs a 3D guide in motion_files: ${GUIDES_3D.join(', ')}`);
+    if (flatObject(c.axes) && words(c.flat_reason) < 6) {
+      const text = `${cid}: a physical object drawn flat needs flat_reason, a sentence on why flat beats a real 3D object here; ` +
+        `or make it one (imagery "3d-object", ${MODEL}; DIRECTIONS.md 3)`;
+      (c.id === data.recommended ? problems : warnings).push(text);
     }
     const note = c.axes.skeleton_note ?? c.skeleton_note;
     if (c.axes.skeleton === 'other' && !(typeof note === 'string' && note.trim()))

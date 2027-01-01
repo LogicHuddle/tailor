@@ -125,6 +125,8 @@ Choose the shortest **honest** route to the action:
 
 **An `sms:` or `tel:` action needs a desktop route beside it.** On most desktops those links do nothing useful. Give a button that copies the number or the message to the clipboard, with a visible "Copied" status, and a fallback that selects the text when the clipboard is refused.
 
+**Carry the visitor's choice down the page.** What someone picks early (a course, a colour, a size) is still picked in the prices, the timetable and the message they send. A choice that is forgotten at the action was decoration. It can always be changed there.
+
 **Never fake a submission** (waiting a second, then showing "sent" without sending anything). A form that pretends to send loses the lead and the visitor's trust.
 
 **A real form has all its states designed:**

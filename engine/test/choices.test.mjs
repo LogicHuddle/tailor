@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { setMode, markDone } from '../tools/state.mjs';
-import { validate, render, pick, findChrome, BLOCK_MOVES, BLOCK_EASINGS, SLOTS, AXES, axisDiff, motionIdeas, critiqueCards, logOffered, logDraft, logKept, previewFaults, checkPreviews, leadOf } from '../tools/choices.mjs';
+import { validate, render, pick, findChrome, BLOCK_MOVES, BLOCK_EASINGS, SLOTS, AXES, axisDiff, flatObject, motionIdeas, critiqueCards, logOffered, logDraft, logKept, previewFaults, checkPreviews, leadOf } from '../tools/choices.mjs';
 
 const FIXTURE = fileURLToPath(new URL('./fixtures/choices/', import.meta.url));
 const CLI = fileURLToPath(new URL('../tools/choices.mjs', import.meta.url));
@@ -256,6 +256,31 @@ test('a brand site fails when one of those two axes is equal on a pair', t => {
 });
 test('missing philosophy fails', t => {
   fails(validate(site(t, d => delete d.choices[1].philosophy)), /b: philosophy missing/);
+});
+const flat = c => Object.assign(c.axes, { imagery: 'illustration', motion_idea: 'product-in-motion' });
+test('flatObject: an object on a stage, or moved as one, that is drawn', () => {
+  assert.equal(flatObject({ imagery: 'illustration', skeleton: 'object-stage', motion_idea: 'scroll-scrubbed' }), true);
+  assert.equal(flatObject({ imagery: 'diagram', skeleton: 'split', motion_idea: 'drawn-object' }), true);
+  assert.equal(flatObject({ imagery: 'illustration', skeleton: 'route', motion_idea: 'scroll-scrubbed' }), false);
+  assert.equal(flatObject({ imagery: 'photo', skeleton: 'object-stage', motion_idea: 'product-in-motion' }), false);
+  assert.equal(flatObject({ imagery: '3d-object', skeleton: 'object-stage', motion_idea: 'modelled-object' }), false);
+});
+test('a recommended card that draws an object flat fails without flat_reason; another card warns', t => {
+  const rec = d => d.choices.find(c => c.id === d.recommended), other = d => d.choices.find(c => c.id !== d.recommended);
+  fails(validate(site(t, d => flat(rec(d)))), /flat_reason/);
+  fails(validate(site(t, d => { flat(rec(d)); rec(d).flat_reason = 'It is lighter.'; })), /flat_reason/);
+  const ok = validate(site(t, d => { flat(rec(d)); rec(d).flat_reason = 'The change is a level rising, which has no depth to show.'; }));
+  assert.ok(![...ok.problems, ...ok.warnings].some(p => /flat_reason/.test(p)));
+  const warn = validate(site(t, d => flat(other(d))));
+  assert.ok(warn.warnings.some(p => /flat_reason/.test(p)) && !warn.problems.some(p => /flat_reason/.test(p)));
+});
+test('imagery 3d-object needs a 3D guide in motion_files; an object and a place both pass', t => {
+  const three = (d, files) => { const c = d.choices.find(x => x.id === d.recommended); c.axes.imagery = '3d-object'; c.motion_files = files; };
+  fails(validate(site(t, d => three(d, ['motion/scroll-scrubbed.md']))), /3d-object needs a 3D guide/);
+  for (const guide of ['motion/modelled-object.md', 'motion/realistic-3d-model.md']) {
+    const ok = validate(site(t, d => three(d, [guide])));
+    assert.ok(!ok.problems.some(p => /3d-object/.test(p)), JSON.stringify(ok.problems));
+  }
 });
 test('axisDiff lists the axes that differ', () => {
   assert.deepEqual(axisDiff({ axes: { skeleton: 'board', imagery: 'photo' } }, { axes: { skeleton: 'route', imagery: 'photo' } }), ['skeleton']);
