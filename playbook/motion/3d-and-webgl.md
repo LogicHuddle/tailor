@@ -27,7 +27,7 @@ Related files: Study: `studies/s03-scroll-camera-move.md` (a live object registe
 4. A 2D canvas or filter effect over footage (refraction, ripple, line rendering).
 5. Real-time 3D with a model, lights and a camera.
 
-When rung 5 is a whole place or machine that should look real, read `realistic-3d-model.md` before building: scale, surfaces, foliage, light, lens and speed. When it is one object that opens or works, read `modelled-object.md` instead. For such an object, don't stop at a flat drawing because it is a lower rung: a drawing can't show depth, and here depth is the point (`../LESSONS.md` #44). Skip `realistic-3d-model.md` for a single product on a stage, a flat illustrated scene or a shader effect.
+When rung 5 is a whole place or machine that should look real, read `realistic-3d-model.md` before building: scale, surfaces, foliage, light, lens and speed. When it is a place people buy, rent or book, read `place-tour.md` as well. When it is one object that opens or works, read `modelled-object.md` instead; when the visitor builds it up or changes it, `changeable-object.md`. For such an object, don't stop at a flat drawing because it is a lower rung: a drawing can't show depth, and here depth is the point (`../LESSONS.md` #44). Skip `realistic-3d-model.md` for a single product on a stage, a flat illustrated scene or a shader effect.
 
 ## Techniques
 

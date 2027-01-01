@@ -32,7 +32,7 @@ Places people visit and local trades. Read `INDEX.md` first for how the concept 
 
 **Keep:** The place in imagery. Rooms with photos, sizes and prices. Location. A booking path on every screen.
 
-**Familiar motion:** A walk through the place as you scroll; rooms that open from a list into full photos; a booking bar that stays in reach.
+**Familiar motion:** A walk through the place as you scroll; rooms that open from a list into full photos; a booking bar that stays in reach. With no good footage, a 3D tour: arrive, go round, step into a room, and carry it to the dates and the price (`motion/place-tour.md`).
 
 **Rut looks:** Stock resort imagery: infinity pools and loungers. Beige and gold. A full-screen slider.
 
@@ -44,7 +44,7 @@ Places people visit and local trades. Read `INDEX.md` first for how the concept 
 
 **Keep:** Destinations. Itineraries day by day. Prices and what they include. An enquiry or booking route.
 
-**Familiar motion:** A route that draws across a map as you scroll the itinerary; days that open one by one; photos that change with each stop.
+**Familiar motion:** A route that draws across a map as you scroll the itinerary; days that open one by one; photos that change with each stop. The route crossed in 3D over the real shape of the land, day by day, with the height, the hours and where you sleep at each stop (`motion/realistic-3d-model.md`; the ride in `motion/place-tour.md`). The heights come from real map data, with its source named.
 
 **Rut looks:** A generic slider of beaches. Teal water and white sand stock. Handwritten "wanderlust" type.
 

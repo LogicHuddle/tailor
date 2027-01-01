@@ -7,8 +7,8 @@ Tailor is a Claude Code plugin that turns a name, a link or an idea into a one-p
 - `skills/`: the commands `design` (a quick draft), `studio` (the full process), `choices`, `batch` and `export`. The steps of a studio run are in `skills/studio/steps/`.
 - `agents/`: `builder` writes, `reviewer` checks the page and the facts, `critic` judges the designs, the plan and the page.
 - `playbook/`: the design system. Start at `playbook/README.md`. In `styles/`, `sections/`, `motion/`, `studies/` and `industries/`, read `INDEX.md` first and open only what you need.
-- `engine/tools/`: the Node tools. Each file starts with a comment on how to use it. The main ones are `check.mjs` (quality gate), `look.mjs` (screenshots), `choices.mjs` (design choices and style limits), `restyle.mjs` (a copy in another style), `state.mjs` (run state) and `export.mjs`.
-- `engine/kit/`: drawing code that gets copied into a page.
+- `engine/tools/`: the Node tools. Each file starts with a comment on how to use it. The main ones are `check.mjs` (quality gate), `look.mjs` (screenshots), `choices.mjs` (design choices and style limits), `restyle.mjs` (a copy in another style), `tour.mjs` (goes round a 3D tour and takes its stills), `state.mjs` (run state) and `export.mjs`.
+- `engine/kit/`: drawing code that gets copied into a page. `engine/kit/place/` is the machinery for 3D tours, copied into a site's source; three.js is installed there, never here.
 - `engine/test/`: the tests and their fixtures.
 - `docs/`: the public guides, their pictures and two demo sites.
 - `.claude-plugin/`: the plugin and marketplace manifests.
@@ -29,6 +29,6 @@ Tailor is a Claude Code plugin that turns a name, a link or an idea into a one-p
 - For one change, run only the tests that cover it: `node --test engine/test/<file>.test.mjs`.
 - The full `npm test` takes 12 to 15 minutes and needs a browser (Chrome, Chromium, Edge or Brave). Agents run it with the shell tool's background option, wait for its completion notice and read the output once.
 - Never write a wait loop (`sleep`, `until`, polling). Before you finish, stop every background command you started.
-- Use `look.mjs` to look and `check.mjs --only` to measure. Don't write scripts that start Chrome: these two close theirs. Set `CHROME_PATH` if your browser isn't found.
+- Use `look.mjs` to look and `check.mjs --only` to measure. Use `tour.mjs` for a 3D tour. Don't write scripts that start Chrome: these close theirs. Set `CHROME_PATH` if your browser isn't found.
 - When a check fails correct work, fix the check and add a test. Don't work around it in the page.
 - After changing a manifest, run `claude plugin validate .`.

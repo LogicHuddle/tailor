@@ -46,7 +46,7 @@ Examples: groomer, vet.
 
 **Keep:** The space in imagery. Floor plans. Prices. Booking a visit.
 
-**Familiar motion:** A floor plan that opens into photos of each room; a walk through the space as you scroll; a booking panel that opens in place.
+**Familiar motion:** A floor plan that opens into photos of each room; a walk through the space as you scroll; a booking panel that opens in place. With no good footage, a 3D tour: sit at a desk before choosing it, or see the hall laid for your number of guests (`motion/place-tour.md`).
 
 **Rut looks:** Stock laptops on wooden tables. Neon signs on brick walls. Plants everywhere.
 

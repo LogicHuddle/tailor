@@ -6,7 +6,7 @@ It belongs to the **animated** motion level and is the page's one signature. At 
 
 **Every number here is a starting value, from one build.** A second build, of another subject, moved several of them: see "What a second build changed" at the end. None has been timed on a range of real devices. Start there, look at full size, and write the value you end on in `plan.md`.
 
-Related files: `3d-and-webgl.md` (whether to use 3D at all, one camera with the page, instancing, accessibility, clean-up). `../styles/immersive-3d-scene.md` (the page round the scene). `pinned-scenes-and-scroll-stories.md` (the pin). `../LESSONS.md` #15 (time it on a slow phone early) and #40 (study the reference first).
+Related files: `place-tour.md` (a place someone sells, rents or books: the ride, flying to its parts, walking its rooms). `3d-and-webgl.md` (whether to use 3D at all, one camera with the page, instancing, accessibility, clean-up). `../styles/immersive-3d-scene.md` (the page round the scene). `pinned-scenes-and-scroll-stories.md` (the pin). `../LESSONS.md` #15 (time it on a slow phone early) and #40 (study the reference first).
 
 ## When to use / when not
 
@@ -349,7 +349,7 @@ If it is still slow after the last step, show the still.
 
 ## Reduced motion, and no 3D
 
-- **Reduced motion:** the scene steps from stop to stop with no travel, drift or idle turn.
+- **Reduced motion:** the scene steps from stop to stop with no travel, drift or idle turn. A place tour shows stills instead, with no pinned height (`place-tour.md`, "Reduced motion, and no 3D").
 - **No WebGL, or a lost context:** one still of the scene, one screen tall, with every word and link in the page. **Take the pin's height away with the canvas.** A pinned section left at its full height gives visitors thousands of pixels of empty scrolling.
 - The still is a frame of this scene, set under the canvas, so it is also the first paint.
 

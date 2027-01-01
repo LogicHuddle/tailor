@@ -4,6 +4,8 @@ Related files: Study: `studies/s17-two-states-one-promise.md` (a boundary the su
 
 ## Principles
 
+**Lead with something worth doing or watching.** Before any easing, name the one thing the visitor can do or watch here that only this subject has (`DIRECTIONS.md` §3 has the list: ride through it, see it built, take it apart, change it and its price, follow one thing through, cross the land). That is the page's motion. Fades, slides and hover states support it, and a page that has only those is not an animated website. Calm briefs and the subtle and none levels keep their own rules.
+
 1. **Motion explains a change.** Something becomes something else, comes in, goes out, or answers you. If you can't say what a motion explains, cut it.
 2. **One system, one loop.** A single `requestAnimationFrame` loop owns every continuous animation on the page. Scroll and pointer handlers only *set targets*; the loop *moves toward* them.
 3. **Lerp everything.** `cur += (target − cur) * k`, with k ≈ 0.08–0.15 per frame, or the frame-rate-independent form `1 − exp(−rate·dt)`. That one line gives the expensive "weighted" feel of well-made animated websites.

@@ -1,0 +1,77 @@
+# The place kit
+
+Machinery for a 3D tour of a place, or for an object the visitor can change. It has no scene, colours, layout or words: those belong to the site. Read `playbook/motion/place-tour.md` or `playbook/motion/changeable-object.md` first.
+
+Copy this folder into the site's `source/place/` and install three.js and esbuild in `source/`, never in Tailor.
+
+| File | What it does | Needs |
+|---|---|---|
+| `maths.mjs` | Small sums, and the one way of pointing that every file uses | nothing |
+| `path.mjs` | The camera ride on scroll, and flights between views | nothing |
+| `solids.mjs` | What the camera must never be inside | nothing |
+| `orbit.mjs` | Fly to a place and look round it, within limits that stay clear of the solids | nothing |
+| `plan.mjs` | One floor plan for the 3D walls, the walk and the drawing, and the check of every path | nothing |
+| `walk.mjs` | Room to room through the doors, or by keys | nothing |
+| `choice.mjs` | What the visitor chose, for the scene, the price and the form | nothing |
+| `load.js` | The loader: fetches the scene's file with real progress, over the still | a page |
+| `stamp.mjs` | Writes the scene's size into the page at build time, for the loader | Node, at build |
+| `pin.mjs` | The pinned section: scroll, play, drag, a card for each stop, and the way back to stills | a page |
+| `hook.mjs` | What `engine/tools/tour.mjs` drives, when the page is opened with `?tour` | a page |
+| `sky.mjs` | The sky, the sun and the hour, and steady shadows | three.js |
+| `view.mjs` | The last pass over the picture, and lower quality when frames run long | three.js |
+| `makers.mjs` | Surfaces, models, cushions, cloth, many copies as one draw | three.js |
+| `shell.mjs` | Walls, floors and ceilings from the plan | three.js |
+| `far.mjs` | Far trees as pictures of themselves, and small things left out at a distance | three.js |
+
+## The order to work in
+
+1. Write the plans and the solids as data. Run `checkPlan` on each plan until it lists nothing.
+2. Build the ground and the largest shapes. Look at the ride at every stop, wide and phone, before any detail.
+3. Surfaces, light and the hour. Then the small things.
+4. Places, rooms, the choice, the price and the form.
+5. The loader, drawn in the site's own way (below).
+6. `exposeTour`, then `node engine/tools/tour.mjs <site> --stills`.
+
+## A frame
+
+```js
+frame(dt, calm) {
+  time.value += calm ? 0 : dt;                              // leaves, water, cloth
+  cur += (pos - cur) * follow(4.5, dt, calm);               // pos is set by the scroll
+  walk.step(dt, { calm });
+  const ahead = orbit.step(dt, { calm, idle }) ?? (inside ? eyeInRoom(walk.view) : ride.at(cur));
+  const v = flight.step(ahead, dt, calm);                   // start a flight from the last v whenever one of these takes over
+  camera.position.set(v.x, v.y, v.z);
+  camera.rotation.set(v.tilt * RAD, -v.turn * RAD, 0);      // camera.rotation.order = 'YXZ'
+  camera.fov = v.lens;                                      // then aspect, updateProjectionMatrix, updateMatrixWorld
+  const light = sky.at(hour), moved = sky.follow(camera, middle, reach);
+  const trees = wood.at(camera.position);                    // far.mjs, when there are trees
+  if (light || moved || trees || somethingMoved) view.shadows();
+  view.set({ exposure: sky.exposure });
+  view.draw(scene, camera);
+  if (!calm) view.pace(dt * 1000);
+}
+```
+
+## Loading
+
+Every page with a 3D scene shows that it is coming. `load.js` is a plain script of its own, because the scene's file is the thing being waited for.
+
+1. Mark the section with `data-scene="assets/scene.js"` and put a `[data-load]` box in the stage: a line of plain words and a `role="progressbar"` named by it (the markup is at the top of `load.js`). Write it `hidden`; the script shows it.
+2. Copy `load.js` to `assets/`, load it with one script tag after the section, and leave out the script tag for the scene.
+3. In `create(canvas, { phone, progress })`, call `await progress(.3, 'Setting out the rooms')` after each large part, from 0 to 1, and `await renderer.compileAsync(scene, camera)` before the first frame. Each call gives the page a turn, so the words and links answer.
+4. At the end of the build script: `stamp('../index.html')`. It writes the file's real size, which is what makes the number true on a host that compresses files.
+5. Draw it: the bar reads `--done` (0 to 1), and has the class `unknown` while there is no honest number, as on a page opened from a file. Then show that it is working and give no percentage.
+6. Show controls that need the 3D with `.ready`, not `.live`.
+
+With reduced motion or no WebGL 2 nothing is fetched and nothing shows. If the page's menu, price or form live in the scene's file, add `data-scene-always`, or better, give them a small script of their own. When anything fails, the box goes away, the height is given back and the stills stay. A scene that the page loads with its own script tag works too: leave out `data-scene`, put `load.js` before that tag, and there is no number for the download.
+
+## Lighter
+
+- `quality.light = true` (`makers.mjs`) before anything is made, on a phone. Boxes with a fine edge cost 44 triangles; a wide rounded edge costs 300.
+- `melt(room, { small: .12 })` joins small things apart from the rest, with no shadow of their own; `hideSmall` then leaves them out when they are too small to see.
+- `makeWood` draws the nearest few trees for real and the others as pictures that take the same light.
+- Stay under 1.5 million triangles in one picture, 600,000 on a phone. Pass `weight: () => view.info` to `exposeTour`, and `tour.mjs` counts them.
+- Leaves and cloth in a `MeshLambertMaterial` get no light from the sky's surroundings: use `MeshStandardMaterial`, or brighten them.
+
+Pictures for surfaces and skies, and scanned models: Poly Haven (CC0). Credit them on the page and in the site's `facts.json`.

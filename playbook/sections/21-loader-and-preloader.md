@@ -22,6 +22,7 @@ Related files: Study: `studies/s02-media-hero-arrival.md` (the opening tile and 
 | A launch or campaign with a strong mark, mostly first-time visitors, and the wait is long | **The short story** (once per session, with skip) |
 | The first scene is built from many small pieces (dots, tiles, particles) | **Count becomes image** |
 | The client's proof is its output (portraits, renders, finished work) and every example is real | **The results reel** |
+| The signature is a 3D scene that is still coming, and the page can be read meanwhile | **Over the still:** the honest line or status words, small, with nothing blocked (`motion/place-tour.md`, "Loading"; `engine/kit/place/load.js`). Never a curtain |
 | Returning visitor | **Skip it,** or the same loader at about one-fifth length with no counter |
 
 ## Layouts
