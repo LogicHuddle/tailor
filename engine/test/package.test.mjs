@@ -25,3 +25,13 @@ test('the package holds every plugin file and none of the repo-only ones', () =>
   assert.ok(shipped.has('.claude-plugin/plugin.json'));
   assert.deepEqual([...shipped].filter(f => /^(docs|engine\/test|\.github|\.vscode)\//.test(f) || f === '.claude-plugin/marketplace.json'), [], 'should not ship');
 });
+
+// npm trusts release.yml, by name, to publish. Only a release on GitHub may start it.
+test('a GitHub release publishes to npm, and a merge does not', () => {
+  const flow = f => readFileSync(`${ROOT}.github/workflows/${f}.yml`, 'utf8'), release = flow('release'), tests = flow('test');
+  assert.equal(release.match(/^on:\n((?: .*\n)+)/m)[1].replace(/^ *#.*\n/gm, ''), '  release:\n    types: [released]\n');
+  assert.match(release, /^ {2}publish:\n(?: {4}.*\n)*? {4}needs: test$/m);
+  assert.match(release, /^ {2}test:\n(?: {4}.*\n)*? {4}needs: check\n {4}uses: \.\/\.github\/workflows\/test\.yml$/m);
+  assert.match(tests, /^ {2}workflow_call:$/m);
+  assert.doesNotMatch(tests, /npm publish|id-token/);
+});

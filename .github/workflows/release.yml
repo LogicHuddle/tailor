@@ -1,0 +1,93 @@
+name: Release
+
+# Publishing a release on GitHub sends that version to npm, once the tests have passed. A merge into main never does.
+# Steps: docs/tools.md, "Release a new version".
+# No npm password or token is kept: npm trusts this file in this repo (npmjs.com, the package's settings,
+# Trusted publisher). Renaming this file breaks that.
+on:
+  # Not for a draft or a pre-release. A pre-release that becomes a full release counts.
+  release:
+    types: [released]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # Takes seconds, so a wrong tag stops the release before the tests start.
+  check:
+    name: Does the release match the code?
+    if: github.repository == 'LogicHuddle/tailor'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::The release's tag is $GITHUB_REF_NAME, but package.json there says $version. The tag must be v$version."
+            exit 1
+          fi
+          git fetch -q --unshallow origin +refs/heads/main:refs/remotes/origin/main
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::$GITHUB_REF_NAME isn't on main. Merge it first, then release from main."
+            exit 1
+          fi
+
+  test:
+    name: Tests
+    needs: check
+    uses: ./.github/workflows/test.yml
+
+  publish:
+    name: Publish to npm
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Is this version new?
+        id: version
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          code=$(curl -sS --retry 3 -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/$name/$version")
+          case "$code" in
+            200) echo "::notice::$name $version is already on npm, so nothing was published. Raise the version on main, then release that." ;;
+            404) echo "new=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::npm answered $code"; exit 1 ;;
+          esac
+
+      # Trusted publishing needs npm 11.5.1 or newer, which comes with Node 24.
+      - uses: actions/setup-node@v4
+        if: steps.version.outputs.new
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # These logs are public, so say only whether a name was found, never which one.
+      - name: Scan for private names
+        if: steps.version.outputs.new
+        env:
+          BANNED_TERMS: ${{ secrets.BANNED_TERMS }}
+        run: |
+          list="$RUNNER_TEMP/terms.txt"
+          printf '%s\n' "$BANNED_TERMS" > "$list"
+          if ! TAILOR_BANNED_TERMS_FILE="$list" node engine/tools/scrub.mjs > /dev/null 2>&1; then
+            echo "::error::The scan found a private name, or the BANNED_TERMS secret is missing. Run engine/tools/scrub.mjs on your own computer to see which."
+            exit 1
+          fi
+
+      # The scan has just run, so the prepublishOnly script is skipped.
+      - name: Publish
+        if: steps.version.outputs.new
+        run: npm publish --ignore-scripts
