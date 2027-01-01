@@ -36,13 +36,19 @@ Tests skipped by the quick run have not passed. Only `npm test` runs them.
 
 ## Release a new version
 
-People install Tailor from npm, as `@logichuddle/tailor`. To release, raise the version in `package.json` and `.claude-plugin/plugin.json` (both must match) and merge into `main`. When the tests pass there, GitHub publishes it. A merge that doesn't raise the version publishes nothing.
+People install Tailor from npm, as `@logichuddle/tailor`. Merging into `main` publishes nothing. A new version goes out when you publish a release on GitHub:
+
+1. Raise the version in `package.json` and `.claude-plugin/plugin.json` (both must match), and merge that into `main`.
+2. On GitHub, open **Releases**, then **Draft a new release**. Create the tag `v` and the version, such as `v0.4.0`, with `main` as the target.
+3. Press **Generate release notes**, edit them, and press **Publish release**.
+
+GitHub then runs the tests and sends that version to npm. It stops if the tag doesn't match the version, or if the tagged code isn't on `main`. A draft or a pre-release isn't sent until it becomes a full release, and a version npm already has is never sent again. If a run fails for a passing reason, run it again from the **Actions** tab.
 
 **Set it up once:**
 
 1. Publish the first version by hand, because npm can only trust a package that exists. Set `TAILOR_BANNED_TERMS_FILE` to your list of private names, kept outside the repo, then run `npm publish`.
 2. On GitHub, save the same list as a repository secret called `BANNED_TERMS`.
-3. On npmjs.com, open the package's settings and add a trusted publisher: GitHub Actions, `LogicHuddle`, `tailor`, `test.yml`, and tick direct publishing with `npm publish`. npm drops it if nothing is published within two days, so do this just before a release.
+3. On npmjs.com, open the package's settings and add a trusted publisher: GitHub Actions, `LogicHuddle`, `tailor`, `release.yml`, and tick direct publishing with `npm publish`. npm drops it if nothing is published within two days, so do this just before a release.
 
 npm shows how many times it was downloaded, never by whom. Updates and bots count too, and one install can count more than once.
 
