@@ -46,7 +46,7 @@ Examples: management, IT, HR.
 
 **Keep:** Projects led by imagery. Drawings and plans next to photos. Process from brief to handover. Contact for a new project.
 
-**Familiar motion:** A plan that builds into the photo of the finished room; project images that pan slowly as you scroll; a project index that previews on hover.
+**Familiar motion:** A plan that builds into the photo of the finished room; project images that pan slowly as you scroll; a project index that previews on hover. A bare room that fills piece by piece, with the bill beside it (`motion/changeable-object.md`). One house walked through before it is built: in at the door, round the rooms on its own plan, the roof lifted off, the light at each hour (`motion/place-tour.md`). Finished houses are shown in their photographs.
 
 **Rut looks:** Grey and white with thin sans type and lots of empty space. A generic masonry grid. Broadsheet hairlines and small tracked labels.
 
@@ -58,7 +58,7 @@ Examples: management, IT, HR.
 
 **Keep:** Listing search or browse with filters. A map. Each listing with price, size and photos. The agent's face and a direct call.
 
-**Familiar motion:** Listings that sync with pins on a map as you scroll; listing photos that page in place; area guides that zoom from map to street.
+**Familiar motion:** Listings that sync with pins on a map as you scroll; listing photos that page in place; area guides that zoom from map to street. For homes not built yet, a 3D tour with the plan beside it (`motion/place-tour.md`).
 
 **Rut looks:** Stock skylines at dusk. A smiling agent with folded arms. Navy and gold "premium" styling.
 

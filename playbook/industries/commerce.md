@@ -10,7 +10,7 @@ Examples: sneaker colourways, smoothie flavours, a speaker in several colours.
 
 **Keep:** The product large in the first screen with its name, price and buy button beside it. A variant switcher next to the product, so each choice changes the product shown. Details, sizes or ingredients per variant below. One buy action, the same everywhere.
 
-**Familiar motion:** The product swaps in place when a variant is picked, and the page colour follows it; the product turns or tilts a little as you scroll; variants slide in as a row under the product.
+**Familiar motion:** The product swaps in place when a variant is picked, and the page colour follows it; the product turns or tilts a little as you scroll; variants slide in as a row under the product. When the choices change its shape and it is made to order, a 3D object that changes with its price (`motion/changeable-object.md`).
 
 **Rut looks:** A black stage with rim light and a glow behind the product. A pastel gradient per flavour with floating fruit. Near-black with one neon accent.
 
@@ -64,7 +64,7 @@ Examples: coffee, snacks, sauces.
 
 **Keep:** Pieces shown large and close, one at a time. Materials, making and provenance. A boutique visit or private enquiry as the action, not "buy now". Care, warranty and certificates.
 
-**Familiar motion:** Close-ups that move slowly across a piece as you scroll; a piece that turns to catch light; collections that open one piece at a time.
+**Familiar motion:** Close-ups that move slowly across a piece as you scroll; a piece that turns to catch light; collections that open one piece at a time. A piece made to order that changes metal, stone and size (`motion/changeable-object.md`).
 
 **Rut looks:** Black and gold. Thin tracked capitals over a dark photo. Marble, silk and champagne props.
 

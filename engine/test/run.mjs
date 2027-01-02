@@ -17,8 +17,8 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SIDE_BY_SIDE = Math.max(1, Math.min(4, Math.floor(cpus().length / 3)));
-// Tests in these files measure how long something takes or wait for the page to rest.
-const TIMED = ['chrome.test.mjs', 'kit.test.mjs', 'look.test.mjs'];
+// Tests in these files measure how long something takes, wait for the page to rest, or open several Chromes themselves.
+const TIMED = ['chrome.test.mjs', 'kit.test.mjs', 'load.test.mjs', 'look.test.mjs', 'tour.test.mjs'];
 
 const quick = process.argv.includes('--quick');
 const files = readdirSync(HERE).filter(n => n.endsWith('.test.mjs')).sort();

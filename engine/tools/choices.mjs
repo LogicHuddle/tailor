@@ -138,8 +138,8 @@ const AXIS_NAMES = ['skeleton', 'type_voice', 'colour_use', 'density', 'motion_i
 export function motionIdeas() {
   return readdirSync(join(PLAYBOOK, 'motion')).filter(f => f.endsWith('.md') && f !== 'INDEX.md').map(f => f.slice(0, -3)).sort();
 }
-// The guides a 3D card can be built from: an object that opens, a place or landscape, or 3D in general.
-const GUIDES_3D = ['motion/modelled-object.md', 'motion/realistic-3d-model.md', 'motion/3d-and-webgl.md'];
+// The guides a 3D card can be built from: an object that opens or changes, a place to tour, a landscape, or 3D in general.
+const GUIDES_3D = ['motion/modelled-object.md', 'motion/changeable-object.md', 'motion/place-tour.md', 'motion/realistic-3d-model.md', 'motion/3d-and-webgl.md'];
 // A card led by one object that is drawn, not modelled or photographed: read from the axes alone (LESSONS.md #35).
 export const flatObject = ax => ['illustration', 'diagram'].includes(ax?.imagery) &&
   (ax.skeleton === 'object-stage' || ['product-in-motion', 'drawn-object'].includes(ax.motion_idea));

@@ -8,7 +8,7 @@ Schools, institutes and course makers. Read `INDEX.md` first for how the concept
 
 **Keep:** Parents' questions answered in order. Curriculum. Campus life. Admissions steps and dates. Fees.
 
-**Familiar motion:** A day at school told as you scroll; admission steps that fill as a timeline; campus photos that pan.
+**Familiar motion:** A day at school told as you scroll; admission steps that fill as a timeline; campus photos that pan. With no good footage, a 3D tour of the campus and the rooms of each age group (`motion/place-tour.md`).
 
 **Rut looks:** Stock children with raised hands. Rotating banners. Primary colours and crayon fonts.
 

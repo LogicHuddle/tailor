@@ -6,7 +6,7 @@ It belongs to the **animated** motion level and is the page's one signature. At 
 
 **Every number here is a starting value, from one build.** A second build, of another subject, moved several of them: see "What a second build changed" at the end. None has been timed on a range of real devices. Start there, look at full size, and write the value you end on in `plan.md`.
 
-Related files: `3d-and-webgl.md` (whether to use 3D at all, one camera with the page, instancing, accessibility, clean-up). `../styles/immersive-3d-scene.md` (the page round the scene). `pinned-scenes-and-scroll-stories.md` (the pin). `../LESSONS.md` #15 (time it on a slow phone early) and #40 (study the reference first).
+Related files: `place-tour.md` (a place someone sells, rents or books: the ride, flying to its parts, walking its rooms). `3d-and-webgl.md` (whether to use 3D at all, one camera with the page, instancing, accessibility, clean-up). `../styles/immersive-3d-scene.md` (the page round the scene). `pinned-scenes-and-scroll-stories.md` (the pin). `../LESSONS.md` #15 (time it on a slow phone early), #40 (study the reference first) and #51 (compare it with photographs).
 
 ## When to use / when not
 
@@ -341,6 +341,28 @@ If it is still slow after the last step, show the still.
 **Reduced motion:** nothing moves, so nothing flickers.
 **When not to use it:** never optional.
 
+### 17. From toy to real, in this order
+
+**Move:** when the scene reads as a cartoon, fix the largest cause first. The order below is the order in which it shows.
+
+**Why it works:** people know how stone, trees and streets look without being able to say it. Evenness gives a model away first: one clean colour, straight edges, the same block a hundred times. More blur or a stronger sun hides none of it.
+
+**How to build it:**
+1. **Photographs first.** Find several of the real thing (for a made-up place, of its kind) from your camera's angle and in your scene's light. Keep them open beside the work. Memory gives you the cartoon of it.
+2. **Colour and wear from those photographs.** Real stone, plaster and metal are duller and more uneven than you expect: streaks under ledges, dust near the ground, joints, patches, one block darker than the next. Never one even, bright colour (techniques 2 and 12).
+3. **Dense detail where the eye goes,** so that the outline against the sky is broken and busy, as in the photographs. Model a few pieces well, set many copies with small differences, and put the finest detail in pictures (bumps, depth, shade) made from a richer model. This gives the most for the fewest triangles.
+4. **Softened edges.** Nothing real has a perfect corner. A narrow bevel catches the light.
+5. **Natural light.** A believable sun and sky, shade where surfaces meet (technique 13), light bounced under roofs and into ceilings, so that no inside is solid black, and a little haze with distance.
+6. **The surroundings to the same standard.** Ground, trees, neighbours and people give the scene away as surely as the subject does. Bring them up, or aim the camera so that they are out of the picture.
+
+**A real building, and any figure people revere or know well, gets extra care.** Take the proportions from photographs and measurements, part by part. If a view still isn't convincing after an honest try, step back, turn to a three-quarter view, or leave it out and say so: a clumsy likeness offends the people who care most. For a face, use technique 11.
+**Never fake what can be read.** A repeated pattern of letters is not an inscription. Use a photograph of the real one, or say in the model's note that the lettering is a pattern.
+**Photographs as surfaces:** only with a licence that allows it, credited on the page. Ones you only compare with need no licence, and stay out of the site.
+
+**Phone:** the same pieces and pictures, fewer copies.
+**Reduced motion:** the stills show all of it.
+**When not to use it:** a model meant to look like one (white card, a drawing). Then it is made well as that, all through.
+
 ## Phone
 
 - Decide the counts, the shadow size and the card count from the pointer and the width at the start.
@@ -349,9 +371,19 @@ If it is still slow after the last step, show the still.
 
 ## Reduced motion, and no 3D
 
-- **Reduced motion:** the scene steps from stop to stop with no travel, drift or idle turn.
+- **Reduced motion:** the scene steps from stop to stop with no travel, drift or idle turn. A place tour shows stills instead, with no pinned height (`place-tour.md`, "Reduced motion, and no 3D").
 - **No WebGL, or a lost context:** one still of the scene, one screen tall, with every word and link in the page. **Take the pin's height away with the canvas.** A pinned section left at its full height gives visitors thousands of pixels of empty scrolling.
 - The still is a frame of this scene, set under the canvas, so it is also the first paint.
+
+## The look step
+
+No tool can say whether a scene looks real, so this is done by eye and written down. A tour, a changeable object or any large 3D scene isn't done without it.
+
+1. Take three views at 1440x900, drawn with the 3D on: the first one, and the two that come closest to something. On a tour they are in `check/tour/`. Include any well-known building or figure.
+2. For each, find one or two photographs from a similar angle, in similar light. Look at them one straight after the other, at full size. Wikimedia Commons has most known places, and can be searched from the shell: `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=<words>&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1280&format=json` gives each picture, its page and its licence. Keep the copies outside the site's folder.
+3. Name what gives each view away, in plain words: "the roof is one flat orange", "the trees are balls". "Looks good" is not an answer. If nothing does, say what you checked.
+4. Fix it, in the order of technique 17, or move the camera so that it is out of the picture. Look again. Three rounds at most, as for any polish (`LESSONS.md` #17).
+5. Write `check/look.md`: each view, the page where its photographs are, what looked like a toy, and what was done. What is left goes in the report as well. If no photographs could be opened, say that; don't claim the comparison.
 
 ## Checking it
 
@@ -364,6 +396,8 @@ If it is still slow after the last step, show the still.
 
 - Big trees, big houses, a small hill.
 - Flat bright colours, a different one for each house.
+- One clean colour over a whole old building, with no stain, joint or chip.
+- A famous statue as a smooth lump.
 - Faceted blobs for trees.
 - Objects that float, or stand on stilts on a slope.
 - Black shadows, burnt highlights, metal like grey paint.

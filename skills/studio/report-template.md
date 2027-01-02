@@ -97,7 +97,7 @@ The six lines come from the round's `critique.md`. The Facts and Site columns co
 
 ### Slow phone
 
-<Frame-rate numbers for the previews and the page, with one line saying headless numbers are pessimistic.>
+<Frame-rate numbers for the previews and the page, with one line saying headless numbers are pessimistic. Then whether the page was tried on a real mid-range phone: which one and what was seen, or "Not tried on a real phone. Do this before showing a client.">
 
 *From: the last critic's answer (`check/round-<r>/critique.md`), `check/result.json` (`pass`, `problems`, `warnings`, `notes`).*
 
@@ -111,7 +111,7 @@ The six lines come from the round's `critique.md`. The Facts and Site columns co
 
 ### Sample content to replace
 
-<Idea mode only. Each sample fact, and each stand-in from the assumptions (a stand-in name, say): where it shows on the page, and what real thing goes there. "None." in real and thin mode.>
+<Idea mode only. Each sample fact, and each stand-in from the assumptions (a stand-in name, say): where it shows on the page, and what real thing goes there. For a stand-in name, how far it was checked against real businesses (`LESSONS.md` #28). "None." in real and thin mode.>
 
 *From: `check/result.json` `samples`; `facts.json` `assumptions`.*
 

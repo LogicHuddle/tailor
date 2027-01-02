@@ -52,12 +52,13 @@ export function chromeCommand(bin, { platform = process.platform, arch = process
 // Headless Chrome reports the machine's own pointer: a Linux server with no mouse matches (hover: none) and
 // (pointer: none), so a page's mouse-only glide never switches on there. Report a desktop mouse everywhere;
 // touch emulation (phone checks) still switches a page to a coarse pointer with no hover.
-// The GPU is off, and with it WebGL. { webgl: true } turns WebGL on, only for a page that needs it. A Mac or a Windows
+// The GPU is off, and so is WebGL: without --disable-3d-apis, Chrome on Linux draws it in software all the same, and a
+// page never shows its fallback. { webgl: true } turns WebGL on, only for a page that needs it. A Mac or a Windows
 // machine draws it with its graphics chip, and in software (SwiftShader) when it has none. Linux, mostly servers with
 // no chip, always uses software: right to look at, but so slow that a large scene may not finish loading.
 export function chromeFlags(profile, { webgl = false, platform = process.platform } = {}) {
   const software = platform === 'darwin' || platform === 'win32' ? [] : ['--use-angle=swiftshader'];
-  const flags = ['--headless=new', ...(webgl ? [...software, '--enable-unsafe-swiftshader'] : ['--disable-gpu']), '--hide-scrollbars', '--allow-file-access-from-files', '--disable-smooth-scrolling',
+  const flags = ['--headless=new', ...(webgl ? [...software, '--enable-unsafe-swiftshader'] : ['--disable-gpu', '--disable-3d-apis']), '--hide-scrollbars', '--allow-file-access-from-files', '--disable-smooth-scrolling',
     '--no-first-run', '--no-default-browser-check', '--disable-background-networking', '--disable-component-update',
     '--disable-sync', '--disable-background-timer-throttling', '--disable-renderer-backgrounding',
     '--disable-backgrounding-occluded-windows',

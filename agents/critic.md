@@ -297,6 +297,14 @@ If `motion_files` has `motion/drawn-object.md`, check the signature against that
 
 If `motion_files` has `motion/modelled-object.md`, look at the signature with `node "$T/look.mjs" "$S" --section <id> --motion --webgl --at pin:0,0.15,0.35,0.55,0.8,1 --out "$O/model"`, and the ending the same way. Check it against that file's "How it turns into slop": each item found is a P2 finding. An object that is not whole on the first screen, or an opening the page never finishes, is a P1 finding.
 
+### A place tour or a changeable object
+
+If `motion_files` has `motion/place-tour.md` or `motion/changeable-object.md`, run `node "$T/tour.mjs" "$S" --out "$O/tour"`, without `--stills`: you never write to the site. Each `x` line is a P1 finding. Then open its sheets, every stop, place and room, wide and phone. Check them against that guide's "How it turns into slop" and the one in `motion/realistic-3d-model.md`: each item found is a P2 finding, and the picture that shows it is the evidence. One building where the whole place was asked for, a room that looks fake, or a choice that the price and the form don't follow is a P1 finding. A loader shows from the first paint until the 3D is ready, over the still, with the words, links and buttons in use (`LESSONS.md` #49). A loader that covers the words, a number that isn't real progress, or a control that does nothing yet is a P1 finding.
+
+The 3D fills the screen from under the menu to the bottom edge, with at most one slim bar and one small card over it (`motion/place-tour.md`, "The 3D gets the screen"; `LESSONS.md` #50). A `screen` warning is a P2 finding, unless a side panel or an open picker explains it; so is a large plain stretch of ground or colour, or a card over what the stop is about.
+
+Before the 3D is called done, its first view and its two closest views are compared side by side with photographs, and whatever still looks like a toy is fixed or kept out of the picture (`motion/realistic-3d-model.md`, "The look step"; `LESSONS.md` #51). Do that comparison yourself, with photographs you find, before you read `$S/check/look.md`. A first view or a well-known building or figure that looks like a toy is a P1 finding, any other view a P2. No `look.md`, or one that names no photographs and doesn't say why, is a P1 finding. If you can't open photographs, say so and judge by technique 17.
+
 ### The page's shape
 
 Scroll the page once from the top and write one word a section for what it makes you feel, before you read the plan's line (`$P/MOTION.md` principle 18). Then compare. Where they differ, the page is wrong, not the plan. Two neighbours with the same word, no clear peak, or an ending that trails off is a P2 finding each. Then finish "it's the site where I ___": if only the name of an effect fits, say so under line 2 of the score.

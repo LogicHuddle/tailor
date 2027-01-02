@@ -20,7 +20,7 @@ A subject can be a **name** (`Asha Rao`), a **link** (`https://example.com`) or 
 /tailor:design https://example.com
 ```
 
-Makes one design and builds it with its motion in about 15 minutes. It asks nothing. The page is marked as a draft.
+Makes one design and builds it with its motion in about 15 minutes, or about 50 when it is a place in 3D. It asks nothing. The page is marked as a draft.
 
 ### Try a finished site in another style
 

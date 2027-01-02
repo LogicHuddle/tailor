@@ -58,6 +58,7 @@ The numbers are fixed: other files cite them (`LESSONS.md` #8). New lessons sit 
 - **The mistake:** building for an idea with no real client, and leaving the rules for stand-ins to chance. The page needs a name, some content, and places for contact details, prices and hours that nobody has. Without one rule for each, a made-up number slips in and fails the fact check, or a stand-in name is never listed for the owner to replace.
 - **Rule** (`skills/studio/steps/01-collect.md`, steps 8 and 9; `skills/studio/SKILL.md`, "Facts"; `agents/builder.md`, "Building a section" item 2; `agents/reviewer.md`, "Missing shown"; #5, #6):
   - Every sample is a `sample` fact, labelled as a sample on the page where it shows. A stand-in name is a sample too.
+  - Check that a stand-in name is not a real business before using it: search for it alone, and with the trade and the region. Say in the report how far it was checked. A web search is not a trademark check.
   - A missing fact is never filled with a made-up value. A missing fact is left out, except where the page can't work without it: there it shows as a labelled gap that states nothing, for example "Phone number goes here". The four files above carry this sentence word for word (#21).
   - Inside artefacts, #6 still holds: texture, not numbers.
   - The report lists every sample to replace, stand-ins included (`skills/studio/report-template.md`, "Sample content to replace").
@@ -148,7 +149,7 @@ The numbers are fixed: other files cite them (`LESSONS.md` #8). New lessons sit 
   - With motion off, or a scene that doesn't pin, the stage keeps its pinned size and leaves a screen half empty.
   - Fixing it moves the emptiness to the screen before. A later fix brings an old flaw back.
 - **Rule** (`motion/pinned-scenes-and-scroll-stories.md`, "Reduced motion"; `skills/studio/steps/07-polish.md`, step 3):
-  - When a scene doesn't run, its stage takes its content height, not the pinned height.
+  - When a scene doesn't run, its stage takes its content height, not the pinned height. For a 3D scene, real stills of it take its place, with every word and link, under reduced motion and with no 3D.
   - After fixing one section's static version, look again at its neighbours and at the first screen.
   - The next round's critic marks every earlier finding resolved, partial or unresolved, so a fix that undoes an old one is caught.
 
@@ -314,6 +315,14 @@ The numbers are fixed: other files cite them (`LESSONS.md` #8). New lessons sit 
   - The page ends by finishing it: whole again, working, by the visitor's own hand.
   - A preview may show the best frame; the built page starts at the first one.
 
+### 46. Show the whole place, not one building
+
+- **The mistake:** a tour of a place for sale was first built as its one main building on an empty plot. It was modelled with care, and it answered none of the questions buyers ask: where the gate is, where the children play, what is next door. The second version, with the whole site, was a new build.
+- **Rule** (`motion/place-tour.md` technique 1; `DIRECTIONS.md` §3):
+  - Before modelling, list everything a visitor would ask about. Each is in the scene, or is left out on purpose with the reason in the plan.
+  - Build the whole site rough first, then add detail where the visitor goes.
+  - The surroundings reach the horizon. Made-up ones are labelled, and on a real project the real ones replace them.
+
 ## Building and checking
 
 ### 11. The builder never reviews its own work
@@ -361,6 +370,7 @@ The numbers are fixed: other files cite them (`LESSONS.md` #8). New lessons sit 
     - cap the device pixel ratio on touch screens;
     - use Performance metrics (script, style recalc, layout) to find where frame time goes.
   - Headless software rendering is pessimistic. Confirm on a real device before calling it slow or fast.
+  - Test on a real mid-range phone before showing a client. If that was not done, say so in the report.
 
 ### 43. A fault that shows only in motion is tested in motion
 
@@ -369,6 +379,48 @@ The numbers are fixed: other files cite them (`LESSONS.md` #8). New lessons sit 
   - Before showing a scene that moves by itself, compare frames in a row at its real speed and look at where they jump.
   - Turn one part off at a time until the fault goes away. Fix that part, measure again, and take out any fix that didn't help.
   - Say in the report what still moves and why.
+
+### 47. A walk is checked against the walls, by a tool
+
+- **The mistake:** the 3D walls, the path the visitor walks and the drawn plan were each typed by hand. Straight lines between rooms went through walls and beds, and one view could be dragged until the camera was inside a building. Screenshots of each room looked fine: the faults were on the way between them.
+- **Rule** (`motion/place-tour.md` techniques 1, 3 and 4; `engine/tools/tour.mjs`):
+  - Walls and furniture in the 3D, the walk and the drawn plan come from one file.
+  - Check every walking path against walls and furniture, along its whole length. Add waypoints at doors.
+  - Limit how far each fly-to camera can turn, so that it never enters a building at any distance or height it allows.
+  - Press every button for real, and check that the camera arrives.
+
+### 48. A picture of the scene goes stale
+
+- **The mistake:** the pictures that stand in for a 3D scene were taken once. Then a sign, a name and a building changed. Visitors with no 3D, and everyone during the first seconds, saw the old place, and nothing said so.
+- **Rule** (`motion/place-tour.md`, "Reduced motion, and no 3D"; `engine/tools/tour.mjs --stills`):
+  - A tool takes the stills from the scene itself, all at once, so that taking them again costs nothing.
+  - Retake them after any change to signs, names or buildings. The tool records which scene they show, and warns when it has changed.
+
+### 49. A heavy scene says that it is coming, and the page works while it does
+
+- **The mistake:** a page with a large 3D scene showed a still picture for several seconds with no sign that more was on its way. Visitors took it for a flat page and scrolled past the best part. The opposite fault is a curtain that hides words that were ready.
+- **Rule:**
+  - Every page with a 3D scene shows a loader from the first paint until the scene is ready, over the still. Its progress is real, or it gives a stage in words and no number.
+  - Words, links, the form and the price work the whole time. Controls that need the 3D wait until it is there.
+  - With reduced motion, no WebGL or a failed download there is no loader, and the stills stay.
+  - The machinery is `engine/kit/place/load.js`; the look is the site's own. `tour.mjs` fails a page with no loader.
+
+### 50. The 3D gets the screen
+
+- **The mistake:** a 3D place squeezed above a wide strip of words, plans and buttons. Each part was useful and each check passed, but the strip took a third of the screen or more, and the place people came to see was a slot above it.
+- **Rule** (`motion/place-tour.md`, "The 3D gets the screen"; `engine/tools/tour.mjs`, `screen`):
+  - The 3D runs from under the menu to the bottom edge. Over it, one slim bar and one small card; the rest waits behind a button.
+  - A narrow panel at the side is fine when there are many controls to use together.
+  - After a panel goes, aim the camera again, so that empty ground doesn't take its place.
+  - `tour.mjs` measures the cover in every view.
+
+### 51. A model is compared with photographs before it is called done
+
+- **The mistake:** a well-known building that was right in size and passed every check, and looked like a cartoon: one bright colour, clean edges, plain steps where there should be carving, round trees. The builder had looked at it many times, but never beside a photograph.
+- **Rule** (`motion/realistic-3d-model.md`, technique 17 and "The look step"):
+  - Put the first view and the two closest beside photographs from the same angle, and name what gives them away.
+  - Fix colour and wear first, then the detail that breaks the outline, then light, then the surroundings. Or keep it out of the picture.
+  - A tool can't judge this. Write down what was compared and what is left.
 
 ### 16. Scripted edits get a syntax gate
 

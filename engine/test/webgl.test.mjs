@@ -22,6 +22,7 @@ test('WebGL is off unless asked for; then software on Linux, the graphics chip f
   for (const platform of ['linux', 'darwin', 'win32']) {
     const off = chromeFlags('/p', { platform }), on = chromeFlags('/p', { webgl: true, platform });
     assert.ok(off.includes('--disable-gpu') && !off.some(f => /angle|swiftshader/.test(f)));
+    assert.ok(off.includes('--disable-3d-apis') && !on.includes('--disable-3d-apis'), 'off is off, even where Chrome would draw in software');
     assert.ok(!on.includes('--disable-gpu') && on.includes('--enable-unsafe-swiftshader'));
     assert.equal(on.includes('--use-angle=swiftshader'), platform === 'linux');
   }

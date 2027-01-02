@@ -44,7 +44,7 @@ Causes, communities, public services and events. Read `INDEX.md` first for how t
 
 **Keep:** The couple or hosts and their story. Date and venue. Travel and stay. RSVP.
 
-**Familiar motion:** Their story told photo by photo as you scroll; the day's schedule that fills in order; a map to the venue.
+**Familiar motion:** Their story told photo by photo as you scroll; the day's schedule that fills in order; a map to the venue. For a venue that sells the day, see "Co-working or event venue" in `other.md`.
 
 **Rut looks:** A generic template with script fonts and florals. Blush and gold. Cream ground with an italic serif.
 

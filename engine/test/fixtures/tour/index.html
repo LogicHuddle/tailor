@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ferry hut</title>
+<style>
+body { margin: 0; font: 18px/1.5 system-ui; color: #1c2b2a; background: #f4f1ea; }
+canvas, .live img { display: none; }
+ol { margin: 0; padding: 20px; list-style: none; }
+img { display: block; width: 100%; height: 200px; }
+.bar { display: none; }
+.live { height: 400vh; }
+.live .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.live canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.live [data-stop] { position: absolute; left: 20px; top: 20px; visibility: hidden; }
+.live [data-stop].on { visibility: visible; }
+.live .bar { display: flex; gap: 8px; position: absolute; left: 0; right: 0; bottom: 20px; padding: 0 20px; overflow-x: auto; }
+.bar button { min-height: 44px; flex: none; }
+[data-load] { position: absolute; left: 20px; bottom: 90px; }
+[role=progressbar] { width: 150px; height: 2px; background: #ccc; }
+[data-load][hidden] { display: none; }
+/*EXTRA-CSS*/
+</style>
+</head>
+<body>
+<section data-section="tour" data-signature>
+  <div class="stage">
+    <img src="assets/hut.svg" alt="The hut" width="400" height="200">
+    <canvas aria-hidden="true"></canvas>
+    <ol>
+      <li data-stop><h1>The ferry hut</h1><p>It stands by the water.</p></li>
+      <li data-stop><h2>At the door</h2><a href="#end">Ask about it</a></li>
+    </ol>
+    <div class="bar"><button data-fly="above">From above</button><button data-fly="bank">The bank</button><button data-room="hall">Hall</button><button data-room="store">Store</button></div>
+    <div data-load hidden><p id="load-text" data-load-text data-build="Standing it up">Bringing in the 3D view</p><div role="progressbar" aria-labelledby="load-text" aria-valuemin="0" aria-valuemax="100"></div></div>
+    <!--EXTRA-HTML-->
+  </div>
+</section>
+<p id="end">The end.</p>
+<script src="KIT/load.js"></script>
+<script type="module">
+import { makePath, makeFlight } from 'KIT/path.mjs';
+import { makeOrbit } from 'KIT/orbit.mjs';
+import { makeWalk } from 'KIT/walk.mjs';
+import { pin } from 'KIT/pin.mjs';
+import { makeRest } from 'KIT/rest.mjs';
+import { exposeTour } from 'KIT/hook.mjs';
+const plan = {
+  start: 'hall', rooms: { hall: [0, 0, 4, 4], store: [4, 0, 7, 4] },
+  walls: [[0, 0, 7, 0], [7, 0, 7, 4], [7, 4, 0, 4], [0, 4, 0, 0], [4, 0, 4, 4, [[1.5, 2.5, 'door']]]],
+  stops: { hall: { name: 'Hall', x: 2, z: 2, turn: 0 }, store: { name: 'Store', x: 5.5, z: 2, turn: 90, from: 'hall' } },
+};
+const solids = [{ name: 'mill', x: 30, z: 0, w: 8, d: 8, y0: 0, y1: 12 }];
+const places = { above: { at: [0, 0, 0], distance: 60, turn: 0, rise: 50 }, bank: { at: [20, 1, 20], distance: 10, turn: 0, rise: 20, swing: 40 } };
+const create = async (canvas, { phone, progress }) => {
+  await progress(.5);
+  const gl = canvas.getContext('webgl2'), ride = makePath([{ at: 0, eye: [0, 4, 30], look: [0, 1, 0], lens: 40 }, { at: 1, eye: [0, 2, 12], look: [0, 1, 0], lens: 50 }]);
+  const orbit = makeOrbit(places, { solids }), walk = makeWalk(plan, { pace: 6 }), flight = makeFlight();
+  const still = makeRest(); let triangles = 0, deep = .3; await progress(.9);
+  let pos = 0, inside = false, eye = { x: 0, y: 4, z: 30 }, last = null;
+  return {
+    phone, orbit, walk, solids, view: { ask: still.ask, get info() { return { triangles, draws: still.draws, moving: still.moving }; } }, paint(v) { deep = v; still.ask(); }, set(p) { if (p !== pos) inside = false; pos = p; }, resize() { canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight; still.ask(); }, eye: () => eye,
+    busy: () => flight.flying || inside && walk.moving,
+    fly(id) { inside = false; flight.start(last, { seconds: .3, over: 20 }); id ? orbit.go(id) : orbit.leave(); }, enter() { orbit.leave(); walk.enter(); inside = true; }, room(id) { if (!inside) this.enter(); walk.go(id); },
+    frame(dt) {
+      walk.step(dt); const o = orbit.step(dt), w = walk.view;
+      last = eye = flight.step(o ?? (inside ? { x: w.x, y: 1.6, z: w.z, turn: w.turn, tilt: 0, lens: 60 } : ride.at(pos)), dt);
+      still.moves(false); if (!still.due([eye.x, eye.y, eye.z, eye.turn, eye.tilt, eye.lens])) return;
+      still.drew(); triangles = 1200;
+      gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(.5, .7, .8, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, canvas.width, canvas.height * .4); gl.clearColor(deep, .4, .2, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.disable(gl.SCISSOR_TEST);
+    },
+  };
+};
+const parts = [], section = document.querySelector('section');
+const ride = pin({ section, last: 1, create, join: p => parts.push(p), wait: 1e9, onReady: s => exposeTour({ ride, orbit: s.orbit, fly: id => s.fly(id), plans: { hut: plan }, walks: () => s.walk, enter: () => s.enter(), solids: s.solids, eye: s.eye, busy: s.busy, choose: c => { if (c.phone && !s.phone) throw new Error('not the phone camera'); s.paint(c.deep ?? .3); }, view: s.view, stills: [{ name: 'hero-wide', width: 800, height: 450 }, { name: 'small', phone: true, width: 300, height: 400, choice: { phone: true } }, { name: 'red', width: 400, height: 300, choice: { deep: 1 } }] }) });
+section.addEventListener('click', e => { const b = e.target.closest('button'); if (b?.dataset.fly) ride.scene.fly(b.dataset.fly); if (b?.dataset.room) ride.scene.room(b.dataset.room); });
+let was = performance.now();
+const loop = now => { const dt = Math.min(.05, (now - was) / 1000); was = now; for (const p of parts) p.read(); for (const p of parts) p.write(dt); requestAnimationFrame(loop); };
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

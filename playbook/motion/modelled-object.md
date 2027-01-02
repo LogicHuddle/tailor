@@ -6,7 +6,7 @@ It belongs to the **animated** and **cinematic** motion levels and is the page's
 
 **Every number here is a starting value, from one build** (a toaster of 22 parts, in three.js). It held 60 frames a second on a laptop with a graphics chip. It has not been timed on a real phone, and one installed Chrome took about half a minute to show it when automated. Start here, look at full size, and write the value you end on in `plan.md`.
 
-Related files: `3d-and-webgl.md` (accessibility, clean-up, drawing only on change). `realistic-3d-model.md` (a place, a building or a landscape). `drawn-object.md` (the same story in 2D). `product-in-motion.md` §13 (the client's own photo cut into parts). `../LESSONS.md` #15, #43, #44, #45.
+Related files: `3d-and-webgl.md` (accessibility, clean-up, drawing only on change). `realistic-3d-model.md` (a place, a building or a landscape). `changeable-object.md` (the visitor builds it up or changes it, and the price follows). `drawn-object.md` (the same story in 2D). `product-in-motion.md` §13 (the client's own photo cut into parts). `../LESSONS.md` #15, #43, #44, #45.
 
 ## When to use / when not
 

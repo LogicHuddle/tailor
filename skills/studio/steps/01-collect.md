@@ -26,7 +26,7 @@ Time box: 20 minutes. State step: `collect`.
    - `found`, with a `source` (a URL);
    - `sample`, in idea mode only: believable made-up content the page can use, labelled as a sample on the page;
    - `missing`: the page needs it and nobody has it. Write what is missing as the `text` ("Prices"). A missing fact is left out, except where the page can't work without it: there it shows as a labelled gap that states nothing, for example "Phone number goes here".
-9. **Idea mode: guess, don't ask.** Decide what the idea most likely means ("I assumed a dog groomer with one shop, booking by phone") and write it as the first line of `assumptions` in `facts.json`. Step 2 puts it at the top of `brief.md`. In thin and real mode, list any assumption there too ("I assumed the Pune office is the main one").
+9. **Idea mode: guess, don't ask.** Decide what the idea most likely means ("I assumed a dog groomer with one shop, booking by phone") and write it as the first line of `assumptions` in `facts.json`. Step 2 puts it at the top of `brief.md`. In thin and real mode, list any assumption there too ("I assumed the Pune office is the main one"). Search for a stand-in name before using it, alone and with the trade and the region; if a real business has it, choose another. Note in `assumptions` how far it was checked (`LESSONS.md` #28).
 10. **Never ask the owner.** If something can't be found, mark it `missing` and go on.
 
 ## Writes

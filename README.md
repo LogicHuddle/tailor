@@ -31,6 +31,19 @@
 
 *Click any picture to open the real page. All made with Tailor; the businesses are invented.*
 
+## What the animation can be
+
+More than text that fades in. Tailor looks for something a visitor can do or watch that only this business has:
+
+- **Ride through a place**, then fly to its parts and walk its rooms: a hotel, a campus, a venue, a house not built yet.
+- **Watch it go up**, stage by stage: a building, a kitchen, a garden.
+- **Take it apart** and put it back: a product, a machine.
+- **Change it and see the price**: size, finish, parts.
+- **Follow one thing through a process**: a parcel, a loaf, a claim.
+- **Cross the land along a route**: a trek, a river, a railway.
+
+Some of these are drawn and some are real 3D. 3D takes longer to build, the page is heavier, and a loader shows while it comes in. Visitors whose device can't draw it, or who turn motion off, get still pictures with the same words. Good photos or film of the real thing come first, and a calm brief gets a calm page. Time a 3D page on a real phone before you publish it: Tailor can't measure that for you.
+
 ## Install
 
 You need [Claude Code](https://claude.com/claude-code), Node 22 or newer, and Chrome, Edge, Brave or Chromium.
@@ -47,7 +60,7 @@ Then restart Claude Code. [Other ways to install, update or remove Tailor](docs/
 
 **1. Open Claude Code** in the folder where you want your sites.
 
-**2. Get a first design** in about 15 minutes, or 20 to 25 when Tailor builds it in 3D. It asks you nothing:
+**2. Get a first design** in about 15 minutes. An object built in 3D takes 20 to 25, and a 3D place to walk round about 50. It asks you nothing:
 
 ```
 /tailor:design https://your-business.com
@@ -127,7 +140,7 @@ All the words go in separate content files, so you can edit them without touchin
 
 | Command | Use it to | Time |
 |---|---|---|
-| `/tailor:design` | Get one design, built, as a first look | About 15 minutes |
+| `/tailor:design` | Get one design, built, as a first look | About 15 minutes; about 50 for a 3D place |
 | `/tailor:studio` | Finish a design you like, or start with three to choose from | About 2 hours |
 | `/tailor:design --restyle` | Copy a finished site into [another style](docs/commands.md#try-a-finished-site-in-another-style) | |
 | `/tailor:choices` | See three designs with nothing built | |

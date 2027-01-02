@@ -1,12 +1,12 @@
 ---
 name: design
-description: "Use when the user runs `/tailor:design <name | link | idea>`, or asks Tailor to design, draft or make a website without asking for the full process. The usual starting point - a first impression in about 15 minutes, one design made from the subject's own world, built with its motion, with nothing asked. /tailor:studio can then finish the same design."
+description: "Use when the user runs `/tailor:design <name | link | idea>`, or asks Tailor to design, draft or make a website without asking for the full process. The usual starting point - a first impression in about 15 minutes (about 50 for a place in 3D), one design made from the subject's own world, built with its motion, with nothing asked. /tailor:studio can then finish the same design."
 argument-hint: "[--slug <slug>] <name | link | idea> | --restyle <existing-slug> --style <style> [--slug <new>]"
 ---
 
 # Tailor: a fast first draft
 
-`/tailor:design <name | link | idea>` is the quick run: one design, decided by Tailor, built whole with its motion, in about 15 minutes (20 to 25 when its main scene is built in 3D). The owner is asked nothing and picks nothing. The page is labelled a draft. Web designers use it to show a client a first impression. When the client approves it, run `/tailor:studio` with the same subject (or `--slug`): it keeps this design and finishes it.
+`/tailor:design <name | link | idea>` is the quick run: one design, decided by Tailor, built whole with its motion, in about 15 minutes (20 to 25 when its main object is built in 3D, about 50 for a 3D place). The owner is asked nothing and picks nothing. The page is labelled a draft. Web designers use it to show a client a first impression. When the client approves it, run `/tailor:studio` with the same subject (or `--slug`): it keeps this design and finishes it.
 
 ## `--help`
 
@@ -28,7 +28,7 @@ If the argument is `--help` or empty, print this and stop. Do not start a run or
   /tailor:design https://example.com
   /tailor:design --restyle acme --style bauhaus     makes sites/acme-bauhaus
 
-One design, built in about 15 minutes, nothing asked.
+One design, built in about 15 minutes (a 3D place: about 50), nothing asked.
 Writes sites/<slug>/ in this folder and opens it.
 Finish it when it is approved: /tailor:studio --slug <slug> <subject> [feedback: …]
 Export the draft as it is: /tailor:export <slug> <html|astro|next>

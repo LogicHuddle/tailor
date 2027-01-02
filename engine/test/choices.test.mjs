@@ -277,7 +277,7 @@ test('a recommended card that draws an object flat fails without flat_reason; an
 test('imagery 3d-object needs a 3D guide in motion_files; an object and a place both pass', t => {
   const three = (d, files) => { const c = d.choices.find(x => x.id === d.recommended); c.axes.imagery = '3d-object'; c.motion_files = files; };
   fails(validate(site(t, d => three(d, ['motion/scroll-scrubbed.md']))), /3d-object needs a 3D guide/);
-  for (const guide of ['motion/modelled-object.md', 'motion/realistic-3d-model.md']) {
+  for (const guide of ['motion/modelled-object.md', 'motion/changeable-object.md', 'motion/place-tour.md', 'motion/realistic-3d-model.md']) {
     const ok = validate(site(t, d => three(d, [guide])));
     assert.ok(!ok.problems.some(p => /3d-object/.test(p)), JSON.stringify(ok.problems));
   }
