@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findChrome } from '../tools/lib/chrome.mjs';
-import { bytesWarning, loaderProblems, placeProblems, sceneMark, stillList, stillProblems, tour, walkProblems, weightWarning } from '../tools/tour.mjs';
+import { bytesWarning, coverProblems, loaderProblems, placeProblems, sceneMark, stillList, stillProblems, tour, walkProblems, weightWarning } from '../tools/tour.mjs';
 
 const FIX = fileURLToPath(new URL('./fixtures/tour/', import.meta.url)), KIT = new URL('../kit/place', import.meta.url).href, TOOL = fileURLToPath(new URL('../tools/tour.mjs', import.meta.url));
 const scratch = mkdtempSync(join(tmpdir(), 'tailor-tour-'));
@@ -36,6 +36,7 @@ test('the version with no 3D: each fault is named, a good one passes', () => {
 });
 test('still names are safe file names; the scene mark follows its file', () => {
   assert.equal(stillList([{ name: 'hero-wide' }])[0].width, 1600);
+  const [p] = stillList([{ name: 'hero-phone', phone: true }]); assert.deepEqual([p.width, p.height, p.scale], [390, 844, 2]); assert.throws(() => stillList([{ name: 'p', phone: true, width: 1170 }]), /under 1000 wide/);
   assert.throws(() => stillList([{ name: '../x' }]), /small letters/);
   const dir = mkdtempSync(join(scratch, 'mark-')), html = '<script src="scene.js"></script>';
   writeFileSync(join(dir, 'scene.js'), 'a'); const a = sceneMark(html, dir); writeFileSync(join(dir, 'scene.js'), 'b');
@@ -49,6 +50,14 @@ test('the loader and the weight: what is judged', () => {
   assert.deepEqual(loaderProblems({ seen: true, named: true, left: false }), []); assert.equal(loaderProblems({ seen: true, named: false, left: true }).length, 2);
   assert.equal(weightWarning(1.4e6, '1440x900', false), null); assert.equal(weightWarning(null, 'x', true), null); assert.match(weightWarning(7e5, '390x844', true), /700,000 triangles in one picture, over 600,000/);
 });
+test('the screen: a slab across the bottom is a problem, a large card or a thick bar a warning, one side panel neither', () => {
+  const v = (covered, strip = 50, side = 0, height = 840) => ({ covered, side, strip, height }), none = { problems: [], warnings: [] };
+  assert.deepEqual(coverProblems({ 'stop-0': v(.17), 'place-pool': v(.25, 64) }, '1440x900', false), none); assert.deepEqual(coverProblems({ a: v(.38, 60) }, '390x844', true), none);
+  assert.deepEqual(coverProblems({ a: v(.1, 0, .3) }, '1440x900', false), none, 'a narrow side panel is a layout'); assert.deepEqual(coverProblems({}, 'x', false), none);
+  const slab = coverProblems({ a: v(.5, 300), b: v(.1) }, '1440x900', false); assert.equal(slab.problems.length, 1); assert.match(slab.problems[0], /take 36% of the stage's height \(a\)/); assert.match(slab.warnings[0], /cover up to 50%.*about 20%/);
+  assert.deepEqual(coverProblems({ a: v(.5, 300) }, '390x844', true).problems, [], 'on a phone it is a warning'); assert.equal(coverProblems({ a: v(.5, 300) }, '390x844', true).warnings.length, 2);
+  assert.match(coverProblems({ a: v(.2, 110) }, '1440x900', false).warnings[0], /bar at the bottom is 110px/); assert.match(coverProblems({ a: v(.1, 0, .45) }, '1440x900', false).warnings[0], /panel at the side takes 45%/);
+});
 test('bad arguments exit 2', () => {
   for (const args of [[], ['/nonexistent'], [FIX, '--only', 'speed'], [FIX, '--sizes', 'big']]) assert.equal(spawnSync(process.execPath, [TOOL, ...args], { encoding: 'utf8' }).status, 2, args.join(' '));
 });
@@ -58,17 +67,17 @@ test('a real visit: a good tour passes with its stills taken; one fault of each 
   const bad = site('bad', s => {
     s = swap(s, "[[1.5, 2.5, 'door']]", "[[.2, .9, 'door']]");                                                     // the walk misses the door
     s = swap(s, "const solids = [", "const solids = [{ name: 'boat', x: 0, z: 21, w: 6, d: 6, y0: 0, y1: 9 }, ");      // the ride goes through a boat
-    s = swap(s, '<!--EXTRA-HTML-->', '<div class="veil"></div>');
+    s = swap(s, '<!--EXTRA-HTML-->', '<div class="slab"></div><div class="veil"></div>');
     s = swap(s, 'triangles: 1200', 'triangles: 2e6');
     s = swap(s, '[data-load][hidden] { display: none; }', '[data-load] { display: none; }');
     s = swap(s, '<button data-room="store">', '<button data-room="store" aria-current="true" style="margin-left:2000px">');
-    return swap(s, '/*EXTRA-CSS*/', '.live .veil { position: absolute; left: 0; bottom: 0; width: 110px; height: 90px; } section { height: 400vh; } .stage { position: sticky; top: 0; height: 100vh; } [data-stop] + [data-stop] { display: none; }');
+    return swap(s, '/*EXTRA-CSS*/', '.live .slab { position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: #123; pointer-events: none; } .live .veil { position: absolute; left: 0; bottom: 0; width: 110px; height: 90px; } section { height: 400vh; } .stage { position: sticky; top: 0; height: 100vh; } [data-stop] + [data-stop] { display: none; }');
   });
-  const blank = site('blank', s => swap(s, 'gl.enable(gl.SCISSOR_TEST);', 'return;'));
+  const blank = site('blank', s => swap(swap(s, 'gl.enable(gl.SCISSOR_TEST);', 'return;'), '/*EXTRA-CSS*/', '.live .stage { height: 50vh; }'));
   const none = site('none', s => swap(s, 'exposeTour({', '(() => {})({'));
   const one = { sizes: ['800x600'] };
   const [g, b] = await Promise.all([tour(good, { stills: true }), tour(bad, one)]);
-  const [k, n] = await Promise.all([tour(blank, { ...one, only: ['buttons'] }), tour(none, one)]);
+  const [k, n] = await Promise.all([tour(blank, { ...one, only: ['buttons', 'screen'] }), tour(none, one)]);
   assert.deepEqual(g.problems, []); assert.deepEqual(g.warnings, []); assert.equal(g.pass, true);
   assert.ok(existsSync(join(good, 'assets/hero-wide.webp'))); assert.ok(existsSync(join(good, 'check/tour/sheet-390x844.png'))); assert.ok(existsSync(join(good, 'check/tour/1440x900-room-hut-store.webp')));
   has(b.problems, /^walks: hut: hall to store: walks through wall 4,0,4,4/);
@@ -80,6 +89,13 @@ test('a real visit: a good tour passes with its stills taken; one fault of each 
   has(b.problems, /^loader: nothing shows/); has(b.warnings, /^weight \(800x600\): 2,000,000 triangles/);
   has(b.problems, /^buttons \(800x600\): at stop 0, the current item "Store" is scrolled out of sight/);
   const red = readFileSync(join(good, 'assets/red.webp')); assert.ok(red.length > 50);
+  // A lossy webp: its size stands in the first frame's header. The fixture refuses this still without the phone's camera.
+  const small = readFileSync(join(good, 'assets/small.webp')), at = small.indexOf(Buffer.from([0x9d, 1, 0x2a])); assert.deepEqual([small.readUInt16LE(at + 3) & 0x3fff, small.readUInt16LE(at + 5) & 0x3fff], [600, 800]);
+  // The cards here have no ground of their own, so only the buttons cover anything; the slab has one, and can't be clicked.
+  for (const [size, views] of Object.entries(g.cover)) for (const [view, c] of Object.entries(views)) assert.ok(c.covered > 0 && c.covered < .2 && c.strip === 0 && c.side === 0, `${size} ${view}: ${JSON.stringify(c)}`);
+  assert.equal(Object.keys(g.cover['1440x900']).length, 6); const s0 = b.cover['800x600']['stop-0']; assert.ok(s0.strip >= 198 && s0.strip <= 202 && s0.height === 600 && Math.abs(s0.covered - 1 / 3) < .03, JSON.stringify(s0));
+  has(b.problems, /^screen \(800x600\): full-width strips at the bottom take 33%/);
+  has(k.problems, /^screen \(800x600\): full-width strips at the bottom take 50%/);      // the 3D stops halfway down
   has(k.problems, /draws nothing but one flat colour/);
   has(n.problems, /no window\.__tour/); assert.equal(n.pass, false);
 });

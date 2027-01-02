@@ -21,13 +21,15 @@
 // `await progress(.4, 'Setting out the rooms')` between the large parts of the build tells the loader (load.js) how much
 // is made, from 0 to 1, and gives the page a turn to draw and answer. The words are optional.
 // A sticky stage may stand below a sticky header: its CSS `top` is read and counted.
-// hold: screens of scroll that stay at the last stop before the page moves on.
+// hold: screens of scroll that stay at the last stop before the page moves on. Write it on the section, data-hold=".5", and
+// load.js counts it too.
+// If `live` goes, whoever took it away, the ride is off: every word is open again, and a scene still being made is dropped.
 // join adds { read, write } to the page's one loop; write is called with the seconds since the last frame.
 import { clamp, ease } from './maths.mjs';
 
 const canDraw = () => { try { const gl = document.createElement('canvas').getContext('webgl2'); gl?.getExtension('WEBGL_lose_context')?.loseContext(); return !!gl; } catch { return false; } };
 
-export function pin({ section, last, create, join, pace = 6, wait = 6, hold = 0, onStop = () => {}, onReady = () => {}, onFrame = () => {} }) {
+export function pin({ section, last, create, join, pace = 6, wait = 6, hold = Number(section.dataset.hold) || 0, onStop = () => {}, onReady = () => {}, onFrame = () => {} }) {
   const stage = section.querySelector('.stage'), canvas = stage.querySelector('canvas'), cards = [...section.querySelectorAll('[data-stop]')], play = [...section.querySelectorAll('[data-play]')];
   const phone = matchMedia('(max-width: 760px)').matches || (matchMedia('(pointer: coarse)').matches && innerWidth < 1000);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -35,13 +37,17 @@ export function pin({ section, last, create, join, pace = 6, wait = 6, hold = 0,
 
   const live = () => section.classList.contains('live');
   const shut = (c, on) => { const own = c.querySelectorAll('[data-words]'); for (const w of own.length ? own : [c]) w.inert = on; };
+  const measure = () => { const r = section.getBoundingClientRect(); under = live() ? parseFloat(getComputedStyle(stage).top) || 0 : 0; top = r.top - under; high = r.height; tall = stage.clientHeight || innerHeight; seen = r.bottom > 0 && r.top < innerHeight; };
+  const span = () => Math.max(1, high - tall - hold * tall);
+  const lost = new MutationObserver(() => { if (!live()) off(); });
   // Give the height back with the canvas. A pinned section left tall with nothing in it is thousands of empty pixels.
   function off(why) {
-    const at = active, was = live() && top < 0 && top > -high;
+    lost.disconnect(); measure();
+    const at = active < 0 ? Math.round(clamp(-top / span()) * last) : active, was = live() && top < 0 && top > -high;
     section.classList.remove('live', 'ready'); scene = null; playing = false; active = told = -1;
     for (const c of cards) { c.classList.remove('on'); shut(c, false); }
     if (why) console.warn('3D scene off:', why);
-    if (was) (cards[at] ?? section).scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (was && at > 0) (cards[at] ?? section).scrollIntoView({ block: 'start', behavior: 'instant' });
   }
   // Resolves once the page has had a turn: a frame, or a short while in a tab that draws none.
   const progress = (done, text) => {
@@ -49,19 +55,18 @@ export function pin({ section, last, create, join, pace = 6, wait = 6, hold = 0,
     return new Promise(ok => { const t = setTimeout(ok, 150); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); ok(); })); });
   };
   async function on() {
-    section.classList.add('live'); section.dispatchEvent(new CustomEvent('scene:start'));
+    section.classList.add('live'); lost.observe(section, { attributes: true, attributeFilter: ['class'] }); section.dispatchEvent(new CustomEvent('scene:start'));
     try {
       const made = await create(canvas, { phone, progress });
       if (!live()) return;
       scene = made; scene.resize(); onReady(scene);
       requestAnimationFrame(() => live() && section.classList.add('ready'));
-    } catch (e) { off(e.message); }
+    } catch (e) { off(live() ? e?.message ?? 'it could not be made' : ''); }
   }
   if (!still.matches && canDraw()) on(); else if (live()) off();
   still.addEventListener('change', () => { if (still.matches) off(); else if (canDraw()) location.reload(); });
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); off('the graphics chip let go of it'); });
 
-  const span = () => Math.max(1, high - tall - hold * tall);
   const scrollTo_ = (p, behavior = 'instant') => scrollTo({ top: section.getBoundingClientRect().top - under + scrollY + p / last * span() + (p > 0 ? 1 : 0), behavior });
   const show = () => { for (const b of play) b.setAttribute('aria-pressed', String(playing)); };
   // Play and scroll move along the same path, so handing over never jumps: the page is scrolled to where play got to.
@@ -91,7 +96,7 @@ export function pin({ section, last, create, join, pace = 6, wait = 6, hold = 0,
   addEventListener('resize', () => { if (innerWidth === w0 && Math.abs(innerHeight - h0) < 120) return; w0 = innerWidth; h0 = innerHeight; scene?.resize(); });   // a phone's address bar is not a resize
 
   join({
-    read() { const r = section.getBoundingClientRect(); under = live() ? parseFloat(getComputedStyle(stage).top) || 0 : 0; top = r.top - under; high = r.height; tall = stage.clientHeight || innerHeight; seen = r.bottom > 0 && r.top < innerHeight; },
+    read: measure,
     write(dt) {
       if (!live() || document.hidden) return;
       if (scene && !touched && !playing && seen && top > -4 && top < tall * .35 && (idle += dt) > wait) { along = 0; playing = true; show(); }

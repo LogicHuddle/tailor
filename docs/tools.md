@@ -63,7 +63,7 @@ node engine/tools/check.mjs sites/<name> --only "fps,script errors" --section <i
 # Take screenshots at every width
 node engine/tools/look.mjs sites/<name> --section <id> --out <folder>
 
-# Go round a 3D tour: the loader, paths against walls, the camera, every place and room button, the version with no 3D.
+# Go round a 3D tour: the loader, paths against walls, the camera, every place and room button, how much of the 3D is covered, the version with no 3D.
 # --stills first takes the page's pictures of its own scene (run it after any change to the scene)
 node engine/tools/tour.mjs sites/<name> --stills
 node engine/tools/tour.mjs sites/<name> --only walks,camera --sizes 1440x900
@@ -102,7 +102,7 @@ The style limits are in `STYLE_LIMITS` in `choices.mjs`: a style rests for 3 sit
 
 The colour and photo limits are in `LOOK_LIMITS` in `choices.mjs` and `CALM` in `lib/colour.mjs`. A design is calm (a quiet ground, one strong colour, up to 25% of the page on coloured grounds) unless it gives a reason to be bold, and the four sites after a bold one are calm. When 3 of the last 5 sites open with no photo, the next one shows a photo or says why it can't.
 
-`tour.mjs` needs the page to call `exposeTour` from the place kit. It fails a page with no loader, or with a current item scrolled out of sight, and warns over 1.5 million triangles (600,000 on a phone). It saves a picture of every stop, place and room in `sites/<name>/check/tour/`, with one sheet per screen size. It exits 1 on any fault, and it never measures speed: that needs a real phone.
+`tour.mjs` needs the page to call `exposeTour` from the place kit. It fails a page with no loader, with a current item scrolled out of sight, or with panels across the bottom over a quarter of the 3D's height on a wide screen. It measures how much of the 3D the page covers in every view (about 20% is the aim, 35% on a phone), and warns over 1.5 million triangles (600,000 on a phone). It saves a picture of every stop, place and room in `sites/<name>/check/tour/`, with one sheet per screen size. It exits 1 on any fault, and it never measures speed: that needs a real phone. Nor can it say whether a place looks real: compare it with photographs.
 
 Tailor looks for Chrome, then Chromium, Edge and Brave. To use another one, set `CHROME_PATH` to its location.
 

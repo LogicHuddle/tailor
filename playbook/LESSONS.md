@@ -405,6 +405,23 @@ The numbers are fixed: other files cite them (`LESSONS.md` #8). New lessons sit 
   - With reduced motion, no WebGL or a failed download there is no loader, and the stills stay.
   - The machinery is `engine/kit/place/load.js`; the look is the site's own. `tour.mjs` fails a page with no loader.
 
+### 50. The 3D gets the screen
+
+- **The mistake:** a 3D place squeezed above a wide strip of words, plans and buttons. Each part was useful and each check passed, but the strip took a third of the screen or more, and the place people came to see was a slot above it.
+- **Rule** (`motion/place-tour.md`, "The 3D gets the screen"; `engine/tools/tour.mjs`, `screen`):
+  - The 3D runs from under the menu to the bottom edge. Over it, one slim bar and one small card; the rest waits behind a button.
+  - A narrow panel at the side is fine when there are many controls to use together.
+  - After a panel goes, aim the camera again, so that empty ground doesn't take its place.
+  - `tour.mjs` measures the cover in every view.
+
+### 51. A model is compared with photographs before it is called done
+
+- **The mistake:** a well-known building that was right in size and passed every check, and looked like a cartoon: one bright colour, clean edges, plain steps where there should be carving, round trees. The builder had looked at it many times, but never beside a photograph.
+- **Rule** (`motion/realistic-3d-model.md`, technique 17 and "The look step"):
+  - Put the first view and the two closest beside photographs from the same angle, and name what gives them away.
+  - Fix colour and wear first, then the detail that breaks the outline, then light, then the surroundings. Or keep it out of the picture.
+  - A tool can't judge this. Write down what was compared and what is left.
+
 ### 16. Scripted edits get a syntax gate
 
 - **The mistake:** applying a bulk find-and-replace to the page's script and measuring straight away. A broken script means every measurement afterwards is of a page with no motion running.

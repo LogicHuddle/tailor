@@ -962,7 +962,7 @@ export function contactFormWarnings(src) {
 
 // Open the page in a new tab at a size. Errors from its scripts go to `errors` under `label`.
 // `settle` is a fixed wait in ms; `settleWith(page)` replaces the wait with a condition; `loadMs` caps the wait for load.
-export async function openPage(browser, url, { width, height, mobile = false, reduced = true, script = true, settle, settleWith, loadMs = 60000, label, errors, before }) {
+export async function openPage(browser, url, { width, height, mobile = false, reduced = true, script = true, settle, settleWith, loadMs = 60000, label, errors, before, scale = 1 }) {
   const page = await browser.newPage();
   await page.send('Page.enable');
   if (before) await page.send('Page.addScriptToEvaluateOnNewDocument', { source: call(before) });
@@ -972,7 +972,7 @@ export async function openPage(browser, url, { width, height, mobile = false, re
     page.on('Runtime.exceptionThrown', p => add(p.exceptionDetails.exception?.description || p.exceptionDetails.text));
     page.on('Runtime.consoleAPICalled', p => { if (p.type === 'error') add('console.error: ' + p.args.map(a => a.value ?? a.description ?? '').join(' ')); });
   } else await page.send('Emulation.setScriptExecutionDisabled', { value: true });
-  await page.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+  await page.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: scale, mobile });
   if (mobile) await page.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   await page.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: reduced ? 'reduce' : 'no-preference' }] });
   await page.send('Emulation.setFocusEmulationEnabled', { enabled: true });

@@ -11,9 +11,11 @@
 //     hour: v => …,                           // optional: set the hour for a still; null gives it back
 //     choose: c => choice.set(c),             // optional: make a choice for a still
 //     weight: () => view.info,                // { triangles } drawn in the last frame, for the budget
-//     stills: [{ name: 'hero-wide', width: 1600, height: 900, stop: 0 }, { name: 'pool', place: 'pool' }, { name: 'bath', plan: 'garden', room: 'bath', hour: .4 }, { name: 'oak', choice: { wood: 'oak' } }],
+//     stills: [{ name: 'hero-wide', width: 1600, height: 900, stop: 0 }, { name: 'hero-phone', phone: true, width: 390, height: 520, stop: 0 }, { name: 'pool', place: 'pool' }, { name: 'bath', plan: 'garden', room: 'bath', hour: .4 }, { name: 'oak', choice: { wood: 'oak' } }],
 //   });
 //
+// The first still must be framed exactly as the first 3D frame, wide and phone, or the picture jumps when the 3D comes.
+// So give each the shape of the canvas at that size. `phone: true` takes it with the phone's camera, `scale` (2) times as sharp.
 // An object with no places or plans gives only ride, eye, solids and stills.
 import { sweep } from './orbit.mjs';
 

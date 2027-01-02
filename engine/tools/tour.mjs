@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // tour.mjs: goes round a 3D tour as a visitor would, and takes its still pictures.
 //
-//   node engine/tools/tour.mjs <site> [--stills] [--only loader,walks,camera,buttons,still] [--sizes 1440x900,390x844] [--out dir]
+//   node engine/tools/tour.mjs <site> [--stills] [--only loader,walks,camera,buttons,screen,still] [--sizes 1440x900,390x844] [--out dir]
 //
 // The page must expose window.__tour when it is opened with ?tour (exposeTour in engine/kit/place/hook.mjs).
 //   --stills   first takes every picture in the tour's `stills` list into <site>/assets/<name>.webp, the 3D alone with
 //              no words or buttons, and records which scene they show. Run it after any change to the scene. A still may
 //              ask for a stop, a place, a room, an hour and a choice. The canvas fills the picture, however small it is
-//              on the page.
+//              on the page. `phone: true` opens the page as a phone does, so the picture has the phone's camera: width and
+//              height are then the canvas's own on a phone (390 x 844 if left out), drawn at `scale` times that (2).
 // Checks, each a problem when it fails:
 //   loader     something with role="progressbar" and a name shows before the 3D is ready, and is gone once it is
 //              (engine/kit/place/load.js)
@@ -17,6 +18,10 @@
 //   buttons    at each stop, no control in the scene is covered; the button of each place ([data-fly="<id>"]) and room
 //              (button[data-room="<id>"]) is clicked for real, and the camera gets there; in a strip that scrolls
 //              sideways, the item marked as the current one is in view
+//   screen     how much of the stage, from under the menu to its lower edge, the page's own cards and bars cover at each
+//              stop, place and room. Full-width strips at the bottom over a quarter of its height, on a wide screen, are
+//              a problem; over the targets in COVER is a warning. It measures page elements only: a large plain ground
+//              drawn in the 3D, or a card in front of the subject, is for you to see
 //   still      with no WebGL, and under reduced motion: no pinned height is left, a real picture shows, and every
 //              stop's words are on the page, and no loader is left showing
 // A warning: stills older than the scene, a flight that passes through a solid on its way, more triangles in one picture
@@ -24,6 +29,7 @@
 // A scene that draws nothing but one flat colour is a problem too. The sizes are visited side by side, each in its own
 // Chrome, and so are the two versions with no moving 3D.
 // Saves a picture of each stop, place and room to <out> (default <site>/check/tour) with one sheet per size: look at it.
+// result.json there also has the screen numbers of every view, under "cover". No tool can say whether a place looks real.
 // Exit 0 no problems; 1 problems; 2 bad arguments, no page or no browser.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -36,10 +42,13 @@ import { isMain } from './lib/cli.mjs';
 import { findChrome, launch, NO_BROWSER, sleep } from './lib/chrome.mjs';
 import { webglSpy, webglState } from './lib/webgl.mjs';
 
-export const PARTS = ['loader', 'walks', 'camera', 'buttons', 'still'];
+export const PARTS = ['loader', 'walks', 'camera', 'buttons', 'screen', 'still'];
 const SIZES = ['1440x900', '390x844'];
 const EACH = 8;              // points looked at along the ride, per stop
 const BUDGET = { wide: 1.5e6, phone: 6e5 };      // triangles in one picture, shadows and mirrors counted
+// Shares of the stage. `warn` leaves some room over the guide's targets (20% and 35%, a bar of 64 and 60px, a quarter of the height). One panel
+// down a side, up to `side` of the width, is a layout of its own: the rest of the stage is then what is judged.
+const COVER = { wide: { warn: .26, bar: 72 }, phone: { warn: .4, bar: 68 }, side: .34, strip: .27 };
 const ARRIVE = 40000;        // ms to walk to a room or fly to a place, before it counts as never getting there
 const HOOK = 'the page has no window.__tour when opened with ?tour: call exposeTour (engine/kit/place/hook.mjs) once the scene is made';
 
@@ -85,10 +94,28 @@ export function loaderProblems({ seen, named, left }) {
   if (!seen) return ['loader: nothing shows that the 3D is on its way: put the loader over the still (engine/kit/place/load.js)'];
   return [...(named ? [] : ['loader: the progress bar has no name: give it aria-labelledby or aria-label']), ...(left ? ['loader: it still shows after the 3D is ready: hide it then'] : [])];
 }
+// The screen numbers of every view at one size: { view: { covered, side, strip, height } }, shares from 0 to 1, strip and
+// height in px. `covered` is of what a side panel leaves.
+export function coverProblems(views, size, phone) {
+  const problems = [], warnings = [], limit = phone ? COVER.phone : COVER.wide, pc = v => `${Math.round(v * 100)}%`, all = Object.entries(views ?? {});
+  const worst = (list, of) => [...list].sort((a, b) => of(b[1]) - of(a[1])), named = list => `${list.slice(0, 4).map(([n]) => n).join(', ')}${list.length > 4 ? ` and ${list.length - 4} more` : ''}`;
+  const slab = phone ? [] : worst(all.filter(([, v]) => v.strip > v.height * COVER.strip), v => v.strip);
+  if (slab.length) problems.push(`screen (${size}): full-width strips at the bottom take ${pc(slab[0][1].strip / slab[0][1].height)} of the stage's height (${named(slab)}): run the 3D to the bottom of the screen, with one slim bar and a small card over it`);
+  const much = worst(all.filter(([, v]) => v.covered > limit.warn), v => v.covered);
+  if (much.length) warnings.push(`screen (${size}): cards and bars cover up to ${pc(much[0][1].covered)} of the 3D (${named(much)}); aim for about ${phone ? 35 : 20}%: a smaller card, and the rest behind a button`);
+  const thick = worst(all.filter(e => e[1].strip > limit.bar && !slab.includes(e)), v => v.strip);
+  if (thick.length) warnings.push(`screen (${size}): the bar at the bottom is ${thick[0][1].strip}px high (${named(thick)}): one slim bar, ${phone ? 60 : 64}px at most`);
+  const aside = worst(all.filter(([, v]) => v.side > COVER.side), v => v.side);
+  if (aside.length) warnings.push(`screen (${size}): the panel at the side takes ${pc(aside[0][1].side)} of the width (${named(aside)}): a third at most`);
+  return { problems, warnings };
+}
 export function stillList(stills) {
   return (Array.isArray(stills) ? stills : []).map(s => {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(s?.name ?? '')) throw new UsageError(`a still's name must be small letters, numbers and dashes: ${JSON.stringify(s?.name)}`);
-    return { width: 1600, height: 900, quality: 82, stop: 0, ...s };
+    const made = { ...(s.phone ? { width: 390, height: 844, scale: 2 } : { width: 1600, height: 900, scale: 1 }), quality: 82, stop: 0, ...s };
+    // pin.mjs takes a window of 1000 or more for a wide screen, whatever holds it.
+    if (s.phone && !(made.width < 1000)) throw new UsageError(`still ${s.name}: a phone's picture is under 1000 wide: give the canvas's width on a phone, and \`scale\` for a sharper file`);
+    return made;
   });
 }
 
@@ -152,6 +179,44 @@ const coveredControls = () => {
   for (const [p, left] of moved) p.scrollTo({ left, behavior: 'instant' });      // as the visitor would have it
   return out;
   function name(n) { const t = (n.getAttribute('aria-label') || n.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40); return `<${n.tagName.toLowerCase()}${n.className && typeof n.className === 'string' ? `.${n.className.trim().split(/\s+/)[0]}` : ''}>${t ? ` "${t}"` : ''}`; }
+};
+// How much of the stage the page covers. Points are looked at one by one, down through everything painted there until the
+// canvas: a ground that hides the 3D counts once however many elements are stacked, and so does a part the canvas leaves out.
+const coverFacts = () => {
+  const sec = document.querySelector('[data-signature]'), shown = e => e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  const canvas = [...sec.querySelectorAll('canvas')].filter(shown).sort((a, b) => b.offsetWidth * b.offsetHeight - a.offsetWidth * a.offsetHeight)[0]; if (!canvas) return null;
+  let stage = canvas.closest('.stage');
+  if (!stage) for (stage = canvas; stage.parentElement && stage.parentElement !== sec && stage.parentElement.offsetHeight <= innerHeight + 1; ) stage = stage.parentElement;
+  const every = document.createElement('style'); every.textContent = '*{pointer-events:auto!important}'; document.head.append(every);      // or what can't be clicked is not found
+  const alpha = c => { const m = c.match(/^rgba?\(([^)]+)\)|\/\s*([\d.]+%?)\s*\)$/); if (c === 'transparent') return 0; if (!m) return 1; if (m[2]) return parseFloat(m[2]) / (m[2].endsWith('%') ? 100 : 1); const p = m[1].split(/[\s,/]+/).filter(Boolean); return p.length > 3 ? parseFloat(p[3]) : 1; };
+  const hides = new Map(), ground = e => {
+    if (hides.has(e)) return hides.get(e);
+    const c = getComputedStyle(e); let o = 1; for (let p = e; p && p !== sec; p = p.parentElement) o *= +getComputedStyle(p).opacity;
+    let a = c.backgroundClip === 'text' ? 0 : alpha(c.backgroundColor);
+    if (/^(IMG|VIDEO|CANVAS)$/.test(e.tagName)) a = 1;
+    else if (c.backgroundClip !== 'text' && c.backgroundImage !== 'none') a = Math.max(a, /url\(/.test(c.backgroundImage) && /^(auto|cover|contain|100%)/.test(c.backgroundSize) ? 1 : Math.min(1, ...(c.backgroundImage.match(/rgba?\([^)]*\)/g) ?? ['transparent']).map(alpha)) * (c.backgroundRepeat === 'no-repeat' && c.backgroundSize !== 'auto' ? 0 : 1));
+    if (/blur/.test(c.backdropFilter) && a > .2) a = 1;
+    const is = a * o >= .5; hides.set(e, is); return is;
+  };
+  const menu = e => !sec.contains(e) && !e.contains(sec) && e.getBoundingClientRect().top <= 1 || !!e.closest('[data-nav], header');
+  // null: under the menu, so not part of the stage. Otherwise, is the 3D hidden here?
+  const at = (x, y) => { for (const e of document.elementsFromPoint(x, y)) { if (e === canvas) return false; if (ground(e)) return menu(e) ? null : true; } return true; };
+  try {
+    const r = stage.getBoundingClientRect(), x0 = Math.max(0, r.left), x1 = Math.min(innerWidth, r.right);
+    // A stage that ends halfway down, with the section going on below it, has given that part of the screen away.
+    const y1 = Math.min(innerHeight, Math.max(r.bottom, sec.getBoundingClientRect().bottom)); let y0 = Math.max(0, r.top);
+    if (x1 - x0 < 50 || y1 - y0 < 50) return null;
+    for (const mid = (x0 + x1) / 2; y0 < y1 - 50 && at(mid, y0 + 1) === null; ) y0 += 2;
+    const step = Math.max(4, Math.sqrt((x1 - x0) * (y1 - y0) / 9000)), nx = Math.round((x1 - x0) / step), ny = Math.round((y1 - y0) / step), X = i => x0 + (i + .5) * (x1 - x0) / nx;
+    const cols = Array.from({ length: nx }, (_, i) => Array.from({ length: ny }, (_, j) => at(X(i), y0 + (j + .5) * (y1 - y0) / ny)));
+    const share = list => { const on = list.flat().filter(v => v !== null); return on.length ? on.filter(Boolean).length / on.length : 0; };
+    // A panel down one side: whole columns, from an edge inwards.
+    let a = 0, b = nx; while (a < b && share(cols[a]) > .97) a++; while (b > a && share(cols[b - 1]) > .97) b--;
+    const side = (a + nx - b) / nx; if (b - a < 2) return { covered: 1, side: 0, strip: Math.round(y1 - y0), height: Math.round(y1 - y0) };
+    // Strips across the bottom of what is left: whole rows, from the edge up.
+    const line = Array.from({ length: 24 }, (_, i) => X(a) + (i + .5) * (X(b - 1) - X(a)) / 24); let top = y1; while (top - 2 > y0 && line.filter(x => at(x, top - 1)).length >= 23) top -= 2;
+    return { covered: Math.round(share(cols.slice(a, b)) * 1000) / 1000, side: Math.round(side * 1000) / 1000, strip: Math.round(y1 - top), height: Math.round(y1 - y0) };
+  } finally { every.remove(); }
 };
 const middleOf = selector => {
   const all = [...document.querySelectorAll(selector)], e = all.find(b => b.closest('[data-signature]') && !b.closest('[inert]') && b.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
@@ -229,7 +294,7 @@ export async function tour(target, { stills = false, only = PARTS, sizes = SIZES
   const specs = sizes.map(s => { const m = String(s).match(/^(\d+)x(\d+)$/); if (!m) throw new UsageError(`bad size "${s}" (use 1440x900)`); return { width: +m[1], height: +m[2], size: s }; });
   const bin = findChrome(chrome); if (!bin) throw new UsageError(NO_BROWSER);
   out ??= join(site, 'check', 'tour'); mkdirSync(out, { recursive: true });
-  const url = pathToFileURL(file).href, problems = [], warnings = [], notes = [], shots = {}, errors = new Map();
+  const url = pathToFileURL(file).href, problems = [], warnings = [], notes = [], shots = {}, cover = {}, errors = new Map();
   const P = s => { if (!problems.includes(s)) problems.push(s); }, W = s => { if (!warnings.includes(s)) warnings.push(s); };
   const open = (browser, { width, height, size }, o = {}) => openPage(browser, url + (o.plain ? '' : '?tour'), { width, height, mobile: phoneSize(width, height), reduced: false, settle: 300, label: size, errors, ...o });
   const markFile = join(out, 'stills.json'), mark = sceneMark(readFileSync(file, 'utf8'), site);
@@ -263,7 +328,7 @@ export async function tour(target, { stills = false, only = PARTS, sizes = SIZES
       if (!solids.length) P('camera: the tour gives no solids, so nothing can say whether the camera is inside something');
       else placeProblems(places, solids).forEach(P);
     }
-    if (only.includes('camera') || only.includes('buttons')) await Promise.all(specs.map(spec => withChrome(true, b => visit(b, spec, facts))));
+    if (['camera', 'buttons', 'screen'].some(p => only.includes(p))) await Promise.all(specs.map(spec => withChrome(true, b => visit(b, spec, facts))));
   }
   if (only.includes('still')) await noMotion();
   return finish();
@@ -272,7 +337,7 @@ export async function tour(target, { stills = false, only = PARTS, sizes = SIZES
     if (!list.length) { P('stills: the tour lists none (the `stills` of exposeTour)'); return; }
     mkdirSync(join(site, 'assets'), { recursive: true });
     const left = [...list], take = browser => async s => {
-      const page = await open(browser, { width: s.width, height: s.height, size: `still ${s.name}` });
+      const page = await open(browser, { width: s.width, height: s.height, size: `still ${s.name}` }, { mobile: !!s.phone || phoneSize(s.width, s.height), scale: s.scale });
       try {
         if (!await waitReady(page)) { P(`stills: ${s.name}: the 3D never got ready`); return; }
         await page.evaluate(`(${onlyCanvas})()`);
@@ -294,7 +359,8 @@ export async function tour(target, { stills = false, only = PARTS, sizes = SIZES
   }
 
   async function visit(browser, spec, { places, plans, solids, stops }) {
-    const page = await open(browser, spec, { before: webglSpy }), mine = shots[spec.size] = [], look = async name => { mine.push([name, await snap(page, join(out, `${spec.size}-${name}.webp`))]); };
+    const page = await open(browser, spec, { before: webglSpy }), mine = shots[spec.size] = [], views = cover[spec.size] = {};
+    const look = async name => { if (only.includes('screen')) { const c = await page.evaluate(`(${coverFacts})()`, 30000); if (c) views[name] = c; } mine.push([name, await snap(page, join(out, `${spec.size}-${name}.webp`))]); };
     const camera = only.includes('camera'), buttons = only.includes('buttons');
     const safe = (eye, when, room = .1) => { const what = camera && insideOf(solids, eye, room); if (what) P(`camera (${spec.size}): ${when} the camera is inside ${what} (${where(eye)})`); };
     let heavy = 0;
@@ -348,6 +414,12 @@ export async function tour(target, { stills = false, only = PARTS, sizes = SIZES
       }
       const w = weightWarning(heavy, spec.size, phoneSize(spec.width, spec.height)); if (w) W(w);
       notes.push(heavy ? `weight (${spec.size}): ${heavy.toLocaleString('en')} triangles at most in one picture` : `weight (${spec.size}): the page doesn't say how many triangles it draws (the \`weight\` of exposeTour)`);
+      const seen = Object.entries(views);
+      if (seen.length) {
+        const c = coverProblems(views, spec.size, phoneSize(spec.width, spec.height)); c.problems.forEach(P); c.warnings.forEach(W);
+        const pc = v => Math.round(v * 100), list = seen.map(([, v]) => v.covered), side = Math.max(...seen.map(([, v]) => v.side));
+        notes.push(`screen (${spec.size}): cards and bars cover ${pc(Math.min(...list))} to ${pc(Math.max(...list))}% of the 3D, the strip at the bottom is ${Math.max(...seen.map(([, v]) => v.strip))}px at most${side > .02 ? `, and a panel takes ${pc(side)}% of the width at the side` : ''}`);
+      }
       await sheet(browser, spec, mine);
     } finally { await page.close(); }
   }
@@ -381,14 +453,14 @@ export async function tour(target, { stills = false, only = PARTS, sizes = SIZES
   function finish() {
     for (const [msg, at] of errors) P(`script error (${[...at].join('; ')}): ${msg}`);
     notes.push('no speed is measured here: time the page on a real mid-range phone');
-    const r = { pass: !problems.length, problems, warnings, notes, out };
+    const r = { pass: !problems.length, problems, warnings, notes, cover, out };
     writeFileSync(join(out, 'result.json'), JSON.stringify(r, null, 1) + '\n');
     return r;
   }
 }
 
 async function cli(args) {
-  const usage = () => { console.error('usage: node engine/tools/tour.mjs <site> [--stills] [--only loader,walks,camera,buttons,still] [--sizes 1440x900,390x844] [--out dir]'); process.exit(2); };
+  const usage = () => { console.error('usage: node engine/tools/tour.mjs <site> [--stills] [--only loader,walks,camera,buttons,screen,still] [--sizes 1440x900,390x844] [--out dir]'); process.exit(2); };
   let bad = false;
   const value = n => { const i = args.indexOf(n); if (i < 0) return undefined; if (i === args.length - 1) { bad = true; return undefined; } return args.splice(i, 2)[1]; };
   const list = s => s?.split(',').map(x => x.trim()).filter(Boolean);

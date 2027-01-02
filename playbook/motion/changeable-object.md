@@ -6,7 +6,7 @@ It belongs to the **animated** and **cinematic** motion levels and is the page's
 
 **Every number here is a starting value,** from one build: a room that fills with furniture in three styles, with a bill beside it. It was not timed on a real phone.
 
-Related files: `modelled-object.md` for an object that opens to show its inside: its parts list, its light for metal (technique 6) and its stills (technique 9) all hold here. `realistic-3d-model.md` for surfaces, shadows and speed. `place-tour.md` for several rooms or a whole site. `../sections/09-product-showcase-and-commerce.md` for a product in ready-made variants with photographs of each. `../LESSONS.md` #14, #15, #28, #44, #47, #49.
+Related files: `modelled-object.md` for an object that opens to show its inside: its parts list, its light for metal (technique 6) and its stills (technique 9) all hold here. `realistic-3d-model.md` for surfaces, shadows and speed. `place-tour.md` for several rooms or a whole site. `../sections/09-product-showcase-and-commerce.md` for a product in ready-made variants with photographs of each. `../LESSONS.md` #14, #15, #28, #44, #47, #49, #50, #51.
 
 ## When to use / when not
 
@@ -97,6 +97,7 @@ const price = list.reduce((sum, p) => sum + p.price, fitting);
 - Start from a good answer, already chosen. An empty configurator is homework.
 - Say the result in words in a polite live region: "Oak fronts, 3.2 m, ₹…".
 - Drag turns the object and never changes it. Limit the turn so the camera stays out of walls.
+- **The object gets the screen** (`place-tour.md`, "The 3D gets the screen"). While it builds up, the words are on a small card. The choices may have a narrow panel at the side, up to a third of the width, or a small card that opens; never a strip across the bottom of a wide screen.
 - "Start again" puts everything back.
 - It all works with the keyboard and with no 3D.
 
@@ -144,13 +145,15 @@ Call `exposeTour` with the ride, the solids, and the named views as places. `tou
 The same rules, the same kit and the same faults as a tour (`place-tour.md`, "Loading"): the still and its words at once, real progress, nothing blocked (`LESSONS.md` #49). Here also:
 
 - **The choices, the list and the price work before the 3D does.** They are HTML and plain sums, so put them in a small script of their own, apart from the scene's file. What was chosen while waiting is what the object shows when it arrives.
+- The first still must be framed exactly as the first 3D frame, wide and phone, or the picture jumps: the phone's still has `phone: true`.
+- A visitor who saves data keeps the stills, and the choices and the price still work. A plain button may offer the 3D view.
 - Words for the wait come from the making of the thing: "Cutting the fronts", "Setting the stone". Each is shown while that part is really being built.
 
 **How it goes wrong:** a price list that can't be used until the model has come; an object that arrives in its first state and then jumps to the visitor's choice; a spinner where the object will be, with no picture of it.
 
 ## Phone
 
-- The object keeps the upper 55 to 60% of the screen while a choice is made.
+- The object keeps the upper 55 to 60% of the screen while a choice is made, and nearly all of it the rest of the time: the picker closes. `tour.mjs` may warn about the cover while a picker is open. Say so in the report; don't shrink the choices below 44px to please it.
 - `touch-action: pan-y` on the canvas; sliders are at least 44px tall and don't fight the page's scroll.
 - Time it on a real mid-range phone before showing a client (`LESSONS.md` #15). If that was not done, the report says so.
 
@@ -163,7 +166,7 @@ The same rules, the same kit and the same faults as a tour (`place-tour.md`, "Lo
 ## Checking it
 
 - Run through every combination with no browser (technique 1).
-- `node "$T/tour.mjs" "$S" --stills`, and look at the sheets.
+- `node "$T/tour.mjs" "$S" --stills`, and look at the sheets. Then the look step (`realistic-3d-model.md`, "The look step"): the object beside photographs of a real one, whole and close.
 - Change every control on the page itself. Read the price, the list, the plan and the form after each one. They must agree.
 - Make ten quick changes in a row, then one more. The object must match the last one.
 - Open a drawer, then change the size. Nothing is left hanging in the air.

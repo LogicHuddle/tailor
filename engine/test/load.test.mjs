@@ -18,11 +18,14 @@ const SCENE = `(() => {
   import(location.origin + '/kit/pin.mjs').then(({ pin }) => { start(pin); });
   function start(pin) {
     const parts = [], q = new URLSearchParams(location.search), section = document.querySelector('section');
-    window.__asked = []; window.ride = pin({ section, last: 2, wait: q.has('auto') ? .1 : 1e9, pace: .6, hold: +(q.get('hold') || 0), join: p => parts.push(p), onStop: (i, s) => window.__asked.push([i, !!s]),
-      create: async (canvas, { progress }) => { canvas.getContext('webgl2'); await progress(.25, 'Setting out the rooms'); await new Promise(r => setTimeout(r, 200)); await progress(.75); if (q.has('broken')) throw new Error('no such wall'); return { set() {}, frame() {}, resize() {} }; } });
+    window.__asked = []; window.ride = pin({ section, last: 2, wait: q.has('auto') ? .1 : 1e9, pace: .6, ...(q.has('hold') && { hold: +q.get('hold') }), onReady: () => { window.__ready = true; }, join: p => parts.push(p), onStop: (i, s) => window.__asked.push([i, !!s]),
+      create: async (canvas, { progress }) => { canvas.getContext('webgl2'); await progress(.25, 'Setting out the rooms'); await new Promise(r => setTimeout(r, q.has('long') ? 1500 : 200)); await progress(.75); if (q.has('broken')) throw new Error('no such wall'); return { set() {}, frame() {}, resize() {} }; } });
     let was = performance.now(); const loop = now => { const dt = Math.min(.05, (now - was) / 1000); was = now; for (const p of parts) p.read(); for (const p of parts) p.write(dt); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
   }
 })();`;
+// The line for the section's start, as load.js gives it.
+const LINE = readFileSync(join(KIT, 'load.js'), 'utf8').match(/^\/\/ {3}(\(s => .*currentScript\.parentNode\);)$/m)[1], OFFER = '<button id="offer" data-load-offer hidden>Load the 3D view</button>';
+const early = (attrs, src) => page(attrs).replace('<div class="stage">', `<script>${LINE}</script><div class="stage">`).replace('<li data-stop>', '<li data-stop class="on">').replace(/<script>[^]{0,9}\/\/ The loader[^]*?<\/script>/, () => `<script src="${src}"></script>`);
 const page = (attrs = `data-scene="scene.js" data-scene-bytes="${Buffer.byteLength(SCENE)}"`, extra = '') => `<!doctype html><html lang="en"><meta charset="utf-8"><title>t</title><style>
 body{margin:0} header{position:sticky;top:0;height:60px;background:#eee;z-index:2} .stage{height:600px} .live{height:3000px} .live .stage{position:sticky;top:60px;height:540px;overflow:hidden}
 .live [data-stop]{position:absolute;top:100px;visibility:hidden} .live .on{visibility:visible} canvas{display:none} .live canvas{display:block;position:absolute;inset:0} [data-load][hidden]{display:none} [data-load]{position:absolute;bottom:0} #end{height:2000px}</style>
@@ -30,14 +33,18 @@ body{margin:0} header{position:sticky;top:0;height:60px;background:#eee;z-index:
 <div data-load hidden><p id="lt" data-load-text data-build="Building">Bringing in the 3D view</p><div role="progressbar" aria-labelledby="lt" aria-valuemin="0" aria-valuemax="100"></div><span data-load-number></span></div></div></section><p id="end">${extra}<input></p><script>${readFileSync(join(KIT, 'load.js'), 'utf8')}</script></html>`;
 // Every state the loader went through, one line a change.
 const WATCH = `() => { const log = window.__log = []; const look = () => { const b = document.querySelector('[role=progressbar]'); if (b) { const s = JSON.stringify([!!b.checkVisibility() && b.closest('[data-load]').getBoundingClientRect().height > 0, b.getAttribute('aria-valuenow'), document.querySelector('[data-load-text]').textContent, document.querySelector('section').className, document.querySelector('.on')?.textContent.trim().slice(0, 3) ?? null]); if (log.at(-1) !== s) log.push(s); } requestAnimationFrame(look); }; look(); }`;
-const asked = []; let server, base, browser, flat;
+const asked = [], cut = []; let server, base, browser, flat;
 before(async () => {
   if (slow.skip) return;
   server = createServer(async (q, s) => {
     const path = new URL(q.url, 'http://x').pathname; asked.push(path);
     if (path.startsWith('/kit/')) return s.writeHead(200, { 'content-type': 'text/javascript' }).end(readFileSync(join(KIT, path.slice(5))));
     if (path === '/scene.js') { const b = gzipSync(SCENE, { level: 6 }); s.writeHead(200, { 'content-type': 'text/javascript', 'content-encoding': 'gzip' }); for (let i = 0; i < 8; i++) { s.write(b.subarray(b.length * i / 8 | 0, b.length * (i + 1) / 8 | 0)); await sleep(60); } return s.end(); }
-    const made = { '/': page(), '/always': page('data-scene="scene.js" data-scene-always'), '/nosize': page('data-scene="scene.js"'), '/gone': page('data-scene="gone.js" data-scene-bytes="9"') }[path];
+    if (path === '/drip.js') { s.on('close', () => { if (!s.writableFinished) cut.push(path); }); s.writeHead(200, { 'content-type': 'text/javascript' }); while (!s.destroyed && !s.writableEnded) { s.write(' '.repeat(2000)); await sleep(50); } return; }
+    if (path === '/late.js') { await sleep(500); return s.writeHead(404).end('no'); }
+    if (path === '/load.js') { await sleep(600); return s.writeHead(200, { 'content-type': 'text/javascript' }).end(readFileSync(join(KIT, 'load.js'))); }
+    const sized = `data-scene="scene.js" data-scene-bytes="${Buffer.byteLength(SCENE)}"`;
+    const made = { '/drip': page('data-scene="drip.js" data-scene-bytes="9000000"'), '/late': page('data-scene="late.js"'), '/held': page(`${sized} data-hold="1"`), '/offer': page(sized, OFFER), '/early': early(sized, 'load.js'), '/early-gone': early(sized, 'gone.js'), '/early-always': early(`${sized} data-scene-always`, 'load.js'), '/': page(), '/always': page('data-scene="scene.js" data-scene-always'), '/nosize': page('data-scene="scene.js"'), '/gone': page('data-scene="gone.js" data-scene-bytes="9"') }[path];
     if (made) s.writeHead(200, { 'content-type': 'text/html' }).end(made); else s.writeHead(404).end('no');
   });
   await new Promise(r => server.listen(0, '127.0.0.1', r)); base = `http://127.0.0.1:${server.address().port}`;
@@ -45,8 +52,8 @@ before(async () => {
 });
 after(async () => { await browser?.close(); await flat?.close(); server?.closeAllConnections(); server?.close(); rmSync(dir, { recursive: true, force: true }); });
 
-async function open(url, { b = browser, reduced = false, until } = {}) {
-  const p = await openPage(b, url, { width: 800, height: 600, reduced, settle: 0, errors: new Map(), label: 'x', before: WATCH });
+async function open(url, { b = browser, reduced = false, save = false, until } = {}) {
+  const p = await openPage(b, url, { width: 800, height: 600, reduced, settle: 0, errors: new Map(), label: 'x', before: save ? `() => { Object.defineProperty(navigator, 'connection', { value: { saveData: true } }); (${WATCH})(); }` : WATCH });
   for (let i = 0; until && i < 200; i++) { if (await p.evaluate(until)) break; await sleep(50); }
   return p;
 }
@@ -95,4 +102,46 @@ test('pressing a control stops a ride that plays by itself, and it never starts 
   await p.evaluate(`document.querySelector('#other').click()`); assert.equal(await p.evaluate('ride.playing'), false); const at = await p.evaluate('ride.pos'); await sleep(600);
   assert.equal(await p.evaluate('ride.playing'), false); assert.ok(Math.abs(await p.evaluate('ride.pos') - at) < .05, 'it stays where it was');
   await p.evaluate(`document.querySelector('[data-play]').click()`); assert.ok(await p.evaluate('ride.playing'), 'its own button still works'); await p.evaluate(`document.querySelector('input').focus({ preventScroll: true })`); assert.equal(await p.evaluate('ride.playing'), false); await p.close();
+});
+const cls = `document.querySelector('section').className`, tall = `document.querySelector('section').offsetHeight`;
+test('a failed download leaves a visitor at the first stop where they are, and takes one further down to their words', slow, async () => {
+  for (const [y, stays] of [[80, true], [2300, false]]) {
+    const p = await open(`${base}/late`); await p.evaluate(`scrollTo({ top: ${y}, behavior: 'instant' })`); assert.match(await p.evaluate(cls), /live/);
+    for (let i = 0; i < 100 && /live/.test(await p.evaluate(cls)); i++) await sleep(50);
+    assert.doesNotMatch(await p.evaluate(cls), /live/); await sleep(100);
+    if (stays) assert.equal(await p.evaluate('scrollY'), y); else { const top = await p.evaluate(`document.querySelectorAll('[data-stop]')[2].getBoundingClientRect().top`); assert.ok(Math.abs(top) < 3, `the third stop is at ${top}`); }
+    await p.close();
+  }
+});
+test('when the scene goes off the download stops', slow, async () => {
+  const p = await open(`${base}/drip`, { until: `document.querySelector('[role=progressbar]').hasAttribute('aria-valuenow')` }); assert.deepEqual(cut, []);
+  await p.evaluate(`document.querySelector('section').classList.remove('live')`);
+  for (let i = 0; i < 60 && !cut.length; i++) await sleep(50);
+  assert.deepEqual(cut, ['/drip.js']); await sleep(200); assert.equal(asked.filter(x => x === '/drip.js').length, 1, 'and is not asked for again'); await p.close();
+});
+test('when live goes while the scene is made: no word stays shut, and the scene is dropped', slow, async () => {
+  const p = await open(`${base}/?long`, { until: `document.querySelectorAll('[inert]').length > 0` }); assert.ok(await p.evaluate(`document.querySelectorAll('[inert]').length`) > 0);
+  await p.evaluate(`document.querySelector('section').classList.remove('live')`); await sleep(100); assert.equal(await p.evaluate(`document.querySelectorAll('[inert]').length`), 0);
+  await sleep(2000); assert.deepEqual(await p.evaluate(`[${cls}, ride.scene, !!window.__ready, document.querySelectorAll('[inert]').length]`), ['', null, false, 0]); await p.close();
+});
+test('the hold is counted while the scene comes, and pin reads the same one', slow, async () => {
+  const p = await open(`${base}/held?long`); await p.evaluate(`scrollTo({ top: 1500, behavior: 'instant' })`); await sleep(100);
+  assert.equal(await p.evaluate('window.ride?.scene ?? null'), null, 'still loading'); assert.equal(await p.evaluate(`document.querySelector('.on').textContent.trim()`), 'Three');
+  for (let i = 0; i < 200 && !await p.evaluate(READY); i++) await sleep(50);
+  await p.evaluate('ride.go(2)'); await sleep(100); const y = await p.evaluate('scrollY'); assert.ok(Math.abs(y - 1921) < 3, `the last stop is at ${y}`); await p.close();
+});
+test('a visitor who saves data: the stills, nothing fetched, and the 3D when they ask for it', slow, async () => {
+  asked.length = 0; const p = await open(`${base}/offer`, { save: true }); await sleep(400);
+  assert.ok(!asked.includes('/scene.js')); assert.deepEqual(await p.evaluate(`[${cls}, document.querySelector('#offer').hidden, document.querySelector('[data-load]').hidden]`), ['', false, true]);
+  await p.evaluate(`document.querySelector('#offer').click()`); for (let i = 0; i < 200 && !await p.evaluate(READY); i++) await sleep(50);
+  assert.ok(await p.evaluate(READY)); assert.ok(asked.includes('/scene.js')); assert.equal(await p.evaluate(`document.querySelector('#offer').hidden`), true); await p.close();
+  const a = await open(`${base}/always`, { save: true, until: READY }); assert.ok(await a.evaluate(READY), 'a file that comes anyway is shown'); await a.close();
+  for (const o of [{}, { save: true, reduced: true }, { save: true, b: flat }]) { const q = await open(`${base}/offer`, o); await sleep(200); assert.equal(await q.evaluate(`document.querySelector('#offer').hidden`), true); await q.close(); }
+});
+test('the line at the start of the section: tall from the first, and never tall where no 3D will run', slow, async () => {
+  const p = await open(`${base}/early`, { until: READY }); assert.ok(await p.evaluate(READY)); assert.ok((await log(p)).every(x => /live/.test(x.state) && x.stop === 'One'), JSON.stringify(await log(p))); await p.close();
+  const states = async (path, o) => { const q = await open(`${base}${path}`, o); await sleep(200); const out = [(await log(q)).some(x => /live/.test(x.state)), await q.evaluate(cls), await q.evaluate(tall) < 1000]; await q.close(); return out; };
+  for (const o of [{ reduced: true }, { b: flat }, { save: true }]) assert.deepEqual(await states('/early', o), [false, '', true]);
+  assert.deepEqual((await states('/early-gone', {})).slice(1), ['', true], 'the loader itself never came');
+  const a = await open(`${base}/early-always`, { save: true, until: READY }); assert.ok(await a.evaluate(READY)); assert.ok((await log(a)).every(x => /live/.test(x.state))); await a.close();
 });

@@ -6,7 +6,7 @@ It belongs to the **animated** and **cinematic** motion levels and is the page's
 
 **Every number here is a starting value,** from two builds: a campus of homes, and one room that fills with furniture. Neither was timed on a real phone. Write the value you end on in `plan.md`.
 
-Related files: `realistic-3d-model.md` is how to make it look real. **Read all of it before modelling**; nothing in it is repeated here. `3d-and-webgl.md` (whether to use 3D, accessibility, clean-up). `changeable-object.md` (a room or object the visitor builds up or changes). `pinned-scenes-and-scroll-stories.md` (the pin). `../LESSONS.md` #15, #25, #43, #46, #47, #48, #49. `../sections/21-loader-and-preloader.md` for the look of the loader. The code is in `engine/kit/place/`; its `README.md` says what each file does.
+Related files: `realistic-3d-model.md` is how to make it look real. **Read all of it before modelling**; nothing in it is repeated here. `3d-and-webgl.md` (whether to use 3D, accessibility, clean-up). `changeable-object.md` (a room or object the visitor builds up or changes). `pinned-scenes-and-scroll-stories.md` (the pin). `../LESSONS.md` #15, #25, #43, #46, #47, #48, #49, #50, #51. `../sections/21-loader-and-preloader.md` for the look of the loader. The code is in `engine/kit/place/`; its `README.md` says what each file does.
 
 ## When to use / when not
 
@@ -57,7 +57,7 @@ Related files: `realistic-3d-model.md` is how to make it look real. **Read all o
 - To go indoors, use the door. Or lift the roof off and come down, once, as the ride's turn.
 - One strong moment, with quiet before it (`MOTION.md` principle 18). Usually it is the first step out to the view.
 - The ride plays by itself after a few seconds and gives way at the first touch. Play and scroll move along one path, so taking over never jumps (`pin`).
-- The words are one card a stop: a heading and a sentence or two, off the subject. Never a column of text over the scene.
+- The words are one card a stop: a heading and a sentence or two, off the subject. Never a column of text over the scene ("The 3D gets the screen" below).
 
 **Starting values:** 0.9 to 1.2 screens of scroll a stop. Playing: 6 s a stop, the last quarter of it still, for reading. Lens 36 to 46° from above, 56 to 64° at eye height outdoors, 64 to 70° in rooms. Follow the scroll at a rate of 4.5 a second.
 
@@ -153,6 +153,21 @@ Related files: `realistic-3d-model.md` is how to make it look real. **Read all o
 - Call `exposeTour` once the scene is ready. Without it `tour.mjs` can check nothing.
 - **Reuse the machinery, never the look** (`LESSONS.md` #1). Two tours with the same camera path, card in the same corner and row of pills along the bottom are one template.
 
+## The 3D gets the screen
+
+People came to see the place. Every panel laid over it, or beside it, takes some of it away (`LESSONS.md` #50).
+
+- The 3D runs the full width, from under the menu to the bottom edge of the screen. No solid panel, band or block takes a share of its height.
+- **At most one slim bar** across the bottom: 64px high or less, 60px on a phone.
+- **One compact card** holds the words and the controls of this moment, and is only as big as what is in it. The rest (the plan, the hours, the layers) waits behind a small button.
+- **Together they cover about 20% of the stage at 1440x900 and 35% at 390x844.** `tour.mjs` measures it in every view.
+- Aim the camera for the card: what the stop is about stays clear of it, wide and phone. When a panel goes, aim again. The picture is now taller, and a large stretch of road, lawn, cut earth or plain colour in the space you won is the same fault in 3D. The tool can't see that one; you can.
+- A feature that was in a panel is still there, and still reached with the keyboard.
+- **A narrow panel down one side is a good layout when the visitor works through many controls and needs to see them together:** a day's timetable with a map, a guest count with its set-ups, a price that builds up. Up to about 30% of the width, a third for an object being made to order, on wide screens only. The card and bar limits then count for the rest of the stage.
+
+**Phone:** the card is at the bottom, above the bar, or at the top when the subject is low in the picture. Three lines of text at most.
+**Without the 3D:** none of this applies. Words and stills go one under another.
+
 ## Loading
 
 The scene's file is large and the build takes seconds, so a visitor meets the page before the tour. That wait is part of the design (`LESSONS.md` #49).
@@ -161,19 +176,21 @@ The scene's file is large and the build takes seconds, so a visitor meets the pa
 - The best still, full size, from the first paint, with the first stop's words and the main action on it. All of it works at once: reading, links, the form, scrolling on.
 - Over it, small and plain, that something is coming: one line in words a visitor understands ("Opening the grounds", not "Loading assets") and a bar. Style it from the subject, in the page's own type and colour, and keep it out of the way of the words.
 - **Real progress only:** how much of the file has come, then how much of the scene is built. Where the length isn't known, show the stage in words and a bar that says "working", with no number.
-- When the 3D is ready the loader goes and the still fades into the same view, so nothing jumps: the first still is taken from stop 0.
+- When the 3D is ready the loader goes and the still fades into the same view, so nothing jumps. The first still must be framed exactly as the first 3D frame, wide and phone, or the picture jumps: two stills from stop 0, each in the shape of the canvas at that size, the phone's with `phone: true`.
 - Controls that need the 3D appear then, and not before.
 
 `engine/kit/place/load.js` does all of this except the look; its `README.md`, "Loading", has the steps.
 
 **Phone:** the same, clear of the address bar and the thumb. A large file is the visitor's data: keep it small ("Phone" below).
+**Saving data:** a visitor who saves data keeps the stills and nothing is fetched. A plain button may offer it: "Load the 3D view".
 **Reduced motion, no WebGL, or a failure:** no loader and no download. The stills are the page.
 
 **How it goes wrong:**
 - Nothing shows, the still doesn't move, and the visitor thinks it is a picture and leaves.
 - A black screen or a full-page curtain over words that were ready.
 - A percentage that runs on a timer, or reaches 100 and waits.
-- The page is short until the 3D comes, then grows under someone who is reading.
+- The page is short until the 3D comes, then grows under someone who is reading. One line at the start of the section prevents it (kit `README.md`, "Loading").
+- The download fails and the page moves a visitor who was still at the top.
 - Buttons that are there and do nothing.
 - A loader left on the screen when the file never comes.
 - The build runs in one piece: the bar freezes and links don't answer.
@@ -197,8 +214,9 @@ Both get the same page: **no pinned height, and real stills of this scene, with 
 
 ## Checking it
 
-- `node "$T/tour.mjs" "$S" --stills`, then again after each fix. It walks every path against the walls and the furniture, drags every view to its limits, presses every place and room button, looks for covered controls and for a current item scrolled out of sight, checks that a loader shows before the 3D is ready, counts triangles against the budget, and reads the page with no 3D and under reduced motion. It fails on any fault.
+- `node "$T/tour.mjs" "$S" --stills`, then again after each fix. It walks every path against the walls and the furniture, drags every view to its limits, presses every place and room button, looks for covered controls and for a current item scrolled out of sight, checks that a loader shows before the 3D is ready, counts triangles against the budget, measures how much of the 3D the page covers, and reads the page with no 3D and under reduced motion. It fails on any fault.
 - **Look at its sheets,** each place and room, wide and phone. It can't tell you that a room looks fake. Fix what does, and look again.
+- **Then do the look step** (`realistic-3d-model.md`, "The look step"): the first view and the two closest, beside photographs. The tour isn't done without it.
 - `check.mjs` measures the page on its fallback, then says whether the 3D drew.
 - Run the flicker test (`realistic-3d-model.md` technique 16) on the ride.
 - Click through it as a visitor: choose, price, form.
@@ -215,6 +233,8 @@ Both get the same page: **no pinned height, and real stills of this scene, with 
 - Nothing moves once the camera stops: no leaves, no water, no cloth.
 - Every place shown from the same height and distance.
 - Two rows of pills, a slider, a plan and a card of text over one picture.
+- A panel across the bottom third of the screen, with the place squeezed above it.
+- A well-known building in one clean, bright colour, with its carving left off.
 - Controls that do nothing on a phone.
 - The price list knows nothing of the room just visited.
 - A view from the window that the real place won't have, and no word about it.
