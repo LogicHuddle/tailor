@@ -10,7 +10,7 @@ See finished sites at [madewithtailor.com](https://madewithtailor.com/).
 
 | Command | What it does |
 |---|---|
-| `/madewithtailor:design <name, link or idea>` | Makes one design and builds it as a draft, in about 15 minutes. It asks nothing |
+| `/madewithtailor:design <name, link or idea>` | Makes one design and builds it as a draft, in about 15 minutes (about 50 for a 3D place). It asks nothing |
 | `/madewithtailor:studio <name, link or idea>` | The full process, in one and a half to two hours: three designs to pick from, then build, reviews and polish. It can also finish a draft |
 | `/madewithtailor:choices <name, link or idea>` | Shows three designs and builds nothing |
 | `/madewithtailor:batch <list.md>` | Makes design choices for every business on a list |

@@ -7,14 +7,18 @@
 //
 // A model stands on y = 0, in metres. Its picture is taken from `around` sides and two heights, with the slope of every
 // point as well as its colour, so a picture takes the light, the hour and the shadow side like the real one. Add the group
-// to the scene itself: it must not be moved or turned.
+// to the scene itself: it must not be moved or turned. The back of a two-sided leaf is turned to the viewer, unless its
+// corners carry normals of their own (a crown lit as one ball): those are kept, or half the crown goes black. It is worked
+// out from the shape; geometry.userData.ownNormals, true or false, settles it by hand.
 import * as THREE from 'three';
-import { RAD, TAU } from './maths.mjs';
+import { RAD, TAU, ownNormals } from './maths.mjs';
 
 const RISES = [6, 48];
 const FLAT = 'varying vec2 v; varying vec3 m; void main(){ v = uv; m = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }';
-const SLOPE = 'varying vec2 v; varying vec3 m; uniform sampler2D t; uniform float cut; void main(){ if (texture2D(t, v).a < cut) discard; gl_FragColor = vec4(normalize(m * (gl_FrontFacing ? 1. : -1.)) * .5 + .5, 1.); }';
+const SLOPE = 'varying vec2 v; varying vec3 m; uniform sampler2D t; uniform float cut, own; void main(){ if (texture2D(t, v).a < cut) discard; gl_FragColor = vec4(normalize(m * (gl_FrontFacing || own > .5 ? 1. : -1.)) * .5 + .5, 1.); }';
 const each = (model, f) => model.traverse(o => { if (o.isMesh) { if (Array.isArray(o.material)) throw new Error('a model for a picture has one material a mesh'); f(o); } });
+
+const spread = a => { const out = new Float32Array(a.count * 3); for (let i = 0; i < a.count; i++) { out[i * 3] = a.getX(i); out[i * 3 + 1] = a.getY(i); out[i * 3 + 2] = a.getZ(i); } return out; };
 
 // Pictures of one model on one sheet: { colour, slope, tall, half }. Columns go round it, rows are the heights.
 export function picture(renderer, model, { around = 8, size = 256 } = {}) {
@@ -26,14 +30,15 @@ export function picture(renderer, model, { around = 8, size = 256 } = {}) {
   each(copy, o => {
     const s = o.material; if (flat.has(s)) return;
     const cut = s.alphaTest || (s.transparent && s.map ? .5 : 0), a = new THREE.MeshBasicMaterial({ color: s.color ?? 0xffffff, map: s.map ?? null, alphaMap: s.alphaMap ?? null, alphaTest: cut, vertexColors: s.vertexColors, side: s.side, toneMapped: false, fog: false });
-    const b = new THREE.ShaderMaterial({ uniforms: { t: { value: s.alphaMap ?? s.map ?? white }, cut: { value: cut } }, vertexShader: FLAT, fragmentShader: SLOPE, side: s.side }); flat.set(s, a); bump.set(s, b); made.push(a, b);
+    const b = [0, 1].map(own => new THREE.ShaderMaterial({ uniforms: { t: { value: s.alphaMap ?? s.map ?? white }, cut: { value: cut }, own: { value: own } }, vertexShader: FLAT, fragmentShader: SLOPE, side: s.side })); flat.set(s, a); bump.set(s, b); made.push(a, ...b);
   });
   scene.add(copy);
   const was = { target: renderer.getRenderTarget(), colour: renderer.getClearColor(new THREE.Color()), alpha: renderer.getClearAlpha(), auto: renderer.autoClear, shadow: renderer.shadowMap.enabled };
   renderer.shadowMap.enabled = false; renderer.autoClear = false; renderer.setClearColor(0, 0);
   const own = new Map(); each(copy, o => own.set(o, o.material));
+  const keeps = g => g.userData.ownNormals ?? (!!g.attributes.normal && ownNormals(spread(g.attributes.position), spread(g.attributes.normal), g.index?.array));
   for (const [t, by] of [[colour, flat], [slope, bump]]) {
-    for (const [o, s] of own) o.material = by.get(s);
+    for (const [o, s] of own) o.material = by === flat ? by.get(s) : by.get(s)[+(s.side === THREE.DoubleSide && keeps(o.geometry))];
     t.scissorTest = false; t.viewport.set(0, 0, t.width, t.height); renderer.setRenderTarget(t); renderer.clear();
     RISES.forEach((rise, row) => { for (let i = 0; i < around; i++) {
       const a = i / around * TAU, e = rise * RAD; cam.position.set(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)).multiplyScalar(half * 4); cam.position.y += tall / 2; cam.lookAt(0, tall / 2, 0);

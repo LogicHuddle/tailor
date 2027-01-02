@@ -5,9 +5,18 @@
 //   view.set({ exposure: 1.1, glow: .2, shade: 1, radius: .8, vignette: .25 });
 //   view.set({ focus: 4, lens: 9, most: 7 });   // optional lens blur: metres to what is sharp, strength and the most, in pixels
 //   view.shadows();              // shadows are drawn again only when asked: light, or something that casts one, moved
-//   view.draw(scene, camera);    // then view.pace(milliseconds since the last frame)
+//   view.pace(milliseconds since the last frame);   view.draw(scene, camera);
+//
+// rest: true draws only when the picture changed (rest.mjs). It sees for itself: the camera, set(), shadows(), a new size,
+// a lower quality, pictures from three.js's loaders, a press. Tell it the rest:
+//   view.ask();  view.ask(.8);   // something in the scene changed: draw once, or for .8 s while it moves
+//   view.moves(waterInSight);    // what moves by itself: about 30 draws a second. view.asleep: nobody has touched the page
+//                                // for `tires` (45) seconds, so hold its clock
+//   if (!view.due(camera)) return;       // before mirrors and other costly work; draw() asks it too
+// Without rest: true every frame is drawn, as a scene that never calls ask() needs.
 import * as THREE from 'three';
 import { clamp } from './maths.mjs';
+import { makeRest } from './rest.mjs';
 
 const FLAT = 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }';
 const HEAD = `varying vec2 v;
@@ -75,7 +84,7 @@ const LAST = `${HEAD} ${BLURRY}
 
 const NAMES = { exposure: 'uExposure', glow: 'uGlow', cut: 'uCut', shade: 'uShade', radius: 'uRadius', vignette: 'uVignette', contrast: 'uContrast', grain: 'uGrain', focus: 'uFocus', lens: 'uLens', most: 'uMost' };
 
-export function makeView(canvas, { phone = false, least = 1, onSlow = () => {}, ...look } = {}) {
+export function makeView(canvas, { phone = false, least = 1, onSlow = () => {}, rest: resting = false, tires = 45, ...look } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   renderer.debug.checkShaderErrors = /[?&](debug|tour)\b/.test(location.search);
   renderer.info.autoReset = false;      // counted by the picture, not by each pass
@@ -95,13 +104,20 @@ export function makeView(canvas, { phone = false, least = 1, onSlow = () => {}, 
   const run = (m, t) => { quad.material = m; renderer.setRenderTarget(t); renderer.render(quad, camera); };
   const blur = (from, mid, to, k) => { u.tFrom.value = from.texture; u.uStep.value.set(k / mid.width, 0); run(mBlur, mid); u.tFrom.value = mid.texture; u.uStep.value.set(0, k / mid.height); run(mBlur, to); };
 
+  const rest = makeRest({ tires }), loads = THREE.DefaultLoadingManager, loaded = loads.itemEnd;
+  const itemEnd = loads.itemEnd = url => { loaded(url); rest.ask(.5); };
+  const back = () => rest.ask(1); canvas.addEventListener('webglcontextrestored', back);
+  // The camera as numbers of one scale: a move counts from a tenth of a pixel for what is nearest.
+  const eye = cam => { cam.updateMatrixWorld(); const m = [...cam.matrixWorld.elements], k = 5 * (cam.near || 1); for (const i of [12, 13, 14]) m[i] /= k; return m.concat(cam.projectionMatrix.elements); };
+  let shown = {}; const looks = () => Object.values(NAMES).some(n => { const a = shown[n], b = u[n].value; return !(Math.abs(a - b) <= 5e-4 * Math.max(.01, Math.abs(a))); });
+  const due = cam => { if (!resting) return true; if (looks()) rest.ask(); return rest.due(eye(cam)); };
   let W = 1, H = 1, slow = 0, step = 0, count = { calls: 0, triangles: 0 };
   const wide = () => canvas.clientWidth || innerWidth, high = () => canvas.clientHeight || innerHeight;
   // Sharp first: near 2 pixels to 1, with a cap on the whole picture so a large screen stays quick.
   let ratio = Math.min(Math.max(least, devicePixelRatio || 1), 2, Math.max(1, Math.sqrt((phone ? 1.6e6 : 3e6) / (wide() * high()))));
   const floor = Math.min(ratio, 1.25);
   function resize() {
-    W = wide(); H = high(); renderer.setPixelRatio(ratio); renderer.setSize(W, H, false);
+    W = wide(); H = high(); rest.ask(); renderer.setPixelRatio(ratio); renderer.setSize(W, H, false);
     const w = Math.round(W * ratio), h = Math.round(H * ratio), size = (t, k) => t.setSize(Math.ceil(w / k), Math.ceil(h / k));
     main.setSize(w, h); size(shade, 2); size(a1, 4); size(a2, 4); size(a3, 4); size(b1, 8); size(b2, 8); size(h1, 2); size(h2, 2);
     u.uPixel.value.set(1 / shade.width, 1 / shade.height); u.uAspect.value = W / H;
@@ -111,9 +127,12 @@ export function makeView(canvas, { phone = false, least = 1, onSlow = () => {}, 
   return {
     renderer, set, resize, get width() { return W; }, get height() { return H; },
     // Everything drawn for the last frame: shadows, and mirrors drawn before draw(), as well as the scene.
-    get info() { return { ratio, step, slow, ...count }; },
-    shadows() { renderer.shadowMap.needsUpdate = true; },
+    get info() { return { ratio, step, slow, ...count, draws: rest.draws, moving: resting && rest.moving }; },
+    ask: rest.ask, moves: rest.moves, due, get asleep() { return resting && rest.asleep; },
+    shadows() { renderer.shadowMap.needsUpdate = true; rest.ask(); },
+    // False when there was nothing new to draw.
     draw(scene, cam) {
+      if (!due(cam)) return false;
       u.uBack.value.copy(cam.projectionMatrixInverse); u.uScale.value = cam.projectionMatrix.elements[5] / 2; u.uSeed.value = (u.uSeed.value + .61) % 10;
       renderer.setRenderTarget(main); renderer.clear(); renderer.render(scene, cam);
       const light = step > 0 ? 0 : u.uShade.value;
@@ -124,14 +143,17 @@ export function makeView(canvas, { phone = false, least = 1, onSlow = () => {}, 
       if (soft) { run(mHalf, h1); u.tFrom.value = h1.texture; u.uStep.value.set(1 / main.width, 1 / main.height); run(mSoft, h2); }
       const asked = u.uShade.value; u.uShade.value = light; run(mLast, null); u.uShade.value = asked; u.uMost.value = most; u.uLens.value = lens;
       const { calls, triangles } = renderer.info.render; count = { calls, triangles }; renderer.info.reset();
+      for (const n of Object.values(NAMES)) shown[n] = u[n].value;
+      rest.drew(); return true;
     },
-    // Act on a run of slow frames, never on one. Corner shade and lens blur go first, then size, never below what stays sharp.
+    // Act on a run of slow frames, never on one, and only on frames that had a picture to draw. Corner shade and lens blur go first, then size, never below what stays sharp.
     pace(ms) {
+      if (resting && !rest.worked) return;
       slow = ms > 34 && ms < 400 ? slow + 1 : Math.max(0, slow - 2);
       if (slow <= 50) return;
-      slow = 0; step++; onSlow(step);
+      slow = 0; step++; rest.ask(); onSlow(step);
       if (step > 1 && ratio > floor) { ratio = clamp(ratio - .25, floor, 2); resize(); }
     },
-    dispose() { for (const t of [main, shade, a1, a2, a3, b1, b2, h1, h2]) t.dispose(); for (const m of [mShade, mBright, mBlur, mLast, mHalf, mSoft]) m.dispose(); quad.geometry.dispose(); renderer.dispose(); },
+    dispose() { rest.dispose(); canvas.removeEventListener('webglcontextrestored', back); if (loads.itemEnd === itemEnd) loads.itemEnd = loaded; for (const t of [main, shade, a1, a2, a3, b1, b2, h1, h2]) t.dispose(); for (const m of [mShade, mBright, mBlur, mLast, mHalf, mSoft]) m.dispose(); quad.geometry.dispose(); renderer.dispose(); },
   };
 }

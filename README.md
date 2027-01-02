@@ -60,7 +60,7 @@ Then restart Claude Code. [Other ways to install, update or remove Tailor](docs/
 
 **1. Open Claude Code** in the folder where you want your sites.
 
-**2. Get a first design** in about 15 minutes, or 20 to 25 when Tailor builds it in 3D. It asks you nothing:
+**2. Get a first design** in about 15 minutes. An object built in 3D takes 20 to 25, and a 3D place to walk round about 50. It asks you nothing:
 
 ```
 /tailor:design https://your-business.com
@@ -140,7 +140,7 @@ All the words go in separate content files, so you can edit them without touchin
 
 | Command | Use it to | Time |
 |---|---|---|
-| `/tailor:design` | Get one design, built, as a first look | About 15 minutes |
+| `/tailor:design` | Get one design, built, as a first look | About 15 minutes; about 50 for a 3D place |
 | `/tailor:studio` | Finish a design you like, or start with three to choose from | About 2 hours |
 | `/tailor:design --restyle` | Copy a finished site into [another style](docs/commands.md#try-a-finished-site-in-another-style) | |
 | `/tailor:choices` | See three designs with nothing built | |

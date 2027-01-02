@@ -150,7 +150,8 @@ Related files: `realistic-3d-model.md` is how to make it look real. **Read all o
 - three.js and esbuild are installed in the site's own `source/`, never in Tailor: `npm install three esbuild` there. Bundle to `assets/scene.js`. The loader brings it ("Loading" below), not a script tag. Keep the licence notices, and the source with a short README on how to change it. Leave `node_modules` out of what is handed over.
 - If the library can't be fetched, say so and build the page with what can be drawn well. Never ship a weaker 3D in silence.
 - The signature section carries `data-signature`, and each stop's card `data-stop`.
-- Call `exposeTour` once the scene is ready. Without it `tour.mjs` can check nothing.
+- **Let the scene rest.** Turn on `rest: true` in `makeView`: it then draws only when something changed, and a visitor's laptop stays cool while they read. Call `view.ask(.8)` for a change it can't see (a door, a lamp, a new material), and `view.moves(true)` only where water, leaves or rain are in the picture. They draw 30 times a second and stop when nobody has touched the page for 45 s. Say so in `frame`, as the kit's README shows ("At rest").
+- Call `exposeTour` once the scene is ready, and give it `view`. Without it `tour.mjs` can check nothing.
 - **Reuse the machinery, never the look** (`LESSONS.md` #1). Two tours with the same camera path, card in the same corner and row of pills along the bottom are one template.
 
 ## The 3D gets the screen
@@ -214,7 +215,7 @@ Both get the same page: **no pinned height, and real stills of this scene, with 
 
 ## Checking it
 
-- `node "$T/tour.mjs" "$S" --stills`, then again after each fix. It walks every path against the walls and the furniture, drags every view to its limits, presses every place and room button, looks for covered controls and for a current item scrolled out of sight, checks that a loader shows before the 3D is ready, counts triangles against the budget, measures how much of the 3D the page covers, and reads the page with no 3D and under reduced motion. It fails on any fault.
+- `node "$T/tour.mjs" "$S" --stills`, then again after each fix. It walks every path against the walls and the furniture, drags every view to its limits, presses every place and room button, looks for covered controls and for a current item scrolled out of sight, checks that a loader shows before the 3D is ready, counts triangles against the budget, warns when a still view keeps drawing, measures how much of the 3D the page covers, and reads the page with no 3D and under reduced motion. It fails on any fault.
 - **Look at its sheets,** each place and room, wide and phone. It can't tell you that a room looks fake. Fix what does, and look again.
 - **Then do the look step** (`realistic-3d-model.md`, "The look step"): the first view and the two closest, beside photographs. The tour isn't done without it.
 - `check.mjs` measures the page on its fallback, then says whether the 3D drew.

@@ -3,7 +3,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -144,4 +144,37 @@ test('the line at the start of the section: tall from the first, and never tall 
   for (const o of [{ reduced: true }, { b: flat }, { save: true }]) assert.deepEqual(await states('/early', o), [false, '', true]);
   assert.deepEqual((await states('/early-gone', {})).slice(1), ['', true], 'the loader itself never came');
   const a = await open(`${base}/early-always`, { save: true, until: READY }); assert.ok(await a.evaluate(READY)); assert.ok((await log(a)).every(x => /live/.test(x.state))); await a.close();
+});
+
+test('a browser started with WebGL off has none, and one with it on has both kinds', slow, async () => {
+  const kinds = async b => { const p = await openPage(b, 'about:blank', { width: 300, height: 200, settle: 0, errors: new Map(), label: 'x' }), got = await p.evaluate(`['webgl', 'webgl2'].map(k => !!document.createElement('canvas').getContext(k))`); await p.close(); return got; };
+  assert.deepEqual(await Promise.all([flat, browser].map(kinds)), [[false, false], [true, true]]);
+});
+
+// When the scene draws (rest.mjs), on the tour fixture. Counted in the page's own frames, and waited for, never timed: a
+// machine that draws in software has few frames a second.
+const tourPage = (name, edit = s => s) => {
+  const at = join(dir, name); cpSync(fileURLToPath(new URL('./fixtures/tour/', import.meta.url)), at, { recursive: true });
+  writeFileSync(join(at, 'index.html'), edit(readFileSync(join(at, 'index.html'), 'utf8').replaceAll('KIT/', `${new URL('../kit/place', import.meta.url).href}/`))); return `${pathToFileURL(join(at, 'index.html')).href}?tour`;
+};
+// Draws over a number of frames, and the ms they took.
+const count = (p, frames = 8) => p.evaluate(`new Promise(ok => { const a = __tour.state().draws, t = performance.now(); let n = 0; const next = () => { if (++n <= ${frames}) return requestAnimationFrame(next); ok({ draws: __tour.state().draws - a, ms: performance.now() - t }); }; requestAnimationFrame(next); })`, 60000);
+const rests = async (p, what) => { for (let i = 0; i < 60; i++) if (!(await count(p)).draws) return; assert.fail(`${what}: it never rests`); };
+const AWAY = `document.body.style.paddingBottom = '2000px'; scrollTo({ top: 9e5, behavior: 'instant' });`;
+
+test('a scene rests, and wakes for a scroll, a press, a choice, a resize, a font, the tab and the way back', slow, async () => {
+  const p = await open(tourPage('rest'), { until: '!!window.__tour?.ready' }), draws = () => p.evaluate('__tour.state().draws');
+  await rests(p, 'at first'); assert.ok(await draws() > 0, 'the first picture');
+  for (const [what, js, least] of [['a scroll', `scrollTo({ top: 400, behavior: 'instant' })`, 1], ['a press', `document.querySelector('[data-fly]').click()`, 3], ['a choice', '__tour.choose({ deep: .9 })', 1], ['a resize', '__tour.resize()', 1],
+    ['a font', `document.fonts.dispatchEvent(new Event('loadingdone'))`, 1], ['the tab', `document.dispatchEvent(new Event('visibilitychange'))`, 1], ['the section back in view', `{ ${AWAY} setTimeout(() => scrollTo({ top: 400, behavior: 'instant' }), 600); }`, 1]]) {
+    const a = await draws(); await p.evaluate(js); for (let i = 0; i < 200 && await draws() < a + least; i++) await sleep(50);
+    assert.ok(await draws() >= a + least, `${what}: ${await draws() - a} draws`); await rests(p, what);
+  }
+  await p.close();
+});
+test('what is declared as moving: no more than half of 60 frames a second, and nothing off the screen', slow, async () => {
+  const p = await open(tourPage('moves', s => { const t = s.replace('still.moves(false)', 'still.moves(true)'); assert.notEqual(t, s); return t; }), { until: '!!window.__tour?.ready' });
+  let c; for (let i = 0; i < 10; i++) { c = await count(p, 30); if (c.draws * 1000 / c.ms < 36) break; }
+  assert.ok(c.draws > 3 && c.draws * 1000 / c.ms < 36, JSON.stringify(c));
+  await p.evaluate(AWAY); await rests(p, 'off the screen'); await p.close();
 });

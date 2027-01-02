@@ -29,7 +29,7 @@ If the argument is `--help` or empty, print this and stop. Do not start a run or
                                       finish the approved draft in sites/acme
 
 The full process: about one and a half to two hours. For a first look in
-about 15 minutes, use /tailor:design.
+about 15 minutes (a 3D place: about 50), use /tailor:design.
 
 On a finished /tailor:design draft, it keeps that design and finishes it.
 Otherwise Tailor finds the facts, shows three design choices in your browser as
@@ -44,6 +44,7 @@ Other commands:
   /tailor:choices <subject>        only the design choices, nothing built
                                    (--paper: text cards; --live: live, measured)
   /tailor:design <subject>           a first impression: one design in about 15 minutes
+                                     (a 3D place: about 50)
   /tailor:design --restyle <slug> --style <style>
                                    a copy of a finished site in another style,
                                    with the same motion

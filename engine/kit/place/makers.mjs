@@ -13,7 +13,7 @@ export const time = { value: 0 };     // seconds; the scene sets it each frame, 
 
 const tile = (t, { srgb = true, repeat = 1 }) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...[repeat, repeat].flat().slice(0, 2)); t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
 // A picture as a tiling surface. srgb: false for a bump (normal) picture. repeat: tiles a metre, with metres() below.
-export const photo = (url, o = {}) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(tile(new THREE.Texture(i), o)); i.onerror = () => no(new Error('a surface picture did not load')); i.src = url; });
+export const photo = (url, o = {}) => new Promise((ok, no) => { const i = new Image(), all = THREE.DefaultLoadingManager, end = () => all.itemEnd(url); all.itemStart(url); i.onload = () => { ok(tile(new THREE.Texture(i), o)); end(); }; i.onerror = () => { no(new Error('a surface picture did not load')); end(); }; i.src = url; });      // the manager tells the view to draw
 // A surface drawn in code: draw(context, width, height).
 export const paint = (w, h, draw, o = {}) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return tile(new THREE.CanvasTexture(c), o); };
 

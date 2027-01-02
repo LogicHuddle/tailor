@@ -9,7 +9,7 @@
     {
       "name": "tailor",
       "source": { "source": "npm", "package": "@logichuddle/tailor" },
-      "description": "Builds animated websites for any business from a name, a link or an idea. Drafts one design in about 15 minutes, or runs the full studio process: designs, builds, checks and polishes a one-page website."
+      "description": "Builds animated websites for any business from a name, a link or an idea. Drafts one design in about 15 minutes (about 50 for a place in 3D), or runs the full studio process: designs, builds, checks and polishes a one-page website."
     }
   ]
 }

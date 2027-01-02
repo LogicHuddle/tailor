@@ -274,7 +274,7 @@ When rung 5 is a whole place or machine that should look real, read `realistic-3
 **Why it works:** an object at rest, drawn sixty times a second, drains a battery to show the same picture. Models and textures that were swapped out stay in graphics memory until told otherwise, so a page with variants grows heavier with every press.
 
 **How to build it:**
-- Set the "needs render" flag from everything that can change the picture: a drag, a scroll that moves the pose, a resize, a texture that has just arrived. Several causes in one frame still draw once. With eased or damped motion, keep the flag up until the movement has settled, or it stops short.
+- Set the "needs render" flag from everything that can change the picture: a drag, a scroll that moves the pose, a resize, a texture that has just arrived. Several causes in one frame still draw once. With eased or damped motion, keep the flag up until the movement has settled, or it stops short. The place kit has this ready (`engine/kit/place/rest.mjs`).
 - Removing a mesh from the scene frees nothing by itself. Call `dispose()` on its geometry, its material and each of its textures, plus any render targets and controls. Shared ones go only when their last user goes.
 - Keep the variants the visitor is likely to return to, and dispose of the rest. If something disposed is needed again it is uploaded again, at the cost of one slow frame.
 - Check for leaks: switch variants twenty times and read `renderer.info.memory`. The numbers should level off.

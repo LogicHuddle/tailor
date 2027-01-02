@@ -68,16 +68,17 @@ test('a real visit: a good tour passes with its stills taken; one fault of each 
     s = swap(s, "[[1.5, 2.5, 'door']]", "[[.2, .9, 'door']]");                                                     // the walk misses the door
     s = swap(s, "const solids = [", "const solids = [{ name: 'boat', x: 0, z: 21, w: 6, d: 6, y0: 0, y1: 9 }, ");      // the ride goes through a boat
     s = swap(s, '<!--EXTRA-HTML-->', '<div class="slab"></div><div class="veil"></div>');
-    s = swap(s, 'triangles: 1200', 'triangles: 2e6');
+    s = swap(s, 'triangles = 1200', 'triangles = 2e6'); s = swap(s, 'if (!still.due(', 'if (false && !still.due(');      // heavy, and drawn all the time
     s = swap(s, '[data-load][hidden] { display: none; }', '[data-load] { display: none; }');
     s = swap(s, '<button data-room="store">', '<button data-room="store" aria-current="true" style="margin-left:2000px">');
     return swap(s, '/*EXTRA-CSS*/', '.live .slab { position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: #123; pointer-events: none; } .live .veil { position: absolute; left: 0; bottom: 0; width: 110px; height: 90px; } section { height: 400vh; } .stage { position: sticky; top: 0; height: 100vh; } [data-stop] + [data-stop] { display: none; }');
   });
-  const blank = site('blank', s => swap(swap(s, 'gl.enable(gl.SCISSOR_TEST);', 'return;'), '/*EXTRA-CSS*/', '.live .stage { height: 50vh; }'));
+  // With the hook as older sites have it, which counts no draws.
+  const blank = site('blank', s => swap(swap(swap(s, 'view: s.view', 'weight: () => ({ triangles: 1200 })'), 'gl.enable(gl.SCISSOR_TEST);', 'return;'), '/*EXTRA-CSS*/', '.live .stage { height: 50vh; }'));
   const none = site('none', s => swap(s, 'exposeTour({', '(() => {})({'));
   const one = { sizes: ['800x600'] };
   const [g, b] = await Promise.all([tour(good, { stills: true }), tour(bad, one)]);
-  const [k, n] = await Promise.all([tour(blank, { ...one, only: ['buttons', 'screen'] }), tour(none, one)]);
+  const [k, n] = await Promise.all([tour(blank, { ...one, only: ['buttons', 'screen', 'rest'] }), tour(none, one)]);
   assert.deepEqual(g.problems, []); assert.deepEqual(g.warnings, []); assert.equal(g.pass, true);
   assert.ok(existsSync(join(good, 'assets/hero-wide.webp'))); assert.ok(existsSync(join(good, 'check/tour/sheet-390x844.png'))); assert.ok(existsSync(join(good, 'check/tour/1440x900-room-hut-store.webp')));
   has(b.problems, /^walks: hut: hall to store: walks through wall 4,0,4,4/);
@@ -86,6 +87,9 @@ test('a real visit: a good tour passes with its stills taken; one fault of each 
   has(b.problems, /^buttons \(800x600\): the button for place "above" is covered/);
   for (const how of ['no WebGL', 'reduced motion']) { has(b.problems, new RegExp(`^still \\(${how}, 800x600\\): \\d+px of pinned height`)); has(b.problems, new RegExp(`^still \\(${how}, 800x600\\): 1 of 2 stops can't be read`)); }
   has(b.warnings, /stills: not taken yet: hero-wide/);
+  for (const views of Object.values(g.rest)) { assert.equal(Object.keys(views).length, 6); for (const v of Object.values(views)) assert.ok(v.frames > 0 && v.moving === false, JSON.stringify(v)); } has(g.notes, /^rest \(1440x900\): \d+ to \d+ draws a second/);
+  has(b.warnings, /^rest \(800x600\): \d of \d views are drawn \d+ times a second with nothing changing/);
+  assert.deepEqual([...k.problems, ...k.warnings].filter(x => /^rest/.test(x)), []); has(k.notes, /^rest \(800x600\): the page doesn't say/);
   has(b.problems, /^loader: nothing shows/); has(b.warnings, /^weight \(800x600\): 2,000,000 triangles/);
   has(b.problems, /^buttons \(800x600\): at stop 0, the current item "Store" is scrolled out of sight/);
   const red = readFileSync(join(good, 'assets/red.webp')); assert.ok(red.length > 50);

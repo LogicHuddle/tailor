@@ -25,7 +25,10 @@
 // load.js counts it too.
 // If `live` goes, whoever took it away, the ride is off: every word is open again, and a scene still being made is dropped.
 // join adds { read, write } to the page's one loop; write is called with the seconds since the last frame.
+// On a screen faster than 75 a second the scene gets every second or third frame, with the time since its last one. A
+// scene that rests (view.mjs, rest: true) draws only when something changed.
 import { clamp, ease } from './maths.mjs';
+import { makeCadence } from './rest.mjs';
 
 const canDraw = () => { try { const gl = document.createElement('canvas').getContext('webgl2'); gl?.getExtension('WEBGL_lose_context')?.loseContext(); return !!gl; } catch { return false; } };
 
@@ -33,7 +36,8 @@ export function pin({ section, last, create, join, pace = 6, wait = 6, hold = Nu
   const stage = section.querySelector('.stage'), canvas = stage.querySelector('canvas'), cards = [...section.querySelectorAll('[data-stop]')], play = [...section.querySelectorAll('[data-play]')];
   const phone = matchMedia('(max-width: 760px)').matches || (matchMedia('(pointer: coarse)').matches && innerWidth < 1000);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let scene = null, told = -1, under = 0, top = 0, high = 1, tall = 1, seen = false, pos = 0, along = 0, playing = false, touched = false, idle = 0, active = -1;
+  let scene = null, told = -1, under = 0, top = 0, high = 1, tall = 1, seen = false, pos = 0, along = 0, playing = false, touched = false, idle = 0, active = -1, lag = 0;
+  const beat = makeCadence();
 
   const live = () => section.classList.contains('live');
   const shut = (c, on) => { const own = c.querySelectorAll('[data-words]'); for (const w of own.length ? own : [c]) w.inert = on; };
@@ -59,7 +63,7 @@ export function pin({ section, last, create, join, pace = 6, wait = 6, hold = Nu
     try {
       const made = await create(canvas, { phone, progress });
       if (!live()) return;
-      scene = made; scene.resize(); onReady(scene);
+      scene = made; beat.now(); scene.resize(); onReady(scene);
       requestAnimationFrame(() => live() && section.classList.add('ready'));
     } catch (e) { off(live() ? e?.message ?? 'it could not be made' : ''); }
   }
@@ -111,8 +115,9 @@ export function pin({ section, last, create, join, pace = 6, wait = 6, hold = Nu
       if (now !== active) { active = now; cards.forEach((c, i) => { c.classList.toggle('on', i === now); shut(c, i !== now); }); stage.dataset.at = now; }
       if (!scene) return;                                     // still loading: the words follow the scroll, over the still
       if (told !== now) { told = now; onStop(now, scene); }
-      if (!seen) return;
-      scene.set(pos); onFrame(scene, pos, dt); scene.frame(dt, false);
+      if (!seen) { lag = 0; beat.now(); return; }
+      lag += dt; if (!beat.due()) return;
+      dt = lag; lag = 0; scene.set(pos); onFrame(scene, pos, dt); scene.frame(dt, false);
     },
   });
   return { stop, play: start, off, go(p, how) { touched = true; playing = false; show(); scrollTo_(p, how); }, get pos() { return pos; }, get playing() { return playing; }, get scene() { return scene; }, get live() { return live(); } };

@@ -18,7 +18,8 @@ Copy this folder into the site's `source/place/` and install three.js and esbuil
 | `pin.mjs` | The pinned section: scroll, play, drag, a card for each stop, and the way back to stills | a page |
 | `hook.mjs` | What `engine/tools/tour.mjs` drives, when the page is opened with `?tour` | a page |
 | `sky.mjs` | The sky, the sun and the hour, and steady shadows | three.js |
-| `view.mjs` | The last pass over the picture, and lower quality when frames run long | three.js |
+| `rest.mjs` | When to draw: only when something changed, and at most about 60 times a second | nothing |
+| `view.mjs` | The last pass over the picture, drawing only when needed, and lower quality when frames run long | three.js |
 | `makers.mjs` | Surfaces, models, cushions, cloth, many copies as one draw | three.js |
 | `shell.mjs` | Walls, floors and ceilings from the plan | three.js |
 | `far.mjs` | Far trees as pictures of themselves, and small things left out at a distance | three.js |
@@ -36,10 +37,10 @@ Copy this folder into the site's `source/place/` and install three.js and esbuil
 
 ```js
 frame(dt, calm) {
-  time.value += calm ? 0 : dt;                              // leaves, water, cloth
+  if (!calm && !view.asleep) time.value += dt;              // leaves, water, cloth
   cur += (pos - cur) * follow(4.5, dt, calm);               // pos is set by the scroll
   walk.step(dt, { calm });
-  const ahead = orbit.step(dt, { calm, idle }) ?? (inside ? eyeInRoom(walk.view) : ride.at(cur));
+  const ahead = orbit.step(dt, { calm, idle: view.asleep ? 0 : idle }) ?? (inside ? eyeInRoom(walk.view) : ride.at(cur));
   const v = flight.step(ahead, dt, calm);                   // start a flight from the last v whenever one of these takes over
   camera.position.set(v.x, v.y, v.z);
   camera.rotation.set(v.tilt * RAD, -v.turn * RAD, 0);      // camera.rotation.order = 'YXZ'
@@ -48,10 +49,24 @@ frame(dt, calm) {
   const trees = wood.at(camera.position);                    // far.mjs, when there are trees
   if (light || moved || trees || somethingMoved) view.shadows();
   view.set({ exposure: sky.exposure });
-  view.draw(scene, camera);
   if (!calm) view.pace(dt * 1000);
+  view.moves(!calm && swaying);                             // water, leaves or rain in this view
+  if (!view.due(camera)) return;                            // nothing changed: no mirror, no shadow, no picture
+  view.draw(scene, camera);
 }
 ```
+
+## At rest
+
+A still scene drawn 60 times a second heats a laptop and empties a phone. `makeView(canvas, { phone, rest: true })` draws only when something changed. The sums above still run each frame, so easing always reaches its end.
+
+- **It sees for itself:** the camera, `view.set`, `view.shadows`, a resize, a lower quality, pictures and fonts arriving, a press or a changed field (for a second), the tab or the section coming back.
+- **Tell it the rest** with `view.ask()`, or `view.ask(.8)` for a change that takes .8 s: a door, a part that lands, a material, a lamp, a change of hour that moves no shadow. Forgetting it leaves an old picture on the screen, so look at each of these after turning rest on.
+- **What moves by itself** is declared with `view.moves(true)` and draws about 30 times a second. After 45 s without a touch `view.asleep` is true and it stops (`tires: 0` never stops it). Say `false` where no water or leaf is in the picture.
+- `pin` gives a scene every second or third frame on a screen faster than 75 a second, and the time since its last one.
+- Pass `view` to `exposeTour`: `tour.mjs` counts the draws in each settled view and warns when they don't stop.
+
+Without `rest: true` every frame is drawn, as before. A scene with its own renderer uses `makeRest` from `rest.mjs`.
 
 ## Loading
 
@@ -78,7 +93,7 @@ With reduced motion or no WebGL 2 nothing is fetched and nothing shows. If the p
 - `quality.light = true` (`makers.mjs`) before anything is made, on a phone. Boxes with a fine edge cost 44 triangles; a wide rounded edge costs 300.
 - `melt(room, { small: .12 })` joins small things apart from the rest, with no shadow of their own; `hideSmall` then leaves them out when they are too small to see.
 - `makeWood` draws the nearest few trees for real and the others as pictures that take the same light.
-- Stay under 1.5 million triangles in one picture, 600,000 on a phone. Pass `weight: () => view.info` to `exposeTour`, and `tour.mjs` counts them.
+- Stay under 1.5 million triangles in one picture, 600,000 on a phone. Pass `view` to `exposeTour`, and `tour.mjs` counts them.
 - Leaves and cloth in a `MeshLambertMaterial` get no light from the sky's surroundings: use `MeshStandardMaterial`, or brighten them.
 
 Pictures for surfaces and skies, and scanned models: Poly Haven (CC0). Credit them on the page and in the site's `facts.json`.

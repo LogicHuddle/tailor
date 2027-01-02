@@ -34,3 +34,15 @@ export function rng(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+// Do a shape's corners carry normals of their own, as leaves lit like one round crown do, or the ones its faces have? Plain
+// lists of numbers; no index: three corners a face.
+export function ownNormals(position, normal, index = null) {
+  const count = index ? index.length : position.length / 3, at = i => (index ? index[i] : i) * 3; let sum = 0, n = 0;
+  for (let i = 0; i + 2 < count; i += 3) {
+    const [a, b, c] = [at(i), at(i + 1), at(i + 2)], e = [0, 1, 2].map(k => position[b + k] - position[a + k]), f = [0, 1, 2].map(k => position[c + k] - position[a + k]);
+    const g = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]], size = Math.hypot(...g); if (!(size > 0)) continue;
+    for (const p of [a, b, c]) { const l = Math.hypot(normal[p], normal[p + 1], normal[p + 2]); if (l > 0) { sum += Math.abs(g[0] * normal[p] + g[1] * normal[p + 1] + g[2] * normal[p + 2]) / size / l; n++; } }
+  }
+  return n > 0 && sum / n < .8;
+}

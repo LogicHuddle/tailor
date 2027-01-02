@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // tour.mjs: goes round a 3D tour as a visitor would, and takes its still pictures.
 //
-//   node engine/tools/tour.mjs <site> [--stills] [--only loader,walks,camera,buttons,screen,still] [--sizes 1440x900,390x844] [--out dir]
+//   node engine/tools/tour.mjs <site> [--stills] [--only loader,walks,camera,buttons,screen,rest,still] [--sizes 1440x900,390x844] [--out dir]
 //
 // The page must expose window.__tour when it is opened with ?tour (exposeTour in engine/kit/place/hook.mjs).
 //   --stills   first takes every picture in the tour's `stills` list into <site>/assets/<name>.webp, the 3D alone with
@@ -22,6 +22,8 @@
 //              stop, place and room. Full-width strips at the bottom over a quarter of its height, on a wide screen, are
 //              a problem; over the targets in COVER is a warning. It measures page elements only: a large plain ground
 //              drawn in the 3D, or a card in front of the subject, is for you to see
+//   rest       once each stop, place and room has settled, how often it is still drawn with nobody touching it. A warning
+//              when that goes on and the scene hasn't said that something moves (engine/kit/place/rest.mjs)
 //   still      with no WebGL, and under reduced motion: no pinned height is left, a real picture shows, and every
 //              stop's words are on the page, and no loader is left showing
 // A warning: stills older than the scene, a flight that passes through a solid on its way, more triangles in one picture
@@ -29,7 +31,8 @@
 // A scene that draws nothing but one flat colour is a problem too. The sizes are visited side by side, each in its own
 // Chrome, and so are the two versions with no moving 3D.
 // Saves a picture of each stop, place and room to <out> (default <site>/check/tour) with one sheet per size: look at it.
-// result.json there also has the screen numbers of every view, under "cover". No tool can say whether a place looks real.
+// result.json there also has the screen numbers of every view, under "cover", and the draws a
+// second under "rest". No tool can say whether a place looks real.
 // Exit 0 no problems; 1 problems; 2 bad arguments, no page or no browser.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -42,7 +45,7 @@ import { isMain } from './lib/cli.mjs';
 import { findChrome, launch, NO_BROWSER, sleep } from './lib/chrome.mjs';
 import { webglSpy, webglState } from './lib/webgl.mjs';
 
-export const PARTS = ['loader', 'walks', 'camera', 'buttons', 'screen', 'still'];
+export const PARTS = ['loader', 'walks', 'camera', 'buttons', 'screen', 'rest', 'still'];
 const SIZES = ['1440x900', '390x844'];
 const EACH = 8;              // points looked at along the ride, per stop
 const BUDGET = { wide: 1.5e6, phone: 6e5 };      // triangles in one picture, shadows and mirrors counted
@@ -70,6 +73,15 @@ export function placeProblems(places, solids) {
     for (const [what, eye] of seen) out.push(`camera: at "${id}" a visitor can drag the camera into ${what} (${where(eye)}): limit its swing, distance or height`);
   }
   return out;
+}
+// Draws a second in each settled view: { 'stop-0': { draws, frames, moving, turning } }, over the frames the browser had.
+const restless = v => !v.moving && !v.turning && v.draws > v.frames * .4;
+export function restProblems(views, size) {
+  const all = Object.entries(views), busy = all.filter(([, v]) => restless(v)), turning = all.filter(([, v]) => v.turning), warnings = [], notes = [];
+  if (!all.length) return { warnings, notes };
+  if (busy.length) warnings.push(`rest (${size}): ${busy.length} of ${all.length} views are drawn ${Math.max(...busy.map(([, v]) => v.draws))} times a second with nothing changing (${busy.slice(0, 4).map(([n]) => n).join(', ')}${busy.length > 4 ? ', …' : ''}), which heats the visitor's machine: turn on \`rest\` in makeView, and say what moves by itself with view.moves(true)`);
+  const list = all.map(([, v]) => v.draws); notes.push(`rest (${size}): ${Math.min(...list)} to ${Math.max(...list)} draws a second in a settled view${turning.length ? `; the camera keeps turning by itself in ${turning.length}` : ''}${all.some(([, v]) => v.moving) ? '; something is declared as moving' : ''}`);
+  return { warnings, notes };
 }
 // The scene's own script files, as one short fingerprint: the stills must be of this scene.
 export function sceneMark(html, pageDir) {
@@ -253,6 +265,16 @@ export function stillProblems(f, label) {
 
 const state = page => page.evaluate('window.__tour.state()', 30000);
 // Wait until the camera has arrived. A place may drift slowly for ever, so after it stops being busy it gets a short while.
+// Draws and frames a second with no input, until three views have failed: the rest would tell nothing new. A press keeps a scene awake for a second, so it is given time to stop.
+async function countDraws(page) {
+  let found = null;
+  for (let i = 0; i < 4; i++) {
+    const c = await page.evaluate(`new Promise(ok => { const a = __tour.state(), t = performance.now(); let n = 0; if (typeof a.draws !== 'number') return ok(null); const next = () => { n++; const ms = performance.now() - t; if (ms < 400) return requestAnimationFrame(next); const b = __tour.state(), rate = v => Math.round(v * 1000 / ms); ok({ draws: rate(b.draws - a.draws), frames: rate(n), moving: b.moving, turning: Math.hypot(b.eye.x - a.eye.x, b.eye.y - a.eye.y, b.eye.z - a.eye.z) > 1e-3 }); }; requestAnimationFrame(next); })`, 30000);
+    if (!c) return null;
+    found = c; if (!c.turning && c.draws <= c.frames * (c.moving ? .6 : .1)) break;
+  }
+  return found;
+}
 async function rest(page, { limit = ARRIVE, until = () => true, each, still = 3 } = {}) {
   const start = Date.now(); let was = null, calm = 0, free = 0;
   while (Date.now() - start < limit) {
@@ -294,7 +316,7 @@ export async function tour(target, { stills = false, only = PARTS, sizes = SIZES
   const specs = sizes.map(s => { const m = String(s).match(/^(\d+)x(\d+)$/); if (!m) throw new UsageError(`bad size "${s}" (use 1440x900)`); return { width: +m[1], height: +m[2], size: s }; });
   const bin = findChrome(chrome); if (!bin) throw new UsageError(NO_BROWSER);
   out ??= join(site, 'check', 'tour'); mkdirSync(out, { recursive: true });
-  const url = pathToFileURL(file).href, problems = [], warnings = [], notes = [], shots = {}, cover = {}, errors = new Map();
+  const url = pathToFileURL(file).href, problems = [], warnings = [], notes = [], shots = {}, cover = {}, draws = {}, errors = new Map();
   const P = s => { if (!problems.includes(s)) problems.push(s); }, W = s => { if (!warnings.includes(s)) warnings.push(s); };
   const open = (browser, { width, height, size }, o = {}) => openPage(browser, url + (o.plain ? '' : '?tour'), { width, height, mobile: phoneSize(width, height), reduced: false, settle: 300, label: size, errors, ...o });
   const markFile = join(out, 'stills.json'), mark = sceneMark(readFileSync(file, 'utf8'), site);
@@ -328,7 +350,7 @@ export async function tour(target, { stills = false, only = PARTS, sizes = SIZES
       if (!solids.length) P('camera: the tour gives no solids, so nothing can say whether the camera is inside something');
       else placeProblems(places, solids).forEach(P);
     }
-    if (['camera', 'buttons', 'screen'].some(p => only.includes(p))) await Promise.all(specs.map(spec => withChrome(true, b => visit(b, spec, facts))));
+    if (['camera', 'buttons', 'screen', 'rest'].some(p => only.includes(p))) await Promise.all(specs.map(spec => withChrome(true, b => visit(b, spec, facts))));
   }
   if (only.includes('still')) await noMotion();
   return finish();
@@ -359,8 +381,8 @@ export async function tour(target, { stills = false, only = PARTS, sizes = SIZES
   }
 
   async function visit(browser, spec, { places, plans, solids, stops }) {
-    const page = await open(browser, spec, { before: webglSpy }), mine = shots[spec.size] = [], views = cover[spec.size] = {};
-    const look = async name => { if (only.includes('screen')) { const c = await page.evaluate(`(${coverFacts})()`, 30000); if (c) views[name] = c; } mine.push([name, await snap(page, join(out, `${spec.size}-${name}.webp`))]); };
+    const page = await open(browser, spec, { before: webglSpy }), mine = shots[spec.size] = [], views = cover[spec.size] = {}, still = draws[spec.size] = {};
+    const look = async name => { if (only.includes('screen')) { const c = await page.evaluate(`(${coverFacts})()`, 30000); if (c) views[name] = c; } mine.push([name, await snap(page, join(out, `${spec.size}-${name}.webp`))]); if (only.includes('rest') && Object.values(still).filter(restless).length < 3) { const c = await countDraws(page); if (c) still[name] = c; } };
     const camera = only.includes('camera'), buttons = only.includes('buttons');
     const safe = (eye, when, room = .1) => { const what = camera && insideOf(solids, eye, room); if (what) P(`camera (${spec.size}): ${when} the camera is inside ${what} (${where(eye)})`); };
     let heavy = 0;
@@ -414,6 +436,7 @@ export async function tour(target, { stills = false, only = PARTS, sizes = SIZES
       }
       const w = weightWarning(heavy, spec.size, phoneSize(spec.width, spec.height)); if (w) W(w);
       notes.push(heavy ? `weight (${spec.size}): ${heavy.toLocaleString('en')} triangles at most in one picture` : `weight (${spec.size}): the page doesn't say how many triangles it draws (the \`weight\` of exposeTour)`);
+      if (only.includes('rest')) { const c = restProblems(still, spec.size); c.warnings.forEach(W); notes.push(...(c.notes.length ? c.notes : [`rest (${spec.size}): the page doesn't say how often it draws (the \`view\` of exposeTour)`])); }
       const seen = Object.entries(views);
       if (seen.length) {
         const c = coverProblems(views, spec.size, phoneSize(spec.width, spec.height)); c.problems.forEach(P); c.warnings.forEach(W);
@@ -453,14 +476,14 @@ export async function tour(target, { stills = false, only = PARTS, sizes = SIZES
   function finish() {
     for (const [msg, at] of errors) P(`script error (${[...at].join('; ')}): ${msg}`);
     notes.push('no speed is measured here: time the page on a real mid-range phone');
-    const r = { pass: !problems.length, problems, warnings, notes, cover, out };
+    const r = { pass: !problems.length, problems, warnings, notes, cover, rest: draws, out };
     writeFileSync(join(out, 'result.json'), JSON.stringify(r, null, 1) + '\n');
     return r;
   }
 }
 
 async function cli(args) {
-  const usage = () => { console.error('usage: node engine/tools/tour.mjs <site> [--stills] [--only loader,walks,camera,buttons,screen,still] [--sizes 1440x900,390x844] [--out dir]'); process.exit(2); };
+  const usage = () => { console.error('usage: node engine/tools/tour.mjs <site> [--stills] [--only loader,walks,camera,buttons,screen,rest,still] [--sizes 1440x900,390x844] [--out dir]'); process.exit(2); };
   let bad = false;
   const value = n => { const i = args.indexOf(n); if (i < 0) return undefined; if (i === args.length - 1) { bad = true; return undefined; } return args.splice(i, 2)[1]; };
   const list = s => s?.split(',').map(x => x.trim()).filter(Boolean);

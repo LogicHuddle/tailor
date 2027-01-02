@@ -138,6 +138,8 @@ const price = list.reduce((sum, p) => sum + p.price, fitting);
 
 Use `engine/kit/place/` for the pin, the camera path, the last image pass, the sky or light, the makers and the choice (`place-tour.md`, "Build it with the kit": the same rules on installing, bundling and never reusing a look). `orbit.mjs` turns the object, with the room's walls as solids. For a room with walls, use `plan.mjs` and `shell.mjs`: the visitor's wall length goes into the plan, and the walls, the drawing and the limits all follow.
 
+**Let it rest** (`rest: true` in `makeView`; the kit's README, "At rest"). Each choice then has to ask for its own pictures: `view.ask(seconds)` with the time of the whole change, the wave across the parts and the settling included. After each choice, wait two seconds and look: a part caught half-way means the time was too short.
+
 Call `exposeTour` with the ride, the solids, and the named views as places. `tour.mjs` then checks the camera, the buttons, the stills and the version with no 3D. It doesn't check prices or parts: that is your own test in technique 1.
 
 ## Loading

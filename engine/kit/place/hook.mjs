@@ -10,7 +10,8 @@
 //     busy: () => flight.flying,              // true while the camera is still on its way
 //     hour: v => …,                           // optional: set the hour for a still; null gives it back
 //     choose: c => choice.set(c),             // optional: make a choice for a still
-//     weight: () => view.info,                // { triangles } drawn in the last frame, for the budget
+//     view,                                   // from makeView: what was drawn, and how often, for the budget and the rest check
+//                                             // (with another renderer: { info: { triangles, draws, moving }, ask() })
 //     stills: [{ name: 'hero-wide', width: 1600, height: 900, stop: 0 }, { name: 'hero-phone', phone: true, width: 390, height: 520, stop: 0 }, { name: 'pool', place: 'pool' }, { name: 'bath', plan: 'garden', room: 'bath', hour: .4 }, { name: 'oak', choice: { wood: 'oak' } }],
 //   });
 //
@@ -19,16 +20,17 @@
 // An object with no places or plans gives only ride, eye, solids and stills.
 import { sweep } from './orbit.mjs';
 
-export function exposeTour({ ride, orbit = null, fly = null, plans = {}, walks = null, enter = null, solids = [], eye, busy = () => false, hour = null, choose = null, weight = null, stills = [] }) {
+export function exposeTour({ ride, orbit = null, fly = null, plans = {}, walks = null, enter = null, solids = [], eye, busy = () => false, hour = null, choose = null, view = null, weight = view && (() => view.info), stills = [] }) {
   if (!/[?&]tour\b/.test(location.search)) return;
   const spot = () => { const { x, y, z } = eye(); return { x, y, z }; };
+  const then = f => (...a) => { const r = f(...a); view?.ask?.(1); return r; };      // what the tool asks for is drawn, as after a press
   window.__tour = {
-    version: 2, stills,
+    version: 3, stills,
     // Read when asked for, not now: a scene may still be adding to its plans and solids.
     get solids() { return typeof solids === 'function' ? solids() : solids; }, get plans() { return plans; },
     get places() { return orbit ? Object.fromEntries(Object.entries(orbit.places).map(([id, p]) => [id, { swing: Math.min(180, p.swing), eyes: sweep(p).map(({ x, y, z }) => ({ x, y, z })) }])) : {}; },
     get ready() { return !!ride.scene; },
-    go: p => ride.go(p), fly: id => fly?.(id), enter: id => enter?.(id), walk: (plan, room) => walks(plan).go(room), hour: v => hour?.(v), choose: choose && (c => { choose(c); }), resize: () => ride.scene?.resize?.(),
-    state() { const s = spot(); return { at: ride.pos, place: orbit?.id ?? null, room: walks ? Object.fromEntries(Object.keys(plans).map(k => [k, walks(k)?.at ?? null])) : {}, busy: !!busy(), eye: s, triangles: weight?.()?.triangles ?? null }; },
+    go: then(p => ride.go(p)), fly: then(id => fly?.(id)), enter: then(id => enter?.(id)), walk: then((plan, room) => walks(plan).go(room)), hour: then(v => hour?.(v)), choose: choose && then(c => { choose(c); }), resize: then(() => ride.scene?.resize?.()),
+    state() { const s = spot(), drawn = weight?.(); return { at: ride.pos, place: orbit?.id ?? null, room: walks ? Object.fromEntries(Object.keys(plans).map(k => [k, walks(k)?.at ?? null])) : {}, busy: !!busy(), eye: s, triangles: drawn?.triangles ?? null, draws: drawn?.draws ?? null, moving: !!drawn?.moving }; },
   };
 }

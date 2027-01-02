@@ -23,7 +23,7 @@
 // whether the box still has ROUND_MINUTES left, enough for one more round.
 // A run has a mode (state.mode, default full). The think modes stop after LAST_STEP[mode]: `next` then
 // prints {step:'done', stoppedAt, mode} and `done` refuses later steps. Modes only go up.
-// fast is a one-design draft in about 15 minutes: only FAST_STEPS run (collect, why, concept, tokens, plan,
+// fast is a one-design draft in about 15 minutes (about 50 with a 3D place, which is then over time): only FAST_STEPS run (collect, why, concept, tokens, plan,
 // build, review), every other step counts as done, and it stops after review. It starts only on a new folder
 // and cannot go to a think mode. Going fast -> full keeps collect and why, clears every other step, build and
 // polish, keeps marks and format, and sets fastDraft; the full run starts at concept. `next` adds runOverTime when the run is more than FAST_TOTAL minutes old.
