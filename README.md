@@ -1,4 +1,4 @@
-[![Tailor: animated websites for any business. Give it a name, a link or an idea. Beside the words, six websites made with Tailor.](docs/images/banner.webp)](https://madewithtailor.com/)
+[![Tailor: animated websites for any business. Give it a name, a link or an idea. Beside the words, six 3D websites made with Tailor.](docs/images/banner.webp)](https://madewithtailor.com/)
 
 <p align="center">
   <b>Overview</b> &nbsp;|&nbsp;
@@ -14,13 +14,26 @@
 
 **Animated websites for any business.** Give Tailor a name, a link or an idea. It designs and builds a one-page website for that business, with motion that shows what it does.
 
-[![Six websites made with Tailor, one after another, each with its own scene that moves as you scroll: a repair school, a clinic for musicians, a night kitchen, a bookkeeper, a seed library and a foundry](docs/images/hero.webp)](https://madewithtailor.com/)
+[![Six animated 3D websites made with Tailor, one after another, each moving as you scroll: a guide to the Taj Mahal, a kitchen maker, a packing machine, apartments by a lake, an island resort and a wedding venue](docs/images/hero.webp)](https://madewithtailor.com/sites#animated)
 
-*Six businesses, six different ideas. Each scene moves as you scroll.*
+*Real 3D, built by Tailor. Each scene moves as you scroll.*
 
-**Try it yourself:** [the foundry](https://madewithtailor.com/demos/foundry/tailor/) · [a sound effects studio](https://madewithtailor.com/demos/foley-studio/tailor/) · [all 60 demos](https://madewithtailor.com/#all)
+**Try one yourself:** [fly over Raigad Fort](https://madewithtailor.com/library/travel/raigad-fort/) · [walk down to the Taj Mahal](https://madewithtailor.com/library/travel/taj-mahal/) · [fit a kitchen](https://madewithtailor.com/library/home-services/modular-kitchen/) · [all the 3D sites](https://madewithtailor.com/sites#animated) · [every site](https://madewithtailor.com/sites)
 
-## One tool, very different sites
+## Ride through it, take it apart, change it
+
+| | |
+|---|---|
+| [![A guide to the Taj Mahal: Ride down the centre line, from dawn to full moon](docs/images/3d-taj-mahal.webp)](https://madewithtailor.com/site/taj-mahal)<br>**[A guide to the Taj Mahal](https://madewithtailor.com/site/taj-mahal)**<br>Ride down the centre line, from dawn to full moon | [![A kitchen maker: Red tape on a bare wall becomes a kitchen, and then it opens](docs/images/3d-modular-kitchen.webp)](https://madewithtailor.com/site/modular-kitchen)<br>**[A kitchen maker](https://madewithtailor.com/site/modular-kitchen)**<br>Red tape on a bare wall becomes a kitchen, and then it opens |
+| [![A maker of packing machines: The machine comes apart, goes back together, and you run it](docs/images/3d-packing-machine.webp)](https://madewithtailor.com/site/packing-machine)<br>**[A maker of packing machines](https://madewithtailor.com/site/packing-machine)**<br>The machine comes apart, goes back together, and you run it | [![Apartments not built yet: Your balcony rides up the tower and the trees drop away](docs/images/3d-lakeside-apartments.webp)](https://madewithtailor.com/site/lakeside-apartments)<br>**[Apartments not built yet](https://madewithtailor.com/site/lakeside-apartments)**<br>Your balcony rides up the tower and the trees drop away |
+| [![A resort on a lake island: Arrive by boat at dawn and stay until the lanterns are lit](docs/images/3d-island-resort.webp)](https://madewithtailor.com/site/island-resort)<br>**[A resort on a lake island](https://madewithtailor.com/site/island-resort)**<br>Arrive by boat at dawn and stay until the lanterns are lit | [![An architect: A whole house opens where you cut it](docs/images/3d-house-architect.webp)](https://madewithtailor.com/site/house-architect)<br>**[An architect](https://madewithtailor.com/site/house-architect)**<br>A whole house opens where you cut it |
+| [![A wedding venue: Change the number of guests and every chair moves](docs/images/3d-wedding-venue.webp)](https://madewithtailor.com/site/wedding-venue)<br>**[A wedding venue](https://madewithtailor.com/site/wedding-venue)**<br>Change the number of guests and every chair moves | [![A ring workshop: One ring comes apart and goes back together as yours](docs/images/3d-engagement-rings.webp)](https://madewithtailor.com/site/engagement-rings)<br>**[A ring workshop](https://madewithtailor.com/site/engagement-rings)**<br>One ring comes apart and goes back together as yours |
+
+*Click any picture to see the site and copy its prompt. The businesses are invented. The Taj Mahal site is an independent guide to the real place.*
+
+## Drawn animation, when 3D isn’t needed
+
+Most businesses don’t need a 3D scene. These sites are drawn, lighter and quicker to load.
 
 | | |
 |---|---|
