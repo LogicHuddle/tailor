@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-copy="site.title">Khaali Kamra: see your empty room furnished | Built with Tailor</title>
+<meta data-copy-content="site.description" name="description" content="An example site built with Tailor. A sample interior design studio in Mumbai. Watch one empty room fill up in 3D, three ways, and see what every piece costs.">
+<meta name="theme-color" content="#e9ecdf">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2343263f'/%3E%3Cpath d='M6 26V8l10-4 10 4v18l-10-6z' fill='%23f2b705'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Rozha; src: url(assets/fonts/rozha-one-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Rozha; src: url(assets/fonts/rozha-one-devanagari-400-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+0900-097F, U+200C-200D, U+25CC; }
+@font-face { font-family: Hanken; src: url(assets/fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Hanken; src: url(assets/fonts/hanken-grotesk-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+:root { --ground: #e9ecdf; --surface: #f8f9f2; --ink: #2a1f2d; --ink-2: #5d5160; --mark: #f2b705; --mark-text: #7a4b00; --on-mark: #2a1f2d; --plum: #43263f; --line: #c4c6b6; --bar: 68px; --edge: clamp(20px, 4.4vw, 72px); --ease: cubic-bezier(.22, .7, .2, 1); }
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { background: var(--ground); color: var(--ink); font: 400 19px/1.55 Hanken, sans-serif; overflow-x: clip; }
+h1, h2, h3 { font-family: Rozha, serif; font-weight: 400; line-height: 1; text-wrap: balance; }
+h2 { font-size: clamp(42px, 5.4vw, 80px); letter-spacing: -.01em; }
+h3 { font-size: clamp(32px, 3.2vw, 46px); }
+p { text-wrap: pretty; max-width: 60ch; }
+a { color: inherit; text-underline-offset: .18em; }
+img, svg, canvas { display: block; max-width: 100%; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+.skip { position: fixed; left: 12px; top: -90px; z-index: 50; background: var(--ink); color: var(--surface); padding: 12px 18px; }
+.skip:focus { top: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 11px 24px; background: var(--mark); color: var(--on-mark); font-weight: 650; line-height: 1.2; text-decoration: none; border-radius: 4px; box-shadow: 0 4px 0 #b98600; transition: transform .14s var(--ease), box-shadow .14s var(--ease), background .2s; }
+.btn:active { transform: translateY(4px); box-shadow: 0 0 0 #b98600; }
+@media (hover: hover) { .btn:hover { background: #ffca26; } }
+.btn.quiet { background: var(--surface); box-shadow: 0 4px 0 #b9bba9; }
+.btn.quiet:active { box-shadow: 0 0 0 #b9bba9; }
+@media (hover: hover) { .btn.quiet:hover { background: #fff; } }
+section { scroll-margin-top: var(--bar); position: relative; }
+.wrap { max-width: 1296px; margin: 0 auto; }
+.pad { padding: clamp(84px, 13vh, 150px) var(--edge); }
+.note { font-size: 17px; color: var(--ink-2); }
+
+.bar { position: sticky; top: 0; z-index: 30; height: var(--bar); display: flex; align-items: center; gap: 28px; padding: 0 var(--edge); background: var(--ground); }
+.bar .name { font: 400 27px/1 Rozha, serif; text-decoration: none; margin-right: auto; padding: 12px 0; }
+.links { display: flex; align-items: center; gap: 24px; }
+.links a:not(.btn) { text-decoration: none; padding: 10px 4px; }
+.links a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--mark); }
+.links .btn { min-height: 44px; padding: 7px 18px; }
+.menu { display: none; }
+
+/* the room */
+.stage { position: relative; background: var(--ground); }
+.stage > picture img { width: 100%; height: calc(100svh - var(--bar)); object-fit: cover; }
+.room:not(.live) canvas, .room:not(.live) .only-live { display: none; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; touch-action: pan-y; }
+.stops { list-style: none; padding: 48px var(--edge); display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.card h1 { font-size: clamp(76px, min(10.4vw, 21vh), 190px); line-height: .8; letter-spacing: -.02em; }
+.card h1 span { display: block; }
+.dev { font: 400 clamp(26px, 2.8vw, 40px)/1.2 Rozha, serif; color: var(--mark-text); margin: 22px 0 10px; }
+.card h2 { font-size: clamp(36px, 3.9vw, 58px); margin-bottom: 14px; }
+.lead { font-size: 22px; line-height: 1.4; max-width: 24em; }
+.go { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+[aria-pressed="false"] > .onn, [aria-pressed="true"] > .off { display: none; }
+.live { height: 920vh; }
+.live .stage { position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); overflow: hidden; cursor: grab; --d: 116px; }
+.live .held { cursor: grabbing; }
+.live .stage > picture img { position: absolute; inset: 0; height: 100%; }
+.live.ready canvas { opacity: 1; transition: opacity .5s; }
+.live .stops { position: absolute; left: 0; bottom: calc(var(--d) + 14px); width: min(640px, 47vw); padding: 0; display: block; }
+.live .stop { position: absolute; left: 0; bottom: 0; padding: 26px 30px 20px var(--edge); opacity: 0; visibility: hidden; transform: translateX(-28px); transition: opacity .25s, transform .7s var(--ease), visibility 0s .3s; cursor: auto; }
+.live .stop:not(:first-child) { width: min(470px, 38vw); min-width: 400px; background: var(--ground); border-radius: 0 6px 6px 0; }
+.live .stop.on { opacity: 1; visibility: visible; transform: none; transition-delay: .1s, .1s, 0s; }
+.keys { position: absolute; left: 0; right: 0; bottom: 0; height: var(--d); padding: 0 var(--edge); display: flex; align-items: center; gap: 16px 34px; z-index: 4; background: var(--plum); color: var(--surface); cursor: auto; }
+.keys :focus-visible { outline-color: #fff; }
+.chips { display: flex; gap: 22px; margin-right: auto; }
+.chips button { display: flex; align-items: center; gap: 14px; min-height: 76px; background: none; font-weight: 600; line-height: 1.2; text-align: left; color: var(--surface); }
+.chips img { width: 76px; height: 76px; border-radius: 3px; box-shadow: 0 5px 0 rgb(0 0 0 / .45); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.chips [aria-pressed="true"] img { transform: translateY(-9px) rotate(-3deg); box-shadow: 0 0 0 4px var(--mark), 0 16px 16px rgb(0 0 0 / .4); }
+@media (hover: hover) { .chips [aria-pressed="false"]:hover img { transform: translateY(-4px); } }
+.switch { min-height: 48px; padding: 8px 18px; border-radius: 4px; background: #62405d; color: var(--surface); font-weight: 600; white-space: nowrap; }
+.switch[data-evening] { min-width: 104px; } .switch[data-play] { min-width: 84px; }
+@media (hover: hover) { .switch:hover { background: #754e6f; } }
+.slip { background: var(--surface); padding: 30px 24px 22px; position: relative; }
+.slip::before { content: ""; position: absolute; top: -13px; left: 50%; width: 104px; height: 28px; margin-left: -52px; background: #ecd58c; opacity: .94; transform: rotate(-1.5deg); }
+.slip label { display: grid; grid-template-columns: 26px 1fr auto; gap: 12px; align-items: center; min-height: 44px; border-bottom: 1px dashed var(--line); cursor: pointer; line-height: 1.25; }
+.slip input { width: 22px; height: 22px; accent-color: var(--plum); margin: 0; cursor: pointer; }
+.slip .v { font-variant-numeric: tabular-nums; }
+.slip label:has(input:not(:checked)) span { color: var(--ink-2); text-decoration: line-through; }
+.sum { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 14px; }
+.sum b { font: 400 34px/1 Rozha, serif; }
+.tab { position: absolute; right: var(--edge); bottom: calc(var(--d) + 36px); width: 312px; z-index: 3; box-shadow: 0 18px 34px rgb(42 31 45 / .22); opacity: 0; visibility: hidden; transform: translateY(40px) rotate(2.5deg); transition: opacity .3s, transform .7s var(--ease), visibility 0s .4s; cursor: auto; }
+.tab label { font-size: 17px; }
+.small-only, .room:not(.live) .big-only { display: none; } .room:not(.live) .small-only { display: block; }
+.stage[data-stop="3"] .tab, .stage[data-stop="4"] .tab, .stage[data-stop="5"] .tab { opacity: 1; visibility: visible; transform: rotate(-1deg); transition-delay: .25s, .25s, 0s; }
+
+/* three rooms */
+.live + .three { margin-top: -100vh; }
+.three { background: var(--surface); z-index: 5; padding-bottom: 0; }
+.three .in { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px 64px; align-items: end; margin-bottom: clamp(48px, 8vh, 88px); }
+.rm { position: relative; }
+.rm .pic { overflow: hidden; }
+.rm img { width: 100%; height: min(92vh, 62vw); object-fit: cover; }
+.rm .say { background: var(--c); color: #fff; padding: 34px 38px 38px; width: min(520px, 90%); position: absolute; bottom: 0; }
+.rm:nth-of-type(odd) .say { left: var(--edge); } .rm:nth-of-type(even) .say { right: var(--edge); }
+.rm .say h3 { margin-bottom: 12px; } .rm .say a { display: inline-block; padding: 12px 0 8px; min-height: 48px; font-weight: 600; }
+.rm .say :focus-visible { outline-color: #fff; }
+
+/* cost */
+.cost { background: var(--ground); }
+.cost .two { display: grid; grid-template-columns: 1fr minmax(0, 620px); gap: 48px clamp(40px, 8vw, 130px); align-items: start; }
+.cost .txt { position: sticky; top: calc(var(--bar) + 56px); }
+.cost .txt p { margin-top: 18px; }
+.pickst { display: grid; gap: 10px; margin-top: 30px; border: 0; padding: 0; }
+.pickst label { display: flex; align-items: center; gap: 18px; min-height: 64px; cursor: pointer; font-weight: 600; }
+.pickst img { width: 64px; height: 64px; border-radius: 3px; box-shadow: 0 4px 0 #a9ab9a; transition: transform .3s var(--ease); }
+.pickst input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pickst input:checked + img { box-shadow: 0 0 0 4px var(--mark); transform: rotate(-3deg); }
+.pickst input:focus-visible + img { outline: 3px solid var(--plum); outline-offset: 6px; }
+.bill { padding: 54px clamp(20px, 4vw, 48px) 40px; box-shadow: 0 26px 50px rgb(42 31 45 / .15); will-change: transform; }
+.bill h3 { margin-bottom: 18px; }
+.bill label { min-height: 66px; }
+.bill .w { grid-column: 2 / -1; height: 7px; margin: -6px 0 10px; background: var(--ground); }
+.bill .w i { display: block; height: 100%; background: var(--plum); transform-origin: 0 50%; }
+.bill .sum { padding-top: 24px; } .bill .sum b { font-size: clamp(42px, 5vw, 68px); }
+
+/* steps */
+.steps { background: #8b4a37; color: #fff; }
+.steps .two { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(36px, 7vw, 110px); margin-top: 32px; }
+.steps .fix { position: sticky; top: calc(var(--bar) + 40px); align-self: start; }
+.steps svg { width: 100%; height: auto; max-height: calc(100svh - var(--bar) - 80px); }
+.tape { fill: none; stroke: #f0dc9c; stroke-width: .11; }
+.steps .fu { fill: var(--c); } .steps .ou { fill: none; stroke: #f0dc9c; stroke-width: .06; }
+.steps .tag rect { fill: #f8f9f2; } .steps .tag text { font-size: .2px; font-weight: 650; fill: #2a1f2d; text-anchor: middle; }
+.steps ol { list-style: none; padding: 0; }
+.steps li { padding: 9vh 0; } .steps li:first-child { padding-top: 5vh; }
+.steps li h3 { margin-bottom: 10px; } .steps li b { display: block; margin-top: 12px; font-size: 24px; font-weight: 650; }
+.steps :focus-visible { outline-color: #fff; }
+
+/* visit */
+.visit { background: var(--ground); }
+.visit .split { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(40px, 7vw, 110px); align-items: center; }
+.frame { position: relative; perspective: 1500px; max-width: 460px; width: 100%; justify-self: center; border: 18px solid #5a2f26; border-bottom: 0; }
+.frame img { width: 100%; height: auto; aspect-ratio: 1 / 2; object-fit: cover; object-position: 28% 50%; }
+.leaf { position: absolute; inset: 0; background: #1f6b5a; transform-origin: 0 50%; backface-visibility: hidden; box-shadow: inset -6px 0 0 #17503f; will-change: transform; }
+.leaf::before, .leaf::after { content: ""; position: absolute; left: 13%; right: 13%; border: 3px solid #17503f; box-shadow: inset 3px 3px 0 #2e8571; }
+.leaf::before { top: 7%; height: 40%; } .leaf::after { bottom: 7%; height: 38%; }
+.knob { position: absolute; right: 5%; top: 51%; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe9a6, #c48f1e 60%, #7d560c); box-shadow: 0 3px 5px rgb(0 0 0 / .4); }
+.mat { height: 16px; background: #5a2f26; margin: 0 -18px; position: absolute; left: 0; right: 0; bottom: -16px; }
+form { display: grid; gap: 16px; margin-top: 28px; max-width: 580px; }
+.f label { display: block; font-weight: 650; margin-bottom: 6px; }
+.f input, .f textarea { width: 100%; min-height: 52px; padding: 12px 14px; background: var(--surface); border: 2px solid var(--ink-2); border-radius: 4px; font-size: 18px; }
+.f textarea { min-height: 112px; resize: vertical; line-height: 1.4; }
+.f [aria-invalid="true"] { border-color: #a3271b; }
+.err { min-height: 26px; color: #8f1f14; font-size: 17px; }
+.send { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 8px; }
+.visit h2 { margin-bottom: 16px; }
+
+footer { background: var(--plum); color: var(--surface); padding: 64px var(--edge); }
+footer .wrap { display: grid; grid-template-columns: 1.2fr 1.4fr 1fr; gap: 32px 56px; }
+footer h2 { font-size: 40px; margin-bottom: 12px; } footer h3 { font: 650 19px/1.3 Hanken, sans-serif; margin-bottom: 8px; } footer p, footer a { font-size: 17px; color: #dccfda; }
+footer a { display: inline-block; padding: 10px 0; } footer :focus-visible { outline-color: #fff; }
+
+@media (max-width: 1000px), (max-height: 560px) { .big-only { display: none; } .small-only { display: block; } }
+@media (max-width: 1000px) { .tab { display: none; } .three .in, .cost .two, .visit .split, footer .wrap { grid-template-columns: 1fr; } .cost .txt { position: static; } .links { gap: 14px; } .chips span { font-size: 17px; } .chips { gap: 14px; } .keys { gap: 12px 16px; } .chips button { gap: 10px; } .chips img { width: 60px; height: 60px; } }
+@media (max-width: 860px) {
+  .menu { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 8px 14px; border-radius: 4px; background: var(--surface); font-weight: 650; }
+  .links { position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--edge) 28px; visibility: hidden; opacity: 0; transform: translateY(-12px); transition: opacity .2s, transform .3s cubic-bezier(.32, .72, 0, 1), visibility 0s .3s; box-shadow: 0 24px 40px rgb(42 31 45 / .18); }
+  .links.open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .links a:not(.btn) { padding: 14px 0; font-size: 22px; } .links .btn { margin-top: 14px; min-height: 52px; }
+}
+@media (max-width: 760px) {
+  body { font-size: 18px; } .live .stage { --d: 178px; }
+  .live .stops { width: 100%; bottom: var(--d); } .live .stop, .live .stop:not(:first-child) { width: 100%; min-width: 0; padding: 14px var(--edge) 20px; border-radius: 0; background: var(--ground); }
+  .card h1 { font-size: min(21vw, 12vh); } .card h1 span { display: inline-block; } .dev { font-size: 24px; margin: 10px 0 2px; } .card h2 { font-size: 34px; margin-bottom: 8px; } .lead { font-size: 19px; } .go { margin-top: 14px; gap: 12px; } .go .btn { padding: 11px 16px; }
+  .keys { flex-wrap: wrap; align-content: center; gap: 12px; } .chips { flex-basis: 100%; justify-content: space-between; margin: 0; gap: 8px; } .chips button { flex: 1; min-height: 78px; gap: 9px; flex-direction: column; align-items: flex-start; padding: 0; } .chips img { width: 48px; height: 48px; } .chips span { font-size: 16px; } .switch { flex: 1; min-height: 46px; }
+  .rm img { height: 74vw; } .rm .say { position: static; width: 100%; padding: 26px var(--edge) 34px; }
+  .steps .two { grid-template-columns: 1fr; gap: 0; } .steps .fix { top: var(--bar); background: #8b4a37; z-index: 1; padding: 12px 0; } .steps svg { max-height: 40svh; } .steps li { padding: 7vh 0; } .frame { max-width: 250px; }
+}
+@media (max-height: 560px) and (min-width: 600px) { .live .stage { --d: 68px; } .chips img { width: 44px; height: 44px; } .chips button { min-height: 50px; } .chips span, .tab { display: none; } .live .stops { width: 50vw; bottom: var(--d); } .live .stop, .live .stop:not(:first-child) { padding-top: 10px; padding-bottom: 10px; width: 46vw; min-width: 0; } .card h1 { font-size: 58px; } .dev { font-size: 20px; margin: 8px 0 2px; } .card h2 { font-size: 30px; } .lead { font-size: 17px; } .go { margin-top: 10px; } .steps svg { max-height: 70svh; } }
+@media (max-width: 760px) { .room:not(.live) .stage > picture img { height: 46svh; object-position: 50% 30%; } .room:not(.live) .stops { padding-top: 0; } }
+.room:not(.live) .card h1 { font-size: 76px; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: .01ms !important; animation: none !important; } }
+</style>
+<script>
+// One loop for the whole page. Sections add themselves: read() first, then write(), every frame.
+const loop = (() => { const L = [], m = matchMedia('(prefers-reduced-motion: reduce)'); let calm = m.matches, last = performance.now(); m.addEventListener('change', e => { calm = e.matches; }); const f = now => { const raw = now - last, dt = Math.min(.05, raw / 1000); last = now; for (const s of L) s.read(); for (const s of L) s.write(dt, calm, raw); requestAnimationFrame(f); }; requestAnimationFrame(f); return { add(s) { L.push(s); } }; })();
+const span = (el, from, to) => { const h = innerHeight, t = el.getBoundingClientRect().top; return Math.min(1, Math.max(0, (from * h - t) / ((from - to) * h))); };
+// How blocks come in: rise (the block comes up from below) and grow (a picture reaches full size). Read from scroll, so they run back too.
+const move = (el, kind, from = 1, to = .45) => { let p = 1, was = -1; const o = el.parentElement; loop.add({ read() { p = span(o, from, to); }, write(dt, calm) { const e = calm ? 1 : 1 - Math.pow(1 - p, 3); if (Math.abs(e - was) < .0005) return; was = e; el.style.transform = e === 1 ? '' : kind === 'grow' ? `scale(${(.84 + .16 * e).toFixed(4)})` : `translateY(${((1 - e) * 13).toFixed(2)}svh)`; } }); };
+// What the visitor has chosen: which room, and what they took out of it. The scene, the bill and the form all read it.
+const kk = { style: 0, out: [new Set(), new Set(), new Set()], fns: [], on(f) { this.fns.push(f); }, go() { this.fns.forEach(f => f()); }, set(i) { this.style = i; this.go(); }, take(k, off) { this.out[this.style][off ? 'add' : 'delete'](k); this.go(); } };
+</script>
+<link rel="canonical" href="https://madewithtailor.com/library/home-services/interior-designer/"><meta property="og:type" content="website"><meta property="og:site_name" content="Built with Tailor"><meta property="og:title" content="Khaali Kamra: see your empty room furnished | Built with Tailor"><meta property="og:description" content="An example site built with Tailor. A sample interior design studio in Mumbai. Watch one empty room fill up in 3D, three ways, and see what every piece costs."><meta property="og:url" content="https://madewithtailor.com/library/home-services/interior-designer/"><meta property="og:image" content="https://madewithtailor.com/assets/sites/large/home-services-interior-designer.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="750"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Khaali Kamra: see your empty room furnished (sample studio)","description":"An example site built with Tailor. A sample interior design studio in Mumbai. Watch one empty room fill up in 3D, three ways, and see what every piece costs.","url":"https://madewithtailor.com/library/home-services/interior-designer/","mainEntityOfPage":"https://madewithtailor.com/site/interior-designer","isPartOf":{"@type":"WebSite","name":"Tailor","url":"https://madewithtailor.com/"},"creator":{"@type":"SoftwareApplication","name":"Tailor","url":"https://madewithtailor.com/","applicationCategory":"DeveloperApplication"}}</script></head>
+<body>
+<a data-copy="site.link" class="skip" href="#main">Skip to the page</a>
+<nav data-copy-aria-label="site.nav_aria_label" class="bar" data-nav aria-label="Main">
+  <a data-copy="site.link_2" class="name" href="#room">Khaali Kamra</a>
+  <button data-copy="site.button" class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <div class="links" id="links">
+    <a data-copy="site.link_3" href="#three">Rooms</a><a data-copy="site.link_4" href="#cost">Cost</a><a data-copy="site.link_5" href="#steps">How it works</a>
+    <a data-copy="site.button_2" class="btn" href="#visit">Book a home visit</a>
+  </div>
+</nav>
+<main id="main" tabindex="-1">
+<!-- section:room -->
+<section data-copy-aria-label="room.section_aria_label" class="room" id="room" data-section="room" data-signature aria-label="The empty room">
+  <script>
+  { const s = document.getElementById('room'), c = document.createElement('canvas'); let g = null; try { g = c.getContext('webgl2'); } catch {} if (g) { s.classList.add('live'); g.getExtension('WEBGL_lose_context')?.loseContext(); } }
+  </script>
+  <div class="stage" data-stop="0">
+    <picture><source media="(max-width: 760px)" srcset="assets/empty-phone.webp"><img data-copy-alt="room.img_alt" src="assets/empty-wide.webp" width="1600" height="900" alt="A 3D model of an empty room with bare plaster walls, a concrete floor and sun coming through the balcony door." fetchpriority="high"></picture>
+    <canvas aria-hidden="true"></canvas>
+    <ol class="stops">
+      <li class="stop card on"><h1><span data-copy="room.span">Khaali</span> <span data-copy="room.span_2">Kamra</span></h1><p data-copy="room.text" class="dev" lang="hi">ख़ाली कमरा</p><p data-copy="room.lede" class="lead">You’ve got the keys and an empty room. Tell us how you live and we’ll fill it.</p><div class="go"><a data-copy="room.button" class="btn" href="#visit" data-action="primary">Book a home visit</a><button class="btn quiet only-live" type="button" data-play aria-pressed="false"><span data-copy="room.span_3" class="off">Fill the room</span><span data-copy="room.span_4" class="onn">Pause</span></button></div></li>
+      <li class="stop card"><h2 data-copy="room.title">Start with the floor</h2><p data-copy="room.text_2">It’s the biggest thing in the room, so it goes first. <span class="only-live">Pick a sample below and the rest follows from it.</span></p></li>
+      <li class="stop card"><h2 data-copy="room.title_2">Then the seat you’ll use most</h2><p data-copy="room.text_3">It goes where the light is good. The storage and the tables fit round it, not the other way about.</p></li>
+      <li class="stop card"><h2 data-copy="room.title_3">Take out what you don’t need</h2><p data-copy="room.text_4" class="big-only">Untick a line on the bill. The piece leaves the room and the price drops.</p><p data-copy="room.text_5" class="small-only">The bill further down lists every piece. Untick one and the price drops.</p></li>
+      <li class="stop card"><h2 data-copy="room.title_4">Sit down for a minute</h2><p data-copy="room.text_6">We check every room from a chair, because that’s where you’ll see it from.</p></li>
+      <li class="stop card"><h2 data-copy="room.title_5">Same room, after dark</h2><p data-copy="room.text_7">The lamps do the work now. We can show you your own room like this before you buy a thing.</p><div class="go"><a data-copy="room.button_2" class="btn" href="#visit">Book a home visit</a><a data-copy="room.button_3" class="btn quiet" href="#cost">See the full bill</a></div></li>
+    </ol>
+    <div data-copy-aria-label="room.div_aria_label" class="tab slip only-live" data-bill role="group" aria-label="What’s in the room"></div>
+    <div class="keys only-live">
+      <div data-copy-aria-label="room.div_aria_label_2" class="chips" role="group" aria-label="Choose a style"><button type="button" aria-pressed="true"><img src="assets/chip-chettinad.webp" width="360" height="360" alt=""><span data-copy="room.span_5">Chettinad</span></button><button type="button" aria-pressed="false"><img src="assets/chip-deco.webp" width="360" height="360" alt=""><span data-copy="room.span_6">Bombay Deco</span></button><button type="button" aria-pressed="false"><img src="assets/chip-quiet.webp" width="360" height="360" alt=""><span data-copy="room.span_7">Quiet</span></button></div>
+      <button class="switch" type="button" data-evening aria-pressed="false"><span data-copy="room.span_8" class="off">Evening</span><span data-copy="room.span_9" class="onn">Daytime</span></button>
+      <button class="switch" type="button" data-play aria-pressed="false"><span data-copy="room.span_10" class="off">Play</span><span data-copy="room.span_11" class="onn">Pause</span></button>
+    </div>
+  </div>
+  <script src="assets/scene.js" defer></script>
+</section>
+<!-- /section:room -->
+
+<!-- section:three -->
+<section class="three pad" id="three" data-section="three" style="padding-left:0;padding-right:0">
+  <div style="padding:0 var(--edge)"><div class="wrap in"><h2 data-copy="three.title">One room, three ways to live in it</h2><p data-copy="three.text">The walls, the door and the light are the same in each: 5.4 m by 4.2 m. These are design samples in 3D, not finished homes.</p></div></div>
+  <article class="rm" style="--c:#7a2020"><div class="pic"><img data-copy-alt="three.img_alt" src="assets/chettinad.webp" width="1500" height="940" loading="lazy" alt="The Chettinad room: a swing by the balcony door, a teak daybed with bolsters, patterned cement tiles and a brass lantern."></div><div class="say"><h3 data-copy="three.heading">Chettinad</h3><p data-copy="three.text_2">For a house where someone always drops in. Cement tiles that stay cool, teak, brass, and a swing hung from the ceiling. Expect a queue for the swing.</p><a data-copy="three.link" href="#room" data-sit="0">Sit in this room</a></div></article>
+  <article class="rm" style="--c:#14594b"><div class="pic"><img data-copy-alt="three.img_alt_2" src="assets/deco.webp" width="1500" height="940" loading="lazy" alt="The Bombay Deco room: a curved coral sofa, mint walls, terrazzo floor and a round striped rug."></div><div class="say"><h3 data-copy="three.heading_2">Bombay Deco</h3><p data-copy="three.text_3">For evenings with people over. The curved seats put everyone in the same conversation, and terrazzo forgives a dropped glass of anything.</p><a data-copy="three.link_2" href="#room" data-sit="1">Sit in this room</a></div></article>
+  <article class="rm" style="--c:#5b4a2f"><div class="pic"><img data-copy-alt="three.img_alt_3" src="assets/quiet.webp" width="1500" height="940" loading="lazy" alt="The Quiet room: a linen sofa, an oak table, a leather armchair and pale lime plaster walls."></div><div class="say"><h3 data-copy="three.heading_3">Quiet</h3><p data-copy="three.text_4">For coming home tired. Oak, linen, lime plaster and almost nothing else. Everything you own needs a door to go behind.</p><a data-copy="three.link_3" href="#room" data-sit="2">Sit in this room</a></div></article>
+  <script>
+  { const R = [...document.querySelectorAll('#three .pic')].map(el => ({ el, im: el.firstElementChild, p: 1, was: -1 })); loop.add({ read() { for (const r of R) r.p = span(r.el, 1, .12); }, write(dt, calm) { for (const r of R) { const e = calm ? 1 : 1 - Math.pow(1 - r.p, 2); if (Math.abs(e - r.was) < .0005) continue; r.was = e; r.el.style.clipPath = e >= 1 ? '' : `inset(0 ${((1 - e) * 34).toFixed(2)}%)`; r.im.style.transform = e >= 1 ? '' : `scale(${(1.16 - .16 * e).toFixed(4)})`; } } }); }
+  </script>
+</section>
+<!-- /section:three -->
+
+<!-- section:cost -->
+<section class="cost pad" id="cost" data-section="cost">
+  <div class="wrap two">
+    <div class="txt"><h2 data-copy="cost.title">Every piece is on the bill</h2><p data-copy="cost.text">Sample prices for the whole room, fitted. Untick anything you already own.</p>
+      <fieldset data-copy-aria-label="cost.fieldset_aria_label" class="pickst" aria-label="Room"><label><input type="radio" name="st" value="0" checked><img src="assets/chip-chettinad.webp" width="360" height="360" alt=""><span data-copy="cost.span_14">Chettinad</span></label><label><input type="radio" name="st" value="1"><img src="assets/chip-deco.webp" width="360" height="360" alt=""><span data-copy="cost.span_15">Bombay Deco</span></label><label><input type="radio" name="st" value="2"><img src="assets/chip-quiet.webp" width="360" height="360" alt=""><span data-copy="cost.span_16">Quiet</span></label></fieldset>
+    </div>
+    <div class="bill slip"><h3 data-copy="cost.heading" data-title>Chettinad</h3><div data-copy-aria-label="cost.div_aria_label" data-bill data-wide role="group" aria-label="The bill"><label><input type="checkbox" checked disabled><span data-copy="cost.span">Floor</span><span data-copy="cost.span_2" class="v">₹1,30,000</span></label><div class="w"><i style="width:50.0%"></i></div><label><input type="checkbox" checked disabled><span data-copy="cost.span_3">Seating</span><span data-copy="cost.span_4" class="v">₹2,10,000</span></label><div class="w"><i style="width:80.8%"></i></div><label><input type="checkbox" checked disabled><span data-copy="cost.span_5">Swing</span><span data-copy="cost.span_6" class="v">₹95,000</span></label><div class="w"><i style="width:36.5%"></i></div><label><input type="checkbox" checked disabled><span data-copy="cost.span_7">Storage</span><span data-copy="cost.span_8" class="v">₹85,000</span></label><div class="w"><i style="width:32.7%"></i></div><label><input type="checkbox" checked disabled><span data-copy="cost.span_9">Lights</span><span data-copy="cost.span_10" class="v">₹60,000</span></label><div class="w"><i style="width:23.1%"></i></div><label><input type="checkbox" checked disabled><span data-copy="cost.span_11">Small things</span><span data-copy="cost.span_12" class="v">₹60,000</span></label><div class="w"><i style="width:23.1%"></i></div><p class="sum"><span data-copy="cost.span_13">Total</span><b data-copy="cost.b">₹6,40,000</b></p></div></div>
+  </div>
+  <script type="application/json" data-copy-json="cost.bills">{"total":"Total","names":["Chettinad","Bombay Deco","Quiet"],"bills":[[["floor","Floor",130000],["seat","Seating",210000],["swing","Swing",95000],["store","Storage",85000],["light","Lights",60000],["small","Small things",60000]],[["floor","Floor",160000],["seat","Seating",260000],["table","Tables",80000],["store","Storage",100000],["light","Lights",70000],["small","Small things",50000]],[["floor","Floor",145000],["seat","Seating",205000],["table","Tables",55000],["store","Storage",95000],["light","Lights",45000],["small","Small things",35000]]]}</script>
+  <script>
+  { const W = JSON.parse(document.querySelector('script[data-copy-json="cost.bills"]').textContent), H = [...document.querySelectorAll('[data-bill]')], rs = n => '₹' + n.toLocaleString('en-IN'), T = document.querySelector('[data-title]'), R = [...document.querySelectorAll('.pickst input')]; let drawn = -1, bars = [];
+    const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
+    const draw = () => { const L = W.bills[kk.style], out = kk.out[kk.style]; if (drawn !== kk.style) { drawn = kk.style; H.forEach(h => { h.replaceChildren(...L.flatMap(([k, n, v]) => { const l = mk('label'), i = mk('input'); i.type = 'checkbox'; i.dataset.k = k; if (k === 'floor') i.disabled = true; i.addEventListener('change', () => kk.take(k, !i.checked)); const p = mk('span', 'v', rs(v)); p.dataset.checkSkip = ''; l.append(i, mk('span', '', n), p); if (!h.hasAttribute('data-wide')) return [l]; const w = mk('div', 'w'), b = mk('i'); b.style.width = v / 2600 + '%'; w.append(b); return [l, w]; }), (() => { const s = mk('p', 'sum'), b = mk('b'); b.dataset.checkSkip = ''; s.setAttribute('aria-live', 'polite'); s.append(mk('span', '', W.total), b); return s; })()); }); T.textContent = W.names[kk.style]; bars = [...document.querySelectorAll('.bill .w i')].map((el, i) => ({ el, k: L[i][0], was: -1, v: 0, p: 1 })); }
+      const sum = L.reduce((a, [k, , v]) => a + (out.has(k) ? 0 : v), 0); H.forEach(h => { h.querySelectorAll('input').forEach(i => { i.checked = !out.has(i.dataset.k); }); h.querySelector('.sum b').textContent = rs(sum); }); R.forEach((r, i) => { r.checked = i === kk.style; }); };
+    R.forEach((r, i) => r.addEventListener('change', () => kk.set(i))); kk.on(draw); draw();
+    const bill = document.querySelector('.bill'), box = bill.parentElement; let p = 1, was = -1; loop.add({ read() { p = span(box, 1, .3); for (const b of bars) b.p = span(b.el.parentElement, .96, .6); }, write(dt, calm) { const e = calm ? 1 : 1 - Math.pow(1 - p, 3); if (e !== was) { was = e; bill.style.transform = e >= 1 ? '' : `translateY(${((1 - e) * 15).toFixed(2)}vh) rotate(${((1 - e) * 5).toFixed(2)}deg)`; } for (const b of bars) { const t = kk.out[kk.style].has(b.k) ? 0 : calm ? 1 : b.p; b.v = calm ? t : b.v + (t - b.v) * (1 - Math.exp(-10 * dt)); if (Math.abs(b.v - b.was) < .001) continue; b.was = b.v; b.el.style.transform = `scaleX(${b.v.toFixed(3)})`; } } }); }
+  </script>
+</section>
+<!-- /section:cost -->
+
+<!-- section:steps -->
+<section class="steps pad" id="steps" data-section="steps">
+  <div class="wrap">
+    <h2 data-copy="steps.title">From tape on the floor to a finished room</h2>
+    <div class="two">
+      <div class="fix">
+        <svg data-copy-aria-label="steps.svg_aria_label" viewBox="-.35 -.75 6.1 5.3" role="img" aria-label="A floor plan of the room marked out in masking tape, filling up as the steps go by">
+          <g class="fus"><g style="--c:#43263f"><rect class="fu" x="1.6" y=".12" width="2.3" height=".95"/><rect class="ou" x="1.6" y=".12" width="2.3" height=".95"/></g><g style="--c:#f2b705"><rect class="fu" x=".55" y="1.35" width=".75" height="1.7"/><rect class="ou" x=".55" y="1.35" width=".75" height="1.7"/></g><g style="--c:#2f7a67"><rect class="fu" x="4.3" y=".12" width=".98" height=".5"/><rect class="ou" x="4.3" y=".12" width=".98" height=".5"/></g><g style="--c:#e9ecdf"><rect class="fu" x="2" y="1.4" width="1.9" height="1.35"/><rect class="ou" x="2" y="1.4" width="1.9" height="1.35"/></g><g style="--c:#c98a5a"><circle class="fu" cx="2.95" cy="2.05" r=".4"/><circle class="ou" cx="2.95" cy="2.05" r=".4"/></g><g style="--c:#f2b705"><rect class="fu" x="4.05" y="1.75" width=".72" height=".8"/><rect class="ou" x="4.05" y="1.75" width=".72" height=".8"/></g></g>
+          <path class="tape" pathLength="1" d="M0 1V0H5.4V4.2H0V3.3"/><path class="tape" pathLength="1" d="M0 -.4H5.4M0 -.52V-.28M5.4 -.52V-.28" style="stroke-width:.05"/>
+          <g class="tag"><rect x="2.15" y="-.56" width="1.1" height=".34"/><text data-copy="steps.drawing_label" x="2.7" y="-.32">5.4 m</text></g>
+          <g class="tags"><g class="tag"><rect x="2.1" y=".42" width="1.3" height=".32"/><text data-copy="steps.drawing_label_2" x="2.75" y=".65">Seating</text></g><g class="tag"><rect x=".45" y="2.05" width=".95" height=".32"/><text data-copy="steps.drawing_label_3" x=".925" y="2.28">Swing</text></g><g class="tag"><rect x="4.24" y=".22" width="1.1" height=".32"/><text data-copy="steps.drawing_label_4" x="4.79" y=".45">Storage</text></g></g>
+        </svg>
+      </div>
+      <ol>
+        <li><h3 data-copy="steps.heading">We visit</h3><p data-copy="steps.text">We measure the room and ask how you live: who cooks, who naps, who works at the table.</p><b data-copy="steps.b">1 day</b></li>
+        <li><h3 data-copy="steps.heading_2">You see three rooms</h3><p data-copy="steps.text_2">Your own room, in 3D, three ways. Mix them if you like.</p><b data-copy="steps.b_2">2 weeks</b></li>
+        <li><h3 data-copy="steps.heading_3">We fix the price</h3><p data-copy="steps.text_3">Every piece is listed with its cost before work starts.</p><b data-copy="steps.b_3">1 week</b></li>
+        <li><h3 data-copy="steps.heading_4">We fill it</h3><p data-copy="steps.text_4">We build, deliver and set the room. You turn up with your bags.</p><b data-copy="steps.b_4">6 to 8 weeks</b></li>
+      </ol>
+    </div>
+  </div>
+  <script>
+  move(document.querySelector('#steps .wrap'), 'rise', 1, .5);
+  { const s = document.getElementById('steps'), li = [...s.querySelectorAll('li')], tp = [...s.querySelectorAll('.tape')], ou = [...s.querySelectorAll('.ou')], fu = [...s.querySelectorAll('.fu')], tg = [...s.querySelectorAll('.tags .tag')], c = x => Math.min(1, Math.max(0, x)); ou.forEach(o => o.setAttribute('pathLength', 1)); let P = [1, 1, 1, 1], was = '';
+    loop.add({ read() { const v = s.querySelector('svg'); P = li.map((l, i) => i ? span(l, .85, .3) : span(v, .95, .25)); }, write(dt, calm) { const p = calm ? [1, 1, 1, 1] : P, key = p.map(x => x.toFixed(3)).join(); if (key === was) return; was = key; tp.forEach(t => { t.style.strokeDasharray = p[0] >= 1 ? '' : `${p[0]} 1`; }); ou.forEach((o, i) => { const t = c(p[1] * 1.8 - i * .16); o.style.strokeDasharray = t >= 1 ? '' : `${t} 1`; o.style.opacity = t > 0 ? 1 : 0; }); tg.forEach((g, i) => { const t = c(p[2] * 1.8 - i * .3); g.style.opacity = t; g.style.transform = t >= 1 ? '' : `translateY(${(-.5 * (1 - t)).toFixed(3)}px)`; }); fu.forEach((f, i) => { const t = c(p[3] * 2 - i * .2); f.style.opacity = t; f.style.transform = t >= 1 ? '' : `translateY(${(-1.1 * (1 - t) * (1 - t)).toFixed(3)}px)`; }); } }); }
+  </script>
+</section>
+<!-- /section:steps -->
+
+<!-- section:visit -->
+<section class="visit pad" id="visit" data-section="visit">
+  <div class="wrap split">
+    <div class="frame" aria-hidden="true"><img src="assets/evening.webp" width="1200" height="1200" loading="lazy" alt=""><div class="leaf"><span class="knob"></span></div><div class="mat"></div></div>
+    <div>
+      <h2 data-copy="visit.title">Show us the empty room</h2>
+      <p data-copy="visit.text">The first visit is free and takes about an hour. Your message opens in WhatsApp or your mail app, ready to send.</p>
+      <form novalidate>
+        <div class="f"><label data-copy="visit.label" for="k-name">Your name</label><input id="k-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+        <div class="f"><label data-copy="visit.label_2" for="k-email">Email</label><input id="k-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
+        <div class="f"><label data-copy="visit.label_3" for="k-msg">Message</label><textarea id="k-msg" name="message" autocomplete="off"></textarea></div>
+        <div class="send"><button data-copy="visit.button" class="btn" type="submit" value="whatsapp">Write on WhatsApp</button><button data-copy="visit.button_2" class="btn quiet" type="submit" value="mail">Write an email</button></div>
+        <p class="note" role="status"></p>
+      </form>
+      <p data-copy="visit.text_2" class="note">namaste@khaalikamra.example is a sample address. The studio’s phone number goes here.</p>
+    </div>
+  </div>
+  <script type="application/json" data-copy-json="visit.words">{"msg":"I’d like a home visit. I like the {s} room best so far.","names":["Chettinad","Bombay Deco","Quiet"],"name":"Add your name so we know who to ask for.","email":"Add an email address, like name@example.com.","wa":"WhatsApp should now be open. Choose who to send it to.","mail":"Your mail app should now be open with the message ready.","subject":"Home visit","sign":"From {name} ({email})"}</script>
+  <script>
+  { const s = document.getElementById('visit'), W = JSON.parse(document.querySelector('script[data-copy-json="visit.words"]').textContent), f = s.querySelector('form'), m = f.message, st = f.querySelector('[role=status]'); let own = false; m.addEventListener('input', () => { own = true; }); const fill = () => { if (!own) m.value = W.msg.replace('{s}', W.names[kk.style]); }; kk.on(fill); fill();
+    const bad = (i, k) => { const ok = k === 'name' ? i.value.trim() : /^\S+@\S+\.\S+$/.test(i.value.trim()); i.setAttribute('aria-invalid', String(!ok)); document.getElementById('e-' + k).textContent = ok ? '' : W[k]; return !ok; }; const N = f.elements.namedItem('name'), E = f.elements.namedItem('email'); [[N, 'name'], [E, 'email']].forEach(([i, k]) => { i.addEventListener('blur', () => { if (i.value) bad(i, k); }); i.addEventListener('input', () => { if (i.getAttribute('aria-invalid') === 'true') bad(i, k); }); });
+    f.addEventListener('submit', e => { e.preventDefault(); const a = bad(N, 'name'), b = bad(E, 'email'); if (a || b) return (a ? N : E).focus(); const t = m.value + '\n\n' + W.sign.replace('{name}', N.value.trim()).replace('{email}', E.value.trim()), wa = e.submitter?.value !== 'mail'; if (wa) window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener'); else location.href = 'mailto:namaste@khaalikamra.example?subject=' + encodeURIComponent(W.subject) + '&body=' + encodeURIComponent(t); st.textContent = wa ? W.wa : W.mail; });
+    const h = s.querySelector('.frame'), l = s.querySelector('.leaf'); let p = 1, was = -1; loop.add({ read() { p = span(h, .75, .12); }, write(dt, calm) { const v = calm ? 1 : p * p * (3 - 2 * p); if (v === was) return; was = v; l.style.transform = `rotateY(${(-v * 82).toFixed(2)}deg)`; } }); }
+  </script>
+</section>
+<!-- /section:visit -->
+</main>
+<!-- section:footer -->
+<footer data-section="footer">
+  <div class="wrap">
+    <div><h2 data-copy="footer.title">Khaali Kamra</h2><p data-copy="footer.text">A sample studio, made to show what a site like this can do.</p></div>
+    <div><h3 data-copy="footer.heading">About the rooms</h3><p data-copy="footer.text_2">The studio, the rooms and the prices are made up. A real studio would show its own pieces here, and photographs of finished homes.</p></div>
+    <div><h3 data-copy="footer.heading_2">Credits</h3><a data-copy="footer.link" href="https://polyhaven.com/license">Some furniture, plants and surfaces: Poly Haven, CC0</a></div>
+  </div>
+<script>
+move(document.querySelector('footer .wrap'), 'rise', 1, .7);
+{ const b = document.querySelector('.menu'), m = document.getElementById('links'), set = o => { b.setAttribute('aria-expanded', o); m.classList.toggle('open', o); };
+  b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true')); m.addEventListener('click', e => { if (e.target.closest('a')) set(false); }); addEventListener('keydown', e => { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); } });
+  const l = [...m.querySelectorAll('a')].map(a => ({ a, s: document.querySelector(a.getAttribute('href')) })); let now = null, was = null; loop.add({ read() { now = null; for (const x of l) { const r = x.s.getBoundingClientRect(); if (r.top < innerHeight * .4 && r.bottom > innerHeight * .4) now = x; } }, write() { if (now === was) return; was = now; for (const x of l) x === now ? x.a.setAttribute('aria-current', 'true') : x.a.removeAttribute('aria-current'); } }); }
+</script>
+</footer>
+<!-- /section:footer -->
+<aside data-tailor aria-label="About this example" style="all:initial;display:block;position:relative;z-index:1;box-sizing:border-box;background:#070708;color:#F5F4F1;font:400 16px/1.5 system-ui,sans-serif;padding:22px 24px;text-align:center"><b style="font-weight:600">Interior designer, a website built with Tailor.</b> This is an example: the business is invented. <a href="https://madewithtailor.com/site/interior-designer" style="all:initial;font:600 14px/1.3 system-ui,sans-serif;color:#F5F4F1;cursor:pointer;font-size:16px;line-height:1.5;text-decoration:underline;text-underline-offset:.2em;display:inline-block;padding:10px 4px">See how it was made and copy its prompt</a></aside><a data-tailor href="https://madewithtailor.com/site/interior-designer" style="all:initial;font:600 14px/1.3 system-ui,sans-serif;color:#F5F4F1;cursor:pointer;position:fixed;right:0;top:50%;z-index:2147483000;writing-mode:vertical-rl;transform:translateY(-50%);background:#070708;padding:16px 7px;border-radius:8px 0 0 8px;box-shadow:0 0 0 1px #ffffff40">Built with Tailor</a><style>@media(max-width:600px){a[data-tailor][style*=fixed]{font-size:12px!important;padding:12px 2px!important}}</style><script>if(self!==top)document.querySelectorAll('[data-tailor]').forEach(function(x){x.remove()})</script></body>
+</html>

@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-copy="site.title">Foldwell Rotary 16: packaging machine | Built with Tailor</title>
+<meta data-copy-content="site.description" name="description" content="An example site built with Tailor. A sample maker of pouch-packing machines for spices and snacks. Take the machine apart in 3D, run it by hand and follow one pouch from film to carton.">
+<meta name="theme-color" content="#f4f5f2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314553e'/%3E%3Cpath d='M9 7h14v18H9z' fill='%23f0b323'/%3E%3Cpath d='M9 11h14' stroke='%2314553e' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Overpass; src: url(assets/fonts/overpass-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Overpass Mono"; src: url(assets/fonts/overpass-mono-latin-wght-normal.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+:root { --ground: #e3e7e3; --surface: #f4f5f2; --ink: #14211b; --ink-2: #46544c; --enamel: #14553e; --on-enamel: #f4f5f2; --mark: #f0b323; --on-mark: #14211b; --chilli: #87332a; --line: #aab4ad; --bar: 64px; --edge: clamp(18px, 3.4vw, 56px); --ease: cubic-bezier(.3, .1, .2, 1); --band: 208px; }
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { background: var(--ground); color: var(--ink); font: 400 18px/1.5 Overpass, sans-serif; overflow-x: clip; }
+h1, h2, h3 { font-weight: 800; line-height: 1.04; letter-spacing: -.022em; text-wrap: balance; }
+h2 { font-size: clamp(36px, 4.6vw, 68px); }
+h3 { font-size: clamp(22px, 1.9vw, 27px); letter-spacing: -.012em; line-height: 1.15; }
+p { text-wrap: pretty; max-width: 62ch; }
+a { color: inherit; text-underline-offset: .2em; }
+img, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+ol, ul { list-style: none; padding: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.num { font-family: "Overpass Mono", monospace; font-weight: 600; font-variant-numeric: tabular-nums; }
+.skip { position: fixed; left: 12px; top: -90px; z-index: 50; background: var(--ink); color: var(--surface); padding: 12px 18px; }
+.skip:focus { top: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 22px 9px; border-radius: 6px; font-weight: 700; line-height: 1.15; text-decoration: none; background: var(--surface); box-shadow: inset 0 0 0 2px var(--ink); transition: background-color .18s var(--ease), transform .12s var(--ease); }
+.btn:active { transform: scale(.97); }
+.btn.go { background: var(--mark); color: var(--on-mark); box-shadow: none; }
+.btn[aria-pressed="true"]:not(.plain) { background: var(--enamel); color: var(--on-enamel); box-shadow: none; }
+@media (hover: hover) { .btn:hover { background: #dfe5df; } .btn.go:hover { background: #ffc94a; } .btn[aria-pressed="true"]:not(.plain):hover { background: #0d3f2d; } }
+section { position: relative; scroll-margin-top: var(--bar); }
+.pad { padding: clamp(72px, 11vh, 132px) var(--edge); }
+.wrap { max-width: 1400px; margin: 0 auto; }
+.sample { font-size: 15px; color: var(--ink-2); }
+
+.site { position: sticky; top: 0; z-index: 30; min-height: var(--bar); background: var(--surface); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 26px; padding: 0 var(--edge); }
+.name { display: flex; align-items: center; gap: 11px; margin-right: auto; min-height: 44px; font-weight: 900; font-size: 23px; letter-spacing: -.02em; text-decoration: none; }
+.name svg { width: 24px; height: 30px; }
+#menu { display: flex; align-items: center; gap: 22px; }
+#menu a:not(.btn) { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; font-size: 17px; }
+@media (hover: hover) { #menu a:not(.btn):hover { text-decoration: underline; text-decoration-thickness: 2px; } }
+#menu .btn { min-height: 44px; }
+.menub { display: none; }
+
+/* ---- the ride */
+.stage { position: relative; }
+.stage > picture img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+#tour:not(.live) :is(canvas, .only-live), #tour:not(.ready) :is(.stations, .leaders, .tags, .yours, .desk, .abouts), [data-load][hidden] { display: none; }
+#tour.live:not(.ready) button.only-live, #tour.live:not(.ready) ~ section button.only-live { visibility: hidden; }
+.stops > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 64px); align-items: center; padding: 28px var(--edge); }
+.stops > li:first-child { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); padding-block: 40px; background: var(--surface); }
+.stops > li picture { grid-column: 2; grid-row: 1 / 3; }
+.stops > li:not(:first-child) .text { align-self: end; } .stops > li:not(:first-child) .fig { align-self: start; }
+#tour:not(.live) ~ section .only-live, #tour.live .no3d, #tour.live ~ section .no3d { display: none; }
+.stops img { width: 100%; }
+.stops .text { max-width: 620px; }
+.stops h2 { font-size: clamp(28px, 2.9vw, 42px); margin-bottom: 10px; }
+h1 { font-size: clamp(36px, 4.1vw, 62px); font-weight: 900; line-height: .98; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.fig { border-left: 1px solid var(--line); padding-left: 24px; }
+.fig b { display: block; font: 600 clamp(28px, 2.7vw, 40px)/1.05 "Overpass Mono", monospace; letter-spacing: -.05em; }
+.fig span { font-size: 15px; line-height: 1.35; color: var(--ink-2); display: block; margin-top: 6px; max-width: 26ch; }
+
+#tour.live { height: 1000svh; margin-top: calc(-1 * var(--bar)); }
+.live .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #b9b7ae; cursor: grab; touch-action: pan-y; }
+.live .stage.held { cursor: grabbing; }
+.live .stage > picture, .live canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.live .stage > picture img { height: 100%; object-position: 50% 30%; }
+.live canvas { opacity: 0; transition: opacity .7s; touch-action: pan-y; }
+.live.ready canvas { opacity: 1; }
+.live .stops picture { display: none; }
+.live .band { position: absolute; inset: auto 0 0; height: var(--band); background: var(--surface); border-top: 2px solid var(--ink); cursor: default; }
+.live .stops > li, .live .abouts > div { position: absolute; inset: 0; padding: 20px var(--edge); display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: center; background: var(--surface); visibility: hidden; opacity: 0; transition: opacity .3s, visibility 0s .3s; }
+.live .stops > li.on, .live .stage:not([data-at]) .stops > li:first-child, .live .abouts > .on { visibility: visible; opacity: 1; transition: opacity .3s; }
+.live .exploring .stops > li { visibility: hidden; opacity: 0; transition: none; }
+.live .stops .text { max-width: none; }
+.live .stops h2, .abouts h2 { font-size: clamp(26px, 2.7vw, 38px); margin-bottom: 8px; }
+.live .stops p, .abouts p { font-size: 18px; line-height: 1.42; max-width: 68ch; }
+.live .stops > li:first-child .text { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+.live .stops > li:first-child h1 { font-size: clamp(32px, 3.5vw, 56px); }
+.driving .stops > li, .driving .abouts > div { grid-template-columns: minmax(0, 1fr) 620px !important; }
+.driving .fig, .stage:not(.exploring) .only-explore { display: none; }
+.desk { position: absolute; right: var(--edge); top: 0; bottom: 0; width: 620px; display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 6px 26px; align-content: center; visibility: hidden; opacity: 0; transition: opacity .3s, visibility 0s .3s; }
+.driving .desk { visibility: visible; opacity: 1; transition: opacity .3s; }
+.dialbox { grid-row: 1 / 3; text-align: center; font-size: 14px; line-height: 1.2; color: var(--ink-2); }
+.dial { display: block; width: 116px; height: 116px; margin: 0 auto 6px; border-radius: 50%; touch-action: none; cursor: grab; }
+.dial svg { width: 100%; height: 100%; }
+.speed { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 16px; font-weight: 700; }
+.speed output { font: 600 30px/1 "Overpass Mono", monospace; letter-spacing: -.05em; }
+.speed small { font: 400 15px/1.2 Overpass, sans-serif; letter-spacing: 0; color: var(--ink-2); }
+.speed input { grid-column: 1 / -1; width: 100%; height: 44px; accent-color: var(--enamel); cursor: pointer; }
+.keys { display: flex; flex-wrap: wrap; gap: 8px; }
+.keys .btn { white-space: nowrap; min-height: 44px; padding-inline: 15px; font-size: 16px; }
+
+.stations { position: absolute; top: calc(var(--bar) + 10px); left: var(--edge); right: var(--edge); z-index: 3; display: flex; gap: clamp(8px, 2.7vw, 46px); pointer-events: none; }
+.stations button { pointer-events: auto; display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 3px 15px 3px 4px; background: var(--surface); border-radius: 22px 6px 6px 22px; font-weight: 700; font-size: 17px; line-height: 1; }
+.stations b { display: grid; place-items: center; width: 38px; height: 38px; padding-top: 2px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 2px var(--ink); font: 600 19px/1 "Overpass Mono", monospace; }
+.stations button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.stations button[aria-pressed="true"] b { background: var(--mark); color: var(--on-mark); }
+.stations .first { margin-left: auto; margin-right: calc(8px - clamp(8px, 2.7vw, 46px)); }
+.stations svg { width: 24px; height: 24px; }
+@media (hover: hover) { .stations button:not([aria-pressed="true"]):hover b { background: var(--mark); } }
+.leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .3s; z-index: 2; }
+.leaders.on { opacity: 1; }
+.leaders path { stroke: var(--surface); stroke-width: 2; fill: none; }
+.leaders circle { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
+.tags { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; overflow: hidden; }
+.tags.on { opacity: 1; }
+.tags span { position: absolute; left: 0; top: 0; white-space: nowrap; background: var(--surface); padding: 4px 8px 2px 4px; border-radius: 12px 4px 4px 12px; font-size: 14px; line-height: 1.25; }
+.tags b { font: 600 14px/1 "Overpass Mono", monospace; margin: 0 6px 0 3px; }
+.tags i { font-style: normal; }
+.yours { position: absolute; left: 0; top: 0; visibility: hidden; background: var(--mark); color: var(--on-mark); font-weight: 700; font-size: 16px; line-height: 1; padding: 9px 12px 6px; border-radius: 6px 6px 6px 0; pointer-events: none; }
+.yours.on { visibility: visible; }
+
+/* ---- the loader: ten pouches on the film, each filling with turmeric as the 3D comes in */
+.coming { position: absolute; z-index: 3; top: calc(var(--bar) + 10px); left: var(--edge); display: flex; flex-direction: row-reverse; align-items: center; gap: 20px; background: var(--surface); padding: 8px 20px 8px 8px; border-radius: 6px; cursor: default; }
+.coming p { font-weight: 700; font-size: 17px; line-height: 1.2; min-width: 17em; max-width: none; }
+.coming b { display: inline-block; min-width: 4ch; margin-left: 6px; font: 600 20px/1 "Overpass Mono", monospace; letter-spacing: -.04em; text-align: right; }
+.filmstrip { display: flex; }
+.filmstrip i { position: relative; width: 38px; height: 52px; background: linear-gradient(var(--enamel) 0 0) 0 6px / 100% 7px no-repeat var(--mark); border-inline: 2px solid #d39a14; }
+.filmstrip i::before, .filmstrip i::after { content: ""; position: absolute; inset: 20px 5px 7px; border-radius: 3px; background: #fff6dd; }
+.filmstrip i::after { background: radial-gradient(circle, #e39a1d 0 .8px, transparent 1.4px) 1px 1px / 7px 5px, radial-gradient(circle, #a85c06 0 .9px, transparent 1.5px) 3px 2px / 5px 7px, radial-gradient(circle, #e39a1d 0 .7px, transparent 1.3px) 5px 4px / 11px 9px, #c67a0d; clip-path: inset(calc(100% * (1 - clamp(0, var(--done, 0) * 10 - var(--i), 1))) 0 0 0); transition: clip-path .25s linear; }
+.filmstrip.unknown i::after { clip-path: none; transition: none; opacity: 0; animation: filling 5s calc(var(--i) * .32s) infinite ease-in-out both; }
+@keyframes filling { 0%, 8% { opacity: 0; } 40%, 62% { opacity: 1; } 95%, 100% { opacity: 0; } }
+
+/* ---- how it works */
+.how { background: var(--surface); }
+.head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(24px, 5vw, 80px); align-items: end; margin-bottom: clamp(28px, 5vh, 56px); }
+.plan { width: 100%; height: auto; overflow: visible; }
+:is(.plan, .floorplan, .side) :is(.deck, .body, .cab) { fill: none; stroke: var(--ink); stroke-width: 7; }
+.plan .deck, .floorplan .deck { fill: #dbe1dc; stroke-width: 5; }
+.plan .body, .side .body { fill: var(--surface); }
+.land { stroke: var(--ink-2); stroke-width: 9; fill: none; }
+.web { fill: none; stroke: var(--ink-2); stroke-width: 5; }
+.flat { fill: none; stroke: var(--ink); stroke-width: 11; }
+.plan [data-pouches] path { stroke: var(--ink); stroke-width: 4; }
+.plan .full { fill: var(--mark); } .plan .empty { fill: #fff; }
+.mine { fill: var(--chilli); stroke: #fff; stroke-width: 7; }
+.ball circle { fill: var(--surface); stroke: var(--ink); stroke-width: 7; }
+.ball text { text-anchor: middle; font: 600 68px "Overpass Mono", monospace; fill: var(--ink); }
+.ball.now circle { fill: var(--ink); } .ball.now text { fill: var(--surface); }
+.rows { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 34px; border-top: 2px solid var(--ink); }
+.rows li { padding: 20px 20px 8px 0; }
+.rows li + li { padding-left: 20px; border-left: 1px solid var(--line); }
+.rows h3 { display: flex; gap: 10px; align-items: baseline; margin-bottom: 8px; }
+.rows p { font-size: 17px; line-height: 1.42; }
+.rows h3 .num { min-width: 1.5em; text-align: center; border-radius: 4px; padding: 3px 4px 0; transition: background-color .2s, color .2s; }
+.rows .now h3 .num { background: var(--ink); color: var(--surface); }
+.timing { margin-top: clamp(40px, 7vh, 72px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
+.timing dl { border-top: 2px solid var(--ink); }
+.timing dl div { display: grid; grid-template-columns: 4.2ch minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 13px 0 10px; border-bottom: 1px solid var(--line); }
+.timing dt { font: 600 30px/1 "Overpass Mono", monospace; letter-spacing: -.05em; text-align: right; }
+.timing dd { margin: 0; }
+
+/* ---- what it packs */
+.packs { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(20px, 3vw, 44px); }
+.packs li:first-child { grid-row: 1 / 3; }
+.packs li { display: flex; flex-direction: column; overflow: hidden; }
+.packs .pic { overflow: hidden; }
+.packs img { width: 100%; aspect-ratio: 16/8.6; object-fit: cover; transform: scale(calc(1.3 - .3 * var(--p, 1))); clip-path: inset(0 calc(46% * (1 - var(--p, 1))) 0 0); transform-origin: 0 50%; }
+#tour:not(.live) .stops img { clip-path: inset(0 0 0 calc(40% * (1 - var(--p, 1)))); }
+:is(.care dl, .spec) :is(dt, dd, th, td) { translate: calc(70px * (1 - var(--p, 1))) 0; }
+.floorplan { transform: translateX(calc(16% * (1 - var(--p, 1)))); }
+.spec, .care dl, .fitbox { overflow: clip; }
+.packs li:first-child .pic { flex: 1; }
+.packs li:first-child img { height: 100%; aspect-ratio: auto; min-height: 420px; }
+.packs .cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; padding-top: 14px; border-bottom: 8px solid var(--c); padding-bottom: 14px; }
+.packs p { font-size: 17px; line-height: 1.4; }
+.packs .btn { min-height: 44px; font-size: 16px; padding-inline: 16px; }
+.also { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px clamp(24px, 5vw, 80px); }
+
+/* ---- sizes */
+.sizes { background: var(--surface); }
+.sheet { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+.side { width: 100%; height: auto; }
+.side .cab { fill: #cfe0d6; } .side .ground { stroke: var(--ink); stroke-width: 10; }
+.side .web { fill: var(--mark); stroke: var(--ink); }
+.dim { stroke: var(--ink); stroke-width: 6; fill: none; stroke-dasharray: 9000; stroke-dashoffset: calc(9000 * (1 - var(--p, 1))); }
+.dimtext { font: 600 130px "Overpass Mono", monospace; letter-spacing: -6px; fill: var(--ink); text-anchor: middle; }
+.dimtext.start { text-anchor: start; } .dimtext.end { text-anchor: end; }
+.spec { border-collapse: collapse; width: 100%; border-top: 2px solid var(--ink); }
+.spec :is(th, td) { text-align: left; vertical-align: baseline; padding: 11px 0 8px; border-bottom: 1px solid var(--line); font-weight: 400; }
+.spec th { color: var(--ink-2); padding-right: 18px; width: 44%; }
+.spec td { font-weight: 700; }
+
+/* ---- floor */
+.fitbox { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.floorplan { width: 100%; height: auto; }
+.room { fill: var(--surface); stroke: var(--ink); stroke-width: 42; transition: none; }
+.clear { fill: #cfe0d6; stroke: var(--enamel); stroke-width: 8; stroke-dasharray: 50 34; }
+.floorplan .deck { fill: var(--surface); } .floorplan .body { fill: var(--surface); stroke-width: 9; }
+.floorplan .dimtext { font-size: 170px; }
+.tight .room { stroke: var(--chilli); }
+.slide { display: block; margin-top: 22px; font-weight: 700; }
+.slide output { font: 600 34px/1 "Overpass Mono", monospace; letter-spacing: -.05em; margin-left: 8px; }
+.slide input { display: block; width: 100%; height: 44px; accent-color: var(--enamel); cursor: pointer; }
+#fits { margin-top: 20px; padding-top: 16px; border-top: 2px solid var(--ink); font-weight: 700; font-size: 21px; line-height: 1.3; min-height: 5.2em; }
+
+/* ---- service */
+.service { background: var(--enamel); color: var(--on-enamel); }
+.service :focus-visible { outline-color: var(--mark); }
+.care { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.care .pic { overflow: hidden; }
+.care img { width: 100%; clip-path: inset(0 calc(60% * (1 - var(--p, 1))) 0 0); }
+.care dl { border-top: 2px solid currentColor; margin-top: 26px; }
+.care dl div { padding: 14px 0 11px; border-bottom: 1px solid #5e8c79; }
+.care dt { font-weight: 800; font-size: 21px; }
+.care dd { margin: 2px 0 0; }
+
+/* ---- quote */
+.ask { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 88px); align-items: start; }
+.ask form { background: var(--surface); padding: clamp(20px, 2.6vw, 40px); display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; border-top: 2px solid var(--ink); }
+.ask form > div.full, .ask form > .full { grid-column: 1 / -1; }
+.ask label { font-weight: 700; display: block; margin-bottom: 6px; }
+.ask :is(input, select, textarea) { width: 100%; min-height: 50px; padding: 11px 12px 9px; background: #fff; border: 2px solid var(--ink-2); border-radius: 4px; }
+.ask textarea { min-height: 120px; resize: vertical; display: block; }
+.ask [aria-invalid="true"] { border-color: var(--chilli); }
+.err { color: var(--chilli); font-weight: 700; font-size: 16px; min-height: 1.5em; max-width: none; }
+#sent { margin-top: 20px; background: var(--ink); color: var(--surface); padding: clamp(20px, 2.6vw, 40px); }
+#sent dl div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 12px; padding: 7px 0; border-top: 1px solid #52625a; }
+#sent dl { margin-top: 16px; } #sent dd { margin: 0; overflow-wrap: anywhere; }
+.gaps { margin-top: 28px; border-top: 2px solid var(--ink); }
+.gaps div { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: 16px; padding: 11px 0 8px; border-bottom: 1px solid var(--line); }
+.gaps dt { color: var(--ink-2); } .gaps dd { margin: 0; }
+.gap { background: #fff; outline: 1px dashed var(--ink-2); padding: 2px 8px 0; }
+
+footer { background: var(--ink); color: var(--surface); padding: 52px var(--edge) 60px; }
+footer .wrap { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: 24px 60px; }
+footer b { font-weight: 900; font-size: clamp(34px, 5vw, 72px); letter-spacing: -.035em; line-height: 1; }
+footer p + p { margin-top: 12px; }
+footer :focus-visible { outline-color: var(--mark); }
+
+@media (max-width: 1240px) {
+  .driving .stops > li, .driving .abouts > div { grid-template-columns: minmax(0, 1fr) 500px !important; }
+  .desk { width: 500px; } .live .stops > li:first-child .text { gap: 24px; }
+  .live .stops p, .abouts p { font-size: 17px; line-height: 1.36; }
+  .stations button { padding-right: 11px; font-size: 16px; gap: 6px; }
+}
+@media (max-width: 1000px) {
+  :root { --band: 312px; }
+  #menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--surface); border-bottom: 2px solid var(--ink); padding: 10px var(--edge) 22px; flex-direction: column; align-items: stretch; gap: 0; }
+  #menu.open { display: flex; }
+  #menu a:not(.btn) { min-height: 50px; border-bottom: 1px solid var(--line); font-size: 19px; }
+  #menu .btn { margin-top: 16px; min-height: 50px; }
+  .menub { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 2px; font-weight: 700; }
+  .menub svg { width: 22px; height: 16px; }
+  .live .stops > li, .live .abouts > div, .driving .stops > li, .driving .abouts > div { grid-template-columns: minmax(0, 1fr) !important; align-content: start; gap: 12px; padding-block: 18px 12px; }
+  .live .stops > li:first-child .text { grid-template-columns: 1fr; gap: 12px; }
+  .desk { left: var(--edge); right: var(--edge); width: auto; top: auto; bottom: 14px; height: 150px; grid-template-columns: 92px minmax(0, 1fr); gap: 0 18px; align-content: end; }
+  .dial { width: 84px; height: 84px; margin-bottom: 4px; }
+  .driving .stops p, .abouts p { font-size: 16px; line-height: 1.34; }
+  .driving .stops h2, .abouts h2 { font-size: 25px; margin-bottom: 4px; }
+  .speed output { font-size: 24px; }
+  .keys { flex-wrap: nowrap; gap: 6px; } .keys .btn { padding-inline: 10px; font-size: 15px; }
+  .rows { grid-template-columns: 1fr; } .rows li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } .rows li { padding: 16px 0 12px; }
+  .plan { position: sticky; top: var(--bar); z-index: 2; background: var(--surface); padding: 12px 0; }
+  .head, .timing, .sheet, .fitbox, .care, .ask, .also, footer .wrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  :root { --bar: 60px; }
+  body { font-size: 17px; }
+  .stops > li, .stops > li:first-child { grid-template-columns: minmax(0, 1fr); padding-block: 22px; gap: 16px; } .stops > li picture { grid-column: 1; grid-row: auto; }
+  #tour:not(.live) .stage > picture img { aspect-ratio: 1; object-position: 50% 24%; } h1 { font-size: clamp(28px, 8.4vw, 36px); }
+  .fig { border-left: 0; padding-left: 0; display: flex; align-items: baseline; gap: 14px; } .fig b { white-space: nowrap; } .fig span { margin: 0; max-width: none; }
+  .live .stops > li:first-child h1 { font-size: clamp(30px, 8.6vw, 36px); }
+  .live .stops p { font-size: 17px; }
+  .live .stops > li:first-child .fig { display: none; }
+  .acts { margin-top: 12px; gap: 10px; } .acts .btn { flex: 1; padding-inline: 12px; }
+  .coming { left: 12px; right: 12px; top: calc(var(--bar) + 10px); display: block; padding: 9px 10px 10px; }
+  .coming p { display: flex; align-items: baseline; justify-content: space-between; font-size: 16px; margin: 0 2px 7px; min-width: 0; } .filmstrip i { flex: 1; height: 44px; } .filmstrip i::before, .filmstrip i::after { inset: 18px 4px 6px; }
+  .stations { top: calc(var(--bar) + 7px); left: 12px; right: 12px; justify-content: space-between; gap: 2px; }
+  .stations button { padding: 0; width: 44px; height: 44px; justify-content: center; border-radius: 50%; background: none; }
+  .stations button[aria-pressed="true"] { background: none; color: inherit; }
+  .stations button > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stations .first { margin: 0; }
+  .stations b, .stations .ic { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 2px var(--ink); }
+  .stations button[aria-pressed="true"] :is(b, .ic) { background: var(--mark); color: var(--on-mark); }
+  .tags i { display: none; } .tags span { border-radius: 12px; padding: 4px 5px 2px; } .tags b { margin: 0; }
+  .packs { grid-template-columns: minmax(0, 1fr); } .packs li:first-child { grid-row: auto; } .packs li:first-child img { min-height: 0; aspect-ratio: 16/11; }
+  .dimtext { font-size: 210px; } .floorplan .dimtext { font-size: 300px; }
+  .ball circle { r: 150px; } .ball text { font-size: 190px; transform: translateY(42px); } .mine { r: 52px; } .plan { padding-top: 26px; }
+  .spec th { width: 46%; }
+  .ask form { grid-template-columns: minmax(0, 1fr); margin-inline: calc(var(--edge) * -1); padding-inline: var(--edge); }
+}
+@media (max-width: 760px) and (max-height: 800px) { :root { --band: 300px; } }
+@media (prefers-reduced-motion: reduce) { .moving { display: none; } *, *::before, *::after { transition: none !important; animation: none !important; } .plan { position: static !important; } }
+</style>
+<link rel="canonical" href="https://madewithtailor.com/library/more/packing-machine/"><meta property="og:type" content="website"><meta property="og:site_name" content="Built with Tailor"><meta property="og:title" content="Foldwell Rotary 16: packaging machine | Built with Tailor"><meta property="og:description" content="An example site built with Tailor. A sample maker of pouch-packing machines for spices and snacks. Take the machine apart in 3D, run it by hand and follow one pouch from film to carton."><meta property="og:url" content="https://madewithtailor.com/library/more/packing-machine/"><meta property="og:image" content="https://madewithtailor.com/assets/sites/large/more-packing-machine.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="750"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Foldwell Rotary 16: a rotary pouch-packing machine (sample)","description":"An example site built with Tailor. A sample maker of pouch-packing machines for spices and snacks. Take the machine apart in 3D, run it by hand and follow one pouch from film to carton.","url":"https://madewithtailor.com/library/more/packing-machine/","mainEntityOfPage":"https://madewithtailor.com/site/packing-machine","isPartOf":{"@type":"WebSite","name":"Tailor","url":"https://madewithtailor.com/"},"creator":{"@type":"SoftwareApplication","name":"Tailor","url":"https://madewithtailor.com/","applicationCategory":"DeveloperApplication"}}</script></head>
+<body>
+<a data-copy="site.link" class="skip" href="#how">Skip the 3D tour</a>
+<header class="site">
+  <a data-copy-aria-label="site.link_aria_label" class="name" href="#tour" aria-label="Foldwell, back to the top"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M1 1h22v28H1z" fill="#f0b323"/><path d="M1 1h22v7H1z" fill="#14553e"/><path d="M1 1h22v28H1z" fill="none" stroke="#14211b" stroke-width="2"/></svg><span data-copy="site.span">Foldwell</span></a>
+  <nav data-copy-aria-label="site.nav_aria_label" id="menu" data-nav aria-label="Main">
+    <a data-copy="site.link_2" href="#how">How it works</a>
+    <a data-copy="site.link_3" href="#packs">What it packs</a>
+    <a data-copy="site.link_4" href="#sizes">Sizes and power</a>
+    <a data-copy="site.link_5" href="#floor">Floor space</a>
+    <a data-copy="site.link_6" href="#service">Service</a>
+    <a data-copy="site.button" class="btn go" href="#quote">Ask for a quote</a>
+  </nav>
+  <button class="menub" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M0 2h22M0 8h22M0 14h22" stroke="currentColor" stroke-width="2.4"/></svg><span data-copy="site.span_2">Menu</span></button>
+</header>
+<main>
+<!-- section:machine -->
+<section id="tour" data-section="machine" data-signature data-scene="assets/machine.js?4cb32fdeab" data-scene-bytes="6345813">
+  <div class="stage">
+    <picture><source media="(max-width: 760px)" srcset="assets/hero-phone.webp"><img data-copy-alt="machine.img_alt" src="assets/hero-wide.webp" width="1440" height="900" alt="The Rotary 16, a green and steel pouch-packing machine about as long as a van, standing in a workshop. Yellow film runs across it from left to right." fetchpriority="high"></picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="coming" data-load hidden>
+      <p id="load-text"><span data-load-text data-build="Putting the machine together" data-copy="machine.load" data-copy-data-build="machine.load_build">Bringing in the machine</span> <b data-load-number aria-hidden="true" data-check-skip></b></p>
+      <div class="filmstrip" role="progressbar" aria-labelledby="load-text" aria-valuemin="0" aria-valuemax="100"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></div>
+    </div>
+    <svg class="leaders" aria-hidden="true"></svg>
+    <div class="tags" aria-hidden="true"></div>
+    <div data-copy="machine.div" class="yours" aria-hidden="true">Your pouch</div>
+    <div data-copy-aria-label="machine.div_aria_label" class="stations" role="group" aria-label="Look at one station">
+      <button type="button" data-fly="film" aria-pressed="false"><b data-copy="machine.b">1</b><span data-copy="machine.span">Film</span></button>
+      <button type="button" data-fly="forming" aria-pressed="false"><b data-copy="machine.b_2">2</b><span data-copy="machine.span_2">Fold</span></button>
+      <button type="button" data-fly="filling" aria-pressed="false"><b data-copy="machine.b_3">3</b><span data-copy="machine.span_3">Fill</span></button>
+      <button type="button" data-fly="sealing" aria-pressed="false"><b data-copy="machine.b_4">4</b><span data-copy="machine.span_4">Seal</span></button>
+      <button type="button" data-fly="cutting" aria-pressed="false"><b data-copy="machine.b_5">5</b><span data-copy="machine.span_5">Cut</span></button>
+      <button type="button" class="first tool" data-fly="whole" aria-pressed="false"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.5 9.5A8 8 0 1 0 20 13" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M21 3.5v7h-7z" fill="currentColor"/></svg></i><span data-copy="machine.span_6">Turn it</span></button>
+      <button type="button" class="tool" data-follow aria-pressed="false"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM5 8h14" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></i><span data-copy="machine.span_7">Follow a pouch</span></button>
+    </div>
+    <div class="band">
+      <ol class="stops">
+        <li data-stop><div class="text"><h1 data-copy="machine.title">A roll of film goes in. <br>Full pouches come out.</h1><div><p data-copy="machine.text">The Rotary 16 folds, fills, seals and cuts pouches of spice and snacks. Nothing stops between one pouch and the next.</p><div class="acts"><a data-copy="machine.button" class="btn go" data-action="primary" href="#quote">Ask for a quote</a><button data-copy="machine.button_2" class="btn plain only-live" type="button" data-play aria-pressed="false">Play the tour</button></div></div></div><div class="fig"><b data-copy="machine.b_6">120</b><span data-copy="machine.span_8">pouches a minute at most. A sample figure: Foldwell is a made-up company.</span></div></li>
+        <li data-stop><picture><img data-copy-alt="machine.img_alt_2" src="assets/view-1.webp" width="1440" height="900" loading="lazy" alt="The machine with its doors and guards off, showing the row of gears under the deck."></picture><div class="text"><h2 data-copy="machine.title_2">One motor turns everything</h2><p data-copy="machine.text_2">The covers come off. Under the deck is a single line of gears. Every wheel above is tied to it, so nothing can drift out of step.</p></div><div class="fig"><b data-copy="machine.b_7">6 teeth</b><span data-copy="machine.span_9">of gear go by for each pouch, on every wheel</span></div></li>
+        <li data-stop><picture><img data-copy-alt="machine.img_alt_3" src="assets/view-2.webp" width="1440" height="900" loading="lazy" alt="Printed film coming off a roll and over four steel rollers to a polished steel plough."></picture><div class="text"><h2 data-copy="machine.title_3">1. The film unrolls</h2><p data-copy="machine.text_3">Flat printed film comes off the roll and over rollers that keep it tight. Then a steel plough folds it in half. The fold becomes the bottom of the pouch.</p></div><div class="fig"><b data-copy="machine.b_8">320 mm</b><span data-copy="machine.span_10">wide film makes a pouch 160 mm high. Sample size.</span></div></li>
+        <li data-stop><picture><img data-copy-alt="machine.img_alt_4" src="assets/view-3.webp" width="1440" height="900" loading="lazy" alt="Folded film wrapped round a steel drum with ten heated bars."></picture><div class="text"><h2 data-copy="machine.title_4">2. Hot bars seal the sides</h2><p data-copy="machine.text_4">The folded film wraps round a drum with heated bars. Each bar presses one seal. That makes a row of pouches, still joined, still open at the top.</p></div><div class="fig"><b data-copy="machine.b_9">10 bars</b><span data-copy="machine.span_11">on the drum, so one turn makes 10 pouches</span></div></li>
+        <li data-stop><picture><img data-copy-alt="machine.img_alt_5" src="assets/view-4.webp" width="1440" height="900" loading="lazy" alt="Turmeric falling from steel cups through spouts into open pouches on the pocket wheel."></picture><div class="text"><h2 data-copy="machine.title_5">3. Each pouch is filled as it moves</h2><p data-copy="machine.text_5">The wheel holds the side seals closer together than the pouch is wide, so each mouth bows open. A spout dips in, and one measured cup of spice drops through.</p></div><div class="fig"><b data-copy="machine.b_10">16 pockets</b><span data-copy="machine.span_12">round the wheel, each with its own cup and spout</span></div></li>
+        <li data-stop><picture><img data-copy-alt="machine.img_alt_6" src="assets/view-5.webp" width="1440" height="900" loading="lazy" alt="Filled pouches passing between sealing wheels and then the rotary knife."></picture><div class="text"><h2 data-copy="machine.title_6">4 and 5. Sealed, then cut</h2><p data-copy="machine.text_6">Hot wheels close the top and cool wheels set it. Then a turning knife cuts through the middle of each side seal. The blade moves at the speed of the film, so it never pulls.</p></div><div class="fig"><b data-copy="machine.b_11">3 blades</b><span data-copy="machine.span_13">on the knife, so it turns once for 3 pouches</span></div></li>
+        <li data-stop><picture><img data-copy-alt="machine.img_alt_7" src="assets/view-6.webp" width="1440" height="900" loading="lazy" alt="The machine taken apart, each station floating above its place on the deck."></picture><div class="text"><h2 data-copy="machine.title_7">It comes apart station by station</h2><p data-copy="machine.text_7">The parts lift off in the order the pouch meets them. Anything that touches food can come off for washing.</p></div><div class="fig"><b data-copy="machine.b_12">5 stations</b><span data-copy="machine.span_14">film, fold, fill, seal and cut</span></div></li>
+        <li data-stop><picture><img data-copy-alt="machine.img_alt_8" src="assets/view-7.webp" width="1440" height="900" loading="lazy" alt="Every part of the machine laid out in rows on the workshop floor, seen from above."></picture><div class="text"><h2 data-copy="machine.title_8">Every part has a number</h2><p data-copy="machine.text_8">When something wears out, you ask for it by its number. The same numbers are in the manual and on the parts list.</p></div><div class="fig"><b data-copy="machine.b_13">23 parts</b><span data-copy="machine.span_15">in this sample model. A real machine has many more.</span></div></li>
+        <li data-stop><picture><img data-copy-alt="machine.img_alt_9" src="assets/view-8.webp" width="1440" height="900" loading="lazy" alt="The machine back in one piece and running."></picture><div class="text"><h2><span data-copy="machine.span_16" class="only-live">Now you run it</span><span data-copy="machine.span_17" class="no3d">And back together</span></h2><p data-copy="machine.text_9" class="only-live">It is back together. Turn the hand wheel, change the speed, or pick a station from the numbers above.</p><p data-copy="machine.text_10" class="no3d">With 3D and motion switched on, you can turn the hand wheel, change the speed and follow a pouch.</p></div></li>
+      </ol>
+      <div class="abouts">
+        <div data-about="film" inert><div class="text"><h2 data-copy="machine.title_9">1. Film</h2><p data-copy="machine.text_11">The rollers keep the film tight while the roll gets lighter. Drag the picture to look round.</p></div></div>
+        <div data-about="forming" inert><div class="text"><h2 data-copy="machine.title_10">2. Fold and side seals</h2><p data-copy="machine.text_12">The plough folds the film. The drum seals the sides of each pouch. Drag the picture to look round.</p></div></div>
+        <div data-about="filling" inert><div class="text"><h2 data-copy="machine.title_11">3. Fill</h2><p data-copy="machine.text_13">Cup, gate, spout and pocket turn together. Open the station to lift the hopper clear and see inside.</p></div></div>
+        <div data-about="sealing" inert><div class="text"><h2 data-copy="machine.title_12">4. Top seal</h2><p data-copy="machine.text_14">Two hot wheels, then two cool ones. Open the station to lift them off the film.</p></div></div>
+        <div data-about="cutting" inert><div class="text"><h2 data-copy="machine.title_13">5. Cut</h2><p data-copy="machine.text_15">Use the hand wheel to bring a blade round slowly. It meets the film in the middle of a seal.</p></div></div>
+        <div data-about="whole" inert><div class="text"><h2 data-copy="machine.title_14">Turn it</h2><p data-copy="machine.text_16">Drag the picture to walk round the machine. Take the covers off to see the gears.</p></div></div>
+        <div data-about="follow" inert><div class="text"><h2 data-copy="machine.title_15">Your pouch</h2><p data-copy="machine.text_17" id="tell" aria-live="polite">Follow one pouch from flat film to the carton.</p></div></div>
+      </div>
+      <div class="desk" inert>
+        <div class="dialbox"><div data-copy-aria-label="machine.div_aria_label_2" class="dial" role="slider" tabindex="0" data-keys aria-label="Hand wheel" aria-valuemin="-1000" aria-valuemax="1000" aria-valuenow="0"><svg viewBox="-60 -60 120 120" aria-hidden="true"><circle r="50" fill="none" stroke="#14211b" stroke-width="11"/><g><path d="M0 0V-48M0 0L42 24M0 0L-42 24" stroke="#14211b" stroke-width="8"/><circle r="12" fill="#14211b"/><circle cx="0" cy="-50" r="9" fill="#f0b323" stroke="#14211b" stroke-width="4"/></g></svg></div><span data-copy="machine.span_18">Turn by hand</span></div>
+        <div class="speed"><label data-copy="machine.label" for="speed">Pouches</label><div><output id="speedout" for="speed" data-check-skip>60</output> <small data-copy="machine.small">a minute, sample</small></div><input id="speed" type="range" min="40" max="120" step="5" value="60"></div>
+        <div class="keys"><button data-copy="machine.button_3" class="btn plain" type="button" data-run aria-pressed="true">Stop</button><button data-copy="machine.button_4" class="btn plain" type="button" data-open aria-pressed="false" hidden>Open it</button><button data-copy="machine.button_5" class="btn plain" type="button" data-covers hidden>Covers off</button><button data-copy="machine.button_6" class="btn plain only-explore" type="button" data-leave>Go back</button></div>
+      </div>
+    </div>
+  </div>
+<script type="application/json" data-copy-json="machine.words">{"perMinute":"pouches a minute","stop":"Stop","run":"Run","open":"Open it","close":"Close it","coversOff":"Covers off","coversOn":"Covers on","forward":"pouches forward","back":"pouches back","follow":{"film":"Flat film, just off the roll. It is not a pouch yet.","forming":"Folded in half. Now the drum presses the two side seals.","filling":"The mouth opens, the spout dips in and the spice drops.","sealing":"The mouth is flat again. Hot wheels close it, cool wheels set it.","cutting":"The knife cuts through the seal. It is a pouch on its own now.","out":"Full, sealed and cut. It rides the belt to the carton."}}</script>
+</section>
+<!-- /section:machine -->
+
+<!-- section:how -->
+<section id="how" class="how pad" data-section="how">
+  <div class="wrap">
+    <div class="head"><h2 data-copy="how.title">How one pouch is made</h2><p><span data-copy="how.span">This is the machine from above. The red dot is one pouch.</span> <span data-copy="how.span_2" class="moving">Scroll and it travels from the folded film to the carton.</span></p></div>
+<div class="onepouch">
+<!-- drawn:plan -->
+<svg data-copy-aria-label="how.svg_aria_label" class="plan" viewBox="-2330 -640 4860 1230" role="img" aria-label="The machine from above. Film comes in on the left, goes round the sealing drum and the pocket wheel, and leaves on the right as cut pouches.">
+<rect x="-1370" y="-510" width="2560" height="1020" rx="30" class="deck"/>
+<rect x="-2191" y="-392" width="382" height="320" class="body"/>
+<rect x="-1728" y="-402" width="56" height="340" class="body"/><rect x="-1628" y="-402" width="56" height="340" class="body"/><rect x="-1528" y="-402" width="56" height="340" class="body"/><rect x="-1408" y="-402" width="56" height="340" class="body"/>
+<path d="M-1300 -392L-945 -232L-1300 -72Z" class="body"/>
+<circle cx="-660" cy="0" r="179" class="body"/><circle cx="-80" cy="0" r="275" class="body"/><circle cx="-905" cy="-200" r="26" class="body"/><circle cx="-250" cy="-305" r="30" class="body"/>
+<g transform="translate(-660 0)"><path data-turn="drum" d="M179 0L129 0M144.8 105.2L104.4 75.8M55.3 170.2L39.9 122.7M-55.3 170.2L-39.9 122.7M-144.8 105.2L-104.4 75.8M-179 0L-129 0M-144.8 -105.2L-104.4 -75.8M-55.3 -170.2L-39.9 -122.7M55.3 -170.2L39.9 -122.7M144.8 -105.2L104.4 -75.8" class="land"/></g>
+<g transform="translate(-80 0)"><path data-turn="wheel" d="M275 0L205 0M254.1 105.3L189.4 78.5M194.5 194.5L145 145M105.3 254.1L78.5 189.4M0 275L0 205M-105.3 254.1L-78.5 189.4M-194.5 194.5L-145 145M-254.1 105.3L-189.4 78.5M-275 0L-205 0M-254.1 -105.3L-189.4 -78.5M-194.5 -194.5L-145 -145M-105.3 -254.1L-78.5 -189.4M0 -275L0 -205M105.3 -254.1L78.5 -189.4M194.5 -194.5L145 -145M254.1 -105.3L189.4 -78.5" class="land"/></g>
+<circle cx="360" cy="229" r="50" class="body"/><circle cx="360" cy="345" r="50" class="body"/><circle cx="520" cy="229" r="50" class="body"/><circle cx="520" cy="345" r="50" class="body"/>
+<circle cx="860" cy="221.8" r="57.3" class="body"/><circle cx="860" cy="352.3" r="57.3" class="body"/>
+<rect x="1160" y="217" width="860" height="200" class="body"/>
+<rect x="2050" y="167" width="360" height="300" class="body"/>
+<path class="flat" d="M-2000 -232L-1300 -232"/>
+<path class="web" d="M-945 -232L-933 -232L-921 -232L-909 -232L-897.1 -231L-886.3 -226L-878.1 -217.3L-873.6 -206.2L-872.2 -194.3L-871 -182.4L-869.8 -170.4L-868.5 -158.5L-867.3 -146.6L-866 -134.6L-864.8 -122.7L-863.5 -110.8L-862.3 -98.8L-861.1 -86.9L-859.8 -75L-858.6 -63L-857.3 -51.1L-856.1 -39.1L-854.8 -27.2L-853.6 -15.3L-852.4 -3.3L-851.1 8.6L-849.9 20.5L-848.2 32.4L-845.8 44.2L-842.7 55.7L-838.8 67.1L-834.2 78.2L-829 89L-823.1 99.4L-816.5 109.5L-809.3 119.1L-801.5 128.2L-793.2 136.9L-784.4 144.9L-775 152.5L-765.2 159.4L-755 165.7L-744.4 171.3L-733.5 176.3L-722.3 180.5L-710.8 184.1L-699.1 186.9L-687.3 189L-675.4 190.4L-663.4 191L-651.4 190.8L-639.5 189.9L-627.6 188.2L-615.8 185.8L-604.3 182.7L-592.9 178.8L-581.8 174.2L-571 169L-560.6 163.1L-550.5 156.5L-540.9 149.3L-531.8 141.5L-523.1 133.2L-515.1 124.4L-507.5 115L-500.6 105.2L-494.3 95L-488.7 84.4L-483.2 73.7L-477.8 63L-472.3 52.3L-466.9 41.6L-461.4 30.9L-456 20.3L-450.6 9.6L-445.1 -1.1L-439.7 -11.8L-434.2 -22.5L-428.8 -33.2L-423.3 -43.9L-417.9 -54.6L-412.4 -65.3L-407 -76L-401.5 -86.7L-396.1 -97.4L-390.7 -108.1L-385.2 -118.8L-379.8 -129.5L-374.3 -140.2L-368.9 -150.8L-363.4 -161.5L-358 -172.2L-352.5 -182.9L-347.1 -193.6L-341.7 -204.3L-336.2 -215L-330.8 -225.7L-325.3 -236.4L-319.9 -247.1L-314.4 -257.8L-309 -268.5L-303.5 -279.2L-298.1 -289.9L-292.7 -300.6L-287.2 -311.3L-281.8 -321.9L-274.5 -331.4L-264.5 -338L-252.9 -340.9L-241 -339.9L-230.1 -335L-221.4 -326.8L-215.8 -316.3L-214 -304.5L-216.2 -292.7L-222 -282.3L-229.5 -272.9L-237 -263.5L-244.5 -254.2L-252 -244.8L-259.4 -235.4L-266.9 -226L-274.4 -216.6L-281.9 -207.2L-289.4 -197.9L-296.8 -188.5L-304.3 -179.1L-311.2 -170.1L-317.7 -160.9L-323.8 -151.5L-329.6 -141.8L-335 -131.9L-339.9 -121.8L-344.5 -111.5L-348.7 -101L-352.5 -90.4L-355.8 -79.6L-358.7 -68.7L-361.2 -57.7L-363.2 -46.6L-364.8 -35.5L-366 -24.3L-366.8 -13L-367 -1.8L-366.9 9.5L-366.3 20.8L-365.3 32L-363.8 43.2L-361.9 54.3L-359.5 65.3L-356.7 76.2L-353.5 87L-349.9 97.7L-345.9 108.2L-341.4 118.6L-336.6 128.8L-331.3 138.7L-325.7 148.5L-319.6 158L-313.3 167.3L-306.5 176.3L-299.4 185.1L-292 193.6L-284.2 201.7L-276.1 209.6L-267.8 217.1L-259.1 224.3L-250.1 231.2L-240.9 237.7L-231.5 243.8L-221.8 249.6L-211.9 255L-201.8 259.9L-191.5 264.5L-181 268.7L-170.4 272.5L-159.6 275.8L-148.7 278.7L-137.7 281.2L-126.6 283.2L-115.5 284.8L-104.3 286L-93 286.8L-81.8 287L-69.9 287L-57.9 287L-45.9 287L-33.9 287L-21.9 287L-9.9 287L2.1 287L14.1 287L26.1 287L38.1 287L50.1 287L62.1 287L74.1 287L86.1 287L98.1 287L110.1 287L122.1 287L134.1 287L146.1 287L158.1 287L170.1 287L182.1 287L194.1 287L206.1 287L218.1 287L230.1 287L242.1 287L254.1 287L266.1 287L278.1 287L290.1 287L302.1 287L314.1 287L326.1 287L338.1 287L350.1 287L362.1 287L374.1 287L386.1 287L398.1 287L410.1 287L422.1 287L434.1 287L446.1 287L458.1 287L470.1 287L482.1 287L494.1 287L506.1 287L518.1 287L530.1 287L542.1 287L554.1 287L566.1 287L578.1 287L590.1 287L602.1 287L614.1 287L626.1 287L638.1 287L650.1 287L662.1 287L674.1 287L686.1 287L698.1 287L710.1 287L722.1 287L734.1 287L746.1 287L758.1 287L770.1 287L782.1 287L794.1 287L806.1 287L818.1 287L830.1 287L842.1 287L854.1 287"/>
+<g data-pouches></g>
+<circle data-mine r="26" cx="-276" cy="209.7" class="mine"/>
+<g class="ball" data-ball="1" transform="translate(-2000 -482)"><circle r="62"/><text data-copy="how.drawing_label" y="24">1</text></g><g class="ball" data-ball="2" transform="translate(-660 -270)"><circle r="62"/><text data-copy="how.drawing_label_2" y="24">2</text></g><g class="ball" data-ball="3" transform="translate(-80 -370)"><circle r="62"/><text data-copy="how.drawing_label_3" y="24">3</text></g><g class="ball" data-ball="4" transform="translate(440 87)"><circle r="62"/><text data-copy="how.drawing_label_4" y="24">4</text></g><g class="ball" data-ball="5" transform="translate(880 87)"><circle r="62"/><text data-copy="how.drawing_label_5" y="24">5</text></g>
+</svg>
+<!-- /drawn:plan -->
+    <ol class="rows">
+      <li data-station><h3><span data-copy="how.span_3" class="num">1</span><span data-copy="how.span_4">Film</span></h3><p data-copy="how.text">The roll feeds flat film over four rollers.</p></li>
+      <li data-station><h3><span data-copy="how.span_5" class="num">2</span><span data-copy="how.span_6">Fold</span></h3><p data-copy="how.text_2">The film is folded in half. The drum seals the sides of each pouch.</p></li>
+      <li data-station><h3><span data-copy="how.span_7" class="num">3</span><span data-copy="how.span_8">Fill</span></h3><p data-copy="how.text_3">The wheel opens each mouth. A spout dips in and the cup empties.</p></li>
+      <li data-station><h3><span data-copy="how.span_9" class="num">4</span><span data-copy="how.span_10">Seal</span></h3><p data-copy="how.text_4">The mouth is pulled flat, then pressed shut by hot and cool wheels.</p></li>
+      <li data-station><h3><span data-copy="how.span_11" class="num">5</span><span data-copy="how.span_12">Cut</span></h3><p data-copy="how.text_5">The knife parts the pouches. Belts carry them to the carton.</p></li>
+    </ol>
+    </div>
+    <div class="timing"><div><h3 data-copy="how.heading">Why it stays in step</h3><p data-copy="how.text_6">The wheels are geared to each other. Each one has a whole number of pouches to a turn.</p></div>
+    <dl><div><dt data-copy="how.term">10</dt><dd data-copy="how.detail">pouches to one turn of the sealing drum</dd></div><div><dt data-copy="how.term_2">16</dt><dd data-copy="how.detail_2">pouches to one turn of the pocket wheel</dd></div><div><dt data-copy="how.term_3">3</dt><dd data-copy="how.detail_3">pouches to one turn of the knife</dd></div><div><dt data-copy="how.term_4">4</dt><dd data-copy="how.detail_4">pouches to one turn of the hand wheel</dd></div></dl></div>
+  </div>
+</section>
+<!-- /section:how -->
+
+<!-- section:packs -->
+<section id="packs" class="pad" data-section="packs">
+  <div class="wrap">
+    <div class="head"><h2 data-copy="packs.title">Powders, flakes and small snacks</h2><p><span data-copy="packs.span">The cups measure by volume, so the product must pour.</span> <span data-copy="packs.span_2" class="only-live">Choose one and the machine above changes its film and its filling.</span></p></div>
+    <ul class="packs">
+      <li style="--c:#f0b323"><div class="pic"><img data-copy-alt="packs.img_alt" src="assets/pack-turmeric.webp" width="1200" height="900" loading="lazy" alt="Yellow pouches of ground turmeric leaving the machine on a belt."></div><div class="cap"><div><h3 data-copy="packs.heading">Ground spice</h3><p data-copy="packs.text">Turmeric, coriander, garam masala. Sample pouch 100 g.</p></div><button data-copy-aria-label="packs.button_aria_label" data-copy="packs.button" class="btn plain only-live" type="button" data-try="turmeric" aria-label="Run turmeric on the machine">Run it</button></div></li>
+      <li style="--c:#a8231a"><div class="pic"><img data-copy-alt="packs.img_alt_2" src="assets/pack-chilli.webp" width="1200" height="900" loading="lazy" alt="Chilli flakes dropping through steel cups into red pouches."></div><div class="cap"><div><h3 data-copy="packs.heading_2">Flakes and seeds</h3><p data-copy="packs.text_2">Chilli flakes, cumin, mustard. Sample pouch 70 g.</p></div><button data-copy-aria-label="packs.button_aria_label_2" data-copy="packs.button_2" class="btn plain only-live" type="button" data-try="chilli" aria-label="Run chilli on the machine">Run it</button></div></li>
+      <li style="--c:#8f5a24"><div class="pic"><img data-copy-alt="packs.img_alt_3" src="assets/pack-peanuts.webp" width="1200" height="900" loading="lazy" alt="Cream pouches of masala peanuts passing between the sealing wheels."></div><div class="cap"><div><h3 data-copy="packs.heading_3">Small snacks</h3><p data-copy="packs.text_3">Peanuts, roasted gram, sev. Sample pouch 80 g.</p></div><button data-copy-aria-label="packs.button_aria_label_3" data-copy="packs.button_3" class="btn plain only-live" type="button" data-try="peanuts" aria-label="Run peanuts on the machine">Run it</button></div></li>
+    </ul>
+    <div class="also"><p data-copy="packs.text_4"><strong>Not for this machine:</strong> pastes, oils and sticky sweets, which don’t pour, and large crisps, which would break in the cups.</p><p data-copy="packs.text_5"><strong>Not sure?</strong> Describe your product in the quote form. Say how it pours and how much goes in a pouch.</p></div>
+  </div>
+</section>
+<!-- /section:packs -->
+
+<!-- section:sizes -->
+<section id="sizes" class="sizes pad" data-section="sizes">
+  <div class="wrap">
+    <div class="head"><h2 data-copy="sizes.title">Sizes and power</h2><p data-copy="sizes.text">These are sample figures for a sample machine. A real maker would put its own tested numbers here.</p></div>
+    <div class="sheet"><div data-moment>
+<!-- drawn:side -->
+<svg data-copy-aria-label="sizes.svg_aria_label" class="side" viewBox="-2950 -2420 5900 2900" role="img" aria-label="The machine from the front: 4.7 metres long, 2.0 metres high, with the deck 0.86 metres from the floor.">
+<path class="ground" d="M-2900 0H2900"/>
+<rect x="-1370" y="-820" width="2560" height="700" class="cab"/><rect x="-1390" y="-860" width="2600" height="40" class="body"/><rect x="-1300" y="-120" width="50" height="120" class="body"/><rect x="-90" y="-120" width="50" height="120" class="body"/><rect x="1100" y="-120" width="50" height="120" class="body"/><rect x="-1330" y="-760" width="1200" height="580" class="body"/><rect x="-70" y="-760" width="1200" height="580" class="body"/>
+<rect x="-1780" y="-1300" width="70" height="1200" class="body"/><rect x="-2050" y="-80" width="660" height="80" class="body"/><circle cx="-2000" cy="-1060" r="191" class="body"/><circle cx="-2000" cy="-1060" r="45" class="body"/>
+<circle cx="-1700" cy="-1440" r="28" class="body"/><circle cx="-1600" cy="-1160" r="28" class="body"/><circle cx="-1500" cy="-1440" r="28" class="body"/><circle cx="-1380" cy="-998" r="28" class="body"/>
+<rect x="-851" y="-1130" width="382" height="160" class="body"/><rect x="-710" y="-970" width="100" height="110" class="body"/><rect x="-367" y="-1130" width="574.1" height="160" class="body"/><rect x="-420" y="-1240" width="680" height="50" class="body"/><rect x="-410" y="-1400" width="660" height="60" class="body"/>
+<path d="M-330 -1980L230 -1980L230 -1800L10 -1500L-110 -1500L-330 -1800Z" class="body"/>
+<rect x="310" y="-1280" width="100" height="420" class="body"/><rect x="470" y="-1280" width="100" height="420" class="body"/><rect x="790" y="-1230" width="140" height="370" class="body"/><rect x="970" y="-1130" width="200" height="160" class="body"/>
+<path class="web" d="M-945 -970H860V-1130H-945"/>
+<rect x="1180" y="-810" width="840" height="70" class="body"/><rect x="1280" y="-740" width="50" height="740" class="body"/><rect x="1860" y="-740" width="50" height="740" class="body"/><rect x="2050" y="-620" width="360" height="200" class="body"/><rect x="2030" y="-420" width="400" height="420" class="body"/>
+<rect x="1160" y="-1670" width="280" height="340" class="body"/><rect x="1280" y="-1330" width="30" height="470" class="body"/>
+<path class="dim" d="M-2250 90V330M2470 90V330M-2250 260H2470M-2420 -2000H-2760M-2420 0H-2760M-2690 0V-2000M1250 -860H2760M2690 0V-860"/>
+<text data-copy="sizes.drawing_label" x="0" y="410" class="dimtext">4.7 m</text><text data-copy="sizes.drawing_label_2" x="-2640" y="-1420" class="dimtext start">2.0 m</text><text data-copy="sizes.drawing_label_3" x="2640" y="-950" class="dimtext end">0.86 m</text>
+</svg>
+<!-- /drawn:side -->
+    </div>
+    <table class="spec"><caption data-copy="sizes.caption" class="sample" style="text-align:left;padding-bottom:10px">Rotary 16, sample sheet</caption><tbody>
+      <tr><th data-copy="sizes.th" scope="row">Speed</th><td data-copy="sizes.td">40 to 120 pouches a minute</td></tr>
+      <tr><th data-copy="sizes.th_2" scope="row">Pouch</th><td data-copy="sizes.td_2">120 mm wide, 100 to 160 mm high</td></tr>
+      <tr><th data-copy="sizes.th_3" scope="row">Film roll</th><td data-copy="sizes.td_3">Up to 320 mm wide, heat-sealing</td></tr>
+      <tr><th data-copy="sizes.th_4" scope="row">Fill</th><td data-copy="sizes.td_4">20 to 250 ml, by cup</td></tr>
+      <tr><th data-copy="sizes.th_5" scope="row">Power</th><td data-copy="sizes.td_5">5 kW, three-phase, 415 V</td></tr>
+      <tr><th data-copy="sizes.th_6" scope="row">Weight</th><td data-copy="sizes.td_6">1,150 kg</td></tr>
+      <tr><th data-copy="sizes.th_7" scope="row">Length, width, height</th><td data-copy="sizes.td_7">4.7 m, 1.1 m, 2.0 m</td></tr>
+      <tr><th data-copy="sizes.th_8" scope="row">New pouch width</th><td data-copy="sizes.td_8">Needs another drum, wheel and knife</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+<!-- /section:sizes -->
+
+<!-- section:floor -->
+<section id="floor" class="pad" data-section="floor">
+  <div class="wrap fitbox">
+    <div><h2 data-copy="floor.title">Will it fit your room?</h2><p data-copy="floor.text" style="margin-top:16px">It needs 0.8 m clear at each end for film and cartons, 1 m in front for the operator and 0.7 m behind. Sample figures.</p>
+      <label class="slide" for="roomlong"><span data-copy="floor.span">Room length</span> <output id="longout" for="roomlong" data-check-skip>7.0</output> <span data-copy="floor.span_2">m</span><input id="roomlong" type="range" min="4" max="8" step="0.1" value="7"></label>
+      <label class="slide" for="roomwide"><span data-copy="floor.span_3">Room width</span> <output id="wideout" for="roomwide" data-check-skip>3.5</output> <span data-copy="floor.span_4">m</span><input id="roomwide" type="range" min="2" max="4.5" step="0.1" value="3.5"></label>
+      <p id="fits" aria-live="polite" data-check-skip>It needs a clear space 6.3 m by 2.8 m.</p></div>
+<!-- drawn:floor -->
+<svg data-copy-aria-label="floor.svg_aria_label" data-moment class="floorplan" viewBox="-4200 -2300 8400 5000" role="img" aria-label="Your room and the machine, drawn to the same scale.">
+<rect data-room x="-3350" y="-1550" width="6700" height="3400" class="room"/>
+<rect data-clear x="-3050" y="-1250" width="6320" height="2800" class="clear"/>
+<rect x="-1370" y="-510" width="2560" height="1020" rx="30" class="deck"/>
+<rect x="-2191" y="-392" width="382" height="320" class="body"/>
+<rect x="-1728" y="-402" width="56" height="340" class="body"/><rect x="-1628" y="-402" width="56" height="340" class="body"/><rect x="-1528" y="-402" width="56" height="340" class="body"/><rect x="-1408" y="-402" width="56" height="340" class="body"/>
+<path d="M-1300 -392L-945 -232L-1300 -72Z" class="body"/>
+<circle cx="-660" cy="0" r="179" class="body"/><circle cx="-80" cy="0" r="275" class="body"/><circle cx="-905" cy="-200" r="26" class="body"/><circle cx="-250" cy="-305" r="30" class="body"/>
+<g transform="translate(-660 0)"><path data-turn="drum" d="M179 0L129 0M144.8 105.2L104.4 75.8M55.3 170.2L39.9 122.7M-55.3 170.2L-39.9 122.7M-144.8 105.2L-104.4 75.8M-179 0L-129 0M-144.8 -105.2L-104.4 -75.8M-55.3 -170.2L-39.9 -122.7M55.3 -170.2L39.9 -122.7M144.8 -105.2L104.4 -75.8" class="land"/></g>
+<g transform="translate(-80 0)"><path data-turn="wheel" d="M275 0L205 0M254.1 105.3L189.4 78.5M194.5 194.5L145 145M105.3 254.1L78.5 189.4M0 275L0 205M-105.3 254.1L-78.5 189.4M-194.5 194.5L-145 145M-254.1 105.3L-189.4 78.5M-275 0L-205 0M-254.1 -105.3L-189.4 -78.5M-194.5 -194.5L-145 -145M-105.3 -254.1L-78.5 -189.4M0 -275L0 -205M105.3 -254.1L78.5 -189.4M194.5 -194.5L145 -145M254.1 -105.3L189.4 -78.5" class="land"/></g>
+<circle cx="360" cy="229" r="50" class="body"/><circle cx="360" cy="345" r="50" class="body"/><circle cx="520" cy="229" r="50" class="body"/><circle cx="520" cy="345" r="50" class="body"/>
+<circle cx="860" cy="221.8" r="57.3" class="body"/><circle cx="860" cy="352.3" r="57.3" class="body"/>
+<rect x="1160" y="217" width="860" height="200" class="body"/>
+<rect x="2050" y="167" width="360" height="300" class="body"/>
+<path class="web" d="M-945 -232L-933 -232L-921 -232L-909 -232L-897.1 -231L-886.3 -226L-878.1 -217.3L-873.6 -206.2L-872.2 -194.3L-871 -182.4L-869.8 -170.4L-868.5 -158.5L-867.3 -146.6L-866 -134.6L-864.8 -122.7L-863.5 -110.8L-862.3 -98.8L-861.1 -86.9L-859.8 -75L-858.6 -63L-857.3 -51.1L-856.1 -39.1L-854.8 -27.2L-853.6 -15.3L-852.4 -3.3L-851.1 8.6L-849.9 20.5L-848.2 32.4L-845.8 44.2L-842.7 55.7L-838.8 67.1L-834.2 78.2L-829 89L-823.1 99.4L-816.5 109.5L-809.3 119.1L-801.5 128.2L-793.2 136.9L-784.4 144.9L-775 152.5L-765.2 159.4L-755 165.7L-744.4 171.3L-733.5 176.3L-722.3 180.5L-710.8 184.1L-699.1 186.9L-687.3 189L-675.4 190.4L-663.4 191L-651.4 190.8L-639.5 189.9L-627.6 188.2L-615.8 185.8L-604.3 182.7L-592.9 178.8L-581.8 174.2L-571 169L-560.6 163.1L-550.5 156.5L-540.9 149.3L-531.8 141.5L-523.1 133.2L-515.1 124.4L-507.5 115L-500.6 105.2L-494.3 95L-488.7 84.4L-483.2 73.7L-477.8 63L-472.3 52.3L-466.9 41.6L-461.4 30.9L-456 20.3L-450.6 9.6L-445.1 -1.1L-439.7 -11.8L-434.2 -22.5L-428.8 -33.2L-423.3 -43.9L-417.9 -54.6L-412.4 -65.3L-407 -76L-401.5 -86.7L-396.1 -97.4L-390.7 -108.1L-385.2 -118.8L-379.8 -129.5L-374.3 -140.2L-368.9 -150.8L-363.4 -161.5L-358 -172.2L-352.5 -182.9L-347.1 -193.6L-341.7 -204.3L-336.2 -215L-330.8 -225.7L-325.3 -236.4L-319.9 -247.1L-314.4 -257.8L-309 -268.5L-303.5 -279.2L-298.1 -289.9L-292.7 -300.6L-287.2 -311.3L-281.8 -321.9L-274.5 -331.4L-264.5 -338L-252.9 -340.9L-241 -339.9L-230.1 -335L-221.4 -326.8L-215.8 -316.3L-214 -304.5L-216.2 -292.7L-222 -282.3L-229.5 -272.9L-237 -263.5L-244.5 -254.2L-252 -244.8L-259.4 -235.4L-266.9 -226L-274.4 -216.6L-281.9 -207.2L-289.4 -197.9L-296.8 -188.5L-304.3 -179.1L-311.2 -170.1L-317.7 -160.9L-323.8 -151.5L-329.6 -141.8L-335 -131.9L-339.9 -121.8L-344.5 -111.5L-348.7 -101L-352.5 -90.4L-355.8 -79.6L-358.7 -68.7L-361.2 -57.7L-363.2 -46.6L-364.8 -35.5L-366 -24.3L-366.8 -13L-367 -1.8L-366.9 9.5L-366.3 20.8L-365.3 32L-363.8 43.2L-361.9 54.3L-359.5 65.3L-356.7 76.2L-353.5 87L-349.9 97.7L-345.9 108.2L-341.4 118.6L-336.6 128.8L-331.3 138.7L-325.7 148.5L-319.6 158L-313.3 167.3L-306.5 176.3L-299.4 185.1L-292 193.6L-284.2 201.7L-276.1 209.6L-267.8 217.1L-259.1 224.3L-250.1 231.2L-240.9 237.7L-231.5 243.8L-221.8 249.6L-211.9 255L-201.8 259.9L-191.5 264.5L-181 268.7L-170.4 272.5L-159.6 275.8L-148.7 278.7L-137.7 281.2L-126.6 283.2L-115.5 284.8L-104.3 286L-93 286.8L-81.8 287L-69.9 287L-57.9 287L-45.9 287L-33.9 287L-21.9 287L-9.9 287L2.1 287L14.1 287L26.1 287L38.1 287L50.1 287L62.1 287L74.1 287L86.1 287L98.1 287L110.1 287L122.1 287L134.1 287L146.1 287L158.1 287L170.1 287L182.1 287L194.1 287L206.1 287L218.1 287L230.1 287L242.1 287L254.1 287L266.1 287L278.1 287L290.1 287L302.1 287L314.1 287L326.1 287L338.1 287L350.1 287L362.1 287L374.1 287L386.1 287L398.1 287L410.1 287L422.1 287L434.1 287L446.1 287L458.1 287L470.1 287L482.1 287L494.1 287L506.1 287L518.1 287L530.1 287L542.1 287L554.1 287L566.1 287L578.1 287L590.1 287L602.1 287L614.1 287L626.1 287L638.1 287L650.1 287L662.1 287L674.1 287L686.1 287L698.1 287L710.1 287L722.1 287L734.1 287L746.1 287L758.1 287L770.1 287L782.1 287L794.1 287L806.1 287L818.1 287L830.1 287L842.1 287L854.1 287"/>
+<path class="dim" d="M-2250 900V1120M2470 900V1120M-2250 1040H2470"/>
+<text data-copy="floor.drawing_label" x="110" y="1000" class="dimtext">4.7 m</text>
+</svg>
+<!-- /drawn:floor -->
+  </div>
+<script type="application/json" data-copy-json="floor.fits">{"yes":"It fits, with {a} m to spare along the room and {b} m across.","both":"Too small. The room is {a} m too short and {b} m too narrow.","long":"Too short by {a} m.","wide":"Too narrow by {b} m."}</script>
+</section>
+<!-- /section:floor -->
+
+<!-- section:service -->
+<section id="service" class="service pad" data-section="service">
+  <div class="wrap care">
+    <div class="pic" data-moment><img data-copy-alt="service.img_alt" src="assets/view-7.webp" width="1440" height="900" loading="lazy" alt="The machine’s parts in rows on the floor, ready to be checked."></div>
+    <div><h2 data-copy="service.title">Kept running by your own people</h2><p data-copy="service.text" style="margin-top:16px">Most of the care is cleaning and looking. This is a sample plan.</p>
+    <dl><div><dt data-copy="service.term">Every day, 15 minutes</dt><dd data-copy="service.detail">Brush out the cups, gate and spouts. Wipe the sealing bars.</dd></div>
+    <div><dt data-copy="service.term_2">Every week, 1 hour</dt><dd data-copy="service.detail_2">Wash the food parts. Check the blades and the belts.</dd></div>
+    <div><dt data-copy="service.term_3">Every 6 months, 1 day</dt><dd data-copy="service.detail_3">A fitter checks the gears, bearings, heaters and guards.</dd></div>
+    <div><dt data-copy="service.term_4">Guarantee</dt><dd data-copy="service.detail_4">To be filled in by the maker.</dd></div></dl></div>
+  </div>
+</section>
+<!-- /section:service -->
+
+<!-- section:quote -->
+<section id="quote" class="pad" data-section="quote">
+  <div class="wrap ask">
+    <div><h2 data-copy="quote.title">Ask for a quote</h2><p style="margin-top:16px"><span data-copy="quote.span">Tell us what you pack, how much goes in and how many pouches you need.</span> <span data-copy="quote.span_2" class="only-live">What you chose above is already filled in.</span></p>
+      <dl class="gaps"><div><dt data-copy="quote.term">Email</dt><dd data-copy="quote.detail">quotes@foldwell.example</dd></div><div><dt data-copy="quote.term_2">Phone</dt><dd><span data-copy="quote.span_3" class="gap">To be filled in</span></dd></div><div><dt data-copy="quote.term_3">Works address</dt><dd><span data-copy="quote.span_4" class="gap">To be filled in</span></dd></div><div><dt data-copy="quote.term_4">Registration</dt><dd><span data-copy="quote.span_5" class="gap">To be filled in</span></dd></div></dl></div>
+    <div><form novalidate>
+      <div><label data-copy="quote.label" for="name">Your name</label><input id="name" name="name" autocomplete="name" aria-describedby="name-error"><p class="err" id="name-error"></p></div>
+      <div><label data-copy="quote.label_2" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error"><p class="err" id="email-error"></p></div>
+      <div><label data-copy="quote.label_3" for="product">What you pack</label><select id="product" name="product" autocomplete="off"><option data-copy="quote.option" value="turmeric">Ground spice</option><option data-copy="quote.option_2" value="chilli">Flakes or seeds</option><option data-copy="quote.option_3" value="peanuts">Small snacks</option></select></div>
+      <div><label data-copy="quote.label_4" for="fspeed">Pouches a minute</label><input id="fspeed" name="speed" type="number" min="40" max="120" step="5" value="60" autocomplete="off"></div>
+      <div class="full"><label data-copy="quote.label_5" for="message">Your product and pouch size</label><textarea id="message" name="message" autocomplete="off" aria-describedby="message-error"></textarea><p class="err" id="message-error"></p></div>
+      <div class="full"><button data-copy="quote.button" class="btn go" type="submit">Ask for a quote</button><p data-copy="quote.text" class="sample" style="margin-top:12px">This is a sample site. The form sends nothing and keeps nothing.</p></div>
+    </form>
+    <div id="sent" tabindex="-1" role="status" hidden><h3 data-copy="quote.heading">Nothing was sent</h3><p data-copy="quote.text_2">Foldwell is a made-up company, so your request went nowhere. On a real site, this is what the maker would get.</p><dl></dl></div></div>
+  </div>
+<script type="application/json" data-copy-json="quote.says">{"name":"Please give your name.","email":"Please give an email address, like name@example.com.","message":"Please say a little about your product.","fields":{"name":"Name","email":"Email","product":"Packs","speed":"Pouches a minute","message":"Product"}}</script>
+</section>
+<!-- /section:quote -->
+</main>
+<!-- section:foot -->
+<footer data-section="foot"><div class="wrap"><b data-copy="foot.b">Foldwell</b><div><p data-copy="foot.text">Foldwell and the Rotary 16 are made up, to show what a machine maker’s site can do. Every size, speed and time on this page is a sample.</p><p><span data-copy="foot.span">The workshop, its floor and some of the things in it come from photographs and models by</span> <a data-copy="foot.link" href="https://polyhaven.com/license" rel="noopener">Poly Haven (CC0)</a>. <span data-copy="foot.span_2">The machine is our own 3D model.</span></p></div></div></footer>
+<!-- /section:foot -->
+
+<script>if (innerHeight < 480 && innerWidth < 1000) document.querySelector('[data-load]').remove(); /* too short a screen for the 3D: fetch nothing */</script>
+<script src="assets/load.js"></script>
+<script src="assets/page.js" defer></script>
+<aside data-tailor aria-label="About this example" style="all:initial;display:block;position:relative;z-index:1;box-sizing:border-box;background:#070708;color:#F5F4F1;font:400 16px/1.5 system-ui,sans-serif;padding:22px 24px;text-align:center"><b style="font-weight:600">Packing machine, a website built with Tailor.</b> This is an example: the business is invented. <a href="https://madewithtailor.com/site/packing-machine" style="all:initial;font:600 14px/1.3 system-ui,sans-serif;color:#F5F4F1;cursor:pointer;font-size:16px;line-height:1.5;text-decoration:underline;text-underline-offset:.2em;display:inline-block;padding:10px 4px">See how it was made and copy its prompt</a></aside><a data-tailor href="https://madewithtailor.com/site/packing-machine" style="all:initial;font:600 14px/1.3 system-ui,sans-serif;color:#F5F4F1;cursor:pointer;position:fixed;right:0;top:50%;z-index:2147483000;writing-mode:vertical-rl;transform:translateY(-50%);background:#070708;padding:16px 7px;border-radius:8px 0 0 8px;box-shadow:0 0 0 1px #ffffff40">Built with Tailor</a><style>@media(max-width:600px){a[data-tailor][style*=fixed]{font-size:12px!important;padding:12px 2px!important}}</style><script>if(self!==top)document.querySelectorAll('[data-tailor]').forEach(function(x){x.remove()})</script></body>
+</html>

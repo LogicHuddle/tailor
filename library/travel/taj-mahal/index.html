@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-copy="site.title">Taj Mahal: a visitor’s guide in 3D | Built with Tailor</title>
+<meta data-copy-content="site.description" name="description" content="An independent guide, built with Tailor. Ride down the centre line of the Taj Mahal from dawn to full moon, fly to any part of it, fold the plan in half, and work out the hours and ticket price for your day. An independent guide, not the official site.">
+<meta name="theme-color" content="#f8fafc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e1c2e'/%3E%3Cpath d='M15.3 3h1.4v3h-1.4zM16 6c6 3 8.5 6 8.5 10.5 0 3-1.5 5-2.5 6.500H10c-1-1.500-2.500-3.500-2.500-6.500C7.500 12 10 9 16 6z' fill='%23eef3f8'/%3E%3Cpath d='M4 25h24v3H4z' fill='%23f0b48c'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/el-messiri-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"El Messiri";font-weight:400 700;font-display:swap;src:url(assets/fonts/el-messiri-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:Tajawal;font-weight:400;font-display:swap;src:url(assets/fonts/tajawal-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Tajawal;font-weight:500;font-display:swap;src:url(assets/fonts/tajawal-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Tajawal;font-weight:700;font-display:swap;src:url(assets/fonts/tajawal-latin-700-normal.woff2) format("woff2")}
+:root{--ground:#e9eef4;--surface:#f8fafc;--ink:#14222e;--ink-2:#465868;--accent:#0b6a5b;--on-accent:#fff;--night:#0e1c2e;--on-night:#eef3f8;--on-night-2:#a9bdd0;--glow:#f0b48c;--line:#b9c6d2;--bar:64px;--names:60px;--gut:clamp(20px,5vw,80px);--ease:cubic-bezier(.22,.8,.2,1);--show:"El Messiri",Georgia,serif;--text:Tajawal,"Gill Sans","Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 18px/1.55 var(--text);overflow-x:clip}
+h1,h2,h3{font-family:var(--show);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4vw,52px)}h3{font-size:clamp(23px,2.2vw,32px)}
+p{margin:0;text-wrap:pretty}
+img,svg{display:block}img{max-width:100%;height:auto}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--glow);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.skip{position:absolute;left:12px;top:-90px;z-index:40;background:var(--accent);color:var(--on-accent);padding:12px 18px}.skip:focus{top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:2px 24px 0;border:0;border-radius:0;font:700 18px/1.1 var(--text);text-decoration:none;text-align:center;transition:background-color .18s ease,color .18s ease,transform .16s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.go{background:var(--accent);color:var(--on-accent)}.btn.go:hover{background:#08564a}
+.btn.pale{background:var(--surface);color:var(--ink)}.btn.pale:hover{background:#fff;color:var(--accent)}
+.btn.thin{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;min-height:44px;padding:2px 18px 0;font-size:17px}.btn.thin:hover{background:var(--on-night);color:var(--night)}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:30;height:var(--bar);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding:0 var(--gut);background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
+.brand{justify-self:start;display:flex;flex-direction:column;justify-content:center;min-height:48px;text-decoration:none;font:600 23px/1 var(--show)}.brand small{font:400 16px/1.1 var(--text);color:var(--ink-2)}
+.links{display:flex;gap:clamp(14px,2vw,30px)}.links a{display:flex;align-items:center;min-height:48px;min-width:44px;text-decoration:none;font-weight:500;background:linear-gradient(var(--accent),var(--accent)) 50% calc(100% - 9px)/0 2px no-repeat;transition:background-size .3s var(--ease)}.links a:hover,.links a:focus-visible{background-size:100% 2px}
+.bar .btn{justify-self:end;min-height:44px}.menu-b{display:none}
+
+/* the tour with no 3D: a picture, then its words in two halves either side of the line */
+.tour{position:relative;background:var(--night);color:var(--on-night)}
+.stage{position:relative}.stage>canvas,.only-3d,.axis,.veil{display:none}
+.stops,.spots{list-style:none;margin:0;padding:0}
+.stops>li{padding:0 var(--gut) clamp(40px,6vw,80px)}
+.stops picture img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.stops>li:not(:first-child) picture{display:block;max-width:960px;margin:0 auto}.stops>li:first-child img{max-height:78vh}
+.stops>li:first-child{padding:0 0 clamp(40px,6vw,80px)}
+.tour:not(.live) .stops>li:first-child{display:flex;flex-direction:column;gap:28px}.tour:not(.live) .stops>li:first-child .hi{order:-1}.tour:not(.live) .stops>li:not(:first-child) picture{clip-path:inset(0 calc((1 - var(--p,1))*42%))}
+.half{display:grid;grid-template-columns:1fr 1fr;padding-top:24px;max-width:1120px;margin:0 auto;background:linear-gradient(var(--on-night-2),var(--on-night-2)) 50% 24px/1px 100% no-repeat}
+.half>h2,.half>.side{text-align:right;padding-right:28px}.half>p,.half>.other{padding-left:28px}
+.half h2{font-size:clamp(25px,2.5vw,32px)}
+.hi{display:grid;grid-template-columns:1fr 1fr;padding:32px var(--gut) 0}.hi h1{display:contents;font-size:clamp(50px,9vw,120px);line-height:.95;letter-spacing:-.02em}
+.hi h1 span{grid-row:1}.hi h1 span:first-child,.hi p:first-of-type{text-align:right;padding-right:28px}.hi h1 span:last-child,.hi p:last-of-type{padding-left:28px}.hi p{font-size:22px;line-height:1.3}
+.hi .acts{grid-column:1/-1;display:flex;justify-content:center;gap:16px;padding-top:24px}
+.spots{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px) 56px;padding:0 var(--gut) 64px}.spots img{width:100%;aspect-ratio:25/16;object-fit:cover}.spots h3{padding:16px 0 6px}
+.names{display:none}.panel{display:none}
+.made{padding:0 var(--gut) 24px;font-size:16px;color:var(--on-night-2);text-align:center}
+
+/* the tour with 3D */
+.tour.live{height:calc(9.95 * 100vh)}
+.tour.live+main>:first-child,.tour.live+.cover{margin-top:-100vh}
+.tour.live .stage{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));overflow:clip;background:#dcb9a0}
+.tour.live .stage>canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}.tour.live .stage.held>canvas{cursor:grabbing}
+.tour.live .stops{position:absolute;inset:0;pointer-events:none}
+.tour.live .stops>li{position:absolute;inset:0;padding:0;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
+.tour.live .stops>li.on{opacity:1;visibility:visible;transition:opacity .5s ease .05s,visibility 0s}
+.tour.live .stops>li:not(:first-child) picture{display:none}
+.tour.live .stops>li:first-child picture{display:block;position:absolute;inset:0;transition:opacity 1.1s ease}.tour.live .stops>li:first-child img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto;max-height:none}
+.tour.ready .stops>li:first-child picture{opacity:0}
+.tour.live .half{position:absolute;left:0;right:0;bottom:calc(var(--names) + 24px);margin:0 auto;width:min(1080px,calc(100% - 48px));max-width:none;padding:0;background:var(--surface);color:var(--ink);align-items:center;pointer-events:auto}
+.tour.live .half::before{content:"";position:absolute;left:50%;top:-34px;bottom:-24px;width:2px;margin-left:-1px;background:var(--accent)}
+.tour.live .half>*{padding:22px 30px 20px}.tour.live .half p{font-size:19px;line-height:1.45}
+.tour.live .stops>li:not(:first-child) .half>h2{transform:translateX(-22px);transition:transform .8s var(--ease)}.tour.live .stops>li:not(:first-child) .half>p{transform:translateX(22px);transition:transform .8s var(--ease)}.tour.live .stops>li.on .half>h2,.tour.live .stops>li.on .half>p{transform:none}
+/* the chamber's card stands off the line, as his grave does */
+.tour.live .odd .half{left:-16vw}
+.tour.live .hi{position:absolute;inset:0;display:block;padding:0;color:var(--ink);pointer-events:none}
+.tour.live .hi h1{display:block;position:absolute;left:0;right:0;top:clamp(20px,7vh,76px);height:0;font-size:clamp(72px,9.4vw,142px)}
+.tour.live .hi h1 span,.tour.live .hi p{position:absolute;padding:0;white-space:nowrap}
+.tour.live .hi h1 span:first-child{right:calc(50% + 10.5vw)}.tour.live .hi h1 span:last-child{left:calc(50% + 10.5vw)}
+.tour.live .hi p{top:calc(clamp(20px,7vh,76px) + clamp(72px,9.4vw,142px)*.98);font-size:clamp(19px,1.75vw,26px);font-weight:500}.tour.live .hi p:first-of-type{right:calc(50% + 11vw)}.tour.live .hi p:last-of-type{left:calc(50% + 11vw)}
+.tour.live .hi .acts{position:absolute;left:0;right:0;bottom:calc(var(--names) + 26px);display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:0;pointer-events:auto}.tour.live .hi .acts>:first-child{justify-self:end}.tour.live .hi .acts>:last-child{justify-self:start}
+.tour.live .acts .btn{min-width:196px}
+.tour.live .spots,.tour.live .made{display:none}
+.tour.live .names{position:absolute;left:0;right:0;bottom:0;height:var(--names);display:grid;grid-template-columns:repeat(8,1fr);background:var(--night);color:var(--on-night-2);z-index:3}
+.names button{min-width:44px;background:none;border:0;padding:3px 6px 0;font-weight:500;font-size:clamp(16px,1.25vw,18px);white-space:nowrap;position:relative;transition:color .18s,background-color .18s}.names button:hover{color:var(--on-night);background:#1a2c42}.names button::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--glow);transform:scaleX(0);transition:transform .35s var(--ease)}.names button[aria-pressed="true"]{color:var(--night);background:var(--glow)}.names button[aria-pressed="true"]::after{transform:none}
+.names button:nth-child(4){border-right:1px solid var(--on-night-2)}
+.tour.live:not(.ready) .names button{pointer-events:none;color:#8199b0}
+/* the wait: the centre line is drawn from the gate up to the sky */
+.tour.live .axis:not([hidden]){display:block;position:absolute;inset:0 0 var(--names);z-index:2;pointer-events:none;color:var(--ink)}
+.axis [role=progressbar]{position:absolute;left:50%;bottom:0;top:0;width:2px;margin-left:-1px;background:rgba(248,250,252,.55)}.axis [role=progressbar]::before{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:50% 100%;transform:scaleY(var(--done,0));transition:transform .45s linear}.axis .unknown::before{transform:scaleY(.3);animation:climb 2.2s var(--ease) infinite}
+@keyframes climb{from{transform:scaleY(0)}to{transform:scaleY(1);opacity:0}}
+.axis .say{position:absolute;right:calc(50% + 10px);bottom:26px;height:48px;min-width:196px;display:flex;align-items:center;justify-content:center;gap:10px;padding:2px 18px 0;background:var(--surface);font-weight:500;white-space:nowrap}.axis .say b{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.tour.live:not(.ready) [data-play]{visibility:hidden}.tour.ready [data-play]{visibility:visible}
+.tour.ready .only-3d{display:inline-flex}
+/* at a place */
+.tour.live .panel:not([hidden]){display:grid;position:absolute;left:0;right:0;bottom:calc(var(--names) + 20px);margin:0 auto;width:min(1120px,calc(100% - 48px));grid-template-columns:1fr 1fr;background:var(--surface);color:var(--ink);z-index:3;box-shadow:0 0 0 1px rgba(20,34,46,.1)}
+.panel>div{padding:20px 28px 18px;display:grid;gap:12px;align-content:center}.panel>div:first-child{text-align:right;justify-items:end;border-right:2px solid var(--accent)}
+.panel .say2{font-size:18px;line-height:1.4}.panel .row{display:flex;gap:8px;flex-wrap:wrap}
+.panel .btn.thin{padding:2px 14px 0}.panel .btn.thin:hover{background:var(--ink);color:var(--surface)}.panel .sq{width:44px;padding:0;font-size:24px;line-height:1}
+.hours-b{display:grid;grid-template-columns:repeat(4,1fr);box-shadow:inset 0 0 0 1.5px var(--ink)}.hours-b button{min-height:44px;background:none;border:0;padding:2px 8px 0;font-weight:500;white-space:nowrap;transition:background-color .18s}.hours-b button+button{border-left:1.5px solid var(--ink)}.hours-b button:hover{background:#dfe7ee}.hours-b [aria-pressed=true]{background:var(--accent)!important;color:var(--on-accent)}
+.tour.live.away .stops{visibility:hidden}.tour.live.away .stops>li{opacity:0;visibility:hidden}
+.tour.live .veil{display:block;position:absolute;inset:0 0 var(--names);background:var(--night);opacity:0;pointer-events:none;transition:opacity .4s ease;z-index:2}.tour.live .veil.on{opacity:1}
+
+/* the fold */
+.sec{position:relative;padding:clamp(80px,10vw,150px) var(--gut)}
+.pair{display:grid;grid-template-columns:1fr 1fr;align-items:end}.pair>:first-child{text-align:right;padding-right:clamp(20px,3vw,44px)}.pair>:last-child{padding-left:clamp(20px,3vw,44px);max-width:560px}
+.pair>p{font-size:21px;line-height:1.45}
+.fold{position:relative;background:var(--night);color:var(--on-night);padding:0;z-index:2;box-shadow:0 -2px 0 var(--glow),0 -30px 60px rgba(4,10,18,.5)}
+.js .fold{height:250vh}.fold-in{padding:clamp(28px,5vh,60px) var(--gut) 28px;display:grid;gap:clamp(16px,3vh,32px);align-content:center}
+.js .fold-in{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));overflow:hidden}
+.plans{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.plans figure{margin:0;display:grid;gap:14px;justify-items:center}.plans figcaption{max-width:380px;text-align:center;color:var(--on-night-2)}.plans figcaption b{color:var(--on-night);font-weight:500}
+.sheet{display:grid;grid-template-columns:1fr 1fr;height:clamp(240px,50vh,520px);perspective:1500px;position:relative}.sheet::after{content:"";position:absolute;left:50%;top:-10px;bottom:-10px;width:2px;margin-left:-1px;background:var(--glow)}
+.sheet svg{height:100%;width:auto;overflow:hidden}.sheet.site svg{aspect-ratio:158/582}.sheet.hall svg{aspect-ratio:12.2/24.4}
+.sheet svg *{vector-effect:non-scaling-stroke}.sheet g{fill:none;stroke:#7f97ae;stroke-width:1.2}.sheet .solid{fill:#40576f;stroke:var(--on-night)}.sheet .plot{fill:#1d3a3a;stroke:#3d6660}.sheet .wet{fill:#2f5f86;stroke:none}.sheet .floor{fill:#16283d}.sheet .screen{stroke-dasharray:4 4}
+.sheet .left{transform-origin:100% 50%;transform:rotateY(calc(var(--f,.28)*180deg));backface-visibility:visible;position:relative;z-index:1}.sheet .left g{opacity:.92}.sheet .left{opacity:calc(1 - var(--f,.28)*.25)}
+.sheet .odd{stroke:var(--glow);stroke-width:2}.sheet .odd.solid{fill:var(--glow)}
+.slide{display:grid;gap:4px;justify-items:center}.slide label{font-weight:500}.slide input{width:min(460px,100%);height:44px;accent-color:var(--glow);margin:0;cursor:ew-resize}
+
+/* the stone */
+.stone{background:var(--night);color:var(--on-night);z-index:2}
+.stone .pair p{color:var(--on-night-2)}
+.cut{margin:0}.cut img{width:100%;object-fit:cover;clip-path:inset(0 calc((1 - var(--p,1))*42%))}.cut figcaption{padding-top:16px;display:grid;gap:8px}.cut small{font-size:16px;color:var(--on-night-2)}.cut a{display:inline-block;padding:4px 0}
+.cuts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,6vw,96px) 0;margin-top:clamp(40px,6vw,88px)}.cuts .wide{grid-column:1/-1}.cuts .wide img{aspect-ratio:21/9}.cuts .wide figcaption{grid-template-columns:1fr 1fr;gap:0}.cuts .wide figcaption>div:first-child{text-align:right;padding-right:clamp(20px,3vw,44px)}.cuts .wide figcaption>div:last-child{padding-left:clamp(20px,3vw,44px)}
+.cuts .low{padding-right:clamp(12px,1.6vw,24px);text-align:right}.cuts .low+.low{padding:0 0 0 clamp(12px,1.6vw,24px);text-align:left}.cuts .low img{aspect-ratio:4/5}.cuts .low+.low img{object-position:50% 0}
+
+/* the day */
+.day{background:var(--ground);z-index:3;padding-top:clamp(90px,11vw,170px)}
+.js .day::before{content:"";position:absolute;inset:0;background:var(--ground);z-index:-1}.js .day{background:none;--in:calc((1 - var(--p,1))*16%)}.js .day::before{left:var(--in);right:var(--in)}
+.plan{margin-top:clamp(40px,5vw,72px);background:var(--surface)}
+.sky-bar{position:relative;height:112px;background:var(--night);overflow:hidden;color:var(--on-night)}.sky-bar .lit{position:absolute;top:0;bottom:0;left:calc(var(--a)*100%);width:calc((var(--b) - var(--a))*100%);background:linear-gradient(90deg,#f0b48c,#dbe7f1 22%,#f8fafc 50%,#dbe7f1 78%,#f0b48c);transition:left .8s var(--ease),width .8s var(--ease)}.sky-bar.shut .lit{background:#465868}
+.sky-bar.blank .lit{opacity:.28}.sky-bar.blank span{color:var(--on-night)}
+.sky-bar .dark{position:absolute;top:0;bottom:0;right:0;width:calc(var(--n)*100%);background:#35507a;transform:scaleX(0);transform-origin:100% 50%;transition:transform .8s var(--ease)}.sky-bar.moon .dark{transform:none}
+.sky-bar span{position:absolute;top:50%;transform:translateY(-50%);font:600 clamp(20px,2.4vw,32px)/1 var(--show);color:var(--ink);white-space:nowrap;transition:left .8s var(--ease),right .8s var(--ease)}.sky-bar .from{left:calc(var(--a)*100% + 18px)}.sky-bar .to{right:calc((1 - var(--b))*100% + 18px)}.sky-bar.shut span{color:#fff}.sky-bar .late{right:16px;color:var(--on-night);opacity:0;transition:opacity .4s}.sky-bar.moon .late{opacity:1}
+.ask{display:grid;grid-template-columns:1fr 1fr}.ask>div{padding:clamp(24px,3.4vw,52px)}.ask>div+div{border-left:2px solid var(--accent)}
+.ask fieldset{border:0;margin:0;padding:0;min-width:0}.ask legend,.lab{font-weight:700;padding:0;margin-bottom:8px;display:block}
+.field{width:100%;max-width:330px;min-height:50px;padding:6px 14px;background:#fff;border:1.5px solid var(--ink-2);border-radius:0}
+.when-b{display:flex;flex-wrap:wrap;gap:10px}.when-b .field{flex:1 1 190px}.when-b .btn{min-height:50px}.when-b .btn:hover{background:var(--ink);color:var(--surface)}
+.who{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.who span{margin-right:auto;line-height:1.3}.who small{display:block;font-size:16px;color:var(--ink-2)}
+.step{display:flex;flex:none;box-shadow:inset 0 0 0 1.5px var(--ink-2);background:#fff}.step button{width:46px;height:46px;border:0;background:none;font:700 22px/1 var(--text)}.step button:hover{color:var(--accent)}.step button:disabled{opacity:.35;cursor:default}.step output{width:38px;text-align:center;align-self:center;font-weight:700;font-variant-numeric:tabular-nums}
+.tick{display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer}.tick input{width:22px;height:22px;flex:none;accent-color:var(--accent);margin:0}
+.found{display:grid;gap:14px;margin-bottom:26px}.found h3{line-height:1.15}.found .alert{color:#8a3a12;font-weight:700}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:2px solid var(--ink);padding-top:14px;margin:18px 0 20px}.total b{font:600 clamp(38px,4.4vw,60px)/1 var(--show)}
+.fine{font-size:17px;color:var(--ink-2)}.fine a{display:inline-block;padding:10px 0;margin:-10px 0}
+
+/* before */
+.before{background:var(--surface);z-index:3;overflow:clip}
+.meet{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(40px,5vw,72px)}
+.meet>div{padding:clamp(24px,3.4vw,52px)}.meet>.in{background:var(--accent);color:#fff;transform:translateX(calc((1 - var(--p,1))*-42%));text-align:right}.meet>.out{background:var(--night);color:var(--on-night);transform:translateX(calc((1 - var(--p,1))*42%))}
+.meet h3{margin-bottom:18px}.meet dl{margin:0}.meet dt{font-weight:700}.meet dd{margin:0 0 16px}.meet ul{list-style:none;margin:0;padding:0;font:500 clamp(21px,2vw,26px)/1.3 var(--show)}.meet li{padding:9px 0;border-top:1px solid #33475c}.meet .out p{padding-top:16px;color:var(--on-night-2)}
+.quiet{margin-top:32px}
+
+/* about */
+.about{background:var(--ground);z-index:3}
+.five{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,4vw,64px);margin:clamp(40px,5vw,72px) 0 0;padding:0 0 6px;border-bottom:2px solid var(--ink);--m:clamp(1.55px,.38vw,5.4px)}
+.five div{flex:none}.five svg{height:calc(var(--h)*var(--m));width:calc(var(--w)*var(--m));margin:0 auto;fill:var(--ink);transform-origin:50% 100%;transform:scaleY(var(--p,1))}
+.five .red svg{fill:#9c4a35}
+.tall{display:flex;justify-content:center;gap:clamp(10px,4vw,64px);--m:clamp(1.55px,.38vw,5.4px);margin:0;padding-top:12px}.tall div{text-align:center;flex:none;width:calc(var(--w)*var(--m))}.tall dt{font-weight:500;white-space:nowrap;margin:0 -30px}.tall dd{margin:0 -30px;font:600 clamp(18px,2.1vw,30px)/1.2 var(--show);white-space:nowrap}
+.true{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(56px,7vw,110px)}.true>div:first-child{padding-right:clamp(20px,3vw,44px);text-align:right}.true>div:last-child{padding-left:clamp(20px,3vw,44px);border-left:2px solid var(--accent)}.true li a{display:inline-block;padding:11px 0;margin:-11px 0}.true ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+footer{background:var(--night);color:var(--on-night-2);margin:clamp(72px,9vw,140px) calc(-1*var(--gut)) calc(-1*clamp(80px,10vw,150px));padding:clamp(48px,6vw,90px) var(--gut) 36px}
+footer .pair{align-items:start}footer h3{color:var(--on-night);margin-bottom:10px}footer a{color:var(--on-night);display:inline-flex;align-items:center;min-height:44px}footer .pair>div:last-child{display:grid;justify-items:start}
+footer .small{font-size:16px;padding-top:36px;text-align:center}
+.js .up{transform:translateY(calc((1 - var(--p,1))*14vh))}
+
+@media (max-width:1060px){.links{display:none}.bar{grid-template-columns:1fr auto auto;gap:10px}.menu-b{display:grid;place-items:center;width:48px;height:48px;border:0;background:none}.menu-b svg{width:26px;height:20px}
+.links{position:absolute;top:100%;left:0;right:0;background:var(--surface);flex-direction:column;gap:0;padding:8px var(--gut) 20px;border-bottom:2px solid var(--accent);display:flex;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .2s,transform .25s var(--ease),visibility 0s .25s}.links.open{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .25s var(--ease)}.links a{min-height:54px;font:600 23px/1 var(--show);border-bottom:1px solid var(--line)}
+.tour.live .names{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}.names button{flex:none;padding:3px 18px 0;font-size:17px;scroll-snap-align:center}.names::-webkit-scrollbar{display:none}}
+@media (max-width:760px){
+.bar .btn{padding:2px 14px 0;font-size:17px}.brand{font-size:21px}
+.pair,.cuts,.cuts .wide figcaption,.ask,.meet,.true,.plans{grid-template-columns:minmax(0,1fr)}
+.pair{gap:16px}.pair>:first-child,.pair>:last-child,.cuts .low,.cuts .low+.low,.cuts .wide figcaption>div:first-child,.cuts .wide figcaption>div:last-child,.true>div:first-child,.true>div:last-child,.meet>.in{text-align:left;padding-left:0;padding-right:0}
+.meet>div.in,.meet>div.out{padding:28px 20px;transform:none}.meet>.in{transform:translateX(calc((1 - var(--p,1))*-14%))}
+.pair>p{font-size:19px}.cuts .wide img{aspect-ratio:4/3}.cuts .wide figcaption{gap:8px}
+.ask>div{padding:26px 20px}.ask>div+div{border-left:0;border-top:2px solid var(--accent)}.true>div:last-child{border:0;padding-top:36px}
+.half{grid-template-columns:1fr;background:none}.half>h2,.half>p{text-align:left;padding:0 0 8px}
+.hi h1{font-size:56px}.hi p{font-size:19px}.hi p:first-of-type{padding-right:14px}.hi p:last-of-type{padding-left:14px}.hi h1 span:first-child{padding-right:14px}.hi h1 span:last-child{padding-left:14px}.hi .acts{flex-wrap:wrap}.spots{grid-template-columns:1fr}
+.tour.live .hi h1{top:14px;font-size:clamp(52px,16.4vw,74px)}.tour.live .hi h1 span:first-child{right:calc(50% + 12px)}.tour.live .hi h1 span:last-child{left:calc(50% + 12px)}
+.tour.live .hi p{white-space:normal;font-size:18px;line-height:1.25;top:calc(14px + clamp(52px,16.4vw,74px)*.98);width:calc(50% - 30px)}.tour.live .hi p:first-of-type{right:calc(50% + 12px)}.tour.live .hi p:last-of-type{left:calc(50% + 12px)}
+.tour.live .hi .acts{gap:12px;bottom:calc(var(--names) + 16px)}.tour.live .acts .btn{min-width:0;width:calc(50vw - 24px);padding:2px 6px 0;font-size:17px}.axis .say{right:calc(50% + 6px);bottom:16px;min-width:0;width:calc(50vw - 24px);padding:2px 6px 0;font-size:16px;line-height:1.1;white-space:normal;text-align:center;gap:6px}
+.tour.live .half{width:calc(100% - 32px);bottom:calc(var(--names) + 16px);grid-template-columns:1fr}.tour.live .half>h2{padding:18px 20px 6px;text-align:left}.tour.live .half>p{padding:0 20px 16px;font-size:18px;line-height:1.4}.tour.live .half::before{bottom:auto;height:34px}.tour.live .odd .half{left:0;right:auto;margin:0;width:calc(100% - 44px)}
+.tour.live .panel:not([hidden]){grid-template-columns:1fr;width:calc(100% - 24px);bottom:calc(var(--names) + 12px)}.panel>div{padding:14px 16px 10px;gap:8px}.panel>div:first-child{border:0;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding-bottom:10px}.panel h2{font-size:24px}.panel .back{flex:none;padding:2px 12px 0}.panel>div+div{padding-top:0;padding-bottom:14px}.panel .say2{font-size:17px}.hours-b button{padding:2px 2px 0;font-size:16px}
+.js .fold{height:260vh}.fold-in{padding:18px 16px;gap:12px}.fold .pair{gap:6px}.fold h2{font-size:30px}.fold .pair>p{font-size:17px;line-height:1.35}.js .plans{grid-template-columns:1fr 1fr}.sheet{height:min(38vh,70vw)}.js .sheet.hall{height:min(38vh,44vw)}.plans{align-items:end}.plans figcaption{font-size:16px;line-height:1.3;padding:0 6px}
+.sky-bar{height:92px}.sky-bar .from{left:calc(var(--a)*100% + 10px)}.sky-bar .to{right:calc((1 - var(--b))*100% + 10px)}.sky-bar .late{right:6px;font-size:17px}
+.five,.tall{gap:10px;--m:min(1.66px,.45vw)}.tall dt,.tall dd{margin:0 -14px;font-size:16px}.tall dd{font-size:18px}.tall .slim{padding:0;width:34px}.five .slim{width:34px}
+}
+@media (max-height:520px) and (min-width:600px){.tour.live .half p{font-size:17px;line-height:1.3}.tour.live .half>*{padding:10px 20px}.tour.live .half{bottom:calc(var(--names) + 8px)}:root{--names:48px;--bar:56px}.tour.live .hi .acts{bottom:calc(var(--names) + 10px)}.axis .say{bottom:10px}.tour.live .hi h1{font-size:60px;top:6px}.tour.live .hi p{top:66px;font-size:17px}.tour.live .panel:not([hidden]){bottom:calc(var(--names) + 6px)}.panel>div{padding:8px 16px;gap:6px}.panel .say2{font-size:16px;line-height:1.25}.panel>div:first-child{align-content:center}
+.js .fold{height:auto}.js .fold-in{position:static;height:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}.js .fold{height:auto}.js .fold-in{position:static;height:auto}.js .up{transform:none}}
+</style>
+<script>
+document.documentElement.classList.add('js');
+// The page's one loop. Parts add { read, write }; all reads come before all writes.
+window.Tailor=(()=>{const parts=[],calm=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover: hover) and (pointer: fine)');let last=performance.now();
+const g={on:false,moving:false,cur:0,to:0,wrote:0},sync=()=>{g.cur=g.to=g.wrote=scrollY;g.moving=false},set=()=>{g.on=fine.matches&&!calm.matches;sync()};
+fine.addEventListener('change',set);calm.addEventListener('change',set);
+addEventListener('wheel',e=>{if(!g.on||e.ctrlKey||e.defaultPrevented||Math.abs(e.deltaX)>Math.abs(e.deltaY)||document.querySelector('.links.open'))return;e.preventDefault();if(!g.moving)sync();g.to+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);g.moving=true},{passive:false});
+addEventListener('scroll',()=>{if(Math.abs(scrollY-g.wrote)>1.5)sync()},{passive:true});
+function frame(now){const gap=now-last,dt=Math.min(.05,gap/1000);last=now;
+if(g.moving){if(gap>250)sync();else{g.to=Math.min(Math.max(0,g.to),document.documentElement.scrollHeight-innerHeight);g.cur+=(g.to-g.cur)*(1-Math.exp(-7*dt));if(Math.abs(g.to-g.cur)<.5){g.cur=g.to;g.moving=false}g.wrote=Math.round(g.cur);scrollTo(0,g.wrote)}}
+for(const p of parts)p.read?.(dt);for(const p of parts)p.write?.(dt);requestAnimationFrame(frame)}
+requestAnimationFrame(now=>{set();frame(now)});
+return{add:p=>{parts.push(p);return p},calm}})();
+</script>
+<script src="assets/page.js" defer></script>
+<link rel="canonical" href="https://madewithtailor.com/library/travel/taj-mahal/"><meta property="og:type" content="website"><meta property="og:site_name" content="Built with Tailor"><meta property="og:title" content="Taj Mahal: a visitor’s guide in 3D | Built with Tailor"><meta property="og:description" content="An independent guide, built with Tailor. Ride down the centre line of the Taj Mahal from dawn to full moon, fly to any part of it, fold the plan in half, and work out the hours and ticket price for your day. An independent guide, not the official site."><meta property="og:url" content="https://madewithtailor.com/library/travel/taj-mahal/"><meta property="og:image" content="https://madewithtailor.com/assets/sites/large/travel-taj-mahal.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="750"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Taj Mahal: walk in from the gate to the river, then plan your visit","description":"An independent guide, built with Tailor. Ride down the centre line of the Taj Mahal from dawn to full moon, fly to any part of it, fold the plan in half, and work out the hours and ticket price for your day. An independent guide, not the official site.","url":"https://madewithtailor.com/library/travel/taj-mahal/","mainEntityOfPage":"https://madewithtailor.com/site/taj-mahal","isPartOf":{"@type":"WebSite","name":"Tailor","url":"https://madewithtailor.com/"},"creator":{"@type":"SoftwareApplication","name":"Tailor","url":"https://madewithtailor.com/","applicationCategory":"DeveloperApplication"}}</script></head>
+<body>
+<a data-copy="site.link" class="skip" href="#visit">Skip to plan your visit</a>
+<header class="bar">
+  <a data-copy="site.link_2" class="brand" href="#tour">Taj Mahal <small>An independent guide</small></a>
+  <nav data-copy-aria-label="site.nav_aria_label" class="links" id="links" data-nav aria-label="Main">
+    <a data-copy="site.link_3" href="#tour">Walk in</a><a data-copy="site.link_4" href="#mirror">The fold</a><a data-copy="site.link_5" href="#stone">The stone</a><a data-copy="site.link_6" href="#before">Before you go</a><a data-copy="site.link_7" href="#about">About</a>
+  </nav>
+  <a data-copy="site.button" class="btn go" href="#visit">Plan your visit</a>
+  <button data-copy-aria-label="site.button_aria_label" class="menu-b" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M0 2h26M0 10h26M0 18h26" stroke="currentColor" stroke-width="2.4"/></svg></button>
+</header>
+
+<!-- section:tour -->
+<section data-copy-aria-label="tour.section_aria_label" class="tour" id="tour" data-section="tour" data-signature data-scene="assets/scene.js" data-scene-bytes="1170450" data-hold="1.25" aria-label="Walk in">
+<script>(s => { const c = navigator.connection, d = s.dataset; if (matchMedia('(prefers-reduced-motion: reduce)').matches || (c && c.saveData && 'scene' in d && !('sceneAlways' in d))) return; try { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return; g.getExtension('WEBGL_lose_context')?.loseContext(); } catch { return; } s.classList.add('live'); addEventListener('load', () => { if (!s.classList.contains('loading') && !s.classList.contains('ready')) s.classList.remove('live'); }); })(document.currentScript.parentNode);</script>
+<div class="stage">
+  <canvas aria-hidden="true"></canvas>
+  <ol class="stops">
+    <li data-stop class="on"><picture><source media="(max-width:760px)" srcset="assets/hero-phone.webp"><img data-copy-alt="tour.img_alt" src="assets/hero-wide.webp" width="2880" height="1680" alt="The Taj Mahal at dawn from high over the forecourt: the red gate, the garden and the white tomb stand on one line" fetchpriority="high"></picture>
+      <div class="hi"><h1><span data-copy="tour.span">Taj</span> <span data-copy="tour.span_2">Mahal</span></h1><p data-copy="tour.text">Everything here has a mirror image.</p><p data-copy="tour.text_2">Except one grave.</p>
+      <div class="acts"><button data-copy="tour.button" class="btn pale only-3d" type="button" data-play>Walk down the line</button><a data-copy="tour.button_2" class="btn go" href="#visit" data-action="primary">Plan your visit</a></div></div></li>
+    <li data-stop data-open><picture><img data-copy-alt="tour.img_alt_2" src="assets/stop-1.webp" width="1280" height="760" loading="lazy" alt="The Great Gate seen from the forecourt, red sandstone with a white frame of black letters"></picture><div class="half"><h2 data-copy="tour.title">You get down here</h2><p data-copy="tour.text_3">In the forecourt, visitors got off their elephants and horses and lined up before going in through the great gate.</p></div></li>
+    <li data-stop data-open><picture><img data-copy-alt="tour.img_alt_3" src="assets/stop-2.webp" width="1280" height="760" loading="lazy" alt="The tomb framed by the dark arch of the gate, a long channel of water leading to it"></picture><div class="half"><h2 data-copy="tour.title_2">The gate holds it in a frame</h2><p data-copy="tour.text_4">The letters round the arch outside end like this: “Return to the Lord at peace with Him, and He at peace with you.”</p></div></li>
+    <li data-stop data-open><picture><img data-copy-alt="tour.img_alt_4" src="assets/stop-3.webp" width="1280" height="760" loading="lazy" alt="The tomb and its reflection in the garden channel, with rows of cypress on both sides"></picture><div class="half"><h2 data-copy="tour.title_3">The water doubles it again</h2><p data-copy="tour.text_5">Walks and channels cut the garden into quarters, and each quarter into four. The long channel runs down the centre line.</p></div></li>
+    <li data-stop data-open><picture><img data-copy-alt="tour.img_alt_5" src="assets/stop-4.webp" width="1280" height="760" loading="lazy" alt="From above: the mosque on the left of the tomb, and on the right a building just like it"></picture><div class="half"><h2 data-copy="tour.title_4">A mosque, and its answer</h2><p data-copy="tour.text_6">The mosque is on the left. The hall on the right was built to match it, “solely to balance the group”. Its tank was never used.</p></div></li>
+    <li data-stop data-open><picture><img data-copy-alt="tour.img_alt_6" src="assets/stop-5.webp" width="1280" height="760" loading="lazy" alt="Looking up the front of the tomb: black letters climb the white marble beside the tall arch"></picture><div class="half"><h2 data-copy="tour.title_5">The letters grow as they climb</h2><p data-copy="tour.text_7">The higher panels are written slightly larger, so from down here they all look the same size.</p></div></li>
+    <li data-stop data-open class="odd"><picture><img data-copy-alt="tour.img_alt_7" src="assets/stop-6.webp" width="1280" height="760" loading="lazy" alt="Inside the chamber: Mumtaz’s cenotaph in the middle of an eight-sided marble screen, Shah Jahan’s larger one beside it to the left"></picture><div class="half"><h2 data-copy="tour.title_6">The one thing off the line</h2><p data-copy="tour.text_8">Mumtaz is exactly in the centre. Shah Jahan was added at her side in 1666, larger, with nothing to match him.</p></div></li>
+    <li data-stop data-open><picture><img data-copy-alt="tour.img_alt_8" src="assets/stop-7.webp" width="1280" height="760" loading="lazy" alt="The Taj Mahal under a full moon from across the river, its reflection in the water"></picture><div class="half"><h2 data-copy="tour.title_7">Full moon, from the river</h2><p data-copy="tour.text_9">Night viewing runs on the full moon, the two nights before and the two after. Never on a Friday.</p></div></li>
+  </ol>
+  <ul class="spots">
+    <li data-place="mosque"><img data-copy-alt="tour.img_alt_9" src="assets/place-mosque.webp" width="1000" height="640" loading="lazy" alt="The mosque: red sandstone, three white domes and a tall arch"><h3 data-copy="tour.heading">The mosque</h3><p data-copy="tour.text_10">West of the tomb. Its floor is laid out with the outlines of 569 prayer rugs in black marble.</p></li>
+    <li data-place="hall"><img data-copy-alt="tour.img_alt_10" src="assets/place-hall.webp" width="1000" height="640" loading="lazy" alt="The assembly hall, the same building as the mosque on the other side"><h3 data-copy="tour.heading_2">The assembly hall</h3><p data-copy="tour.text_11">East of the tomb. A replica of the mosque, built as its jawab, its answer.</p></li>
+    <li data-place="tank"><img data-copy-alt="tour.img_alt_11" src="assets/place-tank.webp" width="1000" height="640" loading="lazy" alt="A raised white marble platform with a pool, where the garden walks cross"><h3 data-copy="tour.heading_3">The garden tank</h3><p data-copy="tour.text_12">A raised white marble platform with a pool, where the walks cross in the middle of the garden.</p></li>
+    <li data-place="river"><img data-copy-alt="tour.img_alt_12" src="assets/place-river.webp" width="1000" height="640" loading="lazy" alt="The tomb over its long red terrace, seen from the river at night"><h3 data-copy="tour.heading_4">The river side</h3><p data-copy="tour.text_13">The red terrace along the river was the first part of the whole place to be built.</p></li>
+    <li data-place="gate"><img data-copy-alt="tour.img_alt_13" src="assets/place-gate.webp" width="1000" height="640" loading="lazy" alt="The Great Gate from the south-west, with its corner towers and a row of small domes"><h3 data-copy="tour.heading_5">The Great Gate</h3><p data-copy="tour.text_14">It stands in the centre of the garden’s south wall, on the same line as the tomb.</p></li>
+    <li data-place="chamber"><img data-copy-alt="tour.img_alt_14" src="assets/place-chamber.webp" width="1000" height="640" loading="lazy" alt="The two cenotaphs inside their carved marble screen"><h3 data-copy="tour.heading_6">The chamber</h3><p data-copy="tour.text_15">These are markers. The graves themselves are in the room below, which is closed to visitors.</p></li>
+    <li data-place="above"><img data-copy-alt="tour.img_alt_15" src="assets/place-above.webp" width="1000" height="640" loading="lazy" alt="The whole place from the air: garden, tomb, mosque, hall and river"><h3 data-copy="tour.heading_7">The whole of it</h3><p data-copy="tour.text_16">Take one part away and, as the builders saw it, the balance of everything else goes too.</p></li>
+    <li data-place="dome"><img data-copy-alt="tour.img_alt_16" src="assets/place-dome.webp" width="1000" height="640" loading="lazy" alt="The great dome close up, with two of the four roof kiosks"><h3 data-copy="tour.heading_8">The dome</h3><p data-copy="tour.text_17">It stands on a drum and ends in a carved lotus. The finial was gold once. Today it is gilded bronze.</p></li>
+  </ul>
+  <p data-copy="tour.text_18" class="made">These pictures are drawn from a computer model, not photographs.</p>
+  <div class="axis" data-load hidden><div role="progressbar" aria-labelledby="load-text" aria-valuemin="0" aria-valuemax="100"></div><p class="say"><span data-copy="tour.span_3" id="load-text" data-load-text data-build="Cutting the stone">Drawing the line</span> <b data-load-number aria-hidden="true"></b></p></div>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="panel" hidden>
+    <div><h2 class="panel-name"></h2><button data-copy="tour.button_3" class="btn thin back" type="button">Back to the line</button></div>
+    <div><p class="say2 panel-say"></p>
+      <div data-copy-aria-label="tour.div_aria_label" class="hours-b" role="group" aria-label="Hour of the day"><button data-copy="tour.button_4" type="button" data-hour="dawn" aria-pressed="false">Dawn</button><button data-copy="tour.button_5" type="button" data-hour="noon" aria-pressed="false">Noon</button><button data-copy="tour.button_6" type="button" data-hour="dusk" aria-pressed="false">Dusk</button><button data-copy="tour.button_7" type="button" data-hour="moon" aria-pressed="false">Full moon</button></div>
+      <div class="row"><button data-copy="tour.button_8" class="btn thin turning" type="button">Pause turning</button><button data-copy-aria-label="tour.button_aria_label" class="btn thin sq" type="button" data-zoom="0.82" aria-label="Closer">+</button><button data-copy-aria-label="tour.button_aria_label_2" class="btn thin sq" type="button" data-zoom="1.22" aria-label="Further back">−</button></div></div>
+  </div>
+  <div data-copy-aria-label="tour.div_aria_label_2" class="names" role="group" aria-label="Fly to a place"><button data-copy="tour.button_9" type="button" data-fly="mosque">Mosque</button><button data-copy="tour.button_10" type="button" data-fly="tank">Garden tank</button><button data-copy="tour.button_11" type="button" data-fly="gate">Great Gate</button><button data-copy="tour.button_12" type="button" data-fly="above">The whole of it</button><button data-copy="tour.button_13" type="button" data-fly="dome">Dome</button><button data-copy="tour.button_14" type="button" data-fly="chamber">Chamber</button><button data-copy="tour.button_15" type="button" data-fly="river">River side</button><button data-copy="tour.button_16" type="button" data-fly="hall">Assembly hall</button></div>
+</div>
+<script type="application/json" data-copy-json="tour.words">{"pause":"Pause turning","turn":"Turn slowly"}</script>
+<script src="assets/load.js"></script>
+</section>
+<!-- /section:tour -->
+
+<!-- section:mirror -->
+<section class="fold cover" id="mirror" data-section="mirror" aria-labelledby="mirror-h">
+<div class="fold-in">
+  <div class="pair"><h2 data-copy="mirror.title" id="mirror-h">Fold it down the middle</h2><p data-copy="mirror.text">Half of each plan turns over on the centre line and lands on the other half.</p></div>
+  <div class="plans">
+    <figure><div class="sheet site"><!-- plan:site --><svg class="left" viewBox="-158 -64 158 582" aria-hidden="true" focusable="false"><g><rect x="-150" y="-56" width="300" height="112"/><rect x="-148" y="56" width="296" height="296"/><rect x="-142" y="62" width="60" height="63" class="plot"/><rect x="-142" y="129" width="60" height="62" class="plot"/><rect x="-142" y="217" width="60" height="63" class="plot"/><rect x="-142" y="286" width="60" height="60" class="plot"/><rect x="-76" y="62" width="60" height="63" class="plot"/><rect x="-76" y="129" width="60" height="62" class="plot"/><rect x="-76" y="217" width="60" height="63" class="plot"/><rect x="-76" y="286" width="60" height="60" class="plot"/><rect x="16" y="62" width="60" height="63" class="plot"/><rect x="16" y="129" width="60" height="62" class="plot"/><rect x="16" y="217" width="60" height="63" class="plot"/><rect x="16" y="286" width="60" height="60" class="plot"/><rect x="82" y="62" width="60" height="63" class="plot"/><rect x="82" y="129" width="60" height="62" class="plot"/><rect x="82" y="217" width="60" height="63" class="plot"/><rect x="82" y="286" width="60" height="60" class="plot"/><rect x="-2.8" y="59" width="5.6" height="131" class="wet"/><rect x="-2.8" y="218" width="5.6" height="131" class="wet"/><rect x="-142" y="201.2" width="284" height="5.6" class="wet"/><rect x="-9.5" y="194.5" width="19" height="19" class="solid"/><rect x="-47.75" y="-47.75" width="95.5" height="95.5"/><path d="M-21.35 28.45L21.35 28.45L28.45 21.35L28.45 -21.35L21.35 -28.45L-21.35 -28.45L-28.45 -21.35L-28.45 21.35Z" class="solid"/><circle cx="0" cy="0" r="14.6"/><circle cx="47.75" cy="47.75" r="3.6" class="solid"/><circle cx="-47.75" cy="47.75" r="3.6" class="solid"/><circle cx="47.75" cy="-47.75" r="3.6" class="solid"/><circle cx="-47.75" cy="-47.75" r="3.6" class="solid"/><rect x="-155.7" y="-28.3" width="23.4" height="56.6" class="solid"/><rect x="-88.5" y="-6" width="12" height="12" class="wet"/><circle cx="-144.5" cy="-50" r="7" class="solid"/><circle cx="-144.5" cy="50" r="7" class="solid"/><rect x="-151.5" y="190.5" width="13" height="27" class="solid"/><circle cx="-147" cy="352" r="7" class="solid"/><rect x="-77" y="392" width="62" height="100" class="plot"/><rect x="132.3" y="-28.3" width="23.4" height="56.6" class="solid"/><rect x="76.5" y="-6" width="12" height="12" class="wet"/><circle cx="144.5" cy="-50" r="7" class="solid"/><circle cx="144.5" cy="50" r="7" class="solid"/><rect x="138.5" y="190.5" width="13" height="27" class="solid"/><circle cx="147" cy="352" r="7" class="solid"/><rect x="15" y="392" width="62" height="100" class="plot"/><rect x="-20.6" y="352" width="41.2" height="34" class="solid"/><rect x="-83" y="385.75" width="166" height="123.5"/></g></svg><svg class="right" viewBox="0 -64 158 582" aria-hidden="true" focusable="false"><g><rect x="-150" y="-56" width="300" height="112"/><rect x="-148" y="56" width="296" height="296"/><rect x="-142" y="62" width="60" height="63" class="plot"/><rect x="-142" y="129" width="60" height="62" class="plot"/><rect x="-142" y="217" width="60" height="63" class="plot"/><rect x="-142" y="286" width="60" height="60" class="plot"/><rect x="-76" y="62" width="60" height="63" class="plot"/><rect x="-76" y="129" width="60" height="62" class="plot"/><rect x="-76" y="217" width="60" height="63" class="plot"/><rect x="-76" y="286" width="60" height="60" class="plot"/><rect x="16" y="62" width="60" height="63" class="plot"/><rect x="16" y="129" width="60" height="62" class="plot"/><rect x="16" y="217" width="60" height="63" class="plot"/><rect x="16" y="286" width="60" height="60" class="plot"/><rect x="82" y="62" width="60" height="63" class="plot"/><rect x="82" y="129" width="60" height="62" class="plot"/><rect x="82" y="217" width="60" height="63" class="plot"/><rect x="82" y="286" width="60" height="60" class="plot"/><rect x="-2.8" y="59" width="5.6" height="131" class="wet"/><rect x="-2.8" y="218" width="5.6" height="131" class="wet"/><rect x="-142" y="201.2" width="284" height="5.6" class="wet"/><rect x="-9.5" y="194.5" width="19" height="19" class="solid"/><rect x="-47.75" y="-47.75" width="95.5" height="95.5"/><path d="M-21.35 28.45L21.35 28.45L28.45 21.35L28.45 -21.35L21.35 -28.45L-21.35 -28.45L-28.45 -21.35L-28.45 21.35Z" class="solid"/><circle cx="0" cy="0" r="14.6"/><circle cx="47.75" cy="47.75" r="3.6" class="solid"/><circle cx="-47.75" cy="47.75" r="3.6" class="solid"/><circle cx="47.75" cy="-47.75" r="3.6" class="solid"/><circle cx="-47.75" cy="-47.75" r="3.6" class="solid"/><rect x="-155.7" y="-28.3" width="23.4" height="56.6" class="solid"/><rect x="-88.5" y="-6" width="12" height="12" class="wet"/><circle cx="-144.5" cy="-50" r="7" class="solid"/><circle cx="-144.5" cy="50" r="7" class="solid"/><rect x="-151.5" y="190.5" width="13" height="27" class="solid"/><circle cx="-147" cy="352" r="7" class="solid"/><rect x="-77" y="392" width="62" height="100" class="plot"/><rect x="132.3" y="-28.3" width="23.4" height="56.6" class="solid"/><rect x="76.5" y="-6" width="12" height="12" class="wet"/><circle cx="144.5" cy="-50" r="7" class="solid"/><circle cx="144.5" cy="50" r="7" class="solid"/><rect x="138.5" y="190.5" width="13" height="27" class="solid"/><circle cx="147" cy="352" r="7" class="solid"/><rect x="15" y="392" width="62" height="100" class="plot"/><rect x="-20.6" y="352" width="41.2" height="34" class="solid"/><rect x="-83" y="385.75" width="166" height="123.5"/></g></svg><!-- /plan:site --></div><figcaption data-copy="mirror.caption"><b>The whole place.</b> Mosque lands on hall, tank on tank, tower on tower.</figcaption></figure>
+    <figure><div class="sheet hall"><!-- plan:hall --><svg class="left" viewBox="-12.2 -12.2 12.2 24.4" aria-hidden="true" focusable="false"><g><path d="M3.65 8.81L8.81 3.65L8.81 -3.65L3.65 -8.81L-3.65 -8.81L-8.81 -3.65L-8.81 3.65L-3.65 8.81Z" class="floor"/><path d="M-1.7 8.81L-1.7 12.81L1.7 12.81L1.7 8.81Z"/><path d="M4.57 7.89L5.06 8.39L6.73 8.56L8.56 6.73L8.39 5.06L7.89 4.57Z"/><path d="M8.81 2.35L9.51 2.35L10.81 1.3L10.81 -1.3L9.51 -2.35L8.81 -2.35Z"/><path d="M7.89 -4.57L8.39 -5.06L8.56 -6.73L6.73 -8.56L5.06 -8.39L4.57 -7.89Z"/><path d="M2.35 -8.81L2.35 -9.51L1.3 -10.81L-1.3 -10.81L-2.35 -9.51L-2.35 -8.81Z"/><path d="M-4.57 -7.89L-5.06 -8.39L-6.73 -8.56L-8.56 -6.73L-8.39 -5.06L-7.89 -4.57Z"/><path d="M-8.81 -2.35L-9.51 -2.35L-10.81 -1.3L-10.81 1.3L-9.51 2.35L-8.81 2.35Z"/><path d="M-7.89 4.57L-8.39 5.06L-8.56 6.73L-6.73 8.56L-5.06 8.39L-4.57 7.89Z"/><path d="M1.47 3.55L3.55 1.47L3.55 -1.47L1.47 -3.55L-1.47 -3.55L-3.55 -1.47L-3.55 1.47L-1.47 3.55Z" class="screen"/><rect x="-0.83" y="-1.49" width="1.66" height="2.97"/><rect x="-0.47" y="-1.05" width="0.94" height="2.1" class="solid"/><rect x="-2.89" y="-1.66" width="1.89" height="3.32" class="odd"/><rect x="-2.48" y="-1.17" width="1.07" height="2.35" class="odd solid"/></g></svg><svg class="right" viewBox="0 -12.2 12.2 24.4" aria-hidden="true" focusable="false"><g><path d="M3.65 8.81L8.81 3.65L8.81 -3.65L3.65 -8.81L-3.65 -8.81L-8.81 -3.65L-8.81 3.65L-3.65 8.81Z" class="floor"/><path d="M-1.7 8.81L-1.7 12.81L1.7 12.81L1.7 8.81Z"/><path d="M4.57 7.89L5.06 8.39L6.73 8.56L8.56 6.73L8.39 5.06L7.89 4.57Z"/><path d="M8.81 2.35L9.51 2.35L10.81 1.3L10.81 -1.3L9.51 -2.35L8.81 -2.35Z"/><path d="M7.89 -4.57L8.39 -5.06L8.56 -6.73L6.73 -8.56L5.06 -8.39L4.57 -7.89Z"/><path d="M2.35 -8.81L2.35 -9.51L1.3 -10.81L-1.3 -10.81L-2.35 -9.51L-2.35 -8.81Z"/><path d="M-4.57 -7.89L-5.06 -8.39L-6.73 -8.56L-8.56 -6.73L-8.39 -5.06L-7.89 -4.57Z"/><path d="M-8.81 -2.35L-9.51 -2.35L-10.81 -1.3L-10.81 1.3L-9.51 2.35L-8.81 2.35Z"/><path d="M-7.89 4.57L-8.39 5.06L-8.56 6.73L-6.73 8.56L-5.06 8.39L-4.57 7.89Z"/><path d="M1.47 3.55L3.55 1.47L3.55 -1.47L1.47 -3.55L-1.47 -3.55L-3.55 -1.47L-3.55 1.47L-1.47 3.55Z" class="screen"/><rect x="-0.83" y="-1.49" width="1.66" height="2.97"/><rect x="-0.47" y="-1.05" width="0.94" height="2.1" class="solid"/></g></svg><!-- /plan:hall --></div><figcaption data-copy="mirror.caption_2"><b>The chamber.</b> Everything meets its match but Shah Jahan, who lands on bare floor.</figcaption></figure>
+  </div>
+  <div class="slide"><label data-copy="mirror.label" for="fold">Fold it yourself</label><input id="fold" type="range" min="0" max="100" value="28"></div>
+</div>
+</section>
+<!-- /section:mirror -->
+
+<!-- section:stone -->
+<section class="sec stone" id="stone" data-section="stone" aria-labelledby="stone-h">
+  <div class="pair up"><h2 data-copy="stone.title" id="stone-h">Look low for the flowers, high for the letters</h2><p data-copy="stone.text">From the gate it is one white shape. Up close, nearly every edge of it has been carved or set with stone.</p></div>
+  <div class="cuts">
+    <figure class="cut wide" data-open><img data-copy-alt="stone.img_alt" src="assets/stone-letters.webp" width="1200" height="800" loading="lazy" alt="Black stone letters set into white marble on the tomb"><figcaption><div><h3 data-copy="stone.heading">The letters are stone too</h3><small data-copy="stone.small">Photo: Zorka Sojka, CC BY-SA 4.0, cropped</small></div><div><p data-copy="stone.text_2">Jasper or black marble, cut to shape and set into white marble panels.</p></div></figcaption></figure>
+    <figure class="cut low" data-open><img data-copy-alt="stone.img_alt_2" src="assets/stone-flowers.webp" width="1100" height="1467" loading="lazy" alt="Flowering plants carved in low relief in white marble"><figcaption><h3 data-copy="stone.heading_2">Flowers at knee height</h3><p data-copy="stone.text_3">Carved plants are kept for the lowest part of the walls, where you can take them in at once.</p><small data-copy="stone.small_2">Photo: Dan Searle, CC BY-SA 2.0, cropped</small></figcaption></figure>
+    <figure class="cut low" data-open><img data-copy-alt="stone.img_alt_3" src="assets/stone-inlay.webp" width="1000" height="1333" loading="lazy" alt="Flowers and vines of coloured stone set flush into white marble"><figcaption><h3 data-copy="stone.heading_3">Colour you can’t feel</h3><p data-copy="stone.text_4">Yellow marble, jasper and jade, polished until they are level with the wall.</p><small data-copy="stone.small_3">Photo: Adam Jones, CC BY-SA 2.0, cropped</small></figcaption></figure>
+  </div>
+</section>
+<!-- /section:stone -->
+
+<!-- section:visit -->
+<section class="sec day" id="visit" data-section="visit" aria-labelledby="visit-h">
+  <div class="pair"><h2 data-copy="visit.title" id="visit-h">Pick your day</h2><p data-copy="visit.text">The gates follow the sun: open 30 minutes before sunrise, shut 30 minutes before sunset. Closed on Fridays.</p></div>
+  <form class="plan" id="planner">
+    <div class="sky-bar" aria-hidden="true"><i class="dark"></i><i class="lit"></i><span class="from"></span><span class="to"></span><span data-copy="visit.span" class="late">Night viewing</span></div>
+    <div class="ask">
+      <div>
+        <label data-copy="visit.label" class="lab" for="date">Your day</label><div class="when-b"><input class="field" id="date" type="date"><button data-copy="visit.button_2" class="btn thin" type="button" id="soon">Next open day</button></div>
+        <fieldset style="margin-top:28px"><legend data-copy="visit.legend">Who is coming</legend>
+          <div class="who"><span data-copy="visit.span_2">Visitors from abroad<small>₹1100 each</small></span><div class="step"><button data-copy-aria-label="visit.button_aria_label" type="button" data-less="foreign" aria-label="One fewer visitor from abroad">−</button><output data-copy="visit.output" id="n-foreign">2</output><button data-copy-aria-label="visit.button_aria_label_2" type="button" data-more="foreign" aria-label="One more visitor from abroad">+</button></div></div>
+          <div class="who"><span data-copy="visit.span_3">From SAARC or BIMSTEC countries<small>₹540 each</small></span><div class="step"><button data-copy-aria-label="visit.button_aria_label_3" type="button" data-less="saarc" aria-label="One fewer SAARC or BIMSTEC visitor">−</button><output data-copy="visit.output_2" id="n-saarc">0</output><button data-copy-aria-label="visit.button_aria_label_4" type="button" data-more="saarc" aria-label="One more SAARC or BIMSTEC visitor">+</button></div></div>
+          <div class="who"><span data-copy="visit.span_4">Indian visitors and OCI cardholders<small>₹50 each</small></span><div class="step"><button data-copy-aria-label="visit.button_aria_label_5" type="button" data-less="india" aria-label="One fewer Indian visitor">−</button><output data-copy="visit.output_3" id="n-india">0</output><button data-copy-aria-label="visit.button_aria_label_6" type="button" data-more="india" aria-label="One more Indian visitor">+</button></div></div>
+          <p data-copy="visit.text_2" class="fine" style="padding:12px 0;border-top:1px solid var(--line)">Children below the age of 15 go in free.</p>
+        </fieldset>
+        <label class="tick"><input type="checkbox" id="inside" checked> <span data-copy="visit.span_5">Go inside the tomb, ₹200 more each</span></label>
+        <label class="tick"><input type="checkbox" id="online" checked> <span data-copy="visit.span_6">Buy online, a little cheaper</span></label>
+      </div>
+      <div>
+        <div class="found" aria-live="polite"><h3 data-copy="visit.heading" id="when">Pick a date to see its hours</h3><p id="tip"></p><p id="night"></p></div>
+        <div class="total"><span data-copy="visit.span_7" id="what">Day tickets</span><b id="sum"></b></div>
+        <a data-copy="visit.button" class="btn go" href="https://asi.payumoney.com/" rel="noopener">Buy on the ticket site</a>
+        <p data-copy="visit.text_3" class="fine" style="margin-top:16px">This page sells nothing and keeps nothing you pick. Prices are from the official rules. Sunrise, sunset and the moon are worked out here for Agra, so check the <a href="https://www.tajmahal.gov.in/visiting-hours.aspx" rel="noopener">official hours</a> before you travel.</p>
+      </div>
+    </div>
+  </form>
+  <script type="application/json" data-copy-json="visit.words">{"open":"{day}: {open} to {close}","shut":"{day}: closed","shutTip":"Every Friday is closed for general viewing. Try the day before or after.","dawn":"You liked it at dawn. Tickets go on sale an hour before sunrise, at the East Gate.","noon":"You liked it at noon. The marble is at its whitest then.","dusk":"You liked it at dusk. The last tickets are sold 45 minutes before sunset.","moon":"You liked it under the full moon. That needs a night ticket.","any":"The marble changes with the light. Come for the opening and stay, or arrive late and watch it turn.","night":"There should be night viewing too, by the moon. Night tickets are sold apart.","nonight":"No night viewing on this date.","ramzan":"No night viewing in the month of Ramzan.","nightLink":"Check the night dates","one":"Day ticket for one","many":"Day tickets for {n}","none":"Add a visitor","rise":"Near sunrise","set":"Near sunset","pick":"Pick a date to see its hours","pickTip":"They change through the year: earliest in June, latest in January."}</script>
+</section>
+<!-- /section:visit -->
+
+<!-- section:before -->
+<section class="sec before" id="before" data-section="before" aria-labelledby="before-h">
+  <div class="pair up"><h2 data-copy="before.title" id="before-h">Before you go</h2><p data-copy="before.text">East Gate for going in. South Gate for coming out. Expect a security check.</p></div>
+  <div class="meet" data-open>
+    <div class="in"><h3 data-copy="before.heading">On the way in</h3><dl>
+      <dt data-copy="before.term">East Gate</dt><dd data-copy="before.detail">Tickets are sold here. The official advice is to use this gate to avoid the crowd.</dd>
+      <dt data-copy="before.term_2">South Gate</dt><dd data-copy="before.detail_2">Exit only, for now.</dd>
+      <dt data-copy="before.term_3">With a ticket from abroad</dt><dd data-copy="before.detail_3">Shoe covers, a small bottle of water, a tourist map and the battery bus are included.</dd>
+      <dt data-copy="before.term_4">If walking is hard</dt><dd data-copy="before.detail_4">Wheelchairs and first aid are at the ASI office on the site.</dd>
+      <dt data-copy="before.term_5">The Taj Museum</dt><dd data-copy="before.detail_5">Inside the grounds and free, 10.00 AM to 5.00 PM.</dd></dl></div>
+    <div class="out"><h3 data-copy="before.heading_2">Leave it behind</h3><ul><li data-copy="before.item">Food, sweets included</li><li data-copy="before.item_2">Tripods</li><li data-copy="before.item_3">Headphones and chargers</li><li data-copy="before.item_4">Cigarettes, tobacco, alcohol</li><li data-copy="before.item_5">Knives, wire, anything that burns</li><li data-copy="before.item_6">Big bags and books</li></ul><p data-copy="before.text_2">Big bags are allowed but slow you down at security. A camera is fine.</p></div>
+  </div>
+  <div class="pair quiet"><h3 data-copy="before.heading_3">Inside the tomb</h3><p data-copy="before.text_3">No photographs, phone on silent, and no noise. A sound in there takes 28 seconds to die away.</p></div>
+</section>
+<!-- /section:before -->
+
+<!-- section:about -->
+<section class="sec about" id="about" data-section="about" aria-labelledby="about-h">
+  <div class="pair up"><h2 data-copy="about.title" id="about-h">Built to the survey, and not the real thing</h2><p data-copy="about.text">The model on this page uses the sizes measured by Ebba Koch and Richard André Barraud. Here are four of them, to one scale.</p></div>
+  <div class="five" data-open aria-hidden="true">
+    <div class="red" style="--w:41.2;--h:28"><svg viewBox="0 0 41.2 28"><path d="M0 28V9h1v-3a2.300 2.300 0 0 1 4.600 0v3h6V4.900h1V3h1v1.900h14V3h1v1.900h1V9h6V6a2.300 2.300 0 0 1 4.600 0v3h1v19H24V18q-.5-4-3.400-5.500Q17.700 14 17.200 18v10z"/></svg></div>
+    <div style="--w:56.9;--h:68"><svg viewBox="0 0 56.9 68"><path d="M0 68V44.600h4.500v-4q-1.500-5 3.900-7.600 5.400 2.600 3.900 7.600v3h1V39.300h2V32q-4-9 4.200-15.500 5-3 8.500-5.500V0h1v11q3.500 2.500 8.500 5.500 8.200 6.500 4.200 15.500v7.300h2v4.300h1v-3q-1.500-5 3.900-7.600 5.400 2.600 3.900 7.600v4h4.300V68H35.400V54q-1-5.500-6.950-8Q22.500 48.500 21.500 54v14z"/></svg></div>
+    <div class="slim" style="--w:7;--h:43"><svg viewBox="0 0 7 43"><path d="M.7 43 1.200 32H.4v-1h.9L1.600 21H.8v-1h.9L2 10H1V9h1V6H1.200q.2-1 1-1.200Q1.700 2.300 3.300 1.300V0h.4v1.300q1.600 1 1.100 3.500.8.200 1 1.200H5v3h1v1H5l.3 10h.9v1h-.8l.3 10h.9v1h-.8l.5 11z"/></svg></div>
+    <div class="red" style="--w:56.6;--h:33"><svg viewBox="0 0 56.6 33"><path d="M0 33V12h.3q-.4-3 1.700-4 2.100 1 1.700 4h4.600q-1.500-5 4.600-8 6.100 3 4.600 8v-2h3Q17.500 4 28.300 0 39 4 36.200 10h3v2q-1.500-5 4.600-8 6.100 3 4.600 8H53q-.4-3 1.700-4 2.100 1 1.700 4h.2v21H33.800V21q-1-4.500-5.500-6.300Q23.800 16.500 22.800 21v12z"/></svg></div>
+  </div>
+  <dl class="tall"><div style="--w:41.2"><dt data-copy="about.term">Great Gate</dt><dd data-copy="about.detail">23.07 m</dd></div><div style="--w:56.9"><dt data-copy="about.term_2">Tomb</dt><dd data-copy="about.detail_2">67.97 m</dd></div><div class="slim" style="--w:7"><dt data-copy="about.term_3">Minaret</dt><dd data-copy="about.detail_3">43.02 m</dd></div><div style="--w:56.6"><dt data-copy="about.term_4">Mosque</dt><dd data-copy="about.detail_4">20.3 m</dd></div></dl>
+  <p data-copy="about.text_2" class="fine" style="text-align:center;padding-top:14px">The survey’s own heights. Small domes on the gate and mosque stand above theirs.</p>
+  <div class="true">
+    <div><h3 data-copy="about.heading">What is simplified</h3><ul><li data-copy="about.item">Carving and inlay on the model are redrawn patterns, not copies. The photographs show the real ones.</li><li data-copy="about.item_2">The letters are real verses from the Qur’an (89:27–30 on the gate, chapter 36 on the tomb) in a plain typeface.</li><li data-copy="about.item_3">Heights inside the front of the tomb were read off a photograph.</li><li data-copy="about.item_4">The planting is made up. The town to the south and the rooms closed to visitors are left out.</li></ul></div>
+    <div><h3 data-copy="about.heading_2">Where it comes from</h3><ul><li data-copy="about.item_5">History and words in quotes: the official site, <a href="https://www.tajmahal.gov.in/" rel="noopener">tajmahal.gov.in</a></li><li data-copy="about.item_6">Sizes: Koch, credited to Richard André Barraud</li><li data-copy="about.item_7">Outlines: © OpenStreetMap contributors, ODbL</li><li data-copy="about.item_8">Ground and sky pictures: Poly Haven, CC0</li><li data-copy="about.item_9">Photographs: credited beside each one</li></ul></div>
+  </div>
+  <footer>
+    <div class="pair"><div><h3 data-copy="about.heading_3">Not the official site</h3><p data-copy="about.text_3">This is an independent guide, with no link to the Archaeological Survey of India or the Uttar Pradesh government.</p></div>
+    <div><a data-copy="about.link" href="https://www.tajmahal.gov.in/" rel="noopener">The official site</a><a data-copy="about.link_2" href="https://asi.payumoney.com/" rel="noopener">Day tickets</a><a data-copy="about.link_3" href="https://asi.paygov.org.in/asi-webapp/#/ticketbooking" rel="noopener">Night tickets</a><a data-copy="about.link_4" href="https://www.tajmahal.gov.in/dos-and-donts.aspx" rel="noopener">Official rules</a></div></div>
+    <p class="small"><a data-copy="about.link_5" href="#tour">Back to the gate</a></p>
+  </footer>
+</section>
+<!-- /section:about -->
+<aside data-tailor aria-label="About this example" style="all:initial;display:block;position:relative;z-index:1;box-sizing:border-box;background:#070708;color:#F5F4F1;font:400 16px/1.5 system-ui,sans-serif;padding:22px 24px;text-align:center"><b style="font-weight:600">Taj Mahal, a website built with Tailor.</b> This is an independent guide, not an official site. <a href="https://madewithtailor.com/site/taj-mahal" style="all:initial;font:600 14px/1.3 system-ui,sans-serif;color:#F5F4F1;cursor:pointer;font-size:16px;line-height:1.5;text-decoration:underline;text-underline-offset:.2em;display:inline-block;padding:10px 4px">See how it was made and copy its prompt</a></aside><a data-tailor href="https://madewithtailor.com/site/taj-mahal" style="all:initial;font:600 14px/1.3 system-ui,sans-serif;color:#F5F4F1;cursor:pointer;position:fixed;right:0;top:50%;z-index:2147483000;writing-mode:vertical-rl;transform:translateY(-50%);background:#070708;padding:16px 7px;border-radius:8px 0 0 8px;box-shadow:0 0 0 1px #ffffff40">Built with Tailor</a><style>@media(max-width:600px){a[data-tailor][style*=fixed]{font-size:12px!important;padding:12px 2px!important}}</style><script>if(self!==top)document.querySelectorAll('[data-tailor]').forEach(function(x){x.remove()})</script></body>
+</html>
